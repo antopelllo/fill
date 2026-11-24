@@ -73,6 +73,10 @@ res://
 ├── tools/fetch_piper.sh   Piper-Paket/Stimmen laden (nicht im Repo)
 ├── tools/check_brands.py  Marken-Check für Inhalte und UI-Texte
 ├── tools/check_credits.gd Rauchtest für den Lizenz-/Credits-Bildschirm
+├── tools/check_save.gd    PIN/Save-Tests (isoliertes Test-Verzeichnis)
+├── tools/check_scenes.gd  Szenen-Rauchtest (22 Szenen)
+├── tools/run_checks.sh    alle Prüfungen in einem Lauf
+├── .github/workflows/ci.yml CI für Inhalte und Godot-Tests
 ├── project.godot          Autoloads, Landscape, Renderer, App-Icon, Version
 ├── main.tscn              Einstiegsszene
 ├── assets/                audio, fonts, mascot, ui, tts
@@ -128,15 +132,26 @@ Siehe [`ARCHITECTURE.md`](ARCHITECTURE.md#4-speicherschema). Kurz:
   "coins": 0,
   "selected_grade": 0,
   "completed_sections": 0,
-  "parent_settings": { "pin": "", "pin_setup_completed": false, "minigames_enabled": true },
+  "parent_settings": {
+    "pin_hash": "", "pin_salt": "", "pin_iterations": 50000,
+    "pin_setup_completed": false, "minigames_enabled": true
+  },
   "subject_analytics": {},
   "highscores": {},
-  "settings": { "tts_enabled": true, "sfx_volume": 1.0 }
+  "settings": {
+    "tts_enabled": true, "tts_autoplay": false, "reduced_motion": false,
+    "sfx_volume": 1.0
+  }
 }
 ```
 
 Neue Felder immer zuerst in `SaveManager._build_defaults()` ergänzen – der
 Ladevorgang merged bestehende Spielstände automatisch mit den Defaults.
+
+Die Eltern-PIN liegt **nicht** im Klartext im Save, sondern als
+PBKDF2-HMAC-SHA256-Hash mit eigenem Salt (50.000 Runden). Alte Spielstände mit
+Klartext-PIN werden beim Laden automatisch migriert. Nach fünf Fehlversuchen
+gilt eine Sperre (30 s, danach verdoppelt bis 5 min).
 
 ---
 
@@ -170,6 +185,17 @@ godot --headless --path . --editor --quit
 godot --path .
 ```
 
+Alle automatisierten Prüfungen mit einem Befehl:
+
+```bash
+GODOT_BIN=/pfad/zu/godot tools/run_checks.sh
+```
+
+Das umfasst Lehrplan-Validator, Marken-Check, Import/Parse, SaveManager-Tests
+(PIN-Hash, Migration, Sperre, Backup-Fallback), Szenen-Rauchtest (22 Szenen),
+Credits-Screen und 31.500 Mathe-Aufgaben. Die CI führt dieselben Schritte aus
+(`.github/workflows/ci.yml`).
+
 Checkliste:
 
 - [ ] Projekt startet ohne Fehler in der Debug-Konsole.
@@ -177,7 +203,8 @@ Checkliste:
 - [ ] Hauptmenü zeigt 6 Fächer (3×2); inaktive Fächer öffnen ComingSoon.
 - [ ] Elternbereich: PIN, PIN-Reset (17 × 4), Minigame-Toggle, getrennte
   Lautstärke für Systemtöne/Sprache (Musik vorbereitet), Fortschritt löschen,
-  „Über Fill & Lizenzen“ mit Versionsnummer und lesbaren Lizenztexten.
+  „Über Fill & Lizenzen“ mit Versionsnummer und lesbaren Lizenztexten,
+  Barrierefreiheit (Bewegung reduzieren, automatisches Vorlesen).
 - [ ] Lektion: 10 Zitronen, Numpad/Tastatur/Choice/Drag, 1-s-Feedback, Münzvergabe.
 - [ ] Fill Flight: Münzabzug, Permadeath, Highscore, gesperrter Zugang bei Toggle.
 - [ ] Browser/Android: Touch, Landscape, TTS-Fallback.
@@ -204,7 +231,7 @@ Checkliste:
 > Runtime und beide Stimmen (ca. **305 MB**). Das Paket enthält **espeak-ng
 > (GPLv3+)**; Quellenangebot und Lizenztexte liegen im Build
 > (`SOURCE-OFFER.md`, `LICENSES/`). Für einen rein permissiven Web-Build:
-> `FILL_NO_PIPER=1 tools/build_web.sh` (ca. 42 MB, nur Browser-Stimme).
+> `FILL_NO_PIPER=1 tools/build_web.sh` (ca. 43 MB, nur Browser-Stimme).
 
 ### 6.1 Web (HTML5)
 

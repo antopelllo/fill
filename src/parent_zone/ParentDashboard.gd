@@ -12,6 +12,8 @@ var _profile_button: Button
 var _profile_overlay: Control
 var _generator_overlay: Control
 var _credits_overlay: Control
+var _reduced_button: Button
+var _autoplay_button: Button
 
 @onready var back_button: Button = $RootMargin/VBox/Header/BackButton
 @onready var title_label: Label = $RootMargin/VBox/Header/TitleBox/TitleLabel
@@ -118,6 +120,7 @@ func _ready() -> void:
 	TaskLibrary.changed.connect(_refresh)
 	reset_overlay.visible = false
 	_build_profile_button()
+	_build_accessibility_card()
 	_build_about_button()
 	_build_recommendation()
 	_refresh()
@@ -140,6 +143,85 @@ func _build_profile_button() -> void:
 	header.add_child(_profile_button)
 	if pin_chip != null:
 		header.move_child(_profile_button, pin_chip.get_index())
+
+
+func _build_accessibility_card() -> void:
+	var side := get_node_or_null("RootMargin/VBox/Main/SideScroll/Side") as VBoxContainer
+	if side == null:
+		return
+	var card := PanelContainer.new()
+	card.add_theme_stylebox_override("panel", FillTheme.rounded_style(FillTheme.WHITE, 20, 16, 12))
+	side.add_child(card)
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 8)
+	card.add_child(box)
+	var title := Label.new()
+	title.text = "Barrierefreiheit"
+	FillTheme.style_title(title, 18, FillTheme.TEAL_DEEP)
+	box.add_child(title)
+	var hint := Label.new()
+	hint.text = "Gilt sofort für alle Bildschirme."
+	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	FillTheme.style_label(hint, 13, FillTheme.MUTED, false)
+	box.add_child(hint)
+	_reduced_button = _add_toggle_row(box, "Bewegung reduzieren",
+		"Weniger Partikel, Wackeln und Blitze.", SaveManager.is_reduced_motion())
+	_reduced_button.pressed.connect(_on_reduced_motion_pressed)
+	_autoplay_button = _add_toggle_row(box, "Aufgaben vorlesen",
+		"Startet das Vorlesen automatisch.", SaveManager.is_tts_autoplay())
+	_autoplay_button.pressed.connect(_on_autoplay_pressed)
+
+
+func _add_toggle_row(parent: VBoxContainer, title_text: String, hint_text: String, enabled: bool) -> Button:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 12)
+	parent.add_child(row)
+	var text_box := VBoxContainer.new()
+	text_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	text_box.add_theme_constant_override("separation", 0)
+	row.add_child(text_box)
+	var title := Label.new()
+	title.text = title_text
+	FillTheme.style_title(title, 16, FillTheme.INK)
+	text_box.add_child(title)
+	var hint := Label.new()
+	hint.text = hint_text
+	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	FillTheme.style_label(hint, 13, FillTheme.MUTED, false)
+	text_box.add_child(hint)
+	var button := Button.new()
+	button.custom_minimum_size = Vector2(88, 50)
+	button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	button.focus_mode = Control.FOCUS_ALL
+	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	row.add_child(button)
+	_style_toggle(button, enabled)
+	return button
+
+
+func _style_toggle(button: Button, enabled: bool) -> void:
+	button.text = "An" if enabled else "Aus"
+	if enabled:
+		FillTheme.apply_button_skin(button, FillTheme.SUCCESS, FillTheme.WHITE, 20)
+	else:
+		FillTheme.apply_button_skin(button, Color("#E4E9EC"), FillTheme.INK, 20)
+	FillTheme.style_button_text(button, 18, FillTheme.WHITE if enabled else FillTheme.INK)
+
+
+func _on_reduced_motion_pressed() -> void:
+	var enabled := not SaveManager.is_reduced_motion()
+	SaveManager.set_reduced_motion(enabled)
+	_style_toggle(_reduced_button, enabled)
+	SFXManager.play_click()
+	_show_toast("Bewegung reduziert." if enabled else "Bewegung wieder eingeschaltet.")
+
+
+func _on_autoplay_pressed() -> void:
+	var enabled := not SaveManager.is_tts_autoplay()
+	SaveManager.set_tts_autoplay(enabled)
+	_style_toggle(_autoplay_button, enabled)
+	SFXManager.play_click()
+	_show_toast("Aufgaben werden automatisch vorgelesen." if enabled else "Automatisches Vorlesen aus.")
 
 
 func _build_about_button() -> void:

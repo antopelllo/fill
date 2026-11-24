@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# Führt alle automatisierten Prüfungen lokal oder in der CI aus.
+#
+# Aufruf:
+#   GODOT_BIN="$HOME/Schreibtisch/Godot_v4.7.2-stable_linux.x86_64" tools/run_checks.sh
+#
+# Der Spielstand wird in ein temporäres Verzeichnis umgeleitet, damit echte
+# Lernstände unangetastet bleiben.
+
+set -euo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT"
+
+GODOT_BIN="${GODOT_BIN:-godot}"
+CHECK_TMP="$(mktemp -d)"
+trap 'rm -rf "$CHECK_TMP"' EXIT
+
+if ! command -v "$GODOT_BIN" >/dev/null 2>&1 && [ ! -x "$GODOT_BIN" ]; then
+  echo "Godot-Binary nicht gefunden: $GODOT_BIN (GODOT_BIN setzen)" >&2
+  exit 69
+fi
+
+echo "[1/6] Inhalte"
+python3 tools/validate_lessons.py
+
+echo "[2/6] Marken"
+python3 tools/check_brands.py
+
+echo "[3/6] Import/Parse"
+timeout 180 "$GODOT_BIN" --headless --path . --editor --quit >/dev/null
+
+echo "[4/6] SaveManager"
+FILL_SAVE_DIR="$CHECK_TMP/save" timeout 180 "$GODOT_BIN" --headless --path . \
+  --script res://tools/check_save.gd
+
+echo "[5/6] Szenen"
+FILL_SAVE_DIR="$CHECK_TMP/scenes" timeout 180 "$GODOT_BIN" --headless --path . \
+  --script res://tools/check_scenes.gd
+
+echo "[6/6] Credits + Mathe"
+FILL_SAVE_DIR="$CHECK_TMP/credits" timeout 180 "$GODOT_BIN" --headless --path . \
+  --script res://tools/check_credits.gd
+timeout 300 "$GODOT_BIN" --headless --path . --script res://tools/check_math.gd
+
+echo "Alle Prüfungen bestanden."

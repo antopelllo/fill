@@ -26,6 +26,7 @@ var _subject: Dictionary = {}
 var _task: Dictionary = {}
 var _current_index := -1
 var _total := 10
+var _task_serial := 0
 var _input_locked := false
 var _selected_value := ""
 var _text_input: Node
@@ -322,6 +323,7 @@ func set_task(task: Dictionary, index: int, total: int) -> void:
 	_refresh_goal()
 	call_deferred("_sync_input_host_height")
 	get_tree().create_timer(0.12).timeout.connect(_sync_input_host_height)
+	_schedule_autoplay()
 
 
 func show_feedback(correct: bool) -> void:
@@ -3123,6 +3125,21 @@ func _math_hint(prompt: String) -> String:
 
 func _grade_label(grade: int) -> String:
 	return ["Vorschule", "Klasse 1", "Klasse 2", "Klasse 3", "Klasse 4"][clampi(grade, 0, 4)]
+
+
+func _schedule_autoplay() -> void:
+	_task_serial += 1
+	if not SaveManager.is_tts_autoplay() or not SaveManager.is_tts_enabled():
+		return
+	var serial := _task_serial
+	await get_tree().create_timer(0.8).timeout
+	if serial != _task_serial or _input_locked:
+		return
+	if not SaveManager.is_tts_autoplay() or not SaveManager.is_tts_enabled():
+		return
+	var text := _speech_text()
+	if not text.is_empty():
+		TTSManager.speak(text, _speech_language())
 
 
 func _on_speak_started(_text: String) -> void:

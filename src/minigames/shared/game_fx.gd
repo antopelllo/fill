@@ -8,6 +8,14 @@ extends RefCounted
 static var _cached_dot: Texture2D
 
 
+static func reduced_motion() -> bool:
+	var tree := Engine.get_main_loop() as SceneTree
+	if tree == null:
+		return false
+	var manager := tree.root.get_node_or_null("SaveManager")
+	return manager != null and bool(manager.is_reduced_motion())
+
+
 static func dot_texture() -> Texture2D:
 	if _cached_dot != null:
 		return _cached_dot
@@ -23,7 +31,7 @@ static func dot_texture() -> Texture2D:
 
 
 static func burst(parent: Node, at: Vector2, color: Color, amount: int = 12, speed: float = 240.0, size: float = 4.0) -> void:
-	if not is_instance_valid(parent):
+	if not is_instance_valid(parent) or reduced_motion():
 		return
 	var particles := CPUParticles2D.new()
 	particles.texture = dot_texture()
@@ -73,13 +81,14 @@ static func floating_text(parent: Node, at: Vector2, text: String, color: Color,
 	parent.add_child(label)
 	var tween := label.create_tween()
 	tween.set_parallel(true)
-	tween.tween_property(label, "position:y", label.position.y - 60.0, 0.65)
+	if not reduced_motion():
+		tween.tween_property(label, "position:y", label.position.y - 60.0, 0.65)
 	tween.tween_property(label, "modulate:a", 0.0, 0.65)
 	tween.chain().tween_callback(label.queue_free)
 
 
 static func flash(parent: Control, color: Color, duration: float = 0.3) -> void:
-	if not is_instance_valid(parent):
+	if not is_instance_valid(parent) or reduced_motion():
 		return
 	var rect := ColorRect.new()
 	rect.color = Color(color.r, color.g, color.b, 0.0)
@@ -94,7 +103,7 @@ static func flash(parent: Control, color: Color, duration: float = 0.3) -> void:
 
 
 static func pulse(node: Control, scale_to: Vector2 = Vector2(1.1, 1.1), duration: float = 0.12) -> void:
-	if not is_instance_valid(node):
+	if not is_instance_valid(node) or reduced_motion():
 		return
 	node.pivot_offset = node.size * 0.5
 	var tween := node.create_tween()
@@ -103,7 +112,7 @@ static func pulse(node: Control, scale_to: Vector2 = Vector2(1.1, 1.1), duration
 
 
 static func shake(node: CanvasItem, strength: float = 8.0, duration: float = 0.25) -> void:
-	if not is_instance_valid(node):
+	if not is_instance_valid(node) or reduced_motion():
 		return
 	var previous: Tween = null
 	if node.has_meta("fx_shake_tween"):
@@ -124,7 +133,7 @@ static func shake(node: CanvasItem, strength: float = 8.0, duration: float = 0.2
 
 
 static func shake_camera(camera: Camera2D, strength: float = 8.0, duration: float = 0.25) -> void:
-	if not is_instance_valid(camera):
+	if not is_instance_valid(camera) or reduced_motion():
 		return
 	var origin := camera.offset
 	var tween := camera.create_tween()

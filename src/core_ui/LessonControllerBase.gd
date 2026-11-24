@@ -49,6 +49,8 @@ func _start_session() -> void:
 	_session_active = false
 	_accepting = false
 	_grade = SaveManager.get_selected_grade()
+	if not SubjectRegistry.is_grade_supported(_subject_id, _grade):
+		_grade = SubjectRegistry.nearest_supported_grade(_subject_id, _grade)
 	shell.setup(_subject)
 	_tasks = _build_tasks(_grade)
 	if _tasks.is_empty():

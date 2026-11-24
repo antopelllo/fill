@@ -65,6 +65,7 @@ res://
 │       ├── code_k3.json                ✅ 5 Abschnitte: Sammeln, Debug, große Reise, Sammeln mit Schleifen, doppelte Fehlersuche
 │       └── code_k4.json                ✅ 5 Abschnitte: Debug, Sammeln, Meisterpfad, Labyrinth, Meister-Challenge
 │
+├── .github/workflows/ci.yml            ✅ CI: Inhalte + Godot-Tests
 ├── tools/
 │   ├── build_web.sh                    ✅ Web-Export + TTS-Asset-Kopie (prüft Export-Artefakte)
 │   ├── build_android_release.sh        ✅ signiertes AAB über GODOT_ANDROID_KEYSTORE_RELEASE_*
@@ -72,6 +73,9 @@ res://
 │   ├── install_android_template.sh     ✅ Gradle-Buildvorlage aus den Export-Templates
 │   ├── check_math.gd                   ✅ Math-Generator-Test (63 Abschnitte × 50 × 10 Aufgaben)
 │   ├── check_credits.gd                ✅ Credits-Screen, Lizenztexte, Elternbereich-Button
+│   ├── check_save.gd                   ✅ PIN-Hash/-Migration/-Sperre, Backup-Fallback
+│   ├── check_scenes.gd                 ✅ 22 Szenen instanziieren
+│   ├── run_checks.sh                   ✅ alle Prüfungen in einem Lauf
 │   └── validate_lessons.py             ✅ Lesson-/Code-Inhaltsprüfung (JSON, IDs, Pfade, BFS)
 │
 └── src/
@@ -180,7 +184,9 @@ bzw. `"safe"` (nur Safe Area).
 Pfade: `user://save_data.json`, `user://save_data.json.tmp`, `user://save_data.bak`.
 
 Schreiben: JSON → `.tmp` → Parse-Prüfung → altes Save nach `.bak` → `.tmp` per
-`rename` nach `save_data.json`. Bei Rename-Fehler direkter Schreib-Fallback.
+`rename` nach `save_data.json`. Bei Rename-Fehler wird **nicht** direkt über den
+alten Stand geschrieben: Das Backup wird zurückgeholt, `.tmp` bleibt für den
+nächsten Start liegen und `save_data()` liefert `false`.
 Laden: `save_data.json` → `.bak` → `.tmp` → Defaults. Geladene Daten werden
 rekursiv mit den Defaults gemerged (fehlende neue Felder werden ergänzt).
 
@@ -203,8 +209,14 @@ SaveManager.get_selected_grade() / set_selected_grade(0..4)
 SaveManager.get_section_index(subject_id, grade) -> int
 SaveManager.advance_section(subject_id, grade) -> int   # Erfolg; Runner wrappen
 SaveManager.is_pin_set() / set_pin(pin) / verify_pin(pin)
+SaveManager.register_pin_failure() -> int        # Sperrsekunden, 0 = keine Sperre
+SaveManager.get_pin_lock_remaining() -> int
+SaveManager.get_pin_attempts_left() -> int
+SaveManager.reset_pin_failures()
 SaveManager.is_minigames_enabled() / set_minigames_enabled(bool)
 SaveManager.is_tts_enabled() / set_tts_enabled(bool)
+SaveManager.is_tts_autoplay() / set_tts_autoplay(bool)
+SaveManager.is_reduced_motion() / set_reduced_motion(bool)
 SaveManager.get_sfx_volume() / set_sfx_volume(0..1)
 SaveManager.get_highscore(game_id) / submit_highscore(game_id, score)
 SaveManager.get_subject_stats(subject_id) / set_subject_stats(...)
@@ -335,7 +347,12 @@ SaveManager.get_music_volume()  # vorbereitet, noch ohne Musik-Player
     }
   },
   "parent_settings": {
-    "pin": "",
+    "pin_hash": "",
+    "pin_salt": "",
+    "pin_iterations": 50000,
+    "pin_version": 2,
+    "pin_failed_attempts": 0,
+    "pin_lock_until": 0,
     "pin_setup_completed": false,
     "minigames_enabled": true,
     "task_generator_enabled": false
@@ -362,6 +379,8 @@ SaveManager.get_music_volume()  # vorbereitet, noch ohne Musik-Player
   "weekly_stats": {},
   "settings": {
     "tts_enabled": true,
+    "tts_autoplay": false,
+    "reduced_motion": false,
     "neural_voice_enabled": false,
     "neural_voice_initialized": false,
     "sfx_volume": 1.0,
@@ -674,6 +693,9 @@ Regular/Bold. Touch-Ziele mindestens 60×60 px.
   10 Aufgaben (27.500 Aufgaben) auf Duplikate, Antworttypen und Grenzen.
   `tools/check_credits.gd` baut den Credits-Screen, liest alle Lizenzdateien
   und öffnet/schließt das Overlay über den Elternbereich-Button.
+  `tools/check_save.gd` prüft PIN-Hashing/Migration/Sperre und den
+  Backup-Fallback; `tools/check_scenes.gd` instanziiert alle Hauptszenen.
+  `tools/run_checks.sh` bündelt alles, die CI nutzt denselben Einstieg.
 - Szenen-/Pfadcheck über Godot-MCP (`get_project_info`, `run_project`).
 - Jeder Schritt wird erst abgeschlossen, wenn das Projekt fehlerfrei startet.
 - Export-Presets liegen in `export_presets.cfg`: **Web**, **Android APK**,

@@ -205,6 +205,24 @@ func is_grade_supported(subject_id: String, grade: int) -> bool:
 	return (grades as Array).has(clampi(grade, MIN_GRADE, MAX_GRADE))
 
 
+func nearest_supported_grade(subject_id: String, grade: int) -> int:
+	var subject := get_subject(subject_id)
+	if subject.is_empty():
+		return clampi(grade, MIN_GRADE, MAX_GRADE)
+	var grades_value: Variant = subject.get("grades", [])
+	if not (grades_value is Array) or (grades_value as Array).is_empty():
+		return clampi(grade, MIN_GRADE, MAX_GRADE)
+	var best := clampi(grade, MIN_GRADE, MAX_GRADE)
+	var best_distance := 99
+	for value in (grades_value as Array):
+		var candidate := clampi(int(value), MIN_GRADE, MAX_GRADE)
+		var distance := absi(candidate - grade)
+		if distance < best_distance:
+			best = candidate
+			best_distance = distance
+	return best
+
+
 func get_section_count(subject_id: String, grade: int) -> int:
 	return _sections_for(subject_id, grade).size()
 

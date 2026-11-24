@@ -150,10 +150,9 @@ FILL_NO_PIPER=1 GODOT_BIN=… tools/build_web.sh
 ## 7. Automatische Prüfungen
 
 ```bash
-python3 tools/validate_lessons.py
-python3 tools/check_brands.py
-godot --headless --path . --script res://tools/check_credits.gd
-godot --headless --path . --script res://tools/check_math.gd
+GODOT_BIN=/pfad/zu/godot tools/run_checks.sh
 ```
 
-Alle vier müssen mit Exit-Code 0 enden.
+Das umfasst Inhalte, Marken, Import, SaveManager (PIN-Hash, Sperre,
+Backup-Fallback), 22 Szenen, Credits und 31.500 Mathe-Aufgaben. Alle Schritte
+müssen mit Exit-Code 0 enden; dieselbe Prüfung läuft in der CI.

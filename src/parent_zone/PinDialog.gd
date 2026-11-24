@@ -14,6 +14,9 @@ signal reset_requested
 @onready var forgot_button: Button = $Center/Card/VBox/Footer/ForgotButton
 @onready var cancel_button: Button = $Center/Card/VBox/Footer/CancelButton
 
+var _lock_until: int = 0
+var _last_lock_second: int = -1
+
 
 func _ready() -> void:
 	theme = FillTheme.get_theme()
@@ -32,10 +35,35 @@ func _ready() -> void:
 	pin_pad.incomplete.connect(_on_pin_incomplete)
 	forgot_button.pressed.connect(_on_forgot_pressed)
 	cancel_button.pressed.connect(_on_cancel_pressed)
+	_refresh_lock_state()
+
+
+func _process(_delta: float) -> void:
+	if _lock_until <= 0:
+		return
+	var remaining := SaveManager.get_pin_lock_remaining()
+	if remaining <= 0:
+		_release_lock()
+		return
+	if remaining != _last_lock_second:
+		_last_lock_second = remaining
+		error_label.add_theme_color_override("font_color", FillTheme.ERROR)
+		error_label.text = "Zu viele Versuche. Bitte warte noch %d Sekunden." % remaining
+
+
+func _refresh_lock_state() -> void:
+	var remaining := SaveManager.get_pin_lock_remaining()
+	if remaining > 0:
+		_begin_lock(remaining)
 
 
 func _on_pin_submitted(pin: String) -> void:
+	if SaveManager.get_pin_lock_remaining() > 0:
+		_begin_lock(SaveManager.get_pin_lock_remaining())
+		pin_pad.clear()
+		return
 	if SaveManager.verify_pin(pin):
+		SaveManager.reset_pin_failures()
 		SFXManager.play_success()
 		error_label.add_theme_color_override("font_color", FillTheme.SUCCESS)
 		error_label.text = "PIN richtig."
@@ -44,10 +72,35 @@ func _on_pin_submitted(pin: String) -> void:
 		unlocked.emit()
 		return
 	SFXManager.play_error()
-	error_label.add_theme_color_override("font_color", FillTheme.ERROR)
-	error_label.text = "Das war leider nicht richtig. Versuch es noch einmal."
 	pin_pad.clear()
+	var locked_for := SaveManager.register_pin_failure()
+	if locked_for > 0:
+		_begin_lock(SaveManager.get_pin_lock_remaining())
+		return
+	var left := SaveManager.get_pin_attempts_left()
+	error_label.add_theme_color_override("font_color", FillTheme.ERROR)
+	if left == 1:
+		error_label.text = "Das war leider nicht richtig. Noch ein Versuch."
+	else:
+		error_label.text = "Das war leider nicht richtig. Noch %d Versuche." % left
 	_shake_card()
+
+
+func _begin_lock(seconds: int) -> void:
+	_lock_until = int(Time.get_unix_time_from_system()) + maxi(1, seconds)
+	_last_lock_second = -1
+	pin_pad.clear()
+	pin_pad.set_pad_enabled(false)
+	SFXManager.play_error()
+	_shake_card()
+
+
+func _release_lock() -> void:
+	_lock_until = 0
+	_last_lock_second = -1
+	pin_pad.set_pad_enabled(true)
+	error_label.add_theme_color_override("font_color", FillTheme.MUTED)
+	error_label.text = "Du kannst es jetzt erneut versuchen."
 
 
 func _on_pin_incomplete() -> void:
@@ -66,6 +119,8 @@ func _on_cancel_pressed() -> void:
 
 
 func _shake_card() -> void:
+	if SaveManager.is_reduced_motion():
+		return
 	card.pivot_offset = card.size * 0.5
 	var tween := create_tween()
 	tween.tween_property(card, "rotation_degrees", 1.6, 0.05)

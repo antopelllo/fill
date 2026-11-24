@@ -64,6 +64,13 @@ if [ "${FILL_NO_PIPER:-0}" != "1" ]; then
   fi
 fi
 
+if [ "$PIPER_INCLUDED" != 1 ]; then
+  # Ohne Piper-Paket darf die Brücke keine Stimmen/Modelle anfragen.
+  printf 'window.FILL_PIPER_ENABLED=false;\n' > build/web/tts-assets/fill_tts.js.tmp
+  cat build/web/tts-assets/fill_tts.js >> build/web/tts-assets/fill_tts.js.tmp
+  mv build/web/tts-assets/fill_tts.js.tmp build/web/tts-assets/fill_tts.js
+fi
+
 # Lizenztexte und Quellenangebot gehören in jede Auslieferung.
 if [ -d LICENSES ]; then
   mkdir -p build/web/LICENSES

@@ -17,6 +17,7 @@ func _run() -> void:
 	if packed == null:
 		_fail(["CreditsView.tscn konnte nicht geladen werden."])
 		return
+	var sm: Variant = root.get_node_or_null("/root/SaveManager")
 	var view := packed.instantiate()
 	if view == null:
 		_fail(["CreditsView konnte nicht instanziiert werden."])
@@ -71,6 +72,22 @@ func _run() -> void:
 			overlay = dashboard.get("_credits_overlay")
 			if overlay != null and is_instance_valid(overlay):
 				errors.append("Credits-Overlay schließt nicht.")
+		# Barrierefreiheit: beide Schalter vorhanden und speicherbar.
+		var reduced: Button = dashboard.get("_reduced_button")
+		var autoplay: Button = dashboard.get("_autoplay_button")
+		if reduced == null or autoplay == null:
+			errors.append("Barrierefreiheits-Schalter fehlen im Elternbereich.")
+		else:
+			dashboard.call("_on_reduced_motion_pressed")
+			if not sm.is_reduced_motion() or reduced.text != "An":
+				errors.append("Bewegung-reduzieren-Schalter speichert nicht.")
+			dashboard.call("_on_reduced_motion_pressed")
+			if sm.is_reduced_motion():
+				errors.append("Bewegung-reduzieren lässt sich nicht zurücksetzen.")
+			dashboard.call("_on_autoplay_pressed")
+			if not sm.is_tts_autoplay() or autoplay.text != "An":
+				errors.append("Vorlese-Schalter speichert nicht.")
+			dashboard.call("_on_autoplay_pressed")
 		dashboard.queue_free()
 
 	view.queue_free()

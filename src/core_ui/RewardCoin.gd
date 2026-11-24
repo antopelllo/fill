@@ -12,6 +12,15 @@ func _ready() -> void:
 
 
 func play(from_global: Vector2, to_global: Vector2) -> void:
+	if SaveManager.is_reduced_motion():
+		global_position = to_global - size * 0.5
+		modulate.a = 1.0
+		SFXManager.play_coin()
+		var hold := create_tween()
+		hold.tween_interval(0.35)
+		hold.tween_property(self, "modulate:a", 0.0, 0.2)
+		hold.tween_callback(_finish)
+		return
 	global_position = from_global - size * 0.5
 	modulate.a = 1.0
 	scale = Vector2(0.4, 0.4)

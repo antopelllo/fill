@@ -185,6 +185,8 @@ func _start_section() -> void:
 	_running = false
 	_input_locked = false
 	_grade = SaveManager.get_selected_grade()
+	if not SubjectRegistry.is_grade_supported(SUBJECT_ID, _grade):
+		_grade = SubjectRegistry.nearest_supported_grade(SUBJECT_ID, _grade)
 	var section_count := CodeLessonLoader.get_section_count(_grade)
 	var preferred_section := SaveManager.get_section_index(SUBJECT_ID, _grade)
 	if section_count > 0:

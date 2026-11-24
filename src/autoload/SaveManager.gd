@@ -10,6 +10,12 @@ const BAK_PATH := "user://save_data.bak"
 const SAVE_VERSION := 1
 const DAILY_GOAL_TASKS := 3
 const PROFILE_AVATARS := ["girl", "boy", "neutral"]
+const PIN_HASH_VERSION := 2
+const PIN_ITERATIONS := 50000
+const PIN_SALT_BYTES := 16
+const PIN_MAX_ATTEMPTS := 5
+const PIN_LOCK_START_SECONDS := 30
+const PIN_LOCK_MAX_SECONDS := 300
 
 const SUBJECT_STATS_DEFAULTS := {
 	"sections_completed": 0,
@@ -22,9 +28,13 @@ const SUBJECT_STATS_DEFAULTS := {
 
 var _data: Dictionary = {}
 var _save_timer: Timer
+var _save_path := SAVE_PATH
+var _tmp_path := TMP_PATH
+var _bak_path := BAK_PATH
 
 
 func _ready() -> void:
+	_apply_test_paths()
 	_save_timer = Timer.new()
 	_save_timer.name = "SaveDebounce"
 	_save_timer.one_shot = true
@@ -32,6 +42,18 @@ func _ready() -> void:
 	_save_timer.timeout.connect(save_data)
 	add_child(_save_timer)
 	load_data()
+
+
+func _apply_test_paths() -> void:
+	# Test-Seam: Tools/check_save.gd setzt FILL_SAVE_DIR auf ein temporäres
+	# Verzeichnis, damit Tests den echten Spielstand nicht anfassen.
+	var test_dir := OS.get_environment("FILL_SAVE_DIR")
+	if test_dir.is_empty():
+		return
+	DirAccess.make_dir_recursive_absolute(test_dir)
+	_save_path = test_dir.path_join("save_data.json")
+	_tmp_path = test_dir.path_join("save_data.json.tmp")
+	_bak_path = test_dir.path_join("save_data.bak")
 
 
 func _notification(what: int) -> void:
@@ -43,21 +65,21 @@ func _notification(what: int) -> void:
 func load_data() -> void:
 	var loaded: Variant = null
 	var source := ""
-	loaded = _read_json(SAVE_PATH)
+	loaded = _read_json(_save_path)
 	if loaded is Dictionary:
-		source = SAVE_PATH
+		source = _save_path
 	if not (loaded is Dictionary):
-		loaded = _read_json(BAK_PATH)
+		loaded = _read_json(_bak_path)
 		if loaded is Dictionary:
-			source = BAK_PATH
+			source = _bak_path
 	if not (loaded is Dictionary):
-		loaded = _read_json(TMP_PATH)
+		loaded = _read_json(_tmp_path)
 		if loaded is Dictionary:
-			source = TMP_PATH
+			source = _tmp_path
 	if loaded is Dictionary:
 		_data = _merge_dicts(loaded as Dictionary, _build_defaults())
 		var migrated := _migrate_data()
-		if source != SAVE_PATH or migrated:
+		if source != _save_path or migrated:
 			save_data()
 	else:
 		_data = _build_defaults()
@@ -74,6 +96,22 @@ func _migrate_data() -> bool:
 		scores.erase("flappy_fill")
 		_data["highscores"] = scores
 		changed = true
+	# Alte Spielstände speicherten die PIN im Klartext. Beim Laden einmalig
+	# durch Salt + PBKDF2-Hash ersetzen.
+	var parent: Dictionary = get_section("parent_settings")
+	var legacy_pin := str(parent.get("pin", "")).strip_edges()
+	if not legacy_pin.is_empty():
+		parent.erase("pin")
+		parent.merge(_make_pin_record(legacy_pin), true)
+		parent["pin_setup_completed"] = true
+		parent["pin_failed_attempts"] = 0
+		parent["pin_lock_until"] = 0
+		_data["parent_settings"] = parent
+		changed = true
+	elif parent.has("pin"):
+		parent.erase("pin")
+		_data["parent_settings"] = parent
+		changed = true
 	return changed
 
 
@@ -82,36 +120,35 @@ func save_data() -> bool:
 		return false
 	if _save_timer != null:
 		_save_timer.stop()
-	var file := FileAccess.open(TMP_PATH, FileAccess.WRITE)
+	var file := FileAccess.open(_tmp_path, FileAccess.WRITE)
 	if file == null:
-		push_error("SaveManager: Kann %s nicht schreiben." % TMP_PATH)
+		push_error("SaveManager: Kann %s nicht schreiben." % _tmp_path)
 		return false
 	file.store_string(JSON.stringify(_data, "\t", false))
 	file.flush()
 	file.close()
-	var verify: Variant = _read_json(TMP_PATH)
+	var verify: Variant = _read_json(_tmp_path)
 	if not (verify is Dictionary):
 		push_error("SaveManager: Temporäre Speicherdatei ist ungültig.")
 		return false
-	if FileAccess.file_exists(SAVE_PATH):
-		if FileAccess.file_exists(BAK_PATH):
-			DirAccess.remove_absolute(BAK_PATH)
-		var backup_error := DirAccess.copy_absolute(SAVE_PATH, BAK_PATH)
+	if FileAccess.file_exists(_save_path):
+		if FileAccess.file_exists(_bak_path):
+			DirAccess.remove_absolute(_bak_path)
+		var backup_error := DirAccess.copy_absolute(_save_path, _bak_path)
 		if backup_error != OK:
 			push_warning("SaveManager: Backup fehlgeschlagen (%s)." % error_string(backup_error))
-		if FileAccess.file_exists(SAVE_PATH):
-			DirAccess.remove_absolute(SAVE_PATH)
-	var rename_error := DirAccess.rename_absolute(TMP_PATH, SAVE_PATH)
+		if FileAccess.file_exists(_save_path):
+			DirAccess.remove_absolute(_save_path)
+	var rename_error := DirAccess.rename_absolute(_tmp_path, _save_path)
 	if rename_error != OK:
-		var fallback := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
-		if fallback == null:
-			push_error("SaveManager: Speichern fehlgeschlagen (%s)." % error_string(rename_error))
-			return false
-		fallback.store_string(JSON.stringify(_data, "\t", false))
-		fallback.flush()
-		fallback.close()
-		if FileAccess.file_exists(TMP_PATH):
-			DirAccess.remove_absolute(TMP_PATH)
+		push_error("SaveManager: Atomares Umbenennen fehlgeschlagen (%s)." % error_string(rename_error))
+		# Nie direkt über den alten Spielstand schreiben: Backup zurückholen und
+		# die geprüfte .tmp-Datei für den nächsten Start liegen lassen.
+		if FileAccess.file_exists(_bak_path) and not FileAccess.file_exists(_save_path):
+			var restore_error := DirAccess.copy_absolute(_bak_path, _save_path)
+			if restore_error != OK:
+				push_error("SaveManager: Backup-Wiederherstellung fehlgeschlagen (%s)." % error_string(restore_error))
+		return false
 	data_saved.emit()
 	return true
 
@@ -312,15 +349,21 @@ func is_pin_set() -> bool:
 	var parent: Dictionary = get_section("parent_settings")
 	if not bool(parent.get("pin_setup_completed", false)):
 		return false
-	return not str(parent.get("pin", "")).is_empty()
+	return not str(parent.get("pin_hash", "")).is_empty() or not str(parent.get("pin", "")).is_empty()
 
 
 func set_pin(pin: String) -> bool:
 	var cleaned := pin.strip_edges()
 	if cleaned.length() != 4 or not cleaned.is_valid_int():
 		return false
-	set_section_value("parent_settings", "pin", cleaned)
-	set_section_value("parent_settings", "pin_setup_completed", true, true)
+	var parent: Dictionary = get_section("parent_settings")
+	parent.erase("pin")
+	parent.merge(_make_pin_record(cleaned), true)
+	parent["pin_setup_completed"] = true
+	parent["pin_failed_attempts"] = 0
+	parent["pin_lock_until"] = 0
+	_data["parent_settings"] = parent
+	save_data()
 	return true
 
 
@@ -328,7 +371,115 @@ func verify_pin(pin: String) -> bool:
 	var parent: Dictionary = get_section("parent_settings")
 	if not bool(parent.get("pin_setup_completed", false)):
 		return true
-	return str(parent.get("pin", "")) == pin.strip_edges()
+	var legacy := str(parent.get("pin", "")).strip_edges()
+	if not legacy.is_empty():
+		# Fallback, falls die Migration beim Laden nicht lief.
+		if constant_time_compare_str(legacy, pin.strip_edges()):
+			set_pin(pin)
+			return true
+		return false
+	if _pin_lock_remaining(parent) > 0:
+		return false
+	var salt := Marshalls.base64_to_raw(str(parent.get("pin_salt", "")))
+	var expected := Marshalls.base64_to_raw(str(parent.get("pin_hash", "")))
+	if salt.is_empty() or expected.is_empty():
+		return false
+	var iterations := maxi(1, int(parent.get("pin_iterations", PIN_ITERATIONS)))
+	var actual := _pbkdf2_sha256(pin.strip_edges(), salt, iterations)
+	return constant_time_compare_bytes(expected, actual)
+
+
+func reset_pin_failures() -> void:
+	var parent: Dictionary = get_section("parent_settings")
+	if int(parent.get("pin_failed_attempts", 0)) == 0 and int(parent.get("pin_lock_until", 0)) == 0:
+		return
+	parent["pin_failed_attempts"] = 0
+	parent["pin_lock_until"] = 0
+	_data["parent_settings"] = parent
+	request_save()
+
+
+func register_pin_failure() -> int:
+	var parent: Dictionary = get_section("parent_settings")
+	_expire_pin_lock(parent)
+	var attempts := int(parent.get("pin_failed_attempts", 0)) + 1
+	parent["pin_failed_attempts"] = attempts
+	var lock_seconds := 0
+	if attempts >= PIN_MAX_ATTEMPTS:
+		var stage := attempts - PIN_MAX_ATTEMPTS + 1
+		lock_seconds = mini(PIN_LOCK_START_SECONDS * int(pow(2.0, stage - 1)), PIN_LOCK_MAX_SECONDS)
+		parent["pin_lock_until"] = int(Time.get_unix_time_from_system()) + lock_seconds
+	_data["parent_settings"] = parent
+	save_data()
+	return lock_seconds
+
+
+func get_pin_lock_remaining() -> int:
+	return _pin_lock_remaining(get_section("parent_settings"))
+
+
+func get_pin_attempts_left() -> int:
+	var parent: Dictionary = get_section("parent_settings")
+	_expire_pin_lock(parent)
+	return maxi(0, PIN_MAX_ATTEMPTS - int(parent.get("pin_failed_attempts", 0)))
+
+
+func _pin_lock_remaining(parent: Dictionary) -> int:
+	var lock_until := int(parent.get("pin_lock_until", 0))
+	if lock_until <= 0:
+		return 0
+	var now := int(Time.get_unix_time_from_system())
+	return maxi(0, lock_until - now)
+
+
+func _expire_pin_lock(parent: Dictionary) -> void:
+	if int(parent.get("pin_lock_until", 0)) <= 0:
+		return
+	var now := int(Time.get_unix_time_from_system())
+	if now < int(parent.get("pin_lock_until", 0)):
+		return
+	parent["pin_lock_until"] = 0
+	parent["pin_failed_attempts"] = 0
+	_data["parent_settings"] = parent
+	request_save()
+
+
+func _make_pin_record(pin: String) -> Dictionary:
+	var salt := Crypto.new().generate_random_bytes(PIN_SALT_BYTES)
+	var digest := _pbkdf2_sha256(pin, salt, PIN_ITERATIONS)
+	return {
+		"pin_salt": Marshalls.raw_to_base64(salt),
+		"pin_hash": Marshalls.raw_to_base64(digest),
+		"pin_iterations": PIN_ITERATIONS,
+		"pin_version": PIN_HASH_VERSION
+	}
+
+
+func _pbkdf2_sha256(password: String, salt: PackedByteArray, iterations: int) -> PackedByteArray:
+	var crypto := Crypto.new()
+	var key := password.to_utf8_buffer()
+	var block_salt := salt.duplicate()
+	block_salt.append_array(PackedByteArray([0, 0, 0, 1]))
+	var u := crypto.hmac_digest(HashingContext.HASH_SHA256, key, block_salt)
+	var result := u.duplicate()
+	for i in range(1, iterations):
+		u = crypto.hmac_digest(HashingContext.HASH_SHA256, key, u)
+		for j in result.size():
+			result[j] = result[j] ^ u[j]
+	return result
+
+
+func constant_time_compare_bytes(a: PackedByteArray, b: PackedByteArray) -> bool:
+	if a.size() != b.size():
+		return false
+	var diff := 0
+	for i in a.size():
+		diff |= int(a[i]) ^ int(b[i])
+	return diff == 0
+
+
+func constant_time_compare_str(a: String, b: String) -> bool:
+	return constant_time_compare_bytes(a.to_utf8_buffer(), b.to_utf8_buffer())
 
 
 func is_minigames_enabled() -> bool:
@@ -356,6 +507,24 @@ func is_tts_enabled() -> bool:
 
 func set_tts_enabled(enabled: bool) -> void:
 	set_section_value("settings", "tts_enabled", enabled, true)
+
+
+func is_tts_autoplay() -> bool:
+	var settings: Dictionary = get_section("settings")
+	return bool(settings.get("tts_autoplay", false))
+
+
+func set_tts_autoplay(enabled: bool) -> void:
+	set_section_value("settings", "tts_autoplay", enabled, true)
+
+
+func is_reduced_motion() -> bool:
+	var settings: Dictionary = get_section("settings")
+	return bool(settings.get("reduced_motion", false))
+
+
+func set_reduced_motion(enabled: bool) -> void:
+	set_section_value("settings", "reduced_motion", enabled, true)
 
 
 func is_neural_voice_enabled() -> bool:
@@ -466,6 +635,12 @@ func _build_defaults() -> Dictionary:
 		"section_progress": {},
 		"parent_settings": {
 			"pin": "",
+			"pin_hash": "",
+			"pin_salt": "",
+			"pin_iterations": PIN_ITERATIONS,
+			"pin_version": PIN_HASH_VERSION,
+			"pin_failed_attempts": 0,
+			"pin_lock_until": 0,
 			"pin_setup_completed": false,
 			"minigames_enabled": true,
 			"task_generator_enabled": false
@@ -479,6 +654,8 @@ func _build_defaults() -> Dictionary:
 		"weekly_stats": {"week": 0, "questions": 0, "correct": 0, "sections": 0, "time_seconds": 0},
 		"settings": {
 			"tts_enabled": true,
+			"tts_autoplay": false,
+			"reduced_motion": false,
 			"neural_voice_enabled": false,
 			"neural_voice_initialized": false,
 			"sfx_volume": 1.0,

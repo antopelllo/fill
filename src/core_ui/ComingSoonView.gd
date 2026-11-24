@@ -40,6 +40,8 @@ func _apply_content() -> void:
 
 
 func _start_bob() -> void:
+	if SaveManager.is_reduced_motion():
+		return
 	await get_tree().process_frame
 	sign_texture.pivot_offset = sign_texture.size * 0.5
 	_bob_tween = create_tween().set_loops()

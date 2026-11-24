@@ -57,6 +57,17 @@ Die komplette MVP-App ist umgesetzt:
 
 ## Letzte Änderungen
 
+- P1 Sicherheit: Eltern-PIN als PBKDF2-HMAC-SHA256 (50.000 Runden) mit Salt;
+  Migration alter Klartext-PINs; Fehlversuch-Sperre (5 Versuche, 30 s bis
+  5 min); Fallback beim atomaren Speichern überschreibt nie den alten Stand,
+  sondern stellt das Backup wieder her und lässt `.tmp` für den nächsten Start.
+- P1 Tests/CI: `tools/check_save.gd` (PIN, Migration, Sperre, Backup),
+  `tools/check_scenes.gd` (22 Szenen), `tools/run_checks.sh` und
+  `.github/workflows/ci.yml`. Alle Läufe grün.
+- P1 Barrierefreiheit: „Bewegung reduzieren“ (GameFx, RewardCoin, PIN-Shake,
+  ComingSoon) und „Aufgaben vorlesen“ (autoplay, Standard aus) im Elternbereich.
+- Bugfix: Englisch/Code klemmen die Klassenstufe jetzt auf den unterstützten
+  Bereich (keine `english_k0.json`-Warnung mehr in der Vorschule).
 - Lizenz-/Credits-Bildschirm: `src/core_ui/CreditsView.tscn/.gd`, erreichbar
   über Elternbereich → „Über Fill & Lizenzen“. Zwei Reiter (Über Fill /
   Lizenztexte), Versionsnummer aus `application/config/version` (1.0.0),
@@ -385,11 +396,10 @@ ANDROID_HOME=/home/anto/Android/Sdk JAVA_HOME=/home/anto/android-studio/jbr \
 6. **Weitere Inhalte:** `CONTENT_PLAN.md` ist auf dem erreichten Stand;
    `CONTENT_TASKS.txt` hat alle Pflicht-WPs erledigt. Optional und bewusst offen:
    WP25 (predict/Vorschule) und WP27 (Lernpfad-Ansicht/Sticker/Eltern-Details).
-7. **Automatisierte Tests:** `tools/validate_lessons.py` meldet 0 Fehler und
-   0 Warnungen; `tools/check_math.gd` prüft 27.500 Math-Aufgaben;
-   `tools/check_credits.gd` prüft Credits-Screen, Lizenztexte und den
-   Elternbereich-Button; die drei Mini-Games und CodeRunner-Abschnitte wurden
-   headless getestet. Visuelle Abnahme bleibt ad hoc.
+7. **Automatisierte Tests:** `tools/run_checks.sh` bündelt Validator (0/0),
+   Marken-Check, Import, `check_save.gd`, `check_scenes.gd` (22 Szenen),
+   `check_credits.gd` und `check_math.gd` (31.500 Aufgaben). CI:
+   `.github/workflows/ci.yml`. Visuelle Abnahme bleibt ad hoc.
 
 ## Token-Regel für die nächste Sitzung
 
