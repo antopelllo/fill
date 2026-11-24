@@ -135,6 +135,12 @@ Für das Repo die Datei als `data/content_packs/<pack_id>.json` ablegen; der
 Release-Workflow erkennt fertige Pakete am `"format": "fill.contentpack"`.
 Für saubere IDs/Titel und mehrere Abschnitte den CLI-Weg (Variante A) nutzen.
 
+**Nach dem Import bearbeiten:** Elternbereich → Zusatzinhalte → „Bearbeiten“.
+Dort lassen sich Aufgaben der installierten Pakete ändern, löschen und neue
+hinzufügen. Gespeichert wird nur lokal (`pack.json`, Backup `pack.json.bak`);
+die Paketversion bleibt gleich. Ein späterer Import einer neueren Release-
+Version ersetzt die lokalen Änderungen.
+
 
 ### Koexistenz mit App-Releases
 
@@ -309,7 +315,7 @@ GODOT_BIN=/pfad/zu/godot tools/run_checks.sh
 
 - `tools/check_content_packs.gd`: gültiges/ungültiges Paket, Installation,
   Ersetzen, Override, Loader-Einbindung, Entfernen.
-- `tools/check_scenes.gd`: 23 Szenen inkl. `ContentPacksView`.
+- `tools/check_scenes.gd`: 25 Szenen inkl. `ContentPacksView` und `PackEditorView`.
 - `tools/check_save.gd`, `check_credits.gd`, `check_math.gd`.
 
 Die CI (`.github/workflows/ci.yml`) führt denselben Lauf aus.

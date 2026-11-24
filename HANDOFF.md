@@ -60,6 +60,9 @@ Die komplette MVP-App ist umgesetzt:
 
 ## Letzte Änderungen
 
+- Paket-Editor im Elternbereich: importierte Content-Pakete unter
+  Zusatzinhalte → Bearbeiten öffnen, Aufgaben ändern/ergänzen/löschen,
+  lokal speichern (`PackEditorView`, `ContentPacks.get_pack`).
 - Fill Content Creator: eigenständiges Browser-Tool (`creator/index.html`)
   mit Formular, Live-Vorschau und `.fillpack`-Export; keine Installation,
   kein Netzwerk. Anleitung: `creator/README.md`.
@@ -84,7 +87,7 @@ Die komplette MVP-App ist umgesetzt:
   5 min); Fallback beim atomaren Speichern überschreibt nie den alten Stand,
   sondern stellt das Backup wieder her und lässt `.tmp` für den nächsten Start.
 - P1 Tests/CI: `tools/check_save.gd` (PIN, Migration, Sperre, Backup),
-  `tools/check_scenes.gd` (22 Szenen), `tools/run_checks.sh` und
+  `tools/check_scenes.gd` (25 Szenen), `tools/run_checks.sh` und
   `.github/workflows/ci.yml`. Alle Läufe grün.
 - P1 Barrierefreiheit: „Bewegung reduzieren“ (GameFx, RewardCoin, PIN-Shake,
   ComingSoon), „Aufgaben vorlesen“ (autoplay, Standard aus) und
@@ -423,7 +426,7 @@ ANDROID_HOME=/home/anto/Android/Sdk JAVA_HOME=/home/anto/android-studio/jbr \
    `CONTENT_TASKS.txt` hat alle Pflicht-WPs erledigt. Optional und bewusst offen:
    WP25 (predict/Vorschule) und WP27 (Lernpfad-Ansicht/Sticker/Eltern-Details).
 7. **Automatisierte Tests:** `tools/run_checks.sh` bündelt Validator (0/0),
-   Marken-Check, Import, `check_save.gd`, `check_scenes.gd` (22 Szenen),
+   Marken-Check, Import, `check_save.gd`, `check_scenes.gd` (25 Szenen),
    `check_credits.gd` und `check_math.gd` (31.500 Aufgaben). CI:
    `.github/workflows/ci.yml`. Visuelle Abnahme bleibt ad hoc.
 

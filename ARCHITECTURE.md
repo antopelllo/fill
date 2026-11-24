@@ -80,7 +80,7 @@ res://
 │   ├── build_content_pack.py           ✅ Content-Paket bauen/prüfen
 │   ├── release_content_pack.sh          ✅ Content-Release bauen/taggen
 │   ├── bump_app_version.sh              ✅ App-Version + Android-versionCode
-│   ├── check_scenes.gd                 ✅ 23 Szenen instanziieren
+│   ├── check_scenes.gd                 ✅ 25 Szenen instanziieren
 │   ├── run_checks.sh                   ✅ alle Prüfungen in einem Lauf
 │   └── validate_lessons.py             ✅ Lesson-/Code-Inhaltsprüfung (JSON, IDs, Pfade, BFS)
 │
@@ -121,7 +121,8 @@ res://
     │   ├── PinSetup.tscn / .gd          ✅ 4-stellige PIN beim ersten Elternzugang/Reset
     │   ├── AdultMathReset.tscn / .gd    ✅ 17 × 4 als Erwachsenen-Hürde
     │   ├── ParentDashboard.tscn / .gd   ✅ Übersicht, Toggle, Reset, Fächer-Tabs
-    │   ├── ContentPacksView.tscn / .gd ✅ Zusatzinhalte importieren/entfernen
+    │   ├── ContentPacksView.tscn / .gd ✅ Zusatzinhalte importieren/entfernen/bearbeiten
+    │   ├── PackEditorView.tscn / .gd   ✅ Aufgaben eines Pakets lokal bearbeiten
     │   ├── TaskGenerator.tscn / .gd     ✅ Aufgaben-Generator (Sammlungen, Aufgabeneditor,
     │   │                                   Export als Content-Paket,
     │   │                                   alle Lesson-Typen, JSON-Export)
@@ -246,6 +247,7 @@ ContentPacks.validate_payload(payload) -> Dictionary
 ContentPacks.get_sections(subject_id, grade) -> Array[Dictionary]
 ContentPacks.merge_sections(base_sections, subject_id, grade) -> Array[Dictionary]
 ContentPacks.get_installed_packs() -> Array[Dictionary]
+ContentPacks.get_pack(pack_id) -> Dictionary
 ContentPacks.build_pack_from_section(subject, grade, section, title, author) -> Dictionary
 ContentPacks.save_pack_to(payload, path) -> Dictionary
 ContentPacks.remove_pack(pack_id) -> bool
@@ -256,7 +258,10 @@ Format `fill.contentpack`, Version 1; Ablage `user://content_packs/<pack_id>/pac
 mit `pack.json.bak` beim Ersetzen. Gleiche Abschnitts-ID ersetzt den
 Basisabschnitt, neue IDs werden angehängt. `LessonLoader`, `CodeLessonLoader`,
 `SubjectRegistry` (Mathe) und `ReviewManager` binden die Abschnitte ein;
-`ContentPacks.changed` leert die Caches. Format/Runbook: `CONTENT_UPDATES.md`.
+`ContentPacks.changed` leert die Caches. Importierte Pakete können über
+`PackEditorView` lokal geändert werden (Aufgaben ergänzen/ändern/löschen);
+gespeichert wird über `install_from_text` mit `pack.json.bak`.
+Format/Runbook: `CONTENT_UPDATES.md`.
 
 ### CoinManager
 

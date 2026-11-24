@@ -201,6 +201,16 @@ func save_pack_to(payload: Dictionary, path: String) -> Dictionary:
 	}
 
 
+func get_pack(pack_id: String) -> Dictionary:
+	var safe_id := pack_id.strip_edges()
+	for pack in _packs:
+		if str(pack.get("id", "")) == safe_id:
+			var payload: Variant = pack.get("payload", {})
+			if payload is Dictionary:
+				return (payload as Dictionary).duplicate(true)
+	return {}
+
+
 func install_from_path(path: String) -> Dictionary:
 	if not FileAccess.file_exists(path):
 		return _fail("Die Datei wurde nicht gefunden.")
@@ -356,6 +366,7 @@ func _load_packs() -> void:
 			"author": str(payload.get("author", "")),
 			"language": str(payload.get("language", "de")),
 			"path": path,
+			"payload": payload.duplicate(true),
 			"sections": sections
 		})
 	_packs.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:

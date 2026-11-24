@@ -38,6 +38,8 @@ Die heruntergeladene Datei heißt z. B.
 `mein-aufgabenpaket-20261124-1.0.0.fillpack.json`.
 
 **Direkt importieren:** Elternbereich → Inhalte → „Paket importieren …“.
+Danach kann das Paket dort über **„Bearbeiten“** geändert werden (lokal,
+ohne erneuten Creator-Export).
 
 **Für alle über GitHub:**
 

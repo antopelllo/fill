@@ -138,6 +138,55 @@ func _run() -> void:
 				errors.append("Exportierter Abschnitt erscheint nicht.")
 			cp.remove_pack(pack_id)
 
+	# Paket-Editor im Elternbereich: Aufgabe bearbeiten und neue hinzufügen.
+	var editor_pack := _make_pack("1.2", "Editor-Test")
+	var install_editor: Dictionary = cp.install_from_text(JSON.stringify(editor_pack))
+	if not bool(install_editor.get("ok", false)):
+		errors.append("Editor-Testpaket ließ sich nicht installieren.")
+	else:
+		var editor_scene := load("res://src/parent_zone/PackEditorView.tscn") as PackedScene
+		if editor_scene == null:
+			errors.append("PackEditorView.tscn lädt nicht.")
+		else:
+			var editor := editor_scene.instantiate()
+			root.add_child(editor)
+			await process_frame
+			editor.call("setup", cp.get_pack("test_pack"))
+			await process_frame
+			editor.call("_load_task", 0)
+			var prompt_edit: TextEdit = editor.get("_prompt_edit")
+			prompt_edit.text = "Bearbeitete Frage?"
+			var rows: Array = editor.get("_choice_rows")
+			if rows.size() >= 2:
+				(rows[0].get("label") as LineEdit).text = "Neu A"
+				(rows[1].get("label") as LineEdit).text = "Neu B"
+			editor.call("_apply_task")
+			editor.call("_new_task")
+			var prompt_new: TextEdit = editor.get("_prompt_edit")
+			prompt_new.text = "Zusatzfrage?"
+			var rows_new: Array = editor.get("_choice_rows")
+			if rows_new.size() >= 2:
+				(rows_new[0].get("label") as LineEdit).text = "Ja"
+				(rows_new[1].get("label") as LineEdit).text = "Nein"
+			editor.call("_apply_task")
+			editor.call("_save_pack")
+			await process_frame
+			var edited: Dictionary = cp.get_pack("test_pack")
+			var edit_sections: Array = edited.get("sections", [])
+			var edited_tasks: Array = []
+			if not edit_sections.is_empty():
+				edited_tasks = ((edit_sections[0] as Dictionary).get("section", {}) as Dictionary).get("tasks", [])
+			if edited_tasks.size() != 3:
+				errors.append("Editor speichert nicht alle Aufgaben (%d)." % edited_tasks.size())
+			elif str((edited_tasks[0] as Dictionary).get("prompt", "")) != "Bearbeitete Frage?":
+				errors.append("Editor speichert die bearbeitete Frage nicht.")
+			elif str((edited_tasks[2] as Dictionary).get("prompt", "")) != "Zusatzfrage?":
+				errors.append("Editor speichert die neue Frage nicht.")
+			editor.queue_free()
+			await process_frame
+			cp.remove_pack("test_pack")
+			await create_timer(0.4).timeout
+
 	if errors.is_empty():
 		print("check_content_packs: OK (Basisabschnitte %d)" % base_count)
 		quit(0)

@@ -23,6 +23,7 @@ const SCENES := [
 	"res://src/parent_zone/PinSetup.tscn",
 	"res://src/parent_zone/ContentPacksView.tscn",
 	"res://src/parent_zone/TaskGenerator.tscn",
+	"res://src/parent_zone/PackEditorView.tscn",
 	"res://src/subjects/fill_math/MathRunner.tscn",
 	"res://src/subjects/fill_deutsch/DeutschRunner.tscn",
 	"res://src/subjects/fill_english/EnglishRunner.tscn",

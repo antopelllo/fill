@@ -3,6 +3,8 @@ extends Control
 
 signal closed
 
+const PACK_EDITOR_SCENE := preload("res://src/parent_zone/PackEditorView.tscn")
+
 var _list: VBoxContainer
 var _status: Label
 var _file_dialog: FileDialog
@@ -10,6 +12,7 @@ var _web_input: JavaScriptObject
 var _web_onchange: JavaScriptObject
 var _web_onload: JavaScriptObject
 var _web_reader: JavaScriptObject
+var _editor_overlay: Control
 
 
 func _ready() -> void:
@@ -230,6 +233,17 @@ func _make_pack_row(pack: Dictionary) -> Control:
 	details.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	text_box.add_child(details)
 
+	var edit := Button.new()
+	edit.text = "Bearbeiten"
+	edit.custom_minimum_size = Vector2(120, 44)
+	edit.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	edit.focus_mode = Control.FOCUS_ALL
+	edit.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	FillTheme.apply_button_skin(edit, FillTheme.TEAL_STRONG, FillTheme.WHITE, 18)
+	FillTheme.style_button_text(edit, 14, FillTheme.WHITE)
+	edit.pressed.connect(func() -> void: _edit_pack(str(pack.get("id", ""))))
+	row.add_child(edit)
+
 	var remove := Button.new()
 	remove.text = "Entfernen"
 	remove.custom_minimum_size = Vector2(130, 44)
@@ -241,6 +255,38 @@ func _make_pack_row(pack: Dictionary) -> Control:
 	remove.pressed.connect(func() -> void: _remove_pack(str(pack.get("id", ""))))
 	row.add_child(remove)
 	return panel
+
+
+func _edit_pack(pack_id: String) -> void:
+	if is_instance_valid(_editor_overlay):
+		return
+	var payload := ContentPacks.get_pack(pack_id)
+	if payload.is_empty():
+		_status.text = "Das Paket konnte nicht geladen werden."
+		_status.add_theme_color_override("font_color", FillTheme.ERROR)
+		return
+	var editor := PACK_EDITOR_SCENE.instantiate() as PackEditorView
+	if editor == null:
+		return
+	add_child(editor)
+	editor.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	editor.z_index = 160
+	editor.closed.connect(_close_editor)
+	editor.saved.connect(_on_editor_saved)
+	_editor_overlay = editor
+	editor.setup(payload)
+
+
+func _close_editor() -> void:
+	if is_instance_valid(_editor_overlay):
+		_editor_overlay.queue_free()
+	_editor_overlay = null
+
+
+func _on_editor_saved() -> void:
+	_refresh_list()
+	_status.text = "Paket gespeichert. Änderungen gelten auf diesem Gerät."
+	_status.add_theme_color_override("font_color", FillTheme.SUCCESS)
 
 
 func _remove_pack(pack_id: String) -> void:

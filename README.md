@@ -76,7 +76,7 @@ res://
 ├── tools/check_brands.py  Marken-Check für Inhalte und UI-Texte
 ├── tools/check_credits.gd Rauchtest für den Lizenz-/Credits-Bildschirm
 ├── tools/check_save.gd    PIN/Save-Tests (isoliertes Test-Verzeichnis)
-├── tools/check_scenes.gd  Szenen-Rauchtest (23 Szenen)
+├── tools/check_scenes.gd  Szenen-Rauchtest (25 Szenen)
 ├── tools/check_content_packs.gd Paket-Import/-Override/-Loader-Test
 ├── tools/build_content_pack.py  Content-Paket bauen und prüfen
 ├── tools/generate_creator_images.py Bildliste für den Creator erzeugen
@@ -140,7 +140,9 @@ Betriebssystem-Einstellungen entfernt werden.
 Elternbereich → **Zusatzinhalte** → „Paket importieren …“. Pakete sind reine
 JSON-Dateien (`fill.contentpack`, Version 1); es wird kein Code ausgeführt und
 nichts übertragen. Neue Abschnitte werden angehängt, gleiche Abschnitts-IDs
-ersetzen den Basisabschnitt (Content-Patch). Details, Format und Rollback:
+ersetzen den Basisabschnitt (Content-Patch). Importierte Pakete lassen sich
+unter **Zusatzinhalte → Bearbeiten** direkt im Elternbereich ändern (Aufgaben
+ergänzen, korrigieren, löschen); gespeichert wird lokal mit `.bak`. Details, Format und Rollback:
 [`CONTENT_UPDATES.md`](CONTENT_UPDATES.md) enthält auch die Release-Wege für
 Git/GitHub (ohne Play Store) und Play Store (App-Update).
 
@@ -227,7 +229,7 @@ GODOT_BIN=/pfad/zu/godot tools/run_checks.sh
 
 Das umfasst Lehrplan-Validator, Marken-Check, Import/Parse, SaveManager-Tests
 (PIN-Hash, Migration, Sperre, Backup-Fallback), Content-Paket-Tests,
-Szenen-Rauchtest (23 Szenen), Credits-Screen und 31.500 Mathe-Aufgaben. Die CI
+Szenen-Rauchtest (25 Szenen), Credits-Screen und 31.500 Mathe-Aufgaben. Die CI
 führt dieselben Schritte aus (`.github/workflows/ci.yml`).
 
 Checkliste:
