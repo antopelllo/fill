@@ -32,12 +32,20 @@ window.FILL_IMAGES = {
       "label": "Gefuehle"
     },
     {
+      "id": "kleidung",
+      "label": "Kleidung"
+    },
+    {
       "id": "koerper",
       "label": "Körper"
     },
     {
       "id": "medien",
       "label": "Medien"
+    },
+    {
+      "id": "raeume",
+      "label": "Raeume"
     },
     {
       "id": "schule",
@@ -253,20 +261,6 @@ window.FILL_IMAGES = {
       "id": "baum"
     },
     {
-      "path": "res://assets/ui/pictures/dinge/bett.png",
-      "label": "Bett",
-      "category": "dinge",
-      "en": "bed",
-      "id": "bett"
-    },
-    {
-      "path": "res://assets/ui/pictures/dinge/blume.png",
-      "label": "Blume",
-      "category": "dinge",
-      "en": "flower",
-      "id": "blume"
-    },
-    {
       "path": "res://assets/ui/pictures/dinge/drachen.png",
       "label": "Drachen",
       "category": "dinge",
@@ -288,39 +282,11 @@ window.FILL_IMAGES = {
       "id": "haus"
     },
     {
-      "path": "res://assets/ui/pictures/dinge/hose.png",
-      "label": "Hose",
-      "category": "dinge",
-      "en": "trousers",
-      "id": "hose"
-    },
-    {
-      "path": "res://assets/ui/pictures/dinge/hut.png",
-      "label": "Hut",
-      "category": "dinge",
-      "en": "hat",
-      "id": "hut"
-    },
-    {
-      "path": "res://assets/ui/pictures/dinge/jacke.png",
-      "label": "Jacke",
-      "category": "dinge",
-      "en": "jacket",
-      "id": "jacke"
-    },
-    {
       "path": "res://assets/ui/pictures/dinge/kanne.png",
       "label": "Kanne",
       "category": "dinge",
       "en": "jug",
       "id": "kanne"
-    },
-    {
-      "path": "res://assets/ui/pictures/dinge/kleid.png",
-      "label": "Kleid",
-      "category": "dinge",
-      "en": "dress",
-      "id": "kleid"
     },
     {
       "path": "res://assets/ui/pictures/dinge/lampe.png",
@@ -335,13 +301,6 @@ window.FILL_IMAGES = {
       "category": "dinge",
       "en": "moon",
       "id": "mond"
-    },
-    {
-      "path": "res://assets/ui/pictures/dinge/muetze.png",
-      "label": "Mütze",
-      "category": "dinge",
-      "en": "cap",
-      "id": "muetze"
     },
     {
       "path": "res://assets/ui/pictures/dinge/puppe.png",
@@ -379,39 +338,11 @@ window.FILL_IMAGES = {
       "id": "schluessel"
     },
     {
-      "path": "res://assets/ui/pictures/dinge/schuh.png",
-      "label": "Schuh",
-      "category": "dinge",
-      "en": "shoe",
-      "id": "schuh"
-    },
-    {
-      "path": "res://assets/ui/pictures/dinge/socke.png",
-      "label": "Socke",
-      "category": "dinge",
-      "en": "sock",
-      "id": "socke"
-    },
-    {
-      "path": "res://assets/ui/pictures/dinge/sofa.png",
-      "label": "Sofa",
-      "category": "dinge",
-      "en": "sofa",
-      "id": "sofa"
-    },
-    {
       "path": "res://assets/ui/pictures/dinge/sonne.png",
       "label": "Sonne",
       "category": "dinge",
       "en": "sun",
       "id": "sonne"
-    },
-    {
-      "path": "res://assets/ui/pictures/dinge/spiegel.png",
-      "label": "Spiegel",
-      "category": "dinge",
-      "en": "mirror",
-      "id": "spiegel"
     },
     {
       "path": "res://assets/ui/pictures/dinge/stern.png",
@@ -426,20 +357,6 @@ window.FILL_IMAGES = {
       "category": "dinge",
       "en": "chair",
       "id": "stuhl"
-    },
-    {
-      "path": "res://assets/ui/pictures/dinge/tasse.png",
-      "label": "Tasse",
-      "category": "dinge",
-      "en": "cup",
-      "id": "tasse"
-    },
-    {
-      "path": "res://assets/ui/pictures/dinge/teddy.png",
-      "label": "Teddy",
-      "category": "dinge",
-      "en": "teddy",
-      "id": "teddy"
     },
     {
       "path": "res://assets/ui/pictures/dinge/tisch.png",
@@ -722,6 +639,55 @@ window.FILL_IMAGES = {
       "id": "gefuehl_trauer"
     },
     {
+      "path": "res://assets/ui/pictures/dinge/hose.png",
+      "label": "Hose",
+      "category": "kleidung",
+      "en": "trousers",
+      "id": "kleidung_hose"
+    },
+    {
+      "path": "res://assets/ui/pictures/dinge/hut.png",
+      "label": "Hut",
+      "category": "kleidung",
+      "en": "hat",
+      "id": "kleidung_hut"
+    },
+    {
+      "path": "res://assets/ui/pictures/dinge/jacke.png",
+      "label": "Jacke",
+      "category": "kleidung",
+      "en": "jacket",
+      "id": "kleidung_jacke"
+    },
+    {
+      "path": "res://assets/ui/pictures/dinge/kleid.png",
+      "label": "Kleid",
+      "category": "kleidung",
+      "en": "dress",
+      "id": "kleidung_kleid"
+    },
+    {
+      "path": "res://assets/ui/pictures/dinge/muetze.png",
+      "label": "Mütze",
+      "category": "kleidung",
+      "en": "cap",
+      "id": "kleidung_muetze"
+    },
+    {
+      "path": "res://assets/ui/pictures/dinge/schuh.png",
+      "label": "Schuh",
+      "category": "kleidung",
+      "en": "shoe",
+      "id": "kleidung_schuh"
+    },
+    {
+      "path": "res://assets/ui/pictures/dinge/socke.png",
+      "label": "Socke",
+      "category": "kleidung",
+      "en": "sock",
+      "id": "kleidung_socke"
+    },
+    {
       "path": "res://assets/ui/pictures/koerper/arm.png",
       "label": "Arm",
       "category": "koerper",
@@ -853,6 +819,48 @@ window.FILL_IMAGES = {
       "category": "medien",
       "en": "advertisement",
       "id": "medium_werbung"
+    },
+    {
+      "path": "res://assets/ui/pictures/dinge/spiegel.png",
+      "label": "Bad",
+      "category": "raeume",
+      "en": "bathroom",
+      "id": "raum_bad"
+    },
+    {
+      "path": "res://assets/ui/pictures/dinge/blume.png",
+      "label": "Garten",
+      "category": "raeume",
+      "en": "garden",
+      "id": "raum_garten"
+    },
+    {
+      "path": "res://assets/ui/pictures/dinge/teddy.png",
+      "label": "Kinderzimmer",
+      "category": "raeume",
+      "en": "children room",
+      "id": "raum_kinderzimmer"
+    },
+    {
+      "path": "res://assets/ui/pictures/dinge/tasse.png",
+      "label": "Küche",
+      "category": "raeume",
+      "en": "kitchen",
+      "id": "raum_kueche"
+    },
+    {
+      "path": "res://assets/ui/pictures/dinge/bett.png",
+      "label": "Schlafzimmer",
+      "category": "raeume",
+      "en": "bedroom",
+      "id": "raum_schlafzimmer"
+    },
+    {
+      "path": "res://assets/ui/pictures/dinge/sofa.png",
+      "label": "Wohnzimmer",
+      "category": "raeume",
+      "en": "living room",
+      "id": "raum_wohnzimmer"
     },
     {
       "path": "res://assets/ui/pictures/schule/buch.png",

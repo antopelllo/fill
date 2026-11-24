@@ -62,9 +62,15 @@ Die heruntergeladene Datei heißt z. B.
 - Typen: Text-Auswahl, Bild → Wort, Bild-Auswahl, Diktat, Zahleneingabe.
 - Bilder werden nur **referenziert** (`res://assets/...`); es werden keine
   neuen Bilddateien hochgeladen.
-- Die Bildliste liegt in `creator/images.js` und wird aus
-  `data/picture_index.json` erzeugt. Nach neuen Bildern:
+- Die Bildliste liegt in `creator/images.js`. Der Generator liest
+  `data/picture_index.json` **und** scannt `assets/ui/pictures/` sowie
+  `assets/ui/animals/`. Nach neuen Bildern:
   `python3 tools/generate_creator_images.py`.
+  Einträge in `data/picture_index.json` sind optional, geben aber schönere
+  Namen/Artikel/Englisch ab.
+- **Neue Bilddateien brauchen ein App-Update.** Ein Content-Paket enthält nur
+  Pfade, keine Bilder. Wenn ein Paket neue Bilder verwendet, im Export
+  „Mindest-App-Version“ auf die App-Version setzen, die die Bilder enthält.
 - Für mehrere Abschnitte, Drag-and-Drop, Memory, Sortieren usw. den
   Aufgaben-Generator in der Haupt-App oder den Builder
   (`tools/build_content_pack.py`) nutzen.

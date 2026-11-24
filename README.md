@@ -144,7 +144,10 @@ ersetzen den Basisabschnitt (Content-Patch). Details, Format und Rollback:
 [`CONTENT_UPDATES.md`](CONTENT_UPDATES.md) enthält auch die Release-Wege für
 Git/GitHub (ohne Play Store) und Play Store (App-Update).
 
-Aufgaben ohne Haupt-App bauen: `creator/index.html` doppelklicken. Der
+Aufgaben ohne Haupt-App bauen: `creator/index.html` doppelklicken. Neue
+Bilder in `assets/ui/pictures/` oder `assets/ui/animals/` werden nach
+`python3 tools/generate_creator_images.py` automatisch in der Bildbibliothek
+angeboten. Der
 [Fill Content Creator](creator/README.md) hat drei Bereiche (Formular,
 Live-Vorschau, Export) und schreibt direkt ein `.fillpack.json` mit Prüfsumme.
 

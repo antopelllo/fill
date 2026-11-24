@@ -423,6 +423,10 @@
     </div>
     <div class="hint">ID nur mit Buchstaben, Zahlen, Punkt, Bindestrich und Unterstrich. Version z. B. <code>1.0.1</code>.</div>
 
+    <label class="field" for="minAppVersion">Mindest-App-Version</label>
+    <input type="text" id="minAppVersion" value="1.0.0">
+    <div class="hint">Erhöhen, wenn das Paket neue Bilder aus einem App-Update verwendet.</div>
+
     <div class="row">
       <div>
         <label class="field" for="packAuthor">Autor</label>
@@ -958,7 +962,7 @@
       author: $("packAuthor").value.trim() || "Fill-Team",
       language: language,
       created_at: new Date().toISOString(),
-      min_app_version: "1.0.0",
+      min_app_version: $("minAppVersion").value.trim() || "1.0.0",
       sections: [{
         subject: subject,
         grade: grade,
@@ -979,6 +983,7 @@
     }
     if (!payload.title) errors.push("Paketname fehlt.");
     if (!/^\d+\.\d+\.\d+$/.test(payload.version)) errors.push("Version bitte wie 1.0.0 schreiben.");
+    if (!/^\d+\.\d+\.\d+$/.test(payload.min_app_version)) errors.push("Mindest-App-Version bitte wie 1.0.0 schreiben.");
     if (!payload.sections[0].section.tasks.length) errors.push("Mindestens eine Aufgabe hinzufügen.");
     if (payload.sections[0].section.tasks.length > 50) errors.push("Maximal 50 Aufgaben pro Abschnitt.");
     const section = payload.sections[0].section;
@@ -1088,6 +1093,7 @@
       packTitle: $("packTitle").value,
       packId: $("packId").value,
       packVersion: $("packVersion").value,
+      minAppVersion: $("minAppVersion").value,
       packAuthor: $("packAuthor").value,
       packLanguage: $("packLanguage").value,
       sectionTitle: $("sectionTitle").value,
@@ -1109,6 +1115,7 @@
     $("packTitle").value = draft.packTitle || "Mein Aufgabenpaket";
     $("packId").value = draft.packId || defaultPackId();
     $("packVersion").value = draft.packVersion || "1.0.0";
+    $("minAppVersion").value = draft.minAppVersion || "1.0.0";
     $("packAuthor").value = draft.packAuthor || "Fill-Team";
     $("packLanguage").value = draft.packLanguage || "de";
     $("sectionTitle").value = draft.sectionTitle || "Meine Aufgaben";
@@ -1117,7 +1124,7 @@
     state.packIdEdited = Boolean(draft.packIdEdited);
   }
 
-  ["packTitle", "packId", "packVersion", "packAuthor", "packLanguage", "sectionTitle", "subject", "grade"].forEach((id) => {
+  ["packTitle", "packId", "packVersion", "minAppVersion", "packAuthor", "packLanguage", "sectionTitle", "subject", "grade"].forEach((id) => {
     $(id).addEventListener("input", () => { updateSummary(); persist(); });
     $(id).addEventListener("change", () => { updateSummary(); persist(); });
   });
@@ -1135,6 +1142,7 @@
     $("packTitle").value = "Mein Aufgabenpaket";
     $("packId").value = defaultPackId();
     $("packVersion").value = "1.0.0";
+    $("minAppVersion").value = "1.0.0";
     $("packAuthor").value = "Fill-Team";
     $("packLanguage").value = "de";
     $("sectionTitle").value = "Meine Aufgaben";

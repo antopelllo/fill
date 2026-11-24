@@ -285,6 +285,9 @@ Prüfsumme.
 
 - Kein Netzwerkzugriff, kein Tracking, keine Telemetrie.
 - Nur JSON; keine Skripte, Shader oder Binärdateien.
+- Bilder werden nur referenziert. **Neue Bilddateien** müssen im App-Build
+  enthalten sein (App-Release); ein Paket kann keine Bilder mitbringen.
+  Dafür `min_app_version` im Paket setzen.
 - Harte Grenzen: 2 MB, 100 Abschnitte, 50 Aufgaben/Abschnitt, 5.000 Aufgaben.
 - IDs müssen dateisicher sein (kein `../`, keine Sonderzeichen).
 - Unbekannte Fächer, Klassenstufen, Aufgabentypen oder doppelte IDs werden

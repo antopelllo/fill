@@ -33,27 +33,46 @@ CATEGORY_LABELS = {
 }
 
 
+def pretty_stem(path: Path) -> str:
+    name = path.stem.replace("_", " ").replace("-", " ").strip()
+    words = [word[:1].upper() + word[1:] for word in name.split() if word]
+    return " ".join(words) if words else path.stem
+
+
 def main() -> None:
     entries = json.loads(INDEX.read_text(encoding="utf-8"))
+    by_path = {str(entry.get("path", "")).strip(): entry for entry in entries}
     images = []
     seen = set()
-    for entry in entries:
-        path = str(entry.get("path", "")).strip()
+
+    def add(path: str, entry: dict | None) -> None:
         if not path or path in seen:
-            continue
+            return
         relative = path[len("res://"):] if path.startswith("res://") else path
         if not (ROOT / relative).exists():
-            continue
+            return
         seen.add(path)
-        label = str(entry.get("de") or entry.get("id") or Path(relative).stem).strip()
-        category = str(entry.get("category") or "sonstiges")
+        entry = entry or {}
+        label = str(entry.get("de") or entry.get("id") or pretty_stem(Path(relative))).strip()
+        category = str(entry.get("category") or Path(relative).parent.name or "sonstiges")
         images.append({
             "path": path,
             "label": label,
             "category": category,
             "en": str(entry.get("en", "") or ""),
-            "id": str(entry.get("id", "") or ""),
+            "id": str(entry.get("id", "") or Path(relative).stem),
         })
+
+    # Alles, was in picture_index.json steht (inkl. Maskottchen).
+    for path, entry in by_path.items():
+        add(path, entry)
+
+    # Neue PNGs in den Bildordnern automatisch mit aufnehmen, auch ohne
+    # Eintrag in data/picture_index.json.
+    for base in ("assets/ui/pictures", "assets/ui/animals"):
+        for png in sorted((ROOT / base).rglob("*.png")):
+            add("res://" + str(png.relative_to(ROOT)), None)
+
     images.sort(key=lambda item: (item["category"].lower(), item["label"].lower()))
 
     categories = sorted({item["category"] for item in images})
