@@ -60,6 +60,11 @@ Die komplette MVP-App ist umgesetzt:
 
 ## Letzte Änderungen
 
+- Content-Release-Wege dokumentiert und automatisiert:
+  `tools/release_content_pack.sh`, `tools/bump_app_version.sh`,
+  `.github/workflows/content-release.yml` (GitHub-Release per
+  `content-<pack_id>@<version>`-Tag) und `CONTENT_UPDATES.md` §5
+  (Git vs. Play Store).
 - Content-Update-Strategie umgesetzt: `ContentPacks`-Autoload, Import-UI
   (`ContentPacksView`), Offline-Paketformat v1, Overrides per Abschnitts-ID,
   `tools/build_content_pack.py`, `tools/check_content_packs.gd` und

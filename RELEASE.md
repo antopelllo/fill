@@ -80,7 +80,9 @@ keytool -printcert -jarfile build/android/fill-release.aab
 
 ## 3. Google-Play-Pflichten
 
-- [ ] `version/code` erhöht, `version/name` gesetzt.
+- [ ] `version/code` erhöht, `version/name` gesetzt
+      (`tools/bump_app_version.sh 1.1.0 2`).
+- [ ] Content-Pakete für dieses Release geprüft (`CONTENT_UPDATES.md` §5).
 - [ ] Datenschutzerklärung: keine Datenerhebung, keine Netzwerkberechtigung,
       Daten bleiben lokal (`user://save_data.json`).
 - [ ] Zielgruppe „Kinder“: keine Werbung, keine In-App-Käufe, kein Tracking.

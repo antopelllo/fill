@@ -66,6 +66,7 @@ res://
 │       └── code_k4.json                ✅ 5 Abschnitte: Debug, Sammeln, Meisterpfad, Labyrinth, Meister-Challenge
 │
 ├── .github/workflows/ci.yml            ✅ CI: Inhalte + Godot-Tests
+├── .github/workflows/content-release.yml ✅ Content-Pakete als GitHub-Release
 ├── tools/
 │   ├── build_web.sh                    ✅ Web-Export + TTS-Asset-Kopie (prüft Export-Artefakte)
 │   ├── build_android_release.sh        ✅ signiertes AAB über GODOT_ANDROID_KEYSTORE_RELEASE_*
@@ -76,6 +77,8 @@ res://
 │   ├── check_save.gd                   ✅ PIN-Hash/-Migration/-Sperre, Backup-Fallback
 │   ├── check_content_packs.gd          ✅ Import, Override, Loader, Entfernen
 │   ├── build_content_pack.py           ✅ Content-Paket bauen/prüfen
+│   ├── release_content_pack.sh          ✅ Content-Release bauen/taggen
+│   ├── bump_app_version.sh              ✅ App-Version + Android-versionCode
 │   ├── check_scenes.gd                 ✅ 23 Szenen instanziieren
 │   ├── run_checks.sh                   ✅ alle Prüfungen in einem Lauf
 │   └── validate_lessons.py             ✅ Lesson-/Code-Inhaltsprüfung (JSON, IDs, Pfade, BFS)

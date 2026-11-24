@@ -136,7 +136,107 @@ Wichtig: Die App prüft beim Import nur JSON-Struktur und Grenzen. Es gibt keine
 automatische Verbindung zu einem Server. Wer Pakete bereitstellt, ist die
 Vertrauensinstanz (Eltern/Lehrkraft/Schule).
 
-## 5. Versionierung, Rollback, Speicherort
+## 5. Release-Wege: Git und Play Store
+
+### Wann welcher Weg?
+
+| Änderung | Weg | App-Update? |
+|---|---|---|
+| neue oder korrigierte Aufgaben | Content-Paket als Git-Release | nein |
+| App-Code, UI, Grafiken, Engine | Play-Store-Release (AAB) | ja |
+| beides gleichzeitig | erst App-Release, dann Paket mit `min_app_version` | ja |
+| Fehler in einem Paket | neue `version`, gleiche `pack_id`, neues Tag | nein |
+
+Der Play Store kann **keine JSON-Dateien in eine bereits installierte App
+schieben**. Content-Pakete sind der Update-Kanal; Play Asset Delivery würde
+Code, Netzwerk und Play-Dienste voraussetzen und wird bewusst nicht genutzt.
+
+### A. Git-Release für Content-Pakete (Beispiel)
+
+1. **Spec versionieren** in `data/content_packs/<pack_id>.json`:
+   `"version": "2026.11.2"` (und ggf. neue Abschnitte ergänzen).
+2. **Paket bauen und prüfen**:
+   ```bash
+   tools/release_content_pack.sh data/content_packs/deutsch-k2-2026-11.json
+   ```
+   Das prüft die Lehrpläne, baut
+   `build/packs/deutsch-k2-2026-11-2026.11.2.fillpack.json` und die
+   `.sha256`-Datei.
+3. **Import testen**: `GODOT_BIN=… tools/run_checks.sh`; zusätzlich auf einem
+   Android-Gerät aus „Downloads“ importieren.
+4. **Committen und taggen**:
+   ```bash
+   git add data/content_packs/deutsch-k2-2026-11.json
+   git commit -m "Content: deutsch-k2-2026-11 2026.11.2"
+   git tag content-deutsch-k2-2026-11@2026.11.2
+   git push origin HEAD "content-deutsch-k2-2026-11@2026.11.2"
+   ```
+5. **CI veröffentlicht**: `.github/workflows/content-release.yml` baut das
+   Paket erneut, prüft die Version gegen den Tag und hängt Paket + `.sha256` an
+   das GitHub-Release.
+6. **Link teilen**: GitHub-Release-Link an Eltern/Schulen; die Datei landet im
+   Download-Ordner und wird im Elternbereich importiert.
+
+Ohne GitHub Actions: die Dateien aus `build/packs/` manuell an ein Release,
+eine Website oder einen Schulserver hängen. Das Paket ist < 2 MB.
+
+### B. Play-Store-Release für App-Updates (Beispiel)
+
+Nur nötig, wenn Code, UI oder Assets geändert wurden – nicht für reine
+Aufgaben-Updates.
+
+1. **Version erhöhen** (muss größer als der bisherige `versionCode` sein):
+   ```bash
+   tools/bump_app_version.sh 1.1.0 2
+   ```
+   Setzt `config/version` und `version/code`/`version/name` in allen
+   Android-Presets.
+2. **Inhalte bündeln** (optional): neue Abschnitte aus dem Paket in
+   `data/lessons/` übernehmen, damit neue Installationen sie sofort haben.
+   `python3 tools/validate_lessons.py`.
+3. **AAB bauen**:
+   ```bash
+   tools/install_android_template.sh
+   export FILL_KEYSTORE="$HOME/.config/fill/fill-release.keystore"
+   export FILL_KEYSTORE_PASSWORD="…"
+   tools/build_android_release.sh
+   ```
+4. **Play Console**: internen Testtrack → geschlossener Test → Produktion mit
+   gestaffeltem Rollout (10 % → 50 % → 100 %). Bei Abstürzen Rollout stoppen.
+5. **App taggen** (optional, unabhängig vom Content-Tag):
+   ```bash
+   git tag v1.1.0
+   git push origin v1.1.0
+   ```
+
+Regeln:
+
+- `versionCode` niemals wiederverwenden; er ist die technische Update-Kennung.
+- `versionName` ist die sichtbare Version (z. B. `1.1.0`).
+- Nach dem App-Release alte Pakete, deren Inhalt jetzt im Basisstand ist,
+  entfernen oder mit neuer Version nur noch neue Abschnitte ausliefern.
+- `min_app_version` im Paket schützt ältere Apps vor inkompatiblen Inhalten.
+
+### C. Ablauf für Android-Nutzer
+
+1. Link vom GitHub-Release/Schulserver öffnen und `.fillpack.json` herunterladen.
+2. Fill öffnen → Elternbereich (PIN) → **Inhalte** → „Paket importieren …“.
+3. Datei aus „Downloads“ wählen; Version und Abschnittszahl erscheinen.
+4. Bei Problemen: Paket entfernen; der Basisstand bleibt erhalten.
+
+### D. Tag- und Ablage-Konventionen
+
+| Zweck | Tag | Inhalt |
+|---|---|---|
+| Content-Paket | `content-<pack_id>@<version>` | JSON + SHA-256 am GitHub-Release |
+| App-Release | `v<semver>` | AAB im Play Store, Tag im Git |
+| Paket-Spec | `data/content_packs/<pack_id>.json` | versioniert im Repo |
+
+Gebaute Pakete werden **nicht** ins Repository committet; sie hängen am
+Release. So bleibt das Repo klein und die ausgelieferte Datei hat eine
+Prüfsumme.
+
+## 6. Versionierung, Rollback, Speicherort
 
 - Installierte Pakete liegen unter `user://content_packs/<pack_id>/pack.json`.
 - Beim Ersetzen wird die alte Datei als `pack.json.bak` gesichert.
@@ -156,7 +256,7 @@ Vertrauensinstanz (Eltern/Lehrkraft/Schule).
   Empfehlung: Pakete, die neue Abschnitte hinzufügen, nicht mitten im Schuljahr
   entfernen; oder vorher den Abschnittsfortschritt zurücksetzen.
 
-## 6. Sicherheit und Datenschutz
+## 7. Sicherheit und Datenschutz
 
 - Kein Netzwerkzugriff, kein Tracking, keine Telemetrie.
 - Nur JSON; keine Skripte, Shader oder Binärdateien.
@@ -169,7 +269,7 @@ Vertrauensinstanz (Eltern/Lehrkraft/Schule).
 - Optional für später: Ed25519-Signatur mit eingebettetem Public Key. Für v1
   bewusst nicht, weil der Elternbereich die Vertrauensinstanz ist.
 
-## 7. Qualitätssicherung / CI
+## 8. Qualitätssicherung / CI
 
 ```bash
 python3 tools/validate_lessons.py
@@ -186,7 +286,7 @@ GODOT_BIN=/pfad/zu/godot tools/run_checks.sh
 
 Die CI (`.github/workflows/ci.yml`) führt denselben Lauf aus.
 
-## 8. Roadmap
+## 9. Roadmap
 
 1. **Signierte Pakete** (Ed25519) für Schul-/Verlagsinhalte.
 2. **Delta-Pakete**: nur geänderte Abschnitte, kleinere Downloads.
@@ -197,7 +297,7 @@ Die CI (`.github/workflows/ci.yml`) führt denselben Lauf aus.
 5. **Paket-Editor** auf Basis des Aufgaben-Generators (Export als `.fillpack`).
 6. **Mehrsprachige Pakete** mit `language` pro Abschnitt.
 
-## 9. Checkliste vor Veröffentlichung eines Pakets
+## 10. Checkliste vor Veröffentlichung eines Pakets
 
 - [ ] Basis-Lehrpläne validiert (`validate_lessons.py`, 0 Fehler).
 - [ ] Neue/geänderte Abschnitte didaktisch geprüft.

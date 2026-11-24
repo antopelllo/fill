@@ -78,8 +78,11 @@ res://
 ├── tools/check_scenes.gd  Szenen-Rauchtest (23 Szenen)
 ├── tools/check_content_packs.gd Paket-Import/-Override/-Loader-Test
 ├── tools/build_content_pack.py  Content-Paket bauen und prüfen
+├── tools/release_content_pack.sh Content-Release bauen/taggen
+├── tools/bump_app_version.sh     App-Version + versionCode setzen
 ├── tools/run_checks.sh    alle Prüfungen in einem Lauf
 ├── .github/workflows/ci.yml CI für Inhalte und Godot-Tests
+├── .github/workflows/content-release.yml Content-Pakete als GitHub-Release
 ├── project.godot          Autoloads, Landscape, Renderer, App-Icon, Version
 ├── main.tscn              Einstiegsszene
 ├── assets/                audio, fonts, mascot, ui, tts
@@ -136,7 +139,8 @@ Elternbereich → **Zusatzinhalte** → „Paket importieren …“. Pakete sind
 JSON-Dateien (`fill.contentpack`, Version 1); es wird kein Code ausgeführt und
 nichts übertragen. Neue Abschnitte werden angehängt, gleiche Abschnitts-IDs
 ersetzen den Basisabschnitt (Content-Patch). Details, Format und Rollback:
-[`CONTENT_UPDATES.md`](CONTENT_UPDATES.md).
+[`CONTENT_UPDATES.md`](CONTENT_UPDATES.md) enthält auch die Release-Wege für
+Git/GitHub (ohne Play Store) und Play Store (App-Update).
 
 ```bash
 python3 tools/build_content_pack.py --spec data/content_packs/example_spec.json \

@@ -1,0 +1,93 @@
+name: Content Release
+
+on:
+  push:
+    tags: ["content-*"]
+  workflow_dispatch:
+    inputs:
+      spec:
+        description: "Pfad zur Paket-Spec"
+        required: true
+        default: "data/content_packs/deutsch-k2-2026-11.json"
+
+permissions:
+  contents: write
+
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Spec und Ziel bestimmen
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            SPEC="${{ inputs.spec }}"
+            TAG_VERSION=""
+          else
+            REF="${GITHUB_REF_NAME#content-}"
+            PACK_ID="${REF%@*}"
+            TAG_VERSION="${REF##*@}"
+            SPEC="data/content_packs/${PACK_ID}.json"
+          fi
+          if [ ! -f "$SPEC" ]; then
+            echo "Spec fehlt: $SPEC" >&2
+            exit 1
+          fi
+          PACK_ID=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1],encoding="utf-8"))["pack_id"])' "$SPEC")
+          VERSION=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1],encoding="utf-8"))["version"])' "$SPEC")
+          if [ -n "$TAG_VERSION" ] && [ "$TAG_VERSION" != "$VERSION" ]; then
+            echo "Tag-Version $TAG_VERSION passt nicht zur Spec-Version $VERSION" >&2
+            exit 1
+          fi
+          OUT="build/packs/${PACK_ID}-${VERSION}.fillpack.json"
+          {
+            echo "SPEC=$SPEC"
+            echo "PACK_ID=$PACK_ID"
+            echo "VERSION=$VERSION"
+            echo "OUT=$OUT"
+          } >> "$GITHUB_ENV"
+
+      - name: Validieren und bauen
+        run: |
+          python3 tools/validate_lessons.py
+          python3 tools/build_content_pack.py --spec "$SPEC" --out "$OUT"
+          python3 tools/build_content_pack.py --check "$OUT"
+
+      - name: Release-Notizen
+        if: startsWith(github.ref, 'refs/tags/content-')
+        run: |
+          cat > release-notes.md <<EOF
+          ## Content-Paket für Fill
+
+          - **Paket:** $PACK_ID
+          - **Version:** $VERSION
+          - **Datei:** $(basename "$OUT")
+
+          **Import:** Elternbereich → Inhalte → „Paket importieren …“
+          Die Datei bleibt lokal auf dem Gerät. Es werden keine Daten übertragen.
+
+          Die SHA-256-Prüfsumme liegt als `.sha256`-Datei daneben.
+          EOF
+
+      - name: GitHub-Release veröffentlichen
+        if: startsWith(github.ref, 'refs/tags/content-')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "$OUT" "$OUT.sha256" \
+            --title "Content $PACK_ID $VERSION" \
+            --notes-file release-notes.md
+
+      - name: Dry-Run-Artefakt
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: content-${{ env.PACK_ID }}-${{ env.VERSION }}
+          path: |
+            ${{ env.OUT }}
+            ${{ env.OUT }}.sha256
+          if-no-files-found: error
