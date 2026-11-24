@@ -36,22 +36,41 @@ Die komplette MVP-App ist umgesetzt:
 
 ## Builds
 
-- Web: `build/web/` – **305 MB** mit Piper-Paket (WASM, ONNX Runtime, Thorsten +
+- Web: `build/web/` – **306 MB** mit Piper-Paket (WASM, ONNX Runtime, Thorsten +
   Cori); GPLv3-Quellenangebot `SOURCE-OFFER.md`, Lizenzen in `LICENSES/`.
+  Im Desktop-Chromium getestet: Start, Profil, Elternbereich, Credits-Screen,
+  Piper-Synthese DE/EN (63.532/83.500 Bytes).
   Permissiv: `FILL_NO_PIPER=1 tools/build_web.sh` → ca. 42 MB (nur Browser-TTS).
-- Android Debug: `build/android/fill-debug.apk` – **29 MB** (ohne TTS-Paket,
-  mit `LICENSES/`), signiert, arm64, System-TTS,
+- Android Debug: `build/android/fill-debug.apk` – **30 MB** (ohne TTS-Paket,
+  mit `LICENSES/`, Credits-Screen), Debug-signiert, arm64, System-TTS,
   Package `org.fill.learning`, targetSdk 36, keine Internet-Berechtigung.
 - F-Droid: `build/android/fill-unsigned.apk` – **28 MB**, unsigniert (F-Droid
-  signiert), keine GPL-Dateien, System-TTS; Preset `Android F-Droid`,
+  signiert), keine GPL-Binaries, System-TTS; Preset `Android F-Droid`,
   Metadaten/Build-Skripte unter `fdroid/`.
-- AAB-Preset vorhanden, aber **nicht signiert gebaut** (Release-Keystore nötig)
+- AAB: Gradle-Buildvorlage installiert (`android/build/`, per `.gitignore`
+  ausgeschlossen); `tools/build_android_release.sh` signiert per
+  `GODOT_ANDROID_KEYSTORE_RELEASE_*`. Release-Keystore noch anlegen
+  (`tools/create_release_keystore.sh`), siehe `RELEASE.md`.
 - Export-Templates installiert unter `~/.local/share/godot/export_templates/4.7.2.stable`
 - Java-SDK in Godot: `/home/anto/android-studio/jbr`
 - Debug-Keystore: `~/.local/share/godot/keystores/debug.keystore`
 
 ## Letzte Änderungen
 
+- Lizenz-/Credits-Bildschirm: `src/core_ui/CreditsView.tscn/.gd`, erreichbar
+  über Elternbereich → „Über Fill & Lizenzen“. Zwei Reiter (Über Fill /
+  Lizenztexte), Versionsnummer aus `application/config/version` (1.0.0),
+  vollständige Texte aus `res://LICENSES/` + `LICENSE` + `THIRD-PARTY-NOTICES.md`.
+  Rauchtest: `godot --headless --path . --script res://tools/check_credits.gd`.
+- Exportfilter um `LICENSE` erweitert (Web/APK/AAB/F-Droid), damit der
+  Credits-Screen die MIT-Lizenz auch in Builds lesen kann.
+- `tools/build_web.sh`: Timeout ist kein Fehler mehr, wenn `index.html`,
+  `index.js`, `index.pck` und `index.wasm` frisch geschrieben wurden.
+- Web-Export-Hänger nicht reproduzierbar (2–3 s, Exit 0, auch bei laufendem
+  Editor); Piper im Chromium getestet (DE 63.532 B, EN 83.500 B, 0 Fehler).
+- `RELEASE.md` (P0-Abhakliste), `ASSET_PROVENANCE.md` (Herkunftsnachweis),
+  `tools/build_android_release.sh`, `tools/create_release_keystore.sh`,
+  `tools/install_android_template.sh`.
 - Mathe-Texte: Zahlen über 20 werden in Aufgaben und Vorlesetexten als
   Ziffern ausgegeben (Zahlen bis 20 bleiben ausgeschrieben); Uhrzeiten,
   Preise mit großen Cent-Beträgen und Einheiten bleiben dadurch lesbar.
@@ -349,11 +368,12 @@ ANDROID_HOME=/home/anto/Android/Sdk JAVA_HOME=/home/anto/android-studio/jbr \
 
 ## Bekannte Punkte / nächste sinnvolle Aufgaben
 
-1. **Web-Export-Hänger:** Der Headless-Export schreibt alle Dateien vollständig,
-   beendet sich hier aber manchmal nicht (nach `DONE savepack`). Workaround:
-   `tools/build_web.sh` nutzt Timeout und kopiert danach die TTS-Assets.
-   Bei nächster Gelegenheit Ursache prüfen (offene Godot-Editor-Instanz?).
-2. **AAB:** Preset ist fertig; Release-Keystore eintragen und signiert bauen.
+1. **Web-Export-Hänger:** Am 24.11.2026 nicht reproduzierbar (2–3 s, Exit 0,
+   auch bei laufendem Editor). `tools/build_web.sh` behandelt einen Timeout
+   jetzt nur dann als Erfolg, wenn alle Export-Artefakte frisch sind.
+2. **AAB:** Preset und Gradle-Vorlage sind fertig. Release-Keystore anlegen
+   (`tools/create_release_keystore.sh`), Passwort sichern, dann
+   `tools/build_android_release.sh`. Details in `RELEASE.md`.
 3. **Web-Größe:** Mit Piper 305 MB, ohne Piper (`FILL_NO_PIPER=1`) 42 MB. Für
    kleinere Pakete `de_DE-thorsten-medium/low` wählen; Pfade:
    `TTSManager.PIPER_VOICE_FILES`, `assets/tts/web/fill_tts.js`,
@@ -366,9 +386,10 @@ ANDROID_HOME=/home/anto/Android/Sdk JAVA_HOME=/home/anto/android-studio/jbr \
    `CONTENT_TASKS.txt` hat alle Pflicht-WPs erledigt. Optional und bewusst offen:
    WP25 (predict/Vorschule) und WP27 (Lernpfad-Ansicht/Sticker/Eltern-Details).
 7. **Automatisierte Tests:** `tools/validate_lessons.py` meldet 0 Fehler und
-   0 Warnungen; `tools/check_math.gd` prüft 27.500 Math-Aufgaben; die drei
-   Mini-Games und CodeRunner-Abschnitte wurden headless getestet. Visuelle
-   Abnahme bleibt ad hoc.
+   0 Warnungen; `tools/check_math.gd` prüft 27.500 Math-Aufgaben;
+   `tools/check_credits.gd` prüft Credits-Screen, Lizenztexte und den
+   Elternbereich-Button; die drei Mini-Games und CodeRunner-Abschnitte wurden
+   headless getestet. Visuelle Abnahme bleibt ad hoc.
 
 ## Token-Regel für die nächste Sitzung
 

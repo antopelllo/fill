@@ -66,8 +66,12 @@ res://
 │       └── code_k4.json                ✅ 5 Abschnitte: Debug, Sammeln, Meisterpfad, Labyrinth, Meister-Challenge
 │
 ├── tools/
-│   ├── build_web.sh                    ✅ Web-Export + TTS-Asset-Kopie
+│   ├── build_web.sh                    ✅ Web-Export + TTS-Asset-Kopie (prüft Export-Artefakte)
+│   ├── build_android_release.sh        ✅ signiertes AAB über GODOT_ANDROID_KEYSTORE_RELEASE_*
+│   ├── create_release_keystore.sh      ✅ Release-Keystore anlegen (PKCS12, 100 Jahre)
+│   ├── install_android_template.sh     ✅ Gradle-Buildvorlage aus den Export-Templates
 │   ├── check_math.gd                   ✅ Math-Generator-Test (63 Abschnitte × 50 × 10 Aufgaben)
+│   ├── check_credits.gd                ✅ Credits-Screen, Lizenztexte, Elternbereich-Button
 │   └── validate_lessons.py             ✅ Lesson-/Code-Inhaltsprüfung (JSON, IDs, Pfade, BFS)
 │
 └── src/
@@ -96,7 +100,8 @@ res://
     │   ├── ProgressTracker.tscn / .gd   ✅ 10-Zitronen-Leiste
     │   ├── RewardCoin.tscn / .gd        ✅ fliegende Münze + Belohnung
     │   ├── DragTile.gd                  ✅ ziehbarer Text-/Bildbaustein
-    │   └── DropZone.gd                  ✅ Snap-in-Ziel für Drag-and-Drop
+    │   ├── DropZone.gd                  ✅ Snap-in-Ziel für Drag-and-Drop
+    │   └── CreditsView.tscn / .gd       ✅ „Über Fill & Lizenzen“ (Version, Reiter, Lizenztexte)
     │
     ├── parent_zone/
     │   ├── PinPad.tscn / .gd            ✅ wiederverwendbares 4-Ziffern-Pad
@@ -667,6 +672,8 @@ Regular/Bold. Touch-Ziele mindestens 60×60 px.
   Pfade, Tippfehler und die Code-Lösbarkeit per BFS; muss 0 Fehler liefern.
   `tools/check_math.gd` prüft zusätzlich 55 Math-Abschnitte × 50 Durchläufe ×
   10 Aufgaben (27.500 Aufgaben) auf Duplikate, Antworttypen und Grenzen.
+  `tools/check_credits.gd` baut den Credits-Screen, liest alle Lizenzdateien
+  und öffnet/schließt das Overlay über den Elternbereich-Button.
 - Szenen-/Pfadcheck über Godot-MCP (`get_project_info`, `run_project`).
 - Jeder Schritt wird erst abgeschlossen, wenn das Projekt fehlerfrei startet.
 - Export-Presets liegen in `export_presets.cfg`: **Web**, **Android APK**,

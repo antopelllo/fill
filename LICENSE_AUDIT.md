@@ -16,6 +16,7 @@ Sprachausgabe. Dies ist eine technische Prüfung, keine Rechtsberatung.
 | Mini-Game-Name | „Flappy Fill“ → **„Fill Flight“** (Code, UI, Pfade, Save-Key) |
 | Marken-Check | `tools/check_brands.py`: 0 Treffer |
 | TTS | Web: Piper fest eingebaut (GPLv3 mit Quellenangebot); Android: System-TTS ohne GPL; Linux: Piper optional |
+| Credits in der App | Elternbereich → „Über Fill & Lizenzen“ (Version + alle Lizenztexte) |
 
 ## 2. GPL-vs.-MIT-Trennung
 
@@ -60,7 +61,8 @@ Prüfungen an den Artefakten:
 - Lehrtexte/Aufgaben: eigene Formulierungen. Marken-Scan siehe unten.
 
 Die Bestätigung der Eigenproduktion durch die Autorin/den Autor bleibt
-erforderlich; die `.aseprite`-Quellen dienen als Nachweis.
+erforderlich; die `.aseprite`-Quellen dienen als Nachweis. Die Vorlage dafür
+steht in `ASSET_PROVENANCE.md`.
 
 ## 4. Marken und Namen
 
@@ -96,6 +98,7 @@ Variante (ca. 42 MB).
 ```bash
 python3 tools/validate_lessons.py     # 0 Fehler
 python3 tools/check_brands.py         # 0 Treffer
+godot --headless --path . --script res://tools/check_credits.gd
 godot --headless --path . --script res://tools/check_math.gd
 godot --headless --path . --editor --quit
 tools/build_web.sh                    # Web mit Piper (GPLv3, Standard)
@@ -108,8 +111,11 @@ Android-/F-Droid-APK ohne GPL und ohne Referenzbilder.
 
 ## 7. Offene Punkte
 
-1. „Fill“-Markenrecherche (EU/DE) vor kommerzieller Veröffentlichung.
-2. Test der Android-System-TTS und des Web-Piper-Pakets auf echten Geräten;
+1. „Fill“-Markenrecherche (EU/DE) vor kommerzieller Veröffentlichung;
+   Suchlinks und Nizza-Klassen in `RELEASE.md` §5.
+2. Test der Android-System-TTS auf einem echten Gerät (Web-Piper im
+   Desktop-Chromium geprüft: DE 63.532 B, EN 83.500 B, 0 Fehler).
    Piper auf Android bräuchte sherpa-onnx (Apache-2.0) oder einen Port.
-3. Optional: Lizenz-/Credits-Bildschirm in der App (Texte liegen bereits im
-   APK/Web-Build unter `LICENSES/`).
+3. ~~Lizenz-/Credits-Bildschirm in der App~~ – umgesetzt: Elternbereich →
+   „Über Fill & Lizenzen“, geprüft mit `tools/check_credits.gd`.
+4. `ASSET_PROVENANCE.md` ausfüllen und unterschreiben.

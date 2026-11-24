@@ -63,21 +63,28 @@ res://
 ├── LICENSES/              Volltexte (OFL, MIT, GPL-3.0)
 ├── THIRD-PARTY-NOTICES.md Fremdlizenzen und optionale Pakete
 ├── LICENSE_AUDIT.md       Lizenz-, Marken- und TTS-Audit
+├── ASSET_PROVENANCE.md    Herkunftsnachweis für Grafiken, Texte und Töne
+├── RELEASE.md             P0-Abhakliste für Veröffentlichung (Keystore, Gerät, Marke)
 ├── export_presets.cfg     Web-, Android-APK- und Android-AAB-Presets
 ├── tools/build_web.sh     Web-Export + Piper-Paket (GPLv3, Standard)
+├── tools/build_android_release.sh  Signiertes AAB (Play Store)
+├── tools/create_release_keystore.sh Release-Keystore anlegen
+├── tools/install_android_template.sh Android-Gradle-Vorlage installieren
 ├── tools/fetch_piper.sh   Piper-Paket/Stimmen laden (nicht im Repo)
 ├── tools/check_brands.py  Marken-Check für Inhalte und UI-Texte
-├── project.godot          Autoloads, Landscape, Renderer, App-Icon
+├── tools/check_credits.gd Rauchtest für den Lizenz-/Credits-Bildschirm
+├── project.godot          Autoloads, Landscape, Renderer, App-Icon, Version
 ├── main.tscn              Einstiegsszene
 ├── assets/                audio, fonts, mascot, ui, tts
 ├── data/lessons/          JSON-Lehrpfade (deutsch_k0–k4, english_k1–k4, code_k1–k4)
 └── src/
     ├── autoload/          SaveManager, CoinManager, TaskLibrary, SubjectRegistry,
     │                      AnalyticsManager, SFXManager, TTSManager
-    ├── core_ui/           Hauptmenü, ComingSoon, GradeSelector, LessonShell,
-    │                      Numpad, Voll-Tastatur, ProgressTracker, Drag & Drop
+    ├── core_ui/           Hauptmenü, GradeSelector, LessonShell, Numpad,
+    │                      Voll-Tastatur, ProgressTracker, Drag & Drop,
+    │                      CreditsView (Über Fill & Lizenzen)
     ├── parent_zone/       PIN, Erwachsenen-Aufgabe, Dashboard, Analytics-Tabs,
-    │                      Aufgaben-Generator + Asset-Auswahl
+    │                      Aufgaben-Generator, Asset-Auswahl, Credits-Zugang
     ├── subjects/          fill_math, fill_deutsch (isoliert pro Fach)
     └── minigames/         fill_flight
 ```
@@ -169,7 +176,8 @@ Checkliste:
 - [ ] Alle Autoloads sind grün (keine „Failed to instantiate“-Meldungen).
 - [ ] Hauptmenü zeigt 6 Fächer (3×2); inaktive Fächer öffnen ComingSoon.
 - [ ] Elternbereich: PIN, PIN-Reset (17 × 4), Minigame-Toggle, getrennte
-  Lautstärke für Systemtöne/Sprache (Musik vorbereitet), Fortschritt löschen.
+  Lautstärke für Systemtöne/Sprache (Musik vorbereitet), Fortschritt löschen,
+  „Über Fill & Lizenzen“ mit Versionsnummer und lesbaren Lizenztexten.
 - [ ] Lektion: 10 Zitronen, Numpad/Tastatur/Choice/Drag, 1-s-Feedback, Münzvergabe.
 - [ ] Fill Flight: Münzabzug, Permadeath, Highscore, gesperrter Zugang bei Toggle.
 - [ ] Browser/Android: Touch, Landscape, TTS-Fallback.
@@ -375,7 +383,9 @@ verarbeitet. Ein Fortschritts-Reset ist im Elternbereich möglich.
 Der Quellcode und die mit Aseprite erstellten Grafiken stehen unter der
 **MIT-Lizenz** (siehe `LICENSE`), sofern nicht anders angegeben. Fremdteile
 sind vollständig gelistet in **`THIRD-PARTY-NOTICES.md`**; die Lizenztexte
-liegen unter `LICENSES/` und werden in die Builds kopiert.
+liegen unter `LICENSES/` und werden in die Builds kopiert. In der App sind sie
+unter **Elternbereich → Über Fill & Lizenzen** einsehbar; der Herkunftsnachweis
+für eigene Medien steht in `ASSET_PROVENANCE.md`.
 
 **Enthalten:**
 - Noto Sans / Noto Sans Math / Noto Sans Symbols 2 – **SIL OFL 1.1**

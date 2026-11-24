@@ -5,10 +5,26 @@ GODOT_BIN="${GODOT_BIN:-godot}"
 cd "$ROOT"
 mkdir -p build/web
 STATUS=0
-timeout 300 "$GODOT_BIN" --headless --path . --export-release "Web" build/web/index.html || STATUS=$?
-if [ "$STATUS" -ne 0 ] && [ "$STATUS" -ne 124 ]; then
-  echo "Web-Export fehlgeschlagen (Status $STATUS)." >&2
-  exit "$STATUS"
+MARKER="$(mktemp)"
+timeout "${EXPORT_TIMEOUT:-300}" "$GODOT_BIN" --headless --path . --export-release "Web" build/web/index.html || STATUS=$?
+
+# Godot beendet sich gelegentlich nach "[DONE] savepack" nicht. Ein Timeout ist
+# deshalb kein Fehler, solange alle Export-Artefakte frisch geschrieben wurden.
+EXPORTED=1
+for file in index.html index.js index.pck index.wasm; do
+  if [ ! -f "build/web/$file" ] || [ ! "build/web/$file" -nt "$MARKER" ]; then
+    EXPORTED=0
+  fi
+done
+rm -f "$MARKER"
+
+if [ "$STATUS" -eq 124 ] && [ "$EXPORTED" -eq 1 ]; then
+  echo "Hinweis: Godot lief in den Timeout, die Export-Dateien sind aber vollständig."
+  STATUS=0
+fi
+if [ "$STATUS" -ne 0 ] || [ "$EXPORTED" -ne 1 ]; then
+  echo "Web-Export fehlgeschlagen (Status $STATUS, vollständig=$EXPORTED)." >&2
+  exit 1
 fi
 rm -rf build/web/tts-assets
 mkdir -p build/web/tts-assets/voices
@@ -52,6 +68,10 @@ fi
 if [ -d LICENSES ]; then
   mkdir -p build/web/LICENSES
   cp LICENSES/*.txt build/web/LICENSES/
+fi
+if [ -f LICENSE ]; then
+  cp LICENSE build/web/LICENSE
+  cp LICENSE build/web/LICENSES/LICENSE
 fi
 if [ -f LICENSES/SOURCE-OFFER.md ]; then
   cp LICENSES/SOURCE-OFFER.md build/web/SOURCE-OFFER.md

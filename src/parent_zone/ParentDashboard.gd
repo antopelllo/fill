@@ -5,11 +5,13 @@ signal back_requested
 
 const PROFILE_SCENE := preload("res://src/core_ui/ProfileSetup.tscn")
 const TASK_GENERATOR_SCENE := preload("res://src/parent_zone/TaskGenerator.tscn")
+const CREDITS_SCENE := preload("res://src/core_ui/CreditsView.tscn")
 
 var _recommendation_label: Label
 var _profile_button: Button
 var _profile_overlay: Control
 var _generator_overlay: Control
+var _credits_overlay: Control
 
 @onready var back_button: Button = $RootMargin/VBox/Header/BackButton
 @onready var title_label: Label = $RootMargin/VBox/Header/TitleBox/TitleLabel
@@ -116,6 +118,7 @@ func _ready() -> void:
 	TaskLibrary.changed.connect(_refresh)
 	reset_overlay.visible = false
 	_build_profile_button()
+	_build_about_button()
 	_build_recommendation()
 	_refresh()
 
@@ -137,6 +140,42 @@ func _build_profile_button() -> void:
 	header.add_child(_profile_button)
 	if pin_chip != null:
 		header.move_child(_profile_button, pin_chip.get_index())
+
+
+func _build_about_button() -> void:
+	var side := get_node_or_null("RootMargin/VBox/Main/SideScroll/Side") as VBoxContainer
+	if side == null:
+		return
+	var button := Button.new()
+	button.text = "Über Fill & Lizenzen"
+	button.tooltip_text = "Version, Herkunft und vollständige Lizenztexte"
+	button.custom_minimum_size = Vector2(0, 44)
+	button.focus_mode = Control.FOCUS_ALL
+	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	FillTheme.apply_button_skin(button, FillTheme.WHITE, FillTheme.TEAL_DEEP, 18)
+	FillTheme.style_button_text(button, 15, FillTheme.TEAL_DEEP)
+	button.pressed.connect(_show_credits)
+	side.add_child(button)
+
+
+func _show_credits() -> void:
+	SFXManager.play_click()
+	if is_instance_valid(_credits_overlay):
+		return
+	var overlay := CREDITS_SCENE.instantiate() as CreditsView
+	if overlay == null:
+		return
+	add_child(overlay)
+	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	overlay.z_index = 150
+	overlay.closed.connect(_close_credits)
+	_credits_overlay = overlay
+
+
+func _close_credits() -> void:
+	if is_instance_valid(_credits_overlay):
+		_credits_overlay.queue_free()
+	_credits_overlay = null
 
 
 func _build_recommendation() -> void:

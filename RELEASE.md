@@ -1,0 +1,159 @@
+# Release-Vorbereitung (P0)
+
+Diese Datei ist die Abhakliste für die Veröffentlichung. Stand: 24.11.2026.
+
+## Status
+
+| Punkt | Status | Nachweis / nächster Schritt |
+|---|---|---|
+| Git-Repository | **erledigt** | `git log`, erster Commit `Initialer Stand` |
+| Web-Export-Hänger | **erledigt** | Export nach `/tmp` und `build/web/` je 2–3 s, Exit 0; Bauskript prüft jetzt zusätzlich die Artefakte |
+| Web-Build mit Piper | **im Browser geprüft** | Desktop-Chromium: DE 63.532 Bytes, EN 83.500 Bytes, keine Konsolenfehler |
+| Lizenz-/Credits-Bildschirm | **erledigt** | Elternbereich → „Über Fill & Lizenzen“, `tools/check_credits.gd` grün |
+| Versionsnummer | **erledigt** | `application/config/version="1.0.0"`, im Credits-Screen sichtbar |
+| Eigenproduktions-Nachweis | **Vorlage fertig** | `ASSET_PROVENANCE.md` ausfüllen und unterschreiben |
+| Android-Gerätetest | **offen** | Checkliste unten, Gerät per `adb` anschließen |
+| Android-Gradle-Vorlage | **erledigt** | `tools/install_android_template.sh` (entpackt `android_source.zip`, setzt `android/.build_version`) |
+| AAB signiert | **Werkzeugkette getestet** | Debug-Zertifikat: 28 MB AAB, `jarsigner` gültig; nur der echte Release-Keystore fehlt |
+| Markenrecherche „Fill“ | **offen** | Recherche links unten, vor kommerzieller Veröffentlichung |
+| Store-Metadaten | **offen** | Screenshots, Beschreibung, Datenschutztext |
+
+## 1. Release-Keystore
+
+Der Keystore ist die Identität der App. **Einmal anlegen, sicher sichern.**
+Geht er verloren, sind keine Updates im Play Store mehr möglich.
+
+```bash
+export FILL_KEYSTORE="$HOME/.config/fill/fill-release.keystore"
+export FILL_KEYSTORE_USER="fill"
+tools/create_release_keystore.sh
+```
+
+Sicher aufbewahren (nicht im Repository):
+
+- `fill-release.keystore`
+- Passwort (Passwortmanager)
+- Alias (`fill`)
+- Zertifikats-Fingerprint (`keytool -list -v -keystore …`)
+
+Das Skript legt die Datei mit `chmod 600` an; `*.keystore` und `*.jks` sind
+bereits in `.gitignore`.
+
+## 2. Signiertes AAB bauen
+
+```bash
+tools/install_android_template.sh          # einmalig, für Gradle-Build
+export FILL_KEYSTORE="$HOME/.config/fill/fill-release.keystore"
+export FILL_KEYSTORE_PASSWORD="…"
+tools/build_android_release.sh
+# → build/android/fill-release.aab
+```
+
+Das Skript übergibt die Zugangsdaten nur über die von Godot unterstützten
+Umgebungsvariablen (`GODOT_ANDROID_KEYSTORE_RELEASE_*`). Sie landen **nicht** in
+`export_presets.cfg`.
+
+Die Gradle-Vorlage belegt entpackt ca. 1,1 GB unter `android/` und ist
+vollständig per `.gitignore` ausgeschlossen. Sie wird nicht mit ausgeliefert.
+
+Voraussetzungen:
+
+- Android SDK + JDK in Godot unter *Editor → Editor-Einstellungen → Export →
+  Android* hinterlegt.
+- Export-Templates 4.7.2 installiert.
+- `version/code` in `export_presets.cfg` vor jedem Upload erhöhen.
+
+Signatur prüfen:
+
+```bash
+jarsigner -verify -verbose build/android/fill-release.aab | head
+keytool -printcert -jarfile build/android/fill-release.aab
+```
+
+### Getestet am 24.11.2026
+
+- Vorlage installiert, `android/.build_version` = `4.7.2.stable`.
+- AAB mit Debug-Zertifikat gebaut (`fill-signed-test.aab`, 28 MB).
+- `jarsigner -verify`: „JAR-Datei verifiziert“.
+- Der Test-Keystore ist **nicht** der Release-Keystore und wurde gelöscht.
+
+## 3. Google-Play-Pflichten
+
+- [ ] `version/code` erhöht, `version/name` gesetzt.
+- [ ] Datenschutzerklärung: keine Datenerhebung, keine Netzwerkberechtigung,
+      Daten bleiben lokal (`user://save_data.json`).
+- [ ] Zielgruppe „Kinder“: keine Werbung, keine In-App-Käufe, kein Tracking.
+- [ ] Store-Eintrag: Screenshots (Tablet + Handy, Querformat), Beschreibung,
+      Icon 512×512, Feature-Grafik.
+- [ ] Data-Safety-Formular: „keine Daten erfasst/übertragen“.
+- [ ] Signiertes AAB im Play Console Upload testen (interner Testtrack).
+
+## 4. Android-Gerätetest
+
+APK installieren und starten:
+
+```bash
+adb devices
+adb install -r build/android/fill-debug.apk
+adb shell monkey -p org.fill.learning -c android.intent.category.LAUNCHER 1
+adb logcat -c && sleep 3 && adb logcat -d > build/android/logcat-start.txt
+```
+
+Auf dem Gerät prüfen:
+
+- [ ] Erster Start: Profil anlegen, Hauptmenü erscheint im Querformat.
+- [ ] Safe Area: Notch/Statusleiste überdecken keine Buttons.
+- [ ] Vorlesen: System-TTS liest Deutsch; Hinweis, falls keine Stimme installiert ist.
+- [ ] Eine komplette Runde je Fach (Mathe, Deutsch, Englisch, Code, Sach, Medien).
+- [ ] Mini-Game startet, Münze wird abgezogen, Highscore bleibt nach Neustart.
+- [ ] Elternbereich: PIN setzen, Dashboard, „Über Fill & Lizenzen“, Lizenztexte lesbar.
+- [ ] Rotation/Split-Screen: App bleibt im Querformat, Layout bricht nicht.
+- [ ] App in den Hintergrund und zurück: Fortschritt und laufende Aufgabe bleiben erhalten.
+- [ ] Flugmodus: App startet und funktioniert vollständig offline.
+- [ ] Speicher voll / App beenden: Save wird wiederhergestellt (`save_data.bak`).
+- [ ] Gerät mit Android 7 (minSdk 24) und ein aktuelles Gerät.
+- [ ] `adb logcat` enthält keine `ERROR`-/`SCRIPT ERROR`-Zeilen der App.
+
+## 5. Markenrecherche „Fill“
+
+„Fill“ ist ein häufiges Wort. Vor einer kommerziellen Veröffentlichung ist eine
+Recherche in den relevanten Nizza-Klassen nötig:
+
+- Klasse **9**: Lernsoftware, Apps, digitale Medien
+- Klasse **41**: Bildung, Ausbildung, Online-Kurse
+- Klasse **42**: Softwareentwicklung, SaaS
+
+Recherche:
+
+- DPMA-Register: <https://register.dpma.de/DPMAregister/marke/einsteiger>
+- EUIPO eSearch: <https://euipo.europa.eu/eSearch/>
+- WIPO Global Brand Database: <https://branddb.wipo.int/>
+
+Die Recherche ist keine Rechtsberatung. Bei Treffern in Klasse 9/41/42 vor der
+Veröffentlichung rechtliche Beratung einholen oder einen Zusatz im Namen wählen
+(z. B. „Fill Lernwelt“).
+
+## 6. Web-Veröffentlichung
+
+```bash
+GODOT_BIN="$HOME/Schreibtisch/Godot_v4.7.2-stable_linux.x86_64" tools/build_web.sh
+# oder permissiv und klein:
+FILL_NO_PIPER=1 GODOT_BIN=… tools/build_web.sh
+```
+
+- Standardbau: 306 MB inkl. Piper (GPLv3+ wegen espeak-ng) mit
+  `SOURCE-OFFER.md` und `LICENSES/`.
+- Permissiver Bau: ca. 42 MB, nur Browser-TTS.
+- Vor dem Upload `build/web/` über HTTPS ausliefern (kein `file://`).
+- itch.io: Querformat, Vollbild, `index.html` als Einstieg.
+
+## 7. Automatische Prüfungen
+
+```bash
+python3 tools/validate_lessons.py
+python3 tools/check_brands.py
+godot --headless --path . --script res://tools/check_credits.gd
+godot --headless --path . --script res://tools/check_math.gd
+```
+
+Alle vier müssen mit Exit-Code 0 enden.

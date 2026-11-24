@@ -1,0 +1,88 @@
+extends SceneTree
+
+const CREDITS_SCRIPT := preload("res://src/core_ui/CreditsView.gd")
+
+# Rauchtest für den Lizenz-/Credits-Bildschirm: baut die Szene auf, prüft die
+# Liste der Lizenzdateien und liest jeden Text einmal ein.
+# Aufruf: godot --headless --path . --script res://tools/check_credits.gd
+
+
+func _init() -> void:
+	_run.call_deferred()
+
+
+func _run() -> void:
+	var errors: Array[String] = []
+	var packed := load("res://src/core_ui/CreditsView.tscn") as PackedScene
+	if packed == null:
+		_fail(["CreditsView.tscn konnte nicht geladen werden."])
+		return
+	var view := packed.instantiate()
+	if view == null:
+		_fail(["CreditsView konnte nicht instanziiert werden."])
+		return
+	root.add_child(view)
+
+	var paths: Array = view.get("_license_paths")
+	if paths.size() != CREDITS_SCRIPT.LICENSE_ENTRIES.size():
+		errors.append("Lizenzliste unvollständig: %d von %d" % [paths.size(), CREDITS_SCRIPT.LICENSE_ENTRIES.size()])
+	for path in paths:
+		var text := FileAccess.get_file_as_string(str(path))
+		if text.strip_edges().is_empty():
+			errors.append("Lizenztext leer oder fehlend: %s" % path)
+
+	var select := view.get("_license_select") as OptionButton
+	if select == null or select.item_count != paths.size():
+		errors.append("Lizenz-Auswahl passt nicht zur Dateiliste.")
+	else:
+		for index in range(select.item_count):
+			view.call("_on_license_selected", index)
+			var field := view.get("_license_text") as TextEdit
+			if field == null or field.text.strip_edges().is_empty():
+				errors.append("Lizenztext wird nicht angezeigt: Index %d" % index)
+
+	var version := str(ProjectSettings.get_setting("application/config/version", ""))
+	if version.is_empty():
+		errors.append("application/config/version fehlt in project.godot.")
+
+	# Elternbereich: Button vorhanden und Overlay öffnet sich.
+	var dashboard_scene := load("res://src/parent_zone/ParentDashboard.tscn") as PackedScene
+	if dashboard_scene == null:
+		errors.append("ParentDashboard.tscn konnte nicht geladen werden.")
+	else:
+		var dashboard := dashboard_scene.instantiate()
+		root.add_child(dashboard)
+		var side := dashboard.get_node_or_null("RootMargin/VBox/Main/SideScroll/Side") as VBoxContainer
+		var about_button: Button = null
+		if side != null:
+			for child in side.get_children():
+				if child is Button and str(child.get("text")) == "Über Fill & Lizenzen":
+					about_button = child
+		if about_button == null:
+			errors.append("Button „Über Fill & Lizenzen“ fehlt im Elternbereich.")
+		else:
+			about_button.emit_signal("pressed")
+			var overlay: Control = dashboard.get("_credits_overlay")
+			if overlay == null or not is_instance_valid(overlay):
+				errors.append("Credits-Overlay öffnet sich nicht.")
+			elif overlay.get_script() != CREDITS_SCRIPT:
+				errors.append("Overlay nutzt nicht das CreditsView-Skript.")
+			dashboard.call("_close_credits")
+			overlay = dashboard.get("_credits_overlay")
+			if overlay != null and is_instance_valid(overlay):
+				errors.append("Credits-Overlay schließt nicht.")
+		dashboard.queue_free()
+
+	view.queue_free()
+	await create_timer(0.5).timeout
+	if errors.is_empty():
+		print("check_credits: OK (%d Lizenztexte, Version %s)" % [paths.size(), version])
+		quit(0)
+	else:
+		_fail(errors)
+
+
+func _fail(errors: Array[String]) -> void:
+	for error in errors:
+		printerr("check_credits: " + error)
+	quit(1)
