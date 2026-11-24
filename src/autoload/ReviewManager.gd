@@ -24,6 +24,8 @@ func _ready() -> void:
 	SaveManager.data_reset.connect(_on_data_reset)
 	if is_instance_valid(TaskLibrary):
 		TaskLibrary.changed.connect(invalidate_index)
+	if is_instance_valid(ContentPacks):
+		ContentPacks.changed.connect(invalidate_index)
 
 
 func invalidate_index() -> void:
@@ -179,6 +181,11 @@ func _ensure_index() -> void:
 			for grade in range(5):
 				for section_value in TaskLibrary.get_sections(str(subject_id), grade):
 					_index_section(str(subject_id), section_value, str(section_value.get("_generated_language", "de")))
+	if is_instance_valid(ContentPacks):
+		for subject_id in ContentPacks.SUPPORTED_SUBJECTS:
+			for grade in range(5):
+				for section_value in ContentPacks.get_sections(str(subject_id), grade):
+					_index_section(str(subject_id), section_value, str(section_value.get("_pack_language", "de")))
 	_index_ready = true
 
 

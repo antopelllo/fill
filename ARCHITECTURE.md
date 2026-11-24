@@ -74,7 +74,9 @@ res://
 │   ├── check_math.gd                   ✅ Math-Generator-Test (63 Abschnitte × 50 × 10 Aufgaben)
 │   ├── check_credits.gd                ✅ Credits-Screen, Lizenztexte, Elternbereich-Button
 │   ├── check_save.gd                   ✅ PIN-Hash/-Migration/-Sperre, Backup-Fallback
-│   ├── check_scenes.gd                 ✅ 22 Szenen instanziieren
+│   ├── check_content_packs.gd          ✅ Import, Override, Loader, Entfernen
+│   ├── build_content_pack.py           ✅ Content-Paket bauen/prüfen
+│   ├── check_scenes.gd                 ✅ 23 Szenen instanziieren
 │   ├── run_checks.sh                   ✅ alle Prüfungen in einem Lauf
 │   └── validate_lessons.py             ✅ Lesson-/Code-Inhaltsprüfung (JSON, IDs, Pfade, BFS)
 │
@@ -83,6 +85,7 @@ res://
     │   ├── SaveManager.gd              ✅ atomares Speichern, Backup, PIN, Settings
     │   ├── CoinManager.gd              ✅ Münzstand & Transaktionen
     │   ├── TaskLibrary.gd              ✅ eigene JSON-Sammlungen (`user://generated_lessons/`)
+    │   ├── ContentPacks.gd            ✅ Offline-Pakete (`user://content_packs/`)
     │   ├── SubjectRegistry.gd          ✅ Fächer-Registrierung & Default-Fächer
     │   ├── AnalyticsManager.gd         ✅ Erfolgsquote, Abschnitte, Lernzeit
     │   ├── SFXManager.gd               ✅ prozedurale Sounds + Custom-Audio
@@ -114,6 +117,7 @@ res://
     │   ├── PinSetup.tscn / .gd          ✅ 4-stellige PIN beim ersten Elternzugang/Reset
     │   ├── AdultMathReset.tscn / .gd    ✅ 17 × 4 als Erwachsenen-Hürde
     │   ├── ParentDashboard.tscn / .gd   ✅ Übersicht, Toggle, Reset, Fächer-Tabs
+    │   ├── ContentPacksView.tscn / .gd ✅ Zusatzinhalte importieren/entfernen
     │   ├── TaskGenerator.tscn / .gd     ✅ Aufgaben-Generator (Sammlungen, Aufgabeneditor,
     │   │                                   alle Lesson-Typen, JSON-Export)
     │   ├── AssetPicker.tscn / .gd       ✅ Bild-/Audioauswahl für generierte Aufgaben
@@ -157,16 +161,17 @@ res://
 1. `SaveManager` – muss zuerst laden.
 2. `CoinManager` – nutzt SaveManager.
 3. `TaskLibrary` – eigene Aufgaben-JSONs, Toggle `parent_settings.task_generator_enabled`.
-4. `SubjectRegistry` – Default-Fächer, bindet eigene Sammlungen ein.
-5. `AnalyticsManager` – nutzt SaveManager + SubjectRegistry.
-6. `SFXManager` – nutzt SaveManager (Volume).
-7. `TTSManager` – nutzt SaveManager (TTS-Toggle).
-8. `LayoutManager` – Fenster-/Rand-Anpassung (Desktop), Safe-Area (Mobile).
-9. `ReviewManager` – Spacing-Queue für falsch beantwortete JSON-Aufgaben
+4. `ContentPacks` – Offline-Content-Pakete, unabhängig vom Generator-Toggle.
+5. `SubjectRegistry` – Default-Fächer, bindet eigene Sammlungen ein.
+6. `AnalyticsManager` – nutzt SaveManager + SubjectRegistry.
+7. `SFXManager` – nutzt SaveManager (Volume).
+8. `TTSManager` – nutzt SaveManager (TTS-Toggle).
+9. `LayoutManager` – Fenster-/Rand-Anpassung (Desktop), Safe-Area (Mobile).
+10. `ReviewManager` – Spacing-Queue für falsch beantwortete JSON-Aufgaben
    (`review_queue`), Intervall 1/3/7/14/30 Tage, tägliche Wiederholungsrunde.
-10. `RewardManager` – Sticker pro geschafftem Abschnitt, Wochenauftrag
+11. `RewardManager` – Sticker pro geschafftem Abschnitt, Wochenauftrag
     (3 Abschnitte → Bonus-Sticker + Münze), Wochenstatistik; `StickerAlbum`.
-11. `BreakReminder` – zählt fokussierte Nutzungszeit und zeigt nach der
+12. `BreakReminder` – zählt fokussierte Nutzungszeit und zeigt nach der
     Elterneinstellung ein nicht-blockierendes Pausen-Banner; `reset_timer()`.
 
 ### Skalierung / Auflösung
@@ -226,6 +231,25 @@ SaveManager.get_highscore(game_id) / submit_highscore(game_id, score)
 SaveManager.get_subject_stats(subject_id) / set_subject_stats(...)
 SaveManager.get_completed_sections() / set_completed_sections(int)
 ```
+
+### ContentPacks
+
+```gdscript
+ContentPacks.install_from_path(path) -> Dictionary
+ContentPacks.install_from_text(text) -> Dictionary
+ContentPacks.validate_payload(payload) -> Dictionary
+ContentPacks.get_sections(subject_id, grade) -> Array[Dictionary]
+ContentPacks.merge_sections(base_sections, subject_id, grade) -> Array[Dictionary]
+ContentPacks.get_installed_packs() -> Array[Dictionary]
+ContentPacks.remove_pack(pack_id) -> bool
+ContentPacks.get_storage_root() -> String
+```
+
+Format `fill.contentpack`, Version 1; Ablage `user://content_packs/<pack_id>/pack.json`
+mit `pack.json.bak` beim Ersetzen. Gleiche Abschnitts-ID ersetzt den
+Basisabschnitt, neue IDs werden angehängt. `LessonLoader`, `CodeLessonLoader`,
+`SubjectRegistry` (Mathe) und `ReviewManager` binden die Abschnitte ein;
+`ContentPacks.changed` leert die Caches. Format/Runbook: `CONTENT_UPDATES.md`.
 
 ### CoinManager
 
@@ -702,8 +726,11 @@ Regular/Bold. Touch-Ziele mindestens 60×60 px.
   `tools/check_credits.gd` baut den Credits-Screen, liest alle Lizenzdateien
   und öffnet/schließt das Overlay über den Elternbereich-Button.
   `tools/check_save.gd` prüft PIN-Hashing/Migration/Sperre und den
-  Backup-Fallback; `tools/check_scenes.gd` instanziiert alle Hauptszenen.
+  Backup-Fallback; `tools/check_content_packs.gd` validiert, installiert,
+  ersetzt und entfernt Content-Pakete inkl. Loader-Einbindung;
+  `tools/check_scenes.gd` instanziiert alle Hauptszenen.
   `tools/run_checks.sh` bündelt alles, die CI nutzt denselben Einstieg.
+  `tools/build_content_pack.py --check` prüft ausgelieferte Pakete.
 - Szenen-/Pfadcheck über Godot-MCP (`get_project_info`, `run_project`).
 - Jeder Schritt wird erst abgeschlossen, wenn das Projekt fehlerfrei startet.
 - Export-Presets liegen in `export_presets.cfg`: **Web**, **Android APK**,

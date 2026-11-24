@@ -6,12 +6,14 @@ signal back_requested
 const PROFILE_SCENE := preload("res://src/core_ui/ProfileSetup.tscn")
 const TASK_GENERATOR_SCENE := preload("res://src/parent_zone/TaskGenerator.tscn")
 const CREDITS_SCENE := preload("res://src/core_ui/CreditsView.tscn")
+const CONTENT_PACKS_SCENE := preload("res://src/parent_zone/ContentPacksView.tscn")
 
 var _recommendation_label: Label
 var _profile_button: Button
 var _profile_overlay: Control
 var _generator_overlay: Control
 var _credits_overlay: Control
+var _content_packs_overlay: Control
 var _reduced_button: Button
 var _autoplay_button: Button
 var _break_select: OptionButton
@@ -121,7 +123,9 @@ func _ready() -> void:
 	TaskLibrary.changed.connect(_refresh)
 	reset_overlay.visible = false
 	_build_profile_button()
+	_build_content_header_button()
 	_build_accessibility_card()
+	_build_content_packs_button()
 	_build_about_button()
 	_build_recommendation()
 	_refresh()
@@ -144,6 +148,24 @@ func _build_profile_button() -> void:
 	header.add_child(_profile_button)
 	if pin_chip != null:
 		header.move_child(_profile_button, pin_chip.get_index())
+
+
+func _build_content_header_button() -> void:
+	var header := get_node_or_null("RootMargin/VBox/Header") as HBoxContainer
+	if header == null:
+		return
+	var button := Button.new()
+	button.text = "Inhalte"
+	button.tooltip_text = "Zusatzinhalte importieren oder entfernen"
+	button.custom_minimum_size = Vector2(120, 48)
+	button.focus_mode = Control.FOCUS_ALL
+	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	FillTheme.apply_button_skin(button, FillTheme.WHITE, FillTheme.TEAL_DEEP, 18)
+	FillTheme.style_button_text(button, 15, FillTheme.TEAL_DEEP)
+	button.pressed.connect(_show_content_packs)
+	header.add_child(button)
+	if _profile_button != null:
+		header.move_child(button, _profile_button.get_index())
 
 
 func _build_accessibility_card() -> void:
@@ -273,6 +295,42 @@ func _on_autoplay_pressed() -> void:
 	_style_toggle(_autoplay_button, enabled)
 	SFXManager.play_click()
 	_show_toast("Aufgaben werden automatisch vorgelesen." if enabled else "Automatisches Vorlesen aus.")
+
+
+func _build_content_packs_button() -> void:
+	var side := get_node_or_null("RootMargin/VBox/Main/SideScroll/Side") as VBoxContainer
+	if side == null:
+		return
+	var button := Button.new()
+	button.text = "Zusatzinhalte"
+	button.tooltip_text = "Neue Aufgabenpakete importieren oder entfernen"
+	button.custom_minimum_size = Vector2(0, 44)
+	button.focus_mode = Control.FOCUS_ALL
+	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	FillTheme.apply_button_skin(button, FillTheme.WHITE, FillTheme.TEAL_DEEP, 18)
+	FillTheme.style_button_text(button, 15, FillTheme.TEAL_DEEP)
+	button.pressed.connect(_show_content_packs)
+	side.add_child(button)
+
+
+func _show_content_packs() -> void:
+	SFXManager.play_click()
+	if is_instance_valid(_content_packs_overlay):
+		return
+	var overlay: Variant = CONTENT_PACKS_SCENE.instantiate()
+	if overlay == null:
+		return
+	add_child(overlay)
+	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	overlay.z_index = 150
+	overlay.closed.connect(_close_content_packs)
+	_content_packs_overlay = overlay
+
+
+func _close_content_packs() -> void:
+	if is_instance_valid(_content_packs_overlay):
+		_content_packs_overlay.queue_free()
+	_content_packs_overlay = null
 
 
 func _build_about_button() -> void:

@@ -20,24 +20,28 @@ if ! command -v "$GODOT_BIN" >/dev/null 2>&1 && [ ! -x "$GODOT_BIN" ]; then
   exit 69
 fi
 
-echo "[1/6] Inhalte"
+echo "[1/7] Inhalte"
 python3 tools/validate_lessons.py
 
-echo "[2/6] Marken"
+echo "[2/7] Marken"
 python3 tools/check_brands.py
 
-echo "[3/6] Import/Parse"
+echo "[3/7] Import/Parse"
 timeout 180 "$GODOT_BIN" --headless --path . --editor --quit >/dev/null
 
-echo "[4/6] SaveManager"
+echo "[4/7] SaveManager"
 FILL_SAVE_DIR="$CHECK_TMP/save" timeout 180 "$GODOT_BIN" --headless --path . \
   --script res://tools/check_save.gd
 
-echo "[5/6] Szenen"
+echo "[5/7] Zusatzinhalte"
+FILL_PACK_DIR="$CHECK_TMP/packs" FILL_SAVE_DIR="$CHECK_TMP/packs-save" timeout 180 "$GODOT_BIN" --headless --path . \
+  --script res://tools/check_content_packs.gd
+
+echo "[6/7] Szenen"
 FILL_SAVE_DIR="$CHECK_TMP/scenes" timeout 180 "$GODOT_BIN" --headless --path . \
   --script res://tools/check_scenes.gd
 
-echo "[6/6] Credits + Mathe"
+echo "[7/7] Credits + Mathe"
 FILL_SAVE_DIR="$CHECK_TMP/credits" timeout 180 "$GODOT_BIN" --headless --path . \
   --script res://tools/check_credits.gd
 timeout 300 "$GODOT_BIN" --headless --path . --script res://tools/check_math.gd

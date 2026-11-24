@@ -33,6 +33,9 @@ Die komplette MVP-App ist umgesetzt:
   (`tools/fetch_piper.sh`); Android/F-Droid nutzt System-TTS (kein GPL).
   Toggle im Elternbereich (`settings.neural_voice_enabled`).
 - Speichern: atomar mit `.tmp` + `.bak`, Save-Schema in `ARCHITECTURE.md`
+- Content-Updates: Offline-Pakete (`fill.contentpack` v1) über den Elternbereich;
+  neue Abschnitte werden angehängt, gleiche IDs ersetzen Basisabschnitte.
+  Format/Workflow: `CONTENT_UPDATES.md`.
 
 ## Builds
 
@@ -57,6 +60,12 @@ Die komplette MVP-App ist umgesetzt:
 
 ## Letzte Änderungen
 
+- Content-Update-Strategie umgesetzt: `ContentPacks`-Autoload, Import-UI
+  (`ContentPacksView`), Offline-Paketformat v1, Overrides per Abschnitts-ID,
+  `tools/build_content_pack.py`, `tools/check_content_packs.gd` und
+  `CONTENT_UPDATES.md` (Workflow, Verteilung, Rollback, Sicherheit).
+  Im Browser getestet: Import per Dateiauswahl (FileReader), Liste, Entfernen;
+  `pack_id`/Abschnitts-IDs gegen Pfad-Traversal gehärtet.
 - P1 Sicherheit: Eltern-PIN als PBKDF2-HMAC-SHA256 (50.000 Runden) mit Salt;
   Migration alter Klartext-PINs; Fehlversuch-Sperre (5 Versuche, 30 s bis
   5 min); Fallback beim atomaren Speichern überschreibt nie den alten Stand,

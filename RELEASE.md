@@ -17,6 +17,7 @@ Diese Datei ist die Abhakliste für die Veröffentlichung. Stand: 24.11.2026.
 | AAB signiert | **Werkzeugkette getestet** | Debug-Zertifikat: 28 MB AAB, `jarsigner` gültig; nur der echte Release-Keystore fehlt |
 | Markenrecherche „Fill“ | **offen** | Recherche links unten, vor kommerzieller Veröffentlichung |
 | Store-Metadaten | **offen** | Screenshots, Beschreibung, Datenschutztext |
+| Content-Updates | **erledigt** | Offline-Pakete, Import im Elternbereich; `CONTENT_UPDATES.md` |
 
 ## 1. Release-Keystore
 
@@ -107,6 +108,7 @@ Auf dem Gerät prüfen:
 - [ ] Eine komplette Runde je Fach (Mathe, Deutsch, Englisch, Code, Sach, Medien).
 - [ ] Mini-Game startet, Münze wird abgezogen, Highscore bleibt nach Neustart.
 - [ ] Elternbereich: PIN setzen, Dashboard, „Über Fill & Lizenzen“, Lizenztexte lesbar.
+- [ ] Elternbereich → Zusatzinhalte: Paket aus „Downloads“ importieren, Liste und Entfernen prüfen.
 - [ ] Rotation/Split-Screen: App bleibt im Querformat, Layout bricht nicht.
 - [ ] App in den Hintergrund und zurück: Fortschritt und laufende Aufgabe bleiben erhalten.
 - [ ] Flugmodus: App startet und funktioniert vollständig offline.

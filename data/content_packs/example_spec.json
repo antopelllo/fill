@@ -1,0 +1,13 @@
+{
+  "pack_id": "deutsch-k2-2026-11",
+  "title": "Deutsch Klasse 2 – November 2026",
+  "version": "2026.11.1",
+  "author": "Fill-Team",
+  "language": "de",
+  "created_at": "2026-11-24T12:00:00",
+  "min_app_version": "1.0.0",
+  "sections": [
+    {"file": "data/lessons/deutsch_k2.json", "id": "de_k2_s03"},
+    {"file": "data/lessons/deutsch_k2.json", "id": "de_k2_s04"}
+  ]
+}

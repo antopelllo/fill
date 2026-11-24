@@ -65,6 +65,7 @@ res://
 ├── LICENSE_AUDIT.md       Lizenz-, Marken- und TTS-Audit
 ├── ASSET_PROVENANCE.md    Herkunftsnachweis für Grafiken, Texte und Töne
 ├── RELEASE.md             P0-Abhakliste für Veröffentlichung (Keystore, Gerät, Marke)
+├── CONTENT_UPDATES.md     Content-Pakete: Format, Workflow, Verteilung, Rollback
 ├── export_presets.cfg     Web-, Android-APK- und Android-AAB-Presets
 ├── tools/build_web.sh     Web-Export + Piper-Paket (GPLv3, Standard)
 ├── tools/build_android_release.sh  Signiertes AAB (Play Store)
@@ -74,21 +75,25 @@ res://
 ├── tools/check_brands.py  Marken-Check für Inhalte und UI-Texte
 ├── tools/check_credits.gd Rauchtest für den Lizenz-/Credits-Bildschirm
 ├── tools/check_save.gd    PIN/Save-Tests (isoliertes Test-Verzeichnis)
-├── tools/check_scenes.gd  Szenen-Rauchtest (22 Szenen)
+├── tools/check_scenes.gd  Szenen-Rauchtest (23 Szenen)
+├── tools/check_content_packs.gd Paket-Import/-Override/-Loader-Test
+├── tools/build_content_pack.py  Content-Paket bauen und prüfen
 ├── tools/run_checks.sh    alle Prüfungen in einem Lauf
 ├── .github/workflows/ci.yml CI für Inhalte und Godot-Tests
 ├── project.godot          Autoloads, Landscape, Renderer, App-Icon, Version
 ├── main.tscn              Einstiegsszene
 ├── assets/                audio, fonts, mascot, ui, tts
 ├── data/lessons/          JSON-Lehrpfade (deutsch_k0–k4, english_k1–k4, code_k1–k4)
+├── data/content_packs/    Beispiel-Spec für Content-Pakete
 └── src/
-    ├── autoload/          SaveManager, CoinManager, TaskLibrary, SubjectRegistry,
-    │                      AnalyticsManager, SFXManager, TTSManager
+    ├── autoload/          SaveManager, CoinManager, TaskLibrary, ContentPacks,
+    │                      SubjectRegistry, AnalyticsManager, SFXManager, TTSManager
     ├── core_ui/           Hauptmenü, GradeSelector, LessonShell, Numpad,
     │                      Voll-Tastatur, ProgressTracker, Drag & Drop,
     │                      CreditsView (Über Fill & Lizenzen)
     ├── parent_zone/       PIN, Erwachsenen-Aufgabe, Dashboard, Analytics-Tabs,
-    │                      Aufgaben-Generator, Asset-Auswahl, Credits-Zugang
+    │                      Aufgaben-Generator, Asset-Auswahl, Credits-Zugang,
+    │                      Zusatzinhalte (ContentPacksView)
     ├── subjects/          fill_math, fill_deutsch (isoliert pro Fach)
     └── minigames/         fill_flight
 ```
@@ -106,6 +111,7 @@ res://
 | `SFXManager` | Prozedurale Sounds + optionales Custom-Audio |
 | `TTSManager` | Vorlesen: System-/Browser-TTS; optional Piper (de/en) per Settings-Toggle |
 | `BreakReminder` | Nicht-blockierender Pausenhinweis nach der im Elternbereich gewählten Zeit |
+| `ContentPacks` | Offline-Content-Pakete: Import, Validierung, Overrides, Entfernen |
 
 ### Speicherorte
 
@@ -123,6 +129,20 @@ Elternbereich → **Fortschritt löschen** (nach PIN/Erwachsenen-Aufgabe) lösch
 Münzen, Fortschritt, Analysen und Highscores; die Eltern-PIN und Einstellungen
 bleiben erhalten. Zum vollständigen Löschen kann die App-Datei über die
 Betriebssystem-Einstellungen entfernt werden.
+
+### Zusatzinhalte (ohne App-Update)
+
+Elternbereich → **Zusatzinhalte** → „Paket importieren …“. Pakete sind reine
+JSON-Dateien (`fill.contentpack`, Version 1); es wird kein Code ausgeführt und
+nichts übertragen. Neue Abschnitte werden angehängt, gleiche Abschnitts-IDs
+ersetzen den Basisabschnitt (Content-Patch). Details, Format und Rollback:
+[`CONTENT_UPDATES.md`](CONTENT_UPDATES.md).
+
+```bash
+python3 tools/build_content_pack.py --spec data/content_packs/example_spec.json \
+  --out build/packs/deutsch-k2-2026-11.fillpack.json
+python3 tools/build_content_pack.py --check build/packs/deutsch-k2-2026-11.fillpack.json
+```
 
 ### Save-Schema
 
@@ -193,9 +213,9 @@ GODOT_BIN=/pfad/zu/godot tools/run_checks.sh
 ```
 
 Das umfasst Lehrplan-Validator, Marken-Check, Import/Parse, SaveManager-Tests
-(PIN-Hash, Migration, Sperre, Backup-Fallback), Szenen-Rauchtest (22 Szenen),
-Credits-Screen und 31.500 Mathe-Aufgaben. Die CI führt dieselben Schritte aus
-(`.github/workflows/ci.yml`).
+(PIN-Hash, Migration, Sperre, Backup-Fallback), Content-Paket-Tests,
+Szenen-Rauchtest (23 Szenen), Credits-Screen und 31.500 Mathe-Aufgaben. Die CI
+führt dieselben Schritte aus (`.github/workflows/ci.yml`).
 
 Checkliste:
 

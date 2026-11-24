@@ -97,6 +97,8 @@ func _ready() -> void:
 		register_subject(config as Dictionary)
 	if is_instance_valid(TaskLibrary):
 		TaskLibrary.changed.connect(_on_task_library_changed)
+	if is_instance_valid(ContentPacks):
+		ContentPacks.changed.connect(_on_task_library_changed)
 
 
 func _on_task_library_changed() -> void:
@@ -251,6 +253,8 @@ func _sections_for(subject_id: String, grade: int) -> Array:
 		sections = MathGenerator.get_sections(safe_grade)
 		if TaskLibrary.is_enabled():
 			sections.append_array(TaskLibrary.get_sections(subject_id, safe_grade))
+		if is_instance_valid(ContentPacks):
+			sections.append_array(ContentPacks.get_sections(subject_id, safe_grade))
 	else:
 		var prefix := str(LESSON_PREFIXES.get(subject_id, ""))
 		if not prefix.is_empty():

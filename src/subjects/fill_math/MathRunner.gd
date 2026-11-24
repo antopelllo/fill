@@ -9,7 +9,9 @@ func _build_tasks(grade: int) -> Array[Dictionary]:
 	var base_count := MathGenerator.get_section_count(grade)
 	var generated: Array[Dictionary] = []
 	if TaskLibrary.is_enabled():
-		generated = TaskLibrary.get_sections(_subject_id, grade)
+		generated.append_array(TaskLibrary.get_sections(_subject_id, grade))
+	if is_instance_valid(ContentPacks):
+		generated.append_array(ContentPacks.get_sections(_subject_id, grade))
 	var section_count := base_count + generated.size()
 	if section_count <= 0:
 		return []

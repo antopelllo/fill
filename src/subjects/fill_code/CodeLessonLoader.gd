@@ -76,6 +76,8 @@ static func _load_sections(grade: int) -> Array[Dictionary]:
 		resolved_grade -= 1
 	if TaskLibrary.is_enabled():
 		sections.append_array(TaskLibrary.get_sections("fill_code", clampi(grade, 1, 4)))
+	if is_instance_valid(ContentPacks):
+		sections = ContentPacks.merge_sections(sections, "fill_code", clampi(grade, 1, 4))
 	return sections
 
 

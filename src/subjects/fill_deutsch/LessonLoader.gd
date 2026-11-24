@@ -36,6 +36,8 @@ static func load_subject(subject_id: String, grade: int) -> Dictionary:
 		sections = (sections_value as Array).duplicate()
 	if TaskLibrary.is_enabled():
 		sections.append_array(TaskLibrary.get_sections(subject_id, grade))
+	if is_instance_valid(ContentPacks):
+		sections = ContentPacks.merge_sections(sections, subject_id, grade)
 	data["sections"] = sections
 	return data
 
