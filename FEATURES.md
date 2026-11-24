@@ -340,8 +340,11 @@ Start nur mit mindestens eine Münze; jeder Versuch (auch „Nochmal“) kostet
   klick- und listenbasiert (Körbe, Karten, Paare, Bilder, Fragen, Münzen,
   Start/Ziel) – JSON ist nur ein optionaler Expertenmodus für Sonderfälle.
   Aufgaben lassen sich anlegen, bearbeiten, duplizieren und einzeln löschen;
-  die letzte Aufgabe löscht auch die JSON-Datei. Der Asset-Picker macht Bilder
-  aus `assets/ui`, `assets/mascot` und `data/picture_index.json` auswählbar.
+  die letzte Aufgabe löscht auch die JSON-Datei. **„Als Paket exportieren“**
+  schreibt die Sammlung als `.fillpack.json` (Content-Paket v1) inkl.
+  Prüfsumme – für Repo, GitHub-Release oder direkten Import. Der Asset-Picker
+  macht Bilder aus `assets/ui`, `assets/mascot` und `data/picture_index.json`
+  auswählbar.
   Beim Ausschalten werden die gespeicherten Sammlungen nicht gelöscht, aber
   nicht mehr geladen.
 - **Reset:** Fortschritt löschen mit Bestätigungsdialog

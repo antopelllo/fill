@@ -36,17 +36,32 @@ if [ -z "$PACK_ID" ] || [ -z "$VERSION" ]; then
   exit 65
 fi
 
-OUT="$OUT_DIR/${PACK_ID}-${VERSION}.fillpack.json"
-mkdir -p "$OUT_DIR"
+IS_PACK=$(python3 - "$SPEC" <<'PY'
+import json, sys
+data = json.load(open(sys.argv[1], encoding="utf-8"))
+print("1" if data.get("format") == "fill.contentpack" else "0")
+PY
+)
 
+mkdir -p "$OUT_DIR"
 echo "== Inhalte prüfen =="
 python3 tools/validate_lessons.py
 
-echo "== Paket bauen =="
-python3 tools/build_content_pack.py --spec "$SPEC" --out "$OUT"
+if [ "$IS_PACK" = "1" ]; then
+  OUT="$OUT_DIR/$(basename "$SPEC")"
+  cp "$SPEC" "$OUT"
+  echo "== Fertiges Paket übernehmen =="
+else
+  OUT="$OUT_DIR/${PACK_ID}-${VERSION}.fillpack.json"
+  echo "== Paket bauen =="
+  python3 tools/build_content_pack.py --spec "$SPEC" --out "$OUT"
+fi
 
 echo "== Paket prüfen =="
 python3 tools/build_content_pack.py --check "$OUT"
+if [ ! -f "$OUT.sha256" ]; then
+  sha256sum "$OUT" > "$OUT.sha256"
+fi
 
 echo
 echo "Fertig:"

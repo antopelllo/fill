@@ -60,6 +60,11 @@ Die komplette MVP-App ist umgesetzt:
 
 ## Letzte Änderungen
 
+- Aufgaben-Generator exportiert Sammlungen jetzt als `.fillpack.json`
+  (`ContentPacks.build_pack_from_section`/`save_pack_to`, Desktop-Dateidialog,
+  Android-Downloads, Web-Download); fertige Pakete können als
+  `data/content_packs/<pack_id>.json` ins Repo und über den Tag-Workflow
+  veröffentlicht werden.
 - Content-Release-Wege dokumentiert und automatisiert:
   `tools/release_content_pack.sh`, `tools/bump_app_version.sh`,
   `.github/workflows/content-release.yml` (GitHub-Release per

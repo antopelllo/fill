@@ -75,6 +75,8 @@ Innerhalb eines Pakets müssen Abschnitts- und Aufgaben-IDs eindeutig sein.
 
 ## 3. Autoren-Workflow
 
+### Variante A: aus dem Repo (Builder)
+
 1. **Inhalt bearbeiten** in `data/lessons/<fach>_k<stufe>.json`.
 2. **Basis prüfen**: `python3 tools/validate_lessons.py` → 0 Fehler.
 3. **Spec schreiben** (siehe `data/content_packs/example_spec.json`):
@@ -110,6 +112,25 @@ Innerhalb eines Pakets müssen Abschnitts- und Aufgaben-IDs eindeutig sein.
    (enthält `check_content_packs.gd`: Validierung, Installation, Loader,
    Override, Entfernen)
 7. **Veröffentlichen**: Paket + `.sha256` auf die Download-Seite legen.
+
+### Variante B: direkt im Elternbereich bauen
+
+Der Aufgaben-Generator kann eine Sammlung als fertiges Content-Paket
+exportieren – ohne Texteditor:
+
+1. Elternbereich → **Aufgaben-Generator**, Fach und Klasse wählen.
+2. Sammlung anlegen, Aufgaben bearbeiten, **Sammlung speichern**.
+3. **Als Paket exportieren**:
+   - Desktop: Zielort wählen (z. B. `data/content_packs/`).
+   - Android: wird nach „Downloads“ geschrieben (Fallback: Dateiauswahl).
+   - Web: Browser-Download.
+4. Das Ergebnis ist ein `.fillpack.json` mit `pack_id`, Version, Autor und
+   SHA-256-Datei. Es kann direkt importiert oder ins Repo gelegt werden.
+
+Für das Repo die Datei als `data/content_packs/<pack_id>.json` ablegen; der
+Release-Workflow erkennt fertige Pakete am `"format": "fill.contentpack"`.
+Für saubere IDs/Titel und mehrere Abschnitte den CLI-Weg (Variante A) nutzen.
+
 
 ### Koexistenz mit App-Releases
 

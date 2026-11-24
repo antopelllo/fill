@@ -80,6 +80,64 @@ func _run() -> void:
 	if loader.get_section_count("fill_deutsch", 2) != base_count:
 		errors.append("LessonLoader zählt nach dem Entfernen falsch.")
 
+	# Override: gleiche Abschnitts-ID ersetzt den Basisabschnitt, ohne zu wachsen.
+	var override := _make_override_pack()
+	var override_result: Dictionary = cp.install_from_text(JSON.stringify(override))
+	if not bool(override_result.get("ok", false)):
+		errors.append("Override-Paket wurde abgelehnt: %s" % str(override_result.get("message", "")))
+	if loader.get_section_count("fill_deutsch", 2) != base_count:
+		errors.append("Override verändert die Abschnittsanzahl.")
+	var data: Dictionary = loader.load_subject("fill_deutsch", 2)
+	var sections: Array = data.get("sections", [])
+	var target_index := -1
+	for index in sections.size():
+		if str((sections[index] as Dictionary).get("id", "")) == "de_k2_s03":
+			target_index = index
+			break
+	if target_index < 0:
+		errors.append("Basisabschnitt de_k2_s03 nicht gefunden.")
+	else:
+		var override_tasks: Array = loader.load_tasks("fill_deutsch", 2, target_index)
+		if override_tasks.size() != 1 or str(override_tasks[0].get("id", "")) != "override_t01":
+			errors.append("Override-Aufgaben ersetzen den Basisabschnitt nicht.")
+	cp.remove_pack("override_pack")
+
+	# Export aus dem Aufgaben-Generator (build_pack_from_section + save_pack_to)
+	var generated_section := {
+		"id": "",
+		"title": "Exportierter Abschnitt",
+		"type": "choice",
+		"tasks": [{
+			"id": "gen_export_t01",
+			"type": "choice",
+			"prompt": "Exportiert?",
+			"choices": ["Ja", "Nein"],
+			"answer": "Ja"
+		}]
+	}
+	var exported: Dictionary = cp.build_pack_from_section(
+		"fill_medienkompetenz", 2, generated_section,
+		"Ein sehr langer Titel für einen exportierten Medien-Abschnitt", "Test")
+	if exported.is_empty():
+		errors.append("Exportpaket konnte nicht gebaut werden.")
+	else:
+		var pack_id := str(exported.get("pack_id", ""))
+		if pack_id.length() > 64:
+			errors.append("Exportierte pack_id ist zu lang (%d)." % pack_id.length())
+		var export_path := str(cp.get_storage_root()).path_join("export-test.fillpack.json")
+		var saved: Dictionary = cp.save_pack_to(exported, export_path)
+		if not bool(saved.get("ok", false)):
+			errors.append("Export speichern fehlgeschlagen: %s" % str(saved.get("message", "")))
+		elif not FileAccess.file_exists(export_path) or not FileAccess.file_exists(export_path + ".sha256"):
+			errors.append("Exportdatei oder Prüfsumme fehlt.")
+		else:
+			var install_export: Dictionary = cp.install_from_path(export_path)
+			if not bool(install_export.get("ok", false)):
+				errors.append("Exportiertes Paket lässt sich nicht installieren: %s" % str(install_export.get("message", "")))
+			elif cp.get_sections("fill_medienkompetenz", 2).size() != 1:
+				errors.append("Exportierter Abschnitt erscheint nicht.")
+			cp.remove_pack(pack_id)
+
 	if errors.is_empty():
 		print("check_content_packs: OK (Basisabschnitte %d)" % base_count)
 		quit(0)

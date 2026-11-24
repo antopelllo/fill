@@ -116,6 +116,91 @@ func merge_sections(base_sections: Array, subject_id: String, grade: int) -> Arr
 	return result
 
 
+func build_pack_from_section(subject_id: String, grade: int, section: Dictionary, title: String, author: String = "") -> Dictionary:
+	if not SUPPORTED_SUBJECTS.has(subject_id):
+		return {}
+	var safe_grade := clampi(grade, 0, 4)
+	var cleaned := section.duplicate(true)
+	for key in [
+		"_generated_path", "_generated_task_count", "_generated_language",
+		"_generated_subject", "_generated_grade", "_created_at",
+		"_pack_id", "_pack_version", "_pack_title", "_pack_language", "_packed"
+	]:
+		cleaned.erase(key)
+	var safe_title := title.strip_edges()
+	if safe_title.is_empty():
+		safe_title = str(cleaned.get("title", "Eigene Aufgaben")).strip_edges()
+	if safe_title.is_empty():
+		safe_title = "Eigene Aufgaben"
+	cleaned["title"] = safe_title
+	var pack_id := build_pack_id(subject_id, safe_grade, safe_title)
+	if str(cleaned.get("id", "")).strip_edges().is_empty():
+		cleaned["id"] = pack_id
+	var payload := {
+		"format": FORMAT,
+		"format_version": FORMAT_VERSION,
+		"pack_id": pack_id,
+		"title": safe_title,
+		"version": default_pack_version(),
+		"author": author.strip_edges() if not author.strip_edges().is_empty() else "Eltern",
+		"language": "en" if subject_id == "fill_english" else "de",
+		"created_at": Time.get_datetime_string_from_system(true),
+		"min_app_version": str(ProjectSettings.get_setting("application/config/version", "1.0.0")),
+		"sections": [{"subject": subject_id, "grade": safe_grade, "section": cleaned}]
+	}
+	var validation := validate_payload(payload)
+	if not bool(validation.get("ok", false)):
+		push_warning("ContentPacks: Exportpaket ungültig: " + str(validation.get("message", "")))
+		return {}
+	return payload
+
+
+func build_pack_id(subject_id: String, grade: int, title: String) -> String:
+	var prefix := subject_id.trim_prefix("fill_")
+	var slug := _slugify(title)
+	if slug.is_empty():
+		slug = "eigene"
+	var stamp := Time.get_datetime_string_from_system(true).replace("-", "").replace(":", "").replace("T", "")
+	var compact := stamp.substr(0, mini(12, stamp.length()))
+	var base := "parent_%s_k%d_%s" % [prefix, clampi(grade, 0, 4), slug.substr(0, 24)]
+	var max_base := 64 - compact.length() - 1
+	if base.length() > max_base:
+		base = base.substr(0, max_base)
+	return "%s_%s" % [base, compact]
+
+
+func default_pack_version() -> String:
+	var date := Time.get_date_string_from_system()
+	var time := Time.get_time_string_from_system()
+	var compact_time := (time.substr(0, 2) + time.substr(3, 2)) if time.length() >= 5 else "0000"
+	return "%s-%s" % [date.replace("-", "."), compact_time]
+
+
+func save_pack_to(payload: Dictionary, path: String) -> Dictionary:
+	var validation := validate_payload(payload)
+	if not bool(validation.get("ok", false)):
+		return {"ok": false, "message": str(validation.get("message", "Paket ist ungültig."))}
+	var target := path.strip_edges()
+	if target.is_empty():
+		return {"ok": false, "message": "Kein Zielpfad angegeben."}
+	if not target.to_lower().ends_with(".json"):
+		target += ".fillpack.json"
+	if not _write_json_atomic(target, payload):
+		return {"ok": false, "message": "Das Paket konnte nicht geschrieben werden."}
+	var text := JSON.stringify(payload, "\t", false)
+	var digest := text.sha256_text()
+	var sidecar := FileAccess.open(target + ".sha256", FileAccess.WRITE)
+	if sidecar != null:
+		sidecar.store_string("%s  %s\n" % [digest, target.get_file()])
+		sidecar.close()
+	return {
+		"ok": true,
+		"path": target,
+		"sha256": digest,
+		"message": "Paket gespeichert: %s" % target.get_file()
+	}
+
+
 func install_from_path(path: String) -> Dictionary:
 	if not FileAccess.file_exists(path):
 		return _fail("Die Datei wurde nicht gefunden.")
@@ -383,7 +468,33 @@ func _is_safe_id(value: String) -> bool:
 		return false
 	if value.contains("/") or value.contains("\\"):
 		return false
-	return value.validate_filename() == value
+	var regex := RegEx.new()
+	regex.compile("^[A-Za-z0-9._-]+$")
+	return regex.search(value) != null
+
+
+func _slugify(text: String) -> String:
+	var lowered := text.to_lower()
+	var replacements := {
+		"ä": "ae", "ö": "oe", "ü": "ue", "ß": "ss",
+		"á": "a", "à": "a", "â": "a", "é": "e", "è": "e",
+		"ê": "e", "í": "i", "ó": "o", "ú": "u", "ñ": "n"
+	}
+	for key in replacements.keys():
+		lowered = lowered.replace(str(key), str(replacements[key]))
+	var slug := ""
+	for index in lowered.length():
+		var ch := lowered.substr(index, 1)
+		if (ch >= "a" and ch <= "z") or (ch >= "0" and ch <= "9"):
+			slug += ch
+		elif ch == " " or ch == "-" or ch == "_":
+			slug += "_"
+	slug = slug.strip_edges().replace("__", "_")
+	while slug.begins_with("_"):
+		slug = slug.substr(1)
+	while slug.ends_with("_"):
+		slug = slug.substr(0, slug.length() - 1)
+	return slug
 
 
 func _fail(message: String) -> Dictionary:

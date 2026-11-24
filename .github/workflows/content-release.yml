@@ -54,8 +54,16 @@ jobs:
       - name: Validieren und bauen
         run: |
           python3 tools/validate_lessons.py
-          python3 tools/build_content_pack.py --spec "$SPEC" --out "$OUT"
+          IS_PACK=$(python3 -c 'import json,sys;d=json.load(open(sys.argv[1],encoding="utf-8"));print("1" if d.get("format")=="fill.contentpack" else "0")' "$SPEC")
+          if [ "$IS_PACK" = "1" ]; then
+            cp "$SPEC" "$OUT"
+          else
+            python3 tools/build_content_pack.py --spec "$SPEC" --out "$OUT"
+          fi
           python3 tools/build_content_pack.py --check "$OUT"
+          if [ ! -f "$OUT.sha256" ]; then
+            sha256sum "$OUT" > "$OUT.sha256"
+          fi
 
       - name: Release-Notizen
         if: startsWith(github.ref, 'refs/tags/content-')

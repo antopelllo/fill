@@ -338,7 +338,10 @@ var _advanced_toggle: CheckButton
 var _advanced_box: VBoxContainer
 var _status_label: Label
 var _save_collection_button: Button
+var _export_pack_button: Button
 var _delete_collection_button: Button
+var _export_dialog: FileDialog
+var _pending_export: Dictionary = {}
 var _task_save_button: Button
 var _task_cancel_button: Button
 var _asset_picker: AssetPicker
@@ -384,6 +387,7 @@ func _ready() -> void:
 		_subject_id = last_subject
 	_grade = SaveManager.get_selected_grade()
 	_build_ui()
+	_build_export_dialog()
 	_rebuild_subject_option()
 	_rebuild_grade_option()
 	_refresh_collection_list()
@@ -610,6 +614,16 @@ func _build_editor_header() -> void:
 	FillTheme.style_button_text(_save_collection_button, 15, FillTheme.WHITE)
 	_save_collection_button.pressed.connect(_on_save_collection_pressed)
 	header.add_child(_save_collection_button)
+	_export_pack_button = Button.new()
+	_export_pack_button.text = "Als Paket exportieren"
+	_export_pack_button.tooltip_text = "Sammlung als .fillpack.json für Repo oder GitHub-Release exportieren"
+	_export_pack_button.custom_minimum_size = Vector2(196, 44)
+	_export_pack_button.focus_mode = Control.FOCUS_ALL
+	_export_pack_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	FillTheme.apply_button_skin(_export_pack_button, FillTheme.TEAL_STRONG, FillTheme.WHITE, 16)
+	FillTheme.style_button_text(_export_pack_button, 15, FillTheme.WHITE)
+	_export_pack_button.pressed.connect(_on_export_pack_pressed)
+	header.add_child(_export_pack_button)
 	_delete_collection_button = Button.new()
 	_delete_collection_button.text = "Löschen"
 	_delete_collection_button.custom_minimum_size = Vector2(100, 44)
@@ -619,6 +633,72 @@ func _build_editor_header() -> void:
 	FillTheme.style_button_text(_delete_collection_button, 15, FillTheme.WHITE)
 	_delete_collection_button.pressed.connect(_on_delete_collection_pressed)
 	header.add_child(_delete_collection_button)
+
+
+func _build_export_dialog() -> void:
+	_export_dialog = FileDialog.new()
+	_export_dialog.file_mode = FileDialog.FILE_MODE_SAVE_FILE
+	_export_dialog.access = FileDialog.ACCESS_FILESYSTEM
+	_export_dialog.use_native_dialog = true
+	_export_dialog.filters = PackedStringArray(["*.json ; Content-Paket"])
+	_export_dialog.title = "Content-Paket speichern"
+	_export_dialog.file_selected.connect(_on_export_path_selected)
+	add_child(_export_dialog)
+
+
+func _on_export_pack_pressed() -> void:
+	SFXManager.play_click()
+	if _collection.is_empty():
+		_set_status("Bitte zuerst eine Sammlung anlegen.", true)
+		return
+	if not _persist_collection(true):
+		return
+	var payload := ContentPacks.build_pack_from_section(
+		_collection_subject,
+		_collection_grade,
+		_collection,
+		_collection_title_edit.text,
+		SaveManager.get_profile_name()
+	)
+	if payload.is_empty():
+		_set_status("Das Paket konnte nicht erstellt werden. Bitte Aufgaben prüfen.", true)
+		return
+	_pending_export = payload
+	var file_name := "%s-%s.fillpack.json" % [str(payload.get("pack_id", "fill")), str(payload.get("version", "1"))]
+	if OS.has_feature("web"):
+		_export_pack_web(payload, file_name)
+		return
+	if OS.get_name() == "Android":
+		var downloads := OS.get_system_dir(OS.SYSTEM_DIR_DOWNLOADS)
+		if not downloads.is_empty():
+			var result := ContentPacks.save_pack_to(payload, downloads.path_join(file_name))
+			if bool(result.get("ok", false)):
+				_set_status("Gespeichert in Downloads: %s" % file_name, false)
+				SFXManager.play_success()
+				return
+	_export_dialog.current_file = file_name
+	_export_dialog.popup_centered_ratio(0.7)
+
+
+func _on_export_path_selected(path: String) -> void:
+	if _pending_export.is_empty():
+		return
+	var result := ContentPacks.save_pack_to(_pending_export, path)
+	_set_status(str(result.get("message", "Export fehlgeschlagen.")), not bool(result.get("ok", false)))
+	if bool(result.get("ok", false)):
+		SFXManager.play_success()
+	_pending_export = {}
+
+
+func _export_pack_web(payload: Dictionary, file_name: String) -> void:
+	var text := JSON.stringify(payload, "\t", false)
+	var target := "user://exports/" + file_name
+	ContentPacks.save_pack_to(payload, target)
+	var encoded := Marshalls.raw_to_base64(text.to_utf8_buffer())
+	var js := "const b=atob('%s');const a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);const blob=new Blob([a],{type:'application/json'});const u=URL.createObjectURL(blob);const l=document.createElement('a');l.href=u;l.download='%s';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);" % [encoded, file_name]
+	JavaScriptBridge.eval(js)
+	_set_status("Download gestartet: %s" % file_name, false)
+	SFXManager.play_success()
 
 
 func _build_editor_body() -> void:

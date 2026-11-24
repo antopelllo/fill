@@ -122,6 +122,7 @@ res://
     │   ├── ParentDashboard.tscn / .gd   ✅ Übersicht, Toggle, Reset, Fächer-Tabs
     │   ├── ContentPacksView.tscn / .gd ✅ Zusatzinhalte importieren/entfernen
     │   ├── TaskGenerator.tscn / .gd     ✅ Aufgaben-Generator (Sammlungen, Aufgabeneditor,
+    │   │                                   Export als Content-Paket,
     │   │                                   alle Lesson-Typen, JSON-Export)
     │   ├── AssetPicker.tscn / .gd       ✅ Bild-/Audioauswahl für generierte Aufgaben
     │   └── AnalyticsView.tscn / .gd     ✅ dynamische Auswertung pro Fach
@@ -244,6 +245,8 @@ ContentPacks.validate_payload(payload) -> Dictionary
 ContentPacks.get_sections(subject_id, grade) -> Array[Dictionary]
 ContentPacks.merge_sections(base_sections, subject_id, grade) -> Array[Dictionary]
 ContentPacks.get_installed_packs() -> Array[Dictionary]
+ContentPacks.build_pack_from_section(subject, grade, section, title, author) -> Dictionary
+ContentPacks.save_pack_to(payload, path) -> Dictionary
 ContentPacks.remove_pack(pack_id) -> bool
 ContentPacks.get_storage_root() -> String
 ```
@@ -670,6 +673,10 @@ Expertenmodus blendet zusätzliches JSON für Sonderfälle ein. Jede Aufgabe kan
 einzeln gelöscht werden; ist die letzte Aufgabe entfernt, wird die JSON-Datei
 mit entfernt. Bilder werden über `AssetPicker` aus `data/picture_index.json`,
 `assets/ui` und `assets/mascot` gewählt.
+
+Der Generator kann eine Sammlung über **„Als Paket exportieren“** direkt in
+ein `fill.contentpack`-JSON (v1) mit Prüfsumme umwandeln; der Export nutzt
+`ContentPacks.build_pack_from_section` + `save_pack_to`.
 
 `data/picture_index.json` ist eine Autoren-/Validator-Hilfe (nicht zur Laufzeit):
 eine Liste mit `id`, `path`, `category`, `de`, `article`, `plural`, `syllables`,
