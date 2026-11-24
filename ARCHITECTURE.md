@@ -316,8 +316,11 @@ Ist Piper aktiv und vorhanden, nutzt Linux Piper, sonst `spd-say`.
 `tools/build_web.sh` kopiert das Piper-Paket **standardmäßig** (WASM, ONNX
 Runtime, beide Stimmen) nach `build/web/tts-assets/`, dazu
 `build/web/SOURCE-OFFER.md` und `build/web/LICENSES/`. `FILL_NO_PIPER=1`
-erzeugt einen rein permissiven Web-Build (42 MB). Kein automatisches
-Vorlesen. Ist keine Stimme verfügbar (`speak_unavailable`), zeigen LessonShell
+erzeugt einen rein permissiven Web-Build (43 MB) und setzt
+`window.FILL_PIPER_ENABLED=false`. Die Stimmen laden erst nach der ersten
+Interaktion (`fillPreload` → `pointerdown`/`keydown`), nicht beim Seitenstart.
+Automatisches Vorlesen ist optional über `settings.tts_autoplay` (Standard
+aus). Ist keine Stimme verfügbar (`speak_unavailable`), zeigen LessonShell
 und CodeRunner einen Hinweis („Vorlesen nicht verfügbar – lies den Text“), heben
 den Aufgabentext kurz hervor und spielen einen SFX; nichts stürzt ab.
 Lizenzübersicht: `THIRD-PARTY-NOTICES.md`, `LICENSES/`.

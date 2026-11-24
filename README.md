@@ -234,6 +234,8 @@ Checkliste:
 > (GPLv3+)**; Quellenangebot und Lizenztexte liegen im Build
 > (`SOURCE-OFFER.md`, `LICENSES/`). Für einen rein permissiven Web-Build:
 > `FILL_NO_PIPER=1 tools/build_web.sh` (ca. 43 MB, nur Browser-Stimme).
+> Die Piper-Stimmen werden erst nach der ersten Interaktion geladen;
+> der Seitenstart lädt keine 109-MB-Stimme im Hintergrund.
 
 ### 6.1 Web (HTML5)
 

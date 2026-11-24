@@ -67,6 +67,9 @@ Die komplette MVP-App ist umgesetzt:
 - P1 Barrierefreiheit: „Bewegung reduzieren“ (GameFx, RewardCoin, PIN-Shake,
   ComingSoon), „Aufgaben vorlesen“ (autoplay, Standard aus) und
   Pausen-Erinnerung (10/15/20/30 min, Banner oben, nicht blockierend).
+- P1 Performance: Piper-Stimmen werden erst nach der ersten Interaktion
+  vorgeladen (vorher 109 MB beim Seitenstart); der permissive Build fragt
+  keine Piper-Dateien mehr an.
 - Bugfix: Englisch/Code klemmen die Klassenstufe jetzt auf den unterstützten
   Bereich (keine `english_k0.json`-Warnung mehr in der Vorschule).
 - Lizenz-/Credits-Bildschirm: `src/core_ui/CreditsView.tscn/.gd`, erreichbar
