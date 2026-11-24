@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fill Content Creator</title>
+<link rel="icon" href="../assets/ui/icon_app.png">
+<style>
+  :root {
+    --teal-deep: #0F4A54;
+    --teal: #0B7A85;
+    --aqua: #3BE0DC;
+    --yellow: #FFE14D;
+    --ink: #24323A;
+    --muted: #53656E;
+    --bg: #F4F6F8;
+    --card: #FFFFFF;
+    --line: #DCE5E8;
+    --success: #2E7D32;
+    --error: #C62828;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    font-family: "Noto Sans", "Segoe UI", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 15px;
+  }
+  button, input, select, textarea { font: inherit; }
+  header {
+    background: var(--teal-deep);
+    color: #fff;
+    padding: 14px 22px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  header img { width: 46px; height: 46px; object-fit: contain; }
+  header h1 { font-size: 22px; margin: 0; }
+  header p { margin: 2px 0 0; opacity: .85; font-size: 13px; }
+  header .spacer { flex: 1; }
+  header button {
+    background: var(--yellow);
+    color: var(--ink);
+    border: 0;
+    border-radius: 14px;
+    padding: 10px 16px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  header button.ghost {
+    background: rgba(255,255,255,.14);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,.3);
+  }
+  main {
+    display: grid;
+    grid-template-columns: minmax(360px, 1fr) minmax(380px, 1.1fr) minmax(320px, .9fr);
+    gap: 16px;
+    padding: 16px;
+    align-items: start;
+  }
+  @media (max-width: 1180px) {
+    main { grid-template-columns: 1fr; }
+  }
+  .panel {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 18px;
+    box-shadow: 0 6px 18px rgba(15,74,84,.08);
+  }
+  .panel h2 {
+    margin: 0 0 4px;
+    color: var(--teal-deep);
+    font-size: 20px;
+  }
+  .panel .intro { margin: 0 0 14px; color: var(--muted); font-size: 13px; }
+  label.field { display: block; margin: 12px 0 0; font-weight: 600; font-size: 13px; color: var(--muted); }
+  input[type="text"], input[type="number"], select, textarea {
+    width: 100%;
+    margin-top: 5px;
+    padding: 11px 12px;
+    border: 2px solid var(--line);
+    border-radius: 12px;
+    background: #fff;
+    color: var(--ink);
+    outline: none;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--teal); }
+  textarea { min-height: 74px; resize: vertical; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .row3 { display: grid; grid-template-columns: 1fr 1fr 1.6fr; gap: 12px; }
+  .hint { color: var(--muted); font-size: 12px; margin-top: 4px; }
+  .section-title {
+    margin: 20px 0 8px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    color: var(--teal-deep);
+    font-weight: 700;
+    font-size: 15px;
+  }
+  .choice {
+    display: grid;
+    grid-template-columns: 28px 1fr 1fr 34px;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .choice input[type="radio"] { width: 20px; height: 20px; accent-color: var(--success); }
+  .choice input[type="text"] { margin: 0; }
+  .choice .remove {
+    border: 0;
+    background: #EEF2F4;
+    color: var(--error);
+    border-radius: 10px;
+    width: 34px;
+    height: 34px;
+    cursor: pointer;
+    font-weight: 700;
+  }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+  .btn {
+    border: 0;
+    border-radius: 14px;
+    padding: 11px 16px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn.primary { background: var(--teal); color: #fff; }
+  .btn.success { background: var(--success); color: #fff; }
+  .btn.soft { background: #E6EEF1; color: var(--teal-deep); }
+  .btn.yellow { background: var(--yellow); color: var(--ink); }
+  .btn.danger { background: #FBE9E9; color: var(--error); }
+  .btn:disabled { opacity: .5; cursor: not-allowed; }
+  .tasklist { margin-top: 10px; display: grid; gap: 8px; }
+  .taskitem {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 10px 12px;
+    background: #F4F8F9;
+    border-radius: 12px;
+    border: 2px solid transparent;
+    cursor: pointer;
+  }
+  .taskitem.active { border-color: var(--teal); background: #EAF6F7; }
+  .taskitem .num {
+    width: 26px; height: 26px; border-radius: 50%;
+    background: var(--teal-deep); color: #fff;
+    display: grid; place-items: center; font-size: 12px; font-weight: 700;
+  }
+  .taskitem .text { flex: 1; min-width: 0; }
+  .taskitem .text b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .taskitem .text small { color: var(--muted); }
+  .taskitem button {
+    border: 0; background: transparent; cursor: pointer; font-size: 17px; color: var(--muted);
+  }
+  /* Vorschau */
+  .preview-stage {
+    background: linear-gradient(180deg, #3BE0DC 0%, #A8F2EE 100%);
+    border-radius: 18px;
+    padding: 18px;
+    min-height: 420px;
+  }
+  .preview-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; color: #083D45; font-weight: 700; font-size: 13px; }
+  .preview-card {
+    background: #fff;
+    border-radius: 18px;
+    margin-top: 12px;
+    padding: 20px;
+    box-shadow: 0 8px 20px rgba(15,74,84,.15);
+    text-align: center;
+    position: relative;
+  }
+  .preview-card .mascot { position: absolute; left: 10px; bottom: 8px; width: 54px; height: 54px; object-fit: contain; }
+  .preview-prompt { font-size: 25px; font-weight: 800; line-height: 1.2; margin: 6px 10px 0; }
+  .preview-image { max-width: 220px; max-height: 190px; margin: 14px auto 0; display: block; border-radius: 12px; }
+  .preview-choices { display: grid; gap: 10px; margin: 18px 0 0; }
+  .preview-choice {
+    border: 2px solid #DDE8EB;
+    border-radius: 14px;
+    padding: 13px 14px;
+    font-weight: 700;
+    font-size: 17px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  .preview-choice img { max-height: 54px; max-width: 54px; }
+  .preview-input {
+    border: 2px dashed #C8D5DA;
+    border-radius: 12px;
+    min-height: 54px;
+    margin-top: 18px;
+    display: grid;
+    place-items: center;
+    color: #9BABB2;
+    font-weight: 700;
+    letter-spacing: .2em;
+  }
+  .preview-solution {
+    margin-top: 12px;
+    background: rgba(15,74,84,.08);
+    color: var(--teal-deep);
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+  }
+  .preview-empty { color: #083D45; text-align: center; padding: 90px 20px; font-weight: 700; }
+  /* Export */
+  .summary {
+    background: #F4F8F9;
+    border-radius: 14px;
+    padding: 12px 14px;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-top: 12px;
+  }
+  .summary b { color: var(--teal-deep); }
+  .checks { margin-top: 12px; display: grid; gap: 6px; font-size: 13px; }
+  .check-ok { color: var(--success); }
+  .check-bad { color: var(--error); }
+  pre.json {
+    margin-top: 12px;
+    max-height: 260px;
+    overflow: auto;
+    background: #0E2A30;
+    color: #D8F5F3;
+    padding: 12px;
+    border-radius: 12px;
+    font-size: 11px;
+    line-height: 1.45;
+  }
+  .sha { word-break: break-all; font-family: ui-monospace, monospace; font-size: 11px; color: var(--muted); margin-top: 8px; }
+  .toast {
+    position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%);
+    background: var(--teal-deep); color: #fff; padding: 11px 18px; border-radius: 14px;
+    box-shadow: 0 8px 22px rgba(0,0,0,.2); opacity: 0; pointer-events: none;
+    transition: opacity .2s; z-index: 100; font-weight: 600; max-width: 90vw;
+  }
+  .toast.show { opacity: 1; }
+  footer { color: var(--muted); font-size: 12px; text-align: center; padding: 0 16px 22px; }
+</style>
+</head>
+<body>
+<header>
+  <img id="headerMascot" src="../assets/mascot/hd/fill_wave.png" alt="">
+  <div>
+    <h1>Fill Content Creator</h1>
+    <p>Aufgaben bauen, Vorschau ansehen, Paket für GitHub exportieren.</p>
+  </div>
+  <div class="spacer"></div>
+  <button class="ghost" id="resetDraft">Entwurf leeren</button>
+  <button id="exportTop">JSON exportieren</button>
+</header>
+
+<main>
+  <!-- 1. Formular -->
+  <section class="panel">
+    <h2>1. Aufgabe</h2>
+    <p class="intro">Fach, Klasse und Aufgabentyp wählen, dann Frage und Antworten ausfüllen.</p>
+
+    <div class="row3">
+      <div>
+        <label class="field" for="subject">Fach</label>
+        <select id="subject">
+          <option value="fill_deutsch">Deutsch</option>
+          <option value="fill_english">Englisch</option>
+          <option value="fill_sachunterricht">Sachunterricht</option>
+          <option value="fill_medienkompetenz">Medien</option>
+          <option value="fill_math">Mathe</option>
+        </select>
+      </div>
+      <div>
+        <label class="field" for="grade">Klasse</label>
+        <select id="grade">
+          <option value="0">Vorschule</option>
+          <option value="1">Klasse 1</option>
+          <option value="2" selected>Klasse 2</option>
+          <option value="3">Klasse 3</option>
+          <option value="4">Klasse 4</option>
+        </select>
+      </div>
+      <div>
+        <label class="field" for="taskType">Typ</label>
+        <select id="taskType">
+          <option value="choice">Text-Auswahl</option>
+          <option value="image_prompt">Bild → Wort</option>
+          <option value="image_choice">Bild-Auswahl</option>
+          <option value="dictation">Diktat</option>
+          <option value="numpad">Zahleneingabe</option>
+        </select>
+      </div>
+    </div>
+
+    <label class="field" for="prompt">Frage / Aufgabe</label>
+    <textarea id="prompt" placeholder="Wie heißt das?"></textarea>
+
+    <div id="imagePromptBox">
+      <label class="field" for="promptImage">Bild (Pfad in der App)</label>
+      <input type="text" id="promptImage" list="imageList" placeholder="res://assets/ui/pictures/essen/apfel.png">
+      <div class="hint">Die App erwartet Pfade wie <code>res://assets/ui/...</code>. Vorschau lädt sie aus dem Fill-Projektordner.</div>
+    </div>
+
+    <div id="spokenBox">
+      <label class="field" for="spoken">Vorlesetext (optional)</label>
+      <input type="text" id="spoken" placeholder="Wird vorgelesen, wenn kein Text eingegeben wird: die Frage.">
+    </div>
+
+    <div id="choicesBox">
+      <div class="section-title">Antworten <span class="hint">(richtige Antwort links ankreuzen)</span></div>
+      <div id="choiceRows"></div>
+      <button class="btn soft" id="addChoice" type="button">+ Antwort</button>
+    </div>
+
+    <div id="answerBox" style="display:none">
+      <label class="field" for="answer">Richtige Antwort</label>
+      <input type="text" id="answer" placeholder="z. B. 12 oder spielen">
+    </div>
+
+    <label class="field" for="hint">Hinweis (optional)</label>
+    <input type="text" id="hint" placeholder="z. B. Achte auf den ersten Buchstaben.">
+
+    <div class="actions">
+      <button class="btn primary" id="applyTask">Aufgabe übernehmen</button>
+      <button class="btn soft" id="newTask">Neue Aufgabe</button>
+    </div>
+
+    <div class="section-title">Aufgaben im Paket <span id="taskCount" class="hint"></span></div>
+    <div class="tasklist" id="taskList"></div>
+  </section>
+
+  <!-- 2. Vorschau -->
+  <section class="panel">
+    <h2>2. Live-Vorschau</h2>
+    <p class="intro">So sieht die Aufgabe auf dem Kinder-Display aus.</p>
+    <div class="preview-stage">
+      <div class="preview-top">
+        <span id="previewSubject">Deutsch · Klasse 2</span>
+        <span id="previewCounter">Aufgabe 1</span>
+      </div>
+      <div id="previewHost"></div>
+    </div>
+    <div class="preview-solution" id="previewSolution">Noch keine Aufgabe ausgewählt.</div>
+  </section>
+
+  <!-- 3. Export -->
+  <section class="panel">
+    <h2>3. Paket exportieren</h2>
+    <p class="intro">Ein Paket = eine JSON-Datei. Danach in <code>data/content_packs/</code> hochladen.</p>
+
+    <label class="field" for="packTitle">Paketname</label>
+    <input type="text" id="packTitle" value="Mein Aufgabenpaket">
+
+    <div class="row">
+      <div>
+        <label class="field" for="packId">Paket-ID</label>
+        <input type="text" id="packId" value="">
+      </div>
+      <div>
+        <label class="field" for="packVersion">Version</label>
+        <input type="text" id="packVersion" value="1.0.0">
+      </div>
+    </div>
+    <div class="hint">ID nur mit Buchstaben, Zahlen, Punkt, Bindestrich und Unterstrich. Version z. B. <code>1.0.1</code>.</div>
+
+    <div class="row">
+      <div>
+        <label class="field" for="packAuthor">Autor</label>
+        <input type="text" id="packAuthor" value="Fill-Team">
+      </div>
+      <div>
+        <label class="field" for="packLanguage">Sprache</label>
+        <select id="packLanguage">
+          <option value="de">Deutsch</option>
+          <option value="en">Englisch</option>
+        </select>
+      </div>
+    </div>
+
+    <label class="field" for="sectionTitle">Abschnittstitel</label>
+    <input type="text" id="sectionTitle" value="Meine Aufgaben">
+
+    <div class="summary" id="summary"></div>
+    <div class="checks" id="checks"></div>
+
+    <div class="actions">
+      <button class="btn yellow" id="checkPack">Paket prüfen</button>
+      <button class="btn success" id="exportPack">JSON herunterladen</button>
+      <button class="btn soft" id="downloadSha" disabled>Prüfsumme</button>
+    </div>
+    <div class="sha" id="shaText"></div>
+    <details style="margin-top:12px">
+      <summary style="cursor:pointer;color:var(--teal-deep);font-weight:700">JSON anzeigen</summary>
+      <pre class="json" id="jsonPreview"></pre>
+    </details>
+  </section>
+</main>
+
+<footer>
+  Speicherort für die Haupt-App: <code>data/content_packs/&lt;paket-id&gt;.json</code> ·
+  Es wird nichts hochgeladen. Alles bleibt im Browser.
+</footer>
+
+<datalist id="imageList">
+  <option value="res://assets/ui/pictures/essen/apfel.png"></option>
+  <option value="res://assets/ui/pictures/essen/brot.png"></option>
+  <option value="res://assets/ui/pictures/essen/milch.png"></option>
+  <option value="res://assets/ui/pictures/essen/banane.png"></option>
+  <option value="res://assets/ui/pictures/essen/ei.png"></option>
+  <option value="res://assets/ui/pictures/essen/kaese.png"></option>
+  <option value="res://assets/ui/pictures/essen/karotte.png"></option>
+  <option value="res://assets/ui/pictures/essen/kuchen.png"></option>
+  <option value="res://assets/ui/pictures/essen/tomate.png"></option>
+  <option value="res://assets/ui/pictures/essen/wasser.png"></option>
+  <option value="res://assets/ui/pictures/dinge/buch.png"></option>
+  <option value="res://assets/ui/pictures/dinge/haus.png"></option>
+  <option value="res://assets/ui/pictures/dinge/stuhl.png"></option>
+  <option value="res://assets/ui/pictures/dinge/tisch.png"></option>
+  <option value="res://assets/ui/pictures/dinge/uhr.png"></option>
+  <option value="res://assets/ui/pictures/schule/buch.png"></option>
+  <option value="res://assets/ui/pictures/schule/lineal.png"></option>
+  <option value="res://assets/ui/pictures/schule/schere.png"></option>
+  <option value="res://assets/ui/pictures/schule/stift.png"></option>
+  <option value="res://assets/ui/pictures/wetter/sonne.png"></option>
+  <option value="res://assets/ui/pictures/wetter/regen.png"></option>
+  <option value="res://assets/ui/pictures/wetter/wolke.png"></option>
+  <option value="res://assets/ui/pictures/koerper/auge.png"></option>
+  <option value="res://assets/ui/pictures/koerper/hand.png"></option>
+  <option value="res://assets/ui/pictures/koerper/kopf.png"></option>
+  <option value="res://assets/ui/animals/katze.png"></option>
+  <option value="res://assets/ui/animals/hund.png"></option>
+  <option value="res://assets/ui/animals/fisch.png"></option>
+  <option value="res://assets/ui/animals/ente.png"></option>
+  <option value="res://assets/ui/animals/pferd.png"></option>
+  <option value="res://assets/ui/animals/elefant.png"></option>
+</datalist>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  "use strict";
+
+  const $ = (id) => document.getElementById(id);
+  const SUBJECT_LABELS = {
+    fill_deutsch: "Deutsch",
+    fill_english: "Englisch",
+    fill_sachunterricht: "Sachunterricht",
+    fill_medienkompetenz: "Medien",
+    fill_math: "Mathe"
+  };
+  const GRADES = ["Vorschule", "Klasse 1", "Klasse 2", "Klasse 3", "Klasse 4"];
+  const TYPE_LABELS = {
+    choice: "Text-Auswahl",
+    image_prompt: "Bild → Wort",
+    image_choice: "Bild-Auswahl",
+    dictation: "Diktat",
+    numpad: "Zahleneingabe"
+  };
+
+  const state = {
+    tasks: [],
+    editingIndex: -1,
+    packIdEdited: false,
+    lastSha: ""
+  };
+
+  function slugify(text) {
+    return String(text || "")
+      .toLowerCase()
+      .replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "")
+      .slice(0, 34);
+  }
+
+  function defaultPackId() {
+    const base = slugify($("packTitle").value) || "aufgabenpaket";
+    const now = new Date();
+    const stamp = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, "0")}${String(now.getDate()).padStart(2, "0")}`;
+    return `${base}-${stamp}`;
+  }
+
+  function assetSrc(path) {
+    const value = String(path || "").trim();
+    if (!value) return "";
+    if (value.startsWith("res://")) return "../" + value.slice("res://".length);
+    if (value.startsWith("assets/")) return "../" + value;
+    return value;
+  }
+
+  function toast(message) {
+    const el = $("toast");
+    el.textContent = message;
+    el.classList.add("show");
+    clearTimeout(el._timer);
+    el._timer = setTimeout(() => el.classList.remove("show"), 2400);
+  }
+
+  function escapeHtml(text) {
+    return String(text == null ? "" : text)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  // ---------- Formular ----------
+  function currentType() {
+    return $("taskType").value;
+  }
+
+  function hasChoices(type = currentType()) {
+    return type === "choice" || type === "image_prompt" || type === "image_choice";
+  }
+
+  function updateFormVisibility() {
+    const type = currentType();
+    const choiceMode = hasChoices(type);
+    $("choicesBox").style.display = choiceMode ? "" : "none";
+    $("answerBox").style.display = choiceMode ? "none" : "";
+    $("imagePromptBox").style.display = (type === "dictation" || type === "numpad") ? "none" : "";
+    $("spokenBox").style.display = (type === "numpad") ? "none" : "";
+    $("spoken").placeholder = type === "dictation"
+      ? "Das Wort, das vorgelesen wird (z. B. spielen)."
+      : "Wird vorgelesen, wenn leer: die Frage.";
+    if (choiceMode) renderChoiceRows();
+    renderPreview();
+  }
+
+  function makeChoice(label = "", image = "", correct = false) {
+    return { label, image, correct };
+  }
+
+  function readChoices() {
+    const rows = [...document.querySelectorAll("#choiceRows .choice")];
+    return rows.map((row) => ({
+      label: row.querySelector(".choice-label").value.trim(),
+      image: row.querySelector(".choice-image") ? row.querySelector(".choice-image").value.trim() : "",
+      correct: row.querySelector("input[type=radio]").checked
+    }));
+  }
+
+  function renderChoiceRows() {
+    const existing = readChoices();
+    const type = currentType();
+    const rows = existing.length ? existing : [makeChoice("", "", true), makeChoice("", "", false)];
+    const host = $("choiceRows");
+    host.innerHTML = rows.map((choice, index) => {
+      const imageInput = type === "image_choice"
+        ? `<input type="text" class="choice-image" list="imageList" value="${escapeHtml(choice.image)}" placeholder="Bildpfad (optional)">`
+        : "";
+      return `<div class="choice">
+        <input type="radio" name="correctChoice" ${choice.correct ? "checked" : ""} title="richtige Antwort">
+        <input type="text" class="choice-label" value="${escapeHtml(choice.label)}" placeholder="Antwort ${index + 1}">
+        ${imageInput}
+        <button class="remove" type="button" title="Antwort entfernen">×</button>
+      </div>`;
+    }).join("");
+    host.querySelectorAll(".remove").forEach((button, index) => {
+      button.addEventListener("click", () => {
+        if (host.children.length <= 2) { toast("Mindestens zwei Antworten."); return; }
+        const choices = readChoices();
+        choices.splice(index, 1);
+        if (!choices.some((choice) => choice.correct)) choices[0].correct = true;
+        renderChoiceRowsFrom(choices);
+        renderPreview();
+      });
+    });
+    host.querySelectorAll("input").forEach((input) => {
+      input.addEventListener("input", renderPreview);
+      if (input.type === "radio") input.addEventListener("change", renderPreview);
+    });
+  }
+
+  function renderChoiceRowsFrom(choices) {
+    const type = currentType();
+    const host = $("choiceRows");
+    host.innerHTML = choices.map((choice, index) => {
+      const imageInput = type === "image_choice"
+        ? `<input type="text" class="choice-image" list="imageList" value="${escapeHtml(choice.image)}" placeholder="Bildpfad (optional)">`
+        : "";
+      return `<div class="choice">
+        <input type="radio" name="correctChoice" ${choice.correct ? "checked" : ""}>
+        <input type="text" class="choice-label" value="${escapeHtml(choice.label)}" placeholder="Antwort ${index + 1}">
+        ${imageInput}
+        <button class="remove" type="button">×</button>
+      </div>`;
+    }).join("");
+    host.querySelectorAll(".remove").forEach((button, index) => {
+      button.addEventListener("click", () => {
+        const current = readChoices();
+        if (current.length <= 2) { toast("Mindestens zwei Antworten."); return; }
+        current.splice(index, 1);
+        if (!current.some((choice) => choice.correct)) current[0].correct = true;
+        renderChoiceRowsFrom(current);
+        renderPreview();
+      });
+    });
+    host.querySelectorAll("input").forEach((input) => {
+      input.addEventListener("input", renderPreview);
+      if (input.type === "radio") input.addEventListener("change", renderPreview);
+    });
+  }
+
+  $("addChoice").addEventListener("click", () => {
+    const choices = readChoices();
+    if (choices.length >= 6) { toast("Mehr als 6 Antworten sind nicht vorgesehen."); return; }
+    choices.push(makeChoice("", "", false));
+    renderChoiceRowsFrom(choices);
+    renderPreview();
+  });
+
+  $("taskType").addEventListener("change", updateFormVisibility);
+  $("subject").addEventListener("change", () => {
+    const subject = $("subject").value;
+    if ((subject === "fill_english") && Number($("grade").value) === 0) $("grade").value = "1";
+    renderPreview();
+  });
+  $("grade").addEventListener("change", renderPreview);
+  ["prompt", "spoken", "promptImage", "answer", "hint"].forEach((id) => {
+    $(id).addEventListener("input", renderPreview);
+  });
+
+  // ---------- Aufgabe übernehmen ----------
+  function readForm() {
+    const type = currentType();
+    const choiceMode = hasChoices(type);
+    const choices = choiceMode ? readChoices() : [];
+    const correct = choices.find((choice) => choice.correct);
+    const task = {
+      type: type === "image_prompt" ? "choice" : (type === "image_choice" ? "choice" : type),
+      formType: type,
+      prompt: $("prompt").value.trim(),
+      spoken: $("spoken").value.trim(),
+      hint: $("hint").value.trim(),
+      promptImage: $("promptImage").value.trim(),
+      answer: choiceMode ? (correct ? correct.label : "") : $("answer").value.trim(),
+      choices: choices,
+      hadImageChoice: type === "image_choice"
+    };
+    return task;
+  }
+
+  function taskErrors(task) {
+    const errors = [];
+    if (!task.prompt) errors.push("Die Frage fehlt.");
+    if (task.formType === "choice" || task.formType === "image_prompt") {
+      const filled = task.choices.filter((choice) => choice.label);
+      if (filled.length < 2) errors.push("Mindestens zwei Antworten eintragen.");
+      if (!task.choices.some((choice) => choice.correct && choice.label)) errors.push("Richtige Antwort ankreuzen.");
+      const labels = task.choices.map((choice) => choice.label).filter(Boolean);
+      if (new Set(labels).size !== labels.length) errors.push("Antworten müssen unterschiedlich sein.");
+    }
+    if (task.formType === "image_choice") {
+      if (task.choices.filter((choice) => choice.label).length < 2) errors.push("Mindestens zwei Bild-Antworten.");
+      if (!task.choices.some((choice) => choice.correct && choice.label)) errors.push("Richtige Bild-Antwort ankreuzen.");
+    }
+    if (task.formType === "dictation") {
+      if (!task.answer) errors.push("Die Lösung fehlt.");
+      if (!task.spoken) errors.push("Der Vorlesetext (Wort) fehlt.");
+    }
+    if (task.formType === "numpad") {
+      if (!/^-?\d+$/.test(task.answer)) errors.push("Die Lösung muss eine Zahl sein.");
+    }
+    return errors;
+  }
+
+  function updateTaskList() {
+    const host = $("taskList");
+    $("taskCount").textContent = `(${state.tasks.length})`;
+    updateSummary();
+    if (!state.tasks.length) {
+      host.innerHTML = `<div class="hint">Noch keine Aufgabe. Links ausfüllen und „Aufgabe übernehmen“.</div>`;
+      return;
+    }
+    host.innerHTML = state.tasks.map((task, index) => `
+      <div class="taskitem ${index === state.editingIndex ? "active" : ""}" data-index="${index}">
+        <div class="num">${index + 1}</div>
+        <div class="text">
+          <b>${escapeHtml(task.prompt || "(ohne Frage)")}</b>
+          <small>${escapeHtml(TYPE_LABELS[task.formType] || task.formType)}</small>
+        </div>
+        <button class="delete" title="Aufgabe löschen">🗑</button>
+      </div>`).join("");
+    host.querySelectorAll(".taskitem").forEach((item) => {
+      item.addEventListener("click", (event) => {
+        if (event.target.classList.contains("delete")) {
+          const index = Number(item.dataset.index);
+          state.tasks.splice(index, 1);
+          if (state.editingIndex >= state.tasks.length) state.editingIndex = -1;
+          updateTaskList();
+          renderPreview();
+          refreshCheck();
+          persist();
+          return;
+        }
+        loadTask(Number(item.dataset.index));
+      });
+    });
+  }
+
+  function loadTask(index) {
+    const task = state.tasks[index];
+    if (!task) return;
+    state.editingIndex = index;
+    $("taskType").value = task.formType;
+    $("prompt").value = task.prompt;
+    $("spoken").value = task.spoken || "";
+    $("hint").value = task.hint || "";
+    $("promptImage").value = task.promptImage || "";
+    $("answer").value = task.answer || "";
+    updateFormVisibility();
+    if (hasChoices(task.formType)) {
+      const rows = task.choices.map((choice) => ({
+        label: choice.label,
+        image: choice.image || "",
+        correct: choice.label === task.answer || choice.correct
+      }));
+      renderChoiceRowsFrom(rows);
+    }
+    updateTaskList();
+    renderPreview();
+  }
+
+  $("applyTask").addEventListener("click", () => {
+    const task = readForm();
+    const errors = taskErrors(task);
+    if (errors.length) { toast(errors[0]); return; }
+    let index = state.editingIndex;
+    if (index >= 0) {
+      state.tasks[index] = task;
+      toast("Aufgabe aktualisiert.");
+    } else {
+      state.tasks.push(task);
+      index = state.tasks.length - 1;
+      toast("Aufgabe hinzugefügt.");
+    }
+    state.editingIndex = index;
+    loadTask(index);
+    refreshCheck();
+    persist();
+  });
+
+  $("newTask").addEventListener("click", () => {
+    state.editingIndex = -1;
+    $("prompt").value = "";
+    $("spoken").value = "";
+    $("hint").value = "";
+    $("promptImage").value = "";
+    $("answer").value = "";
+    $("taskType").value = "choice";
+    updateFormVisibility();
+    renderChoiceRowsFrom([makeChoice("", "", true), makeChoice("", "", false)]);
+    updateTaskList();
+    renderPreview();
+    $("prompt").focus();
+  });
+
+  // ---------- Vorschau ----------
+  function renderPreview() {
+    const type = currentType();
+    const subject = SUBJECT_LABELS[$("subject").value] || $("subject").value;
+    const grade = GRADES[Number($("grade").value)] || "";
+    $("previewSubject").textContent = `${subject} · ${grade}`;
+    $("previewCounter").textContent = state.editingIndex >= 0
+      ? `Aufgabe ${state.editingIndex + 1}`
+      : (state.tasks.length ? `Neu · ${state.tasks.length + 1}` : "Aufgabe 1");
+
+    const draft = readForm();
+    const prompt = draft.prompt || "(Frage fehlt)";
+    const image = draft.promptImage ? `<img class="preview-image" src="${escapeHtml(assetSrc(draft.promptImage))}" alt="" onerror="this.style.display='none'">` : "";
+    let body = "";
+    if (type === "choice") {
+      body = draft.choices.filter((choice) => choice.label).map((choice) => `
+        <div class="preview-choice">${escapeHtml(choice.label)}</div>`).join("");
+    } else if (type === "image_prompt") {
+      body = draft.choices.filter((choice) => choice.label).map((choice) => `
+        <div class="preview-choice">${escapeHtml(choice.label)}</div>`).join("");
+    } else if (type === "image_choice") {
+      body = draft.choices.filter((choice) => choice.label).map((choice) => `
+        <div class="preview-choice">
+          ${choice.image ? `<img src="${escapeHtml(assetSrc(choice.image))}" alt="" onerror="this.style.display='none'">` : ""}
+          ${escapeHtml(choice.label)}
+        </div>`).join("");
+    } else if (type === "dictation") {
+      body = `<div class="preview-input">🔊 Wort hören …</div>`;
+    } else if (type === "numpad") {
+      body = `<div class="preview-input">0 1 2 3 4 5 6 7 8 9 ✓</div>`;
+    }
+    $("previewHost").innerHTML = `
+      <div class="preview-card">
+        <img class="mascot" src="../assets/mascot/hd/fill_cheer.png" alt="" onerror="this.style.display='none'">
+        ${image}
+        <div class="preview-prompt">${escapeHtml(prompt)}</div>
+        <div class="preview-choices">${body}</div>
+      </div>`;
+    const solution = draft.answer || (draft.choices.find((choice) => choice.correct) || {}).label || "–";
+    $("previewSolution").textContent = `Lösung: ${solution}`;
+  }
+
+  // ---------- Export ----------
+  function buildPayload() {
+    const packTitle = $("packTitle").value.trim() || "Mein Aufgabenpaket";
+    let packId = $("packId").value.trim();
+    if (!packId) {
+      packId = defaultPackId();
+      $("packId").value = packId;
+    }
+    const subject = $("subject").value;
+    const grade = Number($("grade").value);
+    const language = $("packLanguage").value;
+    const sectionBase = packId.replace(/[^A-Za-z0-9._-]/g, "-").slice(0, 56);
+    const sectionId = `${sectionBase}-s01`;
+    const tasks = state.tasks.map((task, index) => {
+      const base = {
+        id: `${sectionId}-t${String(index + 1).padStart(2, "0")}`,
+        type: task.type,
+        prompt: task.prompt
+      };
+      if (task.spoken) base.spoken = task.spoken;
+      if (task.hint) base.hint = task.hint;
+      if (task.promptImage && task.type === "choice" && !task.hadImageChoice) base.prompt_image = task.promptImage;
+      if (task.formType === "choice" || task.formType === "image_prompt") {
+        base.choices = task.choices.map((choice) => choice.label).filter(Boolean);
+        base.answer = (task.choices.find((choice) => choice.correct) || {}).label || "";
+      } else if (task.formType === "image_choice") {
+        base.choices = task.choices.filter((choice) => choice.label).map((choice) => {
+          const obj = { value: choice.label, label: choice.label };
+          if (choice.image) obj.image = choice.image;
+          return obj;
+        });
+        base.answer = (task.choices.find((choice) => choice.correct) || {}).label || "";
+      } else {
+        base.answer = task.answer;
+      }
+      return base;
+    });
+    return {
+      format: "fill.contentpack",
+      format_version: 1,
+      pack_id: packId,
+      title: packTitle,
+      version: $("packVersion").value.trim() || "1.0.0",
+      author: $("packAuthor").value.trim() || "Fill-Team",
+      language: language,
+      created_at: new Date().toISOString(),
+      min_app_version: "1.0.0",
+      sections: [{
+        subject: subject,
+        grade: grade,
+        section: {
+          id: sectionId,
+          title: $("sectionTitle").value.trim() || packTitle,
+          type: "mixed",
+          tasks: tasks
+        }
+      }]
+    };
+  }
+
+  function validatePack(payload) {
+    const errors = [];
+    if (!/^[A-Za-z0-9._-]{1,64}$/.test(payload.pack_id) || payload.pack_id.includes("..")) {
+      errors.push("Paket-ID: nur Buchstaben, Zahlen, Punkt, Bindestrich, Unterstrich (max. 64).");
+    }
+    if (!payload.title) errors.push("Paketname fehlt.");
+    if (!/^\d+\.\d+\.\d+$/.test(payload.version)) errors.push("Version bitte wie 1.0.0 schreiben.");
+    if (!payload.sections[0].section.tasks.length) errors.push("Mindestens eine Aufgabe hinzufügen.");
+    if (payload.sections[0].section.tasks.length > 50) errors.push("Maximal 50 Aufgaben pro Abschnitt.");
+    const section = payload.sections[0].section;
+    const ids = new Set();
+    section.tasks.forEach((task) => {
+      if (ids.has(task.id)) errors.push("Doppelte Aufgaben-ID: " + task.id);
+      ids.add(task.id);
+      if (!task.prompt) errors.push(`Aufgabe ${task.id}: Frage fehlt.`);
+      if (task.type === "choice") {
+        if (!Array.isArray(task.choices) || task.choices.length < 2) errors.push(`Aufgabe ${task.id}: mindestens zwei Antworten.`);
+        if (!task.answer) errors.push(`Aufgabe ${task.id}: richtige Antwort fehlt.`);
+        if (Array.isArray(task.choices) && !task.choices.some((choice) => (typeof choice === "string" ? choice : choice.value) === task.answer)) {
+          errors.push(`Aufgabe ${task.id}: Antwort kommt in den Auswahlmöglichkeiten nicht vor.`);
+        }
+      }
+      if ((task.type === "dictation" || task.type === "numpad") && !task.answer) {
+        errors.push(`Aufgabe ${task.id}: Lösung fehlt.`);
+      }
+    });
+    return errors;
+  }
+
+  function showChecks(errors) {
+    const host = $("checks");
+    if (!state.tasks.length) {
+      host.innerHTML = `<div class="check-bad">Noch keine Aufgabe im Paket.</div>`;
+      return;
+    }
+    if (!errors.length) {
+      host.innerHTML = `<div class="check-ok">✓ Paket ist gültig und kann exportiert werden.</div>`;
+    } else {
+      host.innerHTML = errors.map((error) => `<div class="check-bad">✗ ${escapeHtml(error)}</div>`).join("");
+    }
+  }
+
+  function updateSummary() {
+    const subject = SUBJECT_LABELS[$("subject").value] || "";
+    const grade = GRADES[Number($("grade").value)] || "";
+    $("summary").innerHTML = `
+      <b>${escapeHtml($("packTitle").value || "Mein Aufgabenpaket")}</b><br>
+      ${state.tasks.length} Aufgabe(n) · ${escapeHtml(subject)} · ${escapeHtml(grade)}<br>
+      ID: <code>${escapeHtml($("packId").value || "wird automatisch erzeugt")}</code>`;
+  }
+
+  function refreshCheck() {
+    if (!state.tasks.length) { updateSummary(); showChecks(["keine Aufgabe"]); return; }
+    const payload = buildPayload();
+    const errors = validatePack(payload);
+    showChecks(errors);
+    updateSummary();
+    return { payload, errors };
+  }
+
+  $("checkPack").addEventListener("click", () => {
+    const result = refreshCheck();
+    if (result && result.errors.length === 0) toast("Paket ist gültig.");
+    else toast("Bitte die markierten Punkte prüfen.");
+  });
+
+  async function sha256(text) {
+    const data = new TextEncoder().encode(text);
+    const hash = await crypto.subtle.digest("SHA-256", data);
+    return [...new Uint8Array(hash)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+  }
+
+  function downloadText(text, filename) {
+    const blob = new Blob([text], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  }
+
+  async function exportPack() {
+    if (!state.tasks.length) { toast("Bitte zuerst eine Aufgabe hinzufügen."); return; }
+    const result = refreshCheck();
+    if (result.errors.length) { toast("Bitte die markierten Punkte prüfen."); return; }
+    const payload = result.payload;
+    const text = JSON.stringify(payload, null, "\t") + "\n";
+    const filename = `${payload.pack_id}-${payload.version}.fillpack.json`;
+    downloadText(text, filename);
+    state.lastSha = await sha256(text);
+    $("shaText").textContent = `SHA-256: ${state.lastSha}`;
+    $("downloadSha").disabled = false;
+    $("jsonPreview").textContent = text;
+    toast(`Gespeichert: ${filename}`);
+    persist();
+  }
+
+  $("exportPack").addEventListener("click", exportPack);
+  $("exportTop").addEventListener("click", exportPack);
+  $("downloadSha").addEventListener("click", () => {
+    if (!state.lastSha) return;
+    downloadText(`${state.lastSha}  ${$("packId").value}-${$("packVersion").value}.fillpack.json\n`, "paket.sha256");
+  });
+
+  // ---------- Entwurf speichern ----------
+  const DRAFT_KEY = "fill.creator.draft.v1";
+
+  function persist() {
+    const draft = {
+      tasks: state.tasks,
+      packTitle: $("packTitle").value,
+      packId: $("packId").value,
+      packVersion: $("packVersion").value,
+      packAuthor: $("packAuthor").value,
+      packLanguage: $("packLanguage").value,
+      sectionTitle: $("sectionTitle").value,
+      subject: $("subject").value,
+      grade: $("grade").value,
+      packIdEdited: state.packIdEdited
+    };
+    try { localStorage.setItem(DRAFT_KEY, JSON.stringify(draft)); } catch (error) { /* ignore */ }
+  }
+
+  function restoreDraft() {
+    let draft = null;
+    try { draft = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null"); } catch (error) { draft = null; }
+    if (!draft) {
+      $("packId").value = defaultPackId();
+      return;
+    }
+    state.tasks = Array.isArray(draft.tasks) ? draft.tasks : [];
+    $("packTitle").value = draft.packTitle || "Mein Aufgabenpaket";
+    $("packId").value = draft.packId || defaultPackId();
+    $("packVersion").value = draft.packVersion || "1.0.0";
+    $("packAuthor").value = draft.packAuthor || "Fill-Team";
+    $("packLanguage").value = draft.packLanguage || "de";
+    $("sectionTitle").value = draft.sectionTitle || "Meine Aufgaben";
+    $("subject").value = draft.subject || "fill_deutsch";
+    $("grade").value = draft.grade || "2";
+    state.packIdEdited = Boolean(draft.packIdEdited);
+  }
+
+  ["packTitle", "packId", "packVersion", "packAuthor", "packLanguage", "sectionTitle", "subject", "grade"].forEach((id) => {
+    $(id).addEventListener("input", () => { updateSummary(); persist(); });
+    $(id).addEventListener("change", () => { updateSummary(); persist(); });
+  });
+  $("packTitle").addEventListener("input", () => {
+    if (!state.packIdEdited) $("packId").value = defaultPackId();
+  });
+  $("packId").addEventListener("input", () => { state.packIdEdited = true; });
+
+  $("resetDraft").addEventListener("click", () => {
+    if (!confirm("Entwurf wirklich löschen? Die Aufgaben im Browser werden entfernt.")) return;
+    localStorage.removeItem(DRAFT_KEY);
+    state.tasks = [];
+    state.editingIndex = -1;
+    state.packIdEdited = false;
+    $("packTitle").value = "Mein Aufgabenpaket";
+    $("packId").value = defaultPackId();
+    $("packVersion").value = "1.0.0";
+    $("packAuthor").value = "Fill-Team";
+    $("packLanguage").value = "de";
+    $("sectionTitle").value = "Meine Aufgaben";
+    $("prompt").value = "";
+    $("spoken").value = "";
+    $("hint").value = "";
+    $("promptImage").value = "";
+    $("answer").value = "";
+    $("taskType").value = "choice";
+    updateFormVisibility();
+    renderChoiceRowsFrom([makeChoice("", "", true), makeChoice("", "", false)]);
+    updateTaskList();
+    renderPreview();
+    refreshCheck();
+  });
+
+  // Initialisierung
+  restoreDraft();
+  updateFormVisibility();
+  renderChoiceRowsFrom([makeChoice("", "", true), makeChoice("", "", false)]);
+  updateTaskList();
+  if (state.tasks.length) {
+    loadTask(state.tasks.length - 1);
+  } else {
+    renderPreview();
+  }
+  refreshCheck();
+  $("headerMascot").addEventListener("error", () => { $("headerMascot").style.display = "none"; });
+})();
+</script>
+</body>
+</html>

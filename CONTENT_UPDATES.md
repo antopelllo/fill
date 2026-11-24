@@ -115,8 +115,10 @@ Innerhalb eines Pakets müssen Abschnitts- und Aufgaben-IDs eindeutig sein.
 
 ### Variante B: direkt im Elternbereich bauen
 
-Der Aufgaben-Generator kann eine Sammlung als fertiges Content-Paket
-exportieren – ohne Texteditor:
+Der **Fill Content Creator** (`creator/index.html`) ist ein eigenständiges
+Browser-Tool nur zum Aufgabenbauen. Alternativ kann der Aufgaben-Generator in
+der Haupt-App eine Sammlung als fertiges Content-Paket exportieren – ohne
+Texteditor:
 
 1. Elternbereich → **Aufgaben-Generator**, Fach und Klasse wählen.
 2. Sammlung anlegen, Aufgaben bearbeiten, **Sammlung speichern**.

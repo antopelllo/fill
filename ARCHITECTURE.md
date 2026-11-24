@@ -67,6 +67,7 @@ res://
 │
 ├── .github/workflows/ci.yml            ✅ CI: Inhalte + Godot-Tests
 ├── .github/workflows/content-release.yml ✅ Content-Pakete als GitHub-Release
+├── creator/                              ✅ eigenständiger HTML-Aufgaben-Editor
 ├── tools/
 │   ├── build_web.sh                    ✅ Web-Export + TTS-Asset-Kopie (prüft Export-Artefakte)
 │   ├── build_android_release.sh        ✅ signiertes AAB über GODOT_ANDROID_KEYSTORE_RELEASE_*

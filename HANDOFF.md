@@ -60,6 +60,9 @@ Die komplette MVP-App ist umgesetzt:
 
 ## Letzte Änderungen
 
+- Fill Content Creator: eigenständiges Browser-Tool (`creator/index.html`)
+  mit Formular, Live-Vorschau und `.fillpack`-Export; keine Installation,
+  kein Netzwerk. Anleitung: `creator/README.md`.
 - Aufgaben-Generator exportiert Sammlungen jetzt als `.fillpack.json`
   (`ContentPacks.build_pack_from_section`/`save_pack_to`, Desktop-Dateidialog,
   Android-Downloads, Web-Download); fertige Pakete können als

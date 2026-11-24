@@ -66,6 +66,7 @@ res://
 ├── ASSET_PROVENANCE.md    Herkunftsnachweis für Grafiken, Texte und Töne
 ├── RELEASE.md             P0-Abhakliste für Veröffentlichung (Keystore, Gerät, Marke)
 ├── CONTENT_UPDATES.md     Content-Pakete: Format, Workflow, Verteilung, Rollback
+├── creator/               Fill Content Creator (eigenständiges HTML-Tool)
 ├── export_presets.cfg     Web-, Android-APK- und Android-AAB-Presets
 ├── tools/build_web.sh     Web-Export + Piper-Paket (GPLv3, Standard)
 ├── tools/build_android_release.sh  Signiertes AAB (Play Store)
@@ -141,6 +142,10 @@ nichts übertragen. Neue Abschnitte werden angehängt, gleiche Abschnitts-IDs
 ersetzen den Basisabschnitt (Content-Patch). Details, Format und Rollback:
 [`CONTENT_UPDATES.md`](CONTENT_UPDATES.md) enthält auch die Release-Wege für
 Git/GitHub (ohne Play Store) und Play Store (App-Update).
+
+Aufgaben ohne Haupt-App bauen: `creator/index.html` doppelklicken. Der
+[Fill Content Creator](creator/README.md) hat drei Bereiche (Formular,
+Live-Vorschau, Export) und schreibt direkt ein `.fillpack.json` mit Prüfsumme.
 
 ```bash
 python3 tools/build_content_pack.py --spec data/content_packs/example_spec.json \
