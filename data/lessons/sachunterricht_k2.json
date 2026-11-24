@@ -1,0 +1,1369 @@
+{
+  "subject": "fill_sachunterricht",
+  "language": "de",
+  "grade": 2,
+  "sections": [
+    {
+      "id": "su_k2_s01",
+      "title": "Lebensräume",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "su_k2_s01_t01",
+          "type": "learn_quiz",
+          "prompt": "Was stimmt über Lebensräume?",
+          "spoken": "Was stimmt über Lebensräume?",
+          "info_title": "Forscherwissen",
+          "info": "Der Wald ist ein Lebensraum. Die Wiese ist ein Lebensraum. Der Teich ist ein Lebensraum. Tiere finden dort Nahrung und Schutz.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Der Wald ist ein Lebensraum.",
+            "Ein Lebensraum braucht keine Nahrung.",
+            "Tiere leben nur in Häusern."
+          ],
+          "answer": "Der Wald ist ein Lebensraum.",
+          "info_items": [
+            "Der Wald ist ein Lebensraum.",
+            "Die Wiese ist ein Lebensraum.",
+            "Der Teich ist ein Lebensraum.",
+            "Tiere finden dort Nahrung und Schutz."
+          ]
+        },
+        {
+          "id": "su_k2_s01_t02",
+          "type": "learn_quiz",
+          "prompt": "Was hast du dir gemerkt?",
+          "spoken": "Was hast du dir gemerkt?",
+          "info_title": "Forscherwissen",
+          "info": "Der Wald ist ein Lebensraum. Die Wiese ist ein Lebensraum. Der Teich ist ein Lebensraum. Tiere finden dort Nahrung und Schutz.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Die Wiese ist ein Lebensraum.",
+            "Tiere leben nur in Häusern.",
+            "Der Teich ist ein Wüstengebiet."
+          ],
+          "answer": "Die Wiese ist ein Lebensraum.",
+          "info_items": [
+            "Der Wald ist ein Lebensraum.",
+            "Die Wiese ist ein Lebensraum.",
+            "Der Teich ist ein Lebensraum.",
+            "Tiere finden dort Nahrung und Schutz."
+          ]
+        },
+        {
+          "id": "su_k2_s01_t03",
+          "type": "learn_quiz",
+          "prompt": "Welche Aussage passt zu Lebensräume?",
+          "spoken": "Welche Aussage passt zu Lebensräume?",
+          "info_title": "Forscherwissen",
+          "info": "Der Wald ist ein Lebensraum. Die Wiese ist ein Lebensraum. Der Teich ist ein Lebensraum. Tiere finden dort Nahrung und Schutz.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Der Teich ist ein Lebensraum.",
+            "Der Teich ist ein Wüstengebiet.",
+            "Ein Lebensraum braucht keine Nahrung."
+          ],
+          "answer": "Der Teich ist ein Lebensraum.",
+          "info_items": [
+            "Der Wald ist ein Lebensraum.",
+            "Die Wiese ist ein Lebensraum.",
+            "Der Teich ist ein Lebensraum.",
+            "Tiere finden dort Nahrung und Schutz."
+          ]
+        },
+        {
+          "id": "su_k2_s01_t04",
+          "type": "learn_quiz",
+          "prompt": "Was gehört zu Lebensräume?",
+          "spoken": "Was gehört zu Lebensräume?",
+          "info_title": "Forscherwissen",
+          "info": "Der Wald ist ein Lebensraum. Die Wiese ist ein Lebensraum. Der Teich ist ein Lebensraum. Tiere finden dort Nahrung und Schutz.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Tiere finden dort Nahrung und Schutz.",
+            "Ein Lebensraum braucht keine Nahrung.",
+            "Tiere leben nur in Häusern."
+          ],
+          "answer": "Tiere finden dort Nahrung und Schutz.",
+          "info_items": [
+            "Der Wald ist ein Lebensraum.",
+            "Die Wiese ist ein Lebensraum.",
+            "Der Teich ist ein Lebensraum.",
+            "Tiere finden dort Nahrung und Schutz."
+          ]
+        },
+        {
+          "id": "su_k2_s01_t05",
+          "type": "learn_quiz",
+          "prompt": "Welche Aussage ist richtig?",
+          "spoken": "Welche Aussage ist richtig?",
+          "info_title": "Forscherwissen",
+          "info": "Der Wald ist ein Lebensraum. Die Wiese ist ein Lebensraum. Der Teich ist ein Lebensraum. Tiere finden dort Nahrung und Schutz.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Der Wald ist ein Lebensraum.",
+            "Tiere leben nur in Häusern.",
+            "Der Teich ist ein Wüstengebiet."
+          ],
+          "answer": "Der Wald ist ein Lebensraum.",
+          "info_items": [
+            "Der Wald ist ein Lebensraum.",
+            "Die Wiese ist ein Lebensraum.",
+            "Der Teich ist ein Lebensraum.",
+            "Tiere finden dort Nahrung und Schutz."
+          ]
+        },
+        {
+          "id": "su_k2_s01_t06",
+          "type": "learn_quiz",
+          "prompt": "Was passt zu Lebensräume?",
+          "spoken": "Was passt zu Lebensräume?",
+          "info_title": "Forscherwissen",
+          "info": "Der Wald ist ein Lebensraum. Die Wiese ist ein Lebensraum. Der Teich ist ein Lebensraum. Tiere finden dort Nahrung und Schutz.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Die Wiese ist ein Lebensraum.",
+            "Ein Lebensraum braucht keine Nahrung.",
+            "Tiere leben nur in Häusern."
+          ],
+          "answer": "Die Wiese ist ein Lebensraum.",
+          "info_items": [
+            "Der Wald ist ein Lebensraum.",
+            "Die Wiese ist ein Lebensraum.",
+            "Der Teich ist ein Lebensraum.",
+            "Tiere finden dort Nahrung und Schutz."
+          ]
+        },
+        {
+          "id": "su_k2_s01_t07",
+          "type": "learn_quiz",
+          "prompt": "Was hast du gelernt?",
+          "spoken": "Was hast du gelernt?",
+          "info_title": "Forscherwissen",
+          "info": "Der Wald ist ein Lebensraum. Die Wiese ist ein Lebensraum. Der Teich ist ein Lebensraum. Tiere finden dort Nahrung und Schutz.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Der Teich ist ein Lebensraum.",
+            "Ein Lebensraum braucht keine Nahrung.",
+            "Tiere leben nur in Häusern."
+          ],
+          "answer": "Der Teich ist ein Lebensraum.",
+          "info_items": [
+            "Der Wald ist ein Lebensraum.",
+            "Die Wiese ist ein Lebensraum.",
+            "Der Teich ist ein Lebensraum.",
+            "Tiere finden dort Nahrung und Schutz."
+          ]
+        },
+        {
+          "id": "su_k2_s01_t08",
+          "type": "learn_quiz",
+          "prompt": "Welches Wissen passt?",
+          "spoken": "Welches Wissen passt?",
+          "info_title": "Forscherwissen",
+          "info": "Der Wald ist ein Lebensraum. Die Wiese ist ein Lebensraum. Der Teich ist ein Lebensraum. Tiere finden dort Nahrung und Schutz.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Tiere finden dort Nahrung und Schutz.",
+            "Der Teich ist ein Wüstengebiet.",
+            "Ein Lebensraum braucht keine Nahrung."
+          ],
+          "answer": "Tiere finden dort Nahrung und Schutz.",
+          "info_items": [
+            "Der Wald ist ein Lebensraum.",
+            "Die Wiese ist ein Lebensraum.",
+            "Der Teich ist ein Lebensraum.",
+            "Tiere finden dort Nahrung und Schutz."
+          ]
+        },
+        {
+          "id": "su_k2_s01_t09",
+          "type": "learn_quiz",
+          "prompt": "Was weißt du jetzt?",
+          "spoken": "Was weißt du jetzt?",
+          "info_title": "Forscherwissen",
+          "info": "Der Wald ist ein Lebensraum. Die Wiese ist ein Lebensraum. Der Teich ist ein Lebensraum. Tiere finden dort Nahrung und Schutz.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Der Wald ist ein Lebensraum.",
+            "Ein Lebensraum braucht keine Nahrung.",
+            "Tiere leben nur in Häusern."
+          ],
+          "answer": "Der Wald ist ein Lebensraum.",
+          "info_items": [
+            "Der Wald ist ein Lebensraum.",
+            "Die Wiese ist ein Lebensraum.",
+            "Der Teich ist ein Lebensraum.",
+            "Tiere finden dort Nahrung und Schutz."
+          ]
+        },
+        {
+          "id": "su_k2_s01_t10",
+          "type": "learn_quiz",
+          "prompt": "Was ist wichtig zu wissen?",
+          "spoken": "Was ist wichtig zu wissen?",
+          "info_title": "Forscherwissen",
+          "info": "Der Wald ist ein Lebensraum. Die Wiese ist ein Lebensraum. Der Teich ist ein Lebensraum. Tiere finden dort Nahrung und Schutz.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Der Wald ist ein Lebensraum.",
+            "Ein Lebensraum braucht keine Nahrung.",
+            "Tiere leben nur in Häusern."
+          ],
+          "answer": "Der Wald ist ein Lebensraum.",
+          "info_items": [
+            "Der Wald ist ein Lebensraum.",
+            "Die Wiese ist ein Lebensraum.",
+            "Der Teich ist ein Lebensraum.",
+            "Tiere finden dort Nahrung und Schutz."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "su_k2_s02",
+      "title": "Wetter messen",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "su_k2_s02_t01",
+          "type": "learn_quiz",
+          "prompt": "Was stimmt über Wetter messen?",
+          "spoken": "Was stimmt über Wetter messen?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Thermometer misst die Temperatur. Ein Regenmesser misst Regen. Wind weht aus einer Richtung. Wetterzeichen helfen bei der Vorhersage.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Thermometer misst die Temperatur.",
+            "Ein Thermometer misst Wind.",
+            "Ein Regenmesser misst Sonne."
+          ],
+          "answer": "Ein Thermometer misst die Temperatur.",
+          "info_items": [
+            "Ein Thermometer misst die Temperatur.",
+            "Ein Regenmesser misst Regen.",
+            "Wind weht aus einer Richtung.",
+            "Wetterzeichen helfen bei der Vorhersage."
+          ]
+        },
+        {
+          "id": "su_k2_s02_t02",
+          "type": "learn_quiz",
+          "prompt": "Was hast du dir gemerkt?",
+          "spoken": "Was hast du dir gemerkt?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Thermometer misst die Temperatur. Ein Regenmesser misst Regen. Wind weht aus einer Richtung. Wetterzeichen helfen bei der Vorhersage.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Regenmesser misst Regen.",
+            "Ein Regenmesser misst Sonne.",
+            "Wetter kann man nicht beobachten."
+          ],
+          "answer": "Ein Regenmesser misst Regen.",
+          "info_items": [
+            "Ein Thermometer misst die Temperatur.",
+            "Ein Regenmesser misst Regen.",
+            "Wind weht aus einer Richtung.",
+            "Wetterzeichen helfen bei der Vorhersage."
+          ]
+        },
+        {
+          "id": "su_k2_s02_t03",
+          "type": "learn_quiz",
+          "prompt": "Welche Aussage passt zu Wetter messen?",
+          "spoken": "Welche Aussage passt zu Wetter messen?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Thermometer misst die Temperatur. Ein Regenmesser misst Regen. Wind weht aus einer Richtung. Wetterzeichen helfen bei der Vorhersage.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Wind weht aus einer Richtung.",
+            "Wetter kann man nicht beobachten.",
+            "Ein Thermometer misst Wind."
+          ],
+          "answer": "Wind weht aus einer Richtung.",
+          "info_items": [
+            "Ein Thermometer misst die Temperatur.",
+            "Ein Regenmesser misst Regen.",
+            "Wind weht aus einer Richtung.",
+            "Wetterzeichen helfen bei der Vorhersage."
+          ]
+        },
+        {
+          "id": "su_k2_s02_t04",
+          "type": "learn_quiz",
+          "prompt": "Was gehört zu Wetter messen?",
+          "spoken": "Was gehört zu Wetter messen?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Thermometer misst die Temperatur. Ein Regenmesser misst Regen. Wind weht aus einer Richtung. Wetterzeichen helfen bei der Vorhersage.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Wetterzeichen helfen bei der Vorhersage.",
+            "Ein Thermometer misst Wind.",
+            "Ein Regenmesser misst Sonne."
+          ],
+          "answer": "Wetterzeichen helfen bei der Vorhersage.",
+          "info_items": [
+            "Ein Thermometer misst die Temperatur.",
+            "Ein Regenmesser misst Regen.",
+            "Wind weht aus einer Richtung.",
+            "Wetterzeichen helfen bei der Vorhersage."
+          ]
+        },
+        {
+          "id": "su_k2_s02_t05",
+          "type": "learn_quiz",
+          "prompt": "Welche Aussage ist richtig?",
+          "spoken": "Welche Aussage ist richtig?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Thermometer misst die Temperatur. Ein Regenmesser misst Regen. Wind weht aus einer Richtung. Wetterzeichen helfen bei der Vorhersage.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Thermometer misst die Temperatur.",
+            "Ein Regenmesser misst Sonne.",
+            "Wetter kann man nicht beobachten."
+          ],
+          "answer": "Ein Thermometer misst die Temperatur.",
+          "info_items": [
+            "Ein Thermometer misst die Temperatur.",
+            "Ein Regenmesser misst Regen.",
+            "Wind weht aus einer Richtung.",
+            "Wetterzeichen helfen bei der Vorhersage."
+          ]
+        },
+        {
+          "id": "su_k2_s02_t06",
+          "type": "learn_quiz",
+          "prompt": "Was passt zu Wetter messen?",
+          "spoken": "Was passt zu Wetter messen?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Thermometer misst die Temperatur. Ein Regenmesser misst Regen. Wind weht aus einer Richtung. Wetterzeichen helfen bei der Vorhersage.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Regenmesser misst Regen.",
+            "Ein Thermometer misst Wind.",
+            "Ein Regenmesser misst Sonne."
+          ],
+          "answer": "Ein Regenmesser misst Regen.",
+          "info_items": [
+            "Ein Thermometer misst die Temperatur.",
+            "Ein Regenmesser misst Regen.",
+            "Wind weht aus einer Richtung.",
+            "Wetterzeichen helfen bei der Vorhersage."
+          ]
+        },
+        {
+          "id": "su_k2_s02_t07",
+          "type": "learn_quiz",
+          "prompt": "Was hast du gelernt?",
+          "spoken": "Was hast du gelernt?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Thermometer misst die Temperatur. Ein Regenmesser misst Regen. Wind weht aus einer Richtung. Wetterzeichen helfen bei der Vorhersage.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Wind weht aus einer Richtung.",
+            "Ein Thermometer misst Wind.",
+            "Ein Regenmesser misst Sonne."
+          ],
+          "answer": "Wind weht aus einer Richtung.",
+          "info_items": [
+            "Ein Thermometer misst die Temperatur.",
+            "Ein Regenmesser misst Regen.",
+            "Wind weht aus einer Richtung.",
+            "Wetterzeichen helfen bei der Vorhersage."
+          ]
+        },
+        {
+          "id": "su_k2_s02_t08",
+          "type": "learn_quiz",
+          "prompt": "Welches Wissen passt?",
+          "spoken": "Welches Wissen passt?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Thermometer misst die Temperatur. Ein Regenmesser misst Regen. Wind weht aus einer Richtung. Wetterzeichen helfen bei der Vorhersage.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Wetterzeichen helfen bei der Vorhersage.",
+            "Wetter kann man nicht beobachten.",
+            "Ein Thermometer misst Wind."
+          ],
+          "answer": "Wetterzeichen helfen bei der Vorhersage.",
+          "info_items": [
+            "Ein Thermometer misst die Temperatur.",
+            "Ein Regenmesser misst Regen.",
+            "Wind weht aus einer Richtung.",
+            "Wetterzeichen helfen bei der Vorhersage."
+          ]
+        },
+        {
+          "id": "su_k2_s02_t09",
+          "type": "learn_quiz",
+          "prompt": "Was weißt du jetzt?",
+          "spoken": "Was weißt du jetzt?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Thermometer misst die Temperatur. Ein Regenmesser misst Regen. Wind weht aus einer Richtung. Wetterzeichen helfen bei der Vorhersage.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Thermometer misst die Temperatur.",
+            "Ein Thermometer misst Wind.",
+            "Ein Regenmesser misst Sonne."
+          ],
+          "answer": "Ein Thermometer misst die Temperatur.",
+          "info_items": [
+            "Ein Thermometer misst die Temperatur.",
+            "Ein Regenmesser misst Regen.",
+            "Wind weht aus einer Richtung.",
+            "Wetterzeichen helfen bei der Vorhersage."
+          ]
+        },
+        {
+          "id": "su_k2_s02_t10",
+          "type": "learn_quiz",
+          "prompt": "Was ist wichtig zu wissen?",
+          "spoken": "Was ist wichtig zu wissen?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Thermometer misst die Temperatur. Ein Regenmesser misst Regen. Wind weht aus einer Richtung. Wetterzeichen helfen bei der Vorhersage.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Thermometer misst die Temperatur.",
+            "Ein Thermometer misst Wind.",
+            "Ein Regenmesser misst Sonne."
+          ],
+          "answer": "Ein Thermometer misst die Temperatur.",
+          "info_items": [
+            "Ein Thermometer misst die Temperatur.",
+            "Ein Regenmesser misst Regen.",
+            "Wind weht aus einer Richtung.",
+            "Wetterzeichen helfen bei der Vorhersage."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "su_k2_s03",
+      "title": "Magnete & Strom",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "su_k2_s03_t01",
+          "type": "learn_quiz",
+          "prompt": "Was stimmt über Magnete & Strom?",
+          "spoken": "Was stimmt über Magnete & Strom?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Magnet zieht Eisen an. Eine Batterie liefert Strom. Ein geschlossener Stromkreis lässt Strom fließen. Eine Glühbirne leuchtet mit Strom.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Magnet zieht Eisen an.",
+            "Ein Magnet zieht Holz immer an.",
+            "Eine Batterie ist ein Magnet."
+          ],
+          "answer": "Ein Magnet zieht Eisen an.",
+          "info_items": [
+            "Ein Magnet zieht Eisen an.",
+            "Eine Batterie liefert Strom.",
+            "Ein geschlossener Stromkreis lässt Strom fließen.",
+            "Eine Glühbirne leuchtet mit Strom."
+          ]
+        },
+        {
+          "id": "su_k2_s03_t02",
+          "type": "learn_quiz",
+          "prompt": "Was hast du dir gemerkt?",
+          "spoken": "Was hast du dir gemerkt?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Magnet zieht Eisen an. Eine Batterie liefert Strom. Ein geschlossener Stromkreis lässt Strom fließen. Eine Glühbirne leuchtet mit Strom.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Eine Batterie liefert Strom.",
+            "Eine Batterie ist ein Magnet.",
+            "Ein offener Stromkreis leuchtet immer."
+          ],
+          "answer": "Eine Batterie liefert Strom.",
+          "info_items": [
+            "Ein Magnet zieht Eisen an.",
+            "Eine Batterie liefert Strom.",
+            "Ein geschlossener Stromkreis lässt Strom fließen.",
+            "Eine Glühbirne leuchtet mit Strom."
+          ]
+        },
+        {
+          "id": "su_k2_s03_t03",
+          "type": "learn_quiz",
+          "prompt": "Welche Aussage passt zu Magnete & Strom?",
+          "spoken": "Welche Aussage passt zu Magnete & Strom?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Magnet zieht Eisen an. Eine Batterie liefert Strom. Ein geschlossener Stromkreis lässt Strom fließen. Eine Glühbirne leuchtet mit Strom.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein geschlossener Stromkreis lässt Strom fließen.",
+            "Ein offener Stromkreis leuchtet immer.",
+            "Ein Magnet zieht Holz immer an."
+          ],
+          "answer": "Ein geschlossener Stromkreis lässt Strom fließen.",
+          "info_items": [
+            "Ein Magnet zieht Eisen an.",
+            "Eine Batterie liefert Strom.",
+            "Ein geschlossener Stromkreis lässt Strom fließen.",
+            "Eine Glühbirne leuchtet mit Strom."
+          ]
+        },
+        {
+          "id": "su_k2_s03_t04",
+          "type": "learn_quiz",
+          "prompt": "Was gehört zu Magnete & Strom?",
+          "spoken": "Was gehört zu Magnete & Strom?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Magnet zieht Eisen an. Eine Batterie liefert Strom. Ein geschlossener Stromkreis lässt Strom fließen. Eine Glühbirne leuchtet mit Strom.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Eine Glühbirne leuchtet mit Strom.",
+            "Ein Magnet zieht Holz immer an.",
+            "Eine Batterie ist ein Magnet."
+          ],
+          "answer": "Eine Glühbirne leuchtet mit Strom.",
+          "info_items": [
+            "Ein Magnet zieht Eisen an.",
+            "Eine Batterie liefert Strom.",
+            "Ein geschlossener Stromkreis lässt Strom fließen.",
+            "Eine Glühbirne leuchtet mit Strom."
+          ]
+        },
+        {
+          "id": "su_k2_s03_t05",
+          "type": "learn_quiz",
+          "prompt": "Welche Aussage ist richtig?",
+          "spoken": "Welche Aussage ist richtig?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Magnet zieht Eisen an. Eine Batterie liefert Strom. Ein geschlossener Stromkreis lässt Strom fließen. Eine Glühbirne leuchtet mit Strom.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Magnet zieht Eisen an.",
+            "Eine Batterie ist ein Magnet.",
+            "Ein offener Stromkreis leuchtet immer."
+          ],
+          "answer": "Ein Magnet zieht Eisen an.",
+          "info_items": [
+            "Ein Magnet zieht Eisen an.",
+            "Eine Batterie liefert Strom.",
+            "Ein geschlossener Stromkreis lässt Strom fließen.",
+            "Eine Glühbirne leuchtet mit Strom."
+          ]
+        },
+        {
+          "id": "su_k2_s03_t06",
+          "type": "learn_quiz",
+          "prompt": "Was passt zu Magnete & Strom?",
+          "spoken": "Was passt zu Magnete & Strom?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Magnet zieht Eisen an. Eine Batterie liefert Strom. Ein geschlossener Stromkreis lässt Strom fließen. Eine Glühbirne leuchtet mit Strom.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Eine Batterie liefert Strom.",
+            "Ein Magnet zieht Holz immer an.",
+            "Eine Batterie ist ein Magnet."
+          ],
+          "answer": "Eine Batterie liefert Strom.",
+          "info_items": [
+            "Ein Magnet zieht Eisen an.",
+            "Eine Batterie liefert Strom.",
+            "Ein geschlossener Stromkreis lässt Strom fließen.",
+            "Eine Glühbirne leuchtet mit Strom."
+          ]
+        },
+        {
+          "id": "su_k2_s03_t07",
+          "type": "learn_quiz",
+          "prompt": "Was hast du gelernt?",
+          "spoken": "Was hast du gelernt?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Magnet zieht Eisen an. Eine Batterie liefert Strom. Ein geschlossener Stromkreis lässt Strom fließen. Eine Glühbirne leuchtet mit Strom.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein geschlossener Stromkreis lässt Strom fließen.",
+            "Ein Magnet zieht Holz immer an.",
+            "Eine Batterie ist ein Magnet."
+          ],
+          "answer": "Ein geschlossener Stromkreis lässt Strom fließen.",
+          "info_items": [
+            "Ein Magnet zieht Eisen an.",
+            "Eine Batterie liefert Strom.",
+            "Ein geschlossener Stromkreis lässt Strom fließen.",
+            "Eine Glühbirne leuchtet mit Strom."
+          ]
+        },
+        {
+          "id": "su_k2_s03_t08",
+          "type": "learn_quiz",
+          "prompt": "Welches Wissen passt?",
+          "spoken": "Welches Wissen passt?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Magnet zieht Eisen an. Eine Batterie liefert Strom. Ein geschlossener Stromkreis lässt Strom fließen. Eine Glühbirne leuchtet mit Strom.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Eine Glühbirne leuchtet mit Strom.",
+            "Ein offener Stromkreis leuchtet immer.",
+            "Ein Magnet zieht Holz immer an."
+          ],
+          "answer": "Eine Glühbirne leuchtet mit Strom.",
+          "info_items": [
+            "Ein Magnet zieht Eisen an.",
+            "Eine Batterie liefert Strom.",
+            "Ein geschlossener Stromkreis lässt Strom fließen.",
+            "Eine Glühbirne leuchtet mit Strom."
+          ]
+        },
+        {
+          "id": "su_k2_s03_t09",
+          "type": "learn_quiz",
+          "prompt": "Was weißt du jetzt?",
+          "spoken": "Was weißt du jetzt?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Magnet zieht Eisen an. Eine Batterie liefert Strom. Ein geschlossener Stromkreis lässt Strom fließen. Eine Glühbirne leuchtet mit Strom.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Magnet zieht Eisen an.",
+            "Ein Magnet zieht Holz immer an.",
+            "Eine Batterie ist ein Magnet."
+          ],
+          "answer": "Ein Magnet zieht Eisen an.",
+          "info_items": [
+            "Ein Magnet zieht Eisen an.",
+            "Eine Batterie liefert Strom.",
+            "Ein geschlossener Stromkreis lässt Strom fließen.",
+            "Eine Glühbirne leuchtet mit Strom."
+          ]
+        },
+        {
+          "id": "su_k2_s03_t10",
+          "type": "learn_quiz",
+          "prompt": "Was ist wichtig zu wissen?",
+          "spoken": "Was ist wichtig zu wissen?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Magnet zieht Eisen an. Eine Batterie liefert Strom. Ein geschlossener Stromkreis lässt Strom fließen. Eine Glühbirne leuchtet mit Strom.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Magnet zieht Eisen an.",
+            "Ein Magnet zieht Holz immer an.",
+            "Eine Batterie ist ein Magnet."
+          ],
+          "answer": "Ein Magnet zieht Eisen an.",
+          "info_items": [
+            "Ein Magnet zieht Eisen an.",
+            "Eine Batterie liefert Strom.",
+            "Ein geschlossener Stromkreis lässt Strom fließen.",
+            "Eine Glühbirne leuchtet mit Strom."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "su_k2_s04",
+      "title": "Schwimmen & Sinken",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "su_k2_s04_t01",
+          "type": "learn_quiz",
+          "prompt": "Was stimmt über Schwimmen & Sinken?",
+          "spoken": "Was stimmt über Schwimmen & Sinken?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Stein sinkt im Wasser. Ein hohles Schiff schwimmt. Leichte Dinge schwimmen oft. Wasser drückt Gegenstände nach oben.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Stein sinkt im Wasser.",
+            "Ein Stein schwimmt immer.",
+            "Ein Schiff ist massiv und sinkt."
+          ],
+          "answer": "Ein Stein sinkt im Wasser.",
+          "info_items": [
+            "Ein Stein sinkt im Wasser.",
+            "Ein hohles Schiff schwimmt.",
+            "Leichte Dinge schwimmen oft.",
+            "Wasser drückt Gegenstände nach oben."
+          ]
+        },
+        {
+          "id": "su_k2_s04_t02",
+          "type": "learn_quiz",
+          "prompt": "Was hast du dir gemerkt?",
+          "spoken": "Was hast du dir gemerkt?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Stein sinkt im Wasser. Ein hohles Schiff schwimmt. Leichte Dinge schwimmen oft. Wasser drückt Gegenstände nach oben.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein hohles Schiff schwimmt.",
+            "Ein Schiff ist massiv und sinkt.",
+            "Wasser drückt nur nach unten."
+          ],
+          "answer": "Ein hohles Schiff schwimmt.",
+          "info_items": [
+            "Ein Stein sinkt im Wasser.",
+            "Ein hohles Schiff schwimmt.",
+            "Leichte Dinge schwimmen oft.",
+            "Wasser drückt Gegenstände nach oben."
+          ]
+        },
+        {
+          "id": "su_k2_s04_t03",
+          "type": "learn_quiz",
+          "prompt": "Welche Aussage passt zu Schwimmen & Sinken?",
+          "spoken": "Welche Aussage passt zu Schwimmen & Sinken?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Stein sinkt im Wasser. Ein hohles Schiff schwimmt. Leichte Dinge schwimmen oft. Wasser drückt Gegenstände nach oben.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Leichte Dinge schwimmen oft.",
+            "Wasser drückt nur nach unten.",
+            "Ein Stein schwimmt immer."
+          ],
+          "answer": "Leichte Dinge schwimmen oft.",
+          "info_items": [
+            "Ein Stein sinkt im Wasser.",
+            "Ein hohles Schiff schwimmt.",
+            "Leichte Dinge schwimmen oft.",
+            "Wasser drückt Gegenstände nach oben."
+          ]
+        },
+        {
+          "id": "su_k2_s04_t04",
+          "type": "learn_quiz",
+          "prompt": "Was gehört zu Schwimmen & Sinken?",
+          "spoken": "Was gehört zu Schwimmen & Sinken?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Stein sinkt im Wasser. Ein hohles Schiff schwimmt. Leichte Dinge schwimmen oft. Wasser drückt Gegenstände nach oben.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Wasser drückt Gegenstände nach oben.",
+            "Ein Stein schwimmt immer.",
+            "Ein Schiff ist massiv und sinkt."
+          ],
+          "answer": "Wasser drückt Gegenstände nach oben.",
+          "info_items": [
+            "Ein Stein sinkt im Wasser.",
+            "Ein hohles Schiff schwimmt.",
+            "Leichte Dinge schwimmen oft.",
+            "Wasser drückt Gegenstände nach oben."
+          ]
+        },
+        {
+          "id": "su_k2_s04_t05",
+          "type": "learn_quiz",
+          "prompt": "Welche Aussage ist richtig?",
+          "spoken": "Welche Aussage ist richtig?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Stein sinkt im Wasser. Ein hohles Schiff schwimmt. Leichte Dinge schwimmen oft. Wasser drückt Gegenstände nach oben.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Stein sinkt im Wasser.",
+            "Ein Schiff ist massiv und sinkt.",
+            "Wasser drückt nur nach unten."
+          ],
+          "answer": "Ein Stein sinkt im Wasser.",
+          "info_items": [
+            "Ein Stein sinkt im Wasser.",
+            "Ein hohles Schiff schwimmt.",
+            "Leichte Dinge schwimmen oft.",
+            "Wasser drückt Gegenstände nach oben."
+          ]
+        },
+        {
+          "id": "su_k2_s04_t06",
+          "type": "learn_quiz",
+          "prompt": "Was passt zu Schwimmen & Sinken?",
+          "spoken": "Was passt zu Schwimmen & Sinken?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Stein sinkt im Wasser. Ein hohles Schiff schwimmt. Leichte Dinge schwimmen oft. Wasser drückt Gegenstände nach oben.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein hohles Schiff schwimmt.",
+            "Ein Stein schwimmt immer.",
+            "Ein Schiff ist massiv und sinkt."
+          ],
+          "answer": "Ein hohles Schiff schwimmt.",
+          "info_items": [
+            "Ein Stein sinkt im Wasser.",
+            "Ein hohles Schiff schwimmt.",
+            "Leichte Dinge schwimmen oft.",
+            "Wasser drückt Gegenstände nach oben."
+          ]
+        },
+        {
+          "id": "su_k2_s04_t07",
+          "type": "learn_quiz",
+          "prompt": "Was hast du gelernt?",
+          "spoken": "Was hast du gelernt?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Stein sinkt im Wasser. Ein hohles Schiff schwimmt. Leichte Dinge schwimmen oft. Wasser drückt Gegenstände nach oben.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Leichte Dinge schwimmen oft.",
+            "Ein Stein schwimmt immer.",
+            "Ein Schiff ist massiv und sinkt."
+          ],
+          "answer": "Leichte Dinge schwimmen oft.",
+          "info_items": [
+            "Ein Stein sinkt im Wasser.",
+            "Ein hohles Schiff schwimmt.",
+            "Leichte Dinge schwimmen oft.",
+            "Wasser drückt Gegenstände nach oben."
+          ]
+        },
+        {
+          "id": "su_k2_s04_t08",
+          "type": "learn_quiz",
+          "prompt": "Welches Wissen passt?",
+          "spoken": "Welches Wissen passt?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Stein sinkt im Wasser. Ein hohles Schiff schwimmt. Leichte Dinge schwimmen oft. Wasser drückt Gegenstände nach oben.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Wasser drückt Gegenstände nach oben.",
+            "Wasser drückt nur nach unten.",
+            "Ein Stein schwimmt immer."
+          ],
+          "answer": "Wasser drückt Gegenstände nach oben.",
+          "info_items": [
+            "Ein Stein sinkt im Wasser.",
+            "Ein hohles Schiff schwimmt.",
+            "Leichte Dinge schwimmen oft.",
+            "Wasser drückt Gegenstände nach oben."
+          ]
+        },
+        {
+          "id": "su_k2_s04_t09",
+          "type": "learn_quiz",
+          "prompt": "Was weißt du jetzt?",
+          "spoken": "Was weißt du jetzt?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Stein sinkt im Wasser. Ein hohles Schiff schwimmt. Leichte Dinge schwimmen oft. Wasser drückt Gegenstände nach oben.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Stein sinkt im Wasser.",
+            "Ein Stein schwimmt immer.",
+            "Ein Schiff ist massiv und sinkt."
+          ],
+          "answer": "Ein Stein sinkt im Wasser.",
+          "info_items": [
+            "Ein Stein sinkt im Wasser.",
+            "Ein hohles Schiff schwimmt.",
+            "Leichte Dinge schwimmen oft.",
+            "Wasser drückt Gegenstände nach oben."
+          ]
+        },
+        {
+          "id": "su_k2_s04_t10",
+          "type": "learn_quiz",
+          "prompt": "Was ist wichtig zu wissen?",
+          "spoken": "Was ist wichtig zu wissen?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Stein sinkt im Wasser. Ein hohles Schiff schwimmt. Leichte Dinge schwimmen oft. Wasser drückt Gegenstände nach oben.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Stein sinkt im Wasser.",
+            "Ein Stein schwimmt immer.",
+            "Ein Schiff ist massiv und sinkt."
+          ],
+          "answer": "Ein Stein sinkt im Wasser.",
+          "info_items": [
+            "Ein Stein sinkt im Wasser.",
+            "Ein hohles Schiff schwimmt.",
+            "Leichte Dinge schwimmen oft.",
+            "Wasser drückt Gegenstände nach oben."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "su_k2_s05",
+      "title": "Zähne & Gesundheit",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "su_k2_s05_t01",
+          "type": "learn_quiz",
+          "prompt": "Was stimmt über Zähne & Gesundheit?",
+          "spoken": "Was stimmt über Zähne & Gesundheit?",
+          "info_title": "Forscherwissen",
+          "info": "Zähneputzen schützt die Zähne. Zucker kann Zähnen schaden. Der Zahnarzt prüft die Zähne. Obst ist ein guter Snack.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Zähneputzen schützt die Zähne.",
+            "Zucker putzt die Zähne.",
+            "Zähneputzen schadet den Zähnen."
+          ],
+          "answer": "Zähneputzen schützt die Zähne.",
+          "info_items": [
+            "Zähneputzen schützt die Zähne.",
+            "Zucker kann Zähnen schaden.",
+            "Der Zahnarzt prüft die Zähne.",
+            "Obst ist ein guter Snack."
+          ]
+        },
+        {
+          "id": "su_k2_s05_t02",
+          "type": "learn_quiz",
+          "prompt": "Was hast du dir gemerkt?",
+          "spoken": "Was hast du dir gemerkt?",
+          "info_title": "Forscherwissen",
+          "info": "Zähneputzen schützt die Zähne. Zucker kann Zähnen schaden. Der Zahnarzt prüft die Zähne. Obst ist ein guter Snack.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Zucker kann Zähnen schaden.",
+            "Zähneputzen schadet den Zähnen.",
+            "Der Zahnarzt entfernt alle Zähne."
+          ],
+          "answer": "Zucker kann Zähnen schaden.",
+          "info_items": [
+            "Zähneputzen schützt die Zähne.",
+            "Zucker kann Zähnen schaden.",
+            "Der Zahnarzt prüft die Zähne.",
+            "Obst ist ein guter Snack."
+          ]
+        },
+        {
+          "id": "su_k2_s05_t03",
+          "type": "learn_quiz",
+          "prompt": "Welche Aussage passt zu Zähne & Gesundheit?",
+          "spoken": "Welche Aussage passt zu Zähne & Gesundheit?",
+          "info_title": "Forscherwissen",
+          "info": "Zähneputzen schützt die Zähne. Zucker kann Zähnen schaden. Der Zahnarzt prüft die Zähne. Obst ist ein guter Snack.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Der Zahnarzt prüft die Zähne.",
+            "Der Zahnarzt entfernt alle Zähne.",
+            "Zucker putzt die Zähne."
+          ],
+          "answer": "Der Zahnarzt prüft die Zähne.",
+          "info_items": [
+            "Zähneputzen schützt die Zähne.",
+            "Zucker kann Zähnen schaden.",
+            "Der Zahnarzt prüft die Zähne.",
+            "Obst ist ein guter Snack."
+          ]
+        },
+        {
+          "id": "su_k2_s05_t04",
+          "type": "learn_quiz",
+          "prompt": "Was gehört zu Zähne & Gesundheit?",
+          "spoken": "Was gehört zu Zähne & Gesundheit?",
+          "info_title": "Forscherwissen",
+          "info": "Zähneputzen schützt die Zähne. Zucker kann Zähnen schaden. Der Zahnarzt prüft die Zähne. Obst ist ein guter Snack.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Obst ist ein guter Snack.",
+            "Zucker putzt die Zähne.",
+            "Zähneputzen schadet den Zähnen."
+          ],
+          "answer": "Obst ist ein guter Snack.",
+          "info_items": [
+            "Zähneputzen schützt die Zähne.",
+            "Zucker kann Zähnen schaden.",
+            "Der Zahnarzt prüft die Zähne.",
+            "Obst ist ein guter Snack."
+          ]
+        },
+        {
+          "id": "su_k2_s05_t05",
+          "type": "learn_quiz",
+          "prompt": "Welche Aussage ist richtig?",
+          "spoken": "Welche Aussage ist richtig?",
+          "info_title": "Forscherwissen",
+          "info": "Zähneputzen schützt die Zähne. Zucker kann Zähnen schaden. Der Zahnarzt prüft die Zähne. Obst ist ein guter Snack.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Zähneputzen schützt die Zähne.",
+            "Zähneputzen schadet den Zähnen.",
+            "Der Zahnarzt entfernt alle Zähne."
+          ],
+          "answer": "Zähneputzen schützt die Zähne.",
+          "info_items": [
+            "Zähneputzen schützt die Zähne.",
+            "Zucker kann Zähnen schaden.",
+            "Der Zahnarzt prüft die Zähne.",
+            "Obst ist ein guter Snack."
+          ]
+        },
+        {
+          "id": "su_k2_s05_t06",
+          "type": "learn_quiz",
+          "prompt": "Was passt zu Zähne & Gesundheit?",
+          "spoken": "Was passt zu Zähne & Gesundheit?",
+          "info_title": "Forscherwissen",
+          "info": "Zähneputzen schützt die Zähne. Zucker kann Zähnen schaden. Der Zahnarzt prüft die Zähne. Obst ist ein guter Snack.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Zucker kann Zähnen schaden.",
+            "Zucker putzt die Zähne.",
+            "Zähneputzen schadet den Zähnen."
+          ],
+          "answer": "Zucker kann Zähnen schaden.",
+          "info_items": [
+            "Zähneputzen schützt die Zähne.",
+            "Zucker kann Zähnen schaden.",
+            "Der Zahnarzt prüft die Zähne.",
+            "Obst ist ein guter Snack."
+          ]
+        },
+        {
+          "id": "su_k2_s05_t07",
+          "type": "learn_quiz",
+          "prompt": "Was hast du gelernt?",
+          "spoken": "Was hast du gelernt?",
+          "info_title": "Forscherwissen",
+          "info": "Zähneputzen schützt die Zähne. Zucker kann Zähnen schaden. Der Zahnarzt prüft die Zähne. Obst ist ein guter Snack.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Der Zahnarzt prüft die Zähne.",
+            "Zucker putzt die Zähne.",
+            "Zähneputzen schadet den Zähnen."
+          ],
+          "answer": "Der Zahnarzt prüft die Zähne.",
+          "info_items": [
+            "Zähneputzen schützt die Zähne.",
+            "Zucker kann Zähnen schaden.",
+            "Der Zahnarzt prüft die Zähne.",
+            "Obst ist ein guter Snack."
+          ]
+        },
+        {
+          "id": "su_k2_s05_t08",
+          "type": "learn_quiz",
+          "prompt": "Welches Wissen passt?",
+          "spoken": "Welches Wissen passt?",
+          "info_title": "Forscherwissen",
+          "info": "Zähneputzen schützt die Zähne. Zucker kann Zähnen schaden. Der Zahnarzt prüft die Zähne. Obst ist ein guter Snack.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Obst ist ein guter Snack.",
+            "Der Zahnarzt entfernt alle Zähne.",
+            "Zucker putzt die Zähne."
+          ],
+          "answer": "Obst ist ein guter Snack.",
+          "info_items": [
+            "Zähneputzen schützt die Zähne.",
+            "Zucker kann Zähnen schaden.",
+            "Der Zahnarzt prüft die Zähne.",
+            "Obst ist ein guter Snack."
+          ]
+        },
+        {
+          "id": "su_k2_s05_t09",
+          "type": "learn_quiz",
+          "prompt": "Was weißt du jetzt?",
+          "spoken": "Was weißt du jetzt?",
+          "info_title": "Forscherwissen",
+          "info": "Zähneputzen schützt die Zähne. Zucker kann Zähnen schaden. Der Zahnarzt prüft die Zähne. Obst ist ein guter Snack.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Zähneputzen schützt die Zähne.",
+            "Zucker putzt die Zähne.",
+            "Zähneputzen schadet den Zähnen."
+          ],
+          "answer": "Zähneputzen schützt die Zähne.",
+          "info_items": [
+            "Zähneputzen schützt die Zähne.",
+            "Zucker kann Zähnen schaden.",
+            "Der Zahnarzt prüft die Zähne.",
+            "Obst ist ein guter Snack."
+          ]
+        },
+        {
+          "id": "su_k2_s05_t10",
+          "type": "learn_quiz",
+          "prompt": "Was ist wichtig zu wissen?",
+          "spoken": "Was ist wichtig zu wissen?",
+          "info_title": "Forscherwissen",
+          "info": "Zähneputzen schützt die Zähne. Zucker kann Zähnen schaden. Der Zahnarzt prüft die Zähne. Obst ist ein guter Snack.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Zähneputzen schützt die Zähne.",
+            "Zucker putzt die Zähne.",
+            "Zähneputzen schadet den Zähnen."
+          ],
+          "answer": "Zähneputzen schützt die Zähne.",
+          "info_items": [
+            "Zähneputzen schützt die Zähne.",
+            "Zucker kann Zähnen schaden.",
+            "Der Zahnarzt prüft die Zähne.",
+            "Obst ist ein guter Snack."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "su_k2_s06",
+      "title": "Verkehr & Sicherheit",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "su_k2_s06_t01",
+          "type": "learn_quiz",
+          "prompt": "Was stimmt über Verkehr & Sicherheit?",
+          "spoken": "Was stimmt über Verkehr & Sicherheit?",
+          "info_title": "Forscherwissen",
+          "info": "Eine Ampel regelt den Verkehr. Ein Helm schützt den Kopf. Ein Zebrastreifen hilft beim Überqueren. Man schaut vor dem Überqueren nach links und rechts.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Eine Ampel regelt den Verkehr.",
+            "Eine Ampel ist ein Spielzeug.",
+            "Ein Helm schützt die Füße."
+          ],
+          "answer": "Eine Ampel regelt den Verkehr.",
+          "info_items": [
+            "Eine Ampel regelt den Verkehr.",
+            "Ein Helm schützt den Kopf.",
+            "Ein Zebrastreifen hilft beim Überqueren.",
+            "Man schaut vor dem Überqueren nach links und rechts."
+          ]
+        },
+        {
+          "id": "su_k2_s06_t02",
+          "type": "learn_quiz",
+          "prompt": "Was hast du dir gemerkt?",
+          "spoken": "Was hast du dir gemerkt?",
+          "info_title": "Forscherwissen",
+          "info": "Eine Ampel regelt den Verkehr. Ein Helm schützt den Kopf. Ein Zebrastreifen hilft beim Überqueren. Man schaut vor dem Überqueren nach links und rechts.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Helm schützt den Kopf.",
+            "Ein Helm schützt die Füße.",
+            "Man läuft ohne Schauen über die Straße."
+          ],
+          "answer": "Ein Helm schützt den Kopf.",
+          "info_items": [
+            "Eine Ampel regelt den Verkehr.",
+            "Ein Helm schützt den Kopf.",
+            "Ein Zebrastreifen hilft beim Überqueren.",
+            "Man schaut vor dem Überqueren nach links und rechts."
+          ]
+        },
+        {
+          "id": "su_k2_s06_t03",
+          "type": "learn_quiz",
+          "prompt": "Welche Aussage passt zu Verkehr & Sicherheit?",
+          "spoken": "Welche Aussage passt zu Verkehr & Sicherheit?",
+          "info_title": "Forscherwissen",
+          "info": "Eine Ampel regelt den Verkehr. Ein Helm schützt den Kopf. Ein Zebrastreifen hilft beim Überqueren. Man schaut vor dem Überqueren nach links und rechts.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Zebrastreifen hilft beim Überqueren.",
+            "Man läuft ohne Schauen über die Straße.",
+            "Eine Ampel ist ein Spielzeug."
+          ],
+          "answer": "Ein Zebrastreifen hilft beim Überqueren.",
+          "info_items": [
+            "Eine Ampel regelt den Verkehr.",
+            "Ein Helm schützt den Kopf.",
+            "Ein Zebrastreifen hilft beim Überqueren.",
+            "Man schaut vor dem Überqueren nach links und rechts."
+          ]
+        },
+        {
+          "id": "su_k2_s06_t04",
+          "type": "learn_quiz",
+          "prompt": "Was gehört zu Verkehr & Sicherheit?",
+          "spoken": "Was gehört zu Verkehr & Sicherheit?",
+          "info_title": "Forscherwissen",
+          "info": "Eine Ampel regelt den Verkehr. Ein Helm schützt den Kopf. Ein Zebrastreifen hilft beim Überqueren. Man schaut vor dem Überqueren nach links und rechts.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Man schaut vor dem Überqueren nach links und rechts.",
+            "Eine Ampel ist ein Spielzeug.",
+            "Ein Helm schützt die Füße."
+          ],
+          "answer": "Man schaut vor dem Überqueren nach links und rechts.",
+          "info_items": [
+            "Eine Ampel regelt den Verkehr.",
+            "Ein Helm schützt den Kopf.",
+            "Ein Zebrastreifen hilft beim Überqueren.",
+            "Man schaut vor dem Überqueren nach links und rechts."
+          ]
+        },
+        {
+          "id": "su_k2_s06_t05",
+          "type": "learn_quiz",
+          "prompt": "Welche Aussage ist richtig?",
+          "spoken": "Welche Aussage ist richtig?",
+          "info_title": "Forscherwissen",
+          "info": "Eine Ampel regelt den Verkehr. Ein Helm schützt den Kopf. Ein Zebrastreifen hilft beim Überqueren. Man schaut vor dem Überqueren nach links und rechts.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Eine Ampel regelt den Verkehr.",
+            "Ein Helm schützt die Füße.",
+            "Man läuft ohne Schauen über die Straße."
+          ],
+          "answer": "Eine Ampel regelt den Verkehr.",
+          "info_items": [
+            "Eine Ampel regelt den Verkehr.",
+            "Ein Helm schützt den Kopf.",
+            "Ein Zebrastreifen hilft beim Überqueren.",
+            "Man schaut vor dem Überqueren nach links und rechts."
+          ]
+        },
+        {
+          "id": "su_k2_s06_t06",
+          "type": "learn_quiz",
+          "prompt": "Was passt zu Verkehr & Sicherheit?",
+          "spoken": "Was passt zu Verkehr & Sicherheit?",
+          "info_title": "Forscherwissen",
+          "info": "Eine Ampel regelt den Verkehr. Ein Helm schützt den Kopf. Ein Zebrastreifen hilft beim Überqueren. Man schaut vor dem Überqueren nach links und rechts.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Helm schützt den Kopf.",
+            "Eine Ampel ist ein Spielzeug.",
+            "Ein Helm schützt die Füße."
+          ],
+          "answer": "Ein Helm schützt den Kopf.",
+          "info_items": [
+            "Eine Ampel regelt den Verkehr.",
+            "Ein Helm schützt den Kopf.",
+            "Ein Zebrastreifen hilft beim Überqueren.",
+            "Man schaut vor dem Überqueren nach links und rechts."
+          ]
+        },
+        {
+          "id": "su_k2_s06_t07",
+          "type": "learn_quiz",
+          "prompt": "Was hast du gelernt?",
+          "spoken": "Was hast du gelernt?",
+          "info_title": "Forscherwissen",
+          "info": "Eine Ampel regelt den Verkehr. Ein Helm schützt den Kopf. Ein Zebrastreifen hilft beim Überqueren. Man schaut vor dem Überqueren nach links und rechts.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Zebrastreifen hilft beim Überqueren.",
+            "Eine Ampel ist ein Spielzeug.",
+            "Ein Helm schützt die Füße."
+          ],
+          "answer": "Ein Zebrastreifen hilft beim Überqueren.",
+          "info_items": [
+            "Eine Ampel regelt den Verkehr.",
+            "Ein Helm schützt den Kopf.",
+            "Ein Zebrastreifen hilft beim Überqueren.",
+            "Man schaut vor dem Überqueren nach links und rechts."
+          ]
+        },
+        {
+          "id": "su_k2_s06_t08",
+          "type": "learn_quiz",
+          "prompt": "Welches Wissen passt?",
+          "spoken": "Welches Wissen passt?",
+          "info_title": "Forscherwissen",
+          "info": "Eine Ampel regelt den Verkehr. Ein Helm schützt den Kopf. Ein Zebrastreifen hilft beim Überqueren. Man schaut vor dem Überqueren nach links und rechts.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Man schaut vor dem Überqueren nach links und rechts.",
+            "Man läuft ohne Schauen über die Straße.",
+            "Eine Ampel ist ein Spielzeug."
+          ],
+          "answer": "Man schaut vor dem Überqueren nach links und rechts.",
+          "info_items": [
+            "Eine Ampel regelt den Verkehr.",
+            "Ein Helm schützt den Kopf.",
+            "Ein Zebrastreifen hilft beim Überqueren.",
+            "Man schaut vor dem Überqueren nach links und rechts."
+          ]
+        },
+        {
+          "id": "su_k2_s06_t09",
+          "type": "learn_quiz",
+          "prompt": "Was weißt du jetzt?",
+          "spoken": "Was weißt du jetzt?",
+          "info_title": "Forscherwissen",
+          "info": "Eine Ampel regelt den Verkehr. Ein Helm schützt den Kopf. Ein Zebrastreifen hilft beim Überqueren. Man schaut vor dem Überqueren nach links und rechts.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Eine Ampel regelt den Verkehr.",
+            "Eine Ampel ist ein Spielzeug.",
+            "Ein Helm schützt die Füße."
+          ],
+          "answer": "Eine Ampel regelt den Verkehr.",
+          "info_items": [
+            "Eine Ampel regelt den Verkehr.",
+            "Ein Helm schützt den Kopf.",
+            "Ein Zebrastreifen hilft beim Überqueren.",
+            "Man schaut vor dem Überqueren nach links und rechts."
+          ]
+        },
+        {
+          "id": "su_k2_s06_t10",
+          "type": "learn_quiz",
+          "prompt": "Was ist wichtig zu wissen?",
+          "spoken": "Was ist wichtig zu wissen?",
+          "info_title": "Forscherwissen",
+          "info": "Eine Ampel regelt den Verkehr. Ein Helm schützt den Kopf. Ein Zebrastreifen hilft beim Überqueren. Man schaut vor dem Überqueren nach links und rechts.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Eine Ampel regelt den Verkehr.",
+            "Eine Ampel ist ein Spielzeug.",
+            "Ein Helm schützt die Füße."
+          ],
+          "answer": "Eine Ampel regelt den Verkehr.",
+          "info_items": [
+            "Eine Ampel regelt den Verkehr.",
+            "Ein Helm schützt den Kopf.",
+            "Ein Zebrastreifen hilft beim Überqueren.",
+            "Man schaut vor dem Überqueren nach links und rechts."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,417 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://src/subjects/fill_code/CodeRunner.gd" id="1_runner"]
+[ext_resource type="PackedScene" path="res://src/core_ui/ProgressTracker.tscn" id="2_progress"]
+[ext_resource type="Texture2D" path="res://assets/mascot/fill_thinking.png" id="3_fill"]
+[ext_resource type="Texture2D" path="res://assets/ui/icon_coin.png" id="4_coin"]
+[ext_resource type="Texture2D" path="res://assets/ui/icon_home.png" id="5_home"]
+[ext_resource type="Texture2D" path="res://assets/ui/icon_check.png" id="5_check"]
+[ext_resource type="Texture2D" path="res://assets/mascot/fill_cheer.png" id="7_cheer"]
+[ext_resource type="PackedScene" path="res://src/core_ui/SpeakerButton.tscn" id="9_speaker"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_progress"]
+content_margin_left = 12.0
+content_margin_top = 4.0
+content_margin_right = 14.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+shadow_color = Color(0.04, 0.15, 0.18, 0.1)
+shadow_size = 4
+shadow_offset = Vector2(0, 2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_coin"]
+content_margin_left = 12.0
+content_margin_top = 4.0
+content_margin_right = 14.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+shadow_color = Color(0.0392157, 0.14902, 0.180392, 0.14)
+shadow_size = 5
+shadow_offset = Vector2(0, 2)
+
+[node name="CodeRunner" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_runner")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.909804, 0.968627, 0.960784, 1)
+
+[node name="RootMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 12
+
+[node name="VBox" type="VBoxContainer" parent="RootMargin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TopBar" type="HBoxContainer" parent="RootMargin/VBox"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="BackButton" type="Button" parent="RootMargin/VBox/TopBar"]
+custom_minimum_size = Vector2(128, 54)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 2
+mouse_default_cursor_shape = 2
+icon = ExtResource("5_home")
+text = "Start"
+
+[node name="TitleBox" type="VBoxContainer" parent="RootMargin/VBox/TopBar"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 0
+
+[node name="SubjectLabel" type="Label" parent="RootMargin/VBox/TopBar/TitleBox"]
+layout_mode = 2
+text = "FillCode"
+
+[node name="TaskCounter" type="Label" parent="RootMargin/VBox/TopBar/TitleBox"]
+layout_mode = 2
+text = "Aufgabe eins von 10"
+
+[node name="Spacer" type="Control" parent="RootMargin/VBox/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ProgressPill" type="PanelContainer" parent="RootMargin/VBox/TopBar"]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_progress")
+
+[node name="Row" type="HBoxContainer" parent="RootMargin/VBox/TopBar/ProgressPill"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="ProgressLabel" type="Label" parent="RootMargin/VBox/TopBar/ProgressPill/Row"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.059, 0.29, 0.329, 1)
+theme_override_font_sizes/font_size = 17
+text = "1/10"
+
+[node name="ProgressTracker" parent="RootMargin/VBox/TopBar/ProgressPill/Row" instance=ExtResource("2_progress")]
+custom_minimum_size = Vector2(180, 14)
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="CoinPill" type="PanelContainer" parent="RootMargin/VBox/TopBar"]
+custom_minimum_size = Vector2(108, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_coin")
+
+[node name="CoinRow" type="HBoxContainer" parent="RootMargin/VBox/TopBar/CoinPill"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="CoinIcon" type="TextureRect" parent="RootMargin/VBox/TopBar/CoinPill/CoinRow"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("4_coin")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CoinLabel" type="Label" parent="RootMargin/VBox/TopBar/CoinPill/CoinRow"]
+layout_mode = 2
+text = "0"
+vertical_alignment = 1
+
+[node name="Content" type="HBoxContainer" parent="RootMargin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 14
+
+[node name="TaskColumn" type="VBoxContainer" parent="RootMargin/VBox/Content"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="PromptCard" type="PanelContainer" parent="RootMargin/VBox/Content/TaskColumn"]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+
+[node name="Prompt" type="Label" parent="RootMargin/VBox/Content/TaskColumn/PromptCard"]
+layout_mode = 2
+text = "Bringe Fill zum Ziel."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="GridCard" type="PanelContainer" parent="RootMargin/VBox/Content/TaskColumn"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="GridCenter" type="CenterContainer" parent="RootMargin/VBox/Content/TaskColumn/GridCard"]
+layout_mode = 2
+
+[node name="Grid" type="GridContainer" parent="RootMargin/VBox/Content/TaskColumn/GridCard/GridCenter"]
+layout_mode = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 5
+
+[node name="QueueCard" type="PanelContainer" parent="RootMargin/VBox/Content/TaskColumn"]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="RootMargin/VBox/Content/TaskColumn/QueueCard"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="QueueTitle" type="Label" parent="RootMargin/VBox/Content/TaskColumn/QueueCard/VBox"]
+layout_mode = 2
+text = "Dein Programm"
+
+[node name="Scroll" type="ScrollContainer" parent="RootMargin/VBox/Content/TaskColumn/QueueCard/VBox"]
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 1
+
+[node name="Chips" type="HFlowContainer" parent="RootMargin/VBox/Content/TaskColumn/QueueCard/VBox/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 6
+
+[node name="QueueHint" type="Label" parent="RootMargin/VBox/Content/TaskColumn/QueueCard/VBox"]
+layout_mode = 2
+text = "Baue dein Programm und drücke auf Start."
+
+[node name="SideColumn" type="VBoxContainer" parent="RootMargin/VBox/Content"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_override_constants/separation = 7
+
+[node name="FillImage" type="TextureRect" parent="RootMargin/VBox/Content/SideColumn"]
+custom_minimum_size = Vector2(92, 92)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("3_fill")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HintLabel" type="Label" parent="RootMargin/VBox/Content/SideColumn"]
+layout_mode = 2
+text = "Vorwärts geht ein Feld. Links und Rechts drehen Fill. Die Schleife wiederholt den nächsten Befehl."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="SpeakRow" type="HBoxContainer" parent="RootMargin/VBox/Content/SideColumn"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="SpeakButton" parent="RootMargin/VBox/Content/SideColumn/SpeakRow" instance=ExtResource("9_speaker")]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Vorlesen"
+
+[node name="HintButton" parent="RootMargin/VBox/Content/SideColumn/SpeakRow" instance=ExtResource("9_speaker")]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Tipp hören"
+
+[node name="ForwardButton" type="Button" parent="RootMargin/VBox/Content/SideColumn"]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+focus_mode = 2
+mouse_default_cursor_shape = 2
+text = "Vorwärts"
+
+[node name="TurnRow" type="HBoxContainer" parent="RootMargin/VBox/Content/SideColumn"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="LeftButton" type="Button" parent="RootMargin/VBox/Content/SideColumn/TurnRow"]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 2
+mouse_default_cursor_shape = 2
+text = "↺ Links"
+
+[node name="RightButton" type="Button" parent="RootMargin/VBox/Content/SideColumn/TurnRow"]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 2
+mouse_default_cursor_shape = 2
+text = "↻ Rechts"
+
+[node name="LoopButton" type="Button" parent="RootMargin/VBox/Content/SideColumn"]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+focus_mode = 2
+mouse_default_cursor_shape = 2
+text = "Schleife: aus"
+
+[node name="EditRow" type="HBoxContainer" parent="RootMargin/VBox/Content/SideColumn"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="UndoButton" type="Button" parent="RootMargin/VBox/Content/SideColumn/EditRow"]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 2
+mouse_default_cursor_shape = 2
+text = "Löschen"
+
+[node name="ClearButton" type="Button" parent="RootMargin/VBox/Content/SideColumn/EditRow"]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 2
+mouse_default_cursor_shape = 2
+text = "Alles löschen"
+
+[node name="RunButton" type="Button" parent="RootMargin/VBox/Content/SideColumn"]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+focus_mode = 2
+mouse_default_cursor_shape = 2
+text = "▶ Start"
+
+[node name="FeedbackLayer" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Badge" type="TextureRect" parent="FeedbackLayer"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -80.0
+offset_top = -80.0
+offset_right = 80.0
+offset_bottom = 80.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("5_check")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ResultOverlay" type="Control" parent="."]
+visible = false
+z_index = 30
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dimmer" type="ColorRect" parent="ResultOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0313726, 0.121569, 0.14902, 0.62)
+
+[node name="Center" type="CenterContainer" parent="ResultOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Card" type="PanelContainer" parent="ResultOverlay/Center"]
+custom_minimum_size = Vector2(640, 0)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="ResultOverlay/Center/Card"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="ResultFill" type="TextureRect" parent="ResultOverlay/Center/Card/VBox"]
+custom_minimum_size = Vector2(110, 110)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("7_cheer")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ResultTitle" type="Label" parent="ResultOverlay/Center/Card/VBox"]
+layout_mode = 2
+text = "Super gemacht!"
+horizontal_alignment = 1
+
+[node name="ResultStats" type="Label" parent="ResultOverlay/Center/Card/VBox"]
+layout_mode = 2
+text = "10 von 10 richtig"
+horizontal_alignment = 1
+
+[node name="ResultMessage" type="Label" parent="ResultOverlay/Center/Card/VBox"]
+layout_mode = 2
+text = "Du hast eine Münze verdient!"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Buttons" type="HBoxContainer" parent="ResultOverlay/Center/Card/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="RestartButton" type="Button" parent="ResultOverlay/Center/Card/VBox/Buttons"]
+custom_minimum_size = Vector2(240, 58)
+layout_mode = 2
+focus_mode = 2
+mouse_default_cursor_shape = 2
+text = "Neue Aufgaben"
+
+[node name="MenuButton" type="Button" parent="ResultOverlay/Center/Card/VBox/Buttons"]
+custom_minimum_size = Vector2(200, 58)
+layout_mode = 2
+focus_mode = 2
+mouse_default_cursor_shape = 2
+text = "Zum Hauptmenü"

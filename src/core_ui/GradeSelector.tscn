@@ -1,0 +1,152 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://src/core_ui/GradeSelector.gd" id="1_selector"]
+[ext_resource type="Texture2D" path="res://assets/mascot/fill_wave.png" id="2_fill"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_blob"]
+bg_color = Color(1, 0.945098, 0.721569, 1)
+corner_radius_top_left = 170
+corner_radius_top_right = 170
+corner_radius_bottom_right = 170
+corner_radius_bottom_left = 170
+
+[node name="GradeSelector" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_selector")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.956863, 0.964706, 0.972549, 1)
+
+[node name="Blob" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -90.0
+offset_top = -330.0
+offset_right = 250.0
+offset_bottom = 10.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_blob")
+
+[node name="RootMargin" type="MarginContainer" parent="."]
+metadata/responsive_margins = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 26
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 26
+
+[node name="VBox" type="VBoxContainer" parent="RootMargin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Header" type="HBoxContainer" parent="RootMargin/VBox"]
+custom_minimum_size = Vector2(0, 76)
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="BackButton" type="Button" parent="RootMargin/VBox/Header"]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 2
+mouse_default_cursor_shape = 2
+text = "←"
+
+[node name="SubjectIcon" type="TextureRect" parent="RootMargin/VBox/Header"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleBox" type="VBoxContainer" parent="RootMargin/VBox/Header"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 0
+
+[node name="TitleLabel" type="Label" parent="RootMargin/VBox/Header/TitleBox"]
+layout_mode = 2
+text = "FillMath"
+
+[node name="SubtitleLabel" type="Label" parent="RootMargin/VBox/Header/TitleBox"]
+layout_mode = 2
+text = "Rechnen mit Fill"
+
+[node name="Spacer" type="Control" parent="RootMargin/VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Center" type="CenterContainer" parent="RootMargin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Card" type="PanelContainer" parent="RootMargin/VBox/Center"]
+custom_minimum_size = Vector2(1020, 0)
+layout_mode = 2
+mouse_filter = 0
+
+[node name="VBox" type="VBoxContainer" parent="RootMargin/VBox/Center/Card"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="TopRow" type="HBoxContainer" parent="RootMargin/VBox/Center/Card/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="FillImage" type="TextureRect" parent="RootMargin/VBox/Center/Card/VBox/TopRow"]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("2_fill")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PromptBox" type="VBoxContainer" parent="RootMargin/VBox/Center/Card/VBox/TopRow"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 2
+
+[node name="Prompt" type="Label" parent="RootMargin/VBox/Center/Card/VBox/TopRow/PromptBox"]
+layout_mode = 2
+text = "Welche Klasse passt zu dir?"
+
+[node name="PromptHint" type="Label" parent="RootMargin/VBox/Center/Card/VBox/TopRow/PromptBox"]
+layout_mode = 2
+text = "Du kannst das später ändern."
+
+[node name="GradeRow" type="HBoxContainer" parent="RootMargin/VBox/Center/Card/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="StartRow" type="CenterContainer" parent="RootMargin/VBox/Center/Card/VBox"]
+layout_mode = 2
+
+[node name="StartButton" type="Button" parent="RootMargin/VBox/Center/Card/VBox/StartRow"]
+custom_minimum_size = Vector2(380, 74)
+layout_mode = 2
+focus_mode = 2
+mouse_default_cursor_shape = 2
+disabled = true
+text = "Los geht's"

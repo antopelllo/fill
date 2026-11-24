@@ -1,0 +1,299 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://src/minigames/fill_catcher/FillCatcher.gd" id="1_game"]
+[ext_resource type="Texture2D" path="res://assets/mascot/fill_wave.png" id="2_fill"]
+[ext_resource type="Texture2D" path="res://assets/ui/icon_coin.png" id="3_coin"]
+
+[sub_resource type="Gradient" id="Gradient_sky"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(0.560784, 0.945098, 0.909804, 1, 0.207843, 0.780392, 0.768627, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_sky"]
+gradient = SubResource("Gradient_sky")
+width = 1280
+height = 720
+fill_from = Vector2(0.5, 0)
+fill_to = Vector2(0.5, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_pill"]
+content_margin_left = 16.0
+content_margin_top = 6.0
+content_margin_right = 16.0
+content_margin_bottom = 6.0
+bg_color = Color(1, 1, 1, 0.94)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+shadow_color = Color(0.0392157, 0.14902, 0.180392, 0.14)
+shadow_size = 5
+shadow_offset = Vector2(0, 2)
+
+[node name="FillCatcher" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_game")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_sky")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="GameArea" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Player" type="TextureRect" parent="GameArea"]
+layout_mode = 0
+offset_left = 590.0
+offset_top = 592.0
+offset_right = 690.0
+offset_bottom = 692.0
+mouse_filter = 2
+texture = ExtResource("2_fill")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HUD" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="BackButton" type="Button" parent="HUD"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 16.0
+offset_right = 76.0
+offset_bottom = 72.0
+focus_mode = 2
+mouse_default_cursor_shape = 2
+text = "←"
+
+[node name="StatsRow" type="HBoxContainer" parent="HUD"]
+layout_mode = 1
+anchors_preset = 10
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -270.0
+offset_top = 12.0
+offset_right = 270.0
+offset_bottom = 58.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="TimePill" type="PanelContainer" parent="HUD/StatsRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_pill")
+
+[node name="TimeLabel" type="Label" parent="HUD/StatsRow/TimePill"]
+layout_mode = 2
+text = "Zeit: 30"
+vertical_alignment = 1
+
+[node name="ScorePill" type="PanelContainer" parent="HUD/StatsRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_pill")
+
+[node name="ScoreLabel" type="Label" parent="HUD/StatsRow/ScorePill"]
+layout_mode = 2
+text = "Punkte: 0"
+vertical_alignment = 1
+
+[node name="LivesPill" type="PanelContainer" parent="HUD/StatsRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_pill")
+
+[node name="LivesLabel" type="Label" parent="HUD/StatsRow/LivesPill"]
+layout_mode = 2
+text = "Leben: 3"
+vertical_alignment = 1
+
+[node name="CoinPill" type="PanelContainer" parent="HUD"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -132.0
+offset_top = 16.0
+offset_right = -20.0
+offset_bottom = 58.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_pill")
+
+[node name="CoinRow" type="HBoxContainer" parent="HUD/CoinPill"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="CoinIcon" type="TextureRect" parent="HUD/CoinPill/CoinRow"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("3_coin")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CoinLabel" type="Label" parent="HUD/CoinPill/CoinRow"]
+layout_mode = 2
+text = "0"
+vertical_alignment = 1
+
+[node name="LeftButton" type="Button" parent="HUD"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -112.0
+offset_right = 116.0
+offset_bottom = -16.0
+grow_vertical = 0
+focus_mode = 2
+mouse_default_cursor_shape = 2
+text = "←"
+
+[node name="RightButton" type="Button" parent="HUD"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -116.0
+offset_top = -112.0
+offset_right = -20.0
+offset_bottom = -16.0
+grow_horizontal = 0
+grow_vertical = 0
+focus_mode = 2
+mouse_default_cursor_shape = 2
+text = "→"
+
+[node name="HintLabel" type="Label" parent="HUD"]
+layout_mode = 1
+anchors_preset = 10
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -320.0
+offset_top = 64.0
+offset_right = 320.0
+offset_bottom = 86.0
+grow_horizontal = 2
+mouse_filter = 2
+text = "Pfeiltasten, Finger oder Tippen"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Overlay" type="Control" parent="."]
+z_index = 20
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dimmer" type="ColorRect" parent="Overlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0313726, 0.121569, 0.14902, 0.6)
+
+[node name="Center" type="CenterContainer" parent="Overlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Card" type="PanelContainer" parent="Overlay/Center"]
+custom_minimum_size = Vector2(660, 0)
+layout_mode = 2
+mouse_filter = 0
+
+[node name="VBox" type="VBoxContainer" parent="Overlay/Center/Card"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Title" type="Label" parent="Overlay/Center/Card/VBox"]
+layout_mode = 2
+text = "Fill Catcher"
+horizontal_alignment = 1
+
+[node name="FillImage" type="TextureRect" parent="Overlay/Center/Card/VBox"]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("2_fill")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Message" type="Label" parent="Overlay/Center/Card/VBox"]
+layout_mode = 2
+text = "Fange Sterne, Zitronen und Münzen. Weiche den Stacheln aus! 30 Sekunden oder 3 Leben. Eine Münze pro Versuch."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Score" type="Label" parent="Overlay/Center/Card/VBox"]
+visible = false
+layout_mode = 2
+text = "Punkte: 0"
+horizontal_alignment = 1
+
+[node name="Highscore" type="Label" parent="Overlay/Center/Card/VBox"]
+layout_mode = 2
+text = "Bestwert: 0"
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="Overlay/Center/Card/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="PrimaryButton" type="Button" parent="Overlay/Center/Card/VBox/Buttons"]
+custom_minimum_size = Vector2(260, 64)
+layout_mode = 2
+focus_mode = 2
+mouse_default_cursor_shape = 2
+text = "Spielen (eine Münze)"
+
+[node name="MenuButton" type="Button" parent="Overlay/Center/Card/VBox/Buttons"]
+custom_minimum_size = Vector2(200, 64)
+layout_mode = 2
+focus_mode = 2
+mouse_default_cursor_shape = 2
+text = "Zum Hauptmenü"

@@ -1,0 +1,564 @@
+FILL – CONTENT-UMSETZUNG · Aufgabenliste für die nächste KI
+Stand: 22.11.2026 · Grundlage: CONTENT_PLAN.md (Begründungen, Wortlisten, Tabellen)
+
+AKTUELLER STAND (22.11.2026): 23 Lesson-Dateien, 174 Abschnitte, 1.992
+JSON-Aufgaben. FillSach 280/28, FillMedien 260/26; je 10 Aufgaben pro Abschnitt.
+Ältere Einträge unten sind historische Zwischenstände.
+=====================================================================================
+
+STARTSATZ
+  „Lies HANDOFF.md und CONTENT_TASKS.txt. Bearbeite das nächste offene
+   Arbeitspaket (WP). Lies nur die dort genannten Dateien und den genannten
+   Abschnitt aus CONTENT_PLAN.md.“
+
+-------------------------------------------------------------------------------
+A. ARBEITSREGELN (für jedes WP)
+-------------------------------------------------------------------------------
+ 1. Pro Sitzung genau EIN WP, von oben nach unten (außer der Nutzer wählt anders).
+    Ist ein WP zu groß, nach einem sauberen Zwischenstand stoppen, hier als
+    „[~] teilweise: …“ markieren und den Rest notieren.
+ 2. Nur die beim WP unter „Lesen“ genannten Dateien öffnen. Nicht den Quellbaum
+    scannen. ARCHITECTURE.md §1 (Grundregeln) gilt immer: GDScript voll typisiert,
+    Speichern nur über SaveManager, Vorlesen nur über TTSManager, UI-Texte
+    deutsch, Touch-Ziele ≥ 64 px, keine Platzhalter-Logik.
+ 3. Abschluss jedes WP:
+    a) python3 tools/validate_lessons.py   → 0 Fehler   (ab WP01)
+    b) Godot Parse-Check (Befehl unten)    → keine Fehler/Warnungen neu
+    c) Bei UI-Änderungen: Spiel starten und betroffene Aufgabe einmal durchspielen
+    d) In dieser Datei [ ] → [x] + Datum
+    e) HANDOFF.md „Letzte Änderungen“ ergänzen; geänderte Schemas/Typen/Dateien
+       in ARCHITECTURE.md (§2 Datei-Map, §4 Save, §7 Lesson-JSON) nachtragen.
+ 4. Bestehende Spielstände nicht brechen: neue Save-Felder nur über
+    SaveManager._build_defaults() (Merge versorgt alte Saves).
+
+BEFEHLE
+  cd "/home/anto/projekte/Fill Famaliy"
+  GODOT="/home/anto/Schreibtisch/Godot_v4.7.2-stable_linux.x86_64"
+  "$GODOT" --headless --path . --editor --quit          # Parse-/Szenencheck
+  "$GODOT" --path .                                       # Spiel starten
+  python3 tools/validate_lessons.py                       # Inhalte prüfen (ab WP01)
+  "$GODOT" --headless --path . --script res://tools/check_math.gd   # ab WP11
+
+-------------------------------------------------------------------------------
+B. INHALTSREGELN (für alle JSON-/Generator-WPs)
+-------------------------------------------------------------------------------
+ - IDs: Abschnitt <prefix>_k<G>_s<NN> (de_, en_, code_, m_), Aufgabe <abschnitt>_t<NN>.
+   Neue Abschnitte hinten anhängen ODER didaktisch einsortieren – Reihenfolge im
+   JSON = Lernreihenfolge. IDs bestehender Abschnitte nicht umbenennen.
+ - Neue Abschnitte: 12–15 Aufgaben (Pool, das Spiel zieht 10). Minimum 10.
+ - Choice/Drag: Text 3 Optionen, Bild 4 Optionen; answer muss exakt einer Option
+   (value) entsprechen; keine doppelten Optionen; Distraktoren = typische
+   Kinderfehler, gleich plausibel, nie absurd.
+ - Diktat: nur Zeichen a–z ä ö ü ß . , ? - und Leerzeichen, max. 24 Zeichen;
+   immer "spoken"; "context" (Kontextsatz) bei Wörtern mit Mehrdeutigkeit.
+ - Numpad: ganze Zahlen ≥ 0, max. 6 Ziffern. Euro, Uhrzeit, Reste, < > = → Choice.
+ - Prompt ≤ 100 Zeichen; Lesetext ("passage") ≤ 400 Zeichen (Kl. 2: 2–3 Sätze,
+   Kl. 3: 3–5, Kl. 4: 4–6).
+ - Vorschule & Kl. 1 & Englisch Kl. 1/2: ohne Lesen lösbar (Bild, Farbfeld,
+   Vorlesen). Prompt kurz, "spoken" setzen.
+ - Keine Dubletten derselben Frage über Klassen hinweg (Validator warnt).
+ - Namen abwechseln (Mia, Ben, Aylin, Jonas, Lea, Emre, Noah, Sofia, Finn, Mila),
+   keine Marken, nichts Ängstigendes, deutsche Anführungszeichen „…“.
+ - Bildpfade nur auf existierende PNGs (Validator prüft).
+
+===============================================================================
+PHASE 0 – CONTENT-INFRASTRUKTUR            (Plan §3, Befunde B1–B4, B7, B9, B11)
+===============================================================================
+
+[x] WP01 – Lesson-Validator (dauerhafte Test-Suite)  ✅ 15.11.2026
+    Lesen:  data/lessons/*.json (nur Struktur stichprobenartig),
+            src/core_ui/FullKeyboardUI.gd (ALLOWED_CHARACTERS, MAX_LENGTH),
+            src/core_ui/NumpadUI.gd (MAX_LENGTH),
+            src/subjects/fill_code/CodeLessonLoader.gd,
+            src/subjects/fill_code/CodeRunner.gd (Ausführungssemantik: Wand/Rand,
+            Drehen, repeat zählt als 1 Befehl, Sammelbedingung, Zielbedingung)
+    Tun:    tools/validate_lessons.py (nur Python-Standardbibliothek) anlegen:
+            - JSON parsebar; subject/grade/language passen zum Dateinamen
+            - Abschnitts-/Aufgaben-IDs global eindeutig und nach Schema
+            - ≥ 10 Aufgaben je Abschnitt; bekannte Typen (dictation, choice, drag,
+              audio, order, visual_choice, visual_numpad, numpad, code)
+            - choice/drag/audio: answer ∈ choices, 2–4 Optionen, keine Duplikate,
+              Bild-Choices ≤ 4, alle res://-Pfade existieren
+            - dictation: spoken vorhanden, Zeichensatz + Länge wie Tastatur
+            - order: Kacheln mit joiner ergeben eine gültige Antwort
+            - Warnungen: Prompt > 100, passage > 400, Dubletten (prompt+answer)
+              über Dateien, Antwort in > 60 % eines Abschnitts an Position 1
+            - code: BFS-Löser exakt nach CodeRunner-Semantik → lösbar mit
+              ≤ max_commands; debug: initial_commands lösen NICHT bereits;
+              loop-Abschnitte: Lösung ohne Schleife passt nicht in max_commands
+              (nur Warnung)
+            - data/picture_index.json (falls vorhanden): Pfade existieren
+            - Ausgabe kompakt (Datei:Abschnitt:Aufgabe – Meldung), Exit-Code 1
+              bei Fehlern
+            Gefundene Fehler im Bestand beheben (oder als Warnung belassen, wenn
+            nur Stil), Ergebnis in HANDOFF notieren.
+    Fertig: Skript läuft < 5 s, Bestand 0 Fehler, alle 120 Code-Level lösbar.
+
+[x] WP02 – Antworten mischen + Aufgaben-Pools  ✅ 15.11.2026
+    Lesen:  src/subjects/fill_deutsch/LessonLoader.gd,
+            src/subjects/fill_code/CodeLessonLoader.gd (nur load_tasks)
+    Tun:    LessonLoader.load_tasks():
+            - Choices mischen, außer task.shuffle == false
+            - Abschnitt mit > 10 Aufgaben: 10 zufällig ziehen; Aufgabenreihenfolge
+              mischen, außer section.ordered == true (dann erste 10 in Reihenfolge)
+            CodeLessonLoader analog: > 10 Level → 10 ziehen, nach level sortiert.
+            ARCHITECTURE §7: „Abschnitte müssen 10 Aufgaben haben“ → „mindestens 10“.
+            Bestandsaufgaben mit fester Optionsreihenfolge (Silbenzahlen „2/3/4“
+            in de_k0_s03) auf "shuffle": false setzen.
+    Fertig: Zwei Starts desselben Abschnitts zeigen unterschiedliche
+            Optionsreihenfolge; ProgressTracker zeigt immer 10 Zitronen.
+
+[x] WP03 – Fortschritt pro Fach UND Klasse  ✅ 15.11.2026
+    Lesen:  src/autoload/SaveManager.gd, src/autoload/AnalyticsManager.gd,
+            src/subjects/fill_deutsch/DeutschRunner.gd,
+            src/subjects/fill_english/EnglishRunner.gd,
+            src/subjects/fill_math/MathRunner.gd,
+            src/subjects/fill_code/CodeRunner.gd (nur Stelle mit sections_completed)
+    Tun:    Save-Feld section_progress: { "<subject_id>": { "<grade>": int } }
+            in _build_defaults(); API get_section_index(subject, grade) /
+            advance_section(subject, grade) (Wrap-around über Abschnittsanzahl im
+            Runner). Erfolg (≥ 6/10) → advance; Misserfolg → gleicher Abschnitt.
+            Alle Runner umstellen; sections_completed bleibt für Analytics.
+            ARCHITECTURE §4 Speicherschema aktualisieren.
+    Fertig: Klasse 2 → 2 Abschnitte schaffen → Klasse 3 beginnt bei s01;
+            zurück auf Klasse 2 → s03. Alter Save lädt ohne Fehler.
+
+[x] WP04 – Neue Aufgabenfelder in der LessonShell  ✅ 15.11.2026
+    Lesen:  src/core_ui/LessonShell.gd + LessonShell.tscn, src/core_ui/DragTile.gd,
+            CONTENT_PLAN.md §3.1
+    Tun:    - prompt_image: Bild (max. ~128 px hoch, Nearest) über/neben dem Prompt,
+              bei allen Typen
+            - passage: Lesetext-Karte (scrollbar, ≥ 22 px Schrift) über der Frage;
+              Fill-/Vorlesen-Button liest passage + prompt vor
+            - Choice-Objekte mit "color": Farbfeld-Button (Label optional über
+              hide_label), Antippen liest Label vor
+            - visual_numpad mit right = 0 / operator "" → eine Gruppe (Zählen)
+            - neuer Typ visual_choice: Icon-Gruppen wie visual_numpad + Choice-Buttons
+            Layout bei 1280×720 prüfen (kein Überlappen mit Fill/Zitronen-Leiste).
+            ARCHITECTURE §6.1/§7 ergänzen; Validator kennt die Felder.
+    Fertig: Je eine Testaufgabe pro Feld (temporär) sichtbar korrekt; danach
+            Testaufgaben wieder entfernen.
+
+[x] WP05 – Sprachfähiges Vorlesen + englische Stimme  ✅ 15.11.2026
+    Lesen:  src/autoload/TTSManager.gd, src/core_ui/LessonShell.gd (nur speak-
+            Aufrufe), assets/tts/web/fill_tts.js, tools/build_web.sh,
+            assets/tts/piper/README.md, CONTENT_PLAN.md §3.2
+    Tun:    - LessonShell: Sprache je Aufruf statt fest "de":
+              Prompt/passage/Kontext → "de"; task.spoken → spoken_language
+              (Default: "de" bei Diktat/Mathe, Lesson-language bei type audio);
+              Antippen von Choices/Drag-Kacheln → choice_language (Default:
+              Lesson-"language"). Lesson-language beim Laden in jede Aufgabe
+              übernehmen (LessonLoader).
+            - Linux: zweite Piper-Stimme `en_GB-cori-high` (public domain), Model Card
+      ablegen, Auswahl nach language. (Erledigt; Piper ist optional.)
+            - Web: fill_tts.js mit Stimmenwahl nach Sprache, englische Stimme erst
+              beim ersten englischen Satz laden; build_web.sh kopiert sie mit.
+            - Android: bestehender _find_voice("en") – nur prüfen.
+            - Web-Gesamtgröße messen und in HANDOFF eintragen.
+    Fertig: In FillEnglish klingt „cat“ englisch, der deutsche Prompt deutsch –
+            auf Linux und im Web-Build (Firefox ohne Systemstimmen).
+
+[x] WP06 – Umschalttaste + Groß-/Kleinschreibung (optional, empfohlen)  ✅ 15.11.2026
+    Lesen:  src/core_ui/FullKeyboardUI.gd (+ .tscn), src/core_ui/LessonControllerBase.gd
+    Tun:    ⇧-Taste (einmalig groß, Doppeltipp = feststellen, ≥ 64 px), Anzeige der
+            Buchstaben wechselt; ALLOWED_CHARACTERS um Großbuchstaben erweitern.
+            Feld case_sensitive (Aufgabe oder Abschnitt): dann Vergleich ohne
+            to_lower (ß=ss bleibt). Default false → Bestand unverändert.
+    Fertig: Diktat „Hund“ mit case_sensitive: „hund“ falsch, „Hund“ richtig.
+
+[x] WP07 – Neuer Aufgabentyp „order“  ✅ 15.11.2026
+    Lesen:  src/core_ui/LessonShell.gd, src/core_ui/DragTile.gd, src/core_ui/DropZone.gd
+    Tun:    tiles werden gemischt angezeigt; Kind tippt/zieht sie in eine Reihe von
+            Slots (Antippen = nächster freier Slot, Antippen im Slot = zurück);
+            „Prüfen“ erst, wenn alle Slots belegt; Antwort = Slots mit joiner
+            verbunden ("-" Silben, " " Wörter, ", " Listen). Vorlesen beim Antippen.
+            Max. 6 Kacheln. Validator + ARCHITECTURE §7 ergänzen.
+    Fertig: „Ba-na-ne“ aus [na, Ba, ne] lösbar; falsche Reihenfolge = falsch.
+
+===============================================================================
+PHASE 1 – BILDBIBLIOTHEK                                   (Plan §4, Befund B10)
+===============================================================================
+
+[x] WP08 – Bilder Stufe A (40 Motive) + picture_index.json  ✅ 15.11.2026
+    Lesen:  CONTENT_PLAN.md §4; ein bestehendes Tier zur Stilreferenz:
+            assets/ui/animals/hund.aseprite (aseprite_get_sprite_info,
+            aseprite_get_palette, aseprite_view_sprite) – Ebene „Neugestaltung“
+            ist die sichtbare.
+    Tun:    Mit den Aseprite-MCP-Tools je Motiv 96×96 .aseprite + .png zeichnen
+            (Silhouette → Palette → Flächen → Schatten von oben links → Outline;
+            nach jedem Motiv view_sprite + lint_sprite). Tiere nach
+            assets/ui/animals/, sonst assets/ui/pictures/<kategorie>/.
+            data/picture_index.json mit allen 48 Bildern (8 alte + 40 neue):
+            id, path, category, de, article, plural, syllables, anlaut, en.
+            Godot-Import auslösen (Parse-Check), Nearest-Filter prüfen.
+            Darf auf 2 Sitzungen verteilt werden (Tiere+Essen / Rest).
+    Fertig: Alle Motive auf 96 px Anzeigegröße eindeutig erkennbar, einheitlicher
+            Stil, Validator prüft Index-Pfade ohne Fehler.
+
+[x] WP09 – Bilder Stufe B (≈ 60 Motive)         → erst nach WP26 oder bei Bedarf  ✅ 15.11.2026
+    Wie WP08, Liste CONTENT_PLAN.md §4 „Stufe B“. Danach Pools in Englisch K2–K4
+    und Deutsch um Bildaufgaben anreichern.
+
+===============================================================================
+PHASE 2 – FILLMATH                                         (Plan §5, Befund B8)
+===============================================================================
+
+[x] WP10 – Mathe-Sofortkorrekturen  ✅ 15.11.2026
+    Lesen:  src/subjects/fill_math/MathGenerator.gd
+    Tun:    Ebene Figuren: „Seiten“ statt „Kanten“; Kreis nicht nach Seiten/Kanten
+            fragen; Modus „Ecken und Kanten zusammen“ entfernen; Kl. 1 Uhr nur
+            :00/:30 und Schritte 30/60 min; Einmaleins/Division max. 10 × 10 in
+            allen Klassen; Geometrie-Fragen nach Klasse staffeln (K3+ Körper erst
+            in WP13).
+    Fertig: Parse-Check grün; 200 generierte Aufgaben je Klasse stichprobenartig
+            ausgegeben (temporäres Skript) ohne die alten Formulierungen.
+
+[x] WP11 – Mathe-Lernpfad (Struktur) + Generator-Test  ✅ 15.11.2026
+    Lesen:  src/subjects/fill_math/MathGenerator.gd, src/subjects/fill_math/MathRunner.gd,
+            CONTENT_PLAN.md §5 (Tabelle)
+    Tun:    CURRICULUM-Konstante: je Klasse Liste {id, title, topics[]} gemäß Plan;
+            get_sections(grade) -> Array[Dictionary];
+            generate_section(grade, count, section_index) erzeugt nur Aufgaben der
+            Abschnitts-Themen (Mix = alle Themen der Klasse). Noch fehlende Themen
+            vorerst auf vorhandene Generatoren mappen und in dieser Datei unter
+            WP12/WP13 markieren. MathRunner nutzt section_progress (WP03); Abschnitts-
+            titel im Lesson-Header anzeigen, falls LessonShell das bereits kann
+            (sonst nur Datenfeld "section_title" mitgeben).
+            tools/check_math.gd (extends SceneTree): je Klasse × Abschnitt 50
+            Abschnitte erzeugen und prüfen: 10 Aufgaben, keine doppelten Prompts,
+            Numpad-Antwort ganzzahlig ≥ 0 und ≤ 6 Ziffern, Choice-Antwort ∈ choices,
+            3 verschiedene Optionen, keine negativen Zwischenergebnisse; Exit-Code.
+    Fertig: check_math.gd grün; im Spiel startet K1 mit „Zahlen bis 20“.
+
+[x] WP12 – Neue Mathe-Generatoren K0–K2  ✅ 15.11.2026
+    Lesen:  MathGenerator.gd, CONTENT_PLAN.md §5 (Zeilen K0–K2)
+    Tun:    count (Einzelgruppe), compare_groups (visual_choice), sequence,
+            shapes_picture (Bild-Choice mit Formen aus WP08), neighbors,
+            compare_numbers (< > =), decompose, cross_ten, double_half,
+            money_coins (K1 bis 20 €), place_value_100, add_sub_100 (mit/ohne
+            Übergang), times_core (1,2,5,10), length_cm_m, word_problem
+            (≥ 8 Textvorlagen je Klasse, wechselnde Namen/Dinge, Zahlen
+            klassengerecht). Jedes Thema im CURRICULUM verdrahten.
+    Fertig: check_math.gd grün; jeder K0–K2-Abschnitt einmal im Spiel angespielt.
+
+[x] WP13 – Neue Mathe-Generatoren K3–K4  ✅ 15.11.2026
+    Lesen:  MathGenerator.gd, CONTENT_PLAN.md §5 (Zeilen K3–K4)
+    Tun:    place_value_1000 / _million (≤ 999 999), rounding, estimate (Choice),
+            written_add/sub/mul/div (Ergebnis per Numpad, Prompt „Rechne
+            schriftlich: …“), division_remainder (Choice „3 R 2“), units_length/
+            weight/volume (Umrechnen, gemischte Angaben als Choice), time_span_24h,
+            calendar, solids (Würfel/Quader: Ecken 8, Kanten 12, Flächen 6;
+            Kugel/Zylinder per Choice), perimeter_area, probability (sicher/
+            möglich/unmöglich, ≥ 10 Situationen), word_problem mehrschrittig.
+    Fertig: check_math.gd grün; jeder K3–K4-Abschnitt einmal angespielt.
+
+===============================================================================
+PHASE 3 – FILLDEUTSCH                                   (Plan §6, Befunde B6, B7)
+   Lesen bei jedem WP: nur die betroffene data/lessons/deutsch_k<G>.json,
+   CONTENT_PLAN.md §6 (Tabelle der Klasse), data/picture_index.json.
+   Abschnitte gemäß Tabelle (✔ bleibt, ✎ überarbeiten, ✚ neu).
+===============================================================================
+
+[x] WP14 – Deutsch Bestand bereinigen (alle Klassen)  ✅ 15.11.2026
+    Tun:    Dubletten k3/k4 ersetzen (u. a. „Abenteuer“-Diktat, „Freundschaft“-
+            Nomenfrage), „basteln/Bastel/bastelnd“ ersetzen, de_k0_s03 auf reine
+            Anlaute umbauen (Silben/Reime wandern in WP15), Kl.-1-Diktate
+            lautgetreu machen (Plan §6 K1 s01/s02), bestehende Abschnitte auf
+            12 Aufgaben aufstocken wo sinnvoll.
+    Fertig: Validator ohne Dubletten-Warnung Deutsch.
+
+[x] WP15 – Deutsch Vorschule: s04 Silben, s05 Reime, s06 Farben, s07 Buchstaben  ✅ 15.11.2026
+            (+ s01/s02/s03 Pools mit Stufe-A-Bildern auf 12)
+    Voraussetzung: WP04, WP08.  Alles mit Bild/Farbfeld/spoken, ohne Lesen lösbar.
+
+[x] WP16 – Deutsch Klasse 1: s05 O/I/U, s06 Silben bauen (order), s07 Nomen groß,  ✅ 15.11.2026
+            s08 Erste Sätze lesen, s09 Schreibe, was du siehst
+    Voraussetzung: WP04, WP07, WP08 (WP06 für case_sensitive in s07, sonst Choice).
+
+[x] WP17 – Deutsch Klasse 2: s04 Doppelte Mitlaute, s05 ck/tz, s06 der/die/das,  ✅ 15.11.2026
+            s07 Einzahl/Mehrzahl, s08 Satzzeichen, s09 ABC, s10 Kurze Texte
+    Voraussetzung: WP04 (passage), WP07 (ABC ordnen).
+
+[x] WP18 – Deutsch Klasse 3: s04 Verlängern, s05 Ableiten, s06 Dehnungs-h,  ✅ 15.11.2026
+            s07 Gegenwart/Vergangenheit, s08 Zusammengesetzte Nomen,
+            s09 Adjektive steigern, s10 Wörtliche Rede, s11 Sachtexte
+
+[x] WP19 – Deutsch Klasse 4: s04 das/dass, s05 s/ss/ß, s06 Subjekt & Prädikat,  ✅ 15.11.2026
+            s07 Vier Fälle, s08 Perfekt & Futur, s09 Kommas & Bindewörter,
+            s10 Treffende Wörter, s11 Längere Texte
+
+    Fertig (WP15–19 jeweils): Validator 0 Fehler; jeder neue Abschnitt einmal im
+    Spiel angespielt (Layout bei längsten Prompts/passages geprüft);
+    ARCHITECTURE §2 Abschnittsbeschreibung der Datei + §7 Inhaltszusammenfassung
+    und HANDOFF-Aufgabenzahl aktualisiert.
+
+===============================================================================
+PHASE 4 – FILLENGLISH                                      (Plan §7, Befund B5)
+   Lesen bei jedem WP: nur data/lessons/english_k<G>.json, CONTENT_PLAN.md §7,
+   data/picture_index.json. Voraussetzung: WP04, WP05 (WP08 für Bilder).
+   Kl. 1/2: Hörauftrag type "audio" mit spoken (englisch) + spoken_language "en",
+   Antwort per Bild/Farbfeld; Prompt deutsch („Hör zu und tippe auf das Bild.“).
+===============================================================================
+
+[x] WP20 – Englisch Klasse 1 (6 Abschnitte, Plan §7 K1): Hello!, Animals (Bilder),  ✅ 15.11.2026
+            Colours (Farbfelder), Numbers 1–10, Toys & Things, My family
+[x] WP21 – Englisch Klasse 2: Numbers 11–20, Clothes (ersetzt doppelte Colours),  ✅ 15.11.2026
+            At school (+Bilder), Fruit & vegetables, Classroom English, Feelings
+[x] WP22 – Englisch Klasse 3: Weather (Wochentage auslagern), Days of the week  ✅ 15.11.2026
+            (alle 7, order), Months & seasons, My house, Spelling (Diktat mit
+            spoken_language "en"); Food/Body behalten, Bilder ergänzen
+[x] WP23 – Englisch Klasse 4: Questions & answers, Telling the time, Shopping,  ✅ 15.11.2026
+            Where is it?, Reading (englische passage), Spelling II
+    Fertig (je WP): Validator 0 Fehler; Englisch klingt englisch (WP05); jeder
+    neue Abschnitt einmal angespielt; Doku wie bei Phase 3.
+
+===============================================================================
+PHASE 5 – FILLCODE                                         (Plan §8, Befund B9)
+===============================================================================
+
+[x] WP24 – Code: 8 neue Abschnitte (je Klasse s04 + s05, Plan §8)  ✅ 15.11.2026
+    Lesen:  data/lessons/code_k1–k4.json (je eine Beispielaufgabe pro Modus),
+            CONTENT_PLAN.md §8, tools/validate_lessons.py (Löser)
+    Tun:    Level mit dem BFS-Löser aus WP01 entwerfen/prüfen (gern ein kleines
+            Hilfsskript, das Kandidaten erzeugt und nur lösbare mit passender
+            Mindestlänge behält); hint/spoken kindgerecht; Startrichtung variieren.
+    Fertig: Validator: alle Level lösbar, Debug-Startprogramme lösen nicht,
+            „Sparprogramm“ nur mit Schleife lösbar.
+
+[–] WP25 – Code optional: Modus „predict“ und/oder Vorschule (code_k0.json)  — optional, nicht umgesetzt (Rückfrage-WP)
+    Lesen:  src/subjects/fill_code/CodeRunner.gd (+ .tscn), CodeLessonLoader.gd,
+            src/autoload/SubjectRegistry.gd (grades)
+    Nur nach Rückfrage beim Nutzer umsetzen.
+
+===============================================================================
+PHASE 6 – ANREICHERN, OPTIONALES, ABSCHLUSS
+===============================================================================
+
+[x] WP26 – Pools anreichern: alle Abschnitte mit < 12 Aufgaben auf 12–15 bringen  ✅ 15.11.2026
+            (Bestand ✔-Abschnitte aller Fächer), danach WP09 (Bilder Stufe B)
+
+[–] WP27 – Optional (nur nach Rückfrage): Lernpfad-Ansicht (Abschnittsliste mit  — optional, nicht umgesetzt (Rückfrage-WP)
+            Häkchen zwischen GradeSelector und Runner) · Sticker-Album
+            (Save-Feld stickers, freigeschaltet beim ersten Schaffen eines
+            Abschnitts) · Elternbereich: Ergebnis pro Abschnitt.   (Plan §9)
+
+[x] WP28 – Abschluss  ✅ 15.11.2026
+    Tun:    Validator + check_math.gd + Parse-Check grün; Web-Build
+            (tools/build_web.sh) und Android-Debug-APK bauen und starten;
+            HANDOFF.md komplett aktualisieren (Aufgabenzahlen je Fach, neue Typen,
+            neue Stimme, Web-Größe, offene Punkte); ARCHITECTURE.md §2/§4/§6/§7/§9
+            abgleichen; CONTENT_PLAN.md §1.1 Bestandstabelle auf neuen Stand.
+    Fertig: Alle Haken in dieser Datei gesetzt oder begründet gestrichen.
+
+-------------------------------------------------------------------------------
+FORTSCHRITTSPROTOKOLL (je WP eine Zeile: Datum · WP · Ergebnis · Hinweise)
+-------------------------------------------------------------------------------
+15.11.2026 · WP01 · [x] tools/validate_lessons.py angelegt; 13 Dateien,
+39 Abschnitte, 390 Aufgaben, 120 Code-Level lösbar, 0 Fehler, 56 Warnungen
+(Loop-Hinweise, Dubletten, Choice-Position 1). Godot --editor --quit hängt wegen
+laufender Editor-Instanz; Headless-Hauptszene grün.
+15.11.2026 · WP02 · [x] Choice-Shuffle (außer shuffle:false), Aufgaben-
+reihenfolge/Pools >10, ordered und Code-Level-Sortierung umgesetzt;
+de_k0_s03_t05 shuffle:false. Zwei Starts getestet, immer 10 Aufgaben.
+Validator 0 Fehler / 56 Warnungen; Loader-Parsecheck und Headless-Hauptszene grün.
+15.11.2026 · WP03 · [x] section_progress + get_section_index/advance_section;
+Runner wählen pro Fach/Klasse und wrappen; Erfolg advanced, Fehler bleibt.
+Alter Save ohne Feld lädt (Merge), Klasse-2/3-Wechsel und Code/English
+getestet; Math bleibt generativ bis WP11. Validator 0 Fehler/56 Warnungen;
+Loader- und Hauptszenen-Check grün.
+15.11.2026 · WP04 · [x] prompt_image, scrollbarer passage mit Vorlesen,
+Farbfeld-Choices (color/hide_label), visual_numpad-Einzelgruppe und
+visual_choice umgesetzt. Testaufgaben je Feld sichtbar geprüft (Layout
+1280×720 ohne Überlappung), danach entfernt. Validator 0 Fehler/56 Warnungen;
+Hauptszene/Theme-Lauf grün.
+15.11.2026 · WP05 · [x] LessonShell-/LessonLoader-Sprachrouting (de/en,
+spoken_language/choice_language), Linux-Piper zweite Stimme
+en_GB-southern_english_female-low (CC-BY-SA, Model Card), Web-JS
+Stimmenwahl + lazy Englisch, build_web kopiert beide Stimmen. Linux-Synthese
+und Firefox-headless Piper-WASM (englisch/deutsch, auch ohne Browserstimmen)
+getestet; build/web 267 MB. Validator 0 Fehler/56 Warnungen.
+15.11.2026 · WP06 · [x] ⇧-Taste (einmal groß, Doppeltipp = feststellen,
+100×64 px), Großbuchstaben-Anzeige/Zeichensatz, case_sensitive in
+LessonControllerBase (ß=ss bleibt) und Vererbung vom Abschnitt im
+LessonLoader. „hund“ falsch / „Hund“ richtig getestet; Tastatur- und
+Section-Propagationstest grün. Validator 0 Fehler/56 Warnungen;
+Hauptszene grün.
+15.11.2026 · WP07 · [x] order-UI mit gemischten DragTiles, Slot-Reihe,
+Tippen/Zurücklegen/Drag-and-Drop, joiner-Antwort und max. 6 Kacheln;
+DropZone order-Slot-Erweiterung. „Ba-na-ne“ korrekt, falsche Reihenfolge
+abgelehnt, Validator kannte order bereits. 0 Fehler/56 Warnungen;
+Hauptszene grün.
+
+15.11.2026 · WP08 · [x] 40 neue Stufe-A-Bilder + 8 alte Tiere, picture_index 48,
+Aseprite-Lint 0 detached/lone, Godot-Import, Headless-Start grün.
+15.11.2026 · WP09 · [x] 56 Stufe-B-Motive (4 Tiere, 13 Essen, 16 Dinge, 6 Schule,
+7 Körper, 6 Wetter, 4 Formen), picture_index 104, Import/Lint/Headless grün;
+Englisch-Pools mit Bildern angereichert.
+15.11.2026 · WP10 · [x] „Kanten“→„Seiten“, Kreis-Zählfrage und Ecken+Kanten-
+Kombination entfernt; K1-Uhr :00/:30 + 30/60 min; Mal/Geteilt ≤10×10;
+Geometrie gestaffelt; 200 Aufgaben je Klasse geprüft.
+15.11.2026 · WP11 · [x] CURRICULUM mit 55 Abschnitten, get_sections,
+generate_section(grade,count,section_index), section_progress in MathRunner,
+section_title; tools/check_math.gd prüft 2.750 Abschnitte / 27.500 Aufgaben.
+15.11.2026 · WP12 · [x] K0–K2-Generatoren (count, compare_groups, sequence,
+shapes_picture, neighbors, compare_numbers, decompose, cross_ten, double_half,
+money_coins, place_value_100, add_sub_100, times, division, length_cm_m,
+Sachaufgaben) im CURRICULUM verdrahtet.
+15.11.2026 · WP13 · [x] K3–K4-Generatoren (Stellenwerte, Runden, schriftliche
+Verfahren, Rest, Größen, 24h, Körper, Umfang/Fläche, Kalender,
+Wahrscheinlichkeit, mehrschrittige Sachaufgaben) verdrahtet.
+15.11.2026 · WP14 · [x] Deutsch-Dubletten entfernt, K0-Anlaute bereinigt,
+K1-Diktate lautgetreu, alle Bestandsabschnitte auf 12 Aufgaben; Validator ohne
+Deutsch-Dublettenwarnung.
+15.11.2026 · WP15 · [x] Deutsch K0: 7 Abschnitte/92 Aufgaben (Silben, Reime,
+Farben, Buchstaben, Bildpools).
+15.11.2026 · WP16 · [x] Deutsch K1: 9 Abschnitte/112 Aufgaben (O/I/U, Silben-
+Order, Nomen, erste Sätze, Bild-Diktat).
+15.11.2026 · WP17 · [x] Deutsch K2: 10 Abschnitte/120 Aufgaben (Doppelmitlaute,
+ck/tz, Artikel, Plural, Satzzeichen, ABC, Kurztexte).
+15.11.2026 · WP18 · [x] Deutsch K3: 11 Abschnitte/132 Aufgaben (Verlängern,
+Ableiten, Dehnungs-h, Zeitformen, Komposita, Steigern, wörtliche Rede,
+Sachtexte).
+15.11.2026 · WP19 · [x] Deutsch K4: 11 Abschnitte/132 Aufgaben (das/dass,
+s/ss/ß, Satzglieder, Fälle, Perfekt/Futur, Kommas, Wortfelder, lange Texte).
+15.11.2026 · WP20 · [x] Englisch K1: 6 Abschnitte/72 Aufgaben, Audio mit
+englischer TTS, Bilder/Farbfelder.
+15.11.2026 · WP21 · [x] Englisch K2: 6 Abschnitte/72 Aufgaben (Numbers 11–20,
+Clothes, School, Fruit, Classroom, Feelings), Audio/Bilder.
+15.11.2026 · WP22 · [x] Englisch K3: 7 Abschnitte/84 Aufgaben (Food, Body,
+Weather, Days-Order, Months, House, Spelling).
+15.11.2026 · WP23 · [x] Englisch K4: 9 Abschnitte/108 Aufgaben (Jobs, Hobbies,
+Sentences, Questions, Time, Shopping, Prepositions, Reading, Spelling II).
+15.11.2026 · WP24 · [x] Code: 8 neue Abschnitte, insgesamt 20/240 Aufgaben;
+neue Section-Pools auf 12; Validator bestätigt Lösbarkeit und Nicht-Lösen der
+Debug-Startprogramme.
+15.11.2026 · WP26 · [x] Alle JSON-Abschnitte auf 12 Aufgaben (Deutsch 588,
+Englisch 336, Code 240); WP09-Bilder vorhanden.
+15.11.2026 · WP25/WP27 · [–] bewusst nicht umgesetzt: optionale Rückfrage-WPs (predict/Vorschule, Lernpfad-UI/Sticker/Eltern-Details).
+15.11.2026 · WP28 · [x] Validator 0 Fehler / 28 Loop-Hinweise; check_math 27.500
+Aufgaben grün; Headless-Start grün; Web-Build 268 MB und Android-Debug-APK 41 MB
+gebaut; Web-Server 200; APK-Start auf Gerät nicht geprüft (adb nicht erreichbar/kein Gerät); Doku aktualisiert.
+17.11.2026 · Lizenz/TTS · [x] Permissiver Weg umgesetzt: englische Stimme auf
+en_GB-cori-high (LibriVox, public domain) gewechselt; Piper-Paket (GPLv3/
+espeak-ng + ONNX) per .gitignore aus dem Repo, Installation über
+tools/fetch_piper.sh (Entwicklung, --user-dir, --web); Settings-Toggle
+„Neuronale Stimme“ im Elternbereich (Default aus, settings.neural_voice_enabled);
+Web-Standard build ohne Piper (41 MB), FILL_PIPER_WEB=1 optional; LICENSES/ +
+THIRD-PARTY-NOTICES.md, Export schließt beispiel bilder/ und bug screenshots/
+aus. Verifiziert: TTS-Prüfskript (de/en, Toggle), de/en-Piper-WAV, JS-Syntax,
+Web-PCK ohne Stimmen/Referenzbilder, APK 29 MB mit Lizenztexten.
+
+19.11.2026 · Mini-Games · [x] Überarbeitung: GameFx/CloudPuff/PickupStar, Countdown,
+Pause (Esc/P), Medaillen, „Neuer Bestwert!“; Flight: Sammel-Zitronen, Trail,
+Sonne/Hügel; Jump: Sterne, Perfekt-Landung, Federplattform, Meilensteine,
+Wolken-Parallaxe; Catcher: Combo ×5, Fieber, goldene Zitrone (+Leben), Glow/
+Wobble, Theke/Sonne/Wolken. Headless-Tests (Pause, Combo/Fieber, Pickup) und
+Screenshots grün; Web 42 MB/APK 29 MB gebaut.
+
+19.11.2026 · Inhalte · [x] Diktat-Kontexte (120 de + 24 en) ergänzt, Vorlese-Button
+liest Kontext + Wort, Diktatsprache de/en; „Ost“ → „Obst“. FillCode-Lehrpfad neu
+(4×5×12): Sequenz → Drehen → Ecken → Schleife → Debug, danach Hindernisse,
+Sammeln, Sparprogramm, lange Wege, zwei Fehler, Labyrinth, Meisterpfad; Quellen
+Code.org/Bee-Bot. Rechtschreib-/Artikel-Audit (356k-Wörterliste), 0 echte Fehler;
+Validator 0 Fehler/0 Warnungen.
+20.11.2026 · TTS/F-Droid · [x] Piper fest im Web-Release (WASM, ONNX Runtime,
+Thorsten + Cori; GPLv3 mit SOURCE-OFFER.md und LICENSES/GPL-3.0.txt); Web 305 MB,
+permissiv 42 MB via FILL_NO_PIPER=1. Android/F-Droid-Preset „Android F-Droid“
+(unsigniert), fdroid/prebuild.sh + build.sh + org.fill.learning.yml; Android-APK
+bleibt bei System-TTS ohne GPL (28 MB). Validator 0/0, Builds geprüft.
+20.11.2026 · Textzahlen · [x] "1" in Fließtexten/UI grammatikalisch ersetzt
+(1 Elefant → ein Elefant, 1 Münze → eine Münze, 1 Zitrone → eine Zitrone,
+Füge einen Elefanten …, Aufgabe 1 → Aufgabe eins, Noch ein Befehl, Noch einen
+Stern, Du hast nur einen Befehl). Reine Rechen-/Uhr-/Geld-/Einheitenzahlen,
+IDs, Antworten und Zufalls-/Sequenzzahlen bleiben; Wortproblem-Zahlen ab 2.
+MathGenerator/UI/Code aktualisiert; check_math 0 Fehler, Validator 0/0.
+
+20.11.2026 · Zahlwörter · [x] Alle Zahlen in Mathe-Prompts außer reinen
+Rechenaufgaben auf deutsche Zahlwörter umgestellt (Uhr, Geld, Einheiten,
+Stellenwerte, Folgen, Nachbarn „vor der Elf“, Runden, Geometrie, Sachaufgaben);
+ein/eine/einen, Satzanfänge und Nomen-Großschreibung angepasst; K4-Großzahlen
+und Überschlagen bleiben Ziffern. check_math 0 Fehler (27.500 Aufgaben),
+Validator 0/0.
+
+20.11.2026 · Inhalts-/UI-Audit · [x] K0-Akkusativ (den Elefanten/Löwen/Hasen/
+Affen), K2 eine Maus/Hand/Blume, K4-Fall- und Kommaaufgaben eindeutig,
+Satzantworten groß, Tippfehler (Zahl Sieben, Wichtiges, Iah) und englische
+Jahreszeiten-/Schulsachen-Prompts korrigiert; Diktat nur noch ein Vorlese-
+Button (Kontext + Wort). Validator um Artikel-/Zitatprüfung erweitert, 0/0.
+
+20.11.2026 · Audio-Einstellungen · [x] Getrennte Regler für Systemtöne und
+Sprache im Elternbereich (settings.sfx_volume/tts_volume, Prozentanzeige,
+SFX-Probe); TTS-Lautstärke für Piper/Web/System-TTS; dritter Musik-Regler
+vorbereitet und deaktiviert (settings.music_volume, „Bald verfügbar“).
+
+22.11.2026 · Interaktionen/Englisch · [x] 14 neue Task-Typen (match_pairs,
+memory, sort_bins, scene_tap, story, spot_error, teach_fill, number_line,
+balance, bar_model, clock_set, money_pay, trace, tap_rhythm) in LessonShell +
+Validator; englische QWERTY-Tastatur, Prompt-Sprache/Toleranz. Englisch +10
+Abschnitte/120 Aufgaben (Phonics, TPR, Memory, Sight Words, Satzbau, Story,
+a/an, Reading: Why?, Write & Explain). Mathe +2 interaktive Abschnitte
+(Zahlenstrahl/Waage/Uhr/Geld, Streifenmodell); check_math 28.500 Aufgaben,
+Validator 0/0. Offen: CodeRunner-PRIMM/Parsons.
+
+22.11.2026 · Deutsch-Konzepte · [x] +6 Abschnitte/72 Aufgaben: Memory Bild↔Wort
+und Silben klopfen (K0), Geschichten lesen (K1), Wörter sortieren (K2),
+Fehler finden (K3), Erklär es Fill (K4). Validator 0/0 (1.356 Aufgaben).
+
+22.11.2026 · Code-P0b · [x] CodeRunner/CodeLessonLoader um parsons, predict,
+trace_path und modify (Debug-Alias) erweitert; K2-Section „Programm-Puzzle“
+(12 Aufgaben) + Validator-Checks (Commands, Vorhersage-Ergebnis, Wegpfad).
+
+22.11.2026 · Review/Spacing · [x] ReviewManager + review_queue (1/3/7/14/30 d),
+LessonControllerBase meldet Ergebnisse, ReviewRunner (LessonShell) für fällige
+JSON-Aufgaben, Hauptmenü-Button „Wiederholen (n)“, Eltern-Stat. Münze bei ≥60 %.
+
+22.11.2026 · Sticker/Quests · [x] RewardManager: Sticker pro Abschnitt,
+Wochenauftrag 3 Abschnitte → Bonus-Sticker + Münze, Wochenstatistik;
+StickerAlbum mit Scroll (Stern im Hauptmenü), Wochenzeile im Elternbereich.
+
+22.11.2026 · Adaptive Mathe · [x] MathGenerator.difficulty aus der Mathe-
+Erfolgsquote (0,8–1,15): kleinere Zahlenräume/Faktoren/Preise/Streifen bei
+niedriger Quote, voller Bereich bei hoher; check_math 28.500 grün.
+
+21.11.2026 · Numpad-Layout · [x] NumpadUI skaliert Tasten bei langen/zweizeiligen
+Mathe-Prompts; LessonShell passt Numpad an freie Höhe an (numpad + visual_numpad),
+kein Abschneiden unten.
+
+22.11.2026 · P2-Abschluss · [x] Deutsch +3 Abschnitte (Anlaut-Memory, Buchstaben
+nachspuren, Fälle im Satz), Mathe +6 interaktive Abschnitte (Zahlenstrahl,
+Waage, Uhr, Geld, Streifen, Schätzen bis 100), Code +3 Sections (Parsons,
+Vorhersage, Weg-Tippen) und neue Bildkategorien Kleidung/Berufe/Gefühle/Räume
+(23 Einträge); Englisch-Section Clothes & Jobs. Validator 0/0, check_math
+31.500 Aufgaben.
+
+21.11.2026 · Trace-Kriterien · [x] Nachspuren entschärft: 45 % Wegpunkt-
+Abdeckung, Toleranz 0,22, kein zusätzlicher Guide-Pfad/Startpunkt, kein sofortiges Falsch bei zu wenig Tinte; Hinweis zum Weitermalen.
+
+21.11.2026 · Neue Fächer P0-P8 · [x] FillSach und FillMedien inkl.
+SubjectRegistry, Runner, Icons, JSONs, Validator, Review/Sticker; 15 neue
+Medien-/Forschungs-Icons; MainMenu 3x2. (Historischer Zwischenstand; finaler
+Stand 22.11.: FillSach 280, FillMedien 260, gesamt 1.992.)
+
+22.11.2026 · Sachaufgaben K1–K4 bewertet und K2–K4 angehoben:
+K2 Übertrag/Borgen/Zwei-Schritt/Wechselgeld/Teilen; K3 dreistellige
+Zwei-Schritt-Aufgaben, Division mit Rest, Längen/Gewicht/Zeit; K4 Rabatt,
+Bus-Rundung, Durchschnitt, Zaun, km/m, 2x2-Multiplikation, Brüche, Budget,
+Skalierung. K1 bleibt ZR 20 einstufig. Unit-Lokalisierungsbug behoben.
+check_math 31.500 Aufgaben, 0 Fehler.
+
+22.11.2026 · FillSach/FillMedien finalisiert: Abschnitts-Einleitungen entfernt;
+verneinte Quizfragen und Zwei-Antwort-Aufgaben (`scenario`, `source_check`,
+`experiment`) entfernt; Memory/Tipp entfallen. Pro Abschnitt 10 Aufgaben.
+`learn_quiz` mit seitlichem „Wissen“-Button, Merksatz-Popup und einer positiven
+Quizfrage; Haupt-Vorlesen liest nur die aktuelle Frage. FillSach 280,
+FillMedien 260, gesamt 1.992; Validator 0/0.
+
+22.11.2026 · Lernkarten-Layout: Quizfrage direkt im Zentrum, „Wissen“ als
+eigener Seitenbutton; Merksätze im Popup als separate Vorlese-Buttons.
+Haupt-Vorlesen liest nur die aktuelle Frage. 540 Aufgaben gebaut, Validator 0/0.
+
+22.11.2026 · Fehlerdialog: Bei falscher Antwort Auswahl „Neuer Versuch“,
+„Richtige Lösung anzeigen“ (bleibt bis zum eigenen Klick auf „Weiter“) oder
+„Weiter“.
+Gilt für LessonControllerBase-Fächer und ReviewRunner; Lösung zählt nicht
+als richtig. Validator/Parse grün.

@@ -1,0 +1,555 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://src/core_ui/LessonShell.gd" id="1_shell"]
+[ext_resource type="Texture2D" path="res://assets/mascot/hd/fill_wave.png" id="2_fill"]
+[ext_resource type="Texture2D" path="res://assets/mascot/fill_cheer.png" id="3_cheer"]
+[ext_resource type="PackedScene" path="res://src/core_ui/SpeakerButton.tscn" id="4_speaker"]
+[ext_resource type="PackedScene" path="res://src/core_ui/ProgressTracker.tscn" id="5_progress"]
+[ext_resource type="Texture2D" path="res://assets/ui/icon_coin.png" id="6_coin"]
+[ext_resource type="Texture2D" path="res://assets/ui/icon_home.png" id="7_home"]
+[ext_resource type="Texture2D" path="res://assets/ui/icon_target.png" id="8_target"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_pill"]
+content_margin_left = 14.0
+content_margin_top = 6.0
+content_margin_right = 16.0
+content_margin_bottom = 6.0
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 26
+corner_radius_top_right = 26
+corner_radius_bottom_right = 26
+corner_radius_bottom_left = 26
+shadow_color = Color(0.04, 0.15, 0.18, 0.1)
+shadow_size = 5
+shadow_offset = Vector2(0, 2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_task_card"]
+content_margin_left = 22.0
+content_margin_top = 16.0
+content_margin_right = 22.0
+content_margin_bottom = 16.0
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 26
+corner_radius_top_right = 26
+corner_radius_bottom_right = 26
+corner_radius_bottom_left = 26
+shadow_color = Color(0.04, 0.15, 0.18, 0.1)
+shadow_size = 10
+shadow_offset = Vector2(0, 5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_answer"]
+content_margin_left = 18.0
+content_margin_top = 6.0
+content_margin_right = 18.0
+content_margin_bottom = 6.0
+bg_color = Color(0.918, 0.969, 0.976, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.055, 0.549, 0.6, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_passage"]
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+bg_color = Color(0.945, 0.98, 0.984, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_speech"]
+content_margin_left = 16.0
+content_margin_top = 10.0
+content_margin_right = 16.0
+content_margin_bottom = 10.0
+bg_color = Color(0.867, 0.957, 0.969, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_goal"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+bg_color = Color(0.918, 0.969, 0.976, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+
+[node name="LessonShell" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_shell")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.98, 0.969, 0.941, 1)
+
+[node name="TopBar" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 76.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 10
+
+[node name="HBox" type="HBoxContainer" parent="TopBar"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="BackButton" type="Button" parent="TopBar/HBox"]
+custom_minimum_size = Vector2(128, 54)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 2
+mouse_default_cursor_shape = 2
+icon = ExtResource("7_home")
+text = "Start"
+
+[node name="SubjectPill" type="PanelContainer" parent="TopBar/HBox"]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_pill")
+
+[node name="Row" type="HBoxContainer" parent="TopBar/HBox/SubjectPill"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="SubjectIcon" type="TextureRect" parent="TopBar/HBox/SubjectPill/Row"]
+custom_minimum_size = Vector2(38, 38)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SubjectBox" type="VBoxContainer" parent="TopBar/HBox/SubjectPill/Row"]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="SubjectLabel" type="Label" parent="TopBar/HBox/SubjectPill/Row/SubjectBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.059, 0.29, 0.329, 1)
+theme_override_font_sizes/font_size = 21
+text = "Mathe"
+
+[node name="SubjectTagline" type="Label" parent="TopBar/HBox/SubjectPill/Row/SubjectBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.325, 0.396, 0.431, 1)
+theme_override_font_sizes/font_size = 12
+text = "Klasse 1"
+
+[node name="Spacer" type="Control" parent="TopBar/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ProgressPill" type="PanelContainer" parent="TopBar/HBox"]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_pill")
+
+[node name="Row" type="HBoxContainer" parent="TopBar/HBox/ProgressPill"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="ProgressLabel" type="Label" parent="TopBar/HBox/ProgressPill/Row"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.059, 0.29, 0.329, 1)
+theme_override_font_sizes/font_size = 20
+text = "1/10"
+vertical_alignment = 1
+
+[node name="ProgressTracker" parent="TopBar/HBox/ProgressPill/Row" instance=ExtResource("5_progress")]
+custom_minimum_size = Vector2(180, 14)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="CoinPill" type="PanelContainer" parent="TopBar/HBox"]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_pill")
+
+[node name="CoinRow" type="HBoxContainer" parent="TopBar/HBox/CoinPill"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="CoinIcon" type="TextureRect" parent="TopBar/HBox/CoinPill/CoinRow"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("6_coin")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CoinLabel" type="Label" parent="TopBar/HBox/CoinPill/CoinRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.059, 0.29, 0.329, 1)
+theme_override_font_sizes/font_size = 20
+text = "0"
+vertical_alignment = 1
+
+[node name="Main" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 76.0
+offset_bottom = -78.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 8
+
+[node name="HBox" type="HBoxContainer" parent="Main"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="TaskColumn" type="VBoxContainer" parent="Main/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="TaskCard" type="PanelContainer" parent="Main/HBox/TaskColumn"]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_task_card")
+
+[node name="VBox" type="VBoxContainer" parent="Main/HBox/TaskColumn/TaskCard"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="TaskCounter" type="Label" parent="Main/HBox/TaskColumn/TaskCard/VBox"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.325, 0.396, 0.431, 1)
+theme_override_font_sizes/font_size = 15
+text = "Aufgabe 1 von 10"
+
+[node name="PassageCard" type="PanelContainer" parent="Main/HBox/TaskColumn/TaskCard/VBox"]
+visible = false
+custom_minimum_size = Vector2(0, 104)
+layout_mode = 2
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBox_passage")
+
+[node name="Scroll" type="ScrollContainer" parent="Main/HBox/TaskColumn/TaskCard/VBox/PassageCard"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 1
+
+[node name="PassageLabel" type="Label" parent="Main/HBox/TaskColumn/TaskCard/VBox/PassageCard/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.141, 0.196, 0.227, 1)
+theme_override_font_sizes/font_size = 21
+autowrap_mode = 3
+
+[node name="PromptRow" type="HBoxContainer" parent="Main/HBox/TaskColumn/TaskCard/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="PromptImage" type="TextureRect" parent="Main/HBox/TaskColumn/TaskCard/VBox/PromptRow"]
+visible = false
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Prompt" type="Label" parent="Main/HBox/TaskColumn/TaskCard/VBox/PromptRow"]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.141, 0.196, 0.227, 1)
+theme_override_font_sizes/font_size = 34
+text = "Aufgabe"
+horizontal_alignment = 1
+autowrap_mode = 3
+vertical_alignment = 1
+
+[node name="TtsHint" type="Label" parent="Main/HBox/TaskColumn/TaskCard/VBox"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.541, 0.231, 0, 1)
+theme_override_font_sizes/font_size = 15
+text = "Vorlesen nicht verfügbar – lies den Text."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="AnswerDisplay" type="PanelContainer" parent="Main/HBox/TaskColumn/TaskCard/VBox"]
+visible = false
+custom_minimum_size = Vector2(0, 62)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_answer")
+
+[node name="AnswerLabel" type="Label" parent="Main/HBox/TaskColumn/TaskCard/VBox/AnswerDisplay"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.059, 0.29, 0.329, 1)
+theme_override_font_sizes/font_size = 32
+text = "?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="InputScroll" type="ScrollContainer" parent="Main/HBox/TaskColumn/TaskCard/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 1
+
+[node name="InputHost" type="VBoxContainer" parent="Main/HBox/TaskColumn/TaskCard/VBox/InputScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 1
+theme_override_constants/separation = 10
+
+[node name="MascotColumn" type="VBoxContainer" parent="Main/HBox"]
+custom_minimum_size = Vector2(228, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="SpeechBubble" type="PanelContainer" parent="Main/HBox/MascotColumn"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_speech")
+
+[node name="SpeechLabel" type="Label" parent="Main/HBox/MascotColumn/SpeechBubble"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.059, 0.29, 0.329, 1)
+theme_override_font_sizes/font_size = 17
+text = "Du schaffst das!"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="FillButton" type="TextureButton" parent="Main/HBox/MascotColumn"]
+custom_minimum_size = Vector2(168, 168)
+layout_mode = 2
+size_flags_horizontal = 4
+tooltip_text = "Fill vorlesen lassen"
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("2_fill")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="FillName" type="Label" parent="Main/HBox/MascotColumn"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.059, 0.29, 0.329, 1)
+theme_override_font_sizes/font_size = 20
+text = "Fill"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SpeakerButton" parent="Main/HBox/MascotColumn" instance=ExtResource("4_speaker")]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Actions" type="VBoxContainer" parent="Main/HBox/MascotColumn"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+
+[node name="GoalBar" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = -70.0
+offset_right = -18.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_goal")
+
+[node name="HBox" type="HBoxContainer" parent="GoalBar"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="GoalIcon" type="TextureRect" parent="GoalBar/HBox"]
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("8_target")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="GoalLabel" type="Label" parent="GoalBar/HBox"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.059, 0.29, 0.329, 1)
+theme_override_font_sizes/font_size = 17
+text = "Dein Übungsziel: 0 von 3 Aufgaben"
+
+[node name="Spacer" type="Control" parent="GoalBar/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="GoalDots" type="HBoxContainer" parent="GoalBar/HBox"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 6
+
+[node name="FeedbackLayer" type="Control" parent="."]
+z_index = 20
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="FeedbackBadge" type="TextureRect" parent="FeedbackLayer"]
+visible = false
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 0
+offset_right = 64.0
+offset_bottom = 64.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RewardLayer" type="Control" parent="."]
+z_index = 60
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ResultOverlay" type="Control" parent="."]
+visible = false
+z_index = 80
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dimmer" type="ColorRect" parent="ResultOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+color = Color(0.031, 0.122, 0.149, 0.65)
+
+[node name="Center" type="CenterContainer" parent="ResultOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ResultCard" type="PanelContainer" parent="ResultOverlay/Center"]
+custom_minimum_size = Vector2(620, 0)
+layout_mode = 2
+mouse_filter = 0
+
+[node name="VBox" type="VBoxContainer" parent="ResultOverlay/Center/ResultCard"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ResultFill" type="TextureRect" parent="ResultOverlay/Center/ResultCard/VBox"]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("3_cheer")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ResultTitle" type="Label" parent="ResultOverlay/Center/ResultCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.059, 0.29, 0.329, 1)
+theme_override_font_sizes/font_size = 32
+text = "Super gemacht!"
+horizontal_alignment = 1
+
+[node name="ResultStats" type="Label" parent="ResultOverlay/Center/ResultCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.141, 0.196, 0.227, 1)
+theme_override_font_sizes/font_size = 24
+text = "10 von 10 richtig"
+horizontal_alignment = 1
+
+[node name="ResultMessage" type="Label" parent="ResultOverlay/Center/ResultCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.325, 0.396, 0.431, 1)
+theme_override_font_sizes/font_size = 17
+text = "Du hast eine Münze verdient!"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Buttons" type="HBoxContainer" parent="ResultOverlay/Center/ResultCard/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="RestartButton" type="Button" parent="ResultOverlay/Center/ResultCard/VBox/Buttons"]
+custom_minimum_size = Vector2(220, 60)
+layout_mode = 2
+focus_mode = 2
+mouse_default_cursor_shape = 2
+text = "Neue Aufgaben"
+
+[node name="MenuButton" type="Button" parent="ResultOverlay/Center/ResultCard/VBox/Buttons"]
+custom_minimum_size = Vector2(200, 60)
+layout_mode = 2
+focus_mode = 2
+mouse_default_cursor_shape = 2
+text = "Zum Hauptmenü"

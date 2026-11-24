@@ -1,0 +1,115 @@
+# Lizenz-, Marken- und TTS-Audit (Stand 18.11.2026)
+
+Ziel: FOSS-Veröffentlichung (F-Droid, itch.io, Play Store) ohne GPL-Infektion,
+mit sauberen Medienlizenzen und einer hochwertigen, frei verwendbaren
+Sprachausgabe. Dies ist eine technische Prüfung, keine Rechtsberatung.
+
+## 1. Ergebnis in Kurzform
+
+| Bereich | Status |
+|---|---|
+| Quellcode + eigene Grafiken | MIT (`LICENSE`) |
+| Standard-Builds (Web/Android) | keine GPL-Binaries, keine Fremdbilder |
+| Schriften | Noto, SIL OFL 1.1, Lizenz + Copyright in `LICENSES/` und APK/Web |
+| Bilder | eigene Pixelart, `.aseprite`-Quellen vorhanden |
+| Audio | keine Samples; SFX prozedural (`SFXManager.gd`) |
+| Mini-Game-Name | „Flappy Fill“ → **„Fill Flight“** (Code, UI, Pfade, Save-Key) |
+| Marken-Check | `tools/check_brands.py`: 0 Treffer |
+| TTS | Web: Piper fest eingebaut (GPLv3 mit Quellenangebot); Android: System-TTS ohne GPL; Linux: Piper optional |
+
+## 2. GPL-vs.-MIT-Trennung
+
+GPLv3+-Komponenten (espeak-ng) sind **im Web-Release fest eingebaut**; die
+Android-APK enthält sie **nicht** (System-TTS). Die Linux-Nutzung ist optional.
+Der Web-Release erfüllt die GPLv3-Pflichten mit `LICENSES/GPL-3.0.txt` und
+`LICENSES/SOURCE-OFFER.md` (im Build als `SOURCE-OFFER.md`).
+
+| Komponente | Lizenz | Im Repo? | Web-Build | Android-Build |
+|---|---|---|---|---|
+| Fill-Code, eigene Grafiken | MIT | ja | ja | ja |
+| Godot Engine | MIT | Build-Tool | ja (Lizenz) | ja (Lizenz) |
+| Noto-Schriften | OFL 1.1 | ja | ja (Lizenz) | ja (Lizenz) |
+| `fill_tts.js` (ONNX Web, piper-wasm, piper-tts-web) | MIT | ja | ja (MIT) | nein |
+| Piper-Engine | MIT | nein (Paket) | ja | nein |
+| espeak-ng (`libespeak-ng`, `espeak-ng-data`, `piper_phonemize.wasm`) | GPLv3+ | nein (Paket) | **ja** | nein |
+| ONNX Runtime | MIT | nein (Paket) | ja | nein |
+| Stimme Deutsch (`de_DE-thorsten-high`) | Datensatz CC0, Stimmen-Repo MIT | nein (Paket) | ja | nein |
+| Stimme Englisch (`en_GB-cori-high`) | LibriVox public domain, Stimmen-Repo MIT | nein (Paket) | ja | nein |
+
+Prüfungen an den Artefakten:
+
+- Web: `tts-assets/` enthält `fill_tts.js`, Piper-WASM, ONNX Runtime und die
+  Stimmen; `SOURCE-OFFER.md` und `LICENSES/` liegen im Build. PCK ohne
+  `res://assets/tts` (die Linux-Binaries bleiben draußen).
+- Android/F-Droid: keine Piper-/ONNX-Dateien; `assets/LICENSES/*` + Notices
+  enthalten; keine Referenzbilder; System-TTS.
+- Der Web-Release ist „MIT + GPLv3 (espeak-ng)“; `FILL_NO_PIPER=1` erzeugt
+  einen rein permissiven Web-Build.
+
+## 3. Medien- und Font-Audit
+
+- `assets/fonts/`: Noto Sans, Noto Sans Math, Noto Sans Symbols 2 – OFL 1.1.
+  Volltext `LICENSES/OFL-1.1.txt` (mit Noto-Copyright); zusätzlich
+  `assets/fonts/LICENSE-NotoSans.txt`.
+- `assets/ui/`, `assets/mascot/`, `assets/ui/animals/`: 96/128/192/512-px-
+  Pixelart mit `.aseprite`-Quellen. Einzige Ausnahme: `icon_app_192.png` ist
+  die 192-px-Exportversion von `icon_app.aseprite`.
+- `assets/audio/`: leer. Alle Sounds werden prozedural erzeugt.
+- `beispiel bilder/` (Gemini-Mockups) und `bug screenshots/`: keine App-Assets;
+  per `.gitignore` und Exportfilter ausgeschlossen.
+- Lehrtexte/Aufgaben: eigene Formulierungen. Marken-Scan siehe unten.
+
+Die Bestätigung der Eigenproduktion durch die Autorin/den Autor bleibt
+erforderlich; die `.aseprite`-Quellen dienen als Nachweis.
+
+## 4. Marken und Namen
+
+- Mini-Game umbenannt: **Fill Flight** (vorher Flappy Fill). Geändert:
+  `src/minigames/fill_flight/` (Ordner, Szene, Skript), `MinigameHub.gd`
+  (ID/Title/Scene), `MainMenu.tscn` (Tooltip), `ParentDashboard.tscn` (Hinweis),
+  Save-Key `highscores.fill_flight` inkl. Migration von `flappy_fill`.
+- Der alte Name steht nur noch als Migrationsschlüssel in
+  `SaveManager._migrate_data()` und als historischer Hinweis in den Notices.
+- `python3 tools/check_brands.py` prüft `data/` und UI-Skripte/Szenen gegen eine
+  Markenliste (Lego, Minecraft, Nutella, Pokémon, …): 0 Treffer. „apple“ in
+  FillEnglish ist die Frucht.
+- Nicht geprüft: eine Markenrecherche für „Fill“ selbst. Vor einer
+  kommerziellen Veröffentlichung empfohlen.
+
+## 5. TTS-Routing
+
+| Plattform | Standard | Optional |
+|---|---|---|
+| Linux | `spd-say` | Piper (Thorsten de, Cori en) aus `user://piper` / `res://assets/tts/piper` |
+| Web | Web Speech API (`speechSynthesis`) | Piper-WASM (im Build; Browser-Stimme zuerst, sonst Piper) |
+| Android | System-TTS (`DisplayServer.tts_*`) | – |
+| Ohne Stimme | Hinweis „Vorlesen nicht verfügbar – lies den Text“, Texthervorhebung + SFX | – |
+
+Piper wird beim ersten Start automatisch aktiviert, wenn das Paket vorhanden
+ist (`settings.neural_voice_initialized`); danach gilt der Schalter im
+Elternbereich (`settings.neural_voice_enabled`). Der Web-Build enthält das
+Paket standardmäßig (ca. 305 MB); `FILL_NO_PIPER=1` erzeugt die permissive
+Variante (ca. 42 MB).
+
+## 6. Verifikation
+
+```bash
+python3 tools/validate_lessons.py     # 0 Fehler
+python3 tools/check_brands.py         # 0 Treffer
+godot --headless --path . --script res://tools/check_math.gd
+godot --headless --path . --editor --quit
+tools/build_web.sh                    # Web mit Piper (GPLv3, Standard)
+FILL_NO_PIPER=1 tools/build_web.sh    # permissiver Web-Build
+```
+
+Geprüft: Save-Migration (`flappy_fill` → `fill_flight`), TTS-Erststart,
+TTS-Fallback (Hinweis sichtbar), Web-Build mit Piper + Quellenangebot,
+Android-/F-Droid-APK ohne GPL und ohne Referenzbilder.
+
+## 7. Offene Punkte
+
+1. „Fill“-Markenrecherche (EU/DE) vor kommerzieller Veröffentlichung.
+2. Test der Android-System-TTS und des Web-Piper-Pakets auf echten Geräten;
+   Piper auf Android bräuchte sherpa-onnx (Apache-2.0) oder einen Port.
+3. Optional: Lizenz-/Credits-Bildschirm in der App (Texte liegen bereits im
+   APK/Web-Build unter `LICENSES/`).

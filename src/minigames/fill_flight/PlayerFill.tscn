@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/minigames/fill_flight/PlayerFill.gd" id="1_player"]
+[ext_resource type="Texture2D" path="res://assets/mascot/fill_wave.png" id="2_fill"]
+
+[node name="PlayerFill" type="Sprite2D"]
+texture = ExtResource("2_fill")
+scale = Vector2(0.8, 0.8)
+script = ExtResource("1_player")

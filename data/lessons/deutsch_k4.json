@@ -1,0 +1,2063 @@
+{
+  "subject": "fill_deutsch",
+  "grade": 4,
+  "language": "de",
+  "sections": [
+    {
+      "id": "de_k4_s01",
+      "title": "Grammatik und Rechtschreibung",
+      "type": "mixed",
+      "tasks": [
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "aufmerksam",
+          "answer": "aufmerksam",
+          "id": "de_k4_s01_t01",
+          "context": "Bitte sei aufmerksam. Ich höre aufmerksam zu."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Fahrkarte",
+          "answer": "Fahrkarte",
+          "id": "de_k4_s01_t02",
+          "context": "Ich kaufe eine Fahrkarte für den Zug. Die Fahrkarte stecke ich in die Tasche."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Umwelt",
+          "answer": "Umwelt",
+          "id": "de_k4_s01_t03",
+          "context": "Wir schützen die Umwelt. Umwelt bedeutet Natur und Luft."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Nachrichten",
+          "answer": "Nachrichten",
+          "id": "de_k4_s01_t04",
+          "context": "Am Abend sehe ich die Nachrichten. Die Nachrichten berichten über das Wetter."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Werkstatt",
+          "answer": "Werkstatt",
+          "id": "de_k4_s01_t05",
+          "context": "Papa arbeitet in der Werkstatt. In der Werkstatt liegen viele Werkzeuge."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Gerechtigkeit",
+          "answer": "Gerechtigkeit",
+          "id": "de_k4_s01_t06",
+          "context": "Gerechtigkeit bedeutet, dass alle fair behandelt werden. Die Kinder streiten über Gerechtigkeit."
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Wort ist ein Nomen?",
+          "spoken": "Welches Wort ist ein Nomen?",
+          "answer": "Fahrkarte",
+          "choices": [
+            "Fahrkarte",
+            "freundlich",
+            "werkeln"
+          ],
+          "id": "de_k4_s01_t07"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Wort ist ein Verb?",
+          "spoken": "Welches Wort ist ein Verb?",
+          "answer": "werkeln",
+          "choices": [
+            "Werkstatt",
+            "werkeln",
+            "fleißig"
+          ],
+          "id": "de_k4_s01_t08"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welcher Satz ist richtig?",
+          "spoken": "Welcher Satz ist richtig?",
+          "answer": "Ich gehe in die Schule.",
+          "choices": [
+            "Ich gehe in der Schule.",
+            "Ich gehe in dem Schule.",
+            "Ich gehe in die Schule."
+          ],
+          "id": "de_k4_s01_t09"
+        },
+        {
+          "type": "choice",
+          "prompt": "Was ist das Gegenteil von „mutig“?",
+          "spoken": "Was ist das Gegenteil von „mutig“?",
+          "answer": "ängstlich",
+          "choices": [
+            "ängstlich",
+            "stark",
+            "lustig"
+          ],
+          "id": "de_k4_s01_t10"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welche Zeitform ist „wir spielten“?",
+          "spoken": "Welche Zeitform ist „wir spielten“?",
+          "answer": "Vergangenheit",
+          "choices": [
+            "Gegenwart",
+            "Vergangenheit",
+            "Zukunft"
+          ],
+          "id": "de_k4_s01_t11"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welche Schreibweise ist richtig?",
+          "spoken": "Welche Schreibweise ist richtig?",
+          "answer": "der Baum",
+          "choices": [
+            "der baum",
+            "Der Baum",
+            "der Baum"
+          ],
+          "id": "de_k4_s01_t12"
+        }
+      ]
+    },
+    {
+      "id": "de_k4_s02",
+      "title": "Grammatik im Satz",
+      "type": "drag",
+      "tasks": [
+        {
+          "type": "drag",
+          "prompt": "Ziehe das richtige Verb in die Lücke: Wir ___ in den Park.",
+          "spoken": "Ziehe das richtige Verb in die Lücke: Wir ___ in den Park.",
+          "answer": "gehen",
+          "choices": [
+            "gehen",
+            "geht",
+            "gehe"
+          ],
+          "id": "de_k4_s02_t01"
+        },
+        {
+          "type": "drag",
+          "prompt": "Ziehe den richtigen Artikel in die Lücke: ___ Hund bellt.",
+          "spoken": "Ziehe den richtigen Artikel in die Lücke: ___ Hund bellt.",
+          "answer": "Der",
+          "choices": [
+            "Die",
+            "Der",
+            "Das"
+          ],
+          "id": "de_k4_s02_t02"
+        },
+        {
+          "type": "drag",
+          "prompt": "Ziehe die richtige Zeitform: Gestern ___ wir im Kino.",
+          "spoken": "Ziehe die richtige Zeitform: Gestern ___ wir im Kino.",
+          "answer": "waren",
+          "choices": [
+            "sind",
+            "werden",
+            "waren"
+          ],
+          "id": "de_k4_s02_t03"
+        },
+        {
+          "type": "drag",
+          "prompt": "Ziehe das richtige Pronomen: ___ spiele gern.",
+          "spoken": "Ziehe das richtige Pronomen: ___ spiele gern.",
+          "answer": "Ich",
+          "choices": [
+            "Ich",
+            "Du",
+            "Er"
+          ],
+          "id": "de_k4_s02_t04"
+        },
+        {
+          "type": "drag",
+          "prompt": "Ziehe das richtige Wort: Ich gehe ___ Schule.",
+          "spoken": "Ziehe das richtige Wort: Ich gehe ___ Schule.",
+          "answer": "in die",
+          "choices": [
+            "in der",
+            "in die",
+            "in dem"
+          ],
+          "id": "de_k4_s02_t05"
+        },
+        {
+          "type": "drag",
+          "prompt": "Ziehe das richtige Verb: Er ___ ein Buch.",
+          "spoken": "Ziehe das richtige Verb: Er ___ ein Buch.",
+          "answer": "liest",
+          "choices": [
+            "lest",
+            "lesen",
+            "liest"
+          ],
+          "id": "de_k4_s02_t06"
+        },
+        {
+          "type": "drag",
+          "prompt": "Ziehe das Gegenteil von „mutig“: ___.",
+          "spoken": "Ziehe das Gegenteil von „mutig“: ___.",
+          "answer": "ängstlich",
+          "choices": [
+            "ängstlich",
+            "tapfer",
+            "schnell"
+          ],
+          "id": "de_k4_s02_t07"
+        },
+        {
+          "type": "drag",
+          "prompt": "Ziehe die richtige Mehrzahl: der Baum → ___.",
+          "spoken": "Ziehe die richtige Mehrzahl: der Baum → ___.",
+          "answer": "die Bäume",
+          "choices": [
+            "die Baums",
+            "die Bäume",
+            "die Bäumen"
+          ],
+          "id": "de_k4_s02_t08"
+        },
+        {
+          "type": "drag",
+          "prompt": "Ziehe das richtige Adjektiv: Der Elefant ist sehr ___.",
+          "spoken": "Ziehe das richtige Adjektiv: Der Elefant ist sehr ___.",
+          "answer": "groß",
+          "choices": [
+            "Groß",
+            "größer",
+            "groß"
+          ],
+          "id": "de_k4_s02_t09"
+        },
+        {
+          "type": "drag",
+          "prompt": "Ziehe das richtige Verb: Ich ___ meine Oma morgen.",
+          "spoken": "Ziehe das richtige Verb: Ich ___ meine Oma morgen.",
+          "answer": "besuche",
+          "choices": [
+            "besuchen",
+            "besuche",
+            "besucht"
+          ],
+          "id": "de_k4_s02_t10"
+        },
+        {
+          "type": "drag",
+          "prompt": "Ziehe das richtige Verb: Das Kind ___ im Garten.",
+          "spoken": "Ziehe das richtige Verb: Das Kind ___ im Garten.",
+          "answer": "spielt",
+          "choices": [
+            "spielen",
+            "spielt",
+            "spielend"
+          ],
+          "id": "de_k4_s02_t11"
+        },
+        {
+          "type": "drag",
+          "prompt": "Ziehe den richtigen Artikel: ___ Sonne scheint.",
+          "spoken": "Ziehe den richtigen Artikel: ___ Sonne scheint.",
+          "answer": "Die",
+          "choices": [
+            "Der",
+            "Das",
+            "Die"
+          ],
+          "id": "de_k4_s02_t12"
+        }
+      ]
+    },
+    {
+      "id": "de_k4_s03",
+      "title": "Lesen und Verstehen",
+      "type": "choice",
+      "tasks": [
+        {
+          "type": "choice",
+          "prompt": "Der Regen prasselt an die Scheibe. Was braucht man jetzt?",
+          "spoken": "Der Regen prasselt an die Scheibe. Was braucht man jetzt?",
+          "answer": "einen Schirm",
+          "choices": [
+            "einen Schirm",
+            "eine Sonnenbrille",
+            "einen Ball"
+          ],
+          "id": "de_k4_s03_t01"
+        },
+        {
+          "type": "choice",
+          "prompt": "Der Kater schläft im Körbchen. Was macht der Kater?",
+          "spoken": "Der Kater schläft im Körbchen. Was macht der Kater?",
+          "answer": "schlafen",
+          "choices": [
+            "fressen",
+            "schlafen",
+            "spielen"
+          ],
+          "id": "de_k4_s03_t02"
+        },
+        {
+          "type": "choice",
+          "prompt": "Lina hat ihre Hausaufgaben vergessen. Was sollte sie tun?",
+          "spoken": "Lina hat ihre Hausaufgaben vergessen. Was sollte sie tun?",
+          "answer": "nachholen",
+          "choices": [
+            "vergessen",
+            "wegwerfen",
+            "nachholen"
+          ],
+          "id": "de_k4_s03_t03"
+        },
+        {
+          "type": "choice",
+          "prompt": "Die Klasse fährt ins Museum. Wohin fährt die Klasse?",
+          "spoken": "Die Klasse fährt ins Museum. Wohin fährt die Klasse?",
+          "answer": "ins Museum",
+          "choices": [
+            "ins Museum",
+            "ins Schwimmbad",
+            "in den Wald"
+          ],
+          "id": "de_k4_s03_t04"
+        },
+        {
+          "type": "choice",
+          "prompt": "Der Ball rollt auf die Straße. Was ist gefährlich?",
+          "spoken": "Der Ball rollt auf die Straße. Was ist gefährlich?",
+          "answer": "der Straßenverkehr",
+          "choices": [
+            "das Gras",
+            "der Straßenverkehr",
+            "der Garten"
+          ],
+          "id": "de_k4_s03_t05"
+        },
+        {
+          "type": "choice",
+          "prompt": "Es schneit. Was zieht man an?",
+          "spoken": "Es schneit. Was zieht man an?",
+          "answer": "warme Kleidung",
+          "choices": [
+            "einen Badeanzug",
+            "Sandalen",
+            "warme Kleidung"
+          ],
+          "id": "de_k4_s03_t06"
+        },
+        {
+          "type": "choice",
+          "prompt": "Der Wecker klingelt. Was ist zu tun?",
+          "spoken": "Der Wecker klingelt. Was ist zu tun?",
+          "answer": "aufstehen",
+          "choices": [
+            "aufstehen",
+            "weiterschlafen",
+            "singen"
+          ],
+          "id": "de_k4_s03_t07"
+        },
+        {
+          "type": "choice",
+          "prompt": "Der Hund wedelt mit dem Schwanz. Wie wirkt er?",
+          "spoken": "Der Hund wedelt mit dem Schwanz. Wie wirkt er?",
+          "answer": "freundlich",
+          "choices": [
+            "traurig",
+            "freundlich",
+            "wütend"
+          ],
+          "id": "de_k4_s03_t08"
+        },
+        {
+          "type": "choice",
+          "prompt": "Das Eis schmilzt in der Sonne. Warum?",
+          "spoken": "Das Eis schmilzt in der Sonne. Warum?",
+          "answer": "weil es warm ist",
+          "choices": [
+            "weil es kalt ist",
+            "weil es regnet",
+            "weil es warm ist"
+          ],
+          "id": "de_k4_s03_t09"
+        },
+        {
+          "type": "choice",
+          "prompt": "Der Lehrer sagt: „Bitte leise arbeiten.“ Was sollen die Kinder tun?",
+          "spoken": "Der Lehrer sagt: „Bitte leise arbeiten.“ Was sollen die Kinder tun?",
+          "answer": "leise sein",
+          "choices": [
+            "leise sein",
+            "laut singen",
+            "nach Hause gehen"
+          ],
+          "id": "de_k4_s03_t10"
+        },
+        {
+          "type": "choice",
+          "prompt": "Mila hat den Bus verpasst. Was kann sie tun?",
+          "spoken": "Mila hat den Bus verpasst. Was kann sie tun?",
+          "answer": "den nächsten Bus nehmen",
+          "choices": [
+            "nach Hause fliegen",
+            "den nächsten Bus nehmen",
+            "den Bus rufen"
+          ],
+          "id": "de_k4_s03_t11"
+        },
+        {
+          "type": "choice",
+          "prompt": "Ein Glas fällt herunter. Was passiert?",
+          "spoken": "Ein Glas fällt herunter. Was passiert?",
+          "answer": "Es zerbricht.",
+          "choices": [
+            "Es schmilzt.",
+            "Es wächst.",
+            "Es zerbricht."
+          ],
+          "id": "de_k4_s03_t12"
+        }
+      ]
+    },
+    {
+      "id": "de_k4_s04",
+      "title": "das oder dass",
+      "type": "drag",
+      "tasks": [
+        {
+          "type": "drag",
+          "prompt": "Ziehe das richtige Wort in die Lücke: Ich hoffe, ___ du kommst.",
+          "spoken": "Ziehe das richtige Wort in die Lücke: Ich hoffe, ___ du kommst.",
+          "answer": "dass",
+          "choices": [
+            "dass",
+            "das"
+          ],
+          "id": "de_k4_s04_t01"
+        },
+        {
+          "type": "drag",
+          "prompt": "Ziehe das richtige Wort in die Lücke: ___ Buch liegt auf dem Tisch.",
+          "spoken": "Ziehe das richtige Wort in die Lücke: ___ Buch liegt auf dem Tisch.",
+          "answer": "das",
+          "choices": [
+            "dass",
+            "das"
+          ],
+          "id": "de_k4_s04_t02"
+        },
+        {
+          "type": "drag",
+          "prompt": "Ziehe das richtige Wort in die Lücke: Ich weiß, ___ es regnet.",
+          "spoken": "Ziehe das richtige Wort in die Lücke: Ich weiß, ___ es regnet.",
+          "answer": "dass",
+          "choices": [
+            "dass",
+            "das"
+          ],
+          "id": "de_k4_s04_t03"
+        },
+        {
+          "type": "drag",
+          "prompt": "Ziehe das richtige Wort in die Lücke: ___ Auto ist neu.",
+          "spoken": "Ziehe das richtige Wort in die Lücke: ___ Auto ist neu.",
+          "answer": "das",
+          "choices": [
+            "dass",
+            "das"
+          ],
+          "id": "de_k4_s04_t04"
+        },
+        {
+          "type": "drag",
+          "prompt": "Ziehe das richtige Wort in die Lücke: Sie sagt, ___ sie müde ist.",
+          "spoken": "Ziehe das richtige Wort in die Lücke: Sie sagt, ___ sie müde ist.",
+          "answer": "dass",
+          "choices": [
+            "dass",
+            "das"
+          ],
+          "id": "de_k4_s04_t05"
+        },
+        {
+          "type": "drag",
+          "prompt": "Ziehe das richtige Wort in die Lücke: ___ Haus ist groß.",
+          "spoken": "Ziehe das richtige Wort in die Lücke: ___ Haus ist groß.",
+          "answer": "das",
+          "choices": [
+            "dass",
+            "das"
+          ],
+          "id": "de_k4_s04_t06"
+        },
+        {
+          "type": "drag",
+          "prompt": "Ziehe das richtige Wort in die Lücke: Wir glauben, ___ er gewinnt.",
+          "spoken": "Ziehe das richtige Wort in die Lücke: Wir glauben, ___ er gewinnt.",
+          "answer": "dass",
+          "choices": [
+            "dass",
+            "das"
+          ],
+          "id": "de_k4_s04_t07"
+        },
+        {
+          "type": "drag",
+          "prompt": "Ziehe das richtige Wort in die Lücke: ___ Mädchen lacht.",
+          "spoken": "Ziehe das richtige Wort in die Lücke: ___ Mädchen lacht.",
+          "answer": "das",
+          "choices": [
+            "dass",
+            "das"
+          ],
+          "id": "de_k4_s04_t08"
+        },
+        {
+          "type": "drag",
+          "prompt": "Ziehe das richtige Wort in die Lücke: Ich finde, ___ du recht hast.",
+          "spoken": "Ziehe das richtige Wort in die Lücke: Ich finde, ___ du recht hast.",
+          "answer": "dass",
+          "choices": [
+            "dass",
+            "das"
+          ],
+          "id": "de_k4_s04_t09"
+        },
+        {
+          "type": "drag",
+          "prompt": "Ziehe das richtige Wort in die Lücke: ___ Fahrrad ist kaputt.",
+          "spoken": "Ziehe das richtige Wort in die Lücke: ___ Fahrrad ist kaputt.",
+          "answer": "das",
+          "choices": [
+            "dass",
+            "das"
+          ],
+          "id": "de_k4_s04_t10"
+        },
+        {
+          "type": "drag",
+          "prompt": "Ziehe das richtige Wort in die Lücke: Er meint, ___ wir warten sollen.",
+          "spoken": "Ziehe das richtige Wort in die Lücke: Er meint, ___ wir warten sollen.",
+          "answer": "dass",
+          "choices": [
+            "dass",
+            "das"
+          ],
+          "id": "de_k4_s04_t11"
+        },
+        {
+          "type": "drag",
+          "prompt": "Ziehe das richtige Wort in die Lücke: ___ Wetter ist schön.",
+          "spoken": "Ziehe das richtige Wort in die Lücke: ___ Wetter ist schön.",
+          "answer": "das",
+          "choices": [
+            "dass",
+            "das"
+          ],
+          "id": "de_k4_s04_t12"
+        }
+      ]
+    },
+    {
+      "id": "de_k4_s05",
+      "title": "s, ss oder ß",
+      "type": "mixed",
+      "tasks": [
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Straße",
+          "answer": "Straße",
+          "id": "de_k4_s05_t01",
+          "context": "Die Straße ist nass. Wir überqueren die Straße vorsichtig."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Fuß",
+          "answer": "Fuß",
+          "id": "de_k4_s05_t02",
+          "context": "Mein Fuß tut weh. Ich stelle den Fuß auf die Stufe."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Gruß",
+          "answer": "Gruß",
+          "id": "de_k4_s05_t03",
+          "context": "Ein freundlicher Gruß macht Freude. Ich schicke dir einen Gruß."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "groß",
+          "answer": "groß",
+          "id": "de_k4_s05_t04",
+          "context": "Der Elefant ist groß. Ich bin schon groß."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "heiß",
+          "answer": "heiß",
+          "id": "de_k4_s05_t05",
+          "context": "Der Tee ist heiß. Im Sommer ist es heiß."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Fluss",
+          "answer": "Fluss",
+          "id": "de_k4_s05_t06",
+          "context": "Der Fluss fließt durch die Stadt. Im Fluss schwimmen Fische."
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Wort ist richtig geschrieben? Der ___ war liebevoll.",
+          "spoken": "Welches Wort ist richtig geschrieben? Der ___ war liebevoll.",
+          "answer": "Kuss",
+          "choices": [
+            "Kuss",
+            "Kuß",
+            "kuss"
+          ],
+          "id": "de_k4_s05_t07"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Wort ist richtig geschrieben? Wir ___ lernen.",
+          "spoken": "Welches Wort ist richtig geschrieben? Wir ___ lernen.",
+          "answer": "müssen",
+          "choices": [
+            "müßen",
+            "müssen"
+          ],
+          "id": "de_k4_s05_t08"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Wort ist richtig geschrieben? Wir ___ einen Apfel.",
+          "spoken": "Welches Wort ist richtig geschrieben? Wir ___ einen Apfel.",
+          "answer": "essen",
+          "choices": [
+            "eßen",
+            "essen"
+          ],
+          "id": "de_k4_s05_t09"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Wort ist richtig geschrieben? Das ___ ist kalt.",
+          "spoken": "Welches Wort ist richtig geschrieben? Das ___ ist kalt.",
+          "answer": "Wasser",
+          "choices": [
+            "Wasser",
+            "Waßer",
+            "wasser"
+          ],
+          "id": "de_k4_s05_t10"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Wort ist richtig geschrieben? Das ___ ist rot.",
+          "spoken": "Welches Wort ist richtig geschrieben? Das ___ ist rot.",
+          "answer": "Haus",
+          "choices": [
+            "Hauß",
+            "Haus",
+            "haus"
+          ],
+          "id": "de_k4_s05_t11"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Wort ist richtig geschrieben? Das ___ ist grün.",
+          "spoken": "Welches Wort ist richtig geschrieben? Das ___ ist grün.",
+          "answer": "Gras",
+          "choices": [
+            "Graß",
+            "gras",
+            "Gras"
+          ],
+          "id": "de_k4_s05_t12"
+        }
+      ]
+    },
+    {
+      "id": "de_k4_s06",
+      "title": "Subjekt und Prädikat",
+      "type": "choice",
+      "tasks": [
+        {
+          "type": "choice",
+          "prompt": "Wer oder was bellt? „Der Hund bellt.“",
+          "spoken": "Wer oder was bellt? „Der Hund bellt.“",
+          "answer": "Der Hund",
+          "choices": [
+            "Der Hund",
+            "bellt",
+            "laut"
+          ],
+          "id": "de_k4_s06_t01"
+        },
+        {
+          "type": "choice",
+          "prompt": "Was tut der Hund? „Der Hund bellt.“",
+          "spoken": "Was tut der Hund? „Der Hund bellt.“",
+          "answer": "bellt",
+          "choices": [
+            "Der Hund",
+            "bellt",
+            "laut"
+          ],
+          "id": "de_k4_s06_t02"
+        },
+        {
+          "type": "choice",
+          "prompt": "Wer oder was schläft? „Die Katze schläft.“",
+          "spoken": "Wer oder was schläft? „Die Katze schläft.“",
+          "answer": "Die Katze",
+          "choices": [
+            "schläft",
+            "auf dem Sofa",
+            "Die Katze"
+          ],
+          "id": "de_k4_s06_t03"
+        },
+        {
+          "type": "choice",
+          "prompt": "Was tut die Katze? „Die Katze schläft.“",
+          "spoken": "Was tut die Katze? „Die Katze schläft.“",
+          "answer": "schläft",
+          "choices": [
+            "schläft",
+            "Die Katze",
+            "auf dem Sofa"
+          ],
+          "id": "de_k4_s06_t04"
+        },
+        {
+          "type": "choice",
+          "prompt": "Wer oder was liest? „Mia liest ein Buch.“",
+          "spoken": "Wer oder was liest? „Mia liest ein Buch.“",
+          "answer": "Mia",
+          "choices": [
+            "liest",
+            "Mia",
+            "ein Buch"
+          ],
+          "id": "de_k4_s06_t05"
+        },
+        {
+          "type": "choice",
+          "prompt": "Was tut Mia? „Mia liest ein Buch.“",
+          "spoken": "Was tut Mia? „Mia liest ein Buch.“",
+          "answer": "liest",
+          "choices": [
+            "Mia",
+            "ein Buch",
+            "liest"
+          ],
+          "id": "de_k4_s06_t06"
+        },
+        {
+          "type": "choice",
+          "prompt": "Wer oder was fährt? „Das Auto fährt schnell.“",
+          "spoken": "Wer oder was fährt? „Das Auto fährt schnell.“",
+          "answer": "Das Auto",
+          "choices": [
+            "Das Auto",
+            "fährt",
+            "schnell"
+          ],
+          "id": "de_k4_s06_t07"
+        },
+        {
+          "type": "choice",
+          "prompt": "Was tut das Auto? „Das Auto fährt schnell.“",
+          "spoken": "Was tut das Auto? „Das Auto fährt schnell.“",
+          "answer": "fährt",
+          "choices": [
+            "Das Auto",
+            "fährt",
+            "schnell"
+          ],
+          "id": "de_k4_s06_t08"
+        },
+        {
+          "type": "choice",
+          "prompt": "Wer oder was scheint? „Die Sonne scheint.“",
+          "spoken": "Wer oder was scheint? „Die Sonne scheint.“",
+          "answer": "Die Sonne",
+          "choices": [
+            "scheint",
+            "hell",
+            "Die Sonne"
+          ],
+          "id": "de_k4_s06_t09"
+        },
+        {
+          "type": "choice",
+          "prompt": "Was tut die Sonne? „Die Sonne scheint.“",
+          "spoken": "Was tut die Sonne? „Die Sonne scheint.“",
+          "answer": "scheint",
+          "choices": [
+            "scheint",
+            "Die Sonne",
+            "hell"
+          ],
+          "id": "de_k4_s06_t10"
+        },
+        {
+          "type": "choice",
+          "prompt": "Wer oder was spielt? „Die Kinder spielen im Hof.“",
+          "spoken": "Wer oder was spielt? „Die Kinder spielen im Hof.“",
+          "answer": "Die Kinder",
+          "choices": [
+            "spielen",
+            "Die Kinder",
+            "im Hof"
+          ],
+          "id": "de_k4_s06_t11"
+        },
+        {
+          "type": "choice",
+          "prompt": "Was tun die Kinder? „Die Kinder spielen im Hof.“",
+          "spoken": "Was tun die Kinder? „Die Kinder spielen im Hof.“",
+          "answer": "spielen",
+          "choices": [
+            "Die Kinder",
+            "im Hof",
+            "spielen"
+          ],
+          "id": "de_k4_s06_t12"
+        }
+      ]
+    },
+    {
+      "id": "de_k4_s07",
+      "title": "Die vier Fälle",
+      "type": "choice",
+      "tasks": [
+        {
+          "type": "choice",
+          "prompt": "Welcher Fall ist „der Hund“?",
+          "spoken": "Welcher Fall ist „der Hund“?",
+          "answer": "Nominativ",
+          "choices": [
+            "Nominativ",
+            "Genitiv",
+            "Dativ",
+            "Akkusativ"
+          ],
+          "id": "de_k4_s07_t01"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welcher Fall ist „des Hundes“?",
+          "spoken": "Welcher Fall ist „des Hundes“?",
+          "answer": "Genitiv",
+          "choices": [
+            "Nominativ",
+            "Genitiv",
+            "Dativ",
+            "Akkusativ"
+          ],
+          "id": "de_k4_s07_t02"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welcher Fall ist „dem Hund“?",
+          "spoken": "Welcher Fall ist „dem Hund“?",
+          "answer": "Dativ",
+          "choices": [
+            "Nominativ",
+            "Genitiv",
+            "Dativ",
+            "Akkusativ"
+          ],
+          "id": "de_k4_s07_t03"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welcher Fall ist „den Hund“?",
+          "spoken": "Welcher Fall ist „den Hund“?",
+          "answer": "Akkusativ",
+          "choices": [
+            "Nominativ",
+            "Genitiv",
+            "Dativ",
+            "Akkusativ"
+          ],
+          "id": "de_k4_s07_t04"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welcher Fall ist „die Katze“ im Satz „Die Katze schläft.“?",
+          "spoken": "Welcher Fall ist „die Katze“ im Satz „Die Katze schläft.“?",
+          "answer": "Nominativ",
+          "choices": [
+            "Nominativ",
+            "Genitiv",
+            "Dativ",
+            "Akkusativ"
+          ],
+          "id": "de_k4_s07_t05"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welcher Fall ist „der Katze“ im Satz „Das Spielzeug der Katze ist rot.“?",
+          "spoken": "Welcher Fall ist „der Katze“ im Satz „Das Spielzeug der Katze ist rot.“?",
+          "answer": "Genitiv",
+          "choices": [
+            "Nominativ",
+            "Genitiv",
+            "Dativ",
+            "Akkusativ"
+          ],
+          "id": "de_k4_s07_t06"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welcher Fall ist „der Katze“ im Satz „Ich helfe der Katze.“?",
+          "spoken": "Welcher Fall ist „der Katze“ im Satz „Ich helfe der Katze.“?",
+          "answer": "Dativ",
+          "choices": [
+            "Nominativ",
+            "Genitiv",
+            "Dativ",
+            "Akkusativ"
+          ],
+          "id": "de_k4_s07_t07"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welcher Fall ist „die Katze“ im Satz „Ich sehe die Katze.“?",
+          "spoken": "Welcher Fall ist „die Katze“ im Satz „Ich sehe die Katze.“?",
+          "answer": "Akkusativ",
+          "choices": [
+            "Nominativ",
+            "Genitiv",
+            "Dativ",
+            "Akkusativ"
+          ],
+          "id": "de_k4_s07_t08"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welcher Fall ist „das Haus“ im Satz „Das Haus ist alt.“?",
+          "spoken": "Welcher Fall ist „das Haus“ im Satz „Das Haus ist alt.“?",
+          "answer": "Nominativ",
+          "choices": [
+            "Nominativ",
+            "Genitiv",
+            "Dativ",
+            "Akkusativ"
+          ],
+          "id": "de_k4_s07_t09"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welcher Fall ist „des Hauses“?",
+          "spoken": "Welcher Fall ist „des Hauses“?",
+          "answer": "Genitiv",
+          "choices": [
+            "Nominativ",
+            "Genitiv",
+            "Dativ",
+            "Akkusativ"
+          ],
+          "id": "de_k4_s07_t10"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welcher Fall ist „dem Haus“?",
+          "spoken": "Welcher Fall ist „dem Haus“?",
+          "answer": "Dativ",
+          "choices": [
+            "Nominativ",
+            "Genitiv",
+            "Dativ",
+            "Akkusativ"
+          ],
+          "id": "de_k4_s07_t11"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welcher Fall ist „das Haus“ im Satz „Ich sehe das Haus.“?",
+          "spoken": "Welcher Fall ist „das Haus“ im Satz „Ich sehe das Haus.“?",
+          "answer": "Akkusativ",
+          "choices": [
+            "Nominativ",
+            "Genitiv",
+            "Dativ",
+            "Akkusativ"
+          ],
+          "id": "de_k4_s07_t12"
+        }
+      ]
+    },
+    {
+      "id": "de_k4_s08",
+      "title": "Perfekt und Futur",
+      "type": "drag",
+      "tasks": [
+        {
+          "type": "drag",
+          "prompt": "Ziehe die richtige Zeitform: Ich ___ gespielt.",
+          "spoken": "Ziehe die richtige Zeitform: Ich ___ gespielt.",
+          "answer": "habe",
+          "choices": [
+            "habe",
+            "bin",
+            "werde"
+          ],
+          "id": "de_k4_s08_t01"
+        },
+        {
+          "type": "drag",
+          "prompt": "Ziehe die richtige Zeitform: Ich ___ morgen spielen.",
+          "spoken": "Ziehe die richtige Zeitform: Ich ___ morgen spielen.",
+          "answer": "werde",
+          "choices": [
+            "habe",
+            "werde",
+            "bin"
+          ],
+          "id": "de_k4_s08_t02"
+        },
+        {
+          "type": "drag",
+          "prompt": "Ziehe die richtige Zeitform: Wir ___ gegessen.",
+          "spoken": "Ziehe die richtige Zeitform: Wir ___ gegessen.",
+          "answer": "haben",
+          "choices": [
+            "sind",
+            "werden",
+            "haben"
+          ],
+          "id": "de_k4_s08_t03"
+        },
+        {
+          "type": "drag",
+          "prompt": "Ziehe die richtige Zeitform: Wir ___ morgen kommen.",
+          "spoken": "Ziehe die richtige Zeitform: Wir ___ morgen kommen.",
+          "answer": "werden",
+          "choices": [
+            "werden",
+            "haben",
+            "sind"
+          ],
+          "id": "de_k4_s08_t04"
+        },
+        {
+          "type": "drag",
+          "prompt": "Ziehe die richtige Zeitform: Sie ___ gelaufen.",
+          "spoken": "Ziehe die richtige Zeitform: Sie ___ gelaufen.",
+          "answer": "ist",
+          "choices": [
+            "hat",
+            "ist",
+            "wird"
+          ],
+          "id": "de_k4_s08_t05"
+        },
+        {
+          "type": "drag",
+          "prompt": "Ziehe die richtige Zeitform: Sie ___ bald laufen.",
+          "spoken": "Ziehe die richtige Zeitform: Sie ___ bald laufen.",
+          "answer": "wird",
+          "choices": [
+            "ist",
+            "hat",
+            "wird"
+          ],
+          "id": "de_k4_s08_t06"
+        },
+        {
+          "type": "drag",
+          "prompt": "Ziehe die richtige Zeitform: Er ___ gelesen.",
+          "spoken": "Ziehe die richtige Zeitform: Er ___ gelesen.",
+          "answer": "hat",
+          "choices": [
+            "hat",
+            "ist",
+            "wird"
+          ],
+          "id": "de_k4_s08_t07"
+        },
+        {
+          "type": "drag",
+          "prompt": "Ziehe die richtige Zeitform: Er ___ bald lesen.",
+          "spoken": "Ziehe die richtige Zeitform: Er ___ bald lesen.",
+          "answer": "wird",
+          "choices": [
+            "hat",
+            "wird",
+            "ist"
+          ],
+          "id": "de_k4_s08_t08"
+        },
+        {
+          "type": "drag",
+          "prompt": "Ziehe die richtige Zeitform: Die Kinder ___ gesungen.",
+          "spoken": "Ziehe die richtige Zeitform: Die Kinder ___ gesungen.",
+          "answer": "haben",
+          "choices": [
+            "sind",
+            "werden",
+            "haben"
+          ],
+          "id": "de_k4_s08_t09"
+        },
+        {
+          "type": "drag",
+          "prompt": "Ziehe die richtige Zeitform: Die Kinder ___ morgen singen.",
+          "spoken": "Ziehe die richtige Zeitform: Die Kinder ___ morgen singen.",
+          "answer": "werden",
+          "choices": [
+            "werden",
+            "haben",
+            "sind"
+          ],
+          "id": "de_k4_s08_t10"
+        },
+        {
+          "type": "drag",
+          "prompt": "Ziehe die richtige Zeitform: Ich ___ gekommen.",
+          "spoken": "Ziehe die richtige Zeitform: Ich ___ gekommen.",
+          "answer": "bin",
+          "choices": [
+            "habe",
+            "bin",
+            "werde"
+          ],
+          "id": "de_k4_s08_t11"
+        },
+        {
+          "type": "drag",
+          "prompt": "Ziehe die richtige Zeitform: Ich ___ morgen kommen.",
+          "spoken": "Ziehe die richtige Zeitform: Ich ___ morgen kommen.",
+          "answer": "werde",
+          "choices": [
+            "bin",
+            "habe",
+            "werde"
+          ],
+          "id": "de_k4_s08_t12"
+        }
+      ]
+    },
+    {
+      "id": "de_k4_s09",
+      "title": "Kommas und Bindewörter",
+      "type": "choice",
+      "tasks": [
+        {
+          "type": "choice",
+          "prompt": "Wo fehlt ein Komma? „Ich kaufe Äpfel Birnen und Tomaten.“",
+          "spoken": "Wo fehlt ein Komma? „Ich kaufe Äpfel Birnen und Tomaten.“",
+          "answer": "nach Äpfel",
+          "choices": [
+            "nach Äpfel",
+            "nach Birnen",
+            "kein Komma"
+          ],
+          "id": "de_k4_s09_t01"
+        },
+        {
+          "type": "choice",
+          "prompt": "Wo fehlt ein Komma? „Mia lacht weil sie glücklich ist.“",
+          "spoken": "Wo fehlt ein Komma? „Mia lacht weil sie glücklich ist.“",
+          "answer": "vor weil",
+          "choices": [
+            "nach Mia",
+            "vor weil",
+            "kein Komma"
+          ],
+          "id": "de_k4_s09_t02"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Bindewort passt? „Ich bleibe zu Hause, ___ es regnet.“",
+          "spoken": "Welches Bindewort passt? „Ich bleibe zu Hause, ___ es regnet.“",
+          "answer": "weil",
+          "choices": [
+            "aber",
+            "oder",
+            "weil"
+          ],
+          "id": "de_k4_s09_t03"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Bindewort passt? „Ich mag Tee, ___ ich mag keinen Kaffee.“",
+          "spoken": "Welches Bindewort passt? „Ich mag Tee, ___ ich mag keinen Kaffee.“",
+          "answer": "aber",
+          "choices": [
+            "aber",
+            "weil",
+            "dass"
+          ],
+          "id": "de_k4_s09_t04"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Bindewort passt? „Wir lernen, ___ wir die Prüfung schaffen.“",
+          "spoken": "Welches Bindewort passt? „Wir lernen, ___ wir die Prüfung schaffen.“",
+          "answer": "damit",
+          "choices": [
+            "oder",
+            "damit",
+            "aber"
+          ],
+          "id": "de_k4_s09_t05"
+        },
+        {
+          "type": "choice",
+          "prompt": "Wo fehlt ein Komma? „Tom ruft aber Mia winkt.“",
+          "spoken": "Wo fehlt ein Komma? „Tom ruft aber Mia winkt.“",
+          "answer": "vor aber",
+          "choices": [
+            "nach Tom",
+            "vor aber",
+            "kein Komma"
+          ],
+          "id": "de_k4_s09_t06"
+        },
+        {
+          "type": "choice",
+          "prompt": "Wo fehlt ein Komma? „Obwohl es regnet gehen wir spazieren.“",
+          "spoken": "Wo fehlt ein Komma? „Obwohl es regnet gehen wir spazieren.“",
+          "answer": "nach regnet",
+          "choices": [
+            "nach regnet",
+            "nach Obwohl",
+            "kein Komma"
+          ],
+          "id": "de_k4_s09_t07"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Bindewort passt? „Entweder wir gehen, ___ wir bleiben.“",
+          "spoken": "Welches Bindewort passt? „Entweder wir gehen, ___ wir bleiben.“",
+          "answer": "oder",
+          "choices": [
+            "weil",
+            "oder",
+            "dass"
+          ],
+          "id": "de_k4_s09_t08"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Bindewort passt? „Ich weiß, ___ du recht hast.“",
+          "spoken": "Welches Bindewort passt? „Ich weiß, ___ du recht hast.“",
+          "answer": "dass",
+          "choices": [
+            "aber",
+            "oder",
+            "dass"
+          ],
+          "id": "de_k4_s09_t09"
+        },
+        {
+          "type": "choice",
+          "prompt": "Wo fehlt ein Komma? „Sie liest ein Buch aber er hört Musik.“",
+          "spoken": "Wo fehlt ein Komma? „Sie liest ein Buch aber er hört Musik.“",
+          "answer": "vor aber",
+          "choices": [
+            "vor aber",
+            "nach Buch",
+            "kein Komma"
+          ],
+          "id": "de_k4_s09_t10"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Bindewort passt? „Wir beeilen uns, ___ wir pünktlich sind.“",
+          "spoken": "Welches Bindewort passt? „Wir beeilen uns, ___ wir pünktlich sind.“",
+          "answer": "damit",
+          "choices": [
+            "aber",
+            "damit",
+            "oder"
+          ],
+          "id": "de_k4_s09_t11"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Bindewort passt? „Ich möchte Wasser, ___ keinen Saft.“",
+          "spoken": "Welches Bindewort passt? „Ich möchte Wasser, ___ keinen Saft.“",
+          "answer": "aber",
+          "choices": [
+            "weil",
+            "dass",
+            "aber"
+          ],
+          "id": "de_k4_s09_t12"
+        }
+      ]
+    },
+    {
+      "id": "de_k4_s10",
+      "title": "Treffende Wörter",
+      "type": "choice",
+      "tasks": [
+        {
+          "type": "choice",
+          "prompt": "Welches Wort passt? „Sie ___ leise, damit niemand wacht.“",
+          "spoken": "Welches Wort passt? „Sie ___ leise, damit niemand wacht.“",
+          "answer": "flüstert",
+          "choices": [
+            "flüstert",
+            "brüllt",
+            "singt"
+          ],
+          "id": "de_k4_s10_t01"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Wort passt? „Er ___ schnell nach Hause.“",
+          "spoken": "Welches Wort passt? „Er ___ schnell nach Hause.“",
+          "answer": "rennt",
+          "choices": [
+            "schleicht",
+            "rennt",
+            "wartet"
+          ],
+          "id": "de_k4_s10_t02"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Wort passt? „Die Kinder ___ durch den Schnee.“",
+          "spoken": "Welches Wort passt? „Die Kinder ___ durch den Schnee.“",
+          "answer": "stapfen",
+          "choices": [
+            "fliegen",
+            "schwimmen",
+            "stapfen"
+          ],
+          "id": "de_k4_s10_t03"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Wort passt? „Mia ___ ihr Buch.“",
+          "spoken": "Welches Wort passt? „Mia ___ ihr Buch.“",
+          "answer": "liest",
+          "choices": [
+            "liest",
+            "isst",
+            "wirft"
+          ],
+          "id": "de_k4_s10_t04"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Wort passt? „Der Lehrer ___ die Aufgabe.“",
+          "spoken": "Welches Wort passt? „Der Lehrer ___ die Aufgabe.“",
+          "answer": "erklärt",
+          "choices": [
+            "verschluckt",
+            "erklärt",
+            "wirft"
+          ],
+          "id": "de_k4_s10_t05"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Wort passt? „Die Katze ___ auf das Sofa.“",
+          "spoken": "Welches Wort passt? „Die Katze ___ auf das Sofa.“",
+          "answer": "springt",
+          "choices": [
+            "schwimmt",
+            "fliegt",
+            "springt"
+          ],
+          "id": "de_k4_s10_t06"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Wort passt? „Ben ___ leise durch das Zimmer.“",
+          "spoken": "Welches Wort passt? „Ben ___ leise durch das Zimmer.“",
+          "answer": "schleicht",
+          "choices": [
+            "schleicht",
+            "rennt",
+            "singt"
+          ],
+          "id": "de_k4_s10_t07"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Wort passt? „Wir ___ das Lied.“",
+          "spoken": "Welches Wort passt? „Wir ___ das Lied.“",
+          "answer": "singen",
+          "choices": [
+            "malen",
+            "singen",
+            "kochen"
+          ],
+          "id": "de_k4_s10_t08"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Wort passt? „Sie ___ eine Frage.“",
+          "spoken": "Welches Wort passt? „Sie ___ eine Frage.“",
+          "answer": "stellt",
+          "choices": [
+            "isst",
+            "wirft",
+            "stellt"
+          ],
+          "id": "de_k4_s10_t09"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Wort passt? „Der Hund ___ den Ball.“",
+          "spoken": "Welches Wort passt? „Der Hund ___ den Ball.“",
+          "answer": "holt",
+          "choices": [
+            "holt",
+            "fliegt",
+            "singt"
+          ],
+          "id": "de_k4_s10_t10"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Wort passt? „Er ___ die Tür leise.“",
+          "spoken": "Welches Wort passt? „Er ___ die Tür leise.“",
+          "answer": "öffnet",
+          "choices": [
+            "isst",
+            "öffnet",
+            "schläft"
+          ],
+          "id": "de_k4_s10_t11"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Wort passt? „Die Sonne ___ am Himmel.“",
+          "spoken": "Welches Wort passt? „Die Sonne ___ am Himmel.“",
+          "answer": "strahlt",
+          "choices": [
+            "schwimmt",
+            "läuft",
+            "strahlt"
+          ],
+          "id": "de_k4_s10_t12"
+        }
+      ]
+    },
+    {
+      "id": "de_k4_s11",
+      "title": "Längere Texte lesen",
+      "type": "choice",
+      "tasks": [
+        {
+          "type": "choice",
+          "prompt": "Wie kommt Lea zu ihren Großeltern?",
+          "spoken": "Wie kommt Lea zu ihren Großeltern?",
+          "answer": "mit dem Fahrrad",
+          "choices": [
+            "mit dem Fahrrad",
+            "mit dem Bus",
+            "zu Fuß"
+          ],
+          "passage": "Am Samstag besucht Lea ihre Großeltern. Sie fährt mit dem Fahrrad los. Unterwegs sieht sie einen kleinen Hund. Der Hund läuft neben ihr her. Bei den Großeltern angekommen, bekommt der Hund Wasser und ein Stück Brot.",
+          "id": "de_k4_s11_t01"
+        },
+        {
+          "type": "choice",
+          "prompt": "Was beobachten die Kinder?",
+          "spoken": "Was beobachten die Kinder?",
+          "answer": "ein Experiment",
+          "choices": [
+            "ein Fußballspiel",
+            "ein Experiment",
+            "einen Film"
+          ],
+          "passage": "Im Klassenraum herrscht Aufregung. Die Kinder haben ein Experiment aufgebaut. Wasser, Öl und Farbe stehen auf dem Tisch. Frau Berger erklärt die Schritte. Alle beobachten gespannt, wie sich die Flüssigkeiten vermischen.",
+          "id": "de_k4_s11_t02"
+        },
+        {
+          "type": "choice",
+          "prompt": "Was macht der Baum im Sommer?",
+          "spoken": "Was macht der Baum im Sommer?",
+          "answer": "Er spendet Schatten.",
+          "choices": [
+            "Er verliert alle Blätter.",
+            "Er blüht rot.",
+            "Er spendet Schatten."
+          ],
+          "passage": "Der Baum vor der Schule ist alt. Seine Äste reichen bis zum Fenster. Im Sommer spendet er Schatten. Viele Kinder sitzen gern darunter. Im Herbst fallen die Blätter und bedecken den Boden.",
+          "id": "de_k4_s11_t03"
+        },
+        {
+          "type": "choice",
+          "prompt": "Was nimmt Jonas mit?",
+          "spoken": "Was nimmt Jonas mit?",
+          "answer": "Wasser, Brot und eine Karte",
+          "choices": [
+            "Wasser, Brot und eine Karte",
+            "einen Ball und ein Buch",
+            "eine Decke und einen Hund"
+          ],
+          "passage": "Jonas packt seinen Rucksack. Er nimmt eine Flasche Wasser, ein Brot und eine Karte mit. Dann geht er zur Wanderung. Der Weg führt steil den Berg hinauf. Oben angekommen, genießt er die Aussicht.",
+          "id": "de_k4_s11_t04"
+        },
+        {
+          "type": "choice",
+          "prompt": "Wer liest aus einem Buch vor?",
+          "spoken": "Wer liest aus einem Buch vor?",
+          "answer": "eine Autorin",
+          "choices": [
+            "ein Lehrer",
+            "eine Autorin",
+            "ein Kind"
+          ],
+          "passage": "Die Bibliothek öffnet um neun Uhr. Viele Kinder warten vor der Tür. Heute gibt es eine Lesestunde. Eine Autorin liest aus ihrem neuen Buch vor. Danach dürfen die Kinder Fragen stellen.",
+          "id": "de_k4_s11_t05"
+        },
+        {
+          "type": "choice",
+          "prompt": "Wohin gehen die Kinder?",
+          "spoken": "Wohin gehen die Kinder?",
+          "answer": "ins Haus",
+          "choices": [
+            "in den Garten",
+            "auf die Straße",
+            "ins Haus"
+          ],
+          "passage": "Ein Gewitter zieht auf. Dunkle Wolken stehen am Himmel. Es donnert und blitzt. Die Kinder gehen ins Haus. Dort warten sie, bis der Regen aufhört.",
+          "id": "de_k4_s11_t06"
+        },
+        {
+          "type": "choice",
+          "prompt": "Wo versteckt sich der Fuchs?",
+          "spoken": "Wo versteckt sich der Fuchs?",
+          "answer": "hinter einem Baum",
+          "choices": [
+            "hinter einem Baum",
+            "im Wasser",
+            "auf dem Dach"
+          ],
+          "passage": "Der kleine Fuchs sucht Futter. Er schnuppert am Boden. Plötzlich hört er ein Geräusch. Er versteckt sich hinter einem Baum. Dann läuft er schnell in seinen Bau.",
+          "id": "de_k4_s11_t07"
+        },
+        {
+          "type": "choice",
+          "prompt": "Was backen Mila und ihre Mutter?",
+          "spoken": "Was backen Mila und ihre Mutter?",
+          "answer": "einen Kuchen",
+          "choices": [
+            "Brot",
+            "einen Kuchen",
+            "Kekse"
+          ],
+          "passage": "Mila backt mit ihrer Mutter einen Kuchen. Sie mischt Mehl, Eier und Zucker. Der Teig kommt in den Ofen. Nach einer Stunde duftet die Küche. Alle freuen sich auf ein Stück Kuchen.",
+          "id": "de_k4_s11_t08"
+        },
+        {
+          "type": "choice",
+          "prompt": "Was gibt es auf dem Schulhof?",
+          "spoken": "Was gibt es auf dem Schulhof?",
+          "answer": "ein Klettergerüst",
+          "choices": [
+            "ein Schwimmbad",
+            "ein Kino",
+            "ein Klettergerüst"
+          ],
+          "passage": "Der Schulhof ist groß und grün. Auf der einen Seite steht ein Klettergerüst. Auf der anderen Seite gibt es eine Wiese. In der Pause spielen die Kinder Fußball und Fangen.",
+          "id": "de_k4_s11_t09"
+        },
+        {
+          "type": "choice",
+          "prompt": "Was baut das Kind?",
+          "spoken": "Was baut das Kind?",
+          "answer": "eine Sandburg",
+          "choices": [
+            "eine Sandburg",
+            "ein Haus aus Holz",
+            "ein Boot"
+          ],
+          "passage": "Am Meer weht ein starker Wind. Die Wellen rollen an den Strand. Ein Kind baut eine Sandburg. Ein Vogel fliegt über das Wasser. Am Abend wird es ruhiger.",
+          "id": "de_k4_s11_t10"
+        },
+        {
+          "type": "choice",
+          "prompt": "Warum kommt die Feuerwehr?",
+          "spoken": "Warum kommt die Feuerwehr?",
+          "answer": "Ein Rauchmelder hat ausgelöst.",
+          "choices": [
+            "Ein Kind hat Geburtstag.",
+            "Ein Rauchmelder hat ausgelöst.",
+            "Es regnet."
+          ],
+          "passage": "Die Feuerwehr kommt mit Blaulicht. Ein Rauchmelder hat ausgelöst. Zum Glück ist kein Feuer zu sehen. Die Feuerwehr prüft die Küche. Danach dürfen alle wieder hinein.",
+          "id": "de_k4_s11_t11"
+        },
+        {
+          "type": "choice",
+          "prompt": "Warum warten die Menschen?",
+          "spoken": "Warum warten die Menschen?",
+          "answer": "Der Zug hat Verspätung.",
+          "choices": [
+            "Der Zug ist weg.",
+            "Sie wollen essen.",
+            "Der Zug hat Verspätung."
+          ],
+          "passage": "Am Bahnhof warten viele Menschen. Der Zug hat Verspätung. Eine Durchsage erklärt den Grund. Endlich fährt der Zug ein. Die Menschen steigen ein und suchen ihre Plätze.",
+          "id": "de_k4_s11_t12"
+        }
+      ]
+    },
+    {
+      "id": "de_k4_s12",
+      "title": "Erklär es Fill",
+      "type": "mixed",
+      "tasks": [
+        {
+          "type": "teach_fill",
+          "prompt": "Warum schreibt man „Haus“ groß?",
+          "spoken": "Warum schreibt man „Haus“ groß?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Weil Nomen großgeschrieben werden.",
+            "Weil es ein Verb ist."
+          ],
+          "answer": "Weil Nomen großgeschrieben werden.",
+          "id": "de_k4_s12_t01"
+        },
+        {
+          "type": "teach_fill",
+          "prompt": "Warum heißt es „der Hund“?",
+          "spoken": "Warum heißt es „der Hund“?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Weil Hund männlich ist.",
+            "Weil Hund weiblich ist."
+          ],
+          "answer": "Weil Hund männlich ist.",
+          "id": "de_k4_s12_t02"
+        },
+        {
+          "type": "teach_fill",
+          "prompt": "Warum heißt es „die Blume“?",
+          "spoken": "Warum heißt es „die Blume“?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Weil Blume weiblich ist.",
+            "Weil Blume sächlich ist."
+          ],
+          "answer": "Weil Blume weiblich ist.",
+          "id": "de_k4_s12_t03"
+        },
+        {
+          "type": "teach_fill",
+          "prompt": "Warum heißt es „das Haus“?",
+          "spoken": "Warum heißt es „das Haus“?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Weil Haus sächlich ist.",
+            "Weil Haus männlich ist."
+          ],
+          "answer": "Weil Haus sächlich ist.",
+          "id": "de_k4_s12_t04"
+        },
+        {
+          "type": "teach_fill",
+          "prompt": "Warum schreibt man „gehen“ klein?",
+          "spoken": "Warum schreibt man „gehen“ klein?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Weil es ein Verb ist.",
+            "Weil es ein Nomen ist."
+          ],
+          "answer": "Weil es ein Verb ist.",
+          "id": "de_k4_s12_t05"
+        },
+        {
+          "type": "teach_fill",
+          "prompt": "Warum setzt man vor „weil“ ein Komma?",
+          "spoken": "Warum setzt man vor „weil“ ein Komma?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Weil ein Nebensatz folgt.",
+            "Weil ein Nomen folgt."
+          ],
+          "answer": "Weil ein Nebensatz folgt.",
+          "id": "de_k4_s12_t06"
+        },
+        {
+          "type": "teach_fill",
+          "prompt": "Warum heißt es „den Ball“?",
+          "spoken": "Warum heißt es „den Ball“?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Weil Ball im Akkusativ steht.",
+            "Weil Ball im Dativ steht."
+          ],
+          "answer": "Weil Ball im Akkusativ steht.",
+          "id": "de_k4_s12_t07"
+        },
+        {
+          "type": "teach_fill",
+          "prompt": "Warum heißt es „dem Kind“?",
+          "spoken": "Warum heißt es „dem Kind“?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Weil Kind im Dativ steht.",
+            "Weil Kind im Akkusativ steht."
+          ],
+          "answer": "Weil Kind im Dativ steht.",
+          "id": "de_k4_s12_t08"
+        },
+        {
+          "type": "teach_fill",
+          "prompt": "Warum heißt es „des Hauses“?",
+          "spoken": "Warum heißt es „des Hauses“?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Weil Haus im Genitiv steht.",
+            "Weil Haus im Dativ steht."
+          ],
+          "answer": "Weil Haus im Genitiv steht.",
+          "id": "de_k4_s12_t09"
+        },
+        {
+          "type": "teach_fill",
+          "prompt": "Warum schreibt man „laufen“ klein?",
+          "spoken": "Warum schreibt man „laufen“ klein?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Weil es ein Verb ist.",
+            "Weil es ein Nomen ist."
+          ],
+          "answer": "Weil es ein Verb ist.",
+          "id": "de_k4_s12_t10"
+        },
+        {
+          "type": "teach_fill",
+          "prompt": "Warum heißt es „die Kinder“?",
+          "spoken": "Warum heißt es „die Kinder“?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Weil es die Mehrzahl ist.",
+            "Weil es die Einzahl ist."
+          ],
+          "answer": "Weil es die Mehrzahl ist.",
+          "id": "de_k4_s12_t11"
+        },
+        {
+          "type": "teach_fill",
+          "prompt": "Warum setzt man vor „aber“ ein Komma?",
+          "spoken": "Warum setzt man vor „aber“ ein Komma?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Weil zwei Sätze verbunden werden.",
+            "Weil ein Nomen folgt."
+          ],
+          "answer": "Weil zwei Sätze verbunden werden.",
+          "id": "de_k4_s12_t12"
+        }
+      ]
+    },
+    {
+      "id": "de_k4_s13",
+      "title": "Fälle im Satz",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "de_k4_s13_t01",
+          "type": "spot_error",
+          "prompt": "Finde den Fehler: Ich helfe den Hund.",
+          "spoken": "Finde den Fehler.",
+          "language": "de",
+          "choice_language": "de",
+          "tokens": [
+            "Ich",
+            "helfe",
+            "den",
+            "Hund",
+            "."
+          ],
+          "wrong_index": 2,
+          "fix_choices": [
+            "den",
+            "dem"
+          ],
+          "answer": "2:dem"
+        },
+        {
+          "id": "de_k4_s13_t02",
+          "type": "spot_error",
+          "prompt": "Finde den Fehler: Wir spielen mit den Ball.",
+          "spoken": "Finde den Fehler.",
+          "language": "de",
+          "choice_language": "de",
+          "tokens": [
+            "Wir",
+            "spielen",
+            "mit",
+            "den",
+            "Ball",
+            "."
+          ],
+          "wrong_index": 3,
+          "fix_choices": [
+            "den",
+            "dem"
+          ],
+          "answer": "3:dem"
+        },
+        {
+          "id": "de_k4_s13_t03",
+          "type": "spot_error",
+          "prompt": "Finde den Fehler: Ich wohne bei den Opa.",
+          "spoken": "Finde den Fehler.",
+          "language": "de",
+          "choice_language": "de",
+          "tokens": [
+            "Ich",
+            "wohne",
+            "bei",
+            "den",
+            "Opa",
+            "."
+          ],
+          "wrong_index": 3,
+          "fix_choices": [
+            "den",
+            "dem"
+          ],
+          "answer": "3:dem"
+        },
+        {
+          "id": "de_k4_s13_t04",
+          "type": "spot_error",
+          "prompt": "Finde den Fehler: Das Buch liegt auf den Tisch.",
+          "spoken": "Finde den Fehler.",
+          "language": "de",
+          "choice_language": "de",
+          "tokens": [
+            "Das",
+            "Buch",
+            "liegt",
+            "auf",
+            "den",
+            "Tisch",
+            "."
+          ],
+          "wrong_index": 4,
+          "fix_choices": [
+            "den",
+            "dem"
+          ],
+          "answer": "4:dem"
+        },
+        {
+          "id": "de_k4_s13_t05",
+          "type": "spot_error",
+          "prompt": "Finde den Fehler: Er steht vor den Baum.",
+          "spoken": "Finde den Fehler.",
+          "language": "de",
+          "choice_language": "de",
+          "tokens": [
+            "Er",
+            "steht",
+            "vor",
+            "den",
+            "Baum",
+            "."
+          ],
+          "wrong_index": 3,
+          "fix_choices": [
+            "den",
+            "dem"
+          ],
+          "answer": "3:dem"
+        },
+        {
+          "id": "de_k4_s13_t06",
+          "type": "spot_error",
+          "prompt": "Finde den Fehler: Ich fahre mit den Bus.",
+          "spoken": "Finde den Fehler.",
+          "language": "de",
+          "choice_language": "de",
+          "tokens": [
+            "Ich",
+            "fahre",
+            "mit",
+            "den",
+            "Bus",
+            "."
+          ],
+          "wrong_index": 3,
+          "fix_choices": [
+            "den",
+            "dem"
+          ],
+          "answer": "3:dem"
+        },
+        {
+          "id": "de_k4_s13_t07",
+          "type": "spot_error",
+          "prompt": "Finde den Fehler: Ich gehe zu den Arzt.",
+          "spoken": "Finde den Fehler.",
+          "language": "de",
+          "choice_language": "de",
+          "tokens": [
+            "Ich",
+            "gehe",
+            "zu",
+            "den",
+            "Arzt",
+            "."
+          ],
+          "wrong_index": 3,
+          "fix_choices": [
+            "den",
+            "dem"
+          ],
+          "answer": "3:dem"
+        },
+        {
+          "id": "de_k4_s13_t08",
+          "type": "spot_error",
+          "prompt": "Finde den Fehler: Ich danke den Lehrer.",
+          "spoken": "Finde den Fehler.",
+          "language": "de",
+          "choice_language": "de",
+          "tokens": [
+            "Ich",
+            "danke",
+            "den",
+            "Lehrer",
+            "."
+          ],
+          "wrong_index": 2,
+          "fix_choices": [
+            "den",
+            "dem"
+          ],
+          "answer": "2:dem"
+        },
+        {
+          "id": "de_k4_s13_t09",
+          "type": "spot_error",
+          "prompt": "Finde den Fehler: Sie wartet bei den Vater.",
+          "spoken": "Finde den Fehler.",
+          "language": "de",
+          "choice_language": "de",
+          "tokens": [
+            "Sie",
+            "wartet",
+            "bei",
+            "den",
+            "Vater",
+            "."
+          ],
+          "wrong_index": 3,
+          "fix_choices": [
+            "den",
+            "dem"
+          ],
+          "answer": "3:dem"
+        },
+        {
+          "id": "de_k4_s13_t10",
+          "type": "spot_error",
+          "prompt": "Finde den Fehler: Wir laufen zu den Park.",
+          "spoken": "Finde den Fehler.",
+          "language": "de",
+          "choice_language": "de",
+          "tokens": [
+            "Wir",
+            "laufen",
+            "zu",
+            "den",
+            "Park",
+            "."
+          ],
+          "wrong_index": 3,
+          "fix_choices": [
+            "den",
+            "dem"
+          ],
+          "answer": "3:dem"
+        },
+        {
+          "id": "de_k4_s13_t11",
+          "type": "spot_error",
+          "prompt": "Finde den Fehler: Ich sitze auf den Stuhl.",
+          "spoken": "Finde den Fehler.",
+          "language": "de",
+          "choice_language": "de",
+          "tokens": [
+            "Ich",
+            "sitze",
+            "auf",
+            "den",
+            "Stuhl",
+            "."
+          ],
+          "wrong_index": 3,
+          "fix_choices": [
+            "den",
+            "dem"
+          ],
+          "answer": "3:dem"
+        },
+        {
+          "id": "de_k4_s13_t12",
+          "type": "spot_error",
+          "prompt": "Finde den Fehler: Er kommt aus den Garten.",
+          "spoken": "Finde den Fehler.",
+          "language": "de",
+          "choice_language": "de",
+          "tokens": [
+            "Er",
+            "kommt",
+            "aus",
+            "den",
+            "Garten",
+            "."
+          ],
+          "wrong_index": 3,
+          "fix_choices": [
+            "den",
+            "dem"
+          ],
+          "answer": "3:dem"
+        }
+      ]
+    }
+  ]
+}

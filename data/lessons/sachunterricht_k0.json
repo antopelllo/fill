@@ -1,0 +1,979 @@
+{
+  "subject": "fill_sachunterricht",
+  "language": "de",
+  "grade": 0,
+  "sections": [
+    {
+      "id": "su_k0_s01",
+      "title": "Sinne & Beobachten",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "su_k0_s01_t01",
+          "type": "choice",
+          "prompt": "Finde das Bild: Auge.",
+          "spoken": "Finde Auge.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Auge",
+          "choices": [
+            {
+              "value": "Hand",
+              "label": "Hand",
+              "image": "res://assets/ui/pictures/koerper/hand.png"
+            },
+            {
+              "value": "Auge",
+              "label": "Auge",
+              "image": "res://assets/ui/pictures/koerper/auge.png"
+            },
+            {
+              "value": "Kopf",
+              "label": "Kopf",
+              "image": "res://assets/ui/pictures/koerper/kopf.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k0_s01_t02",
+          "type": "choice",
+          "prompt": "Finde das Bild: Ohr.",
+          "spoken": "Finde Ohr.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Ohr",
+          "choices": [
+            {
+              "value": "Hand",
+              "label": "Hand",
+              "image": "res://assets/ui/pictures/koerper/hand.png"
+            },
+            {
+              "value": "Kopf",
+              "label": "Kopf",
+              "image": "res://assets/ui/pictures/koerper/kopf.png"
+            },
+            {
+              "value": "Ohr",
+              "label": "Ohr",
+              "image": "res://assets/ui/pictures/koerper/ohr.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k0_s01_t03",
+          "type": "choice",
+          "prompt": "Finde das Bild: Nase.",
+          "spoken": "Finde Nase.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Nase",
+          "choices": [
+            {
+              "value": "Nase",
+              "label": "Nase",
+              "image": "res://assets/ui/pictures/koerper/nase.png"
+            },
+            {
+              "value": "Hand",
+              "label": "Hand",
+              "image": "res://assets/ui/pictures/koerper/hand.png"
+            },
+            {
+              "value": "Kopf",
+              "label": "Kopf",
+              "image": "res://assets/ui/pictures/koerper/kopf.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k0_s01_t04",
+          "type": "choice",
+          "prompt": "Finde das Bild: Mund.",
+          "spoken": "Finde Mund.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Mund",
+          "choices": [
+            {
+              "value": "Hand",
+              "label": "Hand",
+              "image": "res://assets/ui/pictures/koerper/hand.png"
+            },
+            {
+              "value": "Mund",
+              "label": "Mund",
+              "image": "res://assets/ui/pictures/koerper/mund.png"
+            },
+            {
+              "value": "Kopf",
+              "label": "Kopf",
+              "image": "res://assets/ui/pictures/koerper/kopf.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k0_s01_t05",
+          "type": "learn_quiz",
+          "prompt": "Was stimmt über Sinne & Beobachten?",
+          "spoken": "Was stimmt über Sinne & Beobachten?",
+          "info_title": "Forscherwissen",
+          "info": "Mit den Augen kann man sehen. Mit den Ohren kann man hören. Mit der Nase kann man riechen. Mit der Zunge kann man schmecken.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Mit den Augen kann man sehen.",
+            "Mit den Ohren kann man Farben sehen.",
+            "Mit den Augen kann man Geräusche hören."
+          ],
+          "answer": "Mit den Augen kann man sehen.",
+          "info_items": [
+            "Mit den Augen kann man sehen.",
+            "Mit den Ohren kann man hören.",
+            "Mit der Nase kann man riechen.",
+            "Mit der Zunge kann man schmecken."
+          ]
+        },
+        {
+          "id": "su_k0_s01_t06",
+          "type": "learn_quiz",
+          "prompt": "Was hast du dir gemerkt?",
+          "spoken": "Was hast du dir gemerkt?",
+          "info_title": "Forscherwissen",
+          "info": "Mit den Augen kann man sehen. Mit den Ohren kann man hören. Mit der Nase kann man riechen. Mit der Zunge kann man schmecken.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Mit den Ohren kann man hören.",
+            "Mit den Augen kann man Geräusche hören.",
+            "Mit den Füßen kann man riechen."
+          ],
+          "answer": "Mit den Ohren kann man hören.",
+          "info_items": [
+            "Mit den Augen kann man sehen.",
+            "Mit den Ohren kann man hören.",
+            "Mit der Nase kann man riechen.",
+            "Mit der Zunge kann man schmecken."
+          ]
+        },
+        {
+          "id": "su_k0_s01_t07",
+          "type": "learn_quiz",
+          "prompt": "Welche Aussage passt zu Sinne & Beobachten?",
+          "spoken": "Welche Aussage passt zu Sinne & Beobachten?",
+          "info_title": "Forscherwissen",
+          "info": "Mit den Augen kann man sehen. Mit den Ohren kann man hören. Mit der Nase kann man riechen. Mit der Zunge kann man schmecken.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Mit der Nase kann man riechen.",
+            "Mit den Füßen kann man riechen.",
+            "Mit den Ohren kann man Farben sehen."
+          ],
+          "answer": "Mit der Nase kann man riechen.",
+          "info_items": [
+            "Mit den Augen kann man sehen.",
+            "Mit den Ohren kann man hören.",
+            "Mit der Nase kann man riechen.",
+            "Mit der Zunge kann man schmecken."
+          ]
+        },
+        {
+          "id": "su_k0_s01_t08",
+          "type": "learn_quiz",
+          "prompt": "Was gehört zu Sinne & Beobachten?",
+          "spoken": "Was gehört zu Sinne & Beobachten?",
+          "info_title": "Forscherwissen",
+          "info": "Mit den Augen kann man sehen. Mit den Ohren kann man hören. Mit der Nase kann man riechen. Mit der Zunge kann man schmecken.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Mit der Zunge kann man schmecken.",
+            "Mit den Ohren kann man Farben sehen.",
+            "Mit den Augen kann man Geräusche hören."
+          ],
+          "answer": "Mit der Zunge kann man schmecken.",
+          "info_items": [
+            "Mit den Augen kann man sehen.",
+            "Mit den Ohren kann man hören.",
+            "Mit der Nase kann man riechen.",
+            "Mit der Zunge kann man schmecken."
+          ]
+        },
+        {
+          "id": "su_k0_s01_t09",
+          "type": "learn_quiz",
+          "prompt": "Welche Aussage ist richtig?",
+          "spoken": "Welche Aussage ist richtig?",
+          "info_title": "Forscherwissen",
+          "info": "Mit den Augen kann man sehen. Mit den Ohren kann man hören. Mit der Nase kann man riechen. Mit der Zunge kann man schmecken.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Mit den Augen kann man sehen.",
+            "Mit den Ohren kann man Farben sehen.",
+            "Mit den Augen kann man Geräusche hören."
+          ],
+          "answer": "Mit den Augen kann man sehen.",
+          "info_items": [
+            "Mit den Augen kann man sehen.",
+            "Mit den Ohren kann man hören.",
+            "Mit der Nase kann man riechen.",
+            "Mit der Zunge kann man schmecken."
+          ]
+        },
+        {
+          "id": "su_k0_s01_t10",
+          "type": "learn_quiz",
+          "prompt": "Was passt zu Sinne & Beobachten?",
+          "spoken": "Was passt zu Sinne & Beobachten?",
+          "info_title": "Forscherwissen",
+          "info": "Mit den Augen kann man sehen. Mit den Ohren kann man hören. Mit der Nase kann man riechen. Mit der Zunge kann man schmecken.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Mit den Ohren kann man hören.",
+            "Mit den Augen kann man Geräusche hören.",
+            "Mit den Füßen kann man riechen."
+          ],
+          "answer": "Mit den Ohren kann man hören.",
+          "info_items": [
+            "Mit den Augen kann man sehen.",
+            "Mit den Ohren kann man hören.",
+            "Mit der Nase kann man riechen.",
+            "Mit der Zunge kann man schmecken."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "su_k0_s02",
+      "title": "Wetter & Jahreszeiten",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "su_k0_s02_t01",
+          "type": "choice",
+          "prompt": "Finde das Bild: Sonne.",
+          "spoken": "Finde Sonne.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Sonne",
+          "choices": [
+            {
+              "value": "Wind",
+              "label": "Wind",
+              "image": "res://assets/ui/pictures/wetter/wind.png"
+            },
+            {
+              "value": "Sonne",
+              "label": "Sonne",
+              "image": "res://assets/ui/pictures/dinge/sonne.png"
+            },
+            {
+              "value": "Gewitter",
+              "label": "Gewitter",
+              "image": "res://assets/ui/pictures/wetter/gewitter.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k0_s02_t02",
+          "type": "choice",
+          "prompt": "Finde das Bild: Wolke.",
+          "spoken": "Finde Wolke.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Wolke",
+          "choices": [
+            {
+              "value": "Wind",
+              "label": "Wind",
+              "image": "res://assets/ui/pictures/wetter/wind.png"
+            },
+            {
+              "value": "Gewitter",
+              "label": "Gewitter",
+              "image": "res://assets/ui/pictures/wetter/gewitter.png"
+            },
+            {
+              "value": "Wolke",
+              "label": "Wolke",
+              "image": "res://assets/ui/pictures/wetter/wolke.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k0_s02_t03",
+          "type": "choice",
+          "prompt": "Finde das Bild: Regen.",
+          "spoken": "Finde Regen.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Regen",
+          "choices": [
+            {
+              "value": "Regen",
+              "label": "Regen",
+              "image": "res://assets/ui/pictures/wetter/regen.png"
+            },
+            {
+              "value": "Wind",
+              "label": "Wind",
+              "image": "res://assets/ui/pictures/wetter/wind.png"
+            },
+            {
+              "value": "Gewitter",
+              "label": "Gewitter",
+              "image": "res://assets/ui/pictures/wetter/gewitter.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k0_s02_t04",
+          "type": "choice",
+          "prompt": "Finde das Bild: Schnee.",
+          "spoken": "Finde Schnee.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Schnee",
+          "choices": [
+            {
+              "value": "Wind",
+              "label": "Wind",
+              "image": "res://assets/ui/pictures/wetter/wind.png"
+            },
+            {
+              "value": "Schnee",
+              "label": "Schnee",
+              "image": "res://assets/ui/pictures/wetter/schnee.png"
+            },
+            {
+              "value": "Gewitter",
+              "label": "Gewitter",
+              "image": "res://assets/ui/pictures/wetter/gewitter.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k0_s02_t05",
+          "type": "learn_quiz",
+          "prompt": "Was stimmt über Wetter & Jahreszeiten?",
+          "spoken": "Was stimmt über Wetter & Jahreszeiten?",
+          "info_title": "Forscherwissen",
+          "info": "Die Sonne scheint am Tag. Aus Wolken fällt Regen. Schnee fällt bei Kälte. Ein Regenbogen entsteht nach Regen.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Die Sonne scheint am Tag.",
+            "Die Sonne macht nachts hell.",
+            "Schnee fällt nur bei Hitze."
+          ],
+          "answer": "Die Sonne scheint am Tag.",
+          "info_items": [
+            "Die Sonne scheint am Tag.",
+            "Aus Wolken fällt Regen.",
+            "Schnee fällt bei Kälte.",
+            "Ein Regenbogen entsteht nach Regen."
+          ]
+        },
+        {
+          "id": "su_k0_s02_t06",
+          "type": "learn_quiz",
+          "prompt": "Was hast du dir gemerkt?",
+          "spoken": "Was hast du dir gemerkt?",
+          "info_title": "Forscherwissen",
+          "info": "Die Sonne scheint am Tag. Aus Wolken fällt Regen. Schnee fällt bei Kälte. Ein Regenbogen entsteht nach Regen.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Aus Wolken fällt Regen.",
+            "Schnee fällt nur bei Hitze.",
+            "Wolken bestehen aus Sand."
+          ],
+          "answer": "Aus Wolken fällt Regen.",
+          "info_items": [
+            "Die Sonne scheint am Tag.",
+            "Aus Wolken fällt Regen.",
+            "Schnee fällt bei Kälte.",
+            "Ein Regenbogen entsteht nach Regen."
+          ]
+        },
+        {
+          "id": "su_k0_s02_t07",
+          "type": "learn_quiz",
+          "prompt": "Welche Aussage passt zu Wetter & Jahreszeiten?",
+          "spoken": "Welche Aussage passt zu Wetter & Jahreszeiten?",
+          "info_title": "Forscherwissen",
+          "info": "Die Sonne scheint am Tag. Aus Wolken fällt Regen. Schnee fällt bei Kälte. Ein Regenbogen entsteht nach Regen.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Schnee fällt bei Kälte.",
+            "Wolken bestehen aus Sand.",
+            "Die Sonne macht nachts hell."
+          ],
+          "answer": "Schnee fällt bei Kälte.",
+          "info_items": [
+            "Die Sonne scheint am Tag.",
+            "Aus Wolken fällt Regen.",
+            "Schnee fällt bei Kälte.",
+            "Ein Regenbogen entsteht nach Regen."
+          ]
+        },
+        {
+          "id": "su_k0_s02_t08",
+          "type": "learn_quiz",
+          "prompt": "Was gehört zu Wetter & Jahreszeiten?",
+          "spoken": "Was gehört zu Wetter & Jahreszeiten?",
+          "info_title": "Forscherwissen",
+          "info": "Die Sonne scheint am Tag. Aus Wolken fällt Regen. Schnee fällt bei Kälte. Ein Regenbogen entsteht nach Regen.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Regenbogen entsteht nach Regen.",
+            "Die Sonne macht nachts hell.",
+            "Schnee fällt nur bei Hitze."
+          ],
+          "answer": "Ein Regenbogen entsteht nach Regen.",
+          "info_items": [
+            "Die Sonne scheint am Tag.",
+            "Aus Wolken fällt Regen.",
+            "Schnee fällt bei Kälte.",
+            "Ein Regenbogen entsteht nach Regen."
+          ]
+        },
+        {
+          "id": "su_k0_s02_t09",
+          "type": "learn_quiz",
+          "prompt": "Welche Aussage ist richtig?",
+          "spoken": "Welche Aussage ist richtig?",
+          "info_title": "Forscherwissen",
+          "info": "Die Sonne scheint am Tag. Aus Wolken fällt Regen. Schnee fällt bei Kälte. Ein Regenbogen entsteht nach Regen.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Die Sonne scheint am Tag.",
+            "Die Sonne macht nachts hell.",
+            "Schnee fällt nur bei Hitze."
+          ],
+          "answer": "Die Sonne scheint am Tag.",
+          "info_items": [
+            "Die Sonne scheint am Tag.",
+            "Aus Wolken fällt Regen.",
+            "Schnee fällt bei Kälte.",
+            "Ein Regenbogen entsteht nach Regen."
+          ]
+        },
+        {
+          "id": "su_k0_s02_t10",
+          "type": "learn_quiz",
+          "prompt": "Was passt zu Wetter & Jahreszeiten?",
+          "spoken": "Was passt zu Wetter & Jahreszeiten?",
+          "info_title": "Forscherwissen",
+          "info": "Die Sonne scheint am Tag. Aus Wolken fällt Regen. Schnee fällt bei Kälte. Ein Regenbogen entsteht nach Regen.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Aus Wolken fällt Regen.",
+            "Schnee fällt nur bei Hitze.",
+            "Wolken bestehen aus Sand."
+          ],
+          "answer": "Aus Wolken fällt Regen.",
+          "info_items": [
+            "Die Sonne scheint am Tag.",
+            "Aus Wolken fällt Regen.",
+            "Schnee fällt bei Kälte.",
+            "Ein Regenbogen entsteht nach Regen."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "su_k0_s03",
+      "title": "Tiere & Pflanzen",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "su_k0_s03_t01",
+          "type": "choice",
+          "prompt": "Finde das Bild: Hund.",
+          "spoken": "Finde Hund.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Hund",
+          "choices": [
+            {
+              "value": "Blume",
+              "label": "Blume",
+              "image": "res://assets/ui/pictures/dinge/blume.png"
+            },
+            {
+              "value": "Hund",
+              "label": "Hund",
+              "image": "res://assets/ui/animals/hund.png"
+            },
+            {
+              "value": "Rose",
+              "label": "Rose",
+              "image": "res://assets/ui/pictures/dinge/rose.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k0_s03_t02",
+          "type": "choice",
+          "prompt": "Finde das Bild: Katze.",
+          "spoken": "Finde Katze.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Katze",
+          "choices": [
+            {
+              "value": "Blume",
+              "label": "Blume",
+              "image": "res://assets/ui/pictures/dinge/blume.png"
+            },
+            {
+              "value": "Rose",
+              "label": "Rose",
+              "image": "res://assets/ui/pictures/dinge/rose.png"
+            },
+            {
+              "value": "Katze",
+              "label": "Katze",
+              "image": "res://assets/ui/animals/katze.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k0_s03_t03",
+          "type": "choice",
+          "prompt": "Finde das Bild: Maus.",
+          "spoken": "Finde Maus.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Maus",
+          "choices": [
+            {
+              "value": "Maus",
+              "label": "Maus",
+              "image": "res://assets/ui/animals/maus.png"
+            },
+            {
+              "value": "Blume",
+              "label": "Blume",
+              "image": "res://assets/ui/pictures/dinge/blume.png"
+            },
+            {
+              "value": "Rose",
+              "label": "Rose",
+              "image": "res://assets/ui/pictures/dinge/rose.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k0_s03_t04",
+          "type": "choice",
+          "prompt": "Finde das Bild: Baum.",
+          "spoken": "Finde Baum.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Baum",
+          "choices": [
+            {
+              "value": "Blume",
+              "label": "Blume",
+              "image": "res://assets/ui/pictures/dinge/blume.png"
+            },
+            {
+              "value": "Baum",
+              "label": "Baum",
+              "image": "res://assets/ui/pictures/dinge/baum.png"
+            },
+            {
+              "value": "Rose",
+              "label": "Rose",
+              "image": "res://assets/ui/pictures/dinge/rose.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k0_s03_t05",
+          "type": "learn_quiz",
+          "prompt": "Was stimmt über Tiere & Pflanzen?",
+          "spoken": "Was stimmt über Tiere & Pflanzen?",
+          "info_title": "Forscherwissen",
+          "info": "Tiere atmen und bewegen sich. Pflanzen wachsen aus Samen. Ein Hund bellt. Eine Rose ist eine Blume.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Tiere atmen und bewegen sich.",
+            "Pflanzen laufen durch den Wald.",
+            "Hunde fliegen wie Vögel."
+          ],
+          "answer": "Tiere atmen und bewegen sich.",
+          "info_items": [
+            "Tiere atmen und bewegen sich.",
+            "Pflanzen wachsen aus Samen.",
+            "Ein Hund bellt.",
+            "Eine Rose ist eine Blume."
+          ]
+        },
+        {
+          "id": "su_k0_s03_t06",
+          "type": "learn_quiz",
+          "prompt": "Was hast du dir gemerkt?",
+          "spoken": "Was hast du dir gemerkt?",
+          "info_title": "Forscherwissen",
+          "info": "Tiere atmen und bewegen sich. Pflanzen wachsen aus Samen. Ein Hund bellt. Eine Rose ist eine Blume.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Pflanzen wachsen aus Samen.",
+            "Hunde fliegen wie Vögel.",
+            "Katzen wiehern wie Pferde."
+          ],
+          "answer": "Pflanzen wachsen aus Samen.",
+          "info_items": [
+            "Tiere atmen und bewegen sich.",
+            "Pflanzen wachsen aus Samen.",
+            "Ein Hund bellt.",
+            "Eine Rose ist eine Blume."
+          ]
+        },
+        {
+          "id": "su_k0_s03_t07",
+          "type": "learn_quiz",
+          "prompt": "Welche Aussage passt zu Tiere & Pflanzen?",
+          "spoken": "Welche Aussage passt zu Tiere & Pflanzen?",
+          "info_title": "Forscherwissen",
+          "info": "Tiere atmen und bewegen sich. Pflanzen wachsen aus Samen. Ein Hund bellt. Eine Rose ist eine Blume.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Hund bellt.",
+            "Katzen wiehern wie Pferde.",
+            "Pflanzen laufen durch den Wald."
+          ],
+          "answer": "Ein Hund bellt.",
+          "info_items": [
+            "Tiere atmen und bewegen sich.",
+            "Pflanzen wachsen aus Samen.",
+            "Ein Hund bellt.",
+            "Eine Rose ist eine Blume."
+          ]
+        },
+        {
+          "id": "su_k0_s03_t08",
+          "type": "learn_quiz",
+          "prompt": "Was gehört zu Tiere & Pflanzen?",
+          "spoken": "Was gehört zu Tiere & Pflanzen?",
+          "info_title": "Forscherwissen",
+          "info": "Tiere atmen und bewegen sich. Pflanzen wachsen aus Samen. Ein Hund bellt. Eine Rose ist eine Blume.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Eine Rose ist eine Blume.",
+            "Pflanzen laufen durch den Wald.",
+            "Hunde fliegen wie Vögel."
+          ],
+          "answer": "Eine Rose ist eine Blume.",
+          "info_items": [
+            "Tiere atmen und bewegen sich.",
+            "Pflanzen wachsen aus Samen.",
+            "Ein Hund bellt.",
+            "Eine Rose ist eine Blume."
+          ]
+        },
+        {
+          "id": "su_k0_s03_t09",
+          "type": "learn_quiz",
+          "prompt": "Welche Aussage ist richtig?",
+          "spoken": "Welche Aussage ist richtig?",
+          "info_title": "Forscherwissen",
+          "info": "Tiere atmen und bewegen sich. Pflanzen wachsen aus Samen. Ein Hund bellt. Eine Rose ist eine Blume.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Tiere atmen und bewegen sich.",
+            "Pflanzen laufen durch den Wald.",
+            "Hunde fliegen wie Vögel."
+          ],
+          "answer": "Tiere atmen und bewegen sich.",
+          "info_items": [
+            "Tiere atmen und bewegen sich.",
+            "Pflanzen wachsen aus Samen.",
+            "Ein Hund bellt.",
+            "Eine Rose ist eine Blume."
+          ]
+        },
+        {
+          "id": "su_k0_s03_t10",
+          "type": "learn_quiz",
+          "prompt": "Was passt zu Tiere & Pflanzen?",
+          "spoken": "Was passt zu Tiere & Pflanzen?",
+          "info_title": "Forscherwissen",
+          "info": "Tiere atmen und bewegen sich. Pflanzen wachsen aus Samen. Ein Hund bellt. Eine Rose ist eine Blume.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Pflanzen wachsen aus Samen.",
+            "Hunde fliegen wie Vögel.",
+            "Katzen wiehern wie Pferde."
+          ],
+          "answer": "Pflanzen wachsen aus Samen.",
+          "info_items": [
+            "Tiere atmen und bewegen sich.",
+            "Pflanzen wachsen aus Samen.",
+            "Ein Hund bellt.",
+            "Eine Rose ist eine Blume."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "su_k0_s04",
+      "title": "Körper & Gesundheit",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "su_k0_s04_t01",
+          "type": "choice",
+          "prompt": "Finde das Bild: Kopf.",
+          "spoken": "Finde Kopf.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Kopf",
+          "choices": [
+            {
+              "value": "Ohr",
+              "label": "Ohr",
+              "image": "res://assets/ui/pictures/koerper/ohr.png"
+            },
+            {
+              "value": "Kopf",
+              "label": "Kopf",
+              "image": "res://assets/ui/pictures/koerper/kopf.png"
+            },
+            {
+              "value": "Nase",
+              "label": "Nase",
+              "image": "res://assets/ui/pictures/koerper/nase.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k0_s04_t02",
+          "type": "choice",
+          "prompt": "Finde das Bild: Hand.",
+          "spoken": "Finde Hand.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Hand",
+          "choices": [
+            {
+              "value": "Ohr",
+              "label": "Ohr",
+              "image": "res://assets/ui/pictures/koerper/ohr.png"
+            },
+            {
+              "value": "Nase",
+              "label": "Nase",
+              "image": "res://assets/ui/pictures/koerper/nase.png"
+            },
+            {
+              "value": "Hand",
+              "label": "Hand",
+              "image": "res://assets/ui/pictures/koerper/hand.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k0_s04_t03",
+          "type": "choice",
+          "prompt": "Finde das Bild: Fuß.",
+          "spoken": "Finde Fuß.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Fuß",
+          "choices": [
+            {
+              "value": "Fuß",
+              "label": "Fuß",
+              "image": "res://assets/ui/pictures/koerper/fuss.png"
+            },
+            {
+              "value": "Ohr",
+              "label": "Ohr",
+              "image": "res://assets/ui/pictures/koerper/ohr.png"
+            },
+            {
+              "value": "Nase",
+              "label": "Nase",
+              "image": "res://assets/ui/pictures/koerper/nase.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k0_s04_t04",
+          "type": "choice",
+          "prompt": "Finde das Bild: Auge.",
+          "spoken": "Finde Auge.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Auge",
+          "choices": [
+            {
+              "value": "Ohr",
+              "label": "Ohr",
+              "image": "res://assets/ui/pictures/koerper/ohr.png"
+            },
+            {
+              "value": "Auge",
+              "label": "Auge",
+              "image": "res://assets/ui/pictures/koerper/auge.png"
+            },
+            {
+              "value": "Nase",
+              "label": "Nase",
+              "image": "res://assets/ui/pictures/koerper/nase.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k0_s04_t05",
+          "type": "learn_quiz",
+          "prompt": "Was stimmt über Körper & Gesundheit?",
+          "spoken": "Was stimmt über Körper & Gesundheit?",
+          "info_title": "Forscherwissen",
+          "info": "Der Kopf ist oben am Körper. Mit den Händen kann man greifen. Mit den Füßen kann man gehen. Zähne helfen beim Kauen.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Der Kopf ist oben am Körper.",
+            "Mit den Füßen kann man hören.",
+            "Die Zähne helfen beim Sehen."
+          ],
+          "answer": "Der Kopf ist oben am Körper.",
+          "info_items": [
+            "Der Kopf ist oben am Körper.",
+            "Mit den Händen kann man greifen.",
+            "Mit den Füßen kann man gehen.",
+            "Zähne helfen beim Kauen."
+          ]
+        },
+        {
+          "id": "su_k0_s04_t06",
+          "type": "learn_quiz",
+          "prompt": "Was hast du dir gemerkt?",
+          "spoken": "Was hast du dir gemerkt?",
+          "info_title": "Forscherwissen",
+          "info": "Der Kopf ist oben am Körper. Mit den Händen kann man greifen. Mit den Füßen kann man gehen. Zähne helfen beim Kauen.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Mit den Händen kann man greifen.",
+            "Die Zähne helfen beim Sehen.",
+            "Die Hände sind zum Riechen da."
+          ],
+          "answer": "Mit den Händen kann man greifen.",
+          "info_items": [
+            "Der Kopf ist oben am Körper.",
+            "Mit den Händen kann man greifen.",
+            "Mit den Füßen kann man gehen.",
+            "Zähne helfen beim Kauen."
+          ]
+        },
+        {
+          "id": "su_k0_s04_t07",
+          "type": "learn_quiz",
+          "prompt": "Welche Aussage passt zu Körper & Gesundheit?",
+          "spoken": "Welche Aussage passt zu Körper & Gesundheit?",
+          "info_title": "Forscherwissen",
+          "info": "Der Kopf ist oben am Körper. Mit den Händen kann man greifen. Mit den Füßen kann man gehen. Zähne helfen beim Kauen.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Mit den Füßen kann man gehen.",
+            "Die Hände sind zum Riechen da.",
+            "Mit den Füßen kann man hören."
+          ],
+          "answer": "Mit den Füßen kann man gehen.",
+          "info_items": [
+            "Der Kopf ist oben am Körper.",
+            "Mit den Händen kann man greifen.",
+            "Mit den Füßen kann man gehen.",
+            "Zähne helfen beim Kauen."
+          ]
+        },
+        {
+          "id": "su_k0_s04_t08",
+          "type": "learn_quiz",
+          "prompt": "Was gehört zu Körper & Gesundheit?",
+          "spoken": "Was gehört zu Körper & Gesundheit?",
+          "info_title": "Forscherwissen",
+          "info": "Der Kopf ist oben am Körper. Mit den Händen kann man greifen. Mit den Füßen kann man gehen. Zähne helfen beim Kauen.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Zähne helfen beim Kauen.",
+            "Mit den Füßen kann man hören.",
+            "Die Zähne helfen beim Sehen."
+          ],
+          "answer": "Zähne helfen beim Kauen.",
+          "info_items": [
+            "Der Kopf ist oben am Körper.",
+            "Mit den Händen kann man greifen.",
+            "Mit den Füßen kann man gehen.",
+            "Zähne helfen beim Kauen."
+          ]
+        },
+        {
+          "id": "su_k0_s04_t09",
+          "type": "learn_quiz",
+          "prompt": "Welche Aussage ist richtig?",
+          "spoken": "Welche Aussage ist richtig?",
+          "info_title": "Forscherwissen",
+          "info": "Der Kopf ist oben am Körper. Mit den Händen kann man greifen. Mit den Füßen kann man gehen. Zähne helfen beim Kauen.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Der Kopf ist oben am Körper.",
+            "Mit den Füßen kann man hören.",
+            "Die Zähne helfen beim Sehen."
+          ],
+          "answer": "Der Kopf ist oben am Körper.",
+          "info_items": [
+            "Der Kopf ist oben am Körper.",
+            "Mit den Händen kann man greifen.",
+            "Mit den Füßen kann man gehen.",
+            "Zähne helfen beim Kauen."
+          ]
+        },
+        {
+          "id": "su_k0_s04_t10",
+          "type": "learn_quiz",
+          "prompt": "Was passt zu Körper & Gesundheit?",
+          "spoken": "Was passt zu Körper & Gesundheit?",
+          "info_title": "Forscherwissen",
+          "info": "Der Kopf ist oben am Körper. Mit den Händen kann man greifen. Mit den Füßen kann man gehen. Zähne helfen beim Kauen.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Mit den Händen kann man greifen.",
+            "Die Zähne helfen beim Sehen.",
+            "Die Hände sind zum Riechen da."
+          ],
+          "answer": "Mit den Händen kann man greifen.",
+          "info_items": [
+            "Der Kopf ist oben am Körper.",
+            "Mit den Händen kann man greifen.",
+            "Mit den Füßen kann man gehen.",
+            "Zähne helfen beim Kauen."
+          ]
+        }
+      ]
+    }
+  ]
+}

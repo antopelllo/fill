@@ -1,0 +1,2034 @@
+{
+  "subject": "fill_deutsch",
+  "grade": 2,
+  "language": "de",
+  "sections": [
+    {
+      "id": "de_k2_s01",
+      "title": "Wortarten und Rechtschreibung",
+      "type": "mixed",
+      "tasks": [
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "spielen",
+          "answer": "spielen",
+          "id": "de_k2_s01_t01",
+          "context": "Die Kinder spielen im Garten. Sie spielen Fangen."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Schule",
+          "answer": "Schule",
+          "id": "de_k2_s01_t02",
+          "context": "Morgens gehe ich in die Schule. In der Schule lerne ich lesen."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Stern",
+          "answer": "Stern",
+          "id": "de_k2_s01_t03",
+          "context": "Am Himmel funkelt ein Stern. Der Stern ist sehr hell."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Buch",
+          "answer": "Buch",
+          "id": "de_k2_s01_t04",
+          "context": "Ich lese ein spannendes Buch. Das Buch hat viele Bilder."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Fenster",
+          "answer": "Fenster",
+          "id": "de_k2_s01_t05",
+          "context": "Ich öffne das Fenster. Durch das Fenster kommt frische Luft."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Wolke",
+          "answer": "Wolke",
+          "id": "de_k2_s01_t06",
+          "context": "Am Himmel zieht eine Wolke. Aus der Wolke fällt Regen."
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Wort ist ein Nomen?",
+          "spoken": "Welches Wort ist ein Nomen?",
+          "answer": "Garten",
+          "choices": [
+            "Garten",
+            "laufen",
+            "grün"
+          ],
+          "id": "de_k2_s01_t07"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Wort ist ein Verb?",
+          "spoken": "Welches Wort ist ein Verb?",
+          "answer": "springen",
+          "choices": [
+            "Tisch",
+            "springen",
+            "gelb"
+          ],
+          "id": "de_k2_s01_t08"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Wort ist ein Adjektiv?",
+          "spoken": "Welches Wort ist ein Adjektiv?",
+          "answer": "fröhlich",
+          "choices": [
+            "Haus",
+            "laufen",
+            "fröhlich"
+          ],
+          "id": "de_k2_s01_t09"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welche Schreibweise ist richtig?",
+          "spoken": "Welche Schreibweise ist richtig?",
+          "answer": "der Hund",
+          "choices": [
+            "der Hund",
+            "der hund",
+            "Der Hund"
+          ],
+          "id": "de_k2_s01_t10"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welche Silbentrennung ist richtig?",
+          "spoken": "Welche Silbentrennung ist richtig?",
+          "answer": "Fens-ter",
+          "choices": [
+            "Fe-nster",
+            "Fens-ter",
+            "Fen-ster"
+          ],
+          "id": "de_k2_s01_t11"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Wort gehört zur Wortfamilie „spielen“?",
+          "spoken": "Welches Wort gehört zur Wortfamilie „spielen“?",
+          "answer": "Spielzeug",
+          "choices": [
+            "Tisch",
+            "grün",
+            "Spielzeug"
+          ],
+          "id": "de_k2_s01_t12"
+        }
+      ]
+    },
+    {
+      "id": "de_k2_s02",
+      "title": "Wörter mit ie und äu",
+      "type": "dictation",
+      "tasks": [
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Biene",
+          "answer": "Biene",
+          "id": "de_k2_s02_t01",
+          "context": "Eine Biene fliegt zur Blume. Die Biene sammelt Nektar."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Wiese",
+          "answer": "Wiese",
+          "id": "de_k2_s02_t02",
+          "context": "Auf der Wiese blühen Blumen. Wir spielen auf der Wiese."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Liebe",
+          "answer": "Liebe",
+          "id": "de_k2_s02_t03",
+          "context": "Ich habe dich lieb. Liebe ist ein warmes Gefühl."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Spiegel",
+          "answer": "Spiegel",
+          "id": "de_k2_s02_t04",
+          "context": "Ich sehe mich im Spiegel. Der Spiegel hängt im Bad."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Spiel",
+          "answer": "Spiel",
+          "id": "de_k2_s02_t05",
+          "context": "Das Spiel macht Spaß. Wir spielen ein neues Spiel."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Bäume",
+          "answer": "Bäume",
+          "id": "de_k2_s02_t06",
+          "context": "Im Herbst verlieren die Bäume ihre Blätter. Im Frühling sind die Bäume wieder grün."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "träumen",
+          "answer": "träumen",
+          "id": "de_k2_s02_t07",
+          "context": "In der Nacht träumen die Kinder. Ich träume von einem Hund."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "läuft",
+          "answer": "läuft",
+          "id": "de_k2_s02_t08",
+          "context": "Der Hund läuft schnell. Mia läuft zur Schule."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Häuser",
+          "answer": "Häuser",
+          "id": "de_k2_s02_t09",
+          "context": "In der Straße stehen viele Häuser. Die Häuser haben rote Dächer."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Mäuse",
+          "answer": "Mäuse",
+          "id": "de_k2_s02_t10",
+          "context": "Im Garten leben kleine Mäuse. Die Mäuse verstecken sich."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Feuer",
+          "answer": "Feuer",
+          "id": "de_k2_s02_t11",
+          "context": "Das Feuer brennt im Kamin. Bei Feuer rufen wir die Feuerwehr."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Leute",
+          "answer": "Leute",
+          "id": "de_k2_s02_t12",
+          "context": "Auf dem Markt sind viele Leute. Die Leute kaufen Obst."
+        }
+      ]
+    },
+    {
+      "id": "de_k2_s03",
+      "title": "Satzbausteine",
+      "type": "drag",
+      "tasks": [
+        {
+          "type": "drag",
+          "prompt": "Ziehe das richtige Wort in die Lücke: Der Hund ___ laut.",
+          "spoken": "Ziehe das richtige Wort in die Lücke: Der Hund ___ laut.",
+          "answer": "bellt",
+          "choices": [
+            "bellt",
+            "schläft",
+            "fliegt"
+          ],
+          "id": "de_k2_s03_t01"
+        },
+        {
+          "type": "drag",
+          "prompt": "Ziehe das richtige Wort in die Lücke: Die Katze ___ auf dem Sofa.",
+          "spoken": "Ziehe das richtige Wort in die Lücke: Die Katze ___ auf dem Sofa.",
+          "answer": "schläft",
+          "choices": [
+            "bellt",
+            "schläft",
+            "läuft"
+          ],
+          "id": "de_k2_s03_t02"
+        },
+        {
+          "type": "drag",
+          "prompt": "Ziehe das richtige Wort in die Lücke: Wir ___ in die Schule.",
+          "spoken": "Ziehe das richtige Wort in die Lücke: Wir ___ in die Schule.",
+          "answer": "gehen",
+          "choices": [
+            "essen",
+            "malen",
+            "gehen"
+          ],
+          "id": "de_k2_s03_t03"
+        },
+        {
+          "type": "drag",
+          "prompt": "Ziehe das richtige Wort in die Lücke: Das Baby ___.",
+          "spoken": "Ziehe das richtige Wort in die Lücke: Das Baby ___.",
+          "answer": "weint",
+          "choices": [
+            "weint",
+            "singt",
+            "liest"
+          ],
+          "id": "de_k2_s03_t04"
+        },
+        {
+          "type": "drag",
+          "prompt": "Ziehe das richtige Wort in die Lücke: Der Vogel ___ über den Baum.",
+          "spoken": "Ziehe das richtige Wort in die Lücke: Der Vogel ___ über den Baum.",
+          "answer": "fliegt",
+          "choices": [
+            "schwimmt",
+            "fliegt",
+            "läuft"
+          ],
+          "id": "de_k2_s03_t05"
+        },
+        {
+          "type": "drag",
+          "prompt": "Ziehe das richtige Wort in die Lücke: Ich ___ einen Apfel.",
+          "spoken": "Ziehe das richtige Wort in die Lücke: Ich ___ einen Apfel.",
+          "answer": "esse",
+          "choices": [
+            "trinke",
+            "male",
+            "esse"
+          ],
+          "id": "de_k2_s03_t06"
+        },
+        {
+          "type": "drag",
+          "prompt": "Ziehe das richtige Wort in die Lücke: Die Kinder ___ im Garten.",
+          "spoken": "Ziehe das richtige Wort in die Lücke: Die Kinder ___ im Garten.",
+          "answer": "spielen",
+          "choices": [
+            "spielen",
+            "schlafen",
+            "essen"
+          ],
+          "id": "de_k2_s03_t07"
+        },
+        {
+          "type": "drag",
+          "prompt": "Ziehe das richtige Wort in die Lücke: Der Ball ist ___.",
+          "spoken": "Ziehe das richtige Wort in die Lücke: Der Ball ist ___.",
+          "answer": "rund",
+          "choices": [
+            "laut",
+            "rund",
+            "schnell"
+          ],
+          "id": "de_k2_s03_t08"
+        },
+        {
+          "type": "drag",
+          "prompt": "Ziehe das richtige Wort in die Lücke: Die Blume ist ___.",
+          "spoken": "Ziehe das richtige Wort in die Lücke: Die Blume ist ___.",
+          "answer": "rot",
+          "choices": [
+            "kalt",
+            "laut",
+            "rot"
+          ],
+          "id": "de_k2_s03_t09"
+        },
+        {
+          "type": "drag",
+          "prompt": "Ziehe das richtige Wort in die Lücke: Der Lehrer ___ die Aufgabe.",
+          "spoken": "Ziehe das richtige Wort in die Lücke: Der Lehrer ___ die Aufgabe.",
+          "answer": "erklärt",
+          "choices": [
+            "erklärt",
+            "isst",
+            "singt"
+          ],
+          "id": "de_k2_s03_t10"
+        },
+        {
+          "type": "drag",
+          "prompt": "Ziehe das richtige Wort in die Lücke: Mia ___ ein Buch.",
+          "spoken": "Ziehe das richtige Wort in die Lücke: Mia ___ ein Buch.",
+          "answer": "liest",
+          "choices": [
+            "läuft",
+            "liest",
+            "bellt"
+          ],
+          "id": "de_k2_s03_t11"
+        },
+        {
+          "type": "drag",
+          "prompt": "Ziehe das richtige Wort in die Lücke: Der Frosch ___.",
+          "spoken": "Ziehe das richtige Wort in die Lücke: Der Frosch ___.",
+          "answer": "springt",
+          "choices": [
+            "fliegt",
+            "schläft",
+            "springt"
+          ],
+          "id": "de_k2_s03_t12"
+        }
+      ]
+    },
+    {
+      "id": "de_k2_s04",
+      "title": "Doppelte Mitlaute",
+      "type": "mixed",
+      "tasks": [
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Sonne",
+          "answer": "Sonne",
+          "id": "de_k2_s04_t01",
+          "context": "Die Sonne scheint am Himmel. Die Sonne wärmt uns."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Kanne",
+          "answer": "Kanne",
+          "id": "de_k2_s04_t02",
+          "context": "Die Kanne steht auf dem Tisch. In der Kanne ist Tee."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Teller",
+          "answer": "Teller",
+          "id": "de_k2_s04_t03",
+          "context": "Der Teller ist leer. Ich stelle den Teller in die Spüle."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Butter",
+          "answer": "Butter",
+          "id": "de_k2_s04_t04",
+          "context": "Die Butter ist im Kühlschrank. Ich streiche Butter aufs Brot."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Puppe",
+          "answer": "Puppe",
+          "id": "de_k2_s04_t05",
+          "context": "Lena spielt mit ihrer Puppe. Die Puppe hat blonde Haare."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Tasse",
+          "answer": "Tasse",
+          "id": "de_k2_s04_t06",
+          "context": "Die Tasse ist voll Tee. Ich trinke aus der Tasse."
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Wort ist richtig geschrieben?",
+          "spoken": "Welches Wort ist richtig geschrieben?",
+          "answer": "Himmel",
+          "choices": [
+            "Himmel",
+            "Himel",
+            "himmel"
+          ],
+          "id": "de_k2_s04_t07"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Wort ist richtig geschrieben?",
+          "spoken": "Welches Wort ist richtig geschrieben?",
+          "answer": "Ball",
+          "choices": [
+            "Bal",
+            "Ball",
+            "ball"
+          ],
+          "id": "de_k2_s04_t08"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Wort ist richtig geschrieben?",
+          "spoken": "Welches Wort ist richtig geschrieben?",
+          "answer": "Schiff",
+          "choices": [
+            "Schif",
+            "schiff",
+            "Schiff"
+          ],
+          "id": "de_k2_s04_t09"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Wort ist richtig geschrieben?",
+          "spoken": "Welches Wort ist richtig geschrieben?",
+          "answer": "Suppe",
+          "choices": [
+            "Suppe",
+            "Supe",
+            "suppe"
+          ],
+          "id": "de_k2_s04_t10"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Wort ist richtig geschrieben?",
+          "spoken": "Welches Wort ist richtig geschrieben?",
+          "answer": "Brille",
+          "choices": [
+            "Brile",
+            "Brille",
+            "brille"
+          ],
+          "id": "de_k2_s04_t11"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Wort ist richtig geschrieben?",
+          "spoken": "Welches Wort ist richtig geschrieben?",
+          "answer": "Wolle",
+          "choices": [
+            "Wole",
+            "wolle",
+            "Wolle"
+          ],
+          "id": "de_k2_s04_t12"
+        }
+      ]
+    },
+    {
+      "id": "de_k2_s05",
+      "title": "ck und tz",
+      "type": "mixed",
+      "tasks": [
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Jacke",
+          "answer": "Jacke",
+          "id": "de_k2_s05_t01",
+          "context": "Im Herbst trage ich eine Jacke. Meine Jacke ist blau."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Decke",
+          "answer": "Decke",
+          "id": "de_k2_s05_t02",
+          "context": "Die Decke liegt auf dem Bett. Im Winter brauche ich eine warme Decke."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Zucker",
+          "answer": "Zucker",
+          "id": "de_k2_s05_t03",
+          "context": "Der Zucker ist süß. Ich gebe Zucker in den Tee."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Glocke",
+          "answer": "Glocke",
+          "id": "de_k2_s05_t04",
+          "context": "Die Glocke läutet. Die Glocke hängt im Turm."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Schnecke",
+          "answer": "Schnecke",
+          "id": "de_k2_s05_t05",
+          "context": "Eine Schnecke kriecht über den Weg. Die Schnecke hat ein Haus."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Rucksack",
+          "answer": "Rucksack",
+          "id": "de_k2_s05_t06",
+          "context": "Ich packe meine Bücher in den Rucksack. Der Rucksack ist schwer."
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Wort ist richtig geschrieben?",
+          "spoken": "Welches Wort ist richtig geschrieben?",
+          "answer": "Katze",
+          "choices": [
+            "Katze",
+            "Kaze",
+            "katze"
+          ],
+          "id": "de_k2_s05_t07"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Wort ist richtig geschrieben?",
+          "spoken": "Welches Wort ist richtig geschrieben?",
+          "answer": "Mütze",
+          "choices": [
+            "Müze",
+            "Mütze",
+            "mütze"
+          ],
+          "id": "de_k2_s05_t08"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Wort ist richtig geschrieben?",
+          "spoken": "Welches Wort ist richtig geschrieben?",
+          "answer": "Platz",
+          "choices": [
+            "Plaz",
+            "platz",
+            "Platz"
+          ],
+          "id": "de_k2_s05_t09"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Wort ist richtig geschrieben?",
+          "spoken": "Welches Wort ist richtig geschrieben?",
+          "answer": "Spatz",
+          "choices": [
+            "Spatz",
+            "Spaz",
+            "spatz"
+          ],
+          "id": "de_k2_s05_t10"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Wort ist richtig geschrieben?",
+          "spoken": "Welches Wort ist richtig geschrieben?",
+          "answer": "Pfütze",
+          "choices": [
+            "Pfüze",
+            "Pfütze",
+            "pfütze"
+          ],
+          "id": "de_k2_s05_t11"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Wort ist richtig geschrieben?",
+          "spoken": "Welches Wort ist richtig geschrieben?",
+          "answer": "Hitze",
+          "choices": [
+            "Hize",
+            "hitze",
+            "Hitze"
+          ],
+          "id": "de_k2_s05_t12"
+        }
+      ]
+    },
+    {
+      "id": "de_k2_s06",
+      "title": "der, die, das",
+      "type": "drag",
+      "tasks": [
+        {
+          "type": "drag",
+          "prompt": "Ziehe den richtigen Artikel: ___ Baum.",
+          "spoken": "Ziehe den richtigen Artikel: ___ Baum.",
+          "answer": "der",
+          "choices": [
+            "der",
+            "die",
+            "das"
+          ],
+          "id": "de_k2_s06_t01"
+        },
+        {
+          "type": "drag",
+          "prompt": "Ziehe den richtigen Artikel: ___ Blume.",
+          "spoken": "Ziehe den richtigen Artikel: ___ Blume.",
+          "answer": "die",
+          "choices": [
+            "der",
+            "die",
+            "das"
+          ],
+          "id": "de_k2_s06_t02"
+        },
+        {
+          "type": "drag",
+          "prompt": "Ziehe den richtigen Artikel: ___ Haus.",
+          "spoken": "Ziehe den richtigen Artikel: ___ Haus.",
+          "answer": "das",
+          "choices": [
+            "der",
+            "die",
+            "das"
+          ],
+          "id": "de_k2_s06_t03"
+        },
+        {
+          "type": "drag",
+          "prompt": "Ziehe den richtigen Artikel: ___ Hund.",
+          "spoken": "Ziehe den richtigen Artikel: ___ Hund.",
+          "answer": "der",
+          "choices": [
+            "der",
+            "die",
+            "das"
+          ],
+          "id": "de_k2_s06_t04"
+        },
+        {
+          "type": "drag",
+          "prompt": "Ziehe den richtigen Artikel: ___ Katze.",
+          "spoken": "Ziehe den richtigen Artikel: ___ Katze.",
+          "answer": "die",
+          "choices": [
+            "der",
+            "die",
+            "das"
+          ],
+          "id": "de_k2_s06_t05"
+        },
+        {
+          "type": "drag",
+          "prompt": "Ziehe den richtigen Artikel: ___ Auto.",
+          "spoken": "Ziehe den richtigen Artikel: ___ Auto.",
+          "answer": "das",
+          "choices": [
+            "der",
+            "die",
+            "das"
+          ],
+          "id": "de_k2_s06_t06"
+        },
+        {
+          "type": "drag",
+          "prompt": "Ziehe den richtigen Artikel: ___ Ball.",
+          "spoken": "Ziehe den richtigen Artikel: ___ Ball.",
+          "answer": "der",
+          "choices": [
+            "der",
+            "die",
+            "das"
+          ],
+          "id": "de_k2_s06_t07"
+        },
+        {
+          "type": "drag",
+          "prompt": "Ziehe den richtigen Artikel: ___ Buch.",
+          "spoken": "Ziehe den richtigen Artikel: ___ Buch.",
+          "answer": "das",
+          "choices": [
+            "der",
+            "das",
+            "die"
+          ],
+          "id": "de_k2_s06_t08"
+        },
+        {
+          "type": "drag",
+          "prompt": "Ziehe den richtigen Artikel: ___ Tisch.",
+          "spoken": "Ziehe den richtigen Artikel: ___ Tisch.",
+          "answer": "der",
+          "choices": [
+            "die",
+            "das",
+            "der"
+          ],
+          "id": "de_k2_s06_t09"
+        },
+        {
+          "type": "drag",
+          "prompt": "Ziehe den richtigen Artikel: ___ Sonne.",
+          "spoken": "Ziehe den richtigen Artikel: ___ Sonne.",
+          "answer": "die",
+          "choices": [
+            "die",
+            "der",
+            "das"
+          ],
+          "id": "de_k2_s06_t10"
+        },
+        {
+          "type": "drag",
+          "prompt": "Ziehe den richtigen Artikel: ___ Vogel.",
+          "spoken": "Ziehe den richtigen Artikel: ___ Vogel.",
+          "answer": "der",
+          "choices": [
+            "die",
+            "der",
+            "das"
+          ],
+          "id": "de_k2_s06_t11"
+        },
+        {
+          "type": "drag",
+          "prompt": "Ziehe den richtigen Artikel: ___ Maus.",
+          "spoken": "Ziehe den richtigen Artikel: ___ Maus.",
+          "answer": "die",
+          "choices": [
+            "der",
+            "das",
+            "die"
+          ],
+          "id": "de_k2_s06_t12"
+        }
+      ]
+    },
+    {
+      "id": "de_k2_s07",
+      "title": "Einzahl und Mehrzahl",
+      "type": "drag",
+      "tasks": [
+        {
+          "type": "drag",
+          "prompt": "Ziehe die richtige Mehrzahl: ein Baum → ___.",
+          "spoken": "Ziehe die richtige Mehrzahl: ein Baum → ___.",
+          "answer": "Bäume",
+          "choices": [
+            "Bäume",
+            "Häuser",
+            "Mäuse"
+          ],
+          "id": "de_k2_s07_t01"
+        },
+        {
+          "type": "drag",
+          "prompt": "Ziehe die richtige Mehrzahl: ein Haus → ___.",
+          "spoken": "Ziehe die richtige Mehrzahl: ein Haus → ___.",
+          "answer": "Häuser",
+          "choices": [
+            "Bäume",
+            "Häuser",
+            "Mäuse"
+          ],
+          "id": "de_k2_s07_t02"
+        },
+        {
+          "type": "drag",
+          "prompt": "Ziehe die richtige Mehrzahl: eine Maus → ___.",
+          "spoken": "Ziehe die richtige Mehrzahl: eine Maus → ___.",
+          "answer": "Mäuse",
+          "choices": [
+            "Bäume",
+            "Häuser",
+            "Mäuse"
+          ],
+          "id": "de_k2_s07_t03"
+        },
+        {
+          "type": "drag",
+          "prompt": "Ziehe die richtige Mehrzahl: ein Kind → ___.",
+          "spoken": "Ziehe die richtige Mehrzahl: ein Kind → ___.",
+          "answer": "Kinder",
+          "choices": [
+            "Kinder",
+            "Bäume",
+            "Häuser"
+          ],
+          "id": "de_k2_s07_t04"
+        },
+        {
+          "type": "drag",
+          "prompt": "Ziehe die richtige Mehrzahl: ein Buch → ___.",
+          "spoken": "Ziehe die richtige Mehrzahl: ein Buch → ___.",
+          "answer": "Bücher",
+          "choices": [
+            "Bäume",
+            "Bücher",
+            "Häuser"
+          ],
+          "id": "de_k2_s07_t05"
+        },
+        {
+          "type": "drag",
+          "prompt": "Ziehe die richtige Mehrzahl: ein Ball → ___.",
+          "spoken": "Ziehe die richtige Mehrzahl: ein Ball → ___.",
+          "answer": "Bälle",
+          "choices": [
+            "Bäume",
+            "Häuser",
+            "Bälle"
+          ],
+          "id": "de_k2_s07_t06"
+        },
+        {
+          "type": "drag",
+          "prompt": "Ziehe die richtige Mehrzahl: eine Hand → ___.",
+          "spoken": "Ziehe die richtige Mehrzahl: eine Hand → ___.",
+          "answer": "Hände",
+          "choices": [
+            "Hände",
+            "Bäume",
+            "Häuser"
+          ],
+          "id": "de_k2_s07_t07"
+        },
+        {
+          "type": "drag",
+          "prompt": "Ziehe die richtige Mehrzahl: ein Apfel → ___.",
+          "spoken": "Ziehe die richtige Mehrzahl: ein Apfel → ___.",
+          "answer": "Äpfel",
+          "choices": [
+            "Bäume",
+            "Äpfel",
+            "Häuser"
+          ],
+          "id": "de_k2_s07_t08"
+        },
+        {
+          "type": "drag",
+          "prompt": "Ziehe die richtige Mehrzahl: eine Blume → ___.",
+          "spoken": "Ziehe die richtige Mehrzahl: eine Blume → ___.",
+          "answer": "Blumen",
+          "choices": [
+            "Bäume",
+            "Häuser",
+            "Blumen"
+          ],
+          "id": "de_k2_s07_t09"
+        },
+        {
+          "type": "drag",
+          "prompt": "Ziehe die richtige Mehrzahl: ein Stuhl → ___.",
+          "spoken": "Ziehe die richtige Mehrzahl: ein Stuhl → ___.",
+          "answer": "Stühle",
+          "choices": [
+            "Stühle",
+            "Bäume",
+            "Häuser"
+          ],
+          "id": "de_k2_s07_t10"
+        },
+        {
+          "type": "drag",
+          "prompt": "Ziehe die richtige Mehrzahl: ein Tisch → ___.",
+          "spoken": "Ziehe die richtige Mehrzahl: ein Tisch → ___.",
+          "answer": "Tische",
+          "choices": [
+            "Bäume",
+            "Tische",
+            "Häuser"
+          ],
+          "id": "de_k2_s07_t11"
+        },
+        {
+          "type": "drag",
+          "prompt": "Ziehe die richtige Mehrzahl: ein Schuh → ___.",
+          "spoken": "Ziehe die richtige Mehrzahl: ein Schuh → ___.",
+          "answer": "Schuhe",
+          "choices": [
+            "Bäume",
+            "Häuser",
+            "Schuhe"
+          ],
+          "id": "de_k2_s07_t12"
+        }
+      ]
+    },
+    {
+      "id": "de_k2_s08",
+      "title": "Satzzeichen",
+      "type": "choice",
+      "tasks": [
+        {
+          "type": "choice",
+          "prompt": "Welches Satzzeichen fehlt? „Wie heißt du_“",
+          "spoken": "Welches Satzzeichen fehlt? „Wie heißt du_“",
+          "answer": "?",
+          "choices": [
+            "?",
+            ".",
+            "!"
+          ],
+          "id": "de_k2_s08_t01"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Satzzeichen fehlt? „Ich komme aus Berlin_“",
+          "spoken": "Welches Satzzeichen fehlt? „Ich komme aus Berlin_“",
+          "answer": ".",
+          "choices": [
+            "?",
+            ".",
+            "!"
+          ],
+          "id": "de_k2_s08_t02"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Satzzeichen fehlt? „Hilfe_“",
+          "spoken": "Welches Satzzeichen fehlt? „Hilfe_“",
+          "answer": "!",
+          "choices": [
+            ".",
+            "?",
+            "!"
+          ],
+          "id": "de_k2_s08_t03"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Satzzeichen fehlt? „Wo ist mein Ball_“",
+          "spoken": "Welches Satzzeichen fehlt? „Wo ist mein Ball_“",
+          "answer": "?",
+          "choices": [
+            "?",
+            ".",
+            "!"
+          ],
+          "id": "de_k2_s08_t04"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Satzzeichen fehlt? „Das ist ein Hund_“",
+          "spoken": "Welches Satzzeichen fehlt? „Das ist ein Hund_“",
+          "answer": ".",
+          "choices": [
+            "?",
+            ".",
+            "!"
+          ],
+          "id": "de_k2_s08_t05"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Satzzeichen fehlt? „Lauf schnell_“",
+          "spoken": "Welches Satzzeichen fehlt? „Lauf schnell_“",
+          "answer": "!",
+          "choices": [
+            ".",
+            "?",
+            "!"
+          ],
+          "id": "de_k2_s08_t06"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Satzzeichen fehlt? „Was machst du_“",
+          "spoken": "Welches Satzzeichen fehlt? „Was machst du_“",
+          "answer": "?",
+          "choices": [
+            "?",
+            ".",
+            "!"
+          ],
+          "id": "de_k2_s08_t07"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Satzzeichen fehlt? „Ich lese ein Buch_“",
+          "spoken": "Welches Satzzeichen fehlt? „Ich lese ein Buch_“",
+          "answer": ".",
+          "choices": [
+            "?",
+            ".",
+            "!"
+          ],
+          "id": "de_k2_s08_t08"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Satzzeichen fehlt? „Achtung_“",
+          "spoken": "Welches Satzzeichen fehlt? „Achtung_“",
+          "answer": "!",
+          "choices": [
+            ".",
+            "?",
+            "!"
+          ],
+          "id": "de_k2_s08_t09"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Satzzeichen fehlt? „Kommst du mit_“",
+          "spoken": "Welches Satzzeichen fehlt? „Kommst du mit_“",
+          "answer": "?",
+          "choices": [
+            "?",
+            ".",
+            "!"
+          ],
+          "id": "de_k2_s08_t10"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Satzzeichen fehlt? „Der Himmel ist blau_“",
+          "spoken": "Welches Satzzeichen fehlt? „Der Himmel ist blau_“",
+          "answer": ".",
+          "choices": [
+            "?",
+            ".",
+            "!"
+          ],
+          "id": "de_k2_s08_t11"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Satzzeichen fehlt? „Das ist toll_“",
+          "spoken": "Welches Satzzeichen fehlt? „Das ist toll_“",
+          "answer": "!",
+          "choices": [
+            ".",
+            "?",
+            "!"
+          ],
+          "id": "de_k2_s08_t12"
+        }
+      ]
+    },
+    {
+      "id": "de_k2_s09",
+      "title": "Das ABC",
+      "type": "mixed",
+      "tasks": [
+        {
+          "type": "choice",
+          "prompt": "Welcher Buchstabe kommt nach M?",
+          "spoken": "Welcher Buchstabe kommt nach M?",
+          "answer": "N",
+          "choices": [
+            "N",
+            "O",
+            "P"
+          ],
+          "id": "de_k2_s09_t01"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welcher Buchstabe kommt nach S?",
+          "spoken": "Welcher Buchstabe kommt nach S?",
+          "answer": "T",
+          "choices": [
+            "U",
+            "T",
+            "V"
+          ],
+          "id": "de_k2_s09_t02"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welcher Buchstabe kommt nach A?",
+          "spoken": "Welcher Buchstabe kommt nach A?",
+          "answer": "B",
+          "choices": [
+            "C",
+            "D",
+            "B"
+          ],
+          "id": "de_k2_s09_t03"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welcher Buchstabe kommt nach L?",
+          "spoken": "Welcher Buchstabe kommt nach L?",
+          "answer": "M",
+          "choices": [
+            "M",
+            "N",
+            "O"
+          ],
+          "id": "de_k2_s09_t04"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welcher Buchstabe kommt nach R?",
+          "spoken": "Welcher Buchstabe kommt nach R?",
+          "answer": "S",
+          "choices": [
+            "T",
+            "S",
+            "U"
+          ],
+          "id": "de_k2_s09_t05"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welcher Buchstabe kommt nach E?",
+          "spoken": "Welcher Buchstabe kommt nach E?",
+          "answer": "F",
+          "choices": [
+            "G",
+            "H",
+            "F"
+          ],
+          "id": "de_k2_s09_t06"
+        },
+        {
+          "type": "order",
+          "prompt": "Ordne die Wörter alphabetisch.",
+          "spoken": "Ordne die Wörter alphabetisch.",
+          "tiles": [
+            "Apfel",
+            "Haus",
+            "Maus"
+          ],
+          "joiner": " ",
+          "answer": "Apfel Haus Maus",
+          "id": "de_k2_s09_t07"
+        },
+        {
+          "type": "order",
+          "prompt": "Ordne die Wörter alphabetisch.",
+          "spoken": "Ordne die Wörter alphabetisch.",
+          "tiles": [
+            "Ball",
+            "Auto",
+            "Zug"
+          ],
+          "joiner": " ",
+          "answer": "Auto Ball Zug",
+          "id": "de_k2_s09_t08"
+        },
+        {
+          "type": "order",
+          "prompt": "Ordne die Wörter alphabetisch.",
+          "spoken": "Ordne die Wörter alphabetisch.",
+          "tiles": [
+            "Blume",
+            "Baum",
+            "Auto"
+          ],
+          "joiner": " ",
+          "answer": "Auto Baum Blume",
+          "id": "de_k2_s09_t09"
+        },
+        {
+          "type": "order",
+          "prompt": "Ordne die Wörter alphabetisch.",
+          "spoken": "Ordne die Wörter alphabetisch.",
+          "tiles": [
+            "Hund",
+            "Katze",
+            "Maus"
+          ],
+          "joiner": " ",
+          "answer": "Hund Katze Maus",
+          "id": "de_k2_s09_t10"
+        },
+        {
+          "type": "order",
+          "prompt": "Ordne die Wörter alphabetisch.",
+          "spoken": "Ordne die Wörter alphabetisch.",
+          "tiles": [
+            "Rot",
+            "Blau",
+            "Gelb"
+          ],
+          "joiner": " ",
+          "answer": "Blau Gelb Rot",
+          "id": "de_k2_s09_t11"
+        },
+        {
+          "type": "order",
+          "prompt": "Ordne die Wörter alphabetisch.",
+          "spoken": "Ordne die Wörter alphabetisch.",
+          "tiles": [
+            "Sonne",
+            "Mond",
+            "Stern"
+          ],
+          "joiner": " ",
+          "answer": "Mond Sonne Stern",
+          "id": "de_k2_s09_t12"
+        }
+      ]
+    },
+    {
+      "id": "de_k2_s10",
+      "title": "Kurze Texte lesen",
+      "type": "choice",
+      "tasks": [
+        {
+          "type": "choice",
+          "prompt": "Was sieht Mia?",
+          "spoken": "Was sieht Mia?",
+          "answer": "einen roten Ball",
+          "choices": [
+            "einen roten Ball",
+            "einen Hund",
+            "ein Buch"
+          ],
+          "passage": "Mia geht in den Garten. Sie sieht einen roten Ball. Mia spielt mit dem Ball.",
+          "id": "de_k2_s10_t01"
+        },
+        {
+          "type": "choice",
+          "prompt": "Was essen die Kinder?",
+          "spoken": "Was essen die Kinder?",
+          "answer": "Kuchen",
+          "choices": [
+            "Suppe",
+            "Kuchen",
+            "Brot"
+          ],
+          "passage": "Ben hat Geburtstag. Seine Freunde kommen zu Besuch. Sie essen Kuchen und spielen.",
+          "id": "de_k2_s10_t02"
+        },
+        {
+          "type": "choice",
+          "prompt": "Wohin geht Lea?",
+          "spoken": "Wohin geht Lea?",
+          "answer": "zur Schule",
+          "choices": [
+            "zum Strand",
+            "ins Kino",
+            "zur Schule"
+          ],
+          "passage": "Am Morgen scheint die Sonne. Lea zieht ihre Jacke an und geht zur Schule. Dort trifft sie ihre Freundin.",
+          "id": "de_k2_s10_t03"
+        },
+        {
+          "type": "choice",
+          "prompt": "Was macht der Hund?",
+          "spoken": "Was macht der Hund?",
+          "answer": "Er bellt und wedelt.",
+          "choices": [
+            "Er bellt und wedelt.",
+            "Er schläft.",
+            "Er fliegt."
+          ],
+          "passage": "Der Hund bellt im Garten. Tom öffnet die Tür. Der Hund läuft zu ihm und wedelt mit dem Schwanz.",
+          "id": "de_k2_s10_t04"
+        },
+        {
+          "type": "choice",
+          "prompt": "Was nimmt Aylin mit?",
+          "spoken": "Was nimmt Aylin mit?",
+          "answer": "einen Regenschirm",
+          "choices": [
+            "eine Mütze",
+            "einen Regenschirm",
+            "einen Ball"
+          ],
+          "passage": "Es regnet. Aylin nimmt einen Regenschirm mit. Sie geht trotzdem zum Spielplatz.",
+          "id": "de_k2_s10_t05"
+        },
+        {
+          "type": "choice",
+          "prompt": "Was isst Noah?",
+          "spoken": "Was isst Noah?",
+          "answer": "einen Apfel",
+          "choices": [
+            "eine Birne",
+            "ein Brot",
+            "einen Apfel"
+          ],
+          "passage": "Im Korb liegen Äpfel und Birnen. Noah nimmt einen Apfel. Er isst ihn im Garten.",
+          "id": "de_k2_s10_t06"
+        },
+        {
+          "type": "choice",
+          "prompt": "Was macht die Katze zuerst?",
+          "spoken": "Was macht die Katze zuerst?",
+          "answer": "Sie schläft.",
+          "choices": [
+            "Sie schläft.",
+            "Sie spielt.",
+            "Sie läuft."
+          ],
+          "passage": "Die Katze schläft auf dem Sofa. Plötzlich klingelt das Telefon. Die Katze wacht auf.",
+          "id": "de_k2_s10_t07"
+        },
+        {
+          "type": "choice",
+          "prompt": "Was macht Papa?",
+          "spoken": "Was macht Papa?",
+          "answer": "Er liest vor.",
+          "choices": [
+            "Er kocht.",
+            "Er liest vor.",
+            "Er singt."
+          ],
+          "passage": "Am Abend liest Papa eine Geschichte vor. Sofia hört aufmerksam zu. Danach geht sie ins Bett.",
+          "id": "de_k2_s10_t08"
+        },
+        {
+          "type": "choice",
+          "prompt": "Was machen die Enten?",
+          "spoken": "Was machen die Enten?",
+          "answer": "Sie schwimmen.",
+          "choices": [
+            "Sie fliegen.",
+            "Sie schlafen.",
+            "Sie schwimmen."
+          ],
+          "passage": "Emre fährt mit dem Fahrrad zum See. Er sieht dort Enten. Die Enten schwimmen im Wasser.",
+          "id": "de_k2_s10_t09"
+        },
+        {
+          "type": "choice",
+          "prompt": "Was packt Mila ein?",
+          "spoken": "Was packt Mila ein?",
+          "answer": "ihre Bücher",
+          "choices": [
+            "ihre Bücher",
+            "ihre Schuhe",
+            "ihr Frühstück"
+          ],
+          "passage": "Mila hat eine neue Tasche. Sie packt ihre Bücher ein. Dann geht sie zur Schule.",
+          "id": "de_k2_s10_t10"
+        },
+        {
+          "type": "choice",
+          "prompt": "Was baut Finn?",
+          "spoken": "Was baut Finn?",
+          "answer": "einen Schneemann",
+          "choices": [
+            "ein Haus",
+            "einen Schneemann",
+            "ein Boot"
+          ],
+          "passage": "Im Winter liegt Schnee. Finn baut einen Schneemann. Seine Schwester hilft ihm dabei.",
+          "id": "de_k2_s10_t11"
+        },
+        {
+          "type": "choice",
+          "prompt": "Wohin springt der Frosch?",
+          "spoken": "Wohin springt der Frosch?",
+          "answer": "ins Wasser",
+          "choices": [
+            "auf einen Baum",
+            "in ein Haus",
+            "ins Wasser"
+          ],
+          "passage": "Der Frosch sitzt am Teich. Er springt ins Wasser. Dort schwimmt er zu einem Blatt.",
+          "id": "de_k2_s10_t12"
+        }
+      ]
+    },
+    {
+      "id": "de_k2_s11",
+      "title": "Wörter sortieren",
+      "type": "mixed",
+      "tasks": [
+        {
+          "type": "sort_bins",
+          "prompt": "Sortiere: Nomen oder Verb?",
+          "language": "de",
+          "choice_language": "de",
+          "bins": [
+            {
+              "id": "nomen",
+              "label": "Nomen"
+            },
+            {
+              "id": "verben",
+              "label": "Verben"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Hund",
+              "label": "Hund",
+              "bin": "nomen"
+            },
+            {
+              "value": "laufen",
+              "label": "laufen",
+              "bin": "verben"
+            },
+            {
+              "value": "Baum",
+              "label": "Baum",
+              "bin": "nomen"
+            },
+            {
+              "value": "springen",
+              "label": "springen",
+              "bin": "verben"
+            },
+            {
+              "value": "Katze",
+              "label": "Katze",
+              "bin": "nomen"
+            },
+            {
+              "value": "essen",
+              "label": "essen",
+              "bin": "verben"
+            }
+          ],
+          "answer": "nomen:Hund,Baum,Katze|verben:laufen,springen,essen",
+          "id": "de_k2_s11_t01"
+        },
+        {
+          "type": "sort_bins",
+          "prompt": "Sortiere: Nomen oder Verb?",
+          "language": "de",
+          "choice_language": "de",
+          "bins": [
+            {
+              "id": "nomen",
+              "label": "Nomen"
+            },
+            {
+              "id": "verben",
+              "label": "Verben"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Blume",
+              "label": "Blume",
+              "bin": "nomen"
+            },
+            {
+              "value": "malen",
+              "label": "malen",
+              "bin": "verben"
+            },
+            {
+              "value": "Ball",
+              "label": "Ball",
+              "bin": "nomen"
+            },
+            {
+              "value": "singen",
+              "label": "singen",
+              "bin": "verben"
+            },
+            {
+              "value": "Haus",
+              "label": "Haus",
+              "bin": "nomen"
+            },
+            {
+              "value": "lesen",
+              "label": "lesen",
+              "bin": "verben"
+            }
+          ],
+          "answer": "nomen:Blume,Ball,Haus|verben:malen,singen,lesen",
+          "id": "de_k2_s11_t02"
+        },
+        {
+          "type": "sort_bins",
+          "prompt": "Sortiere: Nomen oder Adjektiv?",
+          "language": "de",
+          "choice_language": "de",
+          "bins": [
+            {
+              "id": "nomen",
+              "label": "Nomen"
+            },
+            {
+              "id": "adjektive",
+              "label": "Adjektive"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Haus",
+              "label": "Haus",
+              "bin": "nomen"
+            },
+            {
+              "value": "groß",
+              "label": "groß",
+              "bin": "adjektive"
+            },
+            {
+              "value": "Blume",
+              "label": "Blume",
+              "bin": "nomen"
+            },
+            {
+              "value": "rot",
+              "label": "rot",
+              "bin": "adjektive"
+            },
+            {
+              "value": "Ball",
+              "label": "Ball",
+              "bin": "nomen"
+            },
+            {
+              "value": "schnell",
+              "label": "schnell",
+              "bin": "adjektive"
+            }
+          ],
+          "answer": "nomen:Haus,Blume,Ball|adjektive:groß,rot,schnell",
+          "id": "de_k2_s11_t03"
+        },
+        {
+          "type": "sort_bins",
+          "prompt": "Sortiere: Nomen oder Adjektiv?",
+          "language": "de",
+          "choice_language": "de",
+          "bins": [
+            {
+              "id": "nomen",
+              "label": "Nomen"
+            },
+            {
+              "id": "adjektive",
+              "label": "Adjektive"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Sonne",
+              "label": "Sonne",
+              "bin": "nomen"
+            },
+            {
+              "value": "warm",
+              "label": "warm",
+              "bin": "adjektive"
+            },
+            {
+              "value": "Baum",
+              "label": "Baum",
+              "bin": "nomen"
+            },
+            {
+              "value": "grün",
+              "label": "grün",
+              "bin": "adjektive"
+            },
+            {
+              "value": "Maus",
+              "label": "Maus",
+              "bin": "nomen"
+            },
+            {
+              "value": "klein",
+              "label": "klein",
+              "bin": "adjektive"
+            }
+          ],
+          "answer": "nomen:Sonne,Baum,Maus|adjektive:warm,grün,klein",
+          "id": "de_k2_s11_t04"
+        },
+        {
+          "type": "sort_bins",
+          "prompt": "Sortiere nach Artikel.",
+          "language": "de",
+          "choice_language": "de",
+          "bins": [
+            {
+              "id": "der",
+              "label": "der"
+            },
+            {
+              "id": "die",
+              "label": "die"
+            },
+            {
+              "id": "das",
+              "label": "das"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Baum",
+              "label": "Baum",
+              "bin": "der"
+            },
+            {
+              "value": "Blume",
+              "label": "Blume",
+              "bin": "die"
+            },
+            {
+              "value": "Haus",
+              "label": "Haus",
+              "bin": "das"
+            },
+            {
+              "value": "Hund",
+              "label": "Hund",
+              "bin": "der"
+            },
+            {
+              "value": "Sonne",
+              "label": "Sonne",
+              "bin": "die"
+            },
+            {
+              "value": "Buch",
+              "label": "Buch",
+              "bin": "das"
+            }
+          ],
+          "answer": "der:Baum,Hund|die:Blume,Sonne|das:Haus,Buch",
+          "id": "de_k2_s11_t05"
+        },
+        {
+          "type": "sort_bins",
+          "prompt": "Sortiere nach Artikel.",
+          "language": "de",
+          "choice_language": "de",
+          "bins": [
+            {
+              "id": "der",
+              "label": "der"
+            },
+            {
+              "id": "die",
+              "label": "die"
+            },
+            {
+              "id": "das",
+              "label": "das"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Mann",
+              "label": "Mann",
+              "bin": "der"
+            },
+            {
+              "value": "Frau",
+              "label": "Frau",
+              "bin": "die"
+            },
+            {
+              "value": "Kind",
+              "label": "Kind",
+              "bin": "das"
+            },
+            {
+              "value": "Ball",
+              "label": "Ball",
+              "bin": "der"
+            },
+            {
+              "value": "Maus",
+              "label": "Maus",
+              "bin": "die"
+            },
+            {
+              "value": "Brot",
+              "label": "Brot",
+              "bin": "das"
+            }
+          ],
+          "answer": "der:Mann,Ball|die:Frau,Maus|das:Kind,Brot",
+          "id": "de_k2_s11_t06"
+        },
+        {
+          "type": "sort_bins",
+          "prompt": "Sortiere: Obst oder Gemüse?",
+          "language": "de",
+          "choice_language": "de",
+          "bins": [
+            {
+              "id": "obst",
+              "label": "Obst"
+            },
+            {
+              "id": "gemuese",
+              "label": "Gemüse"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Apfel",
+              "label": "Apfel",
+              "bin": "obst"
+            },
+            {
+              "value": "Karotte",
+              "label": "Karotte",
+              "bin": "gemuese"
+            },
+            {
+              "value": "Banane",
+              "label": "Banane",
+              "bin": "obst"
+            },
+            {
+              "value": "Tomate",
+              "label": "Tomate",
+              "bin": "gemuese"
+            },
+            {
+              "value": "Birne",
+              "label": "Birne",
+              "bin": "obst"
+            },
+            {
+              "value": "Kartoffel",
+              "label": "Kartoffel",
+              "bin": "gemuese"
+            }
+          ],
+          "answer": "obst:Apfel,Banane,Birne|gemuese:Karotte,Tomate,Kartoffel",
+          "id": "de_k2_s11_t07"
+        },
+        {
+          "type": "sort_bins",
+          "prompt": "Sortiere: Tiere oder Pflanzen?",
+          "language": "de",
+          "choice_language": "de",
+          "bins": [
+            {
+              "id": "tiere",
+              "label": "Tiere"
+            },
+            {
+              "id": "pflanzen",
+              "label": "Pflanzen"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Hund",
+              "label": "Hund",
+              "bin": "tiere"
+            },
+            {
+              "value": "Rose",
+              "label": "Rose",
+              "bin": "pflanzen"
+            },
+            {
+              "value": "Katze",
+              "label": "Katze",
+              "bin": "tiere"
+            },
+            {
+              "value": "Baum",
+              "label": "Baum",
+              "bin": "pflanzen"
+            },
+            {
+              "value": "Maus",
+              "label": "Maus",
+              "bin": "tiere"
+            },
+            {
+              "value": "Blume",
+              "label": "Blume",
+              "bin": "pflanzen"
+            }
+          ],
+          "answer": "tiere:Hund,Katze,Maus|pflanzen:Rose,Baum,Blume",
+          "id": "de_k2_s11_t08"
+        },
+        {
+          "type": "sort_bins",
+          "prompt": "Sortiere: Nomen oder Verb?",
+          "language": "de",
+          "choice_language": "de",
+          "bins": [
+            {
+              "id": "nomen",
+              "label": "Nomen"
+            },
+            {
+              "id": "verben",
+              "label": "Verben"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Schule",
+              "label": "Schule",
+              "bin": "nomen"
+            },
+            {
+              "value": "gehen",
+              "label": "gehen",
+              "bin": "verben"
+            },
+            {
+              "value": "Tisch",
+              "label": "Tisch",
+              "bin": "nomen"
+            },
+            {
+              "value": "schreiben",
+              "label": "schreiben",
+              "bin": "verben"
+            },
+            {
+              "value": "Heft",
+              "label": "Heft",
+              "bin": "nomen"
+            },
+            {
+              "value": "lesen",
+              "label": "lesen",
+              "bin": "verben"
+            }
+          ],
+          "answer": "nomen:Schule,Tisch,Heft|verben:gehen,schreiben,lesen",
+          "id": "de_k2_s11_t09"
+        },
+        {
+          "type": "sort_bins",
+          "prompt": "Sortiere: Nomen oder Adjektiv?",
+          "language": "de",
+          "choice_language": "de",
+          "bins": [
+            {
+              "id": "nomen",
+              "label": "Nomen"
+            },
+            {
+              "id": "adjektive",
+              "label": "Adjektive"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Wasser",
+              "label": "Wasser",
+              "bin": "nomen"
+            },
+            {
+              "value": "kalt",
+              "label": "kalt",
+              "bin": "adjektive"
+            },
+            {
+              "value": "Feuer",
+              "label": "Feuer",
+              "bin": "nomen"
+            },
+            {
+              "value": "heiß",
+              "label": "heiß",
+              "bin": "adjektive"
+            },
+            {
+              "value": "Wind",
+              "label": "Wind",
+              "bin": "nomen"
+            },
+            {
+              "value": "leise",
+              "label": "leise",
+              "bin": "adjektive"
+            }
+          ],
+          "answer": "nomen:Wasser,Feuer,Wind|adjektive:kalt,heiß,leise",
+          "id": "de_k2_s11_t10"
+        },
+        {
+          "type": "sort_bins",
+          "prompt": "Sortiere nach Artikel.",
+          "language": "de",
+          "choice_language": "de",
+          "bins": [
+            {
+              "id": "der",
+              "label": "der"
+            },
+            {
+              "id": "die",
+              "label": "die"
+            },
+            {
+              "id": "das",
+              "label": "das"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Tisch",
+              "label": "Tisch",
+              "bin": "der"
+            },
+            {
+              "value": "Tür",
+              "label": "Tür",
+              "bin": "die"
+            },
+            {
+              "value": "Fenster",
+              "label": "Fenster",
+              "bin": "das"
+            },
+            {
+              "value": "Stuhl",
+              "label": "Stuhl",
+              "bin": "der"
+            },
+            {
+              "value": "Lampe",
+              "label": "Lampe",
+              "bin": "die"
+            },
+            {
+              "value": "Bett",
+              "label": "Bett",
+              "bin": "das"
+            }
+          ],
+          "answer": "der:Tisch,Stuhl|die:Tür,Lampe|das:Fenster,Bett",
+          "id": "de_k2_s11_t11"
+        },
+        {
+          "type": "sort_bins",
+          "prompt": "Sortiere: Obst oder Gemüse?",
+          "language": "de",
+          "choice_language": "de",
+          "bins": [
+            {
+              "id": "obst",
+              "label": "Obst"
+            },
+            {
+              "id": "gemuese",
+              "label": "Gemüse"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Orange",
+              "label": "Orange",
+              "bin": "obst"
+            },
+            {
+              "value": "Kartoffel",
+              "label": "Kartoffel",
+              "bin": "gemuese"
+            },
+            {
+              "value": "Traube",
+              "label": "Traube",
+              "bin": "obst"
+            },
+            {
+              "value": "Karotte",
+              "label": "Karotte",
+              "bin": "gemuese"
+            },
+            {
+              "value": "Erdbeere",
+              "label": "Erdbeere",
+              "bin": "obst"
+            },
+            {
+              "value": "Tomate",
+              "label": "Tomate",
+              "bin": "gemuese"
+            }
+          ],
+          "answer": "obst:Orange,Traube,Erdbeere|gemuese:Kartoffel,Karotte,Tomate",
+          "id": "de_k2_s11_t12"
+        }
+      ]
+    }
+  ]
+}

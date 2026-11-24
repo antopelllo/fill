@@ -1,0 +1,1465 @@
+{
+  "subject": "fill_sachunterricht",
+  "language": "de",
+  "grade": 1,
+  "sections": [
+    {
+      "id": "su_k1_s01",
+      "title": "Wetter",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "su_k1_s01_t01",
+          "type": "choice",
+          "prompt": "Finde das Bild: Sonne.",
+          "spoken": "Finde Sonne.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Sonne",
+          "choices": [
+            {
+              "value": "Regenbogen",
+              "label": "Regenbogen",
+              "image": "res://assets/ui/pictures/wetter/regenbogen.png"
+            },
+            {
+              "value": "Sonne",
+              "label": "Sonne",
+              "image": "res://assets/ui/pictures/dinge/sonne.png"
+            },
+            {
+              "value": "Wind",
+              "label": "Wind",
+              "image": "res://assets/ui/pictures/wetter/wind.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k1_s01_t02",
+          "type": "choice",
+          "prompt": "Finde das Bild: Wolke.",
+          "spoken": "Finde Wolke.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Wolke",
+          "choices": [
+            {
+              "value": "Regenbogen",
+              "label": "Regenbogen",
+              "image": "res://assets/ui/pictures/wetter/regenbogen.png"
+            },
+            {
+              "value": "Wind",
+              "label": "Wind",
+              "image": "res://assets/ui/pictures/wetter/wind.png"
+            },
+            {
+              "value": "Wolke",
+              "label": "Wolke",
+              "image": "res://assets/ui/pictures/wetter/wolke.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k1_s01_t03",
+          "type": "choice",
+          "prompt": "Finde das Bild: Regen.",
+          "spoken": "Finde Regen.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Regen",
+          "choices": [
+            {
+              "value": "Regen",
+              "label": "Regen",
+              "image": "res://assets/ui/pictures/wetter/regen.png"
+            },
+            {
+              "value": "Regenbogen",
+              "label": "Regenbogen",
+              "image": "res://assets/ui/pictures/wetter/regenbogen.png"
+            },
+            {
+              "value": "Wind",
+              "label": "Wind",
+              "image": "res://assets/ui/pictures/wetter/wind.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k1_s01_t04",
+          "type": "choice",
+          "prompt": "Finde das Bild: Schnee.",
+          "spoken": "Finde Schnee.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Schnee",
+          "choices": [
+            {
+              "value": "Regenbogen",
+              "label": "Regenbogen",
+              "image": "res://assets/ui/pictures/wetter/regenbogen.png"
+            },
+            {
+              "value": "Schnee",
+              "label": "Schnee",
+              "image": "res://assets/ui/pictures/wetter/schnee.png"
+            },
+            {
+              "value": "Wind",
+              "label": "Wind",
+              "image": "res://assets/ui/pictures/wetter/wind.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k1_s01_t05",
+          "type": "learn_quiz",
+          "prompt": "Was stimmt über Wetter?",
+          "spoken": "Was stimmt über Wetter?",
+          "info_title": "Forscherwissen",
+          "info": "Regen fällt aus Wolken. Wind ist bewegte Luft. Ein Regenbogen erscheint nach Regen und Sonne. Bei Kälte kann Schnee fallen.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Regen fällt aus Wolken.",
+            "Wind ist immer warm.",
+            "Regen kommt aus der Erde."
+          ],
+          "answer": "Regen fällt aus Wolken.",
+          "info_items": [
+            "Regen fällt aus Wolken.",
+            "Wind ist bewegte Luft.",
+            "Ein Regenbogen erscheint nach Regen und Sonne.",
+            "Bei Kälte kann Schnee fallen."
+          ]
+        },
+        {
+          "id": "su_k1_s01_t06",
+          "type": "learn_quiz",
+          "prompt": "Was hast du dir gemerkt?",
+          "spoken": "Was hast du dir gemerkt?",
+          "info_title": "Forscherwissen",
+          "info": "Regen fällt aus Wolken. Wind ist bewegte Luft. Ein Regenbogen erscheint nach Regen und Sonne. Bei Kälte kann Schnee fallen.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Wind ist bewegte Luft.",
+            "Regen kommt aus der Erde.",
+            "Schnee fällt nur im Sommer."
+          ],
+          "answer": "Wind ist bewegte Luft.",
+          "info_items": [
+            "Regen fällt aus Wolken.",
+            "Wind ist bewegte Luft.",
+            "Ein Regenbogen erscheint nach Regen und Sonne.",
+            "Bei Kälte kann Schnee fallen."
+          ]
+        },
+        {
+          "id": "su_k1_s01_t07",
+          "type": "learn_quiz",
+          "prompt": "Welche Aussage passt zu Wetter?",
+          "spoken": "Welche Aussage passt zu Wetter?",
+          "info_title": "Forscherwissen",
+          "info": "Regen fällt aus Wolken. Wind ist bewegte Luft. Ein Regenbogen erscheint nach Regen und Sonne. Bei Kälte kann Schnee fallen.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Regenbogen erscheint nach Regen und Sonne.",
+            "Schnee fällt nur im Sommer.",
+            "Wind ist immer warm."
+          ],
+          "answer": "Ein Regenbogen erscheint nach Regen und Sonne.",
+          "info_items": [
+            "Regen fällt aus Wolken.",
+            "Wind ist bewegte Luft.",
+            "Ein Regenbogen erscheint nach Regen und Sonne.",
+            "Bei Kälte kann Schnee fallen."
+          ]
+        },
+        {
+          "id": "su_k1_s01_t08",
+          "type": "learn_quiz",
+          "prompt": "Was gehört zu Wetter?",
+          "spoken": "Was gehört zu Wetter?",
+          "info_title": "Forscherwissen",
+          "info": "Regen fällt aus Wolken. Wind ist bewegte Luft. Ein Regenbogen erscheint nach Regen und Sonne. Bei Kälte kann Schnee fallen.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Bei Kälte kann Schnee fallen.",
+            "Wind ist immer warm.",
+            "Regen kommt aus der Erde."
+          ],
+          "answer": "Bei Kälte kann Schnee fallen.",
+          "info_items": [
+            "Regen fällt aus Wolken.",
+            "Wind ist bewegte Luft.",
+            "Ein Regenbogen erscheint nach Regen und Sonne.",
+            "Bei Kälte kann Schnee fallen."
+          ]
+        },
+        {
+          "id": "su_k1_s01_t09",
+          "type": "learn_quiz",
+          "prompt": "Welche Aussage ist richtig?",
+          "spoken": "Welche Aussage ist richtig?",
+          "info_title": "Forscherwissen",
+          "info": "Regen fällt aus Wolken. Wind ist bewegte Luft. Ein Regenbogen erscheint nach Regen und Sonne. Bei Kälte kann Schnee fallen.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Regen fällt aus Wolken.",
+            "Wind ist immer warm.",
+            "Regen kommt aus der Erde."
+          ],
+          "answer": "Regen fällt aus Wolken.",
+          "info_items": [
+            "Regen fällt aus Wolken.",
+            "Wind ist bewegte Luft.",
+            "Ein Regenbogen erscheint nach Regen und Sonne.",
+            "Bei Kälte kann Schnee fallen."
+          ]
+        },
+        {
+          "id": "su_k1_s01_t10",
+          "type": "learn_quiz",
+          "prompt": "Was passt zu Wetter?",
+          "spoken": "Was passt zu Wetter?",
+          "info_title": "Forscherwissen",
+          "info": "Regen fällt aus Wolken. Wind ist bewegte Luft. Ein Regenbogen erscheint nach Regen und Sonne. Bei Kälte kann Schnee fallen.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Wind ist bewegte Luft.",
+            "Regen kommt aus der Erde.",
+            "Schnee fällt nur im Sommer."
+          ],
+          "answer": "Wind ist bewegte Luft.",
+          "info_items": [
+            "Regen fällt aus Wolken.",
+            "Wind ist bewegte Luft.",
+            "Ein Regenbogen erscheint nach Regen und Sonne.",
+            "Bei Kälte kann Schnee fallen."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "su_k1_s02",
+      "title": "Tiere & Lebensräume",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "su_k1_s02_t01",
+          "type": "choice",
+          "prompt": "Finde das Bild: Frosch.",
+          "spoken": "Finde Frosch.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Frosch",
+          "choices": [
+            {
+              "value": "Biene",
+              "label": "Biene",
+              "image": "res://assets/ui/animals/biene.png"
+            },
+            {
+              "value": "Frosch",
+              "label": "Frosch",
+              "image": "res://assets/ui/animals/frosch.png"
+            },
+            {
+              "value": "Schnecke",
+              "label": "Schnecke",
+              "image": "res://assets/ui/animals/schnecke.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k1_s02_t02",
+          "type": "choice",
+          "prompt": "Finde das Bild: Fisch.",
+          "spoken": "Finde Fisch.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Fisch",
+          "choices": [
+            {
+              "value": "Biene",
+              "label": "Biene",
+              "image": "res://assets/ui/animals/biene.png"
+            },
+            {
+              "value": "Schnecke",
+              "label": "Schnecke",
+              "image": "res://assets/ui/animals/schnecke.png"
+            },
+            {
+              "value": "Fisch",
+              "label": "Fisch",
+              "image": "res://assets/ui/animals/fisch.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k1_s02_t03",
+          "type": "choice",
+          "prompt": "Finde das Bild: Vogel.",
+          "spoken": "Finde Vogel.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Vogel",
+          "choices": [
+            {
+              "value": "Vogel",
+              "label": "Vogel",
+              "image": "res://assets/ui/animals/vogel.png"
+            },
+            {
+              "value": "Biene",
+              "label": "Biene",
+              "image": "res://assets/ui/animals/biene.png"
+            },
+            {
+              "value": "Schnecke",
+              "label": "Schnecke",
+              "image": "res://assets/ui/animals/schnecke.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k1_s02_t04",
+          "type": "choice",
+          "prompt": "Finde das Bild: Igel.",
+          "spoken": "Finde Igel.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Igel",
+          "choices": [
+            {
+              "value": "Biene",
+              "label": "Biene",
+              "image": "res://assets/ui/animals/biene.png"
+            },
+            {
+              "value": "Igel",
+              "label": "Igel",
+              "image": "res://assets/ui/animals/igel.png"
+            },
+            {
+              "value": "Schnecke",
+              "label": "Schnecke",
+              "image": "res://assets/ui/animals/schnecke.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k1_s02_t05",
+          "type": "learn_quiz",
+          "prompt": "Was stimmt über Tiere & Lebensräume?",
+          "spoken": "Was stimmt über Tiere & Lebensräume?",
+          "info_title": "Forscherwissen",
+          "info": "Fische leben im Wasser. Vögel bauen Nester. Frösche leben am Teich. Igel suchen im Winter einen geschützten Platz.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Fische leben im Wasser.",
+            "Fische leben in der Wüste.",
+            "Vögel bauen Nester unter Wasser."
+          ],
+          "answer": "Fische leben im Wasser.",
+          "info_items": [
+            "Fische leben im Wasser.",
+            "Vögel bauen Nester.",
+            "Frösche leben am Teich.",
+            "Igel suchen im Winter einen geschützten Platz."
+          ]
+        },
+        {
+          "id": "su_k1_s02_t06",
+          "type": "learn_quiz",
+          "prompt": "Was hast du dir gemerkt?",
+          "spoken": "Was hast du dir gemerkt?",
+          "info_title": "Forscherwissen",
+          "info": "Fische leben im Wasser. Vögel bauen Nester. Frösche leben am Teich. Igel suchen im Winter einen geschützten Platz.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Vögel bauen Nester.",
+            "Vögel bauen Nester unter Wasser.",
+            "Igel schlafen im Sommer im Schnee."
+          ],
+          "answer": "Vögel bauen Nester.",
+          "info_items": [
+            "Fische leben im Wasser.",
+            "Vögel bauen Nester.",
+            "Frösche leben am Teich.",
+            "Igel suchen im Winter einen geschützten Platz."
+          ]
+        },
+        {
+          "id": "su_k1_s02_t07",
+          "type": "learn_quiz",
+          "prompt": "Welche Aussage passt zu Tiere & Lebensräume?",
+          "spoken": "Welche Aussage passt zu Tiere & Lebensräume?",
+          "info_title": "Forscherwissen",
+          "info": "Fische leben im Wasser. Vögel bauen Nester. Frösche leben am Teich. Igel suchen im Winter einen geschützten Platz.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Frösche leben am Teich.",
+            "Igel schlafen im Sommer im Schnee.",
+            "Fische leben in der Wüste."
+          ],
+          "answer": "Frösche leben am Teich.",
+          "info_items": [
+            "Fische leben im Wasser.",
+            "Vögel bauen Nester.",
+            "Frösche leben am Teich.",
+            "Igel suchen im Winter einen geschützten Platz."
+          ]
+        },
+        {
+          "id": "su_k1_s02_t08",
+          "type": "learn_quiz",
+          "prompt": "Was gehört zu Tiere & Lebensräume?",
+          "spoken": "Was gehört zu Tiere & Lebensräume?",
+          "info_title": "Forscherwissen",
+          "info": "Fische leben im Wasser. Vögel bauen Nester. Frösche leben am Teich. Igel suchen im Winter einen geschützten Platz.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Igel suchen im Winter einen geschützten Platz.",
+            "Fische leben in der Wüste.",
+            "Vögel bauen Nester unter Wasser."
+          ],
+          "answer": "Igel suchen im Winter einen geschützten Platz.",
+          "info_items": [
+            "Fische leben im Wasser.",
+            "Vögel bauen Nester.",
+            "Frösche leben am Teich.",
+            "Igel suchen im Winter einen geschützten Platz."
+          ]
+        },
+        {
+          "id": "su_k1_s02_t09",
+          "type": "learn_quiz",
+          "prompt": "Welche Aussage ist richtig?",
+          "spoken": "Welche Aussage ist richtig?",
+          "info_title": "Forscherwissen",
+          "info": "Fische leben im Wasser. Vögel bauen Nester. Frösche leben am Teich. Igel suchen im Winter einen geschützten Platz.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Fische leben im Wasser.",
+            "Fische leben in der Wüste.",
+            "Vögel bauen Nester unter Wasser."
+          ],
+          "answer": "Fische leben im Wasser.",
+          "info_items": [
+            "Fische leben im Wasser.",
+            "Vögel bauen Nester.",
+            "Frösche leben am Teich.",
+            "Igel suchen im Winter einen geschützten Platz."
+          ]
+        },
+        {
+          "id": "su_k1_s02_t10",
+          "type": "learn_quiz",
+          "prompt": "Was passt zu Tiere & Lebensräume?",
+          "spoken": "Was passt zu Tiere & Lebensräume?",
+          "info_title": "Forscherwissen",
+          "info": "Fische leben im Wasser. Vögel bauen Nester. Frösche leben am Teich. Igel suchen im Winter einen geschützten Platz.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Vögel bauen Nester.",
+            "Vögel bauen Nester unter Wasser.",
+            "Igel schlafen im Sommer im Schnee."
+          ],
+          "answer": "Vögel bauen Nester.",
+          "info_items": [
+            "Fische leben im Wasser.",
+            "Vögel bauen Nester.",
+            "Frösche leben am Teich.",
+            "Igel suchen im Winter einen geschützten Platz."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "su_k1_s03",
+      "title": "Pflanzen",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "su_k1_s03_t01",
+          "type": "choice",
+          "prompt": "Finde das Bild: Baum.",
+          "spoken": "Finde Baum.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Baum",
+          "choices": [
+            {
+              "value": "Birne",
+              "label": "Birne",
+              "image": "res://assets/ui/pictures/essen/birne.png"
+            },
+            {
+              "value": "Baum",
+              "label": "Baum",
+              "image": "res://assets/ui/pictures/dinge/baum.png"
+            },
+            {
+              "value": "Karotte",
+              "label": "Karotte",
+              "image": "res://assets/ui/pictures/essen/karotte.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k1_s03_t02",
+          "type": "choice",
+          "prompt": "Finde das Bild: Blume.",
+          "spoken": "Finde Blume.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Blume",
+          "choices": [
+            {
+              "value": "Birne",
+              "label": "Birne",
+              "image": "res://assets/ui/pictures/essen/birne.png"
+            },
+            {
+              "value": "Karotte",
+              "label": "Karotte",
+              "image": "res://assets/ui/pictures/essen/karotte.png"
+            },
+            {
+              "value": "Blume",
+              "label": "Blume",
+              "image": "res://assets/ui/pictures/dinge/blume.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k1_s03_t03",
+          "type": "choice",
+          "prompt": "Finde das Bild: Rose.",
+          "spoken": "Finde Rose.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Rose",
+          "choices": [
+            {
+              "value": "Rose",
+              "label": "Rose",
+              "image": "res://assets/ui/pictures/dinge/rose.png"
+            },
+            {
+              "value": "Birne",
+              "label": "Birne",
+              "image": "res://assets/ui/pictures/essen/birne.png"
+            },
+            {
+              "value": "Karotte",
+              "label": "Karotte",
+              "image": "res://assets/ui/pictures/essen/karotte.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k1_s03_t04",
+          "type": "choice",
+          "prompt": "Finde das Bild: Apfel.",
+          "spoken": "Finde Apfel.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Apfel",
+          "choices": [
+            {
+              "value": "Birne",
+              "label": "Birne",
+              "image": "res://assets/ui/pictures/essen/birne.png"
+            },
+            {
+              "value": "Apfel",
+              "label": "Apfel",
+              "image": "res://assets/ui/pictures/essen/apfel.png"
+            },
+            {
+              "value": "Karotte",
+              "label": "Karotte",
+              "image": "res://assets/ui/pictures/essen/karotte.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k1_s03_t05",
+          "type": "learn_quiz",
+          "prompt": "Was stimmt über Pflanzen?",
+          "spoken": "Was stimmt über Pflanzen?",
+          "info_title": "Forscherwissen",
+          "info": "Pflanzen brauchen Wasser. Pflanzen brauchen Licht. Wurzeln halten die Pflanze im Boden. Blätter nehmen Licht auf.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Pflanzen brauchen Wasser.",
+            "Pflanzen brauchen keinen Boden.",
+            "Wurzeln sind Blüten."
+          ],
+          "answer": "Pflanzen brauchen Wasser.",
+          "info_items": [
+            "Pflanzen brauchen Wasser.",
+            "Pflanzen brauchen Licht.",
+            "Wurzeln halten die Pflanze im Boden.",
+            "Blätter nehmen Licht auf."
+          ]
+        },
+        {
+          "id": "su_k1_s03_t06",
+          "type": "learn_quiz",
+          "prompt": "Was hast du dir gemerkt?",
+          "spoken": "Was hast du dir gemerkt?",
+          "info_title": "Forscherwissen",
+          "info": "Pflanzen brauchen Wasser. Pflanzen brauchen Licht. Wurzeln halten die Pflanze im Boden. Blätter nehmen Licht auf.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Pflanzen brauchen Licht.",
+            "Wurzeln sind Blüten.",
+            "Blätter sind unter der Erde."
+          ],
+          "answer": "Pflanzen brauchen Licht.",
+          "info_items": [
+            "Pflanzen brauchen Wasser.",
+            "Pflanzen brauchen Licht.",
+            "Wurzeln halten die Pflanze im Boden.",
+            "Blätter nehmen Licht auf."
+          ]
+        },
+        {
+          "id": "su_k1_s03_t07",
+          "type": "learn_quiz",
+          "prompt": "Welche Aussage passt zu Pflanzen?",
+          "spoken": "Welche Aussage passt zu Pflanzen?",
+          "info_title": "Forscherwissen",
+          "info": "Pflanzen brauchen Wasser. Pflanzen brauchen Licht. Wurzeln halten die Pflanze im Boden. Blätter nehmen Licht auf.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Wurzeln halten die Pflanze im Boden.",
+            "Blätter sind unter der Erde.",
+            "Pflanzen brauchen keinen Boden."
+          ],
+          "answer": "Wurzeln halten die Pflanze im Boden.",
+          "info_items": [
+            "Pflanzen brauchen Wasser.",
+            "Pflanzen brauchen Licht.",
+            "Wurzeln halten die Pflanze im Boden.",
+            "Blätter nehmen Licht auf."
+          ]
+        },
+        {
+          "id": "su_k1_s03_t08",
+          "type": "learn_quiz",
+          "prompt": "Was gehört zu Pflanzen?",
+          "spoken": "Was gehört zu Pflanzen?",
+          "info_title": "Forscherwissen",
+          "info": "Pflanzen brauchen Wasser. Pflanzen brauchen Licht. Wurzeln halten die Pflanze im Boden. Blätter nehmen Licht auf.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Blätter nehmen Licht auf.",
+            "Pflanzen brauchen keinen Boden.",
+            "Wurzeln sind Blüten."
+          ],
+          "answer": "Blätter nehmen Licht auf.",
+          "info_items": [
+            "Pflanzen brauchen Wasser.",
+            "Pflanzen brauchen Licht.",
+            "Wurzeln halten die Pflanze im Boden.",
+            "Blätter nehmen Licht auf."
+          ]
+        },
+        {
+          "id": "su_k1_s03_t09",
+          "type": "learn_quiz",
+          "prompt": "Welche Aussage ist richtig?",
+          "spoken": "Welche Aussage ist richtig?",
+          "info_title": "Forscherwissen",
+          "info": "Pflanzen brauchen Wasser. Pflanzen brauchen Licht. Wurzeln halten die Pflanze im Boden. Blätter nehmen Licht auf.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Pflanzen brauchen Wasser.",
+            "Pflanzen brauchen keinen Boden.",
+            "Wurzeln sind Blüten."
+          ],
+          "answer": "Pflanzen brauchen Wasser.",
+          "info_items": [
+            "Pflanzen brauchen Wasser.",
+            "Pflanzen brauchen Licht.",
+            "Wurzeln halten die Pflanze im Boden.",
+            "Blätter nehmen Licht auf."
+          ]
+        },
+        {
+          "id": "su_k1_s03_t10",
+          "type": "learn_quiz",
+          "prompt": "Was passt zu Pflanzen?",
+          "spoken": "Was passt zu Pflanzen?",
+          "info_title": "Forscherwissen",
+          "info": "Pflanzen brauchen Wasser. Pflanzen brauchen Licht. Wurzeln halten die Pflanze im Boden. Blätter nehmen Licht auf.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Pflanzen brauchen Licht.",
+            "Wurzeln sind Blüten.",
+            "Blätter sind unter der Erde."
+          ],
+          "answer": "Pflanzen brauchen Licht.",
+          "info_items": [
+            "Pflanzen brauchen Wasser.",
+            "Pflanzen brauchen Licht.",
+            "Wurzeln halten die Pflanze im Boden.",
+            "Blätter nehmen Licht auf."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "su_k1_s04",
+      "title": "Körper & Sinne",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "su_k1_s04_t01",
+          "type": "choice",
+          "prompt": "Finde das Bild: Auge.",
+          "spoken": "Finde Auge.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Auge",
+          "choices": [
+            {
+              "value": "Hand",
+              "label": "Hand",
+              "image": "res://assets/ui/pictures/koerper/hand.png"
+            },
+            {
+              "value": "Auge",
+              "label": "Auge",
+              "image": "res://assets/ui/pictures/koerper/auge.png"
+            },
+            {
+              "value": "Fuß",
+              "label": "Fuß",
+              "image": "res://assets/ui/pictures/koerper/fuss.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k1_s04_t02",
+          "type": "choice",
+          "prompt": "Finde das Bild: Ohr.",
+          "spoken": "Finde Ohr.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Ohr",
+          "choices": [
+            {
+              "value": "Hand",
+              "label": "Hand",
+              "image": "res://assets/ui/pictures/koerper/hand.png"
+            },
+            {
+              "value": "Fuß",
+              "label": "Fuß",
+              "image": "res://assets/ui/pictures/koerper/fuss.png"
+            },
+            {
+              "value": "Ohr",
+              "label": "Ohr",
+              "image": "res://assets/ui/pictures/koerper/ohr.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k1_s04_t03",
+          "type": "choice",
+          "prompt": "Finde das Bild: Nase.",
+          "spoken": "Finde Nase.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Nase",
+          "choices": [
+            {
+              "value": "Nase",
+              "label": "Nase",
+              "image": "res://assets/ui/pictures/koerper/nase.png"
+            },
+            {
+              "value": "Hand",
+              "label": "Hand",
+              "image": "res://assets/ui/pictures/koerper/hand.png"
+            },
+            {
+              "value": "Fuß",
+              "label": "Fuß",
+              "image": "res://assets/ui/pictures/koerper/fuss.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k1_s04_t04",
+          "type": "choice",
+          "prompt": "Finde das Bild: Mund.",
+          "spoken": "Finde Mund.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Mund",
+          "choices": [
+            {
+              "value": "Hand",
+              "label": "Hand",
+              "image": "res://assets/ui/pictures/koerper/hand.png"
+            },
+            {
+              "value": "Mund",
+              "label": "Mund",
+              "image": "res://assets/ui/pictures/koerper/mund.png"
+            },
+            {
+              "value": "Fuß",
+              "label": "Fuß",
+              "image": "res://assets/ui/pictures/koerper/fuss.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k1_s04_t05",
+          "type": "learn_quiz",
+          "prompt": "Was stimmt über Körper & Sinne?",
+          "spoken": "Was stimmt über Körper & Sinne?",
+          "info_title": "Forscherwissen",
+          "info": "Mit den Augen sieht man. Mit den Ohren hört man. Die Haut fühlt warm und kalt. Die Nase riecht.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Mit den Augen sieht man.",
+            "Mit den Augen hört man.",
+            "Die Haut sieht Farben."
+          ],
+          "answer": "Mit den Augen sieht man.",
+          "info_items": [
+            "Mit den Augen sieht man.",
+            "Mit den Ohren hört man.",
+            "Die Haut fühlt warm und kalt.",
+            "Die Nase riecht."
+          ]
+        },
+        {
+          "id": "su_k1_s04_t06",
+          "type": "learn_quiz",
+          "prompt": "Was hast du dir gemerkt?",
+          "spoken": "Was hast du dir gemerkt?",
+          "info_title": "Forscherwissen",
+          "info": "Mit den Augen sieht man. Mit den Ohren hört man. Die Haut fühlt warm und kalt. Die Nase riecht.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Mit den Ohren hört man.",
+            "Die Haut sieht Farben.",
+            "Die Nase schmeckt."
+          ],
+          "answer": "Mit den Ohren hört man.",
+          "info_items": [
+            "Mit den Augen sieht man.",
+            "Mit den Ohren hört man.",
+            "Die Haut fühlt warm und kalt.",
+            "Die Nase riecht."
+          ]
+        },
+        {
+          "id": "su_k1_s04_t07",
+          "type": "learn_quiz",
+          "prompt": "Welche Aussage passt zu Körper & Sinne?",
+          "spoken": "Welche Aussage passt zu Körper & Sinne?",
+          "info_title": "Forscherwissen",
+          "info": "Mit den Augen sieht man. Mit den Ohren hört man. Die Haut fühlt warm und kalt. Die Nase riecht.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Die Haut fühlt warm und kalt.",
+            "Die Nase schmeckt.",
+            "Mit den Augen hört man."
+          ],
+          "answer": "Die Haut fühlt warm und kalt.",
+          "info_items": [
+            "Mit den Augen sieht man.",
+            "Mit den Ohren hört man.",
+            "Die Haut fühlt warm und kalt.",
+            "Die Nase riecht."
+          ]
+        },
+        {
+          "id": "su_k1_s04_t08",
+          "type": "learn_quiz",
+          "prompt": "Was gehört zu Körper & Sinne?",
+          "spoken": "Was gehört zu Körper & Sinne?",
+          "info_title": "Forscherwissen",
+          "info": "Mit den Augen sieht man. Mit den Ohren hört man. Die Haut fühlt warm und kalt. Die Nase riecht.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Die Nase riecht.",
+            "Mit den Augen hört man.",
+            "Die Haut sieht Farben."
+          ],
+          "answer": "Die Nase riecht.",
+          "info_items": [
+            "Mit den Augen sieht man.",
+            "Mit den Ohren hört man.",
+            "Die Haut fühlt warm und kalt.",
+            "Die Nase riecht."
+          ]
+        },
+        {
+          "id": "su_k1_s04_t09",
+          "type": "learn_quiz",
+          "prompt": "Welche Aussage ist richtig?",
+          "spoken": "Welche Aussage ist richtig?",
+          "info_title": "Forscherwissen",
+          "info": "Mit den Augen sieht man. Mit den Ohren hört man. Die Haut fühlt warm und kalt. Die Nase riecht.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Mit den Augen sieht man.",
+            "Mit den Augen hört man.",
+            "Die Haut sieht Farben."
+          ],
+          "answer": "Mit den Augen sieht man.",
+          "info_items": [
+            "Mit den Augen sieht man.",
+            "Mit den Ohren hört man.",
+            "Die Haut fühlt warm und kalt.",
+            "Die Nase riecht."
+          ]
+        },
+        {
+          "id": "su_k1_s04_t10",
+          "type": "learn_quiz",
+          "prompt": "Was passt zu Körper & Sinne?",
+          "spoken": "Was passt zu Körper & Sinne?",
+          "info_title": "Forscherwissen",
+          "info": "Mit den Augen sieht man. Mit den Ohren hört man. Die Haut fühlt warm und kalt. Die Nase riecht.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Mit den Ohren hört man.",
+            "Die Haut sieht Farben.",
+            "Die Nase schmeckt."
+          ],
+          "answer": "Mit den Ohren hört man.",
+          "info_items": [
+            "Mit den Augen sieht man.",
+            "Mit den Ohren hört man.",
+            "Die Haut fühlt warm und kalt.",
+            "Die Nase riecht."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "su_k1_s05",
+      "title": "Wasser & Luft",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "su_k1_s05_t01",
+          "type": "choice",
+          "prompt": "Finde das Bild: Wasser.",
+          "spoken": "Finde Wasser.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Wasser",
+          "choices": [
+            {
+              "value": "Schiff",
+              "label": "Schiff",
+              "image": "res://assets/ui/pictures/dinge/schiff.png"
+            },
+            {
+              "value": "Wasser",
+              "label": "Wasser",
+              "image": "res://assets/ui/pictures/essen/wasser.png"
+            },
+            {
+              "value": "Fisch",
+              "label": "Fisch",
+              "image": "res://assets/ui/animals/fisch.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k1_s05_t02",
+          "type": "choice",
+          "prompt": "Finde das Bild: Regen.",
+          "spoken": "Finde Regen.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Regen",
+          "choices": [
+            {
+              "value": "Schiff",
+              "label": "Schiff",
+              "image": "res://assets/ui/pictures/dinge/schiff.png"
+            },
+            {
+              "value": "Fisch",
+              "label": "Fisch",
+              "image": "res://assets/ui/animals/fisch.png"
+            },
+            {
+              "value": "Regen",
+              "label": "Regen",
+              "image": "res://assets/ui/pictures/wetter/regen.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k1_s05_t03",
+          "type": "choice",
+          "prompt": "Finde das Bild: Wolke.",
+          "spoken": "Finde Wolke.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Wolke",
+          "choices": [
+            {
+              "value": "Wolke",
+              "label": "Wolke",
+              "image": "res://assets/ui/pictures/wetter/wolke.png"
+            },
+            {
+              "value": "Schiff",
+              "label": "Schiff",
+              "image": "res://assets/ui/pictures/dinge/schiff.png"
+            },
+            {
+              "value": "Fisch",
+              "label": "Fisch",
+              "image": "res://assets/ui/animals/fisch.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k1_s05_t04",
+          "type": "choice",
+          "prompt": "Finde das Bild: Wind.",
+          "spoken": "Finde Wind.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Wind",
+          "choices": [
+            {
+              "value": "Schiff",
+              "label": "Schiff",
+              "image": "res://assets/ui/pictures/dinge/schiff.png"
+            },
+            {
+              "value": "Wind",
+              "label": "Wind",
+              "image": "res://assets/ui/pictures/wetter/wind.png"
+            },
+            {
+              "value": "Fisch",
+              "label": "Fisch",
+              "image": "res://assets/ui/animals/fisch.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k1_s05_t05",
+          "type": "learn_quiz",
+          "prompt": "Was stimmt über Wasser & Luft?",
+          "spoken": "Was stimmt über Wasser & Luft?",
+          "info_title": "Forscherwissen",
+          "info": "Wasser kann flüssig sein. Eis ist gefrorenes Wasser. Luft kann man nicht sehen. Wind ist bewegte Luft.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Wasser kann flüssig sein.",
+            "Eis ist warmes Wasser.",
+            "Luft ist immer nass."
+          ],
+          "answer": "Wasser kann flüssig sein.",
+          "info_items": [
+            "Wasser kann flüssig sein.",
+            "Eis ist gefrorenes Wasser.",
+            "Luft kann man nicht sehen.",
+            "Wind ist bewegte Luft."
+          ]
+        },
+        {
+          "id": "su_k1_s05_t06",
+          "type": "learn_quiz",
+          "prompt": "Was hast du dir gemerkt?",
+          "spoken": "Was hast du dir gemerkt?",
+          "info_title": "Forscherwissen",
+          "info": "Wasser kann flüssig sein. Eis ist gefrorenes Wasser. Luft kann man nicht sehen. Wind ist bewegte Luft.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Eis ist gefrorenes Wasser.",
+            "Luft ist immer nass.",
+            "Wind steht immer still."
+          ],
+          "answer": "Eis ist gefrorenes Wasser.",
+          "info_items": [
+            "Wasser kann flüssig sein.",
+            "Eis ist gefrorenes Wasser.",
+            "Luft kann man nicht sehen.",
+            "Wind ist bewegte Luft."
+          ]
+        },
+        {
+          "id": "su_k1_s05_t07",
+          "type": "learn_quiz",
+          "prompt": "Welche Aussage passt zu Wasser & Luft?",
+          "spoken": "Welche Aussage passt zu Wasser & Luft?",
+          "info_title": "Forscherwissen",
+          "info": "Wasser kann flüssig sein. Eis ist gefrorenes Wasser. Luft kann man nicht sehen. Wind ist bewegte Luft.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Luft kann man nicht sehen.",
+            "Wind steht immer still.",
+            "Eis ist warmes Wasser."
+          ],
+          "answer": "Luft kann man nicht sehen.",
+          "info_items": [
+            "Wasser kann flüssig sein.",
+            "Eis ist gefrorenes Wasser.",
+            "Luft kann man nicht sehen.",
+            "Wind ist bewegte Luft."
+          ]
+        },
+        {
+          "id": "su_k1_s05_t08",
+          "type": "learn_quiz",
+          "prompt": "Was gehört zu Wasser & Luft?",
+          "spoken": "Was gehört zu Wasser & Luft?",
+          "info_title": "Forscherwissen",
+          "info": "Wasser kann flüssig sein. Eis ist gefrorenes Wasser. Luft kann man nicht sehen. Wind ist bewegte Luft.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Wind ist bewegte Luft.",
+            "Eis ist warmes Wasser.",
+            "Luft ist immer nass."
+          ],
+          "answer": "Wind ist bewegte Luft.",
+          "info_items": [
+            "Wasser kann flüssig sein.",
+            "Eis ist gefrorenes Wasser.",
+            "Luft kann man nicht sehen.",
+            "Wind ist bewegte Luft."
+          ]
+        },
+        {
+          "id": "su_k1_s05_t09",
+          "type": "learn_quiz",
+          "prompt": "Welche Aussage ist richtig?",
+          "spoken": "Welche Aussage ist richtig?",
+          "info_title": "Forscherwissen",
+          "info": "Wasser kann flüssig sein. Eis ist gefrorenes Wasser. Luft kann man nicht sehen. Wind ist bewegte Luft.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Wasser kann flüssig sein.",
+            "Eis ist warmes Wasser.",
+            "Luft ist immer nass."
+          ],
+          "answer": "Wasser kann flüssig sein.",
+          "info_items": [
+            "Wasser kann flüssig sein.",
+            "Eis ist gefrorenes Wasser.",
+            "Luft kann man nicht sehen.",
+            "Wind ist bewegte Luft."
+          ]
+        },
+        {
+          "id": "su_k1_s05_t10",
+          "type": "learn_quiz",
+          "prompt": "Was passt zu Wasser & Luft?",
+          "spoken": "Was passt zu Wasser & Luft?",
+          "info_title": "Forscherwissen",
+          "info": "Wasser kann flüssig sein. Eis ist gefrorenes Wasser. Luft kann man nicht sehen. Wind ist bewegte Luft.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Eis ist gefrorenes Wasser.",
+            "Luft ist immer nass.",
+            "Wind steht immer still."
+          ],
+          "answer": "Eis ist gefrorenes Wasser.",
+          "info_items": [
+            "Wasser kann flüssig sein.",
+            "Eis ist gefrorenes Wasser.",
+            "Luft kann man nicht sehen.",
+            "Wind ist bewegte Luft."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "su_k1_s06",
+      "title": "Müll & Umwelt",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "su_k1_s06_t01",
+          "type": "choice",
+          "prompt": "Finde das Bild: Tonne.",
+          "spoken": "Finde Tonne.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Tonne",
+          "choices": [
+            {
+              "value": "Apfel",
+              "label": "Apfel",
+              "image": "res://assets/ui/pictures/essen/apfel.png"
+            },
+            {
+              "value": "Tonne",
+              "label": "Tonne",
+              "image": "res://assets/ui/pictures/dinge/tonne.png"
+            },
+            {
+              "value": "Banane",
+              "label": "Banane",
+              "image": "res://assets/ui/pictures/essen/banane.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k1_s06_t02",
+          "type": "choice",
+          "prompt": "Finde das Bild: Kanne.",
+          "spoken": "Finde Kanne.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Kanne",
+          "choices": [
+            {
+              "value": "Apfel",
+              "label": "Apfel",
+              "image": "res://assets/ui/pictures/essen/apfel.png"
+            },
+            {
+              "value": "Banane",
+              "label": "Banane",
+              "image": "res://assets/ui/pictures/essen/banane.png"
+            },
+            {
+              "value": "Kanne",
+              "label": "Kanne",
+              "image": "res://assets/ui/pictures/dinge/kanne.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k1_s06_t03",
+          "type": "choice",
+          "prompt": "Finde das Bild: Tasse.",
+          "spoken": "Finde Tasse.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Tasse",
+          "choices": [
+            {
+              "value": "Tasse",
+              "label": "Tasse",
+              "image": "res://assets/ui/pictures/dinge/tasse.png"
+            },
+            {
+              "value": "Apfel",
+              "label": "Apfel",
+              "image": "res://assets/ui/pictures/essen/apfel.png"
+            },
+            {
+              "value": "Banane",
+              "label": "Banane",
+              "image": "res://assets/ui/pictures/essen/banane.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k1_s06_t04",
+          "type": "choice",
+          "prompt": "Finde das Bild: Brot.",
+          "spoken": "Finde Brot.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Brot",
+          "choices": [
+            {
+              "value": "Apfel",
+              "label": "Apfel",
+              "image": "res://assets/ui/pictures/essen/apfel.png"
+            },
+            {
+              "value": "Brot",
+              "label": "Brot",
+              "image": "res://assets/ui/pictures/essen/brot.png"
+            },
+            {
+              "value": "Banane",
+              "label": "Banane",
+              "image": "res://assets/ui/pictures/essen/banane.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k1_s06_t05",
+          "type": "learn_quiz",
+          "prompt": "Was stimmt über Müll & Umwelt?",
+          "spoken": "Was stimmt über Müll & Umwelt?",
+          "info_title": "Forscherwissen",
+          "info": "Papier gehört in die Papiertonne. Glas kann recycelt werden. Bioabfall gehört auf den Kompost. Mülltrennung schützt die Umwelt.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Papier gehört in die Papiertonne.",
+            "Glas gehört in den Biomüll.",
+            "Papier gehört in die Restmülltonne."
+          ],
+          "answer": "Papier gehört in die Papiertonne.",
+          "info_items": [
+            "Papier gehört in die Papiertonne.",
+            "Glas kann recycelt werden.",
+            "Bioabfall gehört auf den Kompost.",
+            "Mülltrennung schützt die Umwelt."
+          ]
+        },
+        {
+          "id": "su_k1_s06_t06",
+          "type": "learn_quiz",
+          "prompt": "Was hast du dir gemerkt?",
+          "spoken": "Was hast du dir gemerkt?",
+          "info_title": "Forscherwissen",
+          "info": "Papier gehört in die Papiertonne. Glas kann recycelt werden. Bioabfall gehört auf den Kompost. Mülltrennung schützt die Umwelt.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Glas kann recycelt werden.",
+            "Papier gehört in die Restmülltonne.",
+            "Mülltrennung schadet der Umwelt."
+          ],
+          "answer": "Glas kann recycelt werden.",
+          "info_items": [
+            "Papier gehört in die Papiertonne.",
+            "Glas kann recycelt werden.",
+            "Bioabfall gehört auf den Kompost.",
+            "Mülltrennung schützt die Umwelt."
+          ]
+        },
+        {
+          "id": "su_k1_s06_t07",
+          "type": "learn_quiz",
+          "prompt": "Welche Aussage passt zu Müll & Umwelt?",
+          "spoken": "Welche Aussage passt zu Müll & Umwelt?",
+          "info_title": "Forscherwissen",
+          "info": "Papier gehört in die Papiertonne. Glas kann recycelt werden. Bioabfall gehört auf den Kompost. Mülltrennung schützt die Umwelt.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Bioabfall gehört auf den Kompost.",
+            "Mülltrennung schadet der Umwelt.",
+            "Glas gehört in den Biomüll."
+          ],
+          "answer": "Bioabfall gehört auf den Kompost.",
+          "info_items": [
+            "Papier gehört in die Papiertonne.",
+            "Glas kann recycelt werden.",
+            "Bioabfall gehört auf den Kompost.",
+            "Mülltrennung schützt die Umwelt."
+          ]
+        },
+        {
+          "id": "su_k1_s06_t08",
+          "type": "learn_quiz",
+          "prompt": "Was gehört zu Müll & Umwelt?",
+          "spoken": "Was gehört zu Müll & Umwelt?",
+          "info_title": "Forscherwissen",
+          "info": "Papier gehört in die Papiertonne. Glas kann recycelt werden. Bioabfall gehört auf den Kompost. Mülltrennung schützt die Umwelt.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Mülltrennung schützt die Umwelt.",
+            "Glas gehört in den Biomüll.",
+            "Papier gehört in die Restmülltonne."
+          ],
+          "answer": "Mülltrennung schützt die Umwelt.",
+          "info_items": [
+            "Papier gehört in die Papiertonne.",
+            "Glas kann recycelt werden.",
+            "Bioabfall gehört auf den Kompost.",
+            "Mülltrennung schützt die Umwelt."
+          ]
+        },
+        {
+          "id": "su_k1_s06_t09",
+          "type": "learn_quiz",
+          "prompt": "Welche Aussage ist richtig?",
+          "spoken": "Welche Aussage ist richtig?",
+          "info_title": "Forscherwissen",
+          "info": "Papier gehört in die Papiertonne. Glas kann recycelt werden. Bioabfall gehört auf den Kompost. Mülltrennung schützt die Umwelt.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Papier gehört in die Papiertonne.",
+            "Glas gehört in den Biomüll.",
+            "Papier gehört in die Restmülltonne."
+          ],
+          "answer": "Papier gehört in die Papiertonne.",
+          "info_items": [
+            "Papier gehört in die Papiertonne.",
+            "Glas kann recycelt werden.",
+            "Bioabfall gehört auf den Kompost.",
+            "Mülltrennung schützt die Umwelt."
+          ]
+        },
+        {
+          "id": "su_k1_s06_t10",
+          "type": "learn_quiz",
+          "prompt": "Was passt zu Müll & Umwelt?",
+          "spoken": "Was passt zu Müll & Umwelt?",
+          "info_title": "Forscherwissen",
+          "info": "Papier gehört in die Papiertonne. Glas kann recycelt werden. Bioabfall gehört auf den Kompost. Mülltrennung schützt die Umwelt.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Glas kann recycelt werden.",
+            "Papier gehört in die Restmülltonne.",
+            "Mülltrennung schadet der Umwelt."
+          ],
+          "answer": "Glas kann recycelt werden.",
+          "info_items": [
+            "Papier gehört in die Papiertonne.",
+            "Glas kann recycelt werden.",
+            "Bioabfall gehört auf den Kompost.",
+            "Mülltrennung schützt die Umwelt."
+          ]
+        }
+      ]
+    }
+  ]
+}

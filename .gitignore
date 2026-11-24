@@ -1,0 +1,37 @@
+# Godot
+.godot/
+.import/
+*.translation
+
+# Builds
+build/
+builds/
+export/
+*.apk
+*.aab
+*.pck
+*.zip
+
+# Android
+android/build/
+android/release/
+*.keystore
+*.jks
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp
+
+# Optionales Piper-Stimmenpaket (GPLv3-Binaries + große Modelle)
+# Installation: tools/fetch_piper.sh [--user-dir] [--web]
+assets/tts/piper/linux-x86_64/
+assets/tts/piper/voices/*.onnx
+assets/tts/piper/voices/*.onnx.json
+assets/tts/web/piper_phonemize.*
+assets/tts/web/ort/
+
+# Interne Referenzen/Screenshots (keine App-Assets)
+beispiel bilder/
+bug screenshots/
+assets/tts/web/voices/

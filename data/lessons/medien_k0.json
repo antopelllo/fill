@@ -1,0 +1,1595 @@
+{
+  "subject": "fill_medienkompetenz",
+  "language": "de",
+  "grade": 0,
+  "sections": [
+    {
+      "id": "me_k0_s01",
+      "title": "Medien erkennen",
+      "type": "mixed",
+      "tasks": [
+        {
+          "type": "sort_bins",
+          "prompt": "Sortiere: Medien oder keine Medien?",
+          "language": "de",
+          "choice_language": "de",
+          "bins": [
+            {
+              "id": "medien",
+              "label": "Medien"
+            },
+            {
+              "id": "keine",
+              "label": "keine Medien"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Buch",
+              "label": "Buch",
+              "bin": "medien"
+            },
+            {
+              "value": "Radio",
+              "label": "Radio",
+              "bin": "medien"
+            },
+            {
+              "value": "Apfel",
+              "label": "Apfel",
+              "bin": "keine"
+            },
+            {
+              "value": "Hund",
+              "label": "Hund",
+              "bin": "keine"
+            },
+            {
+              "value": "Tablet",
+              "label": "Tablet",
+              "bin": "medien"
+            },
+            {
+              "value": "Tisch",
+              "label": "Tisch",
+              "bin": "keine"
+            }
+          ],
+          "answer": "medien:Buch,Radio,Tablet|keine:Apfel,Hund,Tisch",
+          "spoken": "Sortiere: Medien oder keine Medien?",
+          "id": "me_k0_s01_t01"
+        },
+        {
+          "type": "sort_bins",
+          "prompt": "Sortiere: analog oder digital?",
+          "language": "de",
+          "choice_language": "de",
+          "bins": [
+            {
+              "id": "analog",
+              "label": "analog"
+            },
+            {
+              "id": "digital",
+              "label": "digital"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Buch",
+              "label": "Buch",
+              "bin": "analog"
+            },
+            {
+              "value": "Radio",
+              "label": "Radio",
+              "bin": "analog"
+            },
+            {
+              "value": "Tablet",
+              "label": "Tablet",
+              "bin": "digital"
+            },
+            {
+              "value": "Computer",
+              "label": "Computer",
+              "bin": "digital"
+            },
+            {
+              "value": "Handy",
+              "label": "Handy",
+              "bin": "digital"
+            },
+            {
+              "value": "Zeitung",
+              "label": "Zeitung",
+              "bin": "analog"
+            }
+          ],
+          "answer": "analog:Buch,Radio,Zeitung|digital:Tablet,Computer,Handy",
+          "spoken": "Sortiere: analog oder digital?",
+          "id": "me_k0_s01_t02"
+        },
+        {
+          "type": "sort_bins",
+          "prompt": "Sortiere: echt oder gezeichnet?",
+          "language": "de",
+          "choice_language": "de",
+          "bins": [
+            {
+              "id": "echt",
+              "label": "echt"
+            },
+            {
+              "id": "gezeichnet",
+              "label": "gezeichnet"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Foto",
+              "label": "Foto",
+              "bin": "echt"
+            },
+            {
+              "value": "Zeichnung",
+              "label": "Zeichnung",
+              "bin": "gezeichnet"
+            },
+            {
+              "value": "Comic",
+              "label": "Comic",
+              "bin": "gezeichnet"
+            },
+            {
+              "value": "Video",
+              "label": "Video",
+              "bin": "echt"
+            },
+            {
+              "value": "Bild",
+              "label": "Bild",
+              "bin": "gezeichnet"
+            },
+            {
+              "value": "Film",
+              "label": "Film",
+              "bin": "echt"
+            }
+          ],
+          "answer": "echt:Foto,Video,Film|gezeichnet:Zeichnung,Comic,Bild",
+          "spoken": "Sortiere: echt oder gezeichnet?",
+          "id": "me_k0_s01_t03"
+        },
+        {
+          "type": "sort_bins",
+          "prompt": "Sortiere: hören oder sehen?",
+          "language": "de",
+          "choice_language": "de",
+          "bins": [
+            {
+              "id": "hoeren",
+              "label": "hören"
+            },
+            {
+              "id": "sehen",
+              "label": "sehen"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Radio",
+              "label": "Radio",
+              "bin": "hoeren"
+            },
+            {
+              "value": "Buch",
+              "label": "Buch",
+              "bin": "sehen"
+            },
+            {
+              "value": "Fernseher",
+              "label": "Fernseher",
+              "bin": "sehen"
+            },
+            {
+              "value": "Handy",
+              "label": "Handy",
+              "bin": "hoeren"
+            },
+            {
+              "value": "Tablet",
+              "label": "Tablet",
+              "bin": "sehen"
+            },
+            {
+              "value": "Musik",
+              "label": "Musik",
+              "bin": "hoeren"
+            }
+          ],
+          "answer": "hoeren:Radio,Handy,Musik|sehen:Buch,Fernseher,Tablet",
+          "spoken": "Sortiere: hören oder sehen?",
+          "id": "me_k0_s01_t04"
+        },
+        {
+          "type": "sort_bins",
+          "prompt": "Sortiere: laut oder leise?",
+          "language": "de",
+          "choice_language": "de",
+          "bins": [
+            {
+              "id": "laut",
+              "label": "laut"
+            },
+            {
+              "id": "leise",
+              "label": "leise"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Radio",
+              "label": "Radio",
+              "bin": "laut"
+            },
+            {
+              "value": "Fernseher",
+              "label": "Fernseher",
+              "bin": "laut"
+            },
+            {
+              "value": "Buch",
+              "label": "Buch",
+              "bin": "leise"
+            },
+            {
+              "value": "Zeitung",
+              "label": "Zeitung",
+              "bin": "leise"
+            },
+            {
+              "value": "Musik",
+              "label": "Musik",
+              "bin": "laut"
+            },
+            {
+              "value": "Comic",
+              "label": "Comic",
+              "bin": "leise"
+            }
+          ],
+          "answer": "laut:Radio,Fernseher,Musik|leise:Buch,Zeitung,Comic",
+          "spoken": "Sortiere: laut oder leise?",
+          "id": "me_k0_s01_t05"
+        },
+        {
+          "type": "sort_bins",
+          "prompt": "Sortiere: zu Hause oder unterwegs?",
+          "language": "de",
+          "choice_language": "de",
+          "bins": [
+            {
+              "id": "zuhause",
+              "label": "zu Hause"
+            },
+            {
+              "id": "unterwegs",
+              "label": "unterwegs"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Fernseher",
+              "label": "Fernseher",
+              "bin": "zuhause"
+            },
+            {
+              "value": "Computer",
+              "label": "Computer",
+              "bin": "zuhause"
+            },
+            {
+              "value": "Handy",
+              "label": "Handy",
+              "bin": "unterwegs"
+            },
+            {
+              "value": "Tablet",
+              "label": "Tablet",
+              "bin": "unterwegs"
+            },
+            {
+              "value": "Radio",
+              "label": "Radio",
+              "bin": "zuhause"
+            },
+            {
+              "value": "Buch",
+              "label": "Buch",
+              "bin": "unterwegs"
+            }
+          ],
+          "answer": "zuhause:Fernseher,Computer,Radio|unterwegs:Handy,Tablet,Buch",
+          "spoken": "Sortiere: zu Hause oder unterwegs?",
+          "id": "me_k0_s01_t06"
+        },
+        {
+          "id": "me_k0_s01_t07",
+          "type": "learn_quiz",
+          "prompt": "Was stimmt über Medien erkennen?",
+          "spoken": "Was stimmt über Medien erkennen?",
+          "info_title": "Medienwissen",
+          "info": "Ein Buch ist ein Medium. Ein Radio ist ein Medium. Ein Tablet ist ein Medium.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Buch ist ein Medium.",
+            "Ein Apfel ist ein Medium.",
+            "Ein Tisch ist ein Medium."
+          ],
+          "answer": "Ein Buch ist ein Medium.",
+          "info_items": [
+            "Ein Buch ist ein Medium.",
+            "Ein Radio ist ein Medium.",
+            "Ein Tablet ist ein Medium."
+          ]
+        },
+        {
+          "id": "me_k0_s01_t08",
+          "type": "learn_quiz",
+          "prompt": "Was hast du gelernt?",
+          "spoken": "Was hast du gelernt?",
+          "info_title": "Medienwissen",
+          "info": "Ein Buch ist ein Medium. Ein Radio ist ein Medium. Ein Tablet ist ein Medium.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Radio ist ein Medium.",
+            "Ein Tisch ist ein Medium.",
+            "Ein Apfel ist ein Medium."
+          ],
+          "answer": "Ein Radio ist ein Medium.",
+          "info_items": [
+            "Ein Buch ist ein Medium.",
+            "Ein Radio ist ein Medium.",
+            "Ein Tablet ist ein Medium."
+          ]
+        },
+        {
+          "id": "me_k0_s01_t09",
+          "type": "learn_quiz",
+          "prompt": "Welche Aussage passt zu Medien erkennen?",
+          "spoken": "Welche Aussage passt zu Medien erkennen?",
+          "info_title": "Medienwissen",
+          "info": "Ein Buch ist ein Medium. Ein Radio ist ein Medium. Ein Tablet ist ein Medium.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Tablet ist ein Medium.",
+            "Ein Apfel ist ein Medium.",
+            "Ein Tisch ist ein Medium."
+          ],
+          "answer": "Ein Tablet ist ein Medium.",
+          "info_items": [
+            "Ein Buch ist ein Medium.",
+            "Ein Radio ist ein Medium.",
+            "Ein Tablet ist ein Medium."
+          ]
+        },
+        {
+          "id": "me_k0_s01_t10",
+          "type": "learn_quiz",
+          "prompt": "Was hast du dir gemerkt?",
+          "spoken": "Was hast du dir gemerkt?",
+          "info_title": "Medienwissen",
+          "info": "Ein Buch ist ein Medium. Ein Radio ist ein Medium. Ein Tablet ist ein Medium.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Buch ist ein Medium.",
+            "Ein Apfel ist ein Medium.",
+            "Ein Tisch ist ein Medium."
+          ],
+          "answer": "Ein Buch ist ein Medium.",
+          "info_items": [
+            "Ein Buch ist ein Medium.",
+            "Ein Radio ist ein Medium.",
+            "Ein Tablet ist ein Medium."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "me_k0_s02",
+      "title": "Echt oder gezeichnet?",
+      "type": "mixed",
+      "tasks": [
+        {
+          "type": "sort_bins",
+          "prompt": "Sortiere: Medien oder keine Medien?",
+          "language": "de",
+          "choice_language": "de",
+          "bins": [
+            {
+              "id": "medien",
+              "label": "Medien"
+            },
+            {
+              "id": "keine",
+              "label": "keine Medien"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Buch",
+              "label": "Buch",
+              "bin": "medien"
+            },
+            {
+              "value": "Radio",
+              "label": "Radio",
+              "bin": "medien"
+            },
+            {
+              "value": "Apfel",
+              "label": "Apfel",
+              "bin": "keine"
+            },
+            {
+              "value": "Hund",
+              "label": "Hund",
+              "bin": "keine"
+            },
+            {
+              "value": "Tablet",
+              "label": "Tablet",
+              "bin": "medien"
+            },
+            {
+              "value": "Tisch",
+              "label": "Tisch",
+              "bin": "keine"
+            }
+          ],
+          "answer": "medien:Buch,Radio,Tablet|keine:Apfel,Hund,Tisch",
+          "spoken": "Sortiere: Medien oder keine Medien?",
+          "id": "me_k0_s02_t01"
+        },
+        {
+          "type": "sort_bins",
+          "prompt": "Sortiere: analog oder digital?",
+          "language": "de",
+          "choice_language": "de",
+          "bins": [
+            {
+              "id": "analog",
+              "label": "analog"
+            },
+            {
+              "id": "digital",
+              "label": "digital"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Buch",
+              "label": "Buch",
+              "bin": "analog"
+            },
+            {
+              "value": "Radio",
+              "label": "Radio",
+              "bin": "analog"
+            },
+            {
+              "value": "Tablet",
+              "label": "Tablet",
+              "bin": "digital"
+            },
+            {
+              "value": "Computer",
+              "label": "Computer",
+              "bin": "digital"
+            },
+            {
+              "value": "Handy",
+              "label": "Handy",
+              "bin": "digital"
+            },
+            {
+              "value": "Zeitung",
+              "label": "Zeitung",
+              "bin": "analog"
+            }
+          ],
+          "answer": "analog:Buch,Radio,Zeitung|digital:Tablet,Computer,Handy",
+          "spoken": "Sortiere: analog oder digital?",
+          "id": "me_k0_s02_t02"
+        },
+        {
+          "type": "sort_bins",
+          "prompt": "Sortiere: echt oder gezeichnet?",
+          "language": "de",
+          "choice_language": "de",
+          "bins": [
+            {
+              "id": "echt",
+              "label": "echt"
+            },
+            {
+              "id": "gezeichnet",
+              "label": "gezeichnet"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Foto",
+              "label": "Foto",
+              "bin": "echt"
+            },
+            {
+              "value": "Zeichnung",
+              "label": "Zeichnung",
+              "bin": "gezeichnet"
+            },
+            {
+              "value": "Comic",
+              "label": "Comic",
+              "bin": "gezeichnet"
+            },
+            {
+              "value": "Video",
+              "label": "Video",
+              "bin": "echt"
+            },
+            {
+              "value": "Bild",
+              "label": "Bild",
+              "bin": "gezeichnet"
+            },
+            {
+              "value": "Film",
+              "label": "Film",
+              "bin": "echt"
+            }
+          ],
+          "answer": "echt:Foto,Video,Film|gezeichnet:Zeichnung,Comic,Bild",
+          "spoken": "Sortiere: echt oder gezeichnet?",
+          "id": "me_k0_s02_t03"
+        },
+        {
+          "type": "sort_bins",
+          "prompt": "Sortiere: hören oder sehen?",
+          "language": "de",
+          "choice_language": "de",
+          "bins": [
+            {
+              "id": "hoeren",
+              "label": "hören"
+            },
+            {
+              "id": "sehen",
+              "label": "sehen"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Radio",
+              "label": "Radio",
+              "bin": "hoeren"
+            },
+            {
+              "value": "Buch",
+              "label": "Buch",
+              "bin": "sehen"
+            },
+            {
+              "value": "Fernseher",
+              "label": "Fernseher",
+              "bin": "sehen"
+            },
+            {
+              "value": "Handy",
+              "label": "Handy",
+              "bin": "hoeren"
+            },
+            {
+              "value": "Tablet",
+              "label": "Tablet",
+              "bin": "sehen"
+            },
+            {
+              "value": "Musik",
+              "label": "Musik",
+              "bin": "hoeren"
+            }
+          ],
+          "answer": "hoeren:Radio,Handy,Musik|sehen:Buch,Fernseher,Tablet",
+          "spoken": "Sortiere: hören oder sehen?",
+          "id": "me_k0_s02_t04"
+        },
+        {
+          "type": "sort_bins",
+          "prompt": "Sortiere: laut oder leise?",
+          "language": "de",
+          "choice_language": "de",
+          "bins": [
+            {
+              "id": "laut",
+              "label": "laut"
+            },
+            {
+              "id": "leise",
+              "label": "leise"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Radio",
+              "label": "Radio",
+              "bin": "laut"
+            },
+            {
+              "value": "Fernseher",
+              "label": "Fernseher",
+              "bin": "laut"
+            },
+            {
+              "value": "Buch",
+              "label": "Buch",
+              "bin": "leise"
+            },
+            {
+              "value": "Zeitung",
+              "label": "Zeitung",
+              "bin": "leise"
+            },
+            {
+              "value": "Musik",
+              "label": "Musik",
+              "bin": "laut"
+            },
+            {
+              "value": "Comic",
+              "label": "Comic",
+              "bin": "leise"
+            }
+          ],
+          "answer": "laut:Radio,Fernseher,Musik|leise:Buch,Zeitung,Comic",
+          "spoken": "Sortiere: laut oder leise?",
+          "id": "me_k0_s02_t05"
+        },
+        {
+          "type": "sort_bins",
+          "prompt": "Sortiere: zu Hause oder unterwegs?",
+          "language": "de",
+          "choice_language": "de",
+          "bins": [
+            {
+              "id": "zuhause",
+              "label": "zu Hause"
+            },
+            {
+              "id": "unterwegs",
+              "label": "unterwegs"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Fernseher",
+              "label": "Fernseher",
+              "bin": "zuhause"
+            },
+            {
+              "value": "Computer",
+              "label": "Computer",
+              "bin": "zuhause"
+            },
+            {
+              "value": "Handy",
+              "label": "Handy",
+              "bin": "unterwegs"
+            },
+            {
+              "value": "Tablet",
+              "label": "Tablet",
+              "bin": "unterwegs"
+            },
+            {
+              "value": "Radio",
+              "label": "Radio",
+              "bin": "zuhause"
+            },
+            {
+              "value": "Buch",
+              "label": "Buch",
+              "bin": "unterwegs"
+            }
+          ],
+          "answer": "zuhause:Fernseher,Computer,Radio|unterwegs:Handy,Tablet,Buch",
+          "spoken": "Sortiere: zu Hause oder unterwegs?",
+          "id": "me_k0_s02_t06"
+        },
+        {
+          "id": "me_k0_s02_t07",
+          "type": "learn_quiz",
+          "prompt": "Was stimmt über Echt oder gezeichnet?",
+          "spoken": "Was stimmt über Echt oder gezeichnet?",
+          "info_title": "Medienwissen",
+          "info": "Ein Foto kann echt sein. Ein Comic ist gezeichnet. Ein Video kann echt sein.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Foto kann echt sein.",
+            "Jedes Bild ist ein Foto.",
+            "Ein Comic ist immer ein Foto."
+          ],
+          "answer": "Ein Foto kann echt sein.",
+          "info_items": [
+            "Ein Foto kann echt sein.",
+            "Ein Comic ist gezeichnet.",
+            "Ein Video kann echt sein."
+          ]
+        },
+        {
+          "id": "me_k0_s02_t08",
+          "type": "learn_quiz",
+          "prompt": "Was hast du gelernt?",
+          "spoken": "Was hast du gelernt?",
+          "info_title": "Medienwissen",
+          "info": "Ein Foto kann echt sein. Ein Comic ist gezeichnet. Ein Video kann echt sein.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Comic ist gezeichnet.",
+            "Ein Comic ist immer ein Foto.",
+            "Jedes Bild ist ein Foto."
+          ],
+          "answer": "Ein Comic ist gezeichnet.",
+          "info_items": [
+            "Ein Foto kann echt sein.",
+            "Ein Comic ist gezeichnet.",
+            "Ein Video kann echt sein."
+          ]
+        },
+        {
+          "id": "me_k0_s02_t09",
+          "type": "learn_quiz",
+          "prompt": "Welche Aussage passt zu Echt oder gezeichnet?",
+          "spoken": "Welche Aussage passt zu Echt oder gezeichnet?",
+          "info_title": "Medienwissen",
+          "info": "Ein Foto kann echt sein. Ein Comic ist gezeichnet. Ein Video kann echt sein.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Video kann echt sein.",
+            "Jedes Bild ist ein Foto.",
+            "Ein Comic ist immer ein Foto."
+          ],
+          "answer": "Ein Video kann echt sein.",
+          "info_items": [
+            "Ein Foto kann echt sein.",
+            "Ein Comic ist gezeichnet.",
+            "Ein Video kann echt sein."
+          ]
+        },
+        {
+          "id": "me_k0_s02_t10",
+          "type": "learn_quiz",
+          "prompt": "Was hast du dir gemerkt?",
+          "spoken": "Was hast du dir gemerkt?",
+          "info_title": "Medienwissen",
+          "info": "Ein Foto kann echt sein. Ein Comic ist gezeichnet. Ein Video kann echt sein.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Foto kann echt sein.",
+            "Jedes Bild ist ein Foto.",
+            "Ein Comic ist immer ein Foto."
+          ],
+          "answer": "Ein Foto kann echt sein.",
+          "info_items": [
+            "Ein Foto kann echt sein.",
+            "Ein Comic ist gezeichnet.",
+            "Ein Video kann echt sein."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "me_k0_s03",
+      "title": "Gefühle & Medien",
+      "type": "mixed",
+      "tasks": [
+        {
+          "type": "sort_bins",
+          "prompt": "Sortiere: Medien oder keine Medien?",
+          "language": "de",
+          "choice_language": "de",
+          "bins": [
+            {
+              "id": "medien",
+              "label": "Medien"
+            },
+            {
+              "id": "keine",
+              "label": "keine Medien"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Buch",
+              "label": "Buch",
+              "bin": "medien"
+            },
+            {
+              "value": "Radio",
+              "label": "Radio",
+              "bin": "medien"
+            },
+            {
+              "value": "Apfel",
+              "label": "Apfel",
+              "bin": "keine"
+            },
+            {
+              "value": "Hund",
+              "label": "Hund",
+              "bin": "keine"
+            },
+            {
+              "value": "Tablet",
+              "label": "Tablet",
+              "bin": "medien"
+            },
+            {
+              "value": "Tisch",
+              "label": "Tisch",
+              "bin": "keine"
+            }
+          ],
+          "answer": "medien:Buch,Radio,Tablet|keine:Apfel,Hund,Tisch",
+          "spoken": "Sortiere: Medien oder keine Medien?",
+          "id": "me_k0_s03_t01"
+        },
+        {
+          "type": "sort_bins",
+          "prompt": "Sortiere: analog oder digital?",
+          "language": "de",
+          "choice_language": "de",
+          "bins": [
+            {
+              "id": "analog",
+              "label": "analog"
+            },
+            {
+              "id": "digital",
+              "label": "digital"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Buch",
+              "label": "Buch",
+              "bin": "analog"
+            },
+            {
+              "value": "Radio",
+              "label": "Radio",
+              "bin": "analog"
+            },
+            {
+              "value": "Tablet",
+              "label": "Tablet",
+              "bin": "digital"
+            },
+            {
+              "value": "Computer",
+              "label": "Computer",
+              "bin": "digital"
+            },
+            {
+              "value": "Handy",
+              "label": "Handy",
+              "bin": "digital"
+            },
+            {
+              "value": "Zeitung",
+              "label": "Zeitung",
+              "bin": "analog"
+            }
+          ],
+          "answer": "analog:Buch,Radio,Zeitung|digital:Tablet,Computer,Handy",
+          "spoken": "Sortiere: analog oder digital?",
+          "id": "me_k0_s03_t02"
+        },
+        {
+          "type": "sort_bins",
+          "prompt": "Sortiere: echt oder gezeichnet?",
+          "language": "de",
+          "choice_language": "de",
+          "bins": [
+            {
+              "id": "echt",
+              "label": "echt"
+            },
+            {
+              "id": "gezeichnet",
+              "label": "gezeichnet"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Foto",
+              "label": "Foto",
+              "bin": "echt"
+            },
+            {
+              "value": "Zeichnung",
+              "label": "Zeichnung",
+              "bin": "gezeichnet"
+            },
+            {
+              "value": "Comic",
+              "label": "Comic",
+              "bin": "gezeichnet"
+            },
+            {
+              "value": "Video",
+              "label": "Video",
+              "bin": "echt"
+            },
+            {
+              "value": "Bild",
+              "label": "Bild",
+              "bin": "gezeichnet"
+            },
+            {
+              "value": "Film",
+              "label": "Film",
+              "bin": "echt"
+            }
+          ],
+          "answer": "echt:Foto,Video,Film|gezeichnet:Zeichnung,Comic,Bild",
+          "spoken": "Sortiere: echt oder gezeichnet?",
+          "id": "me_k0_s03_t03"
+        },
+        {
+          "type": "sort_bins",
+          "prompt": "Sortiere: hören oder sehen?",
+          "language": "de",
+          "choice_language": "de",
+          "bins": [
+            {
+              "id": "hoeren",
+              "label": "hören"
+            },
+            {
+              "id": "sehen",
+              "label": "sehen"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Radio",
+              "label": "Radio",
+              "bin": "hoeren"
+            },
+            {
+              "value": "Buch",
+              "label": "Buch",
+              "bin": "sehen"
+            },
+            {
+              "value": "Fernseher",
+              "label": "Fernseher",
+              "bin": "sehen"
+            },
+            {
+              "value": "Handy",
+              "label": "Handy",
+              "bin": "hoeren"
+            },
+            {
+              "value": "Tablet",
+              "label": "Tablet",
+              "bin": "sehen"
+            },
+            {
+              "value": "Musik",
+              "label": "Musik",
+              "bin": "hoeren"
+            }
+          ],
+          "answer": "hoeren:Radio,Handy,Musik|sehen:Buch,Fernseher,Tablet",
+          "spoken": "Sortiere: hören oder sehen?",
+          "id": "me_k0_s03_t04"
+        },
+        {
+          "type": "sort_bins",
+          "prompt": "Sortiere: laut oder leise?",
+          "language": "de",
+          "choice_language": "de",
+          "bins": [
+            {
+              "id": "laut",
+              "label": "laut"
+            },
+            {
+              "id": "leise",
+              "label": "leise"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Radio",
+              "label": "Radio",
+              "bin": "laut"
+            },
+            {
+              "value": "Fernseher",
+              "label": "Fernseher",
+              "bin": "laut"
+            },
+            {
+              "value": "Buch",
+              "label": "Buch",
+              "bin": "leise"
+            },
+            {
+              "value": "Zeitung",
+              "label": "Zeitung",
+              "bin": "leise"
+            },
+            {
+              "value": "Musik",
+              "label": "Musik",
+              "bin": "laut"
+            },
+            {
+              "value": "Comic",
+              "label": "Comic",
+              "bin": "leise"
+            }
+          ],
+          "answer": "laut:Radio,Fernseher,Musik|leise:Buch,Zeitung,Comic",
+          "spoken": "Sortiere: laut oder leise?",
+          "id": "me_k0_s03_t05"
+        },
+        {
+          "type": "sort_bins",
+          "prompt": "Sortiere: zu Hause oder unterwegs?",
+          "language": "de",
+          "choice_language": "de",
+          "bins": [
+            {
+              "id": "zuhause",
+              "label": "zu Hause"
+            },
+            {
+              "id": "unterwegs",
+              "label": "unterwegs"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Fernseher",
+              "label": "Fernseher",
+              "bin": "zuhause"
+            },
+            {
+              "value": "Computer",
+              "label": "Computer",
+              "bin": "zuhause"
+            },
+            {
+              "value": "Handy",
+              "label": "Handy",
+              "bin": "unterwegs"
+            },
+            {
+              "value": "Tablet",
+              "label": "Tablet",
+              "bin": "unterwegs"
+            },
+            {
+              "value": "Radio",
+              "label": "Radio",
+              "bin": "zuhause"
+            },
+            {
+              "value": "Buch",
+              "label": "Buch",
+              "bin": "unterwegs"
+            }
+          ],
+          "answer": "zuhause:Fernseher,Computer,Radio|unterwegs:Handy,Tablet,Buch",
+          "spoken": "Sortiere: zu Hause oder unterwegs?",
+          "id": "me_k0_s03_t06"
+        },
+        {
+          "id": "me_k0_s03_t07",
+          "type": "learn_quiz",
+          "prompt": "Was stimmt über Gefühle & Medien?",
+          "spoken": "Was stimmt über Gefühle & Medien?",
+          "info_title": "Medienwissen",
+          "info": "Medien können Gefühle auslösen. Nach Medienzeit tut eine Pause gut. Bei unangenehmen Gefühlen hilft ein Gespräch.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Medien können Gefühle auslösen.",
+            "Medien machen nie Gefühle.",
+            "Pausen sind immer schlecht."
+          ],
+          "answer": "Medien können Gefühle auslösen.",
+          "info_items": [
+            "Medien können Gefühle auslösen.",
+            "Nach Medienzeit tut eine Pause gut.",
+            "Bei unangenehmen Gefühlen hilft ein Gespräch."
+          ]
+        },
+        {
+          "id": "me_k0_s03_t08",
+          "type": "learn_quiz",
+          "prompt": "Was hast du gelernt?",
+          "spoken": "Was hast du gelernt?",
+          "info_title": "Medienwissen",
+          "info": "Medien können Gefühle auslösen. Nach Medienzeit tut eine Pause gut. Bei unangenehmen Gefühlen hilft ein Gespräch.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Nach Medienzeit tut eine Pause gut.",
+            "Pausen sind immer schlecht.",
+            "Medien machen nie Gefühle."
+          ],
+          "answer": "Nach Medienzeit tut eine Pause gut.",
+          "info_items": [
+            "Medien können Gefühle auslösen.",
+            "Nach Medienzeit tut eine Pause gut.",
+            "Bei unangenehmen Gefühlen hilft ein Gespräch."
+          ]
+        },
+        {
+          "id": "me_k0_s03_t09",
+          "type": "learn_quiz",
+          "prompt": "Welche Aussage passt zu Gefühle & Medien?",
+          "spoken": "Welche Aussage passt zu Gefühle & Medien?",
+          "info_title": "Medienwissen",
+          "info": "Medien können Gefühle auslösen. Nach Medienzeit tut eine Pause gut. Bei unangenehmen Gefühlen hilft ein Gespräch.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Bei unangenehmen Gefühlen hilft ein Gespräch.",
+            "Medien machen nie Gefühle.",
+            "Pausen sind immer schlecht."
+          ],
+          "answer": "Bei unangenehmen Gefühlen hilft ein Gespräch.",
+          "info_items": [
+            "Medien können Gefühle auslösen.",
+            "Nach Medienzeit tut eine Pause gut.",
+            "Bei unangenehmen Gefühlen hilft ein Gespräch."
+          ]
+        },
+        {
+          "id": "me_k0_s03_t10",
+          "type": "learn_quiz",
+          "prompt": "Was hast du dir gemerkt?",
+          "spoken": "Was hast du dir gemerkt?",
+          "info_title": "Medienwissen",
+          "info": "Medien können Gefühle auslösen. Nach Medienzeit tut eine Pause gut. Bei unangenehmen Gefühlen hilft ein Gespräch.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Medien können Gefühle auslösen.",
+            "Medien machen nie Gefühle.",
+            "Pausen sind immer schlecht."
+          ],
+          "answer": "Medien können Gefühle auslösen.",
+          "info_items": [
+            "Medien können Gefühle auslösen.",
+            "Nach Medienzeit tut eine Pause gut.",
+            "Bei unangenehmen Gefühlen hilft ein Gespräch."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "me_k0_s04",
+      "title": "Gemeinsame Regeln",
+      "type": "mixed",
+      "tasks": [
+        {
+          "type": "sort_bins",
+          "prompt": "Sortiere: Medien oder keine Medien?",
+          "language": "de",
+          "choice_language": "de",
+          "bins": [
+            {
+              "id": "medien",
+              "label": "Medien"
+            },
+            {
+              "id": "keine",
+              "label": "keine Medien"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Buch",
+              "label": "Buch",
+              "bin": "medien"
+            },
+            {
+              "value": "Radio",
+              "label": "Radio",
+              "bin": "medien"
+            },
+            {
+              "value": "Apfel",
+              "label": "Apfel",
+              "bin": "keine"
+            },
+            {
+              "value": "Hund",
+              "label": "Hund",
+              "bin": "keine"
+            },
+            {
+              "value": "Tablet",
+              "label": "Tablet",
+              "bin": "medien"
+            },
+            {
+              "value": "Tisch",
+              "label": "Tisch",
+              "bin": "keine"
+            }
+          ],
+          "answer": "medien:Buch,Radio,Tablet|keine:Apfel,Hund,Tisch",
+          "spoken": "Sortiere: Medien oder keine Medien?",
+          "id": "me_k0_s04_t01"
+        },
+        {
+          "type": "sort_bins",
+          "prompt": "Sortiere: analog oder digital?",
+          "language": "de",
+          "choice_language": "de",
+          "bins": [
+            {
+              "id": "analog",
+              "label": "analog"
+            },
+            {
+              "id": "digital",
+              "label": "digital"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Buch",
+              "label": "Buch",
+              "bin": "analog"
+            },
+            {
+              "value": "Radio",
+              "label": "Radio",
+              "bin": "analog"
+            },
+            {
+              "value": "Tablet",
+              "label": "Tablet",
+              "bin": "digital"
+            },
+            {
+              "value": "Computer",
+              "label": "Computer",
+              "bin": "digital"
+            },
+            {
+              "value": "Handy",
+              "label": "Handy",
+              "bin": "digital"
+            },
+            {
+              "value": "Zeitung",
+              "label": "Zeitung",
+              "bin": "analog"
+            }
+          ],
+          "answer": "analog:Buch,Radio,Zeitung|digital:Tablet,Computer,Handy",
+          "spoken": "Sortiere: analog oder digital?",
+          "id": "me_k0_s04_t02"
+        },
+        {
+          "type": "sort_bins",
+          "prompt": "Sortiere: echt oder gezeichnet?",
+          "language": "de",
+          "choice_language": "de",
+          "bins": [
+            {
+              "id": "echt",
+              "label": "echt"
+            },
+            {
+              "id": "gezeichnet",
+              "label": "gezeichnet"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Foto",
+              "label": "Foto",
+              "bin": "echt"
+            },
+            {
+              "value": "Zeichnung",
+              "label": "Zeichnung",
+              "bin": "gezeichnet"
+            },
+            {
+              "value": "Comic",
+              "label": "Comic",
+              "bin": "gezeichnet"
+            },
+            {
+              "value": "Video",
+              "label": "Video",
+              "bin": "echt"
+            },
+            {
+              "value": "Bild",
+              "label": "Bild",
+              "bin": "gezeichnet"
+            },
+            {
+              "value": "Film",
+              "label": "Film",
+              "bin": "echt"
+            }
+          ],
+          "answer": "echt:Foto,Video,Film|gezeichnet:Zeichnung,Comic,Bild",
+          "spoken": "Sortiere: echt oder gezeichnet?",
+          "id": "me_k0_s04_t03"
+        },
+        {
+          "type": "sort_bins",
+          "prompt": "Sortiere: hören oder sehen?",
+          "language": "de",
+          "choice_language": "de",
+          "bins": [
+            {
+              "id": "hoeren",
+              "label": "hören"
+            },
+            {
+              "id": "sehen",
+              "label": "sehen"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Radio",
+              "label": "Radio",
+              "bin": "hoeren"
+            },
+            {
+              "value": "Buch",
+              "label": "Buch",
+              "bin": "sehen"
+            },
+            {
+              "value": "Fernseher",
+              "label": "Fernseher",
+              "bin": "sehen"
+            },
+            {
+              "value": "Handy",
+              "label": "Handy",
+              "bin": "hoeren"
+            },
+            {
+              "value": "Tablet",
+              "label": "Tablet",
+              "bin": "sehen"
+            },
+            {
+              "value": "Musik",
+              "label": "Musik",
+              "bin": "hoeren"
+            }
+          ],
+          "answer": "hoeren:Radio,Handy,Musik|sehen:Buch,Fernseher,Tablet",
+          "spoken": "Sortiere: hören oder sehen?",
+          "id": "me_k0_s04_t04"
+        },
+        {
+          "type": "sort_bins",
+          "prompt": "Sortiere: laut oder leise?",
+          "language": "de",
+          "choice_language": "de",
+          "bins": [
+            {
+              "id": "laut",
+              "label": "laut"
+            },
+            {
+              "id": "leise",
+              "label": "leise"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Radio",
+              "label": "Radio",
+              "bin": "laut"
+            },
+            {
+              "value": "Fernseher",
+              "label": "Fernseher",
+              "bin": "laut"
+            },
+            {
+              "value": "Buch",
+              "label": "Buch",
+              "bin": "leise"
+            },
+            {
+              "value": "Zeitung",
+              "label": "Zeitung",
+              "bin": "leise"
+            },
+            {
+              "value": "Musik",
+              "label": "Musik",
+              "bin": "laut"
+            },
+            {
+              "value": "Comic",
+              "label": "Comic",
+              "bin": "leise"
+            }
+          ],
+          "answer": "laut:Radio,Fernseher,Musik|leise:Buch,Zeitung,Comic",
+          "spoken": "Sortiere: laut oder leise?",
+          "id": "me_k0_s04_t05"
+        },
+        {
+          "type": "sort_bins",
+          "prompt": "Sortiere: zu Hause oder unterwegs?",
+          "language": "de",
+          "choice_language": "de",
+          "bins": [
+            {
+              "id": "zuhause",
+              "label": "zu Hause"
+            },
+            {
+              "id": "unterwegs",
+              "label": "unterwegs"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Fernseher",
+              "label": "Fernseher",
+              "bin": "zuhause"
+            },
+            {
+              "value": "Computer",
+              "label": "Computer",
+              "bin": "zuhause"
+            },
+            {
+              "value": "Handy",
+              "label": "Handy",
+              "bin": "unterwegs"
+            },
+            {
+              "value": "Tablet",
+              "label": "Tablet",
+              "bin": "unterwegs"
+            },
+            {
+              "value": "Radio",
+              "label": "Radio",
+              "bin": "zuhause"
+            },
+            {
+              "value": "Buch",
+              "label": "Buch",
+              "bin": "unterwegs"
+            }
+          ],
+          "answer": "zuhause:Fernseher,Computer,Radio|unterwegs:Handy,Tablet,Buch",
+          "spoken": "Sortiere: zu Hause oder unterwegs?",
+          "id": "me_k0_s04_t06"
+        },
+        {
+          "id": "me_k0_s04_t07",
+          "type": "learn_quiz",
+          "prompt": "Was stimmt über Gemeinsame Regeln?",
+          "spoken": "Was stimmt über Gemeinsame Regeln?",
+          "info_title": "Medienwissen",
+          "info": "Man fragt vor einem Foto. Man macht Bildschirmpausen. Man bleibt freundlich.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Man fragt vor einem Foto.",
+            "Man teilt Fotos ohne Fragen.",
+            "Man beleidigt andere."
+          ],
+          "answer": "Man fragt vor einem Foto.",
+          "info_items": [
+            "Man fragt vor einem Foto.",
+            "Man macht Bildschirmpausen.",
+            "Man bleibt freundlich."
+          ]
+        },
+        {
+          "id": "me_k0_s04_t08",
+          "type": "learn_quiz",
+          "prompt": "Was hast du gelernt?",
+          "spoken": "Was hast du gelernt?",
+          "info_title": "Medienwissen",
+          "info": "Man fragt vor einem Foto. Man macht Bildschirmpausen. Man bleibt freundlich.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Man macht Bildschirmpausen.",
+            "Man beleidigt andere.",
+            "Man teilt Fotos ohne Fragen."
+          ],
+          "answer": "Man macht Bildschirmpausen.",
+          "info_items": [
+            "Man fragt vor einem Foto.",
+            "Man macht Bildschirmpausen.",
+            "Man bleibt freundlich."
+          ]
+        },
+        {
+          "id": "me_k0_s04_t09",
+          "type": "learn_quiz",
+          "prompt": "Welche Aussage passt zu Gemeinsame Regeln?",
+          "spoken": "Welche Aussage passt zu Gemeinsame Regeln?",
+          "info_title": "Medienwissen",
+          "info": "Man fragt vor einem Foto. Man macht Bildschirmpausen. Man bleibt freundlich.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Man bleibt freundlich.",
+            "Man teilt Fotos ohne Fragen.",
+            "Man beleidigt andere."
+          ],
+          "answer": "Man bleibt freundlich.",
+          "info_items": [
+            "Man fragt vor einem Foto.",
+            "Man macht Bildschirmpausen.",
+            "Man bleibt freundlich."
+          ]
+        },
+        {
+          "id": "me_k0_s04_t10",
+          "type": "learn_quiz",
+          "prompt": "Was hast du dir gemerkt?",
+          "spoken": "Was hast du dir gemerkt?",
+          "info_title": "Medienwissen",
+          "info": "Man fragt vor einem Foto. Man macht Bildschirmpausen. Man bleibt freundlich.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Man fragt vor einem Foto.",
+            "Man teilt Fotos ohne Fragen.",
+            "Man beleidigt andere."
+          ],
+          "answer": "Man fragt vor einem Foto.",
+          "info_items": [
+            "Man fragt vor einem Foto.",
+            "Man macht Bildschirmpausen.",
+            "Man bleibt freundlich."
+          ]
+        }
+      ]
+    }
+  ]
+}

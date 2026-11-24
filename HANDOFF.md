@@ -1,0 +1,376 @@
+# HANDOFF – Fill (Stand 23.11.2026)
+
+Diese Datei ist der Einstieg für eine neue Sitzung. Für Details nur zusätzlich
+`ARCHITECTURE.md` lesen; nicht den gesamten Quellbaum scannen.
+
+## Projektstatus
+
+Die komplette MVP-App ist umgesetzt:
+
+- Godot 4.7.2, GDScript, Landscape 1280×720, GL Compatibility
+- Hauptmenü 3×2 (6 Fächer), ComingSoon, GradeSelector, PIN-/Elternbereich
+- Lesson Runner: 10 Zitronen, Numpad, Voll-Tastatur, Choice, Bild-Choice,
+  Drag-and-Drop (Text/Bild), Audio-Modus, 1-s-Feedback, 50 %-Regel, Münzbelohnung
+- Deutsch-Inhalte: **696 Aufgaben in 57 Abschnitten** (`data/lessons/deutsch_k0–k4.json`)
+- Englisch-Inhalte: **468 Aufgaben in 39 Abschnitten** (Audio/Bild in K1–K2,
+  Lesen/Schreiben ab K3, neuer Phonics/TPR/Story-Prototyp);
+  Code: **288 Aufgaben in 24 Abschnitten**
+- Sachunterricht: **280 Aufgaben in 28 Abschnitten** (`sachunterricht_k0–k4`)
+- Medienkompetenz: **260 Aufgaben in 26 Abschnitten** (`medien_k0–k4`)
+- Gesamt: **1.992 JSON-Aufgaben in 174 Abschnitten**
+- Bildbibliothek: **142 Bilder** (127 Basis + 15 neue Medien-/Forschungs-Icons; 20 Tiere in
+  `assets/ui/animals/`, weitere in `assets/ui/pictures/<kategorie>/`) für
+  Bild-Auswahl und Bild-Drag; Diktate besitzen `context`, den der Vorlese-Button
+  zusammen mit dem Wort liest
+- FillMath: **63 generative Themenabschnitte** in `MathGenerator.CURRICULUM`
+  (neu: interaktiver Zahlenstrahl, Waage, Uhr, Geld, Streifenmodell),
+  Fortschritt pro Klasse über `section_progress`
+- Mini-Games **Fill Flight, Lemon Jump, Fill Catcher** mit Münzabzug,
+  Highscore, Eltern-Toggle, Medaillen, „So geht's“-Tutorial, Touch-Gesten,
+  Vorlesen-Button, Safe-Area, Auto-Pause und Rückweg zum Mini-Spiele-Hub
+- TTS: **Web-Release** enthält Piper (Thorsten de, Cori en) fest (GPLv3+ wegen
+  espeak-ng; `SOURCE-OFFER.md`); Linux Piper optional/auto
+  (`tools/fetch_piper.sh`); Android/F-Droid nutzt System-TTS (kein GPL).
+  Toggle im Elternbereich (`settings.neural_voice_enabled`).
+- Speichern: atomar mit `.tmp` + `.bak`, Save-Schema in `ARCHITECTURE.md`
+
+## Builds
+
+- Web: `build/web/` – **305 MB** mit Piper-Paket (WASM, ONNX Runtime, Thorsten +
+  Cori); GPLv3-Quellenangebot `SOURCE-OFFER.md`, Lizenzen in `LICENSES/`.
+  Permissiv: `FILL_NO_PIPER=1 tools/build_web.sh` → ca. 42 MB (nur Browser-TTS).
+- Android Debug: `build/android/fill-debug.apk` – **29 MB** (ohne TTS-Paket,
+  mit `LICENSES/`), signiert, arm64, System-TTS,
+  Package `org.fill.learning`, targetSdk 36, keine Internet-Berechtigung.
+- F-Droid: `build/android/fill-unsigned.apk` – **28 MB**, unsigniert (F-Droid
+  signiert), keine GPL-Dateien, System-TTS; Preset `Android F-Droid`,
+  Metadaten/Build-Skripte unter `fdroid/`.
+- AAB-Preset vorhanden, aber **nicht signiert gebaut** (Release-Keystore nötig)
+- Export-Templates installiert unter `~/.local/share/godot/export_templates/4.7.2.stable`
+- Java-SDK in Godot: `/home/anto/android-studio/jbr`
+- Debug-Keystore: `~/.local/share/godot/keystores/debug.keystore`
+
+## Letzte Änderungen
+
+- Mathe-Texte: Zahlen über 20 werden in Aufgaben und Vorlesetexten als
+  Ziffern ausgegeben (Zahlen bis 20 bleiben ausgeschrieben); Uhrzeiten,
+  Preise mit großen Cent-Beträgen und Einheiten bleiben dadurch lesbar.
+- Aufgaben-Generator im Elternbereich: eigener An/Aus-Schalter, Sammlungen pro
+  Fach/Klasse, Aufgabeneditor für alle Lesson-Typen + FillCode, Asset-Picker,
+  eigene JSON-Dateien unter `user://generated_lessons/`, Einzel-Löschen und
+  Einbindung in LessonLoader/MathRunner/CodeLessonLoader/ReviewManager
+  (`TaskLibrary`, `TaskGenerator`, `AssetPicker`).
+- Mini-Games auf Touch-/Android-Niveau ausgebaut: eigene Bühnen (Sonne,
+  Ballon, Garten, Marktstand), Tutorial-Karten mit animierten Gesten,
+  TTS-Vorlesen, Medaillen-Icons, Herzen/Zeitbalken, Safe-Area,
+  Android-Zurück, Auto-Pause und `MinigameHubScreen` als Rückweg.
+- Minigame-Hub: echte Gameplay-Screenshots als 16:9-Kartenbilder,
+  spielspezifische Icons als Fallback, Vorlesen-Button, „Öffnen“ statt
+  doppeltem Münz-Button, weicher Hintergrund.
+- Web-Build neu exportiert (permissiv ohne Piper, `FILL_NO_PIPER=1`), damit
+  die neue Mini-Game-UI auch im Browser getestet werden kann.
+- Deutsch stark erweitert: Anlaute, Silben, Reime, Bild-Wort-Zuordnung,
+  Kontext-Diktate, Satz-Drag, Wortarten/-familien, Leseverstehen
+- `LessonShell.gd`: Bild-Choice (4 Bilder nebeneinander), Bild-Drag,
+  ein Vorlese-Button für Diktate (Kontext + Wort)
+- `DragTile.gd`: Text-/Bild-Tiles inkl. Bild-Drag-Preview
+- `FillTheme.gd`: NotoSans + Symbol-/Math-Fallbacks (behebt fehlende `− ← ✓`
+  im Web); `allow_system_fallback=false`
+- `TTSManager.gd`: optionales Piper-Paket (`user://piper` → `res://assets/tts/piper`),
+  Settings-Toggle `neural_voice_enabled`, Browser-Stimme als Standard im Web;
+  englische Stimme auf `en_GB-cori-high` (public domain) gewechselt
+- Lizenzlage bereinigt: espeak-ng/Piper/Modelle aus dem Repo (`.gitignore`),
+  `LICENSES/` + `THIRD-PARTY-NOTICES.md`, Export schließt Referenzbilder aus
+- `MathGenerator.gd`: ASCII-Minus im Prompt
+- Web-TTS-Assets: `assets/tts/web/`, Build-Helfer `tools/build_web.sh`
+- Web-Export `index.html` enthält `<script src="tts-assets/fill_tts.js">` über
+  `html/head_include` im Export-Preset
+- WP01: `tools/validate_lessons.py` (nur Python-Stdlib) prüft alle Lesson-JSONs,
+  IDs/Pfade/Typen und die Code-BFS-Semantik; Laufzeit ~0,07 s, aktuell
+  **0 Fehler / 28 Warnungen** (nur Loop-Hinweise).
+- WP02: `LessonLoader` und `CodeLessonLoader` mischen Choice-Optionen
+  (außer `shuffle: false`), mischen Aufgaben (außer `section.ordered: true`) und
+  ziehen aus Pools >10 zufällig 10; Code wird nach `level` sortiert.
+  `de_k0_s03_t05` (Silben 2/3/4) bleibt fest geordnet.
+- WP03: `section_progress[subject][grade]` im SaveManager inkl. Merge für alte
+  Saves; `get_section_index`/`advance_section`. Deutsch/English/Code wählen den
+  Abschnitt pro Klasse und wrappen; Erfolg (≥6/10) erhöht den Index, Fehler
+  nicht. Math bleibt bis WP11 generativ, speichert aber den Index über die Basis.
+- WP04: LessonShell unterstützt `prompt_image` (96 px, Nearest), scrollbare
+  `passage` (22 px, Vorlesen inklusive), Farbfeld-Choices (`color`/`hide_label`),
+  `visual_choice` sowie `visual_numpad` als Einzelgruppe. Layout 1280×720 geprüft.
+- WP05: LessonShell wählt die TTS-Sprache pro Aufruf (Prompt/Passage/Kontext de,
+  Diktat/Audio über `spoken_language`, Choices/Drag über `choice_language`);
+  LessonLoader übernimmt `language` in jede Aufgabe. Linux-Piper und Web-Piper-WASM
+  haben jetzt Deutsch + Englisch (englische Stimme lazy). Web-Build mit
+  Piper-Paket ca. 270 MB, ohne Paket 41 MB.
+- WP06: `FullKeyboardUI` mit ⇧ (einmal groß, Doppeltipp = feststellen, ≥64 px),
+  Großbuchstaben-Anzeige und erweitertem Zeichensatz; `case_sensitive` in
+  LessonControllerBase (ß=ss bleibt) inkl. Vererbung vom Abschnitt über den
+  LessonLoader. Bestand bleibt standardmäßig case-insensitiv.
+- WP07: Neuer Aufgabentyp `order`: gemischte DragTiles, Slot-Reihe mit Antippen/
+  Zurücklegen und Drag-and-Drop, Antwort über `joiner`, max. 6 Kacheln;
+  DropZone um order-Slots erweitert; Validator kannte `order` bereits.
+- WP08: 40 neue 96×96-Bilder (8 Tiere, 6 Essen, 17 Dinge, 2 Schule, 3 Körper,
+  4 Formen) als `.aseprite` + `.png`; `data/picture_index.json` mit allen
+  48 Bildern (8 alte Tiere + 40 neue). Aseprite-Lint: 0 losgelöste/lone Pixel
+  (Teddy: 3 bewusste Detailpixel); Validator 0 Fehler (damals 56 Warnungen);
+  Godot-Import 40 Assets, Headless-Start fehlerfrei.
+- WP10: Mathe-Sofortkorrekturen. Die verwirrende Frage „Wie viele Ecken und
+  Kanten … zusammen?“ ist entfernt; ebene Figuren fragen nur noch getrennt nach
+  „Ecken“ oder „Seiten“, der Kreis wird nicht gezählt. Klasse 1 zeigt Uhrzeiten
+  nur mit :00/:30 und rechnet in 30-/60-Minuten-Schritten; Mal/Geteilt bleibt
+  überall bei maximal 10 × 10. Geometrie: K0 nur Formen erkennen, K1 Ecken/
+  Seiten, K2+ erst mit den späteren Themen (K3-Körper in WP13). 200 Aufgaben je
+  Klasse geprüft, keine alten Formulierungen.
+- WP11–WP13: `MathGenerator.CURRICULUM` mit 55 Abschnitten (K0–K4), 10
+  Aufgaben je Abschnitt aus den Abschnittsthemen, Mix-Abschnitte, `section_title`
+  in jeder Aufgabe; `MathRunner` nutzt `section_progress`. `tools/check_math.gd`
+  prüft 2.750 Durchläufe/27.500 Aufgaben ohne Fehler.
+- WP14–WP19: Deutsch auf 48 Abschnitte/588 Aufgaben erweitert und bereinigt:
+  keine Deutsch-Dublettenwarnungen mehr, K0-Anlaute/Silben/Reime/Farben/
+  Buchstaben, K1 O/I/U/Silben-Order/Nomen/Sätze/Bild-Diktat, K2 Doppelmitlaute/
+  ck-tz/Artikel/Plural/Satzzeichen/ABC/Kurztexte, K3 Verlängern/Ableiten/
+  Dehnungs-h/Zeitformen/Komposita/Steigern/wörtliche Rede/Sachtexte, K4
+  das/dass/s-ss-ß/Satzglieder/Fälle/Perfekt-Futur/Kommas/Wortfelder/lange Texte.
+- WP20–WP23: Englisch auf 28 Abschnitte/336 Aufgaben erweitert; K1/K2
+  Höraufträge mit englischer TTS, Bildern/Farbfeldern, K3/K4 Lesen, Order,
+  Questions, Reading, Spelling; Stufe-B-Bilder in den Pools.
+- WP24: Code auf 20 Abschnitte/240 Aufgaben erweitert; neue Section-Pools auf
+  12; Validator prüft Lösbarkeit, Debug-Startprogramme lösen nicht.
+- WP09/WP26: 56 Stufe-B-Motive (4 Tiere, 13 Essen, 16 Dinge, 6 Schule, 7 Körper,
+  6 Wetter, 4 Formen), Index 104; Aseprite-Lint 0 losgelöste/lone Pixel;
+  Godot-Import 56 Assets; alle JSON-Abschnitte mindestens 12 Aufgaben.
+- WP28: Abschlussprüfung: Validator 0 Fehler/28 Loop-Hinweise, `check_math`
+  27.500 Aufgaben grün, Headless-Start grün, Web-Build 268 MB und
+  Android-Debug-APK 41 MB gebaut; Doku/Pläne aktualisiert.
+- Diktat-Kontexte: 144 Kontextsätze ergänzt (120 Deutsch, 24 Englisch); der
+  Vorlese-Button liest **Kontext + Wort** in einem Schritt;
+  Diktatsprache folgt jetzt dem Fach (Deutsch `de`, Englisch `en`). Das frühere
+  „Ost“ wurde zu „Obst“ (kindgerechter).
+- FillCode-Lehrpfad neu: 4×5 Abschnitte à 12 Aufgaben (240 Level), Progression
+  Sequenz → Drehen → Ecken → Schleife → Debug; ab Kl. 2 Hindernisse/Sammeln/
+  Sparprogramm, Kl. 3 lange Wege/Sammeln+Schleife/2 Fehler, Kl. 4 Labyrinth/
+  Sammelpfad/Debug/enge Limits. Orientierung: Code.org CS Fundamentals und
+  Bee-Bot/DTH. Validator: 0 Fehler/0 Warnungen.
+- Rechtschreib-/Artikel-Audit: 356k-Wörterliste + manuelle Prüfung; alle
+  Wortdiktat-Kontexte enthalten das Zielwort; Artikel der Bildliste und der
+  Artikelaufgaben geprüft. Verbleibende Auffälligkeiten sind bewusste
+  Distraktoren (z. B. „Fens-ter“, „gehn“, „HofSchul“) oder gültige Nebenformen
+  („der Drohn“). „das Haar“ bleibt korrekt (Plural „die Haare“).
+- Mini-Game-Überarbeitung: gemeinsame `src/minigames/shared/` (GameFx, CloudPuff,
+  PickupStar) mit Partikeln, Screenshake, Flash, Pause-Overlay (Esc/P,
+  `get_tree().paused`), 3-2-1-Countdown und Medaillen. Fill Flight: ruhigerer
+  Start, Sammel-Zitronen, Trail, Sonne/Hügel. Lemon Jump: Sterne, perfekte
+  Landungen, Federplattformen, Meilensteine, Wolken-Parallaxe, runde Plattformen.
+  Fill Catcher: Combo ×5, Fieber-Modus, goldene Zitrone (+Leben), Objekt-Glow/
+  Wobble, Theke/Sonne/Wolken. Alle drei mit „Neuer Bestwert!“ und Pause.
+- Textzahlen: „1“ in Fließtexten/UI grammatikalisch ersetzt (1 Elefant → ein
+  Elefant, 1 Zitrone → eine Zitrone, 1 Münze → eine Münze, Füge einen Elefanten,
+  Aufgabe 1 → Aufgabe eins, Noch ein Befehl, Noch einen Stern). IDs und
+  Antworten bleiben Ziffern; die Sachaufgaben-Zahlen beginnen bei 2.
+- Sachaufgaben-Difficulty-Pass: K2–K4 deutlich angehoben (K2 Übertrag/Borgen,
+  Zwei-Schritt, Wechselgeld, Teilen; K3 dreistellige Zwei-Schritt-Aufgaben,
+  Division mit Rest, Längen/Gewicht/Zeit; K4 Rabatt, Bus-Rundung, Durchschnitt,
+  Zaun, km/m, 2×2-Multiplikation, Brüche, Budget, Skalierung). K1 bleibt
+  altersgerecht einstufig im ZR 20. Zusätzlich Unit-Lokalisierungsbug behoben,
+  der „läuft“ zu „Literäuft“ machen konnte.
+- Numpad-Layout: `NumpadUI.apply_fit()` skaliert Tasten/Tastatur bei
+  zweizeiligen oder langen Mathe-Prompts (0,68–1,0) anhand der freien Höhe;
+  LessonShell misst Karte + Viewport und verhindert das Hinausschieben unter
+  den Bildschirmrand (auch bei `visual_numpad` mit Bild-Gleichung).
+- Interaktions-P0: Neue Task-Typen `match_pairs`, `memory`, `sort_bins`,
+  `scene_tap`, `story`, `spot_error`, `teach_fill`, `number_line`, `balance`,
+  `bar_model`, `clock_set`, `money_pay`, `trace`, `tap_rhythm` in LessonShell,
+  Validator und (teilweise) MathGenerator; englische Tastatur (QWERTY,
+  `max_length`), Toleranz-Check im Controller, `prompt_language`.
+- Englisch-Prototyp: 10 neue Abschnitte/120 Aufgaben (Phonics, TPR, Memory,
+  Sight Words, Satzbau, Story, a/an, Reading: Why?, Write & Explain).
+- Interaktive Mathe: K2 „Interaktiv: Strahl, Waage, Uhr, Geld“, K3
+  „Streifenmodell“; check_math 31.500 Aufgaben grün.
+- Sticker/Quests: `RewardManager` (Autoload) mit `stickers`, `weekly_quest`,
+  `weekly_stats`; ein Sticker pro Abschnitt, drei Abschnitte/Woche →
+  Bonus-Sticker + Münze; `StickerAlbum` (Stern im Hauptmenü), Wochenzeile im
+  Elternbereich. Review-Antworten zählen in die Wochenstatistik.
+- Review/Spacing: `ReviewManager` (Autoload) mit `review_queue` und Intervallen
+  1/3/7/14/30 Tage; `LessonControllerBase` meldet Ergebnisse, ReviewRunner
+  (LessonShell) spielt fällige JSON-Aufgaben fächerübergreifend, Hauptmenü-Button
+  „Wiederholen (n)“, Eltern-Stat „Wiederholen“.
+- CodeRunner-P0b: `parsons`, `predict`, `trace_path` und `modify` (Debug-Alias)
+  inkl. Loader/Validator; neue K2-Section „Programm-Puzzle“ (6 Parsons,
+  3 Vorhersagen, 3 Weg-Tippen).
+- Trace-Aufgaben: Erfolg bei 45 % der Wegpunkte innerhalb 0,22 (statt
+  0,65/0,16); nur der graue Buchstabe dient als Vorlage (kein zusätzlicher
+  Guide-Pfad/Startpunkt). „Fertig“ bei zu wenig Tinte markiert nicht mehr
+  sofort falsch, sondern zeigt „Spure weiter“; Löschen setzt den Hinweis zurück.
+- Prompt-Cleanup FillMedien/FillSach: Abschnitts-/Klassen-Einleitungen wie
+  „K3 Quellen prüfen:“ entfernt; Sachkunde ohne Abschnittsklammer. Memory-,
+  Tipp-, Szenario-, Quellen-Check- und Experiment-Aufgaben entfernt, weil sie
+  zwei Antworten am Stück verlangten oder verneint waren. Lernkarten-Quiz
+  (`learn_quiz`) mit seitlichem „Wissen“-Button: Quizfrage direkt im Zentrum,
+  Merksätze im Popup als separate Vorlese-Buttons; der Haupt-Vorlese-Button
+  liest nur die aktuelle Frage. Pro Abschnitt 10 gemischte Aufgaben.
+  Duplikatprüfung zählt pro Abschnitt.
+- Fehlerdialog in LessonShell-Fächern: Nach einer falschen Antwort erscheint
+  die Auswahl „Neuer Versuch“, „Richtige Lösung anzeigen“ (zeigt die Lösung,
+  bleibt bis zum eigenen Klick auf „Weiter“) oder „Weiter“. ReviewRunner
+  nutzt denselben Dialog; die Lösung wird nicht als richtig gewertet.
+- P0–P8 neue Fächer: **FillSach** (28 Abschnitte/280 Aufgaben) und
+  **FillMedien** (26/260) inkl. SubjectRegistry, Runner, JSONs, Icons,
+  Validator, Review/Sticker, Elternanalyse. MainMenu 3×2; 15 neue
+  Medien-/Forschungs-Icons. Gesamt 1.992 JSON-Aufgaben, Validator 0/0,
+  check_math 31.500. Lernkarten-Quiz (`learn_quiz`) mit seitlichem
+  „Wissen“-Button: Quizfrage direkt im Zentrum, Merksätze im Popup als
+  separate Vorlese-Buttons; Haupt-Vorlesen liest nur die aktuelle Frage.
+- P2-Abschluss: Deutsch +3 Abschnitte (Anlaut-Memory, Buchstaben nachspuren,
+  Fälle im Satz), Mathe +6 interaktive Abschnitte, Code +3 Sections, neue
+  Bildkategorien Kleidung/Berufe/Gefühle/Räume (23 Einträge, 6 neue Berufe-
+  PNGs) und Englisch-Section „Clothes, Jobs & Feelings“. Validator 0/0,
+  check_math 31.500 Aufgaben.
+- Adaptive Mathe: `MathGenerator.difficulty` (0,8–1,15) aus der Erfolgsquote
+  skaliert Zahlenräume, Faktoren, Preise, Streifen-Teile und Zahlenstrahl sanft;
+  Review/Spacing, Sticker/Quests und Wochenreport sind umgesetzt.
+- Audio-Einstellungen: Elternbereich hat jetzt getrennte Lautstärkeregler für
+  Systemtöne (`settings.sfx_volume`) und Sprache (`settings.tts_volume`), inkl.
+  Prozentanzeige sowie SFX-/Sprach-Probe beim Loslassen. TTS-Lautstärke wirkt auf
+  Piper/Web-Wrapper, Browser-Speech und den System-TTS-Parameter (`spd-say -i`,
+  Android-Volume); `music_volume` ist gespeichert und der dritte Regler sichtbar,
+  aber deaktiviert („Bald verfügbar“). Die dekorative SideMascot-Leiste im
+  Elternbereich entfiel zugunsten der Tonkarte; Fill bleibt im Header.
+- Inhalts-/UI-Audit: K0-Bildaufgaben nutzen jetzt den Akkusativ
+  („Drücke auf den Elefanten/Löwen/Hasen/Affen“, „Ziehe den …“), K2-Mehrzahl
+  „eine Maus/Hand/Blume“, eindeutige K4-Fall-/Kommaaufgaben, großgeschriebene
+  Satzantworten und korrigierte Kleinigkeiten (Zahl Sieben, Wichtiges, Iah,
+  Schule/Sonne als Grundwort, saisonale Fragen). Diktate haben nur noch einen
+  Vorlese-Button (Kontext + Wort). `validate_lessons.py` prüft zusätzlich
+  Artikel/Gender, schwache Nomen, Akkusativ-Templates und deutsche
+  Anführungszeichen; 0 Fehler/0 Warnungen.
+- Skalierung/Positionierung: neuer Autoload `LayoutManager` öffnet das
+  Desktop-Fenster mit 90 % des nutzbaren Bildschirms, zentriert und mindestens
+  960×540; äußere Ränder wachsen mit dem Fenster (18–56 px), Android/iOS
+  bekommen Safe-Area-Insets. Basis bleibt 1280×720 (`canvas_items`/`expand`,
+  Rendering in voller Displayauflösung); markiert sind MainMenu, GradeSelector,
+  MinigameHub, ParentDashboard sowie LessonShell (nur Safe Area). Geprüft bei
+  1280×720, 1024×768, 1920×800 und 1728×1044.
+- Elternbereich-Layout: Der Inhalt war 846 px hoch und wurde bei 720 px
+  zentriert, wodurch das Fill-Bild oben abgeschnitten war. Seitenleiste
+  kompakter (Maskottchen 104 px, kleinere Abstände/Ränder/Schriften), jetzt
+  exakt 720 px; Kopf und Sprachblase vollständig sichtbar.
+- Zahlwörter: Alle Zahlen in Mathe-Prompts außer reinen Rechenaufgaben
+  (Grundrechenarten, schriftliches Rechnen, Überschlagen) stehen jetzt als
+  deutsche Zahlwörter: Uhrzeiten („Es ist drei Uhr dreißig“), Geld („einen Euro
+  fünfzig Cent“, „neunzig Cent“), Einheiten („fünfzehn Zentimeter“), Stellenwerte
+  („einen Zehner und zwei Einer“), Zahlenfolgen, Nachbarzahlen („vor der Elf“),
+  Runden, Geometrie und Sachaufgaben. Ein/eine/einen, Satzanfänge und
+  Großschreibung der Zahlwörter als Nomen werden angepasst; K4-Großzahlen
+  bleiben aus Lesbarkeitsgründen Ziffern. Prompt-Schrift skaliert (30/24/20 px),
+  check_math-Limit 180 Zeichen; check_math 0 Fehler, Validator 0/0.
+- Piper fest im Web-Release: `tools/build_web.sh` kopiert standardmäßig Piper-WASM,
+  ONNX Runtime und beide Stimmen; `SOURCE-OFFER.md` + GPL-Text liegen im Build.
+  Web 305 MB (permissiv 42 MB über `FILL_NO_PIPER=1`). Android/F-Droid bleibt
+  ohne GPL (System-TTS); unsigniertes Preset `Android F-Droid` + `fdroid/`
+  (Metadaten, prebuild/build) angelegt. Web-TTS auf Web standardmäßig aktiv.
+- Marken-/TTS-Nacharbeit: Mini-Game → **Fill Flight** (Ordner, Szene, IDs,
+  `highscores.fill_flight`, Save-Migration); Piper aktiviert sich beim ersten
+  Start automatisch, wenn das Paket vorhanden ist (Toggle bleibt); Fallback
+  „Vorlesen nicht verfügbar“ mit Texthervorhebung + SFX in LessonShell und
+  CodeRunner; `tools/check_brands.py` (0 Treffer); Asset-Herkunft in
+  `THIRD-PARTY-NOTICES.md`. Web 41 MB/APK 29 MB neu gebaut, ohne GPL/Referenzen.
+- Lizenz-/TTS-Umbau (permissiv): englische Stimme `en_GB-cori-high` (public
+  domain) statt CC-BY-SA; Piper optional (`settings.neural_voice_enabled`,
+  Elternbereich-Toggle); GPLv3-Paket per `.gitignore` aus dem Repo,
+  `tools/fetch_piper.sh`, `LICENSES/` + `THIRD-PARTY-NOTICES.md`, Export
+  schließt `beispiel bilder/` und `bug screenshots/` aus. Web 42 MB, APK 29 MB;
+  beide Builds enthalten Lizenztexte, keine Stimmen/WASM und keine Referenzbilder.
+
+## Wichtige Befehle
+
+```bash
+cd "/home/anto/projekte/Fill Famaliy"
+
+# Schneller Parse-/Szenencheck
+"/home/anto/Schreibtisch/Godot_v4.7.2-stable_linux.x86_64" --headless --path . --editor --quit
+
+# Spiel starten
+"/home/anto/Schreibtisch/Godot_v4.7.2-stable_linux.x86_64" --path .
+
+# Web bauen (Standard: MIT Piper/GPLv3)
+GODOT_BIN="/home/anto/Schreibtisch/Godot_v4.7.2-stable_linux.x86_64" tools/build_web.sh
+# Permissiver Web-Build ohne Piper
+FILL_NO_PIPER=1 GODOT_BIN="/home/anto/Schreibtisch/Godot_v4.7.2-stable_linux.x86_64" tools/build_web.sh
+# Piper/Stimmen laden (nicht im Repo)
+tools/fetch_piper.sh              # Linux
+tools/fetch_piper.sh --user-dir   # exportierte Linux-Builds
+tools/fetch_piper.sh --web        # Web-Paket
+
+# Web lokal testen
+cd build/web && python3 -m http.server 8000
+
+# Lesson-Inhalte und Code-Level prüfen
+python3 tools/validate_lessons.py
+
+# Mathe-Generator prüfen
+"/home/anto/Schreibtisch/Godot_v4.7.2-stable_linux.x86_64" --headless --path . \
+  --script res://tools/check_math.gd
+
+# Marken-Check (Inhalte + UI)
+python3 tools/check_brands.py
+
+# Android Debug-APK (System-TTS)
+"/home/anto/Schreibtisch/Godot_v4.7.2-stable_linux.x86_64" --headless --path . \
+  --export-debug "Android APK" build/android/fill-debug.apk
+
+# F-Droid: unsignierte Release-APK (F-Droid signiert)
+ANDROID_HOME=/home/anto/Android/Sdk JAVA_HOME=/home/anto/android-studio/jbr \
+  ./fdroid/prebuild.sh
+./fdroid/build.sh
+```
+
+## Vor einer Veröffentlichung (Lizenz)
+
+- `.gitignore` prüfen: `assets/tts/piper/linux-x86_64/`, `assets/tts/piper/voices/*.onnx*`,
+  `assets/tts/web/{ort,piper_phonemize.*}`, `beispiel bilder/`, `bug screenshots/`
+  bleiben aus dem Git-Repo; der Web-Build holt sie über `tools/fetch_piper.sh`.
+- **Web-Release:** enthält GPLv3 (espeak-ng); `SOURCE-OFFER.md` +
+  `LICENSES/GPL-3.0.txt` müssen mit veröffentlicht werden. Keine MIT-only-Aussage.
+- **Android/F-Droid:** keine GPL-Dateien; System-TTS; `fdroid/` nutzen.
+- `FILL_NO_PIPER=1 tools/build_web.sh` erzeugt den permissiven Web-Build.
+- Marken-Check vor Release: `python3 tools/check_brands.py` (0 Treffer).
+- Mini-Game heißt jetzt **Fill Flight** (vorher Flappy Fill); Highscore-Schlüssel
+  `fill_flight` inkl. Save-Migration (alter Schlüssel nur noch im Migrationscode).
+  „Fill“ selbst ist markenrechtlich nicht geprüft.
+
+### Mini-Game-Balancing (nach Spieltests)
+
+- Schwellen: Fill Flight Medaillen 5/15/30, Lemon Jump 80/200/400, Fill Catcher
+  30/70/120; Federplattform ab Score 140; Fieber ab Serie 12 (6 s, ×2).
+- Werte stehen in `FillFlight.gd` / `LemonJump.gd` / `FillCatcher.gd` und
+  `GameFx.medal_for(...)`; bei Bedarf dort anpassen.
+
+## Bekannte Punkte / nächste sinnvolle Aufgaben
+
+1. **Web-Export-Hänger:** Der Headless-Export schreibt alle Dateien vollständig,
+   beendet sich hier aber manchmal nicht (nach `DONE savepack`). Workaround:
+   `tools/build_web.sh` nutzt Timeout und kopiert danach die TTS-Assets.
+   Bei nächster Gelegenheit Ursache prüfen (offene Godot-Editor-Instanz?).
+2. **AAB:** Preset ist fertig; Release-Keystore eintragen und signiert bauen.
+3. **Web-Größe:** Mit Piper 305 MB, ohne Piper (`FILL_NO_PIPER=1`) 42 MB. Für
+   kleinere Pakete `de_DE-thorsten-medium/low` wählen; Pfade:
+   `TTSManager.PIPER_VOICE_FILES`, `assets/tts/web/fill_tts.js`,
+   `tools/build_web.sh`. Android bleibt bei System-TTS (kein Piper-Binary).
+4. **PIN-Erststart:** Aktuell beim ersten Öffnen des Elternbereichs, nicht beim
+   App-Start. Das ist bewusst so umgesetzt.
+5. **Lesson-Header:** Kompakt/dezent, aber nicht ausblendbar. PRD erlaubt
+   „ausblendbar/dezent“.
+6. **Weitere Inhalte:** `CONTENT_PLAN.md` ist auf dem erreichten Stand;
+   `CONTENT_TASKS.txt` hat alle Pflicht-WPs erledigt. Optional und bewusst offen:
+   WP25 (predict/Vorschule) und WP27 (Lernpfad-Ansicht/Sticker/Eltern-Details).
+7. **Automatisierte Tests:** `tools/validate_lessons.py` meldet 0 Fehler und
+   0 Warnungen; `tools/check_math.gd` prüft 27.500 Math-Aufgaben; die drei
+   Mini-Games und CodeRunner-Abschnitte wurden headless getestet. Visuelle
+   Abnahme bleibt ad hoc.
+
+## Token-Regel für die nächste Sitzung
+
+Starte mit: „Lies `HANDOFF.md`; arbeite nur am gewählten offenen Punkt und
+lies zusätzlich nur die dort betroffenen Dateien aus `ARCHITECTURE.md`.“

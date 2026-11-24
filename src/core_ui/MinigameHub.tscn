@@ -1,0 +1,151 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://src/core_ui/MinigameHub.gd" id="1_hub"]
+[ext_resource type="Texture2D" path="res://assets/ui/icon_coin.png" id="2_coin"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_coin"]
+content_margin_left = 12.0
+content_margin_top = 4.0
+content_margin_right = 14.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+shadow_color = Color(0.0392157, 0.14902, 0.180392, 0.14)
+shadow_size = 5
+shadow_offset = Vector2(0, 2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_lock"]
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 10.0
+bg_color = Color(1, 0.913725, 0.639216, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[node name="MinigameHub" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_hub")
+
+[node name="Dimmer" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0313726, 0.121569, 0.14902, 0.35)
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.956863, 0.964706, 0.972549, 1)
+
+[node name="RootMargin" type="MarginContainer" parent="."]
+metadata/responsive_margins = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 36
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 36
+theme_override_constants/margin_bottom = 24
+
+[node name="VBox" type="VBoxContainer" parent="RootMargin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Header" type="HBoxContainer" parent="RootMargin/VBox"]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="BackButton" type="Button" parent="RootMargin/VBox/Header"]
+custom_minimum_size = Vector2(62, 58)
+layout_mode = 2
+focus_mode = 2
+mouse_default_cursor_shape = 2
+text = "←"
+
+[node name="TitleBox" type="VBoxContainer" parent="RootMargin/VBox/Header"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 0
+
+[node name="TitleLabel" type="Label" parent="RootMargin/VBox/Header/TitleBox"]
+layout_mode = 2
+text = "Mini-Spiele"
+
+[node name="SubtitleLabel" type="Label" parent="RootMargin/VBox/Header/TitleBox"]
+layout_mode = 2
+text = "Wähle ein Spiel. Jeder Versuch kostet eine Münze."
+
+[node name="Spacer" type="Control" parent="RootMargin/VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CoinPill" type="PanelContainer" parent="RootMargin/VBox/Header"]
+custom_minimum_size = Vector2(108, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_coin")
+
+[node name="CoinRow" type="HBoxContainer" parent="RootMargin/VBox/Header/CoinPill"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="CoinIcon" type="TextureRect" parent="RootMargin/VBox/Header/CoinPill/CoinRow"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("2_coin")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CoinLabel" type="Label" parent="RootMargin/VBox/Header/CoinPill/CoinRow"]
+layout_mode = 2
+text = "0"
+vertical_alignment = 1
+
+[node name="LockBanner" type="PanelContainer" parent="RootMargin/VBox"]
+visible = false
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_lock")
+
+[node name="LockLabel" type="Label" parent="RootMargin/VBox/LockBanner"]
+layout_mode = 2
+text = "Von Eltern gesperrt. Ein Erwachsener kann Mini-Games im Elternbereich freigeben."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="GamesCenter" type="CenterContainer" parent="RootMargin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="GamesRow" type="HBoxContainer" parent="RootMargin/VBox/GamesCenter"]
+layout_mode = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="FooterLabel" type="Label" parent="RootMargin/VBox"]
+visible = false
+layout_mode = 2
+text = "Du brauchst eine Münze. Verdiene sie in einer Lektion."
+horizontal_alignment = 1

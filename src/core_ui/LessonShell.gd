@@ -1,0 +1,3290 @@
+class_name LessonShell
+extends Control
+
+signal answer_submitted(answer: String)
+signal feedback_finished
+signal feedback_choice(action: String)
+signal back_requested
+signal restart_requested
+signal menu_requested
+signal exit_confirmed
+
+const NUM_PAD_SCENE := preload("res://src/core_ui/NumpadUI.tscn")
+const KEYBOARD_SCENE := preload("res://src/core_ui/FullKeyboardUI.tscn")
+const REWARD_COIN_SCENE := preload("res://src/core_ui/RewardCoin.tscn")
+const FILL_WAVE := preload("res://assets/mascot/fill_wave.png")
+const FILL_CHEER := preload("res://assets/mascot/fill_cheer.png")
+const FILL_SAD := preload("res://assets/mascot/fill_sad.png")
+const FILL_WAVE_HD := preload("res://assets/mascot/hd/fill_wave.png")
+const FILL_CHEER_HD := preload("res://assets/mascot/hd/fill_cheer.png")
+const FILL_SAD_HD := preload("res://assets/mascot/hd/fill_sad.png")
+const CHECK_ICON := preload("res://assets/ui/icon_check.png")
+const CROSS_ICON := preload("res://assets/ui/icon_cross.png")
+const SPEAKER_ICON := preload("res://assets/ui/icon_speaker.png")
+
+var _subject: Dictionary = {}
+var _task: Dictionary = {}
+var _current_index := -1
+var _total := 10
+var _input_locked := false
+var _selected_value := ""
+var _text_input: Node
+var _confirm_button: Button
+var _choice_buttons: Array[Button] = []
+var _action_buttons: Array[Button] = []
+var _audio_player: AudioStreamPlayer
+var _drop_zone: DropZone
+var _visual_answer_label: Label
+var _order_tiles: Array[DragTile] = []
+var _order_slots: Array[DropZone] = []
+var _order_slot_values: Array[String] = []
+var _order_slot_tiles: Array[int] = []
+var _coin_tween: Tween
+var _match_cards: Array[Dictionary] = []
+var _match_selected: Array[Dictionary] = []
+var _match_answer := ""
+var _match_memory := false
+var _match_busy := false
+var _match_generation := 0
+var _sort_bins: Array[Dictionary] = []
+var _sort_tiles: Array[Dictionary] = []
+var _sort_selected := -1
+var _story_cards: Array[Dictionary] = []
+var _story_order: Array[int] = []
+var _story_answers: Array[String] = []
+var _story_questions: Array = []
+var _story_box: VBoxContainer
+var _story_phase := 0
+var _clock_hour_slider: HSlider
+var _clock_minute_slider: HSlider
+var _clock_face: ClockFace
+var _clock_hour_label: Label
+var _clock_minute_label: Label
+var _trace_canvas: TraceCanvas
+var _trace_status: Label
+var _rhythm_count := 0
+var _rhythm_timer: Timer
+var _rhythm_target := 0
+var _experiment_predict := ""
+var _experiment_explain := ""
+var _experiment_box: VBoxContainer
+var _experiment_explain_host: VBoxContainer
+var _experiment_observation_label: Label
+var _experiment_confirm: Button
+var _scenario_steps: Array = []
+var _scenario_index := 0
+var _scenario_answers: Array[String] = []
+var _scenario_box: VBoxContainer
+var _source_selected: Array[String] = []
+var _extra_sliders: Array[HSlider] = []
+var _numpad: NumpadUI
+var _numpad_visual: Control
+var _spot_selected := -1
+var _spot_fix := ""
+var _story_choice_rows: Array = []
+var _balance_sum := 0
+var _balance_sum_label: Label
+var _balance_flow: HFlowContainer
+var _balance_placed: Array[Dictionary] = []
+var _bar_selected := ""
+var _money_paid := 0
+var _money_label: Label
+var _money_flow: HFlowContainer
+var _money_placed: Array[Dictionary] = []
+var _knowledge_button: Button
+var _knowledge_popup: Control
+var _feedback_choice_overlay: Control
+var _hint_button: Button
+var _exit_overlay: Control
+
+@onready var back_button: Button = $TopBar/HBox/BackButton
+@onready var subject_icon: TextureRect = $TopBar/HBox/SubjectPill/Row/SubjectIcon
+@onready var subject_label: Label = $TopBar/HBox/SubjectPill/Row/SubjectBox/SubjectLabel
+@onready var subject_tagline: Label = $TopBar/HBox/SubjectPill/Row/SubjectBox/SubjectTagline
+@onready var progress_tracker: ProgressTracker = $TopBar/HBox/ProgressPill/Row/ProgressTracker
+@onready var progress_label: Label = $TopBar/HBox/ProgressPill/Row/ProgressLabel
+@onready var coin_pill: PanelContainer = $TopBar/HBox/CoinPill
+@onready var coin_label: Label = $TopBar/HBox/CoinPill/CoinRow/CoinLabel
+@onready var fill_button: TextureButton = $Main/HBox/MascotColumn/FillButton
+@onready var speaker_button: SpeakerButton = $Main/HBox/MascotColumn/SpeakerButton
+@onready var fill_name: Label = $Main/HBox/MascotColumn/FillName
+@onready var speech_label: Label = $Main/HBox/MascotColumn/SpeechBubble/SpeechLabel
+@onready var _speech_bubble_panel: PanelContainer = $Main/HBox/MascotColumn/SpeechBubble
+@onready var mascot_column: VBoxContainer = $Main/HBox/MascotColumn
+@onready var actions_column: VBoxContainer = $Main/HBox/MascotColumn/Actions
+@onready var goal_label: Label = $GoalBar/HBox/GoalLabel
+@onready var goal_dots: HBoxContainer = $GoalBar/HBox/GoalDots
+@onready var task_counter: Label = $Main/HBox/TaskColumn/TaskCard/VBox/TaskCounter
+@onready var passage_card: PanelContainer = $Main/HBox/TaskColumn/TaskCard/VBox/PassageCard
+@onready var passage_label: Label = $Main/HBox/TaskColumn/TaskCard/VBox/PassageCard/Scroll/PassageLabel
+@onready var prompt_image: TextureRect = $Main/HBox/TaskColumn/TaskCard/VBox/PromptRow/PromptImage
+@onready var prompt_label: Label = $Main/HBox/TaskColumn/TaskCard/VBox/PromptRow/Prompt
+@onready var tts_hint: Label = $Main/HBox/TaskColumn/TaskCard/VBox/TtsHint
+@onready var answer_display: PanelContainer = $Main/HBox/TaskColumn/TaskCard/VBox/AnswerDisplay
+@onready var answer_label: Label = $Main/HBox/TaskColumn/TaskCard/VBox/AnswerDisplay/AnswerLabel
+@onready var input_host: VBoxContainer = $Main/HBox/TaskColumn/TaskCard/VBox/InputScroll/InputHost
+@onready var input_scroll: ScrollContainer = $Main/HBox/TaskColumn/TaskCard/VBox/InputScroll
+@onready var feedback_layer: Control = $FeedbackLayer
+@onready var feedback_badge: TextureRect = $FeedbackLayer/FeedbackBadge
+@onready var reward_layer: Control = $RewardLayer
+@onready var result_overlay: Control = $ResultOverlay
+@onready var result_fill: TextureRect = $ResultOverlay/Center/ResultCard/VBox/ResultFill
+@onready var result_title: Label = $ResultOverlay/Center/ResultCard/VBox/ResultTitle
+@onready var result_stats: Label = $ResultOverlay/Center/ResultCard/VBox/ResultStats
+@onready var result_message: Label = $ResultOverlay/Center/ResultCard/VBox/ResultMessage
+@onready var restart_button: Button = $ResultOverlay/Center/ResultCard/VBox/Buttons/RestartButton
+@onready var menu_button: Button = $ResultOverlay/Center/ResultCard/VBox/Buttons/MenuButton
+
+
+func _ready() -> void:
+	theme = FillTheme.get_theme()
+	FillTheme.style_title(subject_label, 21, FillTheme.TEAL_DEEP)
+	FillTheme.style_label(subject_tagline, 12, FillTheme.MUTED, false)
+	FillTheme.style_title(progress_label, 20, FillTheme.TEAL_DEEP)
+	FillTheme.style_title(task_counter, 15, FillTheme.MUTED)
+	FillTheme.style_title(prompt_label, 34, FillTheme.INK)
+	FillTheme.style_label(tts_hint, 15, Color("#8A3B00"), false)
+	FillTheme.style_label(passage_label, 21, FillTheme.INK, false)
+	FillTheme.style_title(fill_name, 20, FillTheme.TEAL_DEEP)
+	FillTheme.style_label(speech_label, 17, FillTheme.TEAL_DEEP, true)
+	FillTheme.style_title(goal_label, 17, FillTheme.TEAL_DEEP)
+	FillTheme.style_title(result_title, 32, FillTheme.TEAL_DEEP)
+	FillTheme.style_title(result_stats, 24, FillTheme.INK)
+	FillTheme.style_label(result_message, 17, FillTheme.MUTED, false)
+	FillTheme.style_title(answer_label, 32, FillTheme.TEAL_DEEP)
+	FillTheme.apply_button_skin(back_button, FillTheme.WHITE, FillTheme.TEAL_DEEP, 24)
+	FillTheme.style_button_text(back_button, 20, FillTheme.TEAL_DEEP)
+	back_button.add_theme_color_override("font_disabled_color", FillTheme.TEAL_DEEP)
+	back_button.pressed.connect(_on_back_pressed)
+	_style_action_button(speaker_button)
+	fill_button.texture_normal = FILL_WAVE_HD
+	fill_button.pressed.connect(_on_speak_requested)
+	speaker_button.speak_requested.connect(_on_speak_requested)
+	TTSManager.speak_unavailable.connect(_on_tts_unavailable)
+	TTSManager.speak_started.connect(_on_speak_started)
+	TTSManager.speak_finished.connect(_on_speak_finished)
+	_build_hint_button()
+	_build_goal_dots()
+	_refresh_goal()
+	restart_button.pressed.connect(_on_restart_pressed)
+	menu_button.pressed.connect(_on_menu_pressed)
+	feedback_badge.visible = false
+	result_overlay.visible = false
+	answer_display.visible = false
+	_audio_player = AudioStreamPlayer.new()
+	add_child(_audio_player)
+	CoinManager.coins_changed.connect(_on_coins_changed)
+	_on_coins_changed(CoinManager.get_coins())
+	input_scroll.resized.connect(_sync_input_host_height)
+	input_host.minimum_size_changed.connect(_sync_input_host_height)
+	resized.connect(_on_shell_resized)
+	_on_shell_resized()
+	call_deferred("_sync_input_host_height")
+
+
+func setup(subject: Dictionary) -> void:
+	_subject = subject.duplicate(true)
+	var subject_id := str(_subject.get("id", ""))
+	if bool(_subject.get("review", false)):
+		subject_label.text = str(_subject.get("display_name", "Wiederholen"))
+	else:
+		subject_label.text = FillTheme.subject_display_name(subject_id, str(_subject.get("display_name", "Lernen")))
+	subject_tagline.text = _grade_label(SaveManager.get_selected_grade())
+	subject_icon.texture = FillTheme.subject_icon(subject_id)
+	progress_tracker.setup(10)
+	fill_button.texture_normal = FILL_WAVE_HD
+	_refresh_goal()
+	_on_coins_changed(CoinManager.get_coins())
+
+
+func set_task(task: Dictionary, index: int, total: int) -> void:
+	_task = task.duplicate(true)
+	_current_index = index
+	_total = total
+	_selected_value = ""
+	_input_locked = false
+	_text_input = null
+	_confirm_button = null
+	_choice_buttons.clear()
+	_action_buttons.clear()
+	if is_instance_valid(_knowledge_button):
+		_knowledge_button.queue_free()
+	_knowledge_button = null
+	if is_instance_valid(_knowledge_popup):
+		_knowledge_popup.queue_free()
+	_knowledge_popup = null
+	if is_instance_valid(_feedback_choice_overlay):
+		_feedback_choice_overlay.queue_free()
+	_feedback_choice_overlay = null
+	_drop_zone = null
+	_visual_answer_label = null
+	_order_tiles.clear()
+	_order_slots.clear()
+	_order_slot_values.clear()
+	_order_slot_tiles.clear()
+	_extra_sliders.clear()
+	result_overlay.visible = false
+	feedback_badge.visible = false
+	fill_button.texture_normal = FILL_WAVE_HD
+	back_button.disabled = false
+	TTSManager.stop()
+	task_counter.text = "Aufgabe %d von %d" % [index + 1, total]
+	progress_label.text = "%d/%d" % [index + 1, total]
+	var task_type := str(_task.get("type", "choice")).to_lower()
+	var prompt_text := str(_task.get("prompt", ""))
+	prompt_label.text = prompt_text
+	var prompt_size := 34
+	if prompt_text.length() > 140:
+		prompt_size = 23
+	elif prompt_text.length() > 90:
+		prompt_size = 27
+	elif prompt_text.length() > 60:
+		prompt_size = 30
+	if get_viewport_rect().size.y < 620.0:
+		prompt_size = mini(prompt_size, 28)
+	FillTheme.style_title(prompt_label, prompt_size, FillTheme.INK)
+	prompt_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER if prompt_text.length() <= 70 else HORIZONTAL_ALIGNMENT_LEFT
+	prompt_label.scale = Vector2.ONE
+	prompt_label.modulate = Color.WHITE
+	speech_label.text = _encouragement(task_type)
+	tts_hint.visible = false
+	prompt_image.texture = null
+	prompt_image.visible = false
+	var prompt_image_path := str(_task.get("prompt_image", "")).strip_edges()
+	if not prompt_image_path.is_empty() and ResourceLoader.exists(prompt_image_path):
+		var image_resource := load(prompt_image_path)
+		if image_resource is Texture2D:
+			prompt_image.texture = image_resource as Texture2D
+			prompt_image.visible = true
+	var passage_text := str(_task.get("passage", "")).strip_edges()
+	passage_label.text = passage_text
+	passage_card.visible = not passage_text.is_empty()
+	answer_label.text = "?"
+	answer_label.add_theme_color_override("font_color", FillTheme.MUTED)
+	answer_display.visible = task_type == "numpad" or task_type == "dictation" or task_type == "keyboard"
+	if _hint_button != null:
+		_hint_button.visible = true
+	_clear_input_host()
+	match task_type:
+		"numpad":
+			_build_numpad()
+		"visual_numpad":
+			_build_visual_numpad()
+		"visual_choice":
+			_build_visual_choice()
+		"order":
+			_build_order()
+		"dictation", "keyboard":
+			_build_keyboard()
+		"drag":
+			_build_drag(_get_choices())
+		"drag_count":
+			_build_drag_count()
+		"audio":
+			_build_choice(_get_choices(), true)
+		"match_pairs", "memory":
+			_build_match_pairs()
+		"sort_bins":
+			_build_sort_bins()
+		"scene_tap":
+			_build_scene_tap()
+		"story":
+			_build_story()
+		"spot_error":
+			_build_spot_error()
+		"teach_fill":
+			_build_choice(_get_choices(), false)
+		"number_line":
+			_build_number_line()
+		"balance":
+			_build_balance()
+		"bar_model":
+			_build_bar_model()
+		"clock_set":
+			_build_clock_set()
+		"money_pay":
+			_build_money_pay()
+		"trace":
+			_build_trace()
+		"tap_rhythm":
+			_build_tap_rhythm()
+		"experiment":
+			_build_experiment()
+		"scenario":
+			_build_scenario()
+		"source_check":
+			_build_source_check()
+		"learn_quiz":
+			_build_learn_quiz()
+		_:
+			_build_choice(_get_choices(), false)
+	progress_tracker.set_current(index)
+	_refresh_goal()
+	call_deferred("_sync_input_host_height")
+	get_tree().create_timer(0.12).timeout.connect(_sync_input_host_height)
+
+
+func show_feedback(correct: bool) -> void:
+	_input_locked = true
+	back_button.disabled = true
+	_set_input_enabled(false)
+	feedback_badge.texture = CHECK_ICON if correct else CROSS_ICON
+	feedback_badge.visible = true
+	fill_button.texture_normal = FILL_CHEER_HD if correct else FILL_SAD_HD
+	progress_tracker.mark(_current_index, correct)
+	speech_label.text = "Super gemacht!" if correct else "Fast! Du schaffst das!"
+	_refresh_goal()
+	var fill_rect := fill_button.get_global_rect()
+	feedback_badge.global_position = Vector2(fill_rect.position.x + fill_rect.size.x - 58.0, fill_rect.position.y + 18.0)
+	feedback_badge.pivot_offset = feedback_badge.size * 0.5
+	feedback_badge.scale = Vector2(0.4, 0.4)
+	if correct:
+		SFXManager.play_success()
+	else:
+		SFXManager.play_error()
+	var tween := create_tween()
+	tween.tween_property(feedback_badge, "scale", Vector2.ONE, 0.2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	await get_tree().create_timer(1.0).timeout
+	feedback_badge.visible = false
+	feedback_badge.scale = Vector2.ONE
+	if correct:
+		feedback_finished.emit()
+		return
+	_show_feedback_choice()
+
+
+func _show_feedback_choice() -> void:
+	if is_instance_valid(_feedback_choice_overlay):
+		return
+	var overlay := Control.new()
+	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	overlay.mouse_filter = Control.MOUSE_FILTER_STOP
+	var dim := ColorRect.new()
+	dim.color = Color(0.04, 0.10, 0.12, 0.58)
+	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	overlay.add_child(dim)
+	var center := CenterContainer.new()
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	overlay.add_child(center)
+	var panel := PanelContainer.new()
+	panel.custom_minimum_size = Vector2(600, 0)
+	panel.add_theme_stylebox_override("panel", FillTheme.rounded_style(Color("#F7FBFC"), 24, 22, 16))
+	center.add_child(panel)
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 10)
+	panel.add_child(box)
+	var title := Label.new()
+	title.text = "Fast geschafft!"
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	FillTheme.style_title(title, 26, FillTheme.TEAL_DEEP)
+	box.add_child(title)
+	var hint := Label.new()
+	hint.text = "Schau noch einmal genau hin – du schaffst das!"
+	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	FillTheme.style_label(hint, 15, FillTheme.MUTED, false)
+	box.add_child(hint)
+	var retry := _make_wide_button("Nochmal versuchen", FillTheme.TEAL_STRONG, FillTheme.WHITE)
+	retry.pressed.connect(_on_feedback_choice_pressed.bind("retry"))
+	box.add_child(retry)
+	var solution := _make_wide_button("Lösung zeigen", FillTheme.YELLOW, FillTheme.TEAL_DEEP)
+	solution.pressed.connect(_on_feedback_choice_pressed.bind("solution"))
+	box.add_child(solution)
+	var skip_wrap := CenterContainer.new()
+	box.add_child(skip_wrap)
+	var skip := Button.new()
+	skip.text = "Weiter"
+	skip.custom_minimum_size = Vector2(180, 40)
+	skip.focus_mode = Control.FOCUS_ALL
+	skip.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	FillTheme.apply_button_skin(skip, Color(1, 1, 1, 0), FillTheme.MUTED, 16)
+	FillTheme.style_button_text(skip, 15, FillTheme.MUTED)
+	skip.pressed.connect(_on_feedback_choice_pressed.bind("continue"))
+	skip_wrap.add_child(skip)
+	overlay.z_index = 90
+	add_child(overlay)
+	_feedback_choice_overlay = overlay
+
+
+func _on_feedback_choice_pressed(action: String) -> void:
+	SFXManager.play_click()
+	if action == "solution":
+		_show_solution()
+		return
+	_close_feedback_choice()
+	feedback_choice.emit(action)
+
+
+func _show_solution() -> void:
+	_close_feedback_choice()
+	var overlay := Control.new()
+	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	overlay.mouse_filter = Control.MOUSE_FILTER_STOP
+	var dim := ColorRect.new()
+	dim.color = Color(0.04, 0.10, 0.12, 0.55)
+	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	overlay.add_child(dim)
+	var center := CenterContainer.new()
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	overlay.add_child(center)
+	var panel := PanelContainer.new()
+	panel.custom_minimum_size = Vector2(680, 0)
+	panel.add_theme_stylebox_override("panel", FillTheme.rounded_style(Color("#F7FBFC"), 24, 22, 16))
+	center.add_child(panel)
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 12)
+	panel.add_child(box)
+	var title := Label.new()
+	title.text = "Richtige Lösung"
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	FillTheme.style_title(title, 24, FillTheme.TEAL_DEEP)
+	box.add_child(title)
+	var answer := str(_task.get("answer", "")).replace("|", " · ")
+	var answer_label := Label.new()
+	answer_label.text = answer
+	answer_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	answer_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	FillTheme.style_title(answer_label, 30, FillTheme.INK)
+	box.add_child(answer_label)
+	var next_label := Label.new()
+	next_label.text = "Tippe auf Weiter, wenn du die Lösung gesehen hast."
+	next_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	FillTheme.style_label(next_label, 16, FillTheme.MUTED, false)
+	box.add_child(next_label)
+	var continue_button := _make_wide_button("Weiter", FillTheme.TEAL_DEEP, FillTheme.WHITE)
+	continue_button.pressed.connect(_on_solution_continue)
+	box.add_child(continue_button)
+	overlay.z_index = 90
+	add_child(overlay)
+	_feedback_choice_overlay = overlay
+
+
+func _on_solution_continue() -> void:
+	SFXManager.play_click()
+	_close_feedback_choice()
+	feedback_finished.emit()
+
+
+func _close_feedback_choice() -> void:
+	if is_instance_valid(_feedback_choice_overlay):
+		_feedback_choice_overlay.queue_free()
+	_feedback_choice_overlay = null
+
+
+func show_exit_confirm() -> void:
+	if is_instance_valid(_exit_overlay):
+		return
+	TTSManager.stop()
+	var overlay := Control.new()
+	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	overlay.mouse_filter = Control.MOUSE_FILTER_STOP
+	var dim := ColorRect.new()
+	dim.color = Color(0.04, 0.10, 0.12, 0.58)
+	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	overlay.add_child(dim)
+	var center := CenterContainer.new()
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	overlay.add_child(center)
+	var panel := PanelContainer.new()
+	panel.custom_minimum_size = Vector2(560, 0)
+	panel.add_theme_stylebox_override("panel", FillTheme.rounded_style(Color("#F7FBFC"), 24, 22, 16))
+	center.add_child(panel)
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 12)
+	panel.add_child(box)
+	var title := Label.new()
+	title.text = "Runde beenden?"
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	FillTheme.style_title(title, 26, FillTheme.TEAL_DEEP)
+	box.add_child(title)
+	var message := Label.new()
+	message.text = "Dein Fortschritt in dieser Runde geht verloren. Du kannst weitermachen oder zum Start zurück."
+	message.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	FillTheme.style_label(message, 16, FillTheme.MUTED, false)
+	box.add_child(message)
+	var keep := _make_wide_button("Weiterlernen", FillTheme.TEAL_STRONG, FillTheme.WHITE)
+	keep.pressed.connect(_close_exit_overlay)
+	box.add_child(keep)
+	var leave := _make_wide_button("Beenden", FillTheme.ERROR, FillTheme.WHITE)
+	leave.pressed.connect(_on_exit_confirmed)
+	box.add_child(leave)
+	overlay.z_index = 90
+	add_child(overlay)
+	_exit_overlay = overlay
+
+
+func _close_exit_overlay() -> void:
+	SFXManager.play_click()
+	if is_instance_valid(_exit_overlay):
+		_exit_overlay.queue_free()
+	_exit_overlay = null
+
+
+func _on_exit_confirmed() -> void:
+	SFXManager.play_click()
+	_close_exit_overlay()
+	exit_confirmed.emit()
+
+
+func show_result(correct_count: int, total: int, success: bool) -> void:
+	_input_locked = true
+	back_button.disabled = true
+	feedback_badge.visible = false
+	result_fill.texture = FILL_CHEER if success else FILL_SAD
+	result_title.text = "Super gemacht!" if success else "Das war knapp!"
+	result_stats.text = "%d von %d richtig" % [correct_count, total]
+	result_message.text = "Du hast eine Münze verdient!" if success else "Nicht aufgeben – beim nächsten Mal klappt es!"
+	restart_button.visible = true
+	restart_button.text = "Neue Aufgaben" if success else "Nochmal versuchen"
+	var accent := FillTheme.SUCCESS if success else FillTheme.YELLOW
+	var text_color := FillTheme.WHITE if success else FillTheme.TEAL_DEEP
+	FillTheme.apply_button_skin(restart_button, accent, text_color, 24)
+	FillTheme.style_button_text(restart_button, 22, text_color)
+	FillTheme.apply_button_skin(menu_button, Color("#E4E9EC"), FillTheme.INK, 24)
+	FillTheme.style_button_text(menu_button, 20, FillTheme.INK)
+	TTSManager.stop()
+	result_overlay.visible = true
+	result_overlay.modulate.a = 1.0
+
+
+func show_unavailable(message: String) -> void:
+	_input_locked = true
+	back_button.disabled = true
+	feedback_badge.visible = false
+	result_fill.texture = FILL_SAD
+	result_title.text = "Keine Aufgaben gefunden"
+	result_stats.text = ""
+	result_message.text = message
+	restart_button.visible = false
+	FillTheme.apply_button_skin(menu_button, Color("#E4E9EC"), FillTheme.INK, 24)
+	FillTheme.style_button_text(menu_button, 20, FillTheme.INK)
+	result_overlay.visible = true
+	result_overlay.modulate.a = 1.0
+
+
+func play_reward_animation() -> void:
+	var coin := REWARD_COIN_SCENE.instantiate() as RewardCoin
+	reward_layer.add_child(coin)
+	coin.play(fill_button.get_global_rect().get_center(), coin_pill.get_global_rect().get_center())
+
+
+func _build_numpad() -> void:
+	var pad := NUM_PAD_SCENE.instantiate() as NumpadUI
+	pad.text_changed.connect(_on_text_changed)
+	pad.submitted.connect(_on_input_submitted)
+	_text_input = pad
+	_numpad = pad
+	_numpad_visual = null
+	input_host.add_child(_make_numpad_block(pad))
+
+
+func _build_keyboard() -> void:
+	var keyboard := KEYBOARD_SCENE.instantiate() as FullKeyboardUI
+	keyboard.configure(str(_task.get("keyboard_layout", "de")), int(_task.get("max_length", 24)))
+	keyboard.custom_minimum_size = Vector2(0, 272)
+	keyboard.text_changed.connect(_on_text_changed)
+	keyboard.submitted.connect(_on_input_submitted)
+	_text_input = keyboard
+	var holder := VBoxContainer.new()
+	holder.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	holder.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	holder.alignment = BoxContainer.ALIGNMENT_CENTER
+	holder.add_theme_constant_override("separation", 10)
+	holder.add_child(keyboard)
+	holder.add_child(_make_check_button(keyboard.submit))
+	input_host.add_child(holder)
+
+
+func _build_choice(options: Array, with_audio: bool) -> void:
+	_add_centered(_make_choice_box(options, with_audio))
+
+
+func _build_learn_quiz() -> void:
+	_add_knowledge_button()
+	_add_centered(_make_choice_box(_get_choices(), false))
+
+
+func _add_knowledge_button() -> void:
+	if actions_column == null:
+		return
+	var button := Button.new()
+	button.name = "KnowledgeButton"
+	button.text = "Wissen"
+	button.tooltip_text = "Merksätze anzeigen"
+	button.custom_minimum_size = Vector2(0, 48)
+	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	button.focus_mode = Control.FOCUS_ALL
+	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	FillTheme.apply_button_skin(button, Color("#DDF4F7"), FillTheme.TEAL_DEEP, 16)
+	FillTheme.style_button_text(button, 17, FillTheme.TEAL_DEEP)
+	button.pressed.connect(_open_knowledge_popup)
+	actions_column.add_child(button)
+	_knowledge_button = button
+
+
+func _open_knowledge_popup() -> void:
+	if _input_locked or is_instance_valid(_knowledge_popup):
+		return
+	SFXManager.play_click()
+	TTSManager.stop()
+	var popup := Control.new()
+	popup.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	popup.mouse_filter = Control.MOUSE_FILTER_STOP
+	var dim := ColorRect.new()
+	dim.color = Color(0.04, 0.10, 0.12, 0.55)
+	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	popup.add_child(dim)
+	var center := CenterContainer.new()
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	popup.add_child(center)
+	var panel := PanelContainer.new()
+	panel.custom_minimum_size = Vector2(760, 0)
+	panel.add_theme_stylebox_override("panel", FillTheme.rounded_style(Color("#F7FBFC"), 24, 20, 14))
+	center.add_child(panel)
+	var content := VBoxContainer.new()
+	content.add_theme_constant_override("separation", 8)
+	panel.add_child(content)
+	var title := Label.new()
+	title.text = str(_task.get("info_title", "Wissen"))
+	FillTheme.style_title(title, 24, FillTheme.TEAL_DEEP)
+	content.add_child(title)
+	var facts: Array = _task.get("info_items", [])
+	if facts.is_empty():
+		facts = [str(_task.get("info", ""))]
+	for fact in facts:
+		var fact_text := str(fact)
+		if fact_text.strip_edges().is_empty():
+			continue
+		var fact_button := _make_wide_button(fact_text, FillTheme.WHITE, FillTheme.INK)
+		fact_button.custom_minimum_size = Vector2(700, 44)
+		fact_button.add_theme_font_size_override("font_size", 16)
+		fact_button.pressed.connect(_on_learn_fact.bind(fact_text))
+		content.add_child(fact_button)
+	var close_button := _make_wide_button("Zurück zur Frage", FillTheme.TEAL_DEEP, FillTheme.WHITE)
+	close_button.pressed.connect(_close_knowledge_popup)
+	content.add_child(close_button)
+	popup.z_index = 90
+	add_child(popup)
+	_knowledge_popup = popup
+
+
+func _close_knowledge_popup() -> void:
+	SFXManager.play_click()
+	if is_instance_valid(_knowledge_popup):
+		_knowledge_popup.queue_free()
+	_knowledge_popup = null
+	if is_instance_valid(_feedback_choice_overlay):
+		_feedback_choice_overlay.queue_free()
+	_feedback_choice_overlay = null
+
+
+func _on_learn_fact(fact: String) -> void:
+	if _input_locked:
+		return
+	SFXManager.play_click()
+	TTSManager.stop()
+	TTSManager.speak(fact, _choice_language())
+
+
+func _make_choice_box(options: Array, with_audio: bool) -> VBoxContainer:
+	var box := VBoxContainer.new()
+	box.custom_minimum_size = Vector2(560, 0)
+	box.add_theme_constant_override("separation", 10)
+	if with_audio:
+		var audio_button := _make_wide_button("Geräusch anhören", FillTheme.TEAL_DEEP, FillTheme.WHITE)
+		audio_button.icon = SPEAKER_ICON
+		audio_button.add_theme_color_override("icon_normal_color", FillTheme.WHITE)
+		audio_button.add_theme_color_override("icon_hover_color", FillTheme.WHITE)
+		audio_button.add_theme_color_override("icon_pressed_color", FillTheme.WHITE)
+		audio_button.pressed.connect(_play_task_audio)
+		_action_buttons.append(audio_button)
+		box.add_child(audio_button)
+	if _has_image_choices(options):
+		var image_grid := GridContainer.new()
+		image_grid.columns = clampi(options.size(), 1, 4)
+		image_grid.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		image_grid.add_theme_constant_override("h_separation", 12)
+		image_grid.add_theme_constant_override("v_separation", 12)
+		for option in options:
+			var texture := _choice_image(option)
+			var value_text := _choice_value(option)
+			var label_text := _choice_label(option)
+			var button := _make_image_button(texture, label_text)
+			button.set_meta("value", value_text)
+			button.pressed.connect(_on_choice_selected.bind(value_text, label_text))
+			_choice_buttons.append(button)
+			_action_buttons.append(button)
+			image_grid.add_child(button)
+		box.add_child(image_grid)
+	elif _has_color_choices(options):
+		var color_grid := GridContainer.new()
+		color_grid.columns = clampi(options.size(), 1, 4)
+		color_grid.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		color_grid.add_theme_constant_override("h_separation", 12)
+		color_grid.add_theme_constant_override("v_separation", 12)
+		for option in options:
+			var value_text := _choice_value(option)
+			var label_text := _choice_label(option)
+			var button := _make_swatch_button(option)
+			button.set_meta("value", value_text)
+			button.pressed.connect(_on_choice_selected.bind(value_text, label_text))
+			_choice_buttons.append(button)
+			_action_buttons.append(button)
+			color_grid.add_child(button)
+		box.add_child(color_grid)
+	else:
+		for option in options:
+			var value_text := _choice_value(option)
+			var label_text := _choice_label(option)
+			var button := _make_wide_button(label_text, FillTheme.WHITE, FillTheme.INK)
+			button.set_meta("value", value_text)
+			button.pressed.connect(_on_choice_selected.bind(value_text, label_text))
+			_choice_buttons.append(button)
+			_action_buttons.append(button)
+			box.add_child(button)
+	_confirm_button = _make_confirm_button()
+	var confirm_wrap := CenterContainer.new()
+	confirm_wrap.add_child(_confirm_button)
+	_action_buttons.append(_confirm_button)
+	box.add_child(confirm_wrap)
+	_refresh_choice_styles()
+	return box
+
+
+func _make_image_button(texture: Texture2D, label_text: String) -> Button:
+	var button := Button.new()
+	button.custom_minimum_size = Vector2(128, 130)
+	button.focus_mode = Control.FOCUS_ALL
+	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	button.tooltip_text = label_text
+	FillTheme.apply_button_skin(button, FillTheme.WHITE, FillTheme.INK, 20)
+	if texture != null:
+		var image := TextureRect.new()
+		image.texture = texture
+		image.anchor_left = 0.5
+		image.anchor_top = 0.5
+		image.anchor_right = 0.5
+		image.anchor_bottom = 0.5
+		image.offset_left = -48.0
+		image.offset_top = -48.0
+		image.offset_right = 48.0
+		image.offset_bottom = 48.0
+		image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		image.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		button.add_child(image)
+	return button
+
+
+func _has_image_choices(options: Array) -> bool:
+	for option in options:
+		if _choice_image(option) != null:
+			return true
+	return false
+
+
+func _has_color_choices(options: Array) -> bool:
+	for option in options:
+		if not _choice_color(option).is_empty():
+			return true
+	return false
+
+
+func _choice_color(choice: Variant) -> String:
+	if choice is Dictionary:
+		return str((choice as Dictionary).get("color", ""))
+	return ""
+
+
+func _make_swatch_button(choice: Variant) -> Button:
+	var color_text := _choice_color(choice)
+	var color := FillTheme.WHITE
+	if not color_text.is_empty():
+		color = Color.from_string(color_text, FillTheme.WHITE)
+	var label_text := _choice_label(choice)
+	var hide_label := false
+	if choice is Dictionary:
+		hide_label = bool((choice as Dictionary).get("hide_label", false))
+	var button := Button.new()
+	button.text = "" if hide_label else label_text
+	button.custom_minimum_size = Vector2(140, 100)
+	button.focus_mode = Control.FOCUS_ALL
+	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	button.tooltip_text = label_text
+	button.set_meta("choice_color", color)
+	var text_color := _contrast_text_color(color)
+	FillTheme.apply_button_skin(button, color, text_color, 20)
+	FillTheme.style_button_text(button, 20, text_color)
+	return button
+
+
+func _contrast_text_color(color: Color) -> Color:
+	var luminance := color.r * 0.299 + color.g * 0.587 + color.b * 0.114
+	return FillTheme.INK if luminance > 0.6 else FillTheme.WHITE
+
+
+func _choice_value(choice: Variant) -> String:
+	if choice is Dictionary:
+		var data := choice as Dictionary
+		return str(data.get("value", data.get("label", data.get("answer", ""))))
+	return str(choice)
+
+
+func _choice_label(choice: Variant) -> String:
+	if choice is Dictionary:
+		var data := choice as Dictionary
+		return str(data.get("label", data.get("value", data.get("answer", ""))))
+	return str(choice)
+
+
+func _choice_image(choice: Variant) -> Texture2D:
+	if choice is Dictionary:
+		var data := choice as Dictionary
+		var path := str(data.get("image", ""))
+		if not path.is_empty() and ResourceLoader.exists(path):
+			return load(path) as Texture2D
+	return null
+
+
+func _build_drag(options: Array) -> void:
+	var box := VBoxContainer.new()
+	box.custom_minimum_size = Vector2(560, 0)
+	box.add_theme_constant_override("separation", 12)
+	var zone := DropZone.new()
+	box.add_child(zone)
+	zone.custom_minimum_size = Vector2(560, 84)
+	zone.dropped.connect(_on_dropped)
+	_drop_zone = zone
+	var tray_wrap := CenterContainer.new()
+	var tray := HBoxContainer.new()
+	tray.add_theme_constant_override("separation", 12)
+	tray_wrap.add_child(tray)
+	box.add_child(tray_wrap)
+	for option in options:
+		var tile := DragTile.new()
+		tray.add_child(tile)
+		var value_text := _choice_value(option)
+		tile.setup(value_text, _choice_label(option), _choice_image(option))
+		tile.preview_requested.connect(_on_drag_preview)
+		tile.pressed.connect(_on_drag_tile_pressed.bind(value_text))
+		_action_buttons.append(tile)
+	_confirm_button = _make_confirm_button()
+	var confirm_wrap := CenterContainer.new()
+	confirm_wrap.add_child(_confirm_button)
+	_action_buttons.append(_confirm_button)
+	box.add_child(confirm_wrap)
+	_add_centered(box)
+
+
+func _build_visual_numpad() -> void:
+	var visual := _make_visual_equation(true)
+	var box := VBoxContainer.new()
+	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	box.add_theme_constant_override("separation", 10)
+	var visual_card := visual.get("card", null) as Control
+	if visual_card != null:
+		box.add_child(visual_card)
+	_visual_answer_label = visual.get("question", null) as Label
+	var pad := NUM_PAD_SCENE.instantiate() as NumpadUI
+	pad.text_changed.connect(_on_text_changed)
+	pad.submitted.connect(_on_input_submitted)
+	_text_input = pad
+	_numpad = pad
+	box.add_child(_make_numpad_block(pad))
+	input_host.add_child(box)
+	_numpad_visual = visual_card
+
+
+func _build_visual_choice() -> void:
+	var options := _get_choices()
+	if options.is_empty():
+		_build_choice(options, false)
+		return
+	var box := _make_choice_box(options, false)
+	box.custom_minimum_size = Vector2(maxf(box.custom_minimum_size.x, 700.0), 0)
+	var visual := _make_visual_equation(false)
+	var visual_card := visual.get("card", null) as Control
+	if visual_card != null:
+		box.add_child(visual_card)
+		box.move_child(visual_card, 0)
+	_add_centered(box)
+
+
+func _make_visual_equation(show_question: bool) -> Dictionary:
+	var icon_path := str(_task.get("icon", "res://assets/ui/icon_lemon.png"))
+	var texture: Texture2D = null
+	if ResourceLoader.exists(icon_path):
+		texture = load(icon_path) as Texture2D
+	if texture == null:
+		texture = load("res://assets/ui/icon_lemon.png") as Texture2D
+	var left_count := maxi(1, int(_task.get("left", 1)))
+	var right_count := maxi(0, int(_task.get("right", 0)))
+	var operation := str(_task.get("operator", "+")).strip_edges()
+	var single_group := right_count <= 0 or operation.is_empty()
+	var visual_card := PanelContainer.new()
+	visual_card.add_theme_stylebox_override("panel", FillTheme.rounded_style(Color("#E6F8F8"), 20, 18, 12))
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 10)
+	visual_card.add_child(row)
+	row.add_child(_make_icon_group(texture, left_count, false))
+	if not single_group:
+		var operator_label := Label.new()
+		operator_label.text = operation if operation == "+" or operation == "-" or operation == "?" else "?"
+		operator_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		FillTheme.style_title(operator_label, 36, FillTheme.TEAL_DEEP)
+		row.add_child(operator_label)
+		row.add_child(_make_icon_group(texture, right_count, operation == "-"))
+	var question_label: Label = null
+	if show_question:
+		var equals_label := Label.new()
+		equals_label.text = "="
+		equals_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		FillTheme.style_title(equals_label, 36, FillTheme.TEAL_DEEP)
+		row.add_child(equals_label)
+		question_label = Label.new()
+		question_label.text = "?"
+		question_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		FillTheme.style_title(question_label, 40, FillTheme.TEAL_DEEP)
+		row.add_child(question_label)
+	return {"card": visual_card, "question": question_label}
+
+
+func _make_icon_group(texture: Texture2D, count: int, dimmed: bool) -> HBoxContainer:
+	var group := HBoxContainer.new()
+	group.alignment = BoxContainer.ALIGNMENT_CENTER
+	group.add_theme_constant_override("separation", 6)
+	for _index in count:
+		var icon := TextureRect.new()
+		icon.texture = texture
+		icon.custom_minimum_size = Vector2(56, 56)
+		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		if dimmed:
+			icon.modulate = Color(1, 1, 1, 0.4)
+		group.add_child(icon)
+	return group
+
+
+func _build_order() -> void:
+	var raw_tiles: Variant = _task.get("tiles", [])
+	if not (raw_tiles is Array):
+		return
+	var values: Array[String] = []
+	for raw_tile in raw_tiles:
+		values.append(str(raw_tile))
+	if values.size() > 6:
+		values.resize(6)
+	if values.is_empty():
+		return
+	values.shuffle()
+	var box := VBoxContainer.new()
+	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	box.add_theme_constant_override("separation", 10)
+	var slot_row := HFlowContainer.new()
+	slot_row.alignment = FlowContainer.ALIGNMENT_CENTER
+	slot_row.add_theme_constant_override("h_separation", 8)
+	slot_row.add_theme_constant_override("v_separation", 8)
+	box.add_child(slot_row)
+	for index in values.size():
+		var slot := DropZone.new()
+		slot.setup_order_slot()
+		slot.slot_activated.connect(_on_order_slot_activated.bind(index))
+		slot.dropped.connect(_on_order_slot_dropped.bind(index))
+		slot_row.add_child(slot)
+		_order_slots.append(slot)
+		_order_slot_values.append("")
+		_order_slot_tiles.append(-1)
+	var tray_wrap := CenterContainer.new()
+	var tray := HFlowContainer.new()
+	tray.alignment = FlowContainer.ALIGNMENT_CENTER
+	tray.add_theme_constant_override("h_separation", 8)
+	tray.add_theme_constant_override("v_separation", 8)
+	tray_wrap.add_child(tray)
+	box.add_child(tray_wrap)
+	for index in values.size():
+		var tile := DragTile.new()
+		tray.add_child(tile)
+		tile.setup(values[index], values[index], null)
+		tile.custom_minimum_size = Vector2(120, 56)
+		tile.add_theme_font_size_override("font_size", 18)
+		tile.preview_requested.connect(_on_order_preview)
+		tile.pressed.connect(_on_order_tile_pressed.bind(index))
+		_order_tiles.append(tile)
+		_action_buttons.append(tile)
+	_confirm_button = _make_confirm_button()
+	var confirm_wrap := CenterContainer.new()
+	confirm_wrap.add_child(_confirm_button)
+	_action_buttons.append(_confirm_button)
+	box.add_child(confirm_wrap)
+	_add_centered(box)
+
+
+func _on_order_tile_pressed(tile_index: int) -> void:
+	if _input_locked or tile_index < 0 or tile_index >= _order_tiles.size():
+		return
+	if not _order_tiles[tile_index].visible:
+		return
+	var slot_index := _first_empty_order_slot()
+	if slot_index < 0:
+		SFXManager.play_error()
+		return
+	_place_order_tile(tile_index, slot_index)
+
+
+func _on_order_slot_activated(slot_index: int) -> void:
+	if _input_locked or slot_index < 0 or slot_index >= _order_slots.size():
+		return
+	var tile_index := _order_slot_tiles[slot_index]
+	if tile_index < 0:
+		return
+	_order_slot_values[slot_index] = ""
+	_order_slot_tiles[slot_index] = -1
+	var slot := _order_slots[slot_index]
+	slot.clear_value()
+	slot.set_drop_enabled(true)
+	if tile_index < _order_tiles.size():
+		_order_tiles[tile_index].visible = true
+	SFXManager.play_click()
+	_update_order_answer()
+
+
+func _on_order_slot_dropped(value: String, slot_index: int) -> void:
+	if _input_locked or slot_index < 0 or slot_index >= _order_slots.size():
+		return
+	if not _order_slot_values[slot_index].is_empty():
+		return
+	var tile_index := _find_unused_order_tile(value)
+	if tile_index < 0:
+		var slot := _order_slots[slot_index]
+		slot.clear_value()
+		slot.set_drop_enabled(true)
+		return
+	_place_order_tile(tile_index, slot_index)
+
+
+func _on_order_preview(value: String) -> void:
+	if not _input_locked:
+		TTSManager.speak(value, _choice_language())
+
+
+func _place_order_tile(tile_index: int, slot_index: int) -> void:
+	if tile_index < 0 or tile_index >= _order_tiles.size():
+		return
+	if slot_index < 0 or slot_index >= _order_slots.size():
+		return
+	if not _order_slot_values[slot_index].is_empty():
+		return
+	var tile := _order_tiles[tile_index]
+	if not tile.visible:
+		return
+	var value := str(tile.value)
+	_order_slot_values[slot_index] = value
+	_order_slot_tiles[slot_index] = tile_index
+	tile.visible = false
+	var slot := _order_slots[slot_index]
+	slot.set_value(value)
+	slot.set_drop_enabled(false)
+	SFXManager.play_click()
+	_update_order_answer()
+
+
+func _find_unused_order_tile(value: String) -> int:
+	for index in _order_tiles.size():
+		var tile := _order_tiles[index]
+		if tile.visible and str(tile.value) == value:
+			return index
+	return -1
+
+
+func _first_empty_order_slot() -> int:
+	for index in _order_slot_values.size():
+		if _order_slot_values[index].is_empty():
+			return index
+	return -1
+
+
+func _update_order_answer() -> void:
+	var all_filled := not _order_slot_values.is_empty()
+	var parts := PackedStringArray()
+	for value in _order_slot_values:
+		if value.is_empty():
+			all_filled = false
+		parts.append(value)
+	if not all_filled:
+		_selected_value = ""
+		if _confirm_button != null:
+			_confirm_button.disabled = true
+		return
+	_selected_value = str(_task.get("joiner", "")).join(parts)
+	if _confirm_button != null:
+		_confirm_button.disabled = false
+
+
+func _build_drag_count() -> void:
+	var icon_path := str(_task.get("item_image", "res://assets/ui/icon_lemon.png"))
+	var texture: Texture2D = null
+	if ResourceLoader.exists(icon_path):
+		texture = load(icon_path) as Texture2D
+	if texture == null:
+		texture = load("res://assets/ui/icon_lemon.png") as Texture2D
+	var item_label := str(_task.get("item_label", "Zitrone"))
+	var item_plural := str(_task.get("item_plural", item_label))
+	var container_label := str(_task.get("container_label", "Korb"))
+	var available := clampi(int(_task.get("available", 5)), 1, 8)
+	var box := VBoxContainer.new()
+	box.custom_minimum_size = Vector2(620, 0)
+	box.add_theme_constant_override("separation", 10)
+	var zone := DropZone.new()
+	zone.setup_count_mode(texture, available, item_plural, container_label)
+	zone.dropped.connect(_on_dropped)
+	zone.custom_minimum_size = Vector2(560, 132)
+	box.add_child(zone)
+	_drop_zone = zone
+	var tray_wrap := CenterContainer.new()
+	var tray := HBoxContainer.new()
+	tray.add_theme_constant_override("separation", 8)
+	tray_wrap.add_child(tray)
+	box.add_child(tray_wrap)
+	for _index in available:
+		var tile := DragTile.new()
+		tray.add_child(tile)
+		tile.setup(item_label, item_label, texture)
+		tile.custom_minimum_size = Vector2(82, 82)
+		tile.preview_requested.connect(_on_drag_preview)
+		tile.pressed.connect(_on_count_tile_pressed)
+		_action_buttons.append(tile)
+	_confirm_button = _make_confirm_button()
+	var actions := HBoxContainer.new()
+	actions.alignment = BoxContainer.ALIGNMENT_CENTER
+	actions.add_theme_constant_override("separation", 10)
+	var clear_button := Button.new()
+	clear_button.text = "Leeren"
+	clear_button.custom_minimum_size = Vector2(150, 52)
+	clear_button.focus_mode = Control.FOCUS_ALL
+	clear_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	FillTheme.apply_button_skin(clear_button, Color("#E4E9EC"), FillTheme.INK, 18)
+	FillTheme.style_button_text(clear_button, 18, FillTheme.INK)
+	clear_button.pressed.connect(_on_clear_count_pressed)
+	actions.add_child(clear_button)
+	actions.add_child(_confirm_button)
+	_action_buttons.append(clear_button)
+	_action_buttons.append(_confirm_button)
+	box.add_child(actions)
+	_add_centered(box)
+
+
+func _new_box(width: float) -> VBoxContainer:
+	var box := VBoxContainer.new()
+	box.custom_minimum_size = Vector2(width, 0)
+	box.add_theme_constant_override("separation", 10)
+	return box
+
+
+func _make_tile_button(value_text: String, label_text: String, texture: Texture2D, minimum: Vector2 = Vector2(132, 58)) -> Button:
+	var button := Button.new()
+	button.text = label_text
+	button.custom_minimum_size = minimum
+	button.focus_mode = Control.FOCUS_ALL
+	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	button.set_meta("tile_value", value_text)
+	FillTheme.apply_button_skin(button, FillTheme.WHITE, FillTheme.INK, 18)
+	FillTheme.style_button_text(button, 19, FillTheme.INK)
+	if texture != null:
+		button.text = ""
+		var image := TextureRect.new()
+		image.texture = texture
+		image.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		image.offset_left = 8.0
+		image.offset_top = 8.0
+		image.offset_right = -8.0
+		image.offset_bottom = -8.0
+		image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		image.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		button.add_child(image)
+		button.tooltip_text = label_text
+	return button
+
+
+func _highlight_tile(button: Button, selected: bool) -> void:
+	if not is_instance_valid(button):
+		return
+	FillTheme.apply_button_skin(button, FillTheme.YELLOW if selected else FillTheme.WHITE, FillTheme.TEAL_DEEP if selected else FillTheme.INK, 18)
+	FillTheme.style_button_text(button, 19, FillTheme.TEAL_DEEP if selected else FillTheme.INK)
+
+
+func _build_match_pairs() -> void:
+	_match_generation += 1
+	_match_cards.clear()
+	_match_selected.clear()
+	_match_busy = false
+	_match_memory = str(_task.get("type", "")).to_lower() == "memory"
+	var pairs: Array = _task.get("pairs", [])
+	if pairs.is_empty():
+		return
+	var box := _new_box(0.0)
+	box.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	var cards_total := pairs.size() * 2
+	var compact := get_viewport_rect().size.y < 620.0 or get_viewport_rect().size.x < 1120.0
+	var card_size := Vector2(132, 110) if compact else Vector2(148, 122)
+	var grid := GridContainer.new()
+	grid.columns = 3 if cards_total <= 6 else 4
+	grid.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	grid.add_theme_constant_override("h_separation", 8 if compact else 10)
+	grid.add_theme_constant_override("v_separation", 8 if compact else 10)
+	box.add_child(grid)
+	var answer_parts: Array[String] = []
+	var cards: Array[Dictionary] = []
+	for index in pairs.size():
+		var pair: Dictionary = pairs[index]
+		var left: Dictionary = pair.get("left", {})
+		var right: Dictionary = pair.get("right", {})
+		answer_parts.append("%s:%s" % [str(left.get("value", "")), str(right.get("value", ""))])
+		cards.append({"index": index, "side": "left", "data": left})
+		cards.append({"index": index, "side": "right", "data": right})
+	cards.shuffle()
+	for card in cards:
+		_add_match_card(grid, int(card.get("index", 0)), str(card.get("side", "left")), card.get("data", {}), card_size)
+	answer_parts.sort()
+	_match_answer = "|".join(answer_parts)
+	_add_centered(box)
+
+
+func _add_match_card(grid: GridContainer, pair_index: int, side: String, data: Dictionary, card_size: Vector2 = Vector2(148, 122)) -> void:
+	var value := str(data.get("value", data.get("label", "")))
+	var label := str(data.get("label", value))
+	var texture := _choice_image(data)
+	var button := Button.new()
+	button.custom_minimum_size = card_size
+	button.focus_mode = Control.FOCUS_ALL
+	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	button.tooltip_text = label
+	FillTheme.apply_button_skin(button, FillTheme.WHITE, FillTheme.INK, 18)
+	var face := VBoxContainer.new()
+	face.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	face.offset_left = 8.0
+	face.offset_top = 8.0
+	face.offset_right = -8.0
+	face.offset_bottom = -8.0
+	face.alignment = BoxContainer.ALIGNMENT_CENTER
+	face.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	button.add_child(face)
+	if texture != null:
+		var image := TextureRect.new()
+		image.texture = texture
+		image.custom_minimum_size = Vector2(60, 48)
+		image.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		image.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		face.add_child(image)
+	var label_node := Label.new()
+	label_node.text = label
+	label_node.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label_node.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	label_node.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label_node.max_lines_visible = 2
+	label_node.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	FillTheme.style_label(label_node, 15, FillTheme.INK, true)
+	face.add_child(label_node)
+	var back := Label.new()
+	back.text = "?"
+	back.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	back.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	back.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	back.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	FillTheme.style_title(back, 42, FillTheme.TEAL_DEEP)
+	button.add_child(back)
+	face.visible = not _match_memory
+	back.visible = _match_memory
+	var card := {
+		"button": button,
+		"face": face,
+		"back": back,
+		"pair": pair_index,
+		"side": side,
+		"value": value,
+		"label": label,
+		"matched": false
+	}
+	_match_cards.append(card)
+	button.pressed.connect(_on_match_card_pressed.bind(_match_cards.size() - 1))
+	_action_buttons.append(button)
+	grid.add_child(button)
+
+
+func _on_match_card_pressed(index: int) -> void:
+	if _input_locked or _match_busy or index < 0 or index >= _match_cards.size():
+		return
+	var card: Dictionary = _match_cards[index]
+	if bool(card.get("matched", false)) or _match_selected.has(card):
+		return
+	_reveal_match_card(card)
+	_set_match_card_selected(card, true)
+	_match_selected.append(card)
+	TTSManager.speak(str(card.get("label", card.get("value", ""))), _choice_language())
+	if _match_selected.size() < 2:
+		return
+	var first: Dictionary = _match_selected[0]
+	var second: Dictionary = _match_selected[1]
+	var same_pair := int(first.get("pair", -1)) == int(second.get("pair", -2))
+	var different_side := str(first.get("side", "")) != str(second.get("side", ""))
+	if same_pair and different_side:
+		first["matched"] = true
+		second["matched"] = true
+		for matched_card in [first, second]:
+			var matched_button := matched_card.get("button") as Button
+			matched_button.disabled = true
+			FillTheme.apply_button_skin(matched_button, Color("#DFF3E2"), FillTheme.TEAL_DEEP, 18)
+		_match_selected.clear()
+		SFXManager.play_success()
+		var all_matched := true
+		for entry in _match_cards:
+			if not bool(entry.get("matched", false)):
+				all_matched = false
+				break
+		if all_matched:
+			_submit_answer(_match_answer)
+		return
+	SFXManager.play_error()
+	_match_busy = true
+	var generation := _match_generation
+	await get_tree().create_timer(0.65).timeout
+	if generation != _match_generation or not is_inside_tree():
+		return
+	for entry in _match_selected:
+		_set_match_card_selected(entry, false)
+		_hide_match_card(entry)
+	_match_selected.clear()
+	_match_busy = false
+
+
+func _set_match_card_selected(card: Dictionary, selected: bool) -> void:
+	var button := card.get("button") as Button
+	if not is_instance_valid(button) or button.disabled:
+		return
+	FillTheme.apply_button_skin(button, FillTheme.YELLOW if selected else FillTheme.WHITE, FillTheme.TEAL_DEEP if selected else FillTheme.INK, 18)
+
+
+func _reveal_match_card(card: Dictionary) -> void:
+	if _match_memory:
+		(card.get("face") as Control).visible = true
+		(card.get("back") as Control).visible = false
+
+
+func _hide_match_card(card: Dictionary) -> void:
+	if _match_memory:
+		(card.get("face") as Control).visible = false
+		(card.get("back") as Control).visible = true
+
+
+func _build_sort_bins() -> void:
+	_sort_bins.clear()
+	_sort_tiles.clear()
+	_sort_selected = -1
+	var bins: Array = _task.get("bins", [])
+	var tiles: Array = _task.get("tiles", [])
+	if bins.is_empty() or tiles.is_empty():
+		return
+	var box := _new_box(760.0)
+	var hint := Label.new()
+	hint.text = "Tippe ein Wort und dann den passenden Korb."
+	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	FillTheme.style_label(hint, 14, FillTheme.MUTED, true)
+	box.add_child(hint)
+	var bins_row := HBoxContainer.new()
+	bins_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	bins_row.add_theme_constant_override("separation", 8)
+	box.add_child(bins_row)
+	for bin_data in bins:
+		if not (bin_data is Dictionary):
+			continue
+		var bin_id := str(bin_data.get("id", ""))
+		var bin_label := str(bin_data.get("label", bin_id))
+		var bin_panel := PanelContainer.new()
+		bin_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var bin_style := FillTheme.rounded_style(Color(1, 1, 1, 0.72), 18, 8, 6)
+		bin_style.border_color = Color(0.85, 0.91, 0.93, 1)
+		bin_style.border_width_left = 2
+		bin_style.border_width_right = 2
+		bin_style.border_width_top = 2
+		bin_style.border_width_bottom = 2
+		bin_panel.add_theme_stylebox_override("panel", bin_style)
+		var bin_box := VBoxContainer.new()
+		bin_box.add_theme_constant_override("separation", 4)
+		bin_panel.add_child(bin_box)
+		var title := Button.new()
+		title.text = bin_label
+		title.custom_minimum_size = Vector2(180, 42)
+		title.focus_mode = Control.FOCUS_ALL
+		title.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		FillTheme.apply_button_skin(title, FillTheme.TEAL_DEEP, FillTheme.WHITE, 16)
+		FillTheme.style_button_text(title, 18, FillTheme.WHITE)
+		title.pressed.connect(_on_sort_bin_pressed.bind(bin_id))
+		_action_buttons.append(title)
+		bin_box.add_child(title)
+		var flow := HFlowContainer.new()
+		flow.custom_minimum_size = Vector2(170, 82)
+		flow.add_theme_constant_override("h_separation", 6)
+		flow.add_theme_constant_override("v_separation", 6)
+		bin_box.add_child(flow)
+		bins_row.add_child(bin_panel)
+		_sort_bins.append({"id": bin_id, "label": bin_label, "flow": flow, "title": title})
+	var tray := HFlowContainer.new()
+	tray.custom_minimum_size = Vector2(0, 0)
+	tray.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tray.alignment = FlowContainer.ALIGNMENT_CENTER
+	tray.add_theme_constant_override("h_separation", 8)
+	tray.add_theme_constant_override("v_separation", 6)
+	box.add_child(tray)
+	for tile_data in tiles:
+		if not (tile_data is Dictionary):
+			continue
+		var value := str(tile_data.get("value", ""))
+		var label := str(tile_data.get("label", value))
+		var texture := _choice_image(tile_data)
+		var button := _make_tile_button(value, label, texture, Vector2(116, 48))
+		button.add_theme_font_size_override("font_size", 17)
+		button.pressed.connect(_on_sort_tile_pressed.bind(_sort_tiles.size()))
+		_action_buttons.append(button)
+		tray.add_child(button)
+		_sort_tiles.append({
+			"value": value, "label": label, "image": texture,
+			"bin": str(tile_data.get("bin", "")),
+			"button": button, "placed": "", "placed_button": null
+		})
+	_confirm_button = _make_confirm_button()
+	var confirm_wrap := CenterContainer.new()
+	confirm_wrap.add_child(_confirm_button)
+	_action_buttons.append(_confirm_button)
+	box.add_child(confirm_wrap)
+	_add_centered(box)
+
+
+func _on_sort_tile_pressed(index: int) -> void:
+	if _input_locked or index < 0 or index >= _sort_tiles.size():
+		return
+	var tile: Dictionary = _sort_tiles[index]
+	if not (tile.get("button") as Button).visible:
+		return
+	SFXManager.play_click()
+	TTSManager.speak(str(tile.get("label", tile.get("value", ""))), _choice_language())
+	_sort_selected = index
+	for i in _sort_tiles.size():
+		var entry: Dictionary = _sort_tiles[i]
+		_highlight_tile(entry.get("button") as Button, i == index)
+
+
+func _on_sort_bin_pressed(bin_id: String) -> void:
+	if _input_locked or _sort_selected < 0 or _sort_selected >= _sort_tiles.size():
+		return
+	var tile: Dictionary = _sort_tiles[_sort_selected]
+	var button := tile.get("button") as Button
+	if not button.visible:
+		return
+	var flow: HFlowContainer = null
+	for bin_entry in _sort_bins:
+		if str(bin_entry.get("id", "")) == bin_id:
+			flow = bin_entry.get("flow") as HFlowContainer
+			break
+	if flow == null:
+		return
+	SFXManager.play_click()
+	button.visible = false
+	tile["placed"] = bin_id
+	var placed := Button.new()
+	placed.text = str(tile.get("label", tile.get("value", "")))
+	placed.custom_minimum_size = Vector2(112, 38)
+	placed.focus_mode = Control.FOCUS_ALL
+	placed.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	FillTheme.apply_button_skin(placed, FillTheme.WHITE, FillTheme.INK, 12)
+	FillTheme.style_button_text(placed, 14, FillTheme.INK)
+	var tile_index := _sort_selected
+	placed.pressed.connect(_on_sort_placed_pressed.bind(tile_index))
+	_action_buttons.append(placed)
+	flow.add_child(placed)
+	tile["placed_button"] = placed
+	_sort_selected = -1
+	_update_sort_answer()
+	call_deferred("_sync_input_host_height")
+
+
+func _on_sort_placed_pressed(index: int) -> void:
+	if _input_locked or index < 0 or index >= _sort_tiles.size():
+		return
+	var tile: Dictionary = _sort_tiles[index]
+	var placed := tile.get("placed_button") as Button
+	if is_instance_valid(placed):
+		placed.queue_free()
+	tile["placed_button"] = null
+	tile["placed"] = ""
+	(tile.get("button") as Button).visible = true
+	_highlight_tile(tile.get("button") as Button, false)
+	SFXManager.play_click()
+	_update_sort_answer()
+	call_deferred("_sync_input_host_height")
+
+
+func _update_sort_answer() -> void:
+	var placed_count := 0
+	for tile in _sort_tiles:
+		if not str(tile.get("placed", "")).is_empty():
+			placed_count += 1
+	if placed_count < _sort_tiles.size():
+		_selected_value = ""
+		if _confirm_button != null:
+			_confirm_button.disabled = true
+		return
+	var parts: Array[String] = []
+	for bin_entry in _sort_bins:
+		var bin_id := str(bin_entry.get("id", ""))
+		var values: Array[String] = []
+		for tile in _sort_tiles:
+			if str(tile.get("placed", "")) == bin_id:
+				values.append(str(tile.get("value", "")))
+		parts.append("%s:%s" % [bin_id, ",".join(values)])
+	_selected_value = "|".join(parts)
+	if _confirm_button != null:
+		_confirm_button.disabled = false
+
+
+func _build_scene_tap() -> void:
+	var items: Array = _task.get("items", [])
+	if not items.is_empty():
+		var grid := GridContainer.new()
+		grid.columns = clampi(items.size(), 2, 3)
+		grid.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		grid.add_theme_constant_override("h_separation", 14)
+		grid.add_theme_constant_override("v_separation", 14)
+		for item in items:
+			if not (item is Dictionary):
+				continue
+			var value := str(item.get("id", item.get("value", "")))
+			var label := str(item.get("label", value))
+			var texture := _choice_image(item)
+			var button := _make_image_button(texture, label)
+			button.custom_minimum_size = Vector2(170, 150)
+			button.set_meta("value", value)
+			button.pressed.connect(_on_scene_item_pressed.bind(value))
+			_action_buttons.append(button)
+			grid.add_child(button)
+		_add_centered(grid)
+		return
+	var scene_path := str(_task.get("scene_image", "")).strip_edges()
+	if scene_path.is_empty() or not ResourceLoader.exists(scene_path):
+		_build_choice(_get_choices(), false)
+		return
+	var texture := load(scene_path) as Texture2D
+	var frame := Control.new()
+	frame.custom_minimum_size = Vector2(620, 360)
+	var background := TextureRect.new()
+	background.texture = texture
+	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	background.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	background.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	frame.add_child(background)
+	var hotspots: Array = _task.get("hotspots", [])
+	for spot in hotspots:
+		if not (spot is Dictionary):
+			continue
+		var rect: Array = spot.get("rect", [0, 0, 0.1, 0.1])
+		if rect.size() < 4:
+			continue
+		var hit := Button.new()
+		hit.text = ""
+		hit.focus_mode = Control.FOCUS_ALL
+		hit.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		hit.position = Vector2(float(rect[0]) * 720.0, float(rect[1]) * 400.0)
+		hit.size = Vector2(float(rect[2]) * 720.0, float(rect[3]) * 400.0)
+		hit.tooltip_text = str(spot.get("label", ""))
+		var normal := FillTheme.rounded_style(Color(1, 1, 1, 0.04), 14, 0, 0)
+		normal.border_color = Color(1, 1, 1, 0.45)
+		normal.border_width_left = 2
+		normal.border_width_right = 2
+		normal.border_width_top = 2
+		normal.border_width_bottom = 2
+		var hover := normal.duplicate() as StyleBoxFlat
+		hover.bg_color = Color(1, 1, 1, 0.18)
+		hit.add_theme_stylebox_override("normal", normal)
+		hit.add_theme_stylebox_override("hover", hover)
+		hit.add_theme_stylebox_override("pressed", hover)
+		hit.add_theme_stylebox_override("focus", FillTheme.focus_style(14))
+		var value := str(spot.get("id", ""))
+		hit.pressed.connect(_on_scene_item_pressed.bind(value))
+		_action_buttons.append(hit)
+		frame.add_child(hit)
+	_add_centered(frame)
+
+
+func _on_scene_item_pressed(value: String) -> void:
+	if _input_locked:
+		return
+	SFXManager.play_click()
+	_submit_answer(value)
+
+
+func _build_number_line() -> void:
+	var minimum := int(_task.get("min", 0))
+	var maximum := int(_task.get("max", 10))
+	if maximum <= minimum:
+		maximum = minimum + 1
+	var box := _new_box(700.0)
+	var line := HSlider.new()
+	line.min_value = minimum
+	line.max_value = maximum
+	line.step = 1
+	line.value = minimum
+	line.custom_minimum_size = Vector2(620, 48)
+	line.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	FillTheme.style_slider(line)
+	_extra_sliders.append(line)
+	box.add_child(line)
+	var ends := HBoxContainer.new()
+	ends.custom_minimum_size = Vector2(620, 0)
+	var low_label := Label.new()
+	low_label.text = str(minimum)
+	FillTheme.style_label(low_label, 18, FillTheme.MUTED, true)
+	var spacer := Control.new()
+	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var high_label := Label.new()
+	high_label.text = str(maximum)
+	FillTheme.style_label(high_label, 18, FillTheme.MUTED, true)
+	ends.add_child(low_label)
+	ends.add_child(spacer)
+	ends.add_child(high_label)
+	box.add_child(ends)
+	_confirm_button = _make_confirm_button()
+	var confirm_wrap := CenterContainer.new()
+	confirm_wrap.add_child(_confirm_button)
+	_action_buttons.append(_confirm_button)
+	box.add_child(confirm_wrap)
+	line.value_changed.connect(_on_number_line_changed.bind(line))
+	_add_centered(box)
+
+
+func _on_number_line_changed(_value: float, line: HSlider) -> void:
+	if _input_locked:
+		return
+	_selected_value = str(int(round(line.value)))
+	if _confirm_button != null:
+		_confirm_button.disabled = false
+
+
+func _clear_box(box: Container) -> void:
+	for child in box.get_children():
+		box.remove_child(child)
+		child.queue_free()
+
+
+func _build_story() -> void:
+	_story_cards.clear()
+	_story_order.clear()
+	_story_answers.clear()
+	_story_choice_rows.clear()
+	_story_questions = _task.get("questions", [])
+	if not (_story_questions is Array):
+		_story_questions = []
+	var cards: Array = _task.get("cards", [])
+	if cards.size() < 2:
+		return
+	var box := _new_box(620.0)
+	_story_box = box
+	var intro := Label.new()
+	intro.text = "Tippe die Bilder in der richtigen Reihenfolge an."
+	intro.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	FillTheme.style_label(intro, 18, FillTheme.MUTED, true)
+	box.add_child(intro)
+	var grid := GridContainer.new()
+	grid.columns = clampi(cards.size(), 2, 3)
+	grid.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	grid.add_theme_constant_override("h_separation", 12)
+	grid.add_theme_constant_override("v_separation", 12)
+	box.add_child(grid)
+	var order := range(cards.size())
+	order.shuffle()
+	for card_index in order:
+		var card: Dictionary = cards[card_index]
+		var value := str(card.get("value", card.get("label", "")))
+		var label := str(card.get("label", value))
+		var texture := _choice_image(card)
+		var button := _make_tile_button(value, label, texture, Vector2(180, 130))
+		button.add_theme_font_size_override("font_size", 18)
+		var badge := Label.new()
+		badge.position = Vector2(8, 4)
+		badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		FillTheme.style_title(badge, 20, FillTheme.TEAL_DEEP)
+		button.add_child(badge)
+		button.pressed.connect(_on_story_card_pressed.bind(card_index))
+		_action_buttons.append(button)
+		grid.add_child(button)
+		_story_cards.append({"value": value, "label": label, "button": button, "badge": badge})
+	var next_button := Button.new()
+	next_button.text = "Weiter"
+	next_button.custom_minimum_size = Vector2(210, 52)
+	next_button.focus_mode = Control.FOCUS_ALL
+	next_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	FillTheme.apply_button_skin(next_button, FillTheme.SUCCESS, FillTheme.WHITE, 20)
+	FillTheme.style_button_text(next_button, 20, FillTheme.WHITE)
+	next_button.disabled = true
+	next_button.add_theme_color_override("font_disabled_color", FillTheme.MUTED)
+	next_button.pressed.connect(_story_show_questions)
+	_action_buttons.append(next_button)
+	var next_wrap := CenterContainer.new()
+	next_wrap.add_child(next_button)
+	box.add_child(next_wrap)
+	_story_phase = 0
+	_add_centered(box)
+
+
+func _on_story_card_pressed(card_index: int) -> void:
+	if _input_locked or _story_phase != 0:
+		return
+	if _story_order.has(card_index):
+		_story_order.erase(card_index)
+	else:
+		_story_order.append(card_index)
+	SFXManager.play_click()
+	_update_story_cards()
+
+
+func _update_story_cards() -> void:
+	var next_enabled := _story_order.size() == _story_cards.size()
+	for index in _story_cards.size():
+		var card: Dictionary = _story_cards[index]
+		var position := _story_order.find(index)
+		var badge := card.get("badge") as Label
+		badge.text = str(position + 1) if position >= 0 else ""
+		_highlight_tile(card.get("button") as Button, position >= 0)
+	for button in _action_buttons:
+		if is_instance_valid(button) and button.text == "Weiter":
+			button.disabled = not next_enabled
+
+
+func _story_show_questions() -> void:
+	if _input_locked or _story_phase != 0 or _story_order.size() != _story_cards.size():
+		return
+	_story_phase = 1
+	_clear_box(_story_box)
+	var order_values: Array[String] = []
+	for index in _story_order:
+		order_values.append(str(_story_cards[index].get("value", "")))
+	_story_answers.clear()
+	for _index in _story_questions.size():
+		_story_answers.append("")
+	if _story_questions.is_empty():
+		_submit_answer(">".join(order_values) + "|")
+		return
+	var scroller := VBoxContainer.new()
+	scroller.add_theme_constant_override("separation", 10)
+	for q_index in _story_questions.size():
+		var question: Dictionary = _story_questions[q_index]
+		var panel := PanelContainer.new()
+		panel.add_theme_stylebox_override("panel", FillTheme.rounded_style(Color("#F4F8F9"), 16, 12, 8))
+		var content := VBoxContainer.new()
+		content.add_theme_constant_override("separation", 6)
+		panel.add_child(content)
+		var prompt := Label.new()
+		prompt.text = str(question.get("prompt", ""))
+		prompt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		FillTheme.style_label(prompt, 17, FillTheme.INK, true)
+		content.add_child(prompt)
+		var buttons_row := HFlowContainer.new()
+		buttons_row.add_theme_constant_override("h_separation", 8)
+		buttons_row.add_theme_constant_override("v_separation", 6)
+		content.add_child(buttons_row)
+		var row_buttons: Array[Button] = []
+		for choice in question.get("choices", []):
+			var value := _choice_value(choice)
+			var label := _choice_label(choice)
+			var choice_button := _make_tile_button(value, label, _choice_image(choice), Vector2(150, 44))
+			choice_button.add_theme_font_size_override("font_size", 15)
+			choice_button.pressed.connect(_on_story_choice.bind(q_index, value, label))
+			_action_buttons.append(choice_button)
+			buttons_row.add_child(choice_button)
+			row_buttons.append(choice_button)
+		_story_choice_rows.append({"index": q_index, "answer": str(question.get("answer", "")), "buttons": row_buttons})
+		scroller.add_child(panel)
+	_story_box.add_child(scroller)
+	_confirm_button = _make_confirm_button()
+	_confirm_button.pressed.disconnect(_on_confirm_pressed)
+	_confirm_button.pressed.connect(_on_story_submit)
+	var wrap := CenterContainer.new()
+	wrap.add_child(_confirm_button)
+	_story_box.add_child(wrap)
+	_action_buttons.append(_confirm_button)
+	_story_answers.resize(_story_questions.size())
+	_refresh_story_choices()
+
+
+func _on_story_choice(question_index: int, value: String, label: String) -> void:
+	if _input_locked or question_index < 0 or question_index >= _story_answers.size():
+		return
+	_story_answers[question_index] = value
+	TTSManager.speak(label, _choice_language())
+	SFXManager.play_click()
+	_refresh_story_choices()
+
+
+func _refresh_story_choices() -> void:
+	var complete := _story_answers.size() > 0
+	for row in _story_choice_rows:
+		var index := int(row.get("index", -1))
+		var selected := "" if index < 0 or index >= _story_answers.size() else _story_answers[index]
+		for button in row.get("buttons", []):
+			var value := str(button.get_meta("tile_value", ""))
+			_highlight_tile(button as Button, value == selected)
+		if selected.is_empty():
+			complete = false
+	if _confirm_button != null:
+		_confirm_button.disabled = not complete
+
+
+func _on_story_submit() -> void:
+	if _input_locked:
+		return
+	var order_values: Array[String] = []
+	for index in _story_order:
+		order_values.append(str(_story_cards[index].get("value", "")))
+	var answer := ">".join(order_values) + "|" + ">".join(_story_answers)
+	_submit_answer(answer)
+
+
+func _build_spot_error() -> void:
+	_spot_selected = -1
+	_spot_fix = ""
+	var tokens: Array = _task.get("tokens", [])
+	var fixes: Array = _task.get("fix_choices", [])
+	if tokens.is_empty() or fixes.is_empty():
+		return
+	var box := _new_box(840.0)
+	var token_flow := HFlowContainer.new()
+	token_flow.alignment = FlowContainer.ALIGNMENT_CENTER
+	token_flow.add_theme_constant_override("h_separation", 6)
+	token_flow.add_theme_constant_override("v_separation", 6)
+	box.add_child(token_flow)
+	for index in tokens.size():
+		var token := str(tokens[index])
+		var button := Button.new()
+		button.text = token
+		button.custom_minimum_size = Vector2(maxf(54.0, minf(210.0, token.length() * 14.0 + 26.0)), 46)
+		button.focus_mode = Control.FOCUS_ALL
+		button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		FillTheme.apply_button_skin(button, FillTheme.WHITE, FillTheme.INK, 14)
+		FillTheme.style_button_text(button, 18, FillTheme.INK)
+		button.set_meta("spot_token_index", index)
+		button.pressed.connect(_on_spot_token_pressed.bind(index))
+		_action_buttons.append(button)
+		token_flow.add_child(button)
+	var fix_label := Label.new()
+	fix_label.text = "Was muss dort stehen?"
+	FillTheme.style_label(fix_label, 16, FillTheme.MUTED, true)
+	box.add_child(fix_label)
+	var fix_flow := HFlowContainer.new()
+	fix_flow.alignment = FlowContainer.ALIGNMENT_CENTER
+	fix_flow.add_theme_constant_override("h_separation", 8)
+	for choice in fixes:
+		var value := _choice_value(choice)
+		var label := _choice_label(choice)
+		var fix_button := _make_tile_button(value, label, _choice_image(choice), Vector2(150, 46))
+		fix_button.add_theme_font_size_override("font_size", 16)
+		fix_button.pressed.connect(_on_spot_fix_pressed.bind(value))
+		_action_buttons.append(fix_button)
+		fix_flow.add_child(fix_button)
+	box.add_child(fix_flow)
+	_confirm_button = _make_confirm_button()
+	_confirm_button.disabled = true
+	var wrap := CenterContainer.new()
+	wrap.add_child(_confirm_button)
+	box.add_child(wrap)
+	_action_buttons.append(_confirm_button)
+	_add_centered(box)
+
+
+func _on_spot_token_pressed(index: int) -> void:
+	if _input_locked:
+		return
+	_spot_selected = index
+	SFXManager.play_click()
+	for button in _action_buttons:
+		if not is_instance_valid(button) or not button.has_meta("spot_token_index"):
+			continue
+		var token_index := int(button.get_meta("spot_token_index", -1))
+		if token_index >= 0:
+			_highlight_tile(button as Button, token_index == index)
+	_update_spot_ready()
+
+
+func _on_spot_fix_pressed(value: String) -> void:
+	if _input_locked:
+		return
+	_spot_fix = value
+	SFXManager.play_click()
+	for button in _action_buttons:
+		if is_instance_valid(button) and button.has_meta("tile_value"):
+			_highlight_tile(button as Button, str(button.get_meta("tile_value", "")) == value)
+	_update_spot_ready()
+
+
+func _update_spot_ready() -> void:
+	var ready := _spot_selected >= 0 and not _spot_fix.is_empty()
+	_selected_value = "%d:%s" % [_spot_selected, _spot_fix] if ready else ""
+	if _confirm_button != null:
+		_confirm_button.disabled = not ready
+
+
+func _build_balance() -> void:
+	_balance_sum = 0
+	_balance_placed.clear()
+	var left := int(_task.get("left", 10))
+	var weights: Array = _task.get("weights", [])
+	if weights.is_empty():
+		return
+	var box := _new_box(620.0)
+	var scale_row := HBoxContainer.new()
+	scale_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	scale_row.add_theme_constant_override("separation", 18)
+	box.add_child(scale_row)
+	var left_panel := PanelContainer.new()
+	left_panel.add_theme_stylebox_override("panel", FillTheme.rounded_style(Color("#E6F8F8"), 20, 20, 12))
+	var left_box := VBoxContainer.new()
+	var left_title := Label.new()
+	left_title.text = "Waage links"
+	FillTheme.style_label(left_title, 15, FillTheme.MUTED, true)
+	var left_value := Label.new()
+	left_value.text = str(left)
+	FillTheme.style_title(left_value, 42, FillTheme.TEAL_DEEP)
+	left_box.add_child(left_title)
+	left_box.add_child(left_value)
+	left_panel.add_child(left_box)
+	scale_row.add_child(left_panel)
+	var equals := Label.new()
+	equals.text = "="
+	FillTheme.style_title(equals, 44, FillTheme.MUTED)
+	scale_row.add_child(equals)
+	var right_panel := PanelContainer.new()
+	right_panel.add_theme_stylebox_override("panel", FillTheme.rounded_style(Color("#FFF7D6"), 20, 20, 12))
+	var right_box := VBoxContainer.new()
+	var right_title := Label.new()
+	right_title.text = "Waage rechts"
+	FillTheme.style_label(right_title, 15, FillTheme.MUTED, true)
+	_balance_sum_label = Label.new()
+	_balance_sum_label.text = "0"
+	FillTheme.style_title(_balance_sum_label, 42, FillTheme.TEAL_DEEP)
+	right_box.add_child(right_title)
+	right_box.add_child(_balance_sum_label)
+	_balance_flow = HFlowContainer.new()
+	_balance_flow.alignment = FlowContainer.ALIGNMENT_CENTER
+	right_box.add_child(_balance_flow)
+	right_panel.add_child(right_box)
+	scale_row.add_child(right_panel)
+	var tray := HFlowContainer.new()
+	tray.alignment = FlowContainer.ALIGNMENT_CENTER
+	tray.add_theme_constant_override("h_separation", 8)
+	tray.add_theme_constant_override("v_separation", 8)
+	box.add_child(tray)
+	for weight in weights:
+		var value := int(weight)
+		if value <= 0:
+			continue
+		var button := _make_tile_button(str(value), str(value), null, Vector2(86, 50))
+		button.pressed.connect(_on_balance_weight_pressed.bind(value))
+		_action_buttons.append(button)
+		tray.add_child(button)
+	_confirm_button = _make_confirm_button()
+	var wrap := CenterContainer.new()
+	wrap.add_child(_confirm_button)
+	box.add_child(wrap)
+	_action_buttons.append(_confirm_button)
+	_add_centered(box)
+
+
+func _on_balance_weight_pressed(value: int) -> void:
+	if _input_locked:
+		return
+	_balance_sum += value
+	var chip := Button.new()
+	chip.text = str(value)
+	chip.custom_minimum_size = Vector2(54, 38)
+	chip.focus_mode = Control.FOCUS_ALL
+	chip.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	FillTheme.apply_button_skin(chip, FillTheme.WHITE, FillTheme.INK, 10)
+	FillTheme.style_button_text(chip, 15, FillTheme.INK)
+	chip.pressed.connect(_on_balance_chip_pressed.bind(chip))
+	_action_buttons.append(chip)
+	_balance_flow.add_child(chip)
+	_balance_placed.append({"value": value, "button": chip})
+	_balance_sum_label.text = str(_balance_sum)
+	_selected_value = str(_balance_sum)
+	SFXManager.play_click()
+
+
+func _on_balance_chip_pressed(chip: Button) -> void:
+	if _input_locked:
+		return
+	var index := -1
+	for i in _balance_placed.size():
+		if _balance_placed[i].get("button") == chip:
+			index = i
+			break
+	if index < 0:
+		return
+	var entry: Dictionary = _balance_placed[index]
+	var button := entry.get("button") as Button
+	if is_instance_valid(button):
+		button.queue_free()
+	_balance_sum -= int(entry.get("value", 0))
+	_balance_placed.remove_at(index)
+	_balance_sum_label.text = str(_balance_sum)
+	_selected_value = str(_balance_sum)
+	SFXManager.play_click()
+
+
+func _on_balance_submit() -> void:
+	_submit_answer(str(_balance_sum))
+
+
+func _build_bar_model() -> void:
+	_bar_selected = ""
+	var parts: Array = _task.get("parts", [])
+	var total := int(_task.get("total", 0))
+	var unknown := int(_task.get("unknown", -1))
+	if parts.is_empty() or total <= 0:
+		return
+	var box := _new_box(620.0)
+	var total_label := Label.new()
+	total_label.text = "Ganzes: %d" % total
+	FillTheme.style_label(total_label, 18, FillTheme.MUTED, true)
+	box.add_child(total_label)
+	var bar := HBoxContainer.new()
+	bar.custom_minimum_size = Vector2(620, 74)
+	bar.add_theme_constant_override("separation", 4)
+	box.add_child(bar)
+	for index in parts.size():
+		var part := int(parts[index])
+		var segment := PanelContainer.new()
+		segment.custom_minimum_size = Vector2(maxf(44.0, 620.0 * float(part) / float(total)), 74)
+		var color := Color("#E6F8F8") if index != unknown else Color("#FFF7D6")
+		segment.add_theme_stylebox_override("panel", FillTheme.rounded_style(color, 12, 8, 8))
+		var label := Label.new()
+		label.text = "?" if index == unknown else str(part)
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		FillTheme.style_title(label, 24, FillTheme.TEAL_DEEP)
+		segment.add_child(label)
+		bar.add_child(segment)
+	var choices: Array = _task.get("choices", [])
+	if choices.is_empty():
+		return
+	var flow := HFlowContainer.new()
+	flow.alignment = FlowContainer.ALIGNMENT_CENTER
+	flow.add_theme_constant_override("h_separation", 10)
+	box.add_child(flow)
+	for choice in choices:
+		var value := _choice_value(choice)
+		var label := _choice_label(choice)
+		var button := _make_tile_button(value, label, null, Vector2(110, 48))
+		button.pressed.connect(_on_bar_choice_pressed.bind(value))
+		_action_buttons.append(button)
+		flow.add_child(button)
+	_confirm_button = _make_confirm_button()
+	var wrap := CenterContainer.new()
+	wrap.add_child(_confirm_button)
+	box.add_child(wrap)
+	_action_buttons.append(_confirm_button)
+	_add_centered(box)
+
+
+func _on_bar_choice_pressed(value: String) -> void:
+	if _input_locked:
+		return
+	_bar_selected = value
+	_selected_value = value
+	SFXManager.play_click()
+	for button in _action_buttons:
+		if is_instance_valid(button) and button.has_meta("tile_value"):
+			_highlight_tile(button as Button, str(button.get_meta("tile_value", "")) == value)
+	if _confirm_button != null:
+		_confirm_button.disabled = false
+
+
+func _build_clock_set() -> void:
+	var box := _new_box(700.0)
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 28)
+	box.add_child(row)
+	_clock_face = ClockFace.new()
+	_clock_face.custom_minimum_size = Vector2(280, 280)
+	_clock_face.set_time(12, 0)
+	row.add_child(_clock_face)
+	var controls := VBoxContainer.new()
+	controls.add_theme_constant_override("separation", 10)
+	controls.custom_minimum_size = Vector2(320, 0)
+	row.add_child(controls)
+	_clock_hour_label = Label.new()
+	_clock_hour_label.text = "Stunde: 12"
+	FillTheme.style_label(_clock_hour_label, 16, FillTheme.MUTED, true)
+	controls.add_child(_clock_hour_label)
+	_clock_hour_slider = HSlider.new()
+	_clock_hour_slider.min_value = 1
+	_clock_hour_slider.max_value = 12
+	_clock_hour_slider.step = 1
+	_clock_hour_slider.value = 12
+	_clock_hour_slider.custom_minimum_size = Vector2(300, 40)
+	FillTheme.style_slider(_clock_hour_slider)
+	_extra_sliders.append(_clock_hour_slider)
+	controls.add_child(_clock_hour_slider)
+	_clock_minute_label = Label.new()
+	_clock_minute_label.text = "Minute: 00"
+	FillTheme.style_label(_clock_minute_label, 16, FillTheme.MUTED, true)
+	controls.add_child(_clock_minute_label)
+	_clock_minute_slider = HSlider.new()
+	_clock_minute_slider.min_value = 0
+	_clock_minute_slider.max_value = 55
+	_clock_minute_slider.step = 5
+	_clock_minute_slider.value = 0
+	_clock_minute_slider.custom_minimum_size = Vector2(300, 40)
+	FillTheme.style_slider(_clock_minute_slider)
+	_extra_sliders.append(_clock_minute_slider)
+	controls.add_child(_clock_minute_slider)
+	_clock_hour_slider.value_changed.connect(_update_clock_face)
+	_clock_minute_slider.value_changed.connect(_update_clock_face)
+	_confirm_button = _make_confirm_button()
+	var wrap := CenterContainer.new()
+	wrap.add_child(_confirm_button)
+	box.add_child(wrap)
+	_action_buttons.append(_confirm_button)
+	_update_clock_face(0.0)
+	_add_centered(box)
+
+
+func _update_clock_face(_value: float) -> void:
+	if _clock_face == null:
+		return
+	var hour := int(round(_clock_hour_slider.value))
+	var minute := int(round(_clock_minute_slider.value))
+	_clock_face.set_time(hour, minute)
+	if _clock_hour_label != null:
+		_clock_hour_label.text = "Stunde: %d" % hour
+	if _clock_minute_label != null:
+		_clock_minute_label.text = "Minute: %02d" % minute
+	_selected_value = "%02d:%02d" % [hour, minute]
+	if _confirm_button != null:
+		_confirm_button.disabled = false
+
+
+func _build_money_pay() -> void:
+	_money_paid = 0
+	_money_placed.clear()
+	var price := int(_task.get("price_cents", 0))
+	var coins: Array = _task.get("coins", [])
+	if price <= 0 or coins.is_empty():
+		return
+	var box := _new_box(700.0)
+	var price_label := Label.new()
+	price_label.text = "Preis: %s" % _format_cents(price)
+	price_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	FillTheme.style_title(price_label, 26, FillTheme.TEAL_DEEP)
+	box.add_child(price_label)
+	var paid_panel := PanelContainer.new()
+	paid_panel.add_theme_stylebox_override("panel", FillTheme.rounded_style(Color("#F4F8F9"), 16, 14, 10))
+	var paid_box := VBoxContainer.new()
+	_money_label = Label.new()
+	_money_label.text = "Bezahlt: 0 €"
+	_money_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	FillTheme.style_label(_money_label, 18, FillTheme.INK, true)
+	paid_box.add_child(_money_label)
+	_money_flow = HFlowContainer.new()
+	_money_flow.alignment = FlowContainer.ALIGNMENT_CENTER
+	paid_box.add_child(_money_flow)
+	paid_panel.add_child(paid_box)
+	box.add_child(paid_panel)
+	var coin_flow := HFlowContainer.new()
+	coin_flow.alignment = FlowContainer.ALIGNMENT_CENTER
+	coin_flow.add_theme_constant_override("h_separation", 8)
+	box.add_child(coin_flow)
+	for coin in coins:
+		var value := int(coin)
+		if value <= 0:
+			continue
+		var button := _make_tile_button(str(value), _format_cents(value), null, Vector2(100, 52))
+		button.add_theme_font_size_override("font_size", 16)
+		button.pressed.connect(_on_money_coin_pressed.bind(value))
+		_action_buttons.append(button)
+		coin_flow.add_child(button)
+	var actions := HBoxContainer.new()
+	actions.alignment = BoxContainer.ALIGNMENT_CENTER
+	actions.add_theme_constant_override("separation", 10)
+	var reset_button := Button.new()
+	reset_button.text = "Zurücksetzen"
+	reset_button.custom_minimum_size = Vector2(180, 50)
+	reset_button.focus_mode = Control.FOCUS_ALL
+	reset_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	FillTheme.apply_button_skin(reset_button, Color("#E4E9EC"), FillTheme.INK, 16)
+	FillTheme.style_button_text(reset_button, 16, FillTheme.INK)
+	reset_button.pressed.connect(_reset_money_paid)
+	_confirm_button = _make_confirm_button()
+	actions.add_child(reset_button)
+	actions.add_child(_confirm_button)
+	_action_buttons.append(reset_button)
+	_action_buttons.append(_confirm_button)
+	box.add_child(actions)
+	_add_centered(box)
+
+
+func _on_money_coin_pressed(value: int) -> void:
+	if _input_locked:
+		return
+	_money_paid += value
+	var chip := Button.new()
+	chip.text = _format_cents(value)
+	chip.custom_minimum_size = Vector2(76, 38)
+	chip.focus_mode = Control.FOCUS_ALL
+	chip.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	FillTheme.apply_button_skin(chip, FillTheme.WHITE, FillTheme.INK, 10)
+	FillTheme.style_button_text(chip, 13, FillTheme.INK)
+	chip.pressed.connect(_on_money_chip_pressed.bind(chip))
+	_action_buttons.append(chip)
+	_money_flow.add_child(chip)
+	_money_placed.append({"value": value, "button": chip})
+	_update_money_label()
+	_selected_value = str(_money_paid)
+	SFXManager.play_coin()
+
+
+func _on_money_chip_pressed(chip: Button) -> void:
+	if _input_locked:
+		return
+	var index := -1
+	for i in _money_placed.size():
+		if _money_placed[i].get("button") == chip:
+			index = i
+			break
+	if index < 0:
+		return
+	var entry: Dictionary = _money_placed[index]
+	var button := entry.get("button") as Button
+	if is_instance_valid(button):
+		button.queue_free()
+	_money_paid -= int(entry.get("value", 0))
+	_money_placed.remove_at(index)
+	_update_money_label()
+	_selected_value = str(_money_paid)
+	SFXManager.play_click()
+
+
+func _reset_money_paid() -> void:
+	if _input_locked:
+		return
+	for entry in _money_placed:
+		var button := entry.get("button") as Button
+		if is_instance_valid(button):
+			button.queue_free()
+	_money_placed.clear()
+	_money_paid = 0
+	_update_money_label()
+	_selected_value = "0"
+	SFXManager.play_click()
+
+
+func _update_money_label() -> void:
+	if _money_label != null:
+		_money_label.text = "Bezahlt: %s" % _format_cents(_money_paid)
+
+
+func _format_cents(cents: int) -> String:
+	if cents % 100 == 0:
+		return "%d €" % (cents / 100)
+	return "%d,%02d €" % [cents / 100, cents % 100]
+
+
+func _build_trace() -> void:
+	_trace_canvas = null
+	var glyph := str(_task.get("glyph", "")).strip_edges()
+	var waypoints: Array = _task.get("waypoints", [])
+	if glyph.is_empty():
+		return
+	var box := _new_box(520.0)
+	var frame := Control.new()
+	frame.custom_minimum_size = Vector2(380, 380)
+	frame.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	var guide := Label.new()
+	guide.text = glyph
+	guide.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	guide.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	guide.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	guide.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	FillTheme.style_title(guide, 250, Color("#DDE8EB"))
+	frame.add_child(guide)
+	var canvas := TraceCanvas.new()
+	canvas.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	canvas.setup(waypoints, float(_task.get("trace_tolerance", 0.22)))
+	frame.add_child(canvas)
+	_trace_canvas = canvas
+	var trace_panel := PanelContainer.new()
+	var trace_style := FillTheme.rounded_style(Color("#FFFFFF"), 22, 12, 12)
+	trace_style.border_color = Color("#D3DDE2")
+	trace_style.border_width_left = 2
+	trace_style.border_width_right = 2
+	trace_style.border_width_top = 2
+	trace_style.border_width_bottom = 2
+	trace_panel.add_theme_stylebox_override("panel", trace_style)
+	trace_panel.add_child(frame)
+	box.add_child(trace_panel)
+	_trace_status = Label.new()
+	_trace_status.text = "Zeichne über die graue Linie – du musst nicht perfekt sein."
+	_trace_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_trace_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_trace_status.custom_minimum_size = Vector2(500, 0)
+	FillTheme.style_label(_trace_status, 15, FillTheme.MUTED, false)
+	box.add_child(_trace_status)
+	var actions := HBoxContainer.new()
+	actions.alignment = BoxContainer.ALIGNMENT_CENTER
+	actions.add_theme_constant_override("separation", 10)
+	var clear_button := Button.new()
+	clear_button.text = "Löschen"
+	clear_button.custom_minimum_size = Vector2(160, 50)
+	clear_button.focus_mode = Control.FOCUS_ALL
+	clear_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	FillTheme.apply_button_skin(clear_button, Color("#E4E9EC"), FillTheme.INK, 16)
+	FillTheme.style_button_text(clear_button, 16, FillTheme.INK)
+	clear_button.pressed.connect(_on_trace_clear)
+	var done_button := Button.new()
+	done_button.text = "Fertig"
+	done_button.custom_minimum_size = Vector2(160, 50)
+	done_button.focus_mode = Control.FOCUS_ALL
+	done_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	FillTheme.apply_button_skin(done_button, FillTheme.SUCCESS, FillTheme.WHITE, 16)
+	FillTheme.style_button_text(done_button, 16, FillTheme.WHITE)
+	done_button.pressed.connect(_on_trace_done)
+	actions.add_child(clear_button)
+	actions.add_child(done_button)
+	_action_buttons.append(clear_button)
+	_action_buttons.append(done_button)
+	box.add_child(actions)
+	_add_centered(box)
+
+
+func _on_trace_clear() -> void:
+	if _input_locked or _trace_canvas == null:
+		return
+	_trace_canvas.clear_strokes()
+	if _trace_status != null:
+		_trace_status.text = "Zeichne über die graue Linie – du musst nicht perfekt sein."
+	SFXManager.play_click()
+
+
+func _on_trace_done() -> void:
+	if _input_locked or _trace_canvas == null:
+		return
+	var glyph := str(_task.get("glyph", ""))
+	var coverage := _trace_canvas.coverage()
+	var threshold := clampf(float(_task.get("min_coverage", 0.45)), 0.35, 0.6)
+	if _trace_canvas.has_ink() and coverage >= threshold:
+		_submit_answer(glyph)
+		return
+	SFXManager.play_error()
+	if _trace_status != null:
+		_trace_status.text = "Fast! Spure die graue Linie noch etwas weiter nach."
+		_trace_status.add_theme_color_override("font_color", FillTheme.ORANGE)
+
+
+func _build_tap_rhythm() -> void:
+	_rhythm_count = 0
+	_rhythm_target = int(_task.get("taps", 1))
+	var box := _new_box(560.0)
+	var dots := HBoxContainer.new()
+	dots.alignment = BoxContainer.ALIGNMENT_CENTER
+	dots.add_theme_constant_override("separation", 10)
+	dots.custom_minimum_size = Vector2(0, 46)
+	box.add_child(dots)
+	var tap_button := Button.new()
+	tap_button.text = "Klopfen"
+	tap_button.custom_minimum_size = Vector2(280, 120)
+	tap_button.focus_mode = Control.FOCUS_ALL
+	tap_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	FillTheme.apply_button_skin(tap_button, FillTheme.TEAL, FillTheme.WHITE, 28)
+	FillTheme.style_button_text(tap_button, 30, FillTheme.WHITE)
+	tap_button.pressed.connect(_on_rhythm_tap.bind(dots))
+	_action_buttons.append(tap_button)
+	var wrap := CenterContainer.new()
+	wrap.add_child(tap_button)
+	box.add_child(wrap)
+	_rhythm_timer = Timer.new()
+	_rhythm_timer.one_shot = true
+	_rhythm_timer.wait_time = 1.2
+	_rhythm_timer.timeout.connect(_finish_rhythm)
+	box.add_child(_rhythm_timer)
+	_add_centered(box)
+
+
+func _on_rhythm_tap(dots: HBoxContainer) -> void:
+	if _input_locked:
+		return
+	_rhythm_count += 1
+	SFXManager.play_click()
+	var dot := PanelContainer.new()
+	dot.custom_minimum_size = Vector2(34, 34)
+	dot.add_theme_stylebox_override("panel", FillTheme.rounded_style(FillTheme.TEAL, 17, 0, 0))
+	dots.add_child(dot)
+	if _rhythm_timer != null:
+		_rhythm_timer.start()
+
+
+func _finish_rhythm() -> void:
+	if _input_locked:
+		return
+	if _rhythm_count == _rhythm_target and _rhythm_target > 0:
+		_submit_answer(str(_rhythm_target))
+	else:
+		SFXManager.play_error()
+		_submit_answer("__wrong__")
+
+
+func _build_experiment() -> void:
+	_experiment_predict = ""
+	_experiment_explain = ""
+	var box := _new_box(700.0)
+	_experiment_box = box
+	var predict_label := Label.new()
+	predict_label.text = "Was vermutest du?"
+	FillTheme.style_label(predict_label, 17, FillTheme.MUTED, true)
+	box.add_child(predict_label)
+	var predict_flow := HFlowContainer.new()
+	predict_flow.alignment = FlowContainer.ALIGNMENT_CENTER
+	predict_flow.add_theme_constant_override("h_separation", 10)
+	box.add_child(predict_flow)
+	for choice in _task.get("predict_choices", []):
+		var value := _choice_value(choice)
+		var label := _choice_label(choice)
+		var button := _make_tile_button(value, label, null, Vector2(180, 48))
+		button.add_theme_font_size_override("font_size", 16)
+		button.pressed.connect(_on_experiment_predict.bind(value))
+		_action_buttons.append(button)
+		predict_flow.add_child(button)
+	var observation := str(_task.get("observation", "")).strip_edges()
+	if not observation.is_empty():
+		_experiment_observation_label = Label.new()
+		_experiment_observation_label.text = "Beobachtung: " + observation
+		_experiment_observation_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_experiment_observation_label.visible = false
+		FillTheme.style_label(_experiment_observation_label, 17, FillTheme.TEAL_DEEP, true)
+		box.add_child(_experiment_observation_label)
+	_experiment_explain_host = VBoxContainer.new()
+	_experiment_explain_host.add_theme_constant_override("separation", 6)
+	_experiment_explain_host.visible = false
+	box.add_child(_experiment_explain_host)
+	var explain_label := Label.new()
+	explain_label.text = "Warum ist das so?"
+	FillTheme.style_label(explain_label, 17, FillTheme.MUTED, true)
+	_experiment_explain_host.add_child(explain_label)
+	var explain_flow := HFlowContainer.new()
+	explain_flow.alignment = FlowContainer.ALIGNMENT_CENTER
+	explain_flow.add_theme_constant_override("h_separation", 10)
+	_experiment_explain_host.add_child(explain_flow)
+	for choice in _task.get("explain_choices", []):
+		var value := _choice_value(choice)
+		var label := _choice_label(choice)
+		var button := _make_tile_button(value, label, null, Vector2(210, 48))
+		button.add_theme_font_size_override("font_size", 15)
+		button.pressed.connect(_on_experiment_explain.bind(value))
+		_action_buttons.append(button)
+		explain_flow.add_child(button)
+	_experiment_confirm = _make_confirm_button()
+	_experiment_confirm.pressed.disconnect(_on_confirm_pressed)
+	_experiment_confirm.pressed.connect(_on_experiment_submit)
+	var wrap := CenterContainer.new()
+	wrap.add_child(_experiment_confirm)
+	box.add_child(wrap)
+	_action_buttons.append(_experiment_confirm)
+	_add_centered(box)
+
+
+func _on_experiment_predict(value: String) -> void:
+	if _input_locked:
+		return
+	_experiment_predict = value
+	if _experiment_observation_label != null:
+		_experiment_observation_label.visible = true
+	if _experiment_explain_host != null:
+		_experiment_explain_host.visible = true
+	SFXManager.play_click()
+	for button in _action_buttons:
+		if is_instance_valid(button) and button.has_meta("tile_value"):
+			_highlight_tile(button as Button, str(button.get_meta("tile_value", "")) == value)
+	_update_experiment_ready()
+
+
+func _on_experiment_explain(value: String) -> void:
+	if _input_locked:
+		return
+	_experiment_explain = value
+	SFXManager.play_click()
+	for button in _action_buttons:
+		if is_instance_valid(button) and button.has_meta("tile_value"):
+			_highlight_tile(button as Button, str(button.get_meta("tile_value", "")) == value)
+	_update_experiment_ready()
+
+
+func _update_experiment_ready() -> void:
+	if _experiment_confirm != null:
+		_experiment_confirm.disabled = _experiment_predict.is_empty() or _experiment_explain.is_empty()
+
+
+func _on_experiment_submit() -> void:
+	if _experiment_predict.is_empty() or _experiment_explain.is_empty():
+		return
+	_submit_answer("%s|%s" % [_experiment_predict, _experiment_explain])
+
+
+func _build_scenario() -> void:
+	_scenario_steps = _task.get("steps", [])
+	_scenario_index = 0
+	_scenario_answers.clear()
+	if _scenario_steps.is_empty():
+		return
+	var box := _new_box(620.0)
+	_scenario_box = box
+	_add_centered(box)
+	_show_scenario_step()
+
+
+func _show_scenario_step() -> void:
+	_clear_box(_scenario_box)
+	if _scenario_index >= _scenario_steps.size():
+		_submit_answer("|".join(_scenario_answers))
+		return
+	var step: Dictionary = _scenario_steps[_scenario_index]
+	var prompt := Label.new()
+	prompt.text = str(step.get("prompt", ""))
+	prompt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	FillTheme.style_title(prompt, 19, FillTheme.INK)
+	_scenario_box.add_child(prompt)
+	var choices: Array = step.get("choices", [])
+	var flow := VBoxContainer.new()
+	flow.add_theme_constant_override("separation", 8)
+	_scenario_box.add_child(flow)
+	for choice in choices:
+		var value := _choice_value(choice)
+		var label := _choice_label(choice)
+		var button := _make_wide_button(label, FillTheme.WHITE, FillTheme.INK)
+		button.custom_minimum_size = Vector2(700, 50)
+		button.pressed.connect(_on_scenario_choice.bind(value, label))
+		_action_buttons.append(button)
+		flow.add_child(button)
+	var counter := Label.new()
+	counter.text = "Schritt %d von %d" % [_scenario_index + 1, _scenario_steps.size()]
+	FillTheme.style_label(counter, 13, FillTheme.MUTED, false)
+	_scenario_box.add_child(counter)
+
+
+func _on_scenario_choice(value: String, label: String) -> void:
+	if _input_locked:
+		return
+	_scenario_answers.append(value)
+	_scenario_index += 1
+	TTSManager.speak(label, _choice_language())
+	SFXManager.play_click()
+	_show_scenario_step()
+
+
+func _build_source_check() -> void:
+	_source_selected.clear()
+	var box := _new_box(620.0)
+	var claim := Label.new()
+	claim.text = "Behauptung: " + str(_task.get("claim", ""))
+	claim.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	FillTheme.style_title(claim, 19, FillTheme.INK)
+	box.add_child(claim)
+	var source := Label.new()
+	source.text = "Quelle: " + str(_task.get("source", ""))
+	source.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	FillTheme.style_label(source, 16, FillTheme.MUTED, false)
+	box.add_child(source)
+	var hint := Label.new()
+	hint.text = "Was muss man prüfen? Wähle alle passenden Punkte."
+	FillTheme.style_label(hint, 16, FillTheme.MUTED, true)
+	box.add_child(hint)
+	var flow := VBoxContainer.new()
+	flow.add_theme_constant_override("separation", 8)
+	box.add_child(flow)
+	for criterion in _task.get("criteria", []):
+		var value := str((criterion as Dictionary).get("id", ""))
+		var label := str((criterion as Dictionary).get("label", value))
+		var button := _make_tile_button(value, label, null, Vector2(600, 46))
+		button.toggle_mode = true
+		button.pressed.connect(_on_source_toggle.bind(value))
+		_action_buttons.append(button)
+		flow.add_child(button)
+	_confirm_button = _make_confirm_button()
+	var wrap := CenterContainer.new()
+	wrap.add_child(_confirm_button)
+	box.add_child(wrap)
+	_action_buttons.append(_confirm_button)
+	_add_centered(box)
+
+
+func _on_source_toggle(value: String) -> void:
+	if _input_locked:
+		return
+	if _source_selected.has(value):
+		_source_selected.erase(value)
+	else:
+		_source_selected.append(value)
+	SFXManager.play_click()
+	for button in _action_buttons:
+		if is_instance_valid(button) and button.has_meta("tile_value"):
+			var selected := _source_selected.has(str(button.get_meta("tile_value", "")))
+			_highlight_tile(button as Button, selected)
+	if _confirm_button != null:
+		_confirm_button.disabled = _source_selected.is_empty()
+	var sorted_selection := _source_selected.duplicate()
+	sorted_selection.sort()
+	_selected_value = "|".join(sorted_selection)
+
+
+func _make_wide_button(label_text: String, background: Color, text_color: Color) -> Button:
+	var button := Button.new()
+	button.text = label_text
+	button.custom_minimum_size = Vector2(560, 58)
+	button.focus_mode = Control.FOCUS_ALL
+	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	FillTheme.apply_button_skin(button, background, text_color, 20)
+	FillTheme.style_button_text(button, 22, text_color)
+	return button
+
+
+func _make_confirm_button() -> Button:
+	var button := Button.new()
+	button.text = "✓ Prüfen"
+	button.custom_minimum_size = Vector2(460, 56)
+	button.focus_mode = Control.FOCUS_ALL
+	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	FillTheme.apply_button_skin(button, FillTheme.TEAL_STRONG, FillTheme.WHITE, 18)
+	FillTheme.style_button_text(button, 22, FillTheme.WHITE)
+	button.add_theme_stylebox_override("disabled", FillTheme.rounded_style(Color("#DDE8EB"), 18, 18, 12))
+	button.add_theme_color_override("font_disabled_color", FillTheme.MUTED)
+	button.disabled = true
+	button.pressed.connect(_on_confirm_pressed)
+	return button
+
+
+func _on_choice_selected(value: String, label_text: String = "") -> void:
+	if _input_locked:
+		return
+	SFXManager.play_click()
+	_selected_value = value
+	var spoken := label_text.strip_edges()
+	if spoken.is_empty():
+		spoken = value
+	TTSManager.speak(spoken, _choice_language())
+	_refresh_choice_styles()
+	if _confirm_button != null:
+		_confirm_button.disabled = false
+
+
+func _refresh_choice_styles() -> void:
+	for button in _choice_buttons:
+		var value_text := str(button.get_meta("value", button.text))
+		var selected := value_text == _selected_value
+		var color_value: Variant = null
+		if button.has_meta("choice_color"):
+			color_value = button.get_meta("choice_color")
+		if color_value is Color:
+			var base_color: Color = color_value
+			var choice_text := _contrast_text_color(base_color)
+			FillTheme.apply_button_skin(button, base_color, choice_text, 20)
+			FillTheme.style_button_text(button, 20, choice_text)
+			for state in ["normal", "hover", "pressed"]:
+				var style := button.get_theme_stylebox(state) as StyleBoxFlat
+				if style != null:
+					style.border_color = FillTheme.TEAL_DEEP if selected else Color("#D3DDE2")
+					var width := 4 if selected else 2
+					style.border_width_left = width
+					style.border_width_right = width
+					style.border_width_top = width
+					style.border_width_bottom = width
+			continue
+		var background := FillTheme.YELLOW if selected else FillTheme.WHITE
+		var text_color := FillTheme.TEAL_DEEP if selected else FillTheme.INK
+		FillTheme.apply_button_skin(button, background, text_color, 20)
+		FillTheme.style_button_text(button, 22, text_color)
+		for state in ["normal", "hover", "pressed"]:
+			var style := button.get_theme_stylebox(state) as StyleBoxFlat
+			if style != null:
+				style.border_color = FillTheme.TEAL_DEEP if selected else Color("#D3DDE2")
+				var width := 3 if selected else 2
+				style.border_width_left = width
+				style.border_width_right = width
+				style.border_width_top = width
+				style.border_width_bottom = width
+
+
+func _on_drag_preview(value: String) -> void:
+	if not _input_locked:
+		TTSManager.speak(value, _choice_language())
+
+
+func _on_drag_tile_pressed(value: String) -> void:
+	if _input_locked:
+		return
+	_selected_value = value
+	if _drop_zone != null:
+		_drop_zone.set_value(value)
+	if _confirm_button != null:
+		_confirm_button.disabled = false
+
+
+func _on_dropped(value: String) -> void:
+	if _input_locked:
+		return
+	_selected_value = value
+	if _confirm_button != null:
+		_confirm_button.disabled = value.strip_edges().is_empty()
+
+
+func _on_count_tile_pressed() -> void:
+	if _input_locked or _drop_zone == null:
+		return
+	_drop_zone.add_item()
+
+
+func _on_clear_count_pressed() -> void:
+	if _input_locked or _drop_zone == null:
+		return
+	SFXManager.play_click()
+	_drop_zone.clear_count()
+	_selected_value = ""
+	if _confirm_button != null:
+		_confirm_button.disabled = true
+
+
+func _on_confirm_pressed() -> void:
+	if _selected_value.strip_edges().is_empty():
+		return
+	_submit_answer(_selected_value)
+
+
+func _on_text_changed(text: String) -> void:
+	if _visual_answer_label != null:
+		_visual_answer_label.text = "?" if text.is_empty() else text
+		_visual_answer_label.add_theme_color_override("font_color", FillTheme.MUTED if text.is_empty() else FillTheme.TEAL_DEEP)
+	if text.is_empty():
+		answer_label.text = "?"
+		answer_label.add_theme_color_override("font_color", FillTheme.MUTED)
+	else:
+		answer_label.text = text
+		answer_label.add_theme_color_override("font_color", FillTheme.TEAL_DEEP)
+
+
+func _on_input_submitted(text: String) -> void:
+	_submit_answer(text)
+
+
+func _submit_answer(answer: String) -> void:
+	if _input_locked:
+		return
+	var cleaned := answer.strip_edges()
+	if cleaned.is_empty():
+		SFXManager.play_error()
+		return
+	_input_locked = true
+	_set_input_enabled(false)
+	TTSManager.stop()
+	SFXManager.play_pop()
+	answer_submitted.emit(cleaned)
+
+
+func _set_input_enabled(enabled: bool) -> void:
+	if _text_input != null and _text_input.has_method("set_enabled_state"):
+		_text_input.call("set_enabled_state", enabled)
+	if _drop_zone != null and _drop_zone.has_method("set_enabled_state"):
+		_drop_zone.set_enabled_state(enabled)
+	for index in _order_slots.size():
+		var slot := _order_slots[index]
+		if is_instance_valid(slot):
+			slot.set_enabled_state(enabled)
+			if enabled:
+				slot.set_drop_enabled(_order_slot_values[index].is_empty())
+	for button in _action_buttons:
+		if is_instance_valid(button):
+			button.disabled = not enabled
+	for slider in _extra_sliders:
+		if is_instance_valid(slider):
+			slider.editable = enabled
+			slider.mouse_filter = Control.MOUSE_FILTER_STOP if enabled else Control.MOUSE_FILTER_IGNORE
+
+
+func _build_hint_button() -> void:
+	if actions_column == null:
+		return
+	_hint_button = Button.new()
+	_hint_button.name = "HintButton"
+	_hint_button.text = "Tipp"
+	_hint_button.icon = load("res://assets/ui/icon_bulb.png") as Texture2D
+	_hint_button.tooltip_text = "Tipp anhören"
+	_hint_button.custom_minimum_size = Vector2(0, 48)
+	_hint_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_hint_button.focus_mode = Control.FOCUS_ALL
+	_hint_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	FillTheme.apply_button_skin(_hint_button, Color("#DDF4F7"), FillTheme.TEAL_DEEP, 16)
+	FillTheme.style_button_text(_hint_button, 17, FillTheme.TEAL_DEEP)
+	_hint_button.pressed.connect(_on_hint_pressed)
+	_hint_button.visible = true
+	actions_column.add_child(_hint_button)
+
+
+func _style_action_button(button: Button) -> void:
+	button.custom_minimum_size = Vector2(0, 52)
+	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	FillTheme.apply_button_skin(button, Color("#DDF4F7"), FillTheme.TEAL_DEEP, 16)
+	FillTheme.style_button_text(button, 17, FillTheme.TEAL_DEEP)
+
+
+func _encouragement(task_type: String) -> String:
+	match task_type:
+		"dictation", "keyboard":
+			return "Hör gut zu!"
+		"audio", "scene_tap":
+			return "Hör genau hin!"
+		"learn_quiz":
+			return "Lies erst die Merksätze."
+		"choice", "visual_choice", "drag", "drag_count", "order", "memory", "match_pairs", "sort_bins":
+			return "Schau genau hin!"
+		"story":
+			return "Bring die Bilder in Ordnung."
+		_:
+			return "Du schaffst das!"
+
+
+func _build_goal_dots() -> void:
+	if goal_dots == null:
+		return
+	for child in goal_dots.get_children():
+		child.queue_free()
+	var target := SaveManager.get_daily_goal()
+	for index in target:
+		var dot := PanelContainer.new()
+		dot.custom_minimum_size = Vector2(18, 18)
+		dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		goal_dots.add_child(dot)
+
+
+func _refresh_goal() -> void:
+	if goal_label == null or goal_dots == null:
+		return
+	var stats := SaveManager.get_daily_stats()
+	var target := SaveManager.get_daily_goal()
+	var done := mini(int(stats.get("questions", 0)), target)
+	goal_label.text = "Dein Übungsziel: %d von %d Aufgaben" % [done, target]
+	var dots := goal_dots.get_children()
+	for index in dots.size():
+		var dot := dots[index] as PanelContainer
+		if dot == null:
+			continue
+		var filled := index < done
+		var style := FillTheme.rounded_style(FillTheme.TEAL_STRONG if filled else Color("#F7FBFC"), 9, 0, 0)
+		style.border_color = FillTheme.TEAL_STRONG if filled else Color("#9CC9CF")
+		style.border_width_left = 0 if filled else 2
+		style.border_width_right = 0 if filled else 2
+		style.border_width_top = 0 if filled else 2
+		style.border_width_bottom = 0 if filled else 2
+		dot.add_theme_stylebox_override("panel", style)
+
+
+func _sync_input_host_height() -> void:
+	if input_host == null or input_scroll == null:
+		return
+	var column := get_node_or_null("Main/HBox/TaskColumn") as Control
+	var card := get_node_or_null("Main/HBox/TaskColumn/TaskCard") as PanelContainer
+	if column == null or card == null:
+		return
+	var style := card.get_theme_stylebox("panel") as StyleBoxFlat
+	var padding := 0.0
+	if style != null:
+		padding = style.content_margin_top + style.content_margin_bottom
+	var max_input := maxf(80.0, column.size.y - padding - input_scroll.position.y)
+	var content := input_host.get_combined_minimum_size().y
+	var target := minf(content + 8.0, max_input)
+	target = maxf(target, 1.0)
+	if absf(input_scroll.custom_minimum_size.y - target) > 1.0:
+		input_scroll.custom_minimum_size = Vector2(0, target)
+
+
+func _on_shell_resized() -> void:
+	if mascot_column == null or fill_button == null:
+		return
+	var compact := size.x < 1120.0 or size.y < 620.0
+	mascot_column.custom_minimum_size = Vector2(196 if compact else 228, 0)
+	fill_button.custom_minimum_size = Vector2(118 if compact else 168, 118 if compact else 168)
+	FillTheme.style_label(speech_label, 15 if compact else 17, FillTheme.TEAL_DEEP, true)
+	speaker_button.custom_minimum_size = Vector2(0, 46 if compact else 52)
+	if _hint_button != null:
+		_hint_button.custom_minimum_size = Vector2(0, 44 if compact else 48)
+	if is_instance_valid(_knowledge_button):
+		_knowledge_button.custom_minimum_size = Vector2(0, 44 if compact else 48)
+	if answer_display != null:
+		answer_display.custom_minimum_size = Vector2(0, 54 if compact else 62)
+	if passage_card != null:
+		passage_card.custom_minimum_size = Vector2(0, 80 if compact else 104)
+	call_deferred("_sync_input_host_height")
+
+
+func _make_numpad_block(pad: NumpadUI) -> VBoxContainer:
+	var holder := VBoxContainer.new()
+	holder.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	holder.add_theme_constant_override("separation", 10)
+	pad.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	holder.add_child(pad)
+	holder.add_child(_make_check_button(pad.submit))
+	return holder
+
+
+func _make_check_button(action: Callable) -> Button:
+	var button := Button.new()
+	button.text = "✓ Prüfen"
+	button.custom_minimum_size = Vector2(0, 56)
+	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	button.focus_mode = Control.FOCUS_ALL
+	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	FillTheme.apply_button_skin(button, FillTheme.TEAL_STRONG, FillTheme.WHITE, 18)
+	FillTheme.style_button_text(button, 23, FillTheme.WHITE)
+	button.pressed.connect(action)
+	_action_buttons.append(button)
+	return button
+
+
+func _on_hint_pressed() -> void:
+	if _input_locked:
+		return
+	SFXManager.play_click()
+	var hint_text := _hint_text()
+	speech_label.text = "Tipp: " + hint_text
+	TTSManager.speak(hint_text, "de")
+	_pulse_speech_bubble()
+
+
+func _pulse_speech_bubble() -> void:
+	if _speech_bubble_panel == null:
+		return
+	_speech_bubble_panel.pivot_offset = _speech_bubble_panel.size * 0.5
+	var tween := create_tween()
+	tween.tween_property(_speech_bubble_panel, "scale", Vector2(1.04, 1.04), 0.1)
+	tween.tween_property(_speech_bubble_panel, "scale", Vector2.ONE, 0.16)
+
+
+func _hint_text() -> String:
+	var existing := str(_task.get("hint", "")).strip_edges()
+	if not existing.is_empty() and not _hint_reveals_answer(existing):
+		return existing
+	return _generated_hint()
+
+
+func _hint_reveals_answer(hint: String) -> bool:
+	var answer := str(_task.get("answer", "")).strip_edges()
+	if answer.is_empty():
+		return false
+	var normalized_hint := hint.to_lower()
+	for raw_part in answer.split("|", false):
+		var part := str(raw_part).strip_edges().to_lower()
+		if part.contains(":"):
+			part = part.split(":")[-1].strip_edges()
+		if part.is_empty():
+			continue
+		if part.length() >= 2 and normalized_hint.contains(part):
+			return true
+	return false
+
+
+func _generated_hint() -> String:
+	var task_type := str(_task.get("type", "choice")).to_lower()
+	if str(_subject.get("id", "")) == "fill_math":
+		var math_hint := _math_hint(str(_task.get("prompt", "")).to_lower())
+		if not math_hint.is_empty():
+			return math_hint
+	match task_type:
+		"dictation", "keyboard":
+			return "Hör das Wort noch einmal und sprich es langsam in Silben. Schreibe dann Laut für Laut mit."
+		"audio":
+			return "Hör dir das Geräusch noch einmal an. Überlege, woher es kommt und wozu es gehört."
+		"scene_tap":
+			return "Hör den Satz noch einmal. Suche zuerst das wichtigste Ding im Bild und tippe dann darauf."
+		"teach_fill":
+			return "Erkläre in deinen Worten, warum deine Antwort stimmt. Ein Beispiel hilft dir dabei."
+		"choice", "visual_choice":
+			if str(_task.get("language", "de")).to_lower().begins_with("en"):
+				return "Lies die englische Frage. Überlege, welches Wort du schon kennst, und schließe Antworten aus, die nicht passen."
+			return "Lies alle Antworten genau durch. Schließe zuerst die aus, die eindeutig nicht passen."
+		"drag", "order":
+			return "Überlege zuerst, welches Teil an den Anfang gehört. Sortiere dann Schritt für Schritt weiter."
+		"drag_count":
+			return "Zähle die Bilder einzeln ab. Lege genau so viele in den Behälter."
+		"match_pairs", "memory":
+			return "Merke dir die Positionen der Karten. Drehe zuerst zwei Karten um, die zusammengehören könnten."
+		"sort_bins":
+			var labels: Array[String] = []
+			for bin_data in _task.get("bins", []):
+				if bin_data is Dictionary:
+					labels.append(str(bin_data.get("label", "")))
+			if labels.is_empty():
+				return "Tippe ein Wort an. Überlege, was es bedeutet, und wähle dann den passenden Korb."
+			return "Tippe ein Wort an und überlege, ob es eher zu „%s“ gehört." % "“ oder „".join(labels)
+		"story":
+			return "Überlege, welches Bild zuerst passiert. Achte auf kleine Hinweise in den Bildern."
+		"spot_error":
+			return "Lies langsam. Achte auf Großschreibung, Endungen und die Zeitform."
+		"learn_quiz":
+			return "Tippe auf „Wissen“ und lies die Merksätze. Suche dann die Antwort, die dazu passt."
+		"scenario":
+			return "Überlege, was als Nächstes passiert und welche Folgen deine Wahl hat."
+		"source_check":
+			return "Frage dich: Wer hat das geschrieben? Gibt es Belege? Ist die Quelle aktuell?"
+		"experiment":
+			return "Überlege zuerst, was du vermutest. Beobachte dann genau und vergleiche mit deiner Vermutung."
+		"trace":
+			return "Fahre langsam und ohne Eile auf der Linie. Du kannst auch neu ansetzen."
+		"tap_rhythm":
+			return "Sprich das Wort langsam und klatsche bei jeder Silbe einmal."
+		"balance":
+			return "Auf beiden Seiten der Waage muss am Ende gleich viel liegen."
+		"clock_set":
+			return "Der kleine Zeiger zeigt die Stunde, der große die Minuten."
+		"money_pay":
+			return "Zähle die Münzen und Scheine zusammen. Ein Euro sind 100 Cent."
+		"bar_model":
+			return "Der ganze Streifen ist die Gesamtzahl. Überlege, welcher Teil gesucht ist."
+		"number_line":
+			return "Schau, zwischen welchen beiden Markierungen die gesuchte Zahl liegt."
+		_:
+			return "Lies die Aufgabe noch einmal langsam. Markiere, was du schon weißt, und gehe Schritt für Schritt vor."
+
+
+func _math_hint(prompt: String) -> String:
+	if prompt.contains("einer") or prompt.contains("zehner") or prompt.contains("hunderter") or prompt.contains("tausender"):
+		return "Schau genau auf die Stelle der Zahl: Einer stehen ganz rechts, davor kommen Zehner, Hunderter und Tausender."
+	if prompt.contains("uhr") or prompt.contains("minuten") or prompt.contains("stunde"):
+		return "Der kleine Zeiger zeigt die Stunde, der große die Minuten. Zähle in Fünf-Minuten-Schritten."
+	if prompt.contains("waage") or prompt.contains("gleichgewicht"):
+		return "Auf beiden Seiten der Waage muss am Ende gleich viel liegen."
+	if prompt.contains("zahlenstrahl") or prompt.contains("strahl"):
+		return "Schau, zwischen welchen beiden Markierungen die gesuchte Zahl liegt."
+	if prompt.contains("streifen") or prompt.contains("bar"):
+		return "Der ganze Streifen ist die Gesamtzahl. Überlege, welcher Teil gesucht ist."
+	if prompt.contains("€") or prompt.contains("cent") or prompt.contains("geld") or prompt.contains("bezahl"):
+		return "Rechne Euro und Cent getrennt. Achte auf die Umrechnung zwischen Euro und Cent."
+	if prompt.contains("runde") or prompt.contains("gerundet"):
+		return "Schau auf die Ziffer direkt hinter der Stelle, auf die du rundest."
+	if prompt.contains("schriftlich"):
+		return "Rechne von rechts nach links, Stelle für Stelle. Denke an den Übertrag."
+	if prompt.contains("rest"):
+		return "Teile so oft wie möglich. Was übrig bleibt, ist der Rest."
+	if prompt.contains("meter") or prompt.contains("zentimeter") or prompt.contains("kilometer") or prompt.contains("gramm") or prompt.contains("kilogramm"):
+		return "Achte auf die Einheit und wandle in die kleinere Einheit um."
+	if prompt.contains("bruch") or prompt.contains("zähler") or prompt.contains("nenner"):
+		return "Der Nenner sagt, in wie viele Teile geteilt wird. Der Zähler zählt die Teile."
+	if prompt.contains("durchschnitt"):
+		return "Zähle alle Werte zusammen und teile durch die Anzahl der Werte."
+	if prompt.contains("umfang"):
+		return "Addiere alle Seitenlängen der Form."
+	if prompt.contains("fläche") or prompt.contains("flächeninhalt"):
+		return "Rechne Länge mal Breite."
+	if prompt.contains("gerade") or prompt.contains("ungerade"):
+		return "Gerade Zahlen lassen sich in zwei gleiche Teile teilen, ungerade nicht."
+	if prompt.contains("nachfolger") or prompt.contains("vorgänger") or prompt.contains("kommt nach") or prompt.contains("kommt vor"):
+		return "Zähle in Gedanken einen Schritt weiter oder zurück."
+	if prompt.contains("größer") or prompt.contains("kleiner") or prompt.contains("vergleiche"):
+		return "Vergleiche zuerst die größere Stelle, dann die nächste."
+	if prompt.contains("ordne") or prompt.contains("reihenfolge") or prompt.contains("sortiere"):
+		return "Vergleiche die Zahlen und ordne sie von klein nach groß."
+	if prompt.contains("verdopp") or prompt.contains("halbier"):
+		return "Verdoppeln heißt zweimal die Zahl, halbieren heißt in zwei gleiche Teile teilen."
+	if prompt.contains("muster") or prompt.contains("setze die reihe fort") or prompt.contains("reihe fort"):
+		return "Schau, wie sich die Zahlen von Schritt zu Schritt verändern."
+	if prompt.contains("fehlt") or prompt.contains("fehlen"):
+		return "Zähle von der bekannten Zahl bis zur Zielzahl."
+	if prompt.contains("ecke") or prompt.contains("seite") or prompt.contains("form") or prompt.contains("dreieck") or prompt.contains("quadrat") or prompt.contains("kreis"):
+		return "Zähle Ecken und Seiten genau ab. Schau dir die Form Schritt für Schritt an."
+	if prompt.contains("geteilt") or prompt.contains(":") or prompt.contains("÷"):
+		return "Überlege, wie oft die zweite Zahl in die erste passt. Teilen ist das Gegenteil von Malnehmen."
+	if prompt.contains("mal") or prompt.contains("×") or prompt.contains("·"):
+		return "Nutze eine Reihe, die du schon sicher kannst, und zähle die Schritte."
+	if prompt.contains("minus") or prompt.contains("-"):
+		return "Zerlege die Zahl in leichte Teile oder zähle rückwärts. Du kannst auch erst bis zur Zehnerzahl rechnen."
+	if prompt.contains("plus") or prompt.contains("+"):
+		return "Zerlege die Zahlen in leichte Teile. Rechne zuerst bis zur nächsten Zehnerzahl und dann weiter."
+	if prompt.contains("zähle") or prompt.contains("wie viele"):
+		return "Zähle langsam und in kleinen Gruppen. Du kannst die Dinge auch abstreichen."
+	return "Rechne Schritt für Schritt. Zerlege die Aufgabe in kleine Teile, wenn es hilft."
+
+
+func _grade_label(grade: int) -> String:
+	return ["Vorschule", "Klasse 1", "Klasse 2", "Klasse 3", "Klasse 4"][clampi(grade, 0, 4)]
+
+
+func _on_speak_started(_text: String) -> void:
+	speaker_button.text = "Stopp"
+
+
+func _on_speak_finished() -> void:
+	speaker_button.text = "Vorlesen"
+
+
+func _on_speak_requested() -> void:
+	SFXManager.play_click()
+	if TTSManager.is_speaking():
+		TTSManager.stop()
+		speaker_button.text = "Vorlesen"
+		return
+	var text := _speech_text()
+	if not text.is_empty():
+		TTSManager.speak(text, _speech_language())
+
+
+func _choice_language() -> String:
+	var explicit := str(_task.get("choice_language", "")).strip_edges()
+	if not explicit.is_empty():
+		return explicit
+	return str(_task.get("language", "de"))
+
+
+func _spoken_language() -> String:
+	var explicit := str(_task.get("spoken_language", "")).strip_edges()
+	if not explicit.is_empty():
+		return explicit
+	var task_type := str(_task.get("type", "choice")).to_lower()
+	if task_type == "audio" or task_type == "dictation":
+		return str(_task.get("language", "de"))
+	return "de"
+
+
+func _speech_language() -> String:
+	var prompt_language := str(_task.get("prompt_language", "")).strip_edges()
+	if not prompt_language.is_empty():
+		return prompt_language
+	var task_type := str(_task.get("type", "choice")).to_lower()
+	if task_type == "dictation" or task_type == "keyboard" or task_type == "numpad" or task_type == "visual_numpad" or task_type == "drag_count":
+		return _spoken_language()
+	return "de"
+
+
+func _speech_text() -> String:
+	var task_type := str(_task.get("type", "choice")).to_lower()
+	var spoken := str(_task.get("spoken", "")).strip_edges()
+	var text := ""
+	if (task_type == "dictation" or task_type == "keyboard") and not spoken.is_empty():
+		var context := str(_task.get("context", "")).strip_edges()
+		if context.is_empty():
+			text = spoken
+		else:
+			text = context + " " + spoken + "."
+	elif task_type == "scene_tap":
+		var command := str(_task.get("command", spoken)).strip_edges()
+		text = command if not command.is_empty() else str(_task.get("prompt", spoken)).strip_edges()
+	elif (task_type == "numpad" or task_type == "visual_numpad" or task_type == "drag_count") and not spoken.is_empty():
+		text = spoken
+	else:
+		text = str(_task.get("prompt", spoken)).strip_edges()
+	var passage := str(_task.get("passage", "")).strip_edges()
+	if not passage.is_empty():
+		return passage + " " + text
+	return text
+
+
+func _play_task_audio() -> void:
+	SFXManager.play_click()
+	var audio_ref := str(_task.get("audio_path", _task.get("audio", "")))
+	if not audio_ref.is_empty() and ResourceLoader.exists(audio_ref):
+		var stream := load(audio_ref)
+		if stream is AudioStream:
+			_audio_player.stream = stream
+			_audio_player.play()
+			return
+	var spoken := str(_task.get("spoken", "")).strip_edges()
+	if not spoken.is_empty():
+		TTSManager.speak(spoken, _spoken_language())
+	else:
+		TTSManager.speak(_speech_text(), _speech_language())
+
+
+func _get_choices() -> Array:
+	var choices: Variant = _task.get("choices", [])
+	if choices is Array:
+		return choices as Array
+	return []
+
+
+func _clear_input_host() -> void:
+	_numpad = null
+	_numpad_visual = null
+	for child in input_host.get_children():
+		input_host.remove_child(child)
+		child.queue_free()
+
+
+func _add_centered(control: Control) -> void:
+	var center_wrap := CenterContainer.new()
+	center_wrap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	center_wrap.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	center_wrap.add_child(control)
+	input_host.add_child(center_wrap)
+
+
+func _on_coins_changed(coins: int) -> void:
+	coin_label.text = str(coins)
+	if _coin_tween != null and _coin_tween.is_valid():
+		_coin_tween.kill()
+	coin_pill.pivot_offset = coin_pill.size * 0.5
+	_coin_tween = create_tween()
+	_coin_tween.tween_property(coin_pill, "scale", Vector2(1.08, 1.08), 0.1)
+	_coin_tween.tween_property(coin_pill, "scale", Vector2.ONE, 0.18)
+
+
+func _on_back_pressed() -> void:
+	if _input_locked and not result_overlay.visible:
+		return
+	SFXManager.play_click()
+	back_requested.emit()
+
+
+func _on_restart_pressed() -> void:
+	SFXManager.play_click()
+	restart_requested.emit()
+
+
+func _on_menu_pressed() -> void:
+	SFXManager.play_click()
+	menu_requested.emit()
+
+
+func _on_tts_unavailable(reason: String) -> void:
+	if reason == "tts_disabled":
+		return
+	SFXManager.play_pop()
+	_show_tts_hint()
+	_pulse_prompt()
+
+
+func _show_tts_hint() -> void:
+	tts_hint.visible = true
+	tts_hint.modulate.a = 0.0
+	var tween := create_tween()
+	tween.tween_property(tts_hint, "modulate:a", 1.0, 0.12)
+	tween.tween_interval(2.2)
+	tween.tween_property(tts_hint, "modulate:a", 0.0, 0.25)
+	tween.tween_callback(func() -> void:
+		tts_hint.visible = false
+		tts_hint.modulate.a = 1.0
+	)
+
+
+func _pulse_prompt() -> void:
+	prompt_label.pivot_offset = prompt_label.size * 0.5
+	var tween := create_tween()
+	tween.tween_property(prompt_label, "scale", Vector2(1.03, 1.03), 0.12)
+	tween.parallel().tween_property(prompt_label, "modulate", Color("#F2A900"), 0.12)
+	tween.tween_property(prompt_label, "scale", Vector2.ONE, 0.18)
+	tween.parallel().tween_property(prompt_label, "modulate", Color.WHITE, 0.18)

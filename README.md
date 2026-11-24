@@ -1,0 +1,424 @@
+# Fill – All-in-One Lernplattform
+
+Fill ist eine kindgerechte Lern-App für Vorschule bis Klasse 4. Die Zitrone **Fill**
+begleitet die Kinder durch **FillMath**, **FillDeutsch**, **FillEnglish**,
+**FillCode**, **FillSach** und **FillMedien**. Die App ist modular erweiterbar, läuft im Querformat und ist für
+Android (APK/AAB), Web (HTML5/itch.io) und F-Droid gedacht.
+
+- Engine: Godot 4.7 (GDScript), GL Compatibility
+- Auflösung: 1280×720, Landscape, `canvas_items`-Stretch
+- Speicherung: lokal in `user://save_data.json` (atomar mit `.tmp` + `.bak`)
+- Sprachausgabe: Standard System-/Browser-TTS; optional Piper (neuronal, offline) auf Linux/Web über den Elternbereich; Systemtöne und Sprache haben getrennte Lautstärkeregler
+- Mini-Games: Fill Flight, Lemon Jump, Fill Catcher – mit Countdown, Pause,
+  Medaillen, Sammelobjekten, Combos/Fieber-Modus, Partikeln und Screenshake
+- Keine Werbung, keine In-App-Käufe, keine Netzwerk-/Tracking-Dienste
+- Sprache der Oberfläche: Deutsch
+
+Die verbindliche Modul- und Pfadübersicht steht in [`ARCHITECTURE.md`](ARCHITECTURE.md).
+Der aktuelle Arbeitsstand, Builds und nächste Schritte stehen in
+[`HANDOFF.md`](HANDOFF.md). Die Produkt-Spezifikation liegt unter
+`prudukt-spezifikation/PRD`.
+
+---
+
+## 1. Projekt starten
+
+### Voraussetzungen
+
+- [Godot 4.7](https://godotengine.org/download) oder neuer (Standardversion, keine .NET-Variante)
+- Optional für Android: JDK 17, Android Studio mit SDK (API 34+)
+- Optional für Web: ein lokaler HTTP-Server (z. B. `python3 -m http.server`)
+
+### Öffnen und starten
+
+1. Godot starten → **Import** → `project.godot` im Projektordner auswählen.
+2. Projekt öffnen und mit **F5** starten.
+3. Beim ersten Start wird automatisch ein Spielstand mit Default-Werten angelegt.
+
+Alternativ per Kommandozeile:
+
+```bash
+godot --path . --editor
+godot --path .
+```
+
+### Steuerung
+
+- Alles per Touch/Maus; im Editor ist „Touch aus Maus emulieren“ aktiviert.
+- Beim ersten Start führt ein kurzes Profil-Onboarding zu Name, Avatar und Klasse;
+  Name/Avatar/Klasse lassen sich später über den Profil-Button im Hauptmenü ändern.
+- Vorlesen startet nur auf ausdrücklichen Klick auf Fill bzw. den Lautsprecher.
+- In Fill Flight: Screen-Tap, Mausklick oder Leertaste = Hüpfen.
+- Zurück-Navigation ist auf jedem Bildschirm möglich.
+
+---
+
+## 2. Projektstruktur (Kurzfassung)
+
+```text
+res://
+├── ARCHITECTURE.md        Datei-Map, APIs, Save-Schema, Fahrplan
+├── README.md              diese Anleitung
+├── LICENSE                MIT-Lizenz (Code + eigene Grafiken)
+├── LICENSES/              Volltexte (OFL, MIT, GPL-3.0)
+├── THIRD-PARTY-NOTICES.md Fremdlizenzen und optionale Pakete
+├── LICENSE_AUDIT.md       Lizenz-, Marken- und TTS-Audit
+├── export_presets.cfg     Web-, Android-APK- und Android-AAB-Presets
+├── tools/build_web.sh     Web-Export + Piper-Paket (GPLv3, Standard)
+├── tools/fetch_piper.sh   Piper-Paket/Stimmen laden (nicht im Repo)
+├── tools/check_brands.py  Marken-Check für Inhalte und UI-Texte
+├── project.godot          Autoloads, Landscape, Renderer, App-Icon
+├── main.tscn              Einstiegsszene
+├── assets/                audio, fonts, mascot, ui, tts
+├── data/lessons/          JSON-Lehrpfade (deutsch_k0–k4, english_k1–k4, code_k1–k4)
+└── src/
+    ├── autoload/          SaveManager, CoinManager, TaskLibrary, SubjectRegistry,
+    │                      AnalyticsManager, SFXManager, TTSManager
+    ├── core_ui/           Hauptmenü, ComingSoon, GradeSelector, LessonShell,
+    │                      Numpad, Voll-Tastatur, ProgressTracker, Drag & Drop
+    ├── parent_zone/       PIN, Erwachsenen-Aufgabe, Dashboard, Analytics-Tabs,
+    │                      Aufgaben-Generator + Asset-Auswahl
+    ├── subjects/          fill_math, fill_deutsch (isoliert pro Fach)
+    └── minigames/         fill_flight
+```
+
+---
+
+## 3. Autoloads & Speicherung
+
+| Autoload | Aufgabe |
+|---|---|
+| `SaveManager` | Atomares Speichern/Laden, `.tmp`/`.bak`-Backup, PIN, Einstellungen |
+| `CoinManager` | Münzstand, Aufladen/Ausgeben, Transaktions-Signale |
+| `SubjectRegistry` | Registrierung aller Fächer, Aktiv-Status, Szenen-Pfade |
+| `AnalyticsManager` | Erfolgsquote, abgeschlossene Abschnitte, Lernzeit |
+| `SFXManager` | Prozedurale Sounds + optionales Custom-Audio |
+| `TTSManager` | Vorlesen: System-/Browser-TTS; optional Piper (de/en) per Settings-Toggle |
+
+### Speicherorte
+
+- Desktop: `%APPDATA%/Godot/app_userdata/Fill/` bzw. `~/.local/share/godot/app_userdata/Fill/`
+- Android: app-interner Speicher (`user://`)
+- Web: IndexedDB des Browsers
+
+Dateien: `save_data.json`, `save_data.json.tmp`, `save_data.bak`.
+Der Spielstand wird nie direkt überschrieben: erst `.tmp` schreiben und prüfen,
+dann das alte Save als `.bak` sichern und `.tmp` atomar umbenennen.
+
+### Zurücksetzen
+
+Elternbereich → **Fortschritt löschen** (nach PIN/Erwachsenen-Aufgabe) löscht
+Münzen, Fortschritt, Analysen und Highscores; die Eltern-PIN und Einstellungen
+bleiben erhalten. Zum vollständigen Löschen kann die App-Datei über die
+Betriebssystem-Einstellungen entfernt werden.
+
+### Save-Schema
+
+Siehe [`ARCHITECTURE.md`](ARCHITECTURE.md#4-speicherschema). Kurz:
+
+```json
+{
+  "coins": 0,
+  "selected_grade": 0,
+  "completed_sections": 0,
+  "parent_settings": { "pin": "", "pin_setup_completed": false, "minigames_enabled": true },
+  "subject_analytics": {},
+  "highscores": {},
+  "settings": { "tts_enabled": true, "sfx_volume": 1.0 }
+}
+```
+
+Neue Felder immer zuerst in `SaveManager._build_defaults()` ergänzen – der
+Ladevorgang merged bestehende Spielstände automatisch mit den Defaults.
+
+---
+
+## 4. Didaktik & Spielregeln (MVP)
+
+- Jeder Abschnitt hat **genau 10 Aufgaben**.
+- **50 %-Regel:** 0–4 Fehler (≥ 6/10 richtig) → **eine Münze**.
+  5–10 Fehler → **0 Münzen**, Aufmunterung und Neustart des Abschnitts.
+- Abbruch vor Aufgabe 10 setzt den Durchgang zurück (kein Fortschritt).
+- Feedback: 1 Sekunde grüner Haken bzw. rotes X bei Fill, dann automatisch weiter.
+- Vorlesen: Klick auf Fill/Lautsprecher liest den Aufgabentext; Klick auf ein
+  Antwort-Element liest genau dieses Element. Bei Diktaten liest derselbe
+  Vorlese-Button Kontextsatz und Wort zusammen vor.
+- Deutsch-Aufgaben: Bild-Auswahl und Bild-Drag-and-Drop in der Vorschule,
+  Anlaute/Silben/Reime, Bild-Wort-Zuordnung, Diktate im Kontext,
+  Satzbausteine, Wortarten/Wortfamilien, Rechtschreibung und Leseverstehen.
+- eine Münze = ein Versuch in **Fill Flight** (Permadeath). Ein Screen-Tap lässt Fill
+  hüpfen; 1 Punkt pro Lücke. Lücken werden schmaler, Röhren schneller und bewegen
+  sich vertikal. Der Highscore wird gespeichert; „Nochmal“ kostet wieder eine Münze.
+- Eltern-Reset behält die PIN; der Mini-Game-Toggle sperrt Start und Retry.
+
+---
+
+## 5. Qualitätssicherung vor jedem Build
+
+```bash
+# Projekt importieren und auf Parse-/Szenenfehler prüfen
+godot --headless --path . --editor --quit
+
+# Optional: Start im Fenster
+godot --path .
+```
+
+Checkliste:
+
+- [ ] Projekt startet ohne Fehler in der Debug-Konsole.
+- [ ] Alle Autoloads sind grün (keine „Failed to instantiate“-Meldungen).
+- [ ] Hauptmenü zeigt 6 Fächer (3×2); inaktive Fächer öffnen ComingSoon.
+- [ ] Elternbereich: PIN, PIN-Reset (17 × 4), Minigame-Toggle, getrennte
+  Lautstärke für Systemtöne/Sprache (Musik vorbereitet), Fortschritt löschen.
+- [ ] Lektion: 10 Zitronen, Numpad/Tastatur/Choice/Drag, 1-s-Feedback, Münzvergabe.
+- [ ] Fill Flight: Münzabzug, Permadeath, Highscore, gesperrter Zugang bei Toggle.
+- [ ] Browser/Android: Touch, Landscape, TTS-Fallback.
+
+---
+
+## 6. Export
+
+> Die Export-Presets sind in `export_presets.cfg` enthalten: **`Web`**,
+> **`Android APK`** und **`Android AAB`** (Package `org.fill.learning`, App-Icon
+> gesetzt). Zuerst im Editor unter **Editor → Manage Export Templates** die
+> Templates für die installierte Godot-Version herunterladen. Für **Android AAB**
+> zusätzlich **Projekt → Install Android Build Template** ausführen (Gradle-Build).
+>
+> Bereits erzeugte Builds in diesem Projekt:
+> - `build/web/` – HTML5-Build (`index.html`, `.wasm`, `.pck`, `.js`)
+> - `build/android/fill-debug.apk` – signierte Debug-APK (arm64-v8a, Package
+>   `org.fill.learning`, Landscape)
+>
+> Ein Release-AAB wird bewusst erst mit **deinem** Release-Keystore erzeugt
+> (siehe 6.2), damit kein fremder Signaturschlüssel im Projekt landet.
+>
+> Der Web-Build enthält das Piper-Paket **standardmäßig**: Piper-WASM, ONNX
+> Runtime und beide Stimmen (ca. **305 MB**). Das Paket enthält **espeak-ng
+> (GPLv3+)**; Quellenangebot und Lizenztexte liegen im Build
+> (`SOURCE-OFFER.md`, `LICENSES/`). Für einen rein permissiven Web-Build:
+> `FILL_NO_PIPER=1 tools/build_web.sh` (ca. 42 MB, nur Browser-Stimme).
+
+### 6.1 Web (HTML5)
+
+1. Projekt → Export → Preset **Web** → Export nach `build/web/index.html`.
+2. Sicherstellen, dass **GL Compatibility** genutzt wird (bereits eingestellt).
+3. Ordner `build/web/` vollständig auf einen HTTPS-fähigen Webspace laden
+   (`index.html`, `.wasm`, `.pck`, `.js`, Icons).
+4. Lokal testen:
+
+```bash
+cd build/web
+python3 -m http.server 8000
+# http://localhost:8000 öffnen
+```
+
+5. **Wichtig:** Der Helfer kopiert die Browser-Brücke (`fill_tts.js`) und das
+   Piper-Paket (WASM, ONNX Runtime, Stimmen) nach `build/web/tts-assets/`.
+   Fehlt das Paket, lädt `tools/fetch_piper.sh --web` es nach.
+
+   ```bash
+   GODOT_BIN=/pfad/zu/godot tools/build_web.sh              # mit Piper (Standard)
+   FILL_NO_PIPER=1 GODOT_BIN=/pfad/zu/godot tools/build_web.sh  # permissiv
+   ```
+
+   Ein reiner Editor-Export enthält die TTS-Dateien nicht automatisch.
+6. Für itch.io den **gesamten Inhalt** von `build/web/` zippen (die `index.html`
+   muss im ZIP-Root liegen, nicht in einem Unterordner).
+
+Hinweis: Falls die Web-Export-Vorlage Threads nutzt, braucht der Server
+`Cross-Origin-Opener-Policy: same-origin` und
+`Cross-Origin-Embedder-Policy: require-corp`. Für itch.io ist der
+Single-Thread-Export bzw. die „SharedArrayBuffer“-Option in den Exporteinstellungen
+zu wählen. Die App selbst benötigt keine Threads.
+
+### 6.2 Android (APK/AAB)
+
+#### Einmalige Einrichtung
+
+1. **JDK 17** installieren (nicht 21+ für ältere Godot-4.x-Versionen).
+2. **Android Studio** installieren, SDK Platform 36, Build-Tools und Platform-Tools.
+3. In Godot: **Editor → Editor Settings → Export → Android**
+   - `Android SDK Path` setzen (z. B. `~/Android/Sdk`)
+   - `Debug Keystore` und `Debug Keystore User/Password` eintragen
+     (Standard: `androiddebugkey`, Passwort `android`).
+4. Export-Templates installieren.
+5. Für AAB: **Projekt → Install Android Build Template** ausführen und Gradle
+   installieren lassen; das AAB-Preset nutzt den Gradle-Build.
+
+#### Debug-APK
+
+```bash
+mkdir -p build/android
+godot --headless --path . --export-debug "Android APK" build/android/fill-debug.apk
+```
+
+APK auf ein Gerät installieren:
+
+```bash
+adb install -r build/android/fill-debug.apk
+```
+
+#### Release-Keystore erstellen
+
+```bash
+keytool -genkeypair -v \
+  -keystore fill-release.keystore \
+  -alias fill \
+  -keyalg RSA -keysize 2048 -validity 10000
+```
+
+Den Keystore **niemals** committen. In den Export-Presets den Pfad, Alias,
+Benutzer und das Passwort eintragen (oder für CI über Umgebungsvariablen /
+separate lokale Preset-Kopie arbeiten). Ohne denselben Keystore sind spätere
+Updates im Play Store nicht möglich.
+
+#### Release-Builds
+
+```bash
+godot --headless --path . --export-release "Android APK" build/android/fill.apk
+godot --headless --path . --export-release "Android AAB" build/android/fill.aab
+```
+
+In den Presets für Release zusätzlich setzen:
+
+- **Package Name:** z. B. `org.fill.learning` (dauerhaft, nicht mehr ändern)
+- **Version Code / Version Name:** bei jedem Store-Update erhöhen
+- **Screen Orientation:** Landscape
+- **Minimum SDK:** 24+ (je nach Godot-Vorgabe)
+- **Target SDK:** 36 (bzw. die aktuell von Google Play geforderte Version)
+- **Permissions:** keine unnötigen Berechtigungen; Internet nur, falls später
+  externe Audio-Inhalte nachgeladen werden (aktuell nicht nötig).
+
+---
+
+## 7. Veröffentlichung
+
+### 7.1 itch.io
+
+1. Kostenlosen itch.io-Account erstellen → **Dashboard → Create new project**.
+2. Titel, Beschreibung, Screenshots und Cover hochladen.
+3. **Kind of project:** HTML (für den Web-Build) oder Download (APK).
+4. Web-Build: ZIP aus `build/web/` hochladen, „This file will be played in the
+   browser“ aktivieren, Viewport auf 1280×720 setzen.
+5. APK optional als zusätzlicher Download (Android).
+6. Sichtbarkeit „Public“, Preis frei wählbar (z. B. 0 oder Spende), veröffentlichen.
+
+### 7.2 F-Droid
+
+F-Droid nimmt nur vollständig freie Software auf. Voraussetzungen:
+
+1. **Freie Lizenz:** Das Projekt steht unter der MIT-Lizenz (`LICENSE`).
+2. Öffentliches Git-Repository mit Quellcode und reproduzierbarem Build.
+3. Keine proprietären Abhängigkeiten, keine Google Play Services, keine Werbe-SDKs.
+4. Build-Anleitung muss ohne proprietäre Tools funktionieren; Godot ist FOSS.
+5. F-Droid-Metadata (`fdroid/metadata/org.fill.learning.yml`) mit
+   `Builds`, `AutoUpdateMode`, `UpdateCheckMode` und Anti-Features (`NoAntiFeatures`)
+   ergänzen.
+6. Einreichung über das F-Droid-Forum / den RFP-Prozess (Request For Packaging)
+   oder per Merge Request im `fdroiddata`-Repository.
+
+Hinweise: Die App sammelt keine Daten und benötigt kein Internet. Die
+Android-APK enthält **kein** Piper-Paket und nutzt die System-TTS; die
+F-Droid-Vorbereitung (unsigniertes Preset, Metadaten, Build-Skripte) liegt
+unter `fdroid/`. Piper auf Android wäre ein separater Port (z. B. sherpa-onnx,
+Apache-2.0). Der
+Android-Release-Build muss aus dem veröffentlichten Quellcode reproduzierbar sein;
+abhängige Binärblobs (z. B. Audio) nur mit freier Lizenz aufnehmen.
+
+### 7.3 Google Play Store
+
+1. **Google Play Console**-Account erstellen (einmalige Gebühr).
+2. Neue App anlegen: Name „Fill – Lernabenteuer“, Standardsprache Deutsch,
+   App-Typ „App“, kostenlos.
+3. **Store-Eintrag:** Kurz-/Langbeschreibung, Screenshots (Landscape),
+   Feature-Grafik, App-Icon (512×512 PNG), Datenschutzerklärung-URL.
+4. **App-Inhalte:**
+   - Zielgruppe: Kinder (Altersfreigabe ausfüllen, Families-Policy beachten)
+   - Keine Werbung, keine In-App-Käufe
+   - Datensicherheit: „Es werden keine Daten erhoben/übertragen“
+   - Inhaltsbewertung: Fragebogen ausfüllen
+5. **Signierung:** Release-Keystore wie oben erstellen; AAB mit dem Preset
+   **Android AAB** bauen. Play Console → **App-Bundle** hochladen.
+6. **Test:** Interner Testtrack → Tester einladen → Feedback abwarten.
+7. **Produktion:** Version Code erhöhen, Build hochladen, Rollout starten.
+
+Wichtig für Kinder-Apps: keine personalisierte Werbung, keine externen Links ohne
+Elternschutz, keine Datenerhebung. Der Elternbereich ist PIN-geschützt; externe
+Links (Datenschutz, Store) gehören ausschließlich dorthin.
+
+### 7.4 Datenschutz (Kurztext für Store/Policy)
+
+Fill speichert ausschließlich lokal auf dem Gerät: Münzen, Fortschritt,
+Lernstatistiken, Einstellungen und die Eltern-PIN. Es gibt keine Konten, keine
+Netzwerkübertragung, kein Tracking und keine Werbung. Vorlesen erfolgt über die
+System-TTS des Geräts bzw. die Browser-Sprachausgabe; dabei wird der Text lokal
+verarbeitet. Ein Fortschritts-Reset ist im Elternbereich möglich.
+
+---
+
+## 8. Fehlerbehebung
+
+| Problem | Lösung |
+|---|---|
+| „Failed to load resource“ beim Start | Godot einmal mit `--headless --path . --editor --quit` importieren, danach neu starten. |
+| Kein Ton im Web | Browser-Autoplay-Regel: erst nach der ersten Nutzer-Interaktion wird Audio freigeschaltet (App wartet auf Klick). |
+| TTS stumm | Elternbereich → „Sprache“-Regler prüfen; Linux: System-TTS (`spd-say`) prüfen; optional Piper über Elternbereich → „Neuronale Stimme“ und `tools/fetch_piper.sh`. Android: System-Sprachpaket und Medienlautstärke prüfen. Web: Browser-Stimme prüfen. |
+| Android-Export: SDK/Keystore fehlt | Editor-Settings → Export → Android konfigurieren; Debug-Keystore eintragen. |
+| Web-Export lädt nicht | `index.html` niemals per `file://` öffnen. Im Ordner `build/web` einen HTTP-Server starten: `python3 -m http.server 8000`, dann http://localhost:8000 öffnen. |
+| „Failed to fetch“ im Web-Build | Ursache ist meist `file://`: Browser blockieren `fetch` für `.wasm`/`.pck`. Lokalen HTTP-Server verwenden (siehe oben). |
+| Spielstand beschädigt | `.bak` wird automatisch geladen; notfalls Elternbereich → Fortschritt löschen. |
+
+---
+
+## 9. Lizenz & Credits
+
+Der Quellcode und die mit Aseprite erstellten Grafiken stehen unter der
+**MIT-Lizenz** (siehe `LICENSE`), sofern nicht anders angegeben. Fremdteile
+sind vollständig gelistet in **`THIRD-PARTY-NOTICES.md`**; die Lizenztexte
+liegen unter `LICENSES/` und werden in die Builds kopiert.
+
+**Enthalten:**
+- Noto Sans / Noto Sans Math / Noto Sans Symbols 2 – **SIL OFL 1.1**
+  (`LICENSES/OFL-1.1.txt`).
+- Godot Engine – **MIT** (`LICENSES/MIT-Godot.txt`).
+- `assets/tts/web/fill_tts.js` – gebündelte MIT-Pakete (ONNX Runtime Web,
+  piper-tts-web, piper-wasm, Piper); Hinweise stehen am Ende der Datei.
+
+**Piper-Paket (Web-Release fest eingebaut; Android nicht):**
+Der Web-Release enthält Piper, Piper-WASM und beide Stimmen. Es enthält
+**espeak-ng (GPLv3+)**; die GPL-Pflichten sind mit `LICENSES/GPL-3.0.txt` und
+`SOURCE-OFFER.md` erfüllt. Die Android-APK enthält das Paket **nicht** und nutzt
+die System-TTS (kein GPL in der APK). Liegt das Paket für Linux/Web vor,
+aktiviert Fill es beim ersten Start automatisch; der Schalter im Elternbereich
+(„Neuronale Stimme“) bleibt verfügbar. Installation:
+
+```bash
+tools/fetch_piper.sh                    # Linux: assets/tts/piper/
+tools/fetch_piper.sh --user-dir         # exportierte Linux-Builds: user://piper
+tools/fetch_piper.sh --web              # Web-Paket (WASM + Stimmen)
+tools/build_web.sh                      # Web-Build MIT Piper (GPLv3, Standard)
+FILL_NO_PIPER=1 tools/build_web.sh      # permissiver Web-Build (42 MB)
+```
+
+Der Android-Build (`Android APK`/`Android AAB`/`Android F-Droid`) schließt
+`assets/tts/*` aus und nutzt die System-TTS. Die F-Droid-Vorbereitung liegt
+unter `fdroid/`.
+
+Stimmen: `de_DE-thorsten-high` (Thorsten-Voice, Datensatz CC0) und
+`en_GB-cori-high` (LibriVox, public domain). Beide Modelle stammen aus dem
+MIT-lizenzierten Repository `rhasspy/piper-voices`; Details in den Model Cards
+unter `assets/tts/piper/`.
+
+Wer ein Paket **mit** Piper-Dateien veröffentlicht, verteilt GPLv3-Binaries
+und muss die GPLv3-Pflichten erfüllen (Lizenztext, Quellenangabe). Für eine rein
+permissive Veröffentlichung das Paket weglassen – Fill funktioniert ohne.
+
+Die Stimme kann ausgetauscht werden: passende Piper-ONNX-Datei unter
+`assets/tts/piper/voices/` ablegen und `PIPER_VOICE_FILES` in
+`src/autoload/TTSManager.gd` anpassen. Für eine kindlichere Klangfarbe stehen im
+Piper-Katalog u. a. `de_DE-kerstin` (weiblich, CC0) oder
+`de_DE-thorsten_emotional` (fröhlich, CC0) zur Auswahl. Die Web-Ausgabe nutzt
+zuerst die Browser-Stimme und nur bei aktivierter neuronaler Stimme das
+optionale Piper-WASM-Paket (`assets/tts/web/README.md`). Ist keine Stimme
+verfügbar, stürzt nichts ab: Die LessonShell zeigt „Vorlesen nicht verfügbar –
+lies den Text“, hebt den Aufgabentext hervor und spielt einen SFX.

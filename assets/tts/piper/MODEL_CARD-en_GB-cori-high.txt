@@ -1,0 +1,30 @@
+# Model card for cori (high)
+
+* Language: en_GB (English, Great Britain)
+* Speakers: 1
+* Quality: high
+* Samplerate: 22,050Hz
+
+## Dataset
+
+* URL: https://librivox.org
+* License: public domain
+
+## Training
+
+See: https://brycebeattie.com/files/tts/
+
+UK English female voice. Single Speaker. Trained from scratch on high quality
+settings for 500 epochs. I put together the dataset, which ended up with about
+24 hours of recordings. All recordings came from LibriVox.org.
+
+## Fill-Nutzung
+
+- Piper-Voice: `en_GB-cori-high`
+- Quelle: https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/cori/high
+- Stimmen-Dateien: https://huggingface.co/rhasspy/piper-voices (Repository MIT)
+- Trainingsdaten: LibriVox, gemeinfrei (public domain)
+- Verwendung: englische Vorlese-Ausgaben in FillEnglish (Linux-Piper und
+  Web-Piper-WASM). Die Voice-Datei wird unverändert weitergegeben.
+- Hinweis: Diese Stimme ersetzt die frühere `en_GB-southern_english_female-low`
+  (CC-BY-SA 4.0), damit Fill ohne ShareAlike-Auflagen weitergegeben werden kann.

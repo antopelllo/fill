@@ -1,0 +1,102 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://src/parent_zone/PinDialog.gd" id="1_dialog"]
+[ext_resource type="Texture2D" path="res://assets/mascot/fill_thinking.png" id="2_fill"]
+[ext_resource type="PackedScene" path="res://src/parent_zone/PinPad.tscn" id="3_pad"]
+
+[node name="PinDialog" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_dialog")
+
+[node name="Dimmer" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+color = Color(0.0313726, 0.121569, 0.14902, 0.68)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Card" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 2
+mouse_filter = 0
+
+[node name="VBox" type="VBoxContainer" parent="Center/Card"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Header" type="HBoxContainer" parent="Center/Card/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="FillImage" type="TextureRect" parent="Center/Card/VBox/Header"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("2_fill")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HeaderBox" type="VBoxContainer" parent="Center/Card/VBox/Header"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 0
+
+[node name="TitleLabel" type="Label" parent="Center/Card/VBox/Header/HeaderBox"]
+layout_mode = 2
+text = "Elternbereich"
+
+[node name="SubtitleLabel" type="Label" parent="Center/Card/VBox/Header/HeaderBox"]
+layout_mode = 2
+text = "Nur für Erwachsene"
+
+[node name="Instruction" type="Label" parent="Center/Card/VBox"]
+layout_mode = 2
+text = "Bitte gib die 4-stellige PIN ein."
+horizontal_alignment = 1
+
+[node name="PinPad" parent="Center/Card/VBox" instance=ExtResource("3_pad")]
+layout_mode = 2
+
+[node name="ErrorLabel" type="Label" parent="Center/Card/VBox"]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+text = ""
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Footer" type="HBoxContainer" parent="Center/Card/VBox"]
+layout_mode = 2
+
+[node name="ForgotButton" type="Button" parent="Center/Card/VBox/Footer"]
+layout_mode = 2
+focus_mode = 2
+mouse_default_cursor_shape = 2
+text = "PIN vergessen?"
+
+[node name="Spacer" type="Control" parent="Center/Card/VBox/Footer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CancelButton" type="Button" parent="Center/Card/VBox/Footer"]
+custom_minimum_size = Vector2(150, 48)
+layout_mode = 2
+focus_mode = 2
+mouse_default_cursor_shape = 2
+text = "Abbrechen"

@@ -1,0 +1,1369 @@
+{
+  "subject": "fill_sachunterricht",
+  "language": "de",
+  "grade": 3,
+  "sections": [
+    {
+      "id": "su_k3_s01",
+      "title": "Wasserkreislauf",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "su_k3_s01_t01",
+          "type": "learn_quiz",
+          "prompt": "Was stimmt über Wasserkreislauf?",
+          "spoken": "Was stimmt über Wasserkreislauf?",
+          "info_title": "Forscherwissen",
+          "info": "Die Sonne lässt Wasser verdunsten. Wasserdampf steigt nach oben. In Wolken sammeln sich Wassertropfen. Regen fällt aus Wolken.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Die Sonne lässt Wasser verdunsten.",
+            "Wasser verdunstet nur nachts.",
+            "Wolken bestehen aus Sand."
+          ],
+          "answer": "Die Sonne lässt Wasser verdunsten.",
+          "info_items": [
+            "Die Sonne lässt Wasser verdunsten.",
+            "Wasserdampf steigt nach oben.",
+            "In Wolken sammeln sich Wassertropfen.",
+            "Regen fällt aus Wolken."
+          ]
+        },
+        {
+          "id": "su_k3_s01_t02",
+          "type": "learn_quiz",
+          "prompt": "Was hast du dir gemerkt?",
+          "spoken": "Was hast du dir gemerkt?",
+          "info_title": "Forscherwissen",
+          "info": "Die Sonne lässt Wasser verdunsten. Wasserdampf steigt nach oben. In Wolken sammeln sich Wassertropfen. Regen fällt aus Wolken.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Wasserdampf steigt nach oben.",
+            "Wolken bestehen aus Sand.",
+            "Regen steigt vom Boden in die Wolken."
+          ],
+          "answer": "Wasserdampf steigt nach oben.",
+          "info_items": [
+            "Die Sonne lässt Wasser verdunsten.",
+            "Wasserdampf steigt nach oben.",
+            "In Wolken sammeln sich Wassertropfen.",
+            "Regen fällt aus Wolken."
+          ]
+        },
+        {
+          "id": "su_k3_s01_t03",
+          "type": "learn_quiz",
+          "prompt": "Welche Aussage passt zu Wasserkreislauf?",
+          "spoken": "Welche Aussage passt zu Wasserkreislauf?",
+          "info_title": "Forscherwissen",
+          "info": "Die Sonne lässt Wasser verdunsten. Wasserdampf steigt nach oben. In Wolken sammeln sich Wassertropfen. Regen fällt aus Wolken.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "In Wolken sammeln sich Wassertropfen.",
+            "Regen steigt vom Boden in die Wolken.",
+            "Wasser verdunstet nur nachts."
+          ],
+          "answer": "In Wolken sammeln sich Wassertropfen.",
+          "info_items": [
+            "Die Sonne lässt Wasser verdunsten.",
+            "Wasserdampf steigt nach oben.",
+            "In Wolken sammeln sich Wassertropfen.",
+            "Regen fällt aus Wolken."
+          ]
+        },
+        {
+          "id": "su_k3_s01_t04",
+          "type": "learn_quiz",
+          "prompt": "Was gehört zu Wasserkreislauf?",
+          "spoken": "Was gehört zu Wasserkreislauf?",
+          "info_title": "Forscherwissen",
+          "info": "Die Sonne lässt Wasser verdunsten. Wasserdampf steigt nach oben. In Wolken sammeln sich Wassertropfen. Regen fällt aus Wolken.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Regen fällt aus Wolken.",
+            "Wasser verdunstet nur nachts.",
+            "Wolken bestehen aus Sand."
+          ],
+          "answer": "Regen fällt aus Wolken.",
+          "info_items": [
+            "Die Sonne lässt Wasser verdunsten.",
+            "Wasserdampf steigt nach oben.",
+            "In Wolken sammeln sich Wassertropfen.",
+            "Regen fällt aus Wolken."
+          ]
+        },
+        {
+          "id": "su_k3_s01_t05",
+          "type": "learn_quiz",
+          "prompt": "Welche Aussage ist richtig?",
+          "spoken": "Welche Aussage ist richtig?",
+          "info_title": "Forscherwissen",
+          "info": "Die Sonne lässt Wasser verdunsten. Wasserdampf steigt nach oben. In Wolken sammeln sich Wassertropfen. Regen fällt aus Wolken.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Die Sonne lässt Wasser verdunsten.",
+            "Wolken bestehen aus Sand.",
+            "Regen steigt vom Boden in die Wolken."
+          ],
+          "answer": "Die Sonne lässt Wasser verdunsten.",
+          "info_items": [
+            "Die Sonne lässt Wasser verdunsten.",
+            "Wasserdampf steigt nach oben.",
+            "In Wolken sammeln sich Wassertropfen.",
+            "Regen fällt aus Wolken."
+          ]
+        },
+        {
+          "id": "su_k3_s01_t06",
+          "type": "learn_quiz",
+          "prompt": "Was passt zu Wasserkreislauf?",
+          "spoken": "Was passt zu Wasserkreislauf?",
+          "info_title": "Forscherwissen",
+          "info": "Die Sonne lässt Wasser verdunsten. Wasserdampf steigt nach oben. In Wolken sammeln sich Wassertropfen. Regen fällt aus Wolken.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Wasserdampf steigt nach oben.",
+            "Wasser verdunstet nur nachts.",
+            "Wolken bestehen aus Sand."
+          ],
+          "answer": "Wasserdampf steigt nach oben.",
+          "info_items": [
+            "Die Sonne lässt Wasser verdunsten.",
+            "Wasserdampf steigt nach oben.",
+            "In Wolken sammeln sich Wassertropfen.",
+            "Regen fällt aus Wolken."
+          ]
+        },
+        {
+          "id": "su_k3_s01_t07",
+          "type": "learn_quiz",
+          "prompt": "Was hast du gelernt?",
+          "spoken": "Was hast du gelernt?",
+          "info_title": "Forscherwissen",
+          "info": "Die Sonne lässt Wasser verdunsten. Wasserdampf steigt nach oben. In Wolken sammeln sich Wassertropfen. Regen fällt aus Wolken.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "In Wolken sammeln sich Wassertropfen.",
+            "Wasser verdunstet nur nachts.",
+            "Wolken bestehen aus Sand."
+          ],
+          "answer": "In Wolken sammeln sich Wassertropfen.",
+          "info_items": [
+            "Die Sonne lässt Wasser verdunsten.",
+            "Wasserdampf steigt nach oben.",
+            "In Wolken sammeln sich Wassertropfen.",
+            "Regen fällt aus Wolken."
+          ]
+        },
+        {
+          "id": "su_k3_s01_t08",
+          "type": "learn_quiz",
+          "prompt": "Welches Wissen passt?",
+          "spoken": "Welches Wissen passt?",
+          "info_title": "Forscherwissen",
+          "info": "Die Sonne lässt Wasser verdunsten. Wasserdampf steigt nach oben. In Wolken sammeln sich Wassertropfen. Regen fällt aus Wolken.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Regen fällt aus Wolken.",
+            "Regen steigt vom Boden in die Wolken.",
+            "Wasser verdunstet nur nachts."
+          ],
+          "answer": "Regen fällt aus Wolken.",
+          "info_items": [
+            "Die Sonne lässt Wasser verdunsten.",
+            "Wasserdampf steigt nach oben.",
+            "In Wolken sammeln sich Wassertropfen.",
+            "Regen fällt aus Wolken."
+          ]
+        },
+        {
+          "id": "su_k3_s01_t09",
+          "type": "learn_quiz",
+          "prompt": "Was weißt du jetzt?",
+          "spoken": "Was weißt du jetzt?",
+          "info_title": "Forscherwissen",
+          "info": "Die Sonne lässt Wasser verdunsten. Wasserdampf steigt nach oben. In Wolken sammeln sich Wassertropfen. Regen fällt aus Wolken.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Die Sonne lässt Wasser verdunsten.",
+            "Wasser verdunstet nur nachts.",
+            "Wolken bestehen aus Sand."
+          ],
+          "answer": "Die Sonne lässt Wasser verdunsten.",
+          "info_items": [
+            "Die Sonne lässt Wasser verdunsten.",
+            "Wasserdampf steigt nach oben.",
+            "In Wolken sammeln sich Wassertropfen.",
+            "Regen fällt aus Wolken."
+          ]
+        },
+        {
+          "id": "su_k3_s01_t10",
+          "type": "learn_quiz",
+          "prompt": "Was ist wichtig zu wissen?",
+          "spoken": "Was ist wichtig zu wissen?",
+          "info_title": "Forscherwissen",
+          "info": "Die Sonne lässt Wasser verdunsten. Wasserdampf steigt nach oben. In Wolken sammeln sich Wassertropfen. Regen fällt aus Wolken.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Die Sonne lässt Wasser verdunsten.",
+            "Wasser verdunstet nur nachts.",
+            "Wolken bestehen aus Sand."
+          ],
+          "answer": "Die Sonne lässt Wasser verdunsten.",
+          "info_items": [
+            "Die Sonne lässt Wasser verdunsten.",
+            "Wasserdampf steigt nach oben.",
+            "In Wolken sammeln sich Wassertropfen.",
+            "Regen fällt aus Wolken."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "su_k3_s02",
+      "title": "Stromkreis",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "su_k3_s02_t01",
+          "type": "learn_quiz",
+          "prompt": "Was stimmt über Stromkreis?",
+          "spoken": "Was stimmt über Stromkreis?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Stromkreis muss geschlossen sein. Eine Batterie speichert Energie. Metall leitet Strom. Ein Schalter öffnet oder schließt den Stromkreis.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Stromkreis muss geschlossen sein.",
+            "Ein offener Stromkreis leuchtet.",
+            "Plastik leitet Strom sehr gut."
+          ],
+          "answer": "Ein Stromkreis muss geschlossen sein.",
+          "info_items": [
+            "Ein Stromkreis muss geschlossen sein.",
+            "Eine Batterie speichert Energie.",
+            "Metall leitet Strom.",
+            "Ein Schalter öffnet oder schließt den Stromkreis."
+          ]
+        },
+        {
+          "id": "su_k3_s02_t02",
+          "type": "learn_quiz",
+          "prompt": "Was hast du dir gemerkt?",
+          "spoken": "Was hast du dir gemerkt?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Stromkreis muss geschlossen sein. Eine Batterie speichert Energie. Metall leitet Strom. Ein Schalter öffnet oder schließt den Stromkreis.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Eine Batterie speichert Energie.",
+            "Plastik leitet Strom sehr gut.",
+            "Eine Batterie ist ein Schalter."
+          ],
+          "answer": "Eine Batterie speichert Energie.",
+          "info_items": [
+            "Ein Stromkreis muss geschlossen sein.",
+            "Eine Batterie speichert Energie.",
+            "Metall leitet Strom.",
+            "Ein Schalter öffnet oder schließt den Stromkreis."
+          ]
+        },
+        {
+          "id": "su_k3_s02_t03",
+          "type": "learn_quiz",
+          "prompt": "Welche Aussage passt zu Stromkreis?",
+          "spoken": "Welche Aussage passt zu Stromkreis?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Stromkreis muss geschlossen sein. Eine Batterie speichert Energie. Metall leitet Strom. Ein Schalter öffnet oder schließt den Stromkreis.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Metall leitet Strom.",
+            "Eine Batterie ist ein Schalter.",
+            "Ein offener Stromkreis leuchtet."
+          ],
+          "answer": "Metall leitet Strom.",
+          "info_items": [
+            "Ein Stromkreis muss geschlossen sein.",
+            "Eine Batterie speichert Energie.",
+            "Metall leitet Strom.",
+            "Ein Schalter öffnet oder schließt den Stromkreis."
+          ]
+        },
+        {
+          "id": "su_k3_s02_t04",
+          "type": "learn_quiz",
+          "prompt": "Was gehört zu Stromkreis?",
+          "spoken": "Was gehört zu Stromkreis?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Stromkreis muss geschlossen sein. Eine Batterie speichert Energie. Metall leitet Strom. Ein Schalter öffnet oder schließt den Stromkreis.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Schalter öffnet oder schließt den Stromkreis.",
+            "Ein offener Stromkreis leuchtet.",
+            "Plastik leitet Strom sehr gut."
+          ],
+          "answer": "Ein Schalter öffnet oder schließt den Stromkreis.",
+          "info_items": [
+            "Ein Stromkreis muss geschlossen sein.",
+            "Eine Batterie speichert Energie.",
+            "Metall leitet Strom.",
+            "Ein Schalter öffnet oder schließt den Stromkreis."
+          ]
+        },
+        {
+          "id": "su_k3_s02_t05",
+          "type": "learn_quiz",
+          "prompt": "Welche Aussage ist richtig?",
+          "spoken": "Welche Aussage ist richtig?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Stromkreis muss geschlossen sein. Eine Batterie speichert Energie. Metall leitet Strom. Ein Schalter öffnet oder schließt den Stromkreis.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Stromkreis muss geschlossen sein.",
+            "Plastik leitet Strom sehr gut.",
+            "Eine Batterie ist ein Schalter."
+          ],
+          "answer": "Ein Stromkreis muss geschlossen sein.",
+          "info_items": [
+            "Ein Stromkreis muss geschlossen sein.",
+            "Eine Batterie speichert Energie.",
+            "Metall leitet Strom.",
+            "Ein Schalter öffnet oder schließt den Stromkreis."
+          ]
+        },
+        {
+          "id": "su_k3_s02_t06",
+          "type": "learn_quiz",
+          "prompt": "Was passt zu Stromkreis?",
+          "spoken": "Was passt zu Stromkreis?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Stromkreis muss geschlossen sein. Eine Batterie speichert Energie. Metall leitet Strom. Ein Schalter öffnet oder schließt den Stromkreis.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Eine Batterie speichert Energie.",
+            "Ein offener Stromkreis leuchtet.",
+            "Plastik leitet Strom sehr gut."
+          ],
+          "answer": "Eine Batterie speichert Energie.",
+          "info_items": [
+            "Ein Stromkreis muss geschlossen sein.",
+            "Eine Batterie speichert Energie.",
+            "Metall leitet Strom.",
+            "Ein Schalter öffnet oder schließt den Stromkreis."
+          ]
+        },
+        {
+          "id": "su_k3_s02_t07",
+          "type": "learn_quiz",
+          "prompt": "Was hast du gelernt?",
+          "spoken": "Was hast du gelernt?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Stromkreis muss geschlossen sein. Eine Batterie speichert Energie. Metall leitet Strom. Ein Schalter öffnet oder schließt den Stromkreis.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Metall leitet Strom.",
+            "Ein offener Stromkreis leuchtet.",
+            "Plastik leitet Strom sehr gut."
+          ],
+          "answer": "Metall leitet Strom.",
+          "info_items": [
+            "Ein Stromkreis muss geschlossen sein.",
+            "Eine Batterie speichert Energie.",
+            "Metall leitet Strom.",
+            "Ein Schalter öffnet oder schließt den Stromkreis."
+          ]
+        },
+        {
+          "id": "su_k3_s02_t08",
+          "type": "learn_quiz",
+          "prompt": "Welches Wissen passt?",
+          "spoken": "Welches Wissen passt?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Stromkreis muss geschlossen sein. Eine Batterie speichert Energie. Metall leitet Strom. Ein Schalter öffnet oder schließt den Stromkreis.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Schalter öffnet oder schließt den Stromkreis.",
+            "Eine Batterie ist ein Schalter.",
+            "Ein offener Stromkreis leuchtet."
+          ],
+          "answer": "Ein Schalter öffnet oder schließt den Stromkreis.",
+          "info_items": [
+            "Ein Stromkreis muss geschlossen sein.",
+            "Eine Batterie speichert Energie.",
+            "Metall leitet Strom.",
+            "Ein Schalter öffnet oder schließt den Stromkreis."
+          ]
+        },
+        {
+          "id": "su_k3_s02_t09",
+          "type": "learn_quiz",
+          "prompt": "Was weißt du jetzt?",
+          "spoken": "Was weißt du jetzt?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Stromkreis muss geschlossen sein. Eine Batterie speichert Energie. Metall leitet Strom. Ein Schalter öffnet oder schließt den Stromkreis.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Stromkreis muss geschlossen sein.",
+            "Ein offener Stromkreis leuchtet.",
+            "Plastik leitet Strom sehr gut."
+          ],
+          "answer": "Ein Stromkreis muss geschlossen sein.",
+          "info_items": [
+            "Ein Stromkreis muss geschlossen sein.",
+            "Eine Batterie speichert Energie.",
+            "Metall leitet Strom.",
+            "Ein Schalter öffnet oder schließt den Stromkreis."
+          ]
+        },
+        {
+          "id": "su_k3_s02_t10",
+          "type": "learn_quiz",
+          "prompt": "Was ist wichtig zu wissen?",
+          "spoken": "Was ist wichtig zu wissen?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Stromkreis muss geschlossen sein. Eine Batterie speichert Energie. Metall leitet Strom. Ein Schalter öffnet oder schließt den Stromkreis.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Stromkreis muss geschlossen sein.",
+            "Ein offener Stromkreis leuchtet.",
+            "Plastik leitet Strom sehr gut."
+          ],
+          "answer": "Ein Stromkreis muss geschlossen sein.",
+          "info_items": [
+            "Ein Stromkreis muss geschlossen sein.",
+            "Eine Batterie speichert Energie.",
+            "Metall leitet Strom.",
+            "Ein Schalter öffnet oder schließt den Stromkreis."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "su_k3_s03",
+      "title": "Kräfte & Bewegung",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "su_k3_s03_t01",
+          "type": "learn_quiz",
+          "prompt": "Was stimmt über Kräfte & Bewegung?",
+          "spoken": "Was stimmt über Kräfte & Bewegung?",
+          "info_title": "Forscherwissen",
+          "info": "Schwerkraft zieht Gegenstände nach unten. Reibung bremst Bewegungen. Muskelkraft kann Dinge bewegen. Kräfte haben eine Richtung.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Schwerkraft zieht Gegenstände nach unten.",
+            "Schwerkraft zieht nach oben.",
+            "Reibung macht alles schneller."
+          ],
+          "answer": "Schwerkraft zieht Gegenstände nach unten.",
+          "info_items": [
+            "Schwerkraft zieht Gegenstände nach unten.",
+            "Reibung bremst Bewegungen.",
+            "Muskelkraft kann Dinge bewegen.",
+            "Kräfte haben eine Richtung."
+          ]
+        },
+        {
+          "id": "su_k3_s03_t02",
+          "type": "learn_quiz",
+          "prompt": "Was hast du dir gemerkt?",
+          "spoken": "Was hast du dir gemerkt?",
+          "info_title": "Forscherwissen",
+          "info": "Schwerkraft zieht Gegenstände nach unten. Reibung bremst Bewegungen. Muskelkraft kann Dinge bewegen. Kräfte haben eine Richtung.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Reibung bremst Bewegungen.",
+            "Reibung macht alles schneller.",
+            "Kräfte haben keine Richtung."
+          ],
+          "answer": "Reibung bremst Bewegungen.",
+          "info_items": [
+            "Schwerkraft zieht Gegenstände nach unten.",
+            "Reibung bremst Bewegungen.",
+            "Muskelkraft kann Dinge bewegen.",
+            "Kräfte haben eine Richtung."
+          ]
+        },
+        {
+          "id": "su_k3_s03_t03",
+          "type": "learn_quiz",
+          "prompt": "Welche Aussage passt zu Kräfte & Bewegung?",
+          "spoken": "Welche Aussage passt zu Kräfte & Bewegung?",
+          "info_title": "Forscherwissen",
+          "info": "Schwerkraft zieht Gegenstände nach unten. Reibung bremst Bewegungen. Muskelkraft kann Dinge bewegen. Kräfte haben eine Richtung.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Muskelkraft kann Dinge bewegen.",
+            "Kräfte haben keine Richtung.",
+            "Schwerkraft zieht nach oben."
+          ],
+          "answer": "Muskelkraft kann Dinge bewegen.",
+          "info_items": [
+            "Schwerkraft zieht Gegenstände nach unten.",
+            "Reibung bremst Bewegungen.",
+            "Muskelkraft kann Dinge bewegen.",
+            "Kräfte haben eine Richtung."
+          ]
+        },
+        {
+          "id": "su_k3_s03_t04",
+          "type": "learn_quiz",
+          "prompt": "Was gehört zu Kräfte & Bewegung?",
+          "spoken": "Was gehört zu Kräfte & Bewegung?",
+          "info_title": "Forscherwissen",
+          "info": "Schwerkraft zieht Gegenstände nach unten. Reibung bremst Bewegungen. Muskelkraft kann Dinge bewegen. Kräfte haben eine Richtung.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Kräfte haben eine Richtung.",
+            "Schwerkraft zieht nach oben.",
+            "Reibung macht alles schneller."
+          ],
+          "answer": "Kräfte haben eine Richtung.",
+          "info_items": [
+            "Schwerkraft zieht Gegenstände nach unten.",
+            "Reibung bremst Bewegungen.",
+            "Muskelkraft kann Dinge bewegen.",
+            "Kräfte haben eine Richtung."
+          ]
+        },
+        {
+          "id": "su_k3_s03_t05",
+          "type": "learn_quiz",
+          "prompt": "Welche Aussage ist richtig?",
+          "spoken": "Welche Aussage ist richtig?",
+          "info_title": "Forscherwissen",
+          "info": "Schwerkraft zieht Gegenstände nach unten. Reibung bremst Bewegungen. Muskelkraft kann Dinge bewegen. Kräfte haben eine Richtung.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Schwerkraft zieht Gegenstände nach unten.",
+            "Reibung macht alles schneller.",
+            "Kräfte haben keine Richtung."
+          ],
+          "answer": "Schwerkraft zieht Gegenstände nach unten.",
+          "info_items": [
+            "Schwerkraft zieht Gegenstände nach unten.",
+            "Reibung bremst Bewegungen.",
+            "Muskelkraft kann Dinge bewegen.",
+            "Kräfte haben eine Richtung."
+          ]
+        },
+        {
+          "id": "su_k3_s03_t06",
+          "type": "learn_quiz",
+          "prompt": "Was passt zu Kräfte & Bewegung?",
+          "spoken": "Was passt zu Kräfte & Bewegung?",
+          "info_title": "Forscherwissen",
+          "info": "Schwerkraft zieht Gegenstände nach unten. Reibung bremst Bewegungen. Muskelkraft kann Dinge bewegen. Kräfte haben eine Richtung.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Reibung bremst Bewegungen.",
+            "Schwerkraft zieht nach oben.",
+            "Reibung macht alles schneller."
+          ],
+          "answer": "Reibung bremst Bewegungen.",
+          "info_items": [
+            "Schwerkraft zieht Gegenstände nach unten.",
+            "Reibung bremst Bewegungen.",
+            "Muskelkraft kann Dinge bewegen.",
+            "Kräfte haben eine Richtung."
+          ]
+        },
+        {
+          "id": "su_k3_s03_t07",
+          "type": "learn_quiz",
+          "prompt": "Was hast du gelernt?",
+          "spoken": "Was hast du gelernt?",
+          "info_title": "Forscherwissen",
+          "info": "Schwerkraft zieht Gegenstände nach unten. Reibung bremst Bewegungen. Muskelkraft kann Dinge bewegen. Kräfte haben eine Richtung.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Muskelkraft kann Dinge bewegen.",
+            "Schwerkraft zieht nach oben.",
+            "Reibung macht alles schneller."
+          ],
+          "answer": "Muskelkraft kann Dinge bewegen.",
+          "info_items": [
+            "Schwerkraft zieht Gegenstände nach unten.",
+            "Reibung bremst Bewegungen.",
+            "Muskelkraft kann Dinge bewegen.",
+            "Kräfte haben eine Richtung."
+          ]
+        },
+        {
+          "id": "su_k3_s03_t08",
+          "type": "learn_quiz",
+          "prompt": "Welches Wissen passt?",
+          "spoken": "Welches Wissen passt?",
+          "info_title": "Forscherwissen",
+          "info": "Schwerkraft zieht Gegenstände nach unten. Reibung bremst Bewegungen. Muskelkraft kann Dinge bewegen. Kräfte haben eine Richtung.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Kräfte haben eine Richtung.",
+            "Kräfte haben keine Richtung.",
+            "Schwerkraft zieht nach oben."
+          ],
+          "answer": "Kräfte haben eine Richtung.",
+          "info_items": [
+            "Schwerkraft zieht Gegenstände nach unten.",
+            "Reibung bremst Bewegungen.",
+            "Muskelkraft kann Dinge bewegen.",
+            "Kräfte haben eine Richtung."
+          ]
+        },
+        {
+          "id": "su_k3_s03_t09",
+          "type": "learn_quiz",
+          "prompt": "Was weißt du jetzt?",
+          "spoken": "Was weißt du jetzt?",
+          "info_title": "Forscherwissen",
+          "info": "Schwerkraft zieht Gegenstände nach unten. Reibung bremst Bewegungen. Muskelkraft kann Dinge bewegen. Kräfte haben eine Richtung.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Schwerkraft zieht Gegenstände nach unten.",
+            "Schwerkraft zieht nach oben.",
+            "Reibung macht alles schneller."
+          ],
+          "answer": "Schwerkraft zieht Gegenstände nach unten.",
+          "info_items": [
+            "Schwerkraft zieht Gegenstände nach unten.",
+            "Reibung bremst Bewegungen.",
+            "Muskelkraft kann Dinge bewegen.",
+            "Kräfte haben eine Richtung."
+          ]
+        },
+        {
+          "id": "su_k3_s03_t10",
+          "type": "learn_quiz",
+          "prompt": "Was ist wichtig zu wissen?",
+          "spoken": "Was ist wichtig zu wissen?",
+          "info_title": "Forscherwissen",
+          "info": "Schwerkraft zieht Gegenstände nach unten. Reibung bremst Bewegungen. Muskelkraft kann Dinge bewegen. Kräfte haben eine Richtung.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Schwerkraft zieht Gegenstände nach unten.",
+            "Schwerkraft zieht nach oben.",
+            "Reibung macht alles schneller."
+          ],
+          "answer": "Schwerkraft zieht Gegenstände nach unten.",
+          "info_items": [
+            "Schwerkraft zieht Gegenstände nach unten.",
+            "Reibung bremst Bewegungen.",
+            "Muskelkraft kann Dinge bewegen.",
+            "Kräfte haben eine Richtung."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "su_k3_s04",
+      "title": "Karten & Orientierung",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "su_k3_s04_t01",
+          "type": "learn_quiz",
+          "prompt": "Was stimmt über Karten & Orientierung?",
+          "spoken": "Was stimmt über Karten & Orientierung?",
+          "info_title": "Forscherwissen",
+          "info": "Auf Karten ist Norden meist oben. Eine Legende erklärt Zeichen. Der Maßstab zeigt Entfernungen. Ein Kompass zeigt die Himmelsrichtung.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Auf Karten ist Norden meist oben.",
+            "Auf Karten ist Süden immer oben.",
+            "Eine Legende ist ein Weg."
+          ],
+          "answer": "Auf Karten ist Norden meist oben.",
+          "info_items": [
+            "Auf Karten ist Norden meist oben.",
+            "Eine Legende erklärt Zeichen.",
+            "Der Maßstab zeigt Entfernungen.",
+            "Ein Kompass zeigt die Himmelsrichtung."
+          ]
+        },
+        {
+          "id": "su_k3_s04_t02",
+          "type": "learn_quiz",
+          "prompt": "Was hast du dir gemerkt?",
+          "spoken": "Was hast du dir gemerkt?",
+          "info_title": "Forscherwissen",
+          "info": "Auf Karten ist Norden meist oben. Eine Legende erklärt Zeichen. Der Maßstab zeigt Entfernungen. Ein Kompass zeigt die Himmelsrichtung.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Eine Legende erklärt Zeichen.",
+            "Eine Legende ist ein Weg.",
+            "Ein Kompass zeigt die Uhrzeit."
+          ],
+          "answer": "Eine Legende erklärt Zeichen.",
+          "info_items": [
+            "Auf Karten ist Norden meist oben.",
+            "Eine Legende erklärt Zeichen.",
+            "Der Maßstab zeigt Entfernungen.",
+            "Ein Kompass zeigt die Himmelsrichtung."
+          ]
+        },
+        {
+          "id": "su_k3_s04_t03",
+          "type": "learn_quiz",
+          "prompt": "Welche Aussage passt zu Karten & Orientierung?",
+          "spoken": "Welche Aussage passt zu Karten & Orientierung?",
+          "info_title": "Forscherwissen",
+          "info": "Auf Karten ist Norden meist oben. Eine Legende erklärt Zeichen. Der Maßstab zeigt Entfernungen. Ein Kompass zeigt die Himmelsrichtung.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Der Maßstab zeigt Entfernungen.",
+            "Ein Kompass zeigt die Uhrzeit.",
+            "Auf Karten ist Süden immer oben."
+          ],
+          "answer": "Der Maßstab zeigt Entfernungen.",
+          "info_items": [
+            "Auf Karten ist Norden meist oben.",
+            "Eine Legende erklärt Zeichen.",
+            "Der Maßstab zeigt Entfernungen.",
+            "Ein Kompass zeigt die Himmelsrichtung."
+          ]
+        },
+        {
+          "id": "su_k3_s04_t04",
+          "type": "learn_quiz",
+          "prompt": "Was gehört zu Karten & Orientierung?",
+          "spoken": "Was gehört zu Karten & Orientierung?",
+          "info_title": "Forscherwissen",
+          "info": "Auf Karten ist Norden meist oben. Eine Legende erklärt Zeichen. Der Maßstab zeigt Entfernungen. Ein Kompass zeigt die Himmelsrichtung.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Kompass zeigt die Himmelsrichtung.",
+            "Auf Karten ist Süden immer oben.",
+            "Eine Legende ist ein Weg."
+          ],
+          "answer": "Ein Kompass zeigt die Himmelsrichtung.",
+          "info_items": [
+            "Auf Karten ist Norden meist oben.",
+            "Eine Legende erklärt Zeichen.",
+            "Der Maßstab zeigt Entfernungen.",
+            "Ein Kompass zeigt die Himmelsrichtung."
+          ]
+        },
+        {
+          "id": "su_k3_s04_t05",
+          "type": "learn_quiz",
+          "prompt": "Welche Aussage ist richtig?",
+          "spoken": "Welche Aussage ist richtig?",
+          "info_title": "Forscherwissen",
+          "info": "Auf Karten ist Norden meist oben. Eine Legende erklärt Zeichen. Der Maßstab zeigt Entfernungen. Ein Kompass zeigt die Himmelsrichtung.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Auf Karten ist Norden meist oben.",
+            "Eine Legende ist ein Weg.",
+            "Ein Kompass zeigt die Uhrzeit."
+          ],
+          "answer": "Auf Karten ist Norden meist oben.",
+          "info_items": [
+            "Auf Karten ist Norden meist oben.",
+            "Eine Legende erklärt Zeichen.",
+            "Der Maßstab zeigt Entfernungen.",
+            "Ein Kompass zeigt die Himmelsrichtung."
+          ]
+        },
+        {
+          "id": "su_k3_s04_t06",
+          "type": "learn_quiz",
+          "prompt": "Was passt zu Karten & Orientierung?",
+          "spoken": "Was passt zu Karten & Orientierung?",
+          "info_title": "Forscherwissen",
+          "info": "Auf Karten ist Norden meist oben. Eine Legende erklärt Zeichen. Der Maßstab zeigt Entfernungen. Ein Kompass zeigt die Himmelsrichtung.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Eine Legende erklärt Zeichen.",
+            "Auf Karten ist Süden immer oben.",
+            "Eine Legende ist ein Weg."
+          ],
+          "answer": "Eine Legende erklärt Zeichen.",
+          "info_items": [
+            "Auf Karten ist Norden meist oben.",
+            "Eine Legende erklärt Zeichen.",
+            "Der Maßstab zeigt Entfernungen.",
+            "Ein Kompass zeigt die Himmelsrichtung."
+          ]
+        },
+        {
+          "id": "su_k3_s04_t07",
+          "type": "learn_quiz",
+          "prompt": "Was hast du gelernt?",
+          "spoken": "Was hast du gelernt?",
+          "info_title": "Forscherwissen",
+          "info": "Auf Karten ist Norden meist oben. Eine Legende erklärt Zeichen. Der Maßstab zeigt Entfernungen. Ein Kompass zeigt die Himmelsrichtung.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Der Maßstab zeigt Entfernungen.",
+            "Auf Karten ist Süden immer oben.",
+            "Eine Legende ist ein Weg."
+          ],
+          "answer": "Der Maßstab zeigt Entfernungen.",
+          "info_items": [
+            "Auf Karten ist Norden meist oben.",
+            "Eine Legende erklärt Zeichen.",
+            "Der Maßstab zeigt Entfernungen.",
+            "Ein Kompass zeigt die Himmelsrichtung."
+          ]
+        },
+        {
+          "id": "su_k3_s04_t08",
+          "type": "learn_quiz",
+          "prompt": "Welches Wissen passt?",
+          "spoken": "Welches Wissen passt?",
+          "info_title": "Forscherwissen",
+          "info": "Auf Karten ist Norden meist oben. Eine Legende erklärt Zeichen. Der Maßstab zeigt Entfernungen. Ein Kompass zeigt die Himmelsrichtung.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Kompass zeigt die Himmelsrichtung.",
+            "Ein Kompass zeigt die Uhrzeit.",
+            "Auf Karten ist Süden immer oben."
+          ],
+          "answer": "Ein Kompass zeigt die Himmelsrichtung.",
+          "info_items": [
+            "Auf Karten ist Norden meist oben.",
+            "Eine Legende erklärt Zeichen.",
+            "Der Maßstab zeigt Entfernungen.",
+            "Ein Kompass zeigt die Himmelsrichtung."
+          ]
+        },
+        {
+          "id": "su_k3_s04_t09",
+          "type": "learn_quiz",
+          "prompt": "Was weißt du jetzt?",
+          "spoken": "Was weißt du jetzt?",
+          "info_title": "Forscherwissen",
+          "info": "Auf Karten ist Norden meist oben. Eine Legende erklärt Zeichen. Der Maßstab zeigt Entfernungen. Ein Kompass zeigt die Himmelsrichtung.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Auf Karten ist Norden meist oben.",
+            "Auf Karten ist Süden immer oben.",
+            "Eine Legende ist ein Weg."
+          ],
+          "answer": "Auf Karten ist Norden meist oben.",
+          "info_items": [
+            "Auf Karten ist Norden meist oben.",
+            "Eine Legende erklärt Zeichen.",
+            "Der Maßstab zeigt Entfernungen.",
+            "Ein Kompass zeigt die Himmelsrichtung."
+          ]
+        },
+        {
+          "id": "su_k3_s04_t10",
+          "type": "learn_quiz",
+          "prompt": "Was ist wichtig zu wissen?",
+          "spoken": "Was ist wichtig zu wissen?",
+          "info_title": "Forscherwissen",
+          "info": "Auf Karten ist Norden meist oben. Eine Legende erklärt Zeichen. Der Maßstab zeigt Entfernungen. Ein Kompass zeigt die Himmelsrichtung.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Auf Karten ist Norden meist oben.",
+            "Auf Karten ist Süden immer oben.",
+            "Eine Legende ist ein Weg."
+          ],
+          "answer": "Auf Karten ist Norden meist oben.",
+          "info_items": [
+            "Auf Karten ist Norden meist oben.",
+            "Eine Legende erklärt Zeichen.",
+            "Der Maßstab zeigt Entfernungen.",
+            "Ein Kompass zeigt die Himmelsrichtung."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "su_k3_s05",
+      "title": "Berufe & Wirtschaft",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "su_k3_s05_t01",
+          "type": "learn_quiz",
+          "prompt": "Was stimmt über Berufe & Wirtschaft?",
+          "spoken": "Was stimmt über Berufe & Wirtschaft?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Arzt untersucht Kranke. Ein Bäcker backt Brot. Die Feuerwehr hilft bei Bränden. Ein Bauer erntet Getreide.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Arzt untersucht Kranke.",
+            "Ein Bäcker löscht Brände.",
+            "Ein Arzt backt Brot."
+          ],
+          "answer": "Ein Arzt untersucht Kranke.",
+          "info_items": [
+            "Ein Arzt untersucht Kranke.",
+            "Ein Bäcker backt Brot.",
+            "Die Feuerwehr hilft bei Bränden.",
+            "Ein Bauer erntet Getreide."
+          ]
+        },
+        {
+          "id": "su_k3_s05_t02",
+          "type": "learn_quiz",
+          "prompt": "Was hast du dir gemerkt?",
+          "spoken": "Was hast du dir gemerkt?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Arzt untersucht Kranke. Ein Bäcker backt Brot. Die Feuerwehr hilft bei Bränden. Ein Bauer erntet Getreide.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Bäcker backt Brot.",
+            "Ein Arzt backt Brot.",
+            "Ein Bauer fliegt ein Flugzeug."
+          ],
+          "answer": "Ein Bäcker backt Brot.",
+          "info_items": [
+            "Ein Arzt untersucht Kranke.",
+            "Ein Bäcker backt Brot.",
+            "Die Feuerwehr hilft bei Bränden.",
+            "Ein Bauer erntet Getreide."
+          ]
+        },
+        {
+          "id": "su_k3_s05_t03",
+          "type": "learn_quiz",
+          "prompt": "Welche Aussage passt zu Berufe & Wirtschaft?",
+          "spoken": "Welche Aussage passt zu Berufe & Wirtschaft?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Arzt untersucht Kranke. Ein Bäcker backt Brot. Die Feuerwehr hilft bei Bränden. Ein Bauer erntet Getreide.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Die Feuerwehr hilft bei Bränden.",
+            "Ein Bauer fliegt ein Flugzeug.",
+            "Ein Bäcker löscht Brände."
+          ],
+          "answer": "Die Feuerwehr hilft bei Bränden.",
+          "info_items": [
+            "Ein Arzt untersucht Kranke.",
+            "Ein Bäcker backt Brot.",
+            "Die Feuerwehr hilft bei Bränden.",
+            "Ein Bauer erntet Getreide."
+          ]
+        },
+        {
+          "id": "su_k3_s05_t04",
+          "type": "learn_quiz",
+          "prompt": "Was gehört zu Berufe & Wirtschaft?",
+          "spoken": "Was gehört zu Berufe & Wirtschaft?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Arzt untersucht Kranke. Ein Bäcker backt Brot. Die Feuerwehr hilft bei Bränden. Ein Bauer erntet Getreide.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Bauer erntet Getreide.",
+            "Ein Bäcker löscht Brände.",
+            "Ein Arzt backt Brot."
+          ],
+          "answer": "Ein Bauer erntet Getreide.",
+          "info_items": [
+            "Ein Arzt untersucht Kranke.",
+            "Ein Bäcker backt Brot.",
+            "Die Feuerwehr hilft bei Bränden.",
+            "Ein Bauer erntet Getreide."
+          ]
+        },
+        {
+          "id": "su_k3_s05_t05",
+          "type": "learn_quiz",
+          "prompt": "Welche Aussage ist richtig?",
+          "spoken": "Welche Aussage ist richtig?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Arzt untersucht Kranke. Ein Bäcker backt Brot. Die Feuerwehr hilft bei Bränden. Ein Bauer erntet Getreide.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Arzt untersucht Kranke.",
+            "Ein Arzt backt Brot.",
+            "Ein Bauer fliegt ein Flugzeug."
+          ],
+          "answer": "Ein Arzt untersucht Kranke.",
+          "info_items": [
+            "Ein Arzt untersucht Kranke.",
+            "Ein Bäcker backt Brot.",
+            "Die Feuerwehr hilft bei Bränden.",
+            "Ein Bauer erntet Getreide."
+          ]
+        },
+        {
+          "id": "su_k3_s05_t06",
+          "type": "learn_quiz",
+          "prompt": "Was passt zu Berufe & Wirtschaft?",
+          "spoken": "Was passt zu Berufe & Wirtschaft?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Arzt untersucht Kranke. Ein Bäcker backt Brot. Die Feuerwehr hilft bei Bränden. Ein Bauer erntet Getreide.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Bäcker backt Brot.",
+            "Ein Bäcker löscht Brände.",
+            "Ein Arzt backt Brot."
+          ],
+          "answer": "Ein Bäcker backt Brot.",
+          "info_items": [
+            "Ein Arzt untersucht Kranke.",
+            "Ein Bäcker backt Brot.",
+            "Die Feuerwehr hilft bei Bränden.",
+            "Ein Bauer erntet Getreide."
+          ]
+        },
+        {
+          "id": "su_k3_s05_t07",
+          "type": "learn_quiz",
+          "prompt": "Was hast du gelernt?",
+          "spoken": "Was hast du gelernt?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Arzt untersucht Kranke. Ein Bäcker backt Brot. Die Feuerwehr hilft bei Bränden. Ein Bauer erntet Getreide.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Die Feuerwehr hilft bei Bränden.",
+            "Ein Bäcker löscht Brände.",
+            "Ein Arzt backt Brot."
+          ],
+          "answer": "Die Feuerwehr hilft bei Bränden.",
+          "info_items": [
+            "Ein Arzt untersucht Kranke.",
+            "Ein Bäcker backt Brot.",
+            "Die Feuerwehr hilft bei Bränden.",
+            "Ein Bauer erntet Getreide."
+          ]
+        },
+        {
+          "id": "su_k3_s05_t08",
+          "type": "learn_quiz",
+          "prompt": "Welches Wissen passt?",
+          "spoken": "Welches Wissen passt?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Arzt untersucht Kranke. Ein Bäcker backt Brot. Die Feuerwehr hilft bei Bränden. Ein Bauer erntet Getreide.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Bauer erntet Getreide.",
+            "Ein Bauer fliegt ein Flugzeug.",
+            "Ein Bäcker löscht Brände."
+          ],
+          "answer": "Ein Bauer erntet Getreide.",
+          "info_items": [
+            "Ein Arzt untersucht Kranke.",
+            "Ein Bäcker backt Brot.",
+            "Die Feuerwehr hilft bei Bränden.",
+            "Ein Bauer erntet Getreide."
+          ]
+        },
+        {
+          "id": "su_k3_s05_t09",
+          "type": "learn_quiz",
+          "prompt": "Was weißt du jetzt?",
+          "spoken": "Was weißt du jetzt?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Arzt untersucht Kranke. Ein Bäcker backt Brot. Die Feuerwehr hilft bei Bränden. Ein Bauer erntet Getreide.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Arzt untersucht Kranke.",
+            "Ein Bäcker löscht Brände.",
+            "Ein Arzt backt Brot."
+          ],
+          "answer": "Ein Arzt untersucht Kranke.",
+          "info_items": [
+            "Ein Arzt untersucht Kranke.",
+            "Ein Bäcker backt Brot.",
+            "Die Feuerwehr hilft bei Bränden.",
+            "Ein Bauer erntet Getreide."
+          ]
+        },
+        {
+          "id": "su_k3_s05_t10",
+          "type": "learn_quiz",
+          "prompt": "Was ist wichtig zu wissen?",
+          "spoken": "Was ist wichtig zu wissen?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Arzt untersucht Kranke. Ein Bäcker backt Brot. Die Feuerwehr hilft bei Bränden. Ein Bauer erntet Getreide.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Arzt untersucht Kranke.",
+            "Ein Bäcker löscht Brände.",
+            "Ein Arzt backt Brot."
+          ],
+          "answer": "Ein Arzt untersucht Kranke.",
+          "info_items": [
+            "Ein Arzt untersucht Kranke.",
+            "Ein Bäcker backt Brot.",
+            "Die Feuerwehr hilft bei Bränden.",
+            "Ein Bauer erntet Getreide."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "su_k3_s06",
+      "title": "Recycling & Klima",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "su_k3_s06_t01",
+          "type": "learn_quiz",
+          "prompt": "Was stimmt über Recycling & Klima?",
+          "spoken": "Was stimmt über Recycling & Klima?",
+          "info_title": "Forscherwissen",
+          "info": "Papier kann recycelt werden. Glas kann eingeschmolzen werden. Plastikmüll belastet die Umwelt. Energie sparen schützt das Klima.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Papier kann recycelt werden.",
+            "Plastik verschwindet von selbst.",
+            "Recycling erzeugt nur Müll."
+          ],
+          "answer": "Papier kann recycelt werden.",
+          "info_items": [
+            "Papier kann recycelt werden.",
+            "Glas kann eingeschmolzen werden.",
+            "Plastikmüll belastet die Umwelt.",
+            "Energie sparen schützt das Klima."
+          ]
+        },
+        {
+          "id": "su_k3_s06_t02",
+          "type": "learn_quiz",
+          "prompt": "Was hast du dir gemerkt?",
+          "spoken": "Was hast du dir gemerkt?",
+          "info_title": "Forscherwissen",
+          "info": "Papier kann recycelt werden. Glas kann eingeschmolzen werden. Plastikmüll belastet die Umwelt. Energie sparen schützt das Klima.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Glas kann eingeschmolzen werden.",
+            "Recycling erzeugt nur Müll.",
+            "Energie sparen schadet dem Klima."
+          ],
+          "answer": "Glas kann eingeschmolzen werden.",
+          "info_items": [
+            "Papier kann recycelt werden.",
+            "Glas kann eingeschmolzen werden.",
+            "Plastikmüll belastet die Umwelt.",
+            "Energie sparen schützt das Klima."
+          ]
+        },
+        {
+          "id": "su_k3_s06_t03",
+          "type": "learn_quiz",
+          "prompt": "Welche Aussage passt zu Recycling & Klima?",
+          "spoken": "Welche Aussage passt zu Recycling & Klima?",
+          "info_title": "Forscherwissen",
+          "info": "Papier kann recycelt werden. Glas kann eingeschmolzen werden. Plastikmüll belastet die Umwelt. Energie sparen schützt das Klima.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Plastikmüll belastet die Umwelt.",
+            "Energie sparen schadet dem Klima.",
+            "Plastik verschwindet von selbst."
+          ],
+          "answer": "Plastikmüll belastet die Umwelt.",
+          "info_items": [
+            "Papier kann recycelt werden.",
+            "Glas kann eingeschmolzen werden.",
+            "Plastikmüll belastet die Umwelt.",
+            "Energie sparen schützt das Klima."
+          ]
+        },
+        {
+          "id": "su_k3_s06_t04",
+          "type": "learn_quiz",
+          "prompt": "Was gehört zu Recycling & Klima?",
+          "spoken": "Was gehört zu Recycling & Klima?",
+          "info_title": "Forscherwissen",
+          "info": "Papier kann recycelt werden. Glas kann eingeschmolzen werden. Plastikmüll belastet die Umwelt. Energie sparen schützt das Klima.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Energie sparen schützt das Klima.",
+            "Plastik verschwindet von selbst.",
+            "Recycling erzeugt nur Müll."
+          ],
+          "answer": "Energie sparen schützt das Klima.",
+          "info_items": [
+            "Papier kann recycelt werden.",
+            "Glas kann eingeschmolzen werden.",
+            "Plastikmüll belastet die Umwelt.",
+            "Energie sparen schützt das Klima."
+          ]
+        },
+        {
+          "id": "su_k3_s06_t05",
+          "type": "learn_quiz",
+          "prompt": "Welche Aussage ist richtig?",
+          "spoken": "Welche Aussage ist richtig?",
+          "info_title": "Forscherwissen",
+          "info": "Papier kann recycelt werden. Glas kann eingeschmolzen werden. Plastikmüll belastet die Umwelt. Energie sparen schützt das Klima.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Papier kann recycelt werden.",
+            "Recycling erzeugt nur Müll.",
+            "Energie sparen schadet dem Klima."
+          ],
+          "answer": "Papier kann recycelt werden.",
+          "info_items": [
+            "Papier kann recycelt werden.",
+            "Glas kann eingeschmolzen werden.",
+            "Plastikmüll belastet die Umwelt.",
+            "Energie sparen schützt das Klima."
+          ]
+        },
+        {
+          "id": "su_k3_s06_t06",
+          "type": "learn_quiz",
+          "prompt": "Was passt zu Recycling & Klima?",
+          "spoken": "Was passt zu Recycling & Klima?",
+          "info_title": "Forscherwissen",
+          "info": "Papier kann recycelt werden. Glas kann eingeschmolzen werden. Plastikmüll belastet die Umwelt. Energie sparen schützt das Klima.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Glas kann eingeschmolzen werden.",
+            "Plastik verschwindet von selbst.",
+            "Recycling erzeugt nur Müll."
+          ],
+          "answer": "Glas kann eingeschmolzen werden.",
+          "info_items": [
+            "Papier kann recycelt werden.",
+            "Glas kann eingeschmolzen werden.",
+            "Plastikmüll belastet die Umwelt.",
+            "Energie sparen schützt das Klima."
+          ]
+        },
+        {
+          "id": "su_k3_s06_t07",
+          "type": "learn_quiz",
+          "prompt": "Was hast du gelernt?",
+          "spoken": "Was hast du gelernt?",
+          "info_title": "Forscherwissen",
+          "info": "Papier kann recycelt werden. Glas kann eingeschmolzen werden. Plastikmüll belastet die Umwelt. Energie sparen schützt das Klima.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Plastikmüll belastet die Umwelt.",
+            "Plastik verschwindet von selbst.",
+            "Recycling erzeugt nur Müll."
+          ],
+          "answer": "Plastikmüll belastet die Umwelt.",
+          "info_items": [
+            "Papier kann recycelt werden.",
+            "Glas kann eingeschmolzen werden.",
+            "Plastikmüll belastet die Umwelt.",
+            "Energie sparen schützt das Klima."
+          ]
+        },
+        {
+          "id": "su_k3_s06_t08",
+          "type": "learn_quiz",
+          "prompt": "Welches Wissen passt?",
+          "spoken": "Welches Wissen passt?",
+          "info_title": "Forscherwissen",
+          "info": "Papier kann recycelt werden. Glas kann eingeschmolzen werden. Plastikmüll belastet die Umwelt. Energie sparen schützt das Klima.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Energie sparen schützt das Klima.",
+            "Energie sparen schadet dem Klima.",
+            "Plastik verschwindet von selbst."
+          ],
+          "answer": "Energie sparen schützt das Klima.",
+          "info_items": [
+            "Papier kann recycelt werden.",
+            "Glas kann eingeschmolzen werden.",
+            "Plastikmüll belastet die Umwelt.",
+            "Energie sparen schützt das Klima."
+          ]
+        },
+        {
+          "id": "su_k3_s06_t09",
+          "type": "learn_quiz",
+          "prompt": "Was weißt du jetzt?",
+          "spoken": "Was weißt du jetzt?",
+          "info_title": "Forscherwissen",
+          "info": "Papier kann recycelt werden. Glas kann eingeschmolzen werden. Plastikmüll belastet die Umwelt. Energie sparen schützt das Klima.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Papier kann recycelt werden.",
+            "Plastik verschwindet von selbst.",
+            "Recycling erzeugt nur Müll."
+          ],
+          "answer": "Papier kann recycelt werden.",
+          "info_items": [
+            "Papier kann recycelt werden.",
+            "Glas kann eingeschmolzen werden.",
+            "Plastikmüll belastet die Umwelt.",
+            "Energie sparen schützt das Klima."
+          ]
+        },
+        {
+          "id": "su_k3_s06_t10",
+          "type": "learn_quiz",
+          "prompt": "Was ist wichtig zu wissen?",
+          "spoken": "Was ist wichtig zu wissen?",
+          "info_title": "Forscherwissen",
+          "info": "Papier kann recycelt werden. Glas kann eingeschmolzen werden. Plastikmüll belastet die Umwelt. Energie sparen schützt das Klima.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Papier kann recycelt werden.",
+            "Plastik verschwindet von selbst.",
+            "Recycling erzeugt nur Müll."
+          ],
+          "answer": "Papier kann recycelt werden.",
+          "info_items": [
+            "Papier kann recycelt werden.",
+            "Glas kann eingeschmolzen werden.",
+            "Plastikmüll belastet die Umwelt.",
+            "Energie sparen schützt das Klima."
+          ]
+        }
+      ]
+    }
+  ]
+}

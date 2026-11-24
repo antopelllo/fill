@@ -1,0 +1,450 @@
+# FEATURES – Fill
+
+Funktions- und Inhaltsinventar der App. Diese Datei ist der schnelle Abgleich
+vor neuen Ideen: erst hier prüfen, ob eine Funktion oder ein Inhalt bereits
+vorhanden ist, statt sie doppelt zu bauen.
+
+**Stand:** Mini-Games Fill Flight, Lemon Jump und Fill Catcher sind auf
+Touch-/Android-Niveau ausgebaut (Tutorial, Vorlesen, Safe-Area, Medaillen,
+eigene Bühnen, Rückweg zum Mini-Spiele-Hub). FillCode, FillEnglish und die
+erweiterten Mathe-Generatoren sind integriert.
+**UI/UX-Stand:** Hauptmenü mit Profil (Name, Avatar, Klasse), „Weiterlernen“-Hero,
+Tagesziel-Ring, Sticker-Vorschau und sechs Fächerkarten mit Icons und Fortschritt.
+Onboarding-Profil beim ersten Start, Profilbearbeitung im Hauptmenü und
+Elternbereich, kindgerechte Fächernamen, neue Lektionskopfzeile mit Zähler,
+Tipp-/Vorlese-Status, Exit-Bestätigung und farbenblind-sichere Fortschrittsicons.
+Mini-Games mit „So geht's“-Tutorial, animierter Touch-Geste, Vorlesen-Button,
+Safe-Area, Android-Zurück, Auto-Pause, Medaillen, Herzen, Zeitbalken und
+eigenen Vektor-Illustrationen.
+**Engine:** Godot 4.7 (GDScript), Landscape 1280×720, `canvas_items`-Stretch.
+
+## 1. Aktive Fächer & Generatoren
+
+Alle Fächer werden über `SubjectRegistry` registriert; Kacheln, Klassenauswahl
+und Analytics-Tabs entstehen automatisch aus der Registry.
+
+### FillMath (`fill_math`) – aktiv, Klassen 0–4
+
+- **Grundrechenarten:** Plus, Minus, Mal, Geteilt – Zahlenräume und Operatoren
+  wachsen mit der Klassenstufe (Vorschule bis Klasse 4).
+- **Vorschul-Visuals (Klasse 0):**
+  - **Bilder-Rechnen:** Icon-Gruppen aus `assets/ui/` (Zitronen, Münzen, Tiere)
+    zeigen z. B. „2 Zitronen und 3 Zitronen“; die Gesamtzahl wird über den
+    Numpad eingegeben.
+  - **Mengen-Drag:** Mehrere DragTiles werden in eine zählende DropZone
+    gezogen („Füge 3 Zitronen in den Korb“, „Sortiere 4 Katzen in die Kiste“);
+    die Anzahl im Behälter ist die Antwort. „Leeren“ setzt den Behälter zurück.
+- **Sachaufgaben:** K1 einstufig im Zahlenraum 20; K2 zweistellige Add./Sub.
+  mit Übertrag/Borgen, Zwei-Schritt-Aufgaben, Einkaufen/Wechselgeld und Teilen;
+  K3 dreistellige Zwei-Schritt-Aufgaben, 2-stellig × 1-stellig, Division mit
+  Rest, Längen/Gewicht/Zeit und Geld; K4 Rabatt/Wechselgeld, Bus-Rundung,
+  Durchschnitt, Zaun/Umfang, km/m, 2-stellig × 2-stellig, Division, Zeit,
+  Brüche, 4-stellige Zwei-Schritt-Aufgaben, Budget und Rezept-Skalierung.
+- **Geometrie:** Dreieck, Kreis, Quadrat, Rechteck; Abfrage von Ecken- und
+  Kantenzahl, Formeigenschaften und Kombinationen (Ecken + Kanten).
+- **Uhrzeit:** Digital- und Analoguhr; Zeitsprünge vorwärts/rückwärts
+  („30 Minuten nach 14:15 Uhr“), Minuten bis zur vollen Stunde, großer Zeiger,
+  Tageszeiten (7–20 Uhr) ab Klasse 3.
+- **Geldwerte:** Euro-/Cent-Beträge addieren und subtrahieren, Wechselgeld
+  berechnen, Cent-Umrechnung (z. B. „3 € und 50 Cent“).
+- **Einmaleins-Trainer:** 1er- bis 10er-Reihe, gezielte Reihenauswahl über
+  `MathGenerator.generate_times_table(row, level)`; Niveau 1–3 steuert den
+  Multiplikatorbereich, zusätzlich Divisions- und Lückenaufgaben.
+- **Lesbare Zahlen:** In Aufgabentexten und Vorlesetexten werden Zahlen über
+  20 als Ziffern dargestellt; nur Zahlen bis 20 bleiben ausgeschrieben.
+- **Adaptiv:** `MathGenerator.difficulty` wird aus der bisherigen Mathe-
+  Erfolgsquote abgeleitet (0,8–1,15); niedrige Quote verkleinert Zahlenräume,
+  Faktoren, Preise und Streifen-Teile sanft, hohe Quote nutzt den vollen Bereich.
+- **Ausgabe:** `generate_task(grade)` und `generate_section(grade, 10)` liefern
+  validierte Task-Dictionaries mit `type` (u. a. `numpad`, `choice`,
+  `number_line`, `balance`, `clock_set`, `money_pay`, `bar_model`), `prompt`,
+  `spoken`, `answer` und typspezifischen Feldern.
+
+### FillDeutsch (`fill_deutsch`) – aktiv, Klassen 0–4
+
+- 5 Lehrpfade (`deutsch_k0.json` … `deutsch_k4.json`), insgesamt **57 Abschnitte
+  mit 696 Aufgaben**; das Spiel zieht 10 Aufgaben pro Runde. Neu: Memory
+  Bild↔Wort, Silben klopfen, Geschichten ordnen, Wörter sortieren, Fehler
+  finden und „Erklär es Fill“.
+- Phonologische Bewusstheit (Anlaute, Silben, Reime), Bild-Wort-Zuordnung,
+  Hörverstehen, Diktate **mit Kontextsatz** (Vorlesen = Kontext + Wort),
+  Drag-and-Drop-Satzbausteine, Wortarten/Wortfamilien, Rechtschreibung,
+  Leseverstehen.
+- Abschnittsauswahl über die Anzahl abgeschlossener Abschnitte.
+
+### FillEnglish (`fill_english`) – aktiv, Klassen 1–4
+
+- `english_k1.json`: 10 Abschnitte (Hello, Animals, Colours, Numbers, Toys,
+  Family, Phonics, Classroom, Memory, Clothes/Jobs), 120 Aufgaben.
+- `english_k2.json`: 9 Abschnitte (+ Listen & Do, Sight Words, Satzbau),
+  108 Aufgaben.
+- `english_k3.json`: 9 Abschnitte (+ Story Time, A/An & Plurals), 108 Aufgaben.
+- `english_k4.json`: 11 Abschnitte (+ Reading: Why?, Write & Explain),
+  132 Aufgaben.
+- **468 Aufgaben in 39 Abschnitten**; Prototyp der neuen Interaktionen:
+  Phonics-Paare, TPR-Bildhören (`scene_tap`), Memory, Sortieren, Geschichten
+  mit PEER/CROWD-Fragen, Fehler finden, englische Tastatur und Erklär-Aufgaben.
+- Choice-, Audio- und Bildaufgaben mit deutschem Prompt, englischer Antwort,
+  Hinweis und englischer Vorleseausgabe; Diktate/Keyboard mit englischem
+  Kontextsatz bzw. deutscher Übersetzungsvorgabe.
+
+### FillSach (`fill_sachunterricht`) – aktiv, Klassen 0–4
+
+- 28 Abschnitte/280 Aufgaben: Sinne, Wetter, Tiere/Pflanzen, Körper, Wasser/Luft,
+  Lebensräume, Magnete/Strom, Schwimmen/Sinken, Verkehr, Wasserkreislauf,
+  Kräfte, Karten, Berufe, Recycling, Ernährung, Ökosysteme und Technik.
+- **Lernkarten-Quiz** (`learn_quiz`): Quizfrage direkt im Zentrum; seitlicher
+  „Wissen“-Button öffnet die Merksätze als separate Vorlese-Buttons. Der
+  Vorlese-Button liest nur die aktuelle Frage. In K0/K1 zusätzlich
+  bildgestützte Wortschatz-Choice; ab K2 nur Lernkarten-Quiz, keine
+  Memory-/Tipp-/Zwei-Antwort-Aufgaben.
+
+### FillMedien (`fill_medienkompetenz`) – aktiv, Klassen 0–4
+
+- 26 Abschnitte/260 Aufgaben: Medienarten, Werbung, Bildschirmzeit, Privatsphäre,
+  Passwörter, Fotos/Einverständnis, Quellen, Fake News, Netiquette,
+  Urheberrecht, Algorithmen, KI/Deepfakes und Medienzeit.
+- **Lernkarten-Quiz** (`learn_quiz`) mit seitlichem „Wissen“-Button und
+  separaten Merksatz-Buttons, Sortieren und Erklärfragen; keine Memory-,
+  Tipp-, Szenario- oder Quellen-Check-Aufgaben mit zwei Antworten am Stück. Keine echten Konten/URLs
+  oder personenbezogenen Daten.
+
+### FillCode (`fill_code`) – aktiv, Klassen 1–4
+
+- Vier Lehrpfade `code_k1.json` … `code_k4.json`: **24 Abschnitte mit 288
+  Programmieraufgaben** (K1–K4 je 5, K2 zusätzlich „Programm-Puzzle“) mit
+  aufsteigender **Stufe 1–5**.
+- **Klasse 1:** Schritt für Schritt (Sequenz), Dreh dich (Links/Rechts), Um die
+  Ecke, Wiederholen (erste Schleife), Erster Fehler (Debug).
+- **Klasse 2:** Wege mit Hindernissen, Sterne sammeln, Schleifen, Fehlersuche,
+  Sparprogramm (enge Limits), Programm-Puzzle (Parsons, Vorhersage, Weg
+  nachtippen).
+- **Klasse 3:** Längere Wege, Sammeln & Drehen, Schleifen & Sammeln, Zwei Fehler,
+  Muster.
+- **Klasse 4:** Labyrinth, Sammelpfad, Debug-Profi, Kurz und knapp (Schleifen),
+  Meisterpfad (Sammeln + Schleifen).
+- Didaktische Orientierung: **Code.org CS Fundamentals** (Happy Maps, Maze
+  Sequence/Debugging, Bee Loops) und **Bee-Bot**-Progression (DTH), angepasst an
+  die 5×5-Engine.
+- Aufgabenmodi: `move` (Ziel erreichen), `collect` (alle Sterne einsammeln und
+  Ziel erreichen), `debug` (fehlerhaftes Programm reparieren), `loop`
+  (Befehlslimit erzwingt Schleifen).
+- 5×5-Grid mit Startposition, Blickrichtung, grünem Ziel-Haken, goldenen Sternen
+  und Wänden.
+- Befehlsleiste: Vorwärts, Links drehen, Rechts drehen, Schleife (×2/×3/×4) für
+  den nächsten Befehl, Löschen, Alles löschen, Start. Ausführung wird Schritt
+  für Schritt animiert.
+- **Vorlesen:** „Vorlesen“ liest Stufe, Aufgabe und Hinweis; „Tipp hören“ liest
+  die Aufgaben-Hilfe. Kein automatisches Vorlesen.
+- Debug-Aufgaben starten mit einem vorbelegten, unvollständigen Programm; das
+  Kind repariert es mit den vorhandenen Befehlen.
+- Klassen 3/4 nutzen die eigenen k3/k4-Lehrpfade; der Loader fällt nur dann auf
+  eine niedrigere Stufe zurück, wenn eine Datei fehlt.
+
+**Didaktische Orientierung (Recherche):** Kodable (Sequencing, Loops,
+Debugging, pre-reader-freundliche Maze-Aufgaben), Lightbot (Maze, Sterne/Items,
+knappe Befehlslimits, Prozeduren), Bee-Bot (Positionssprache, aufsteigende
+Maze-Stufen) und ScratchJr (Blocksequenzen). Daraus sind Sequenzen,
+Richtungswechsel, Wände, Schleifen, Stern-Sammeln, Fehlersuche und die Stufen
+1–5 übernommen. Bedingungen und Funktionen sind als spätere Ausbaustufe
+vorgesehen, weil sie für die 5×5-Befehlsleiste eigene UI-Konzepte brauchen.
+
+## 2. Verfügbare Lektions-Typen
+
+| Typ | Eingabe | Verwendung |
+|---|---|---|
+| Fehlerdialog | Weiter / Neuer Versuch / Richtige Lösung anzeigen; Lösung bleibt bis „Weiter“ | alle LessonShell-Fächer |
+| `numpad` | Ziffernblock + ✓ | FillMath, Zahlenantworten |
+| `dictation` / `keyboard` | QWERTZ-Kinder-Tastatur | FillDeutsch-Diktate |
+| `choice` | Text- oder Bild-Buttons | FillDeutsch, FillEnglish, FillMath |
+| `drag` | Drag-and-Drop oder Tap-to-place | FillDeutsch-Satzbau, Bildzuordnung |
+| `audio` | Soundbutton + Choice | Hörverstehen |
+| `visual_numpad` | Icon-Gruppen + Ziffernblock | Vorschul-Bilder-Rechnen |
+| `drag_count` | Mehrere DragTiles → zählende DropZone | Vorschul-Mengenaufgaben |
+| `code` | Befehlsleiste + Code-Grid, Stufe 1–5 | FillCode (Sequenz, Sammeln, Debug, Schleife) |
+| `code: parsons` | Befehlsteile antippen | Programm aus Teilen bauen |
+| `code: predict` | Vorhersage wählen, Programm starten | Folgen von Code einschätzen |
+| `code: trace_path` | Grid-Felder antippen | Weg lesen/nachvollziehen |
+| `match_pairs` / `memory` | Karten antippen, Paare finden | Wort↔Bild, EN↔DE, Rechnung↔Ergebnis |
+| `sort_bins` | Wort/Karte antippen, dann Korb | Wortarten, a/an, one/many, Kategorien |
+| `scene_tap` | Hörbefehl → Bild/Hotspot antippen | TPR, Hörverstehen (EN/DE) |
+| `story` | Bild-/Textkarten ordnen + Fragen | Dialogisches Lesen, Erzählen |
+| `spot_error` | Fehler-Token + Korrektur wählen | Rechtschreibung, Grammatik, Code |
+| `number_line` / `balance` / `bar_model` | Schätzen, Waage, Streifen | Mathe-CPA |
+| `clock_set` / `money_pay` | Zeiger/Münzen einstellen | Uhr und Geld |
+| `trace` / `tap_rhythm` | Nachspuren, Silben klopfen | Motorik, Phonologie |
+| `teach_fill` | Begründung wählen | Elaboration/„Erklär es Fill“ |
+| `experiment` | Vermutung → Beobachtung → Erklärung | Sachunterricht |
+| `scenario` | mehrstufige Alltagssituationen | Medienkompetenz |
+| `source_check` | Quelle/Behauptung mit Kriterien prüfen | Medienkompetenz |
+| `learn_quiz` | Seitliches „Wissen“-Popup, dann Quizfrage beantworten | Sachunterricht, Medienkompetenz |
+
+`DropZone` unterstützt neben der Einzelantwort den Zählmodus: Sie sammelt
+mehrere per Drag-and-Drop abgelegte Icons, zeigt den Zähler und meldet die
+Anzahl als Antwort. Ein Tap auf ein DragTile fügt ebenfalls ein Element hinzu.
+
+Gemeinsamer Ablauf: Sprachen/Mathe 10, FillCode 12 Aufgaben pro Abschnitt, sofortiges Feedback
+(1 Sekunde), Fortschritts-Zitronen, Ergebnis-Overlay mit Neustart/Menü.
+Antwortvergleich: getrimmt, Groß-/Kleinschreibung ignoriert, `ß` = `ss`,
+Zahlen numerisch (führende Nullen erlaubt).
+
+## 2a. Lektions-UI (Kinder)
+
+- Kopfzeile: großer **Start**-Button mit Haus-Icon, Fach-Pille mit Symbol und
+  Klassenstufe, Fortschritt **x/y** mit Balken sowie Münzstand.
+- Zentrale Aufgabenkarte: große Frage, Antwortfeld, darunter die Eingabe.
+  Numpad-Aufgaben nutzen ein 5-spaltiges Ziffernfeld (zwei Reihen) mit großem
+  **Prüfen**-Button; Diktate eine kompakte Kinder-Tastatur mit **Prüfen**;
+  Choice/Drag/Story usw. bleiben im selben Kartenbereich und scrollen bei
+  kleinen Auflösungen innerhalb der Karte.
+- Rechts: Fill mit Sprechblase („Du schaffst das!“, „Hör gut zu!“ usw.),
+  **Vorlesen** (mit Stopp-Status), **Tipp** und bei Lernkarten zusätzlich
+  **Wissen**. Der Tipp zeigt und liest einen praktischen Denkanstoß, ohne die
+  Lösung zu nennen (z. B. Stellenwerte, Rechenweg, Silben, Ausschlussverfahren).
+  Fehlt in einer Aufgabe ein hinterlegter Hinweis, wird automatisch ein
+  passender Tipp aus Aufgabentyp und Fach erzeugt.
+- Untere Leiste: **„Dein Übungsziel: x von 3 Aufgaben“** mit Fortschrittspunkten
+  aus der Tagesstatistik.
+- Feedback: Fortschrittssegment wird grün/rot, Fill jubelt bzw. schaut traurig,
+  Fehlerdialog mit „Nochmal versuchen“, „Lösung zeigen“ und „Weiter“.
+- Zurück/Start fragt vor dem Verlassen der Runde nach; die Ergebnis-Karte zeigt
+  richtige Antworten, Münze und die Optionen „Neue Aufgaben“/„Zum Hauptmenü“.
+
+## 3. Mini-Games
+
+Start nur mit mindestens eine Münze; jeder Versuch (auch „Nochmal“) kostet
+`CoinManager.spend_coins(1)`. Der Eltern-Toggle blockiert Start und Retry.
+
+- **Gemeinsame Mini-Game-Schicht:** Start-Overlay mit „So geht's“-Karte,
+  animierter Touch-Geste (Tippen, Halten, Ziehen) und Vorlesen-Button
+  (`TTSManager`); Start- und Game-Over-Overlay mit Medaille, Bestwert,
+  Münzstand und „Nochmal (eine Münze)“.
+- **Touch & Android:** Safe-Area für Zurück/Pause/Münze/Lenkung, großer
+  Zurück-Pfeil zum Mini-Spiele-Hub, Android-System-Zurück (Spiel pausiert
+  bzw. kehrt zum Hub zurück) und Auto-Pause bei App-/Fokuswechsel.
+- **Ergebnis:** Medaillen-Icon (Bronze/Silber/Gold), „Neuer Bestwert!“,
+  Ergebnis-Vorlesen und einheitlicher Weg „Nochmal“ oder „Zum Hauptmenü“.
+- **Sicherheitsnetz:** kurzer In-Game-Hinweis beim ersten Start („Tippe immer
+  wieder!“, „Halte links oder rechts!“, „Ziehe Fill mit dem Finger!“) und
+  automatisches Ausblenden; der Hinweis wird beim Game-Over entfernt.
+
+### Fill Flight (`highscores.fill_flight`)
+
+- Tap/Maus/Space = Hüpfen, Permadeath bei Röhre oder Boden.
+- 3-2-1-Countdown, Pause (Button, Esc/P), Medaillen (Bronze 5, Silber 15,
+  Gold 30) und „Neuer Bestwert!“.
+- Prozedurale Röhren: Lücken werden mit steigendem Score schmaler, Röhren
+  schneller und schwingen ab Score 5 vertikal; die ersten Röhren sind ruhig.
+- Sammel-Zitronen in den Lücken geben +1 Punkt; Partikel, Trail, Screenshake
+  und roter Treffer-Blitz beim Tod.
+- Eigene Bühne: gezeichnete Sonne, Heißluftballon, Vögel, Wolken und
+  Bergsilhouetten; Start mit traurigem Fill im Game-Over.
+
+### Lemon Jump (`highscores.lemon_jump`)
+
+- Vertikaler Endless Jumper: Fill prallt automatisch ab und springt weiter.
+- Steuerung: Pfeiltasten/A/D oder große Touch-Buttons links/rechts;
+  Bildschirmrand-Wrapping.
+- Prozedurale Plattformen: statisch (grün, mit Gras), beweglich (blau,
+  schwingt horizontal), zerbrechlich (orange, bricht nach einem Sprung),
+  Federplattform (pink, stärkerer Sprung, ab Score 140).
+- Sterne über Plattformen geben +2; perfekte Landungen in der Plattformmitte
+  geben +2 und einen höheren Sprung; alle 250 Höhenpunkte ein Meilenstein.
+- 3-2-1-Countdown, Pause (Button/Esc/P), Medaillen (80/200/400), „Neuer
+  Bestwert!“, Kamerashake und Wolken-Parallaxe.
+- Kamera folgt nur nach oben; Sturz unter den Bildschirm beendet das Spiel.
+- Score = Höhe + Bonus; Bestwert unter `highscores.lemon_jump`.
+- Audio: `jump` beim Abprallen, `spring` auf der Feder, `break` beim Zerbrechen,
+  `fall` beim Sturz.
+- Eigene Garten-Bühne: seitliche Blätter, Blüten, Schmetterlinge und eine
+  gezeichnete Sonne; die Spielbreite folgt dem tatsächlichen Viewport
+  (`_view_width`) statt fest 1280 px.
+
+### Fill Catcher (`highscores.fill_catcher`)
+
+- Fill bewegt sich am unteren Rand: Pfeiltasten/A/D, Touch-Buttons, Finger-
+  Ziehen oder Tippen.
+- Fallende Objekte: Zitrone +1, Stern +2, Münze +3, goldene Zitrone +5 und
+  +1 Leben, Stachel-Hindernis −1 Leben.
+- Combo: aufeinanderfolgende Fänge erhöhen den Multiplikator bis ×5; ab 12
+  Fängen startet der 6-Sekunden-**Fieber-Modus** (doppelte Punkte, Gold-Tint).
+  Die beste Serie steht im Ergebnis.
+- 3-2-1-Countdown, Pause (Button/Esc/P), Medaillen (30/70/120), „Neuer
+  Bestwert!“, Glow/Wobble der Objekte, Fangkurz-Partikel, Screenshake und
+  roter Blitz bei Treffern, Hintergrund mit Sonne, Wolken und Theke.
+- 30-Sekunden-Timer oder 3 Leben; bei 0 Leben oder Zeitablauf ist das Spiel
+  vorbei.
+- Audio: `point` beim Fangen von Zitrone/Stern, `coin` bei Münzen, `success`
+  bei der goldenen Zitrone, `hit` bei Hindernissen, `error` beim letzten Leben,
+  `gameover`-Fanfare bei Zeitablauf.
+- Eigene Marktstand-Bühne: Zeltdach mit Streifen, Lichterkette, Gläser, Korb
+  und Sonne; Zeitbalken oben, Leben als drei Herzen, Drag-/Tipp-Hinweis und
+  Fieber-/Serien-Anzeige.
+
+## 4. Belohnungssystem
+
+- **50-%-Regel:** Ein Abschnitt gilt als bestanden, wenn mindestens 6 von 10
+  Aufgaben richtig sind (höchstens 4 Fehler). Bei Erfolg: eine Münze,
+  Belohnungsanimation und Abschnitts-Fortschritt; bei Misserfolg: 0 Münzen und
+  „Nochmal versuchen“.
+- Abbruch vor Aufgabe 10 setzt den Durchgang zurück (keine Belohnung, kein
+  Abschnitts-Fortschritt).
+- **Münzstand:** zentral über `CoinManager` (`get_coins`, `add_coins`,
+  `spend_coins`, `can_afford`); Anzeige im Hauptmenü, in Lektionen und
+  Mini-Games.
+- **Highscores:** `SaveManager.get_highscore(game_id)` und
+  `submit_highscore(game_id, score)`; Schlüssel: `fill_flight`, `lemon_jump`,
+  `fill_catcher`.
+- **Lernstatistik:** Erfolgsquote, Abschnitte, Aufgaben, richtige Antworten,
+  Lernzeit und letzter Spieltag pro Fach über `AnalyticsManager`.
+
+## 5. Elternbereich
+
+- **PIN-Schutz:** 4-stellige PIN beim ersten Zugang (`PinSetup`), Prüfung über
+  `PinDialog`; PIN ist eine Kindersicherung, keine Kryptografie.
+- **PIN vergessen:** Rechen-Hürde 17 × 4 = 68 (`AdultMathReset`), danach neue
+  PIN setzen.
+- **Dashboard:** Münzstand, abgeschlossene Abschnitte, Lernzeit,
+  Gesamt-Erfolgsquote, PIN-Status.
+- **Toggles:** Mini-Games an/aus (`SaveManager.is_minigames_enabled()` /
+  `set_minigames_enabled()`); bei „Aus“ zeigen Hauptmenü und Minigame-Hub
+  „Von Eltern gesperrt“.
+- **Lautstärke:** getrennte Regler für Systemtöne (`settings.sfx_volume`) und
+  Sprache (`settings.tts_volume`) mit Prozentanzeige; ein dritter Regler für
+  Musik ist vorbereitet (`settings.music_volume`), aber deaktiviert, bis Musik
+  eingebaut ist. Beim Loslassen gibt es eine kurze Probe: ein SFX-Klick bzw.
+  „Hallo! Ich bin Fill.“ über die eingestellte Sprachlautstärke.
+- **Getrennte Regelung:** SFX und Sprache werden getrennt geregelt; die Sprachlautstärke
+  wirkt auf Piper/Web-Browser und den System-TTS-Volume-Parameter (`spd-say -i`
+  bzw. Android-TTS). Musik erhält später denselben Regler.
+- **Analytics-Tabs:** pro Fach automatisch aus der `SubjectRegistry`, mit
+  Abschnitten (abgeschlossen/versucht), Aufgaben, richtigen Antworten,
+  Erfolgsquote, Lernzeit und Datum; Fortschrittsbalken.
+- **Sticker & Wochenauftrag:** Jeder geschaffte Abschnitt vergibt einen
+  Sticker (einmalig); drei Abschnitte pro Woche geben einen Bonus-Sticker und
+  eine Münze. Das Sticker-Album ist über den Stern im Hauptmenü erreichbar.
+- **Wochenreport:** Der Elternbereich zeigt „Diese Woche: Aufgaben, Erfolgsquote,
+  Abschnitte, Auftrag, Sticker“.
+- **Wiederholen:** falsch beantwortete JSON-Aufgaben landen in einer
+  Spacing-Queue (`review_queue`, 1/3/7/14/30 Tage). Hauptmenü zeigt
+  „Wiederholen (n)“, der Elternbereich die fällige Anzahl; die Runde mischt
+  Fächer/Aufgabentypen und belohnt mit einer Münze bei ≥60 %.
+- **Aufgaben-Generator:** eigener Unterpunkt im Elternbereich mit An/Aus-Schalter.
+  Sammlungen werden pro Fach und Klasse angelegt, als eigene JSON-Datei unter
+  `user://generated_lessons/` gespeichert und dem Fach angehängt. Der Editor
+  unterstützt alle Lesson-Typen von `LessonShell` (Auswahl, Diktat, Tastatur,
+  Audio, Drag, Numpad, Reihenfolge, Bilder-Rechnen, Mengen-Drag, Paare/Memory,
+  Sortieren, Bild antippen, Geschichte, Fehler finden, Erklärfragen, Zahlenstrahl,
+  Waage, Streifenmodell, Uhr, Geld, Nachspuren, Rhythmus, Experiment, Szenario,
+  Quellencheck, Lernkarten-Quiz) sowie FillCode-Aufgaben. Die Eingaben sind
+  klick- und listenbasiert (Körbe, Karten, Paare, Bilder, Fragen, Münzen,
+  Start/Ziel) – JSON ist nur ein optionaler Expertenmodus für Sonderfälle.
+  Aufgaben lassen sich anlegen, bearbeiten, duplizieren und einzeln löschen;
+  die letzte Aufgabe löscht auch die JSON-Datei. Der Asset-Picker macht Bilder
+  aus `assets/ui`, `assets/mascot` und `data/picture_index.json` auswählbar.
+  Beim Ausschalten werden die gespeicherten Sammlungen nicht gelöscht, aber
+  nicht mehr geladen.
+- **Reset:** Fortschritt löschen mit Bestätigungsdialog
+  (`SaveManager.reset_progress()`): Münzen, Klassenstufe, Abschnitte,
+  Fach-Statistiken, Highscores, Wiederholungs-Queue, Sticker und Wochenauftrag.
+  Eigene Aufgaben-Sammlungen und der Generator-Schalter bleiben erhalten.
+
+## 6. Audio- & Sprachsysteme
+
+### TTSManager
+
+- Vorlesen ausschließlich auf Klick (Fill-Button, „Vorlesen“, Antwort-Elemente);
+  kein automatisches Vorlesen.
+- Standard: Android/Windows/macOS System-TTS, Linux `spd-say`, Web Browser-Stimme.
+- **Web-Release:** Piper-WASM mit Thorsten (de) und Cori (en) **fest eingebaut**
+  (GPLv3+ wegen espeak-ng; `LICENSES/GPL-3.0.txt`, `SOURCE-OFFER.md`).
+- **Linux:** Piper optional aus `user://piper` / `assets/tts/piper`
+  (`tools/fetch_piper.sh`); auto-aktiv, wenn vorhanden.
+- **Android/F-Droid:** System-TTS; kein Piper/GPL in der APK.
+- Fallback ohne Stimme: Hinweis + Texthervorhebung + SFX statt Absturz.
+- API: `speak(text, language)`, `stop()`, `is_speaking()`; Signale
+  `speak_started`, `speak_finished`, `speak_unavailable`.
+- TTS kann in den Einstellungen deaktiviert werden (`settings.tts_enabled`);
+  Lautstärke über `TTSManager.set_volume()` / `settings.tts_volume`.
+- Neuronale Stimme aktiviert sich beim ersten Start automatisch (Web und Linux mit Paket, `settings.neural_voice_initialized`); der Schalter bleibt im Elternbereich. Android nutzt System-TTS.
+
+### SFXManager
+
+- Prozedurale Retro-Sounds ohne Binärdateien: `click`, `pop`, `success`,
+  `error`, `coin`, `jump`, `point`, `hit`.
+- Minigame-Erweiterungen: `spring`, `break`, `fall`, `catch`, `gameover`.
+- Eigene Dateien unter `res://assets/audio/<name>.ogg` bzw. `.wav` überschreiben
+  den Built-in-Sound; Lautstärke über `SFXManager.set_volume()` in
+  `settings.sfx_volume` oder den Eltern-Regler.
+
+## 7. Minigame-Hub
+
+- `res://src/core_ui/MinigameHub.tscn` als Overlay aus dem Hauptmenü.
+- Drei Karten: Fill Flight, Lemon Jump, Fill Catcher – je mit echter
+  Gameplay-Vorschau (16:9-Screenshot aus dem laufenden Spiel, abgerundet und
+  mit Schatten), Beschreibung, Bestwert und „Öffnen“-Button.
+- Vorlesen-Button im Header liest die Auswahl und die drei Spielbeschreibungen.
+- Zeigt den aktuellen Münzstand; ohne Münze sind die Startbuttons deaktiviert
+  und ein Hinweis erscheint.
+- Bei deaktivierten Mini-Games: Banner „Von Eltern gesperrt“ und gesperrte
+  Buttons.
+- Die Spiele buchen die Münze erst beim eigenen Start ab; darum heißt der
+  Hub-Button „Öffnen“.
+- Eigene, vollflächige Hub-Szene (`MinigameHubScreen`) und Rückweg aus den
+  Spielen direkt in die Auswahl.
+
+## 8. Speicherung & Navigation
+
+- Speichern/Laden atomar über `SaveManager` (`save_data.json`, `.tmp`, `.bak`),
+  inklusive Merge neuer Felder und Debounce-Autosave.
+- Speicherfelder: Münzen, Klassenstufe, Abschnitte, Eltern-Einstellungen,
+  Fach-Analytics, Highscores, Audio-/TTS-Einstellungen.
+- Navigation: `MainMenu → Fach → GradeSelector → Runner → Ergebnis`, inaktive
+  Fächer → ComingSoon, Spiel-Icon → MinigameHub → Mini-Game → Mini-Spiele-Hub
+  → MainMenu, Eltern-Icon → PIN → Dashboard → Analytics. Der Android-System-
+  Zurück-Button schließt Overlays, pausiert Spiele oder führt aus dem Spiel
+  in den Mini-Spiele-Hub.
+
+## 9. Neue Dateien (Überblick)
+
+```text
+src/subjects/fill_code/CodeRunner.gd/.tscn
+src/subjects/fill_code/CodeLessonLoader.gd
+src/subjects/fill_english/EnglishRunner.gd/.tscn
+src/minigames/lemon_jump/LemonJump.gd/.tscn
+src/minigames/lemon_jump/JumpPlatform.gd
+src/minigames/fill_catcher/FillCatcher.gd/.tscn
+src/minigames/fill_catcher/FallingItem.gd
+src/core_ui/MinigameHub.gd/.tscn
+src/core_ui/MinigameHubScreen.gd/.tscn
+src/core_ui/HubDecor.gd
+src/minigames/shared/game_kit.gd
+src/minigames/shared/game_sun.gd
+src/minigames/shared/game_touch_art.gd
+src/minigames/shared/game_icon.gd
+src/minigames/shared/medal_art.gd
+src/minigames/shared/heart_art.gd
+src/minigames/shared/flight_decor.gd
+src/minigames/shared/garden_decor.gd
+src/minigames/shared/catcher_decor.gd
+assets/ui/minigames/fill_flight.png
+assets/ui/minigames/lemon_jump.png
+assets/ui/minigames/fill_catcher.png
+src/parent_zone/TaskGenerator.gd/.tscn
+src/parent_zone/AssetPicker.gd/.tscn
+src/autoload/TaskLibrary.gd
+data/lessons/code_k1.json … code_k4.json
+data/lessons/english_k2.json, english_k3.json, english_k4.json
+```
+
+## 10. Abgleich vor neuen Ideen
+
+1. Ist das Thema schon in FillMath (Grundrechenarten, Geometrie, Uhrzeit, Geld,
+   Einmaleins, Vorschul-Bilder/Mengen) enthalten?
+2. Gibt es bereits einen Lektions-Typ, der die Eingabe abdeckt (Numpad,
+   Tastatur, Choice, Drag, Audio, Code)?
+3. Existiert die Belohnung/Statistik schon über CoinManager, SaveManager oder
+   AnalyticsManager?
+4. Gibt es das Mini-Game oder einen ähnlichen Spielmechanismus bereits?
+5. Würde die Idee einen neuen Autoload, ein neues Save-Feld oder einen neuen
+   Lesson-Typ erfordern? Dann zuerst ARCHITECTURE.md und diese Datei ergänzen.

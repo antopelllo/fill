@@ -1,0 +1,2173 @@
+{
+  "subject": "fill_english",
+  "grade": 3,
+  "language": "en",
+  "sections": [
+    {
+      "id": "en_k3_s01",
+      "title": "Food & Drinks",
+      "type": "choice",
+      "tasks": [
+        {
+          "type": "choice",
+          "prompt": "Welches englische Wort bedeutet „Apfel“?",
+          "spoken": "Welches englische Wort bedeutet „Apfel“?",
+          "answer": "apple",
+          "choices": [
+            {
+              "value": "apple",
+              "label": "apple",
+              "image": "res://assets/ui/pictures/essen/apfel.png"
+            },
+            {
+              "value": "bread",
+              "label": "bread",
+              "image": "res://assets/ui/pictures/essen/brot.png"
+            },
+            {
+              "value": "milk",
+              "label": "milk",
+              "image": "res://assets/ui/pictures/essen/milch.png"
+            }
+          ],
+          "id": "en_k3_s01_t01"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches englische Wort bedeutet „Brot“?",
+          "spoken": "Welches englische Wort bedeutet „Brot“?",
+          "answer": "bread",
+          "choices": [
+            {
+              "value": "apple",
+              "label": "apple",
+              "image": "res://assets/ui/pictures/essen/apfel.png"
+            },
+            {
+              "value": "bread",
+              "label": "bread",
+              "image": "res://assets/ui/pictures/essen/brot.png"
+            },
+            {
+              "value": "milk",
+              "label": "milk",
+              "image": "res://assets/ui/pictures/essen/milch.png"
+            }
+          ],
+          "id": "en_k3_s01_t02"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches englische Wort bedeutet „Milch“?",
+          "spoken": "Welches englische Wort bedeutet „Milch“?",
+          "answer": "milk",
+          "choices": [
+            {
+              "value": "apple",
+              "label": "apple",
+              "image": "res://assets/ui/pictures/essen/apfel.png"
+            },
+            {
+              "value": "bread",
+              "label": "bread",
+              "image": "res://assets/ui/pictures/essen/brot.png"
+            },
+            {
+              "value": "milk",
+              "label": "milk",
+              "image": "res://assets/ui/pictures/essen/milch.png"
+            }
+          ],
+          "id": "en_k3_s01_t03"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches englische Wort bedeutet „Wasser“?",
+          "spoken": "Welches englische Wort bedeutet „Wasser“?",
+          "answer": "water",
+          "choices": [
+            {
+              "value": "water",
+              "label": "water",
+              "image": "res://assets/ui/pictures/essen/wasser.png"
+            },
+            {
+              "value": "apple",
+              "label": "apple",
+              "image": "res://assets/ui/pictures/essen/apfel.png"
+            },
+            {
+              "value": "bread",
+              "label": "bread",
+              "image": "res://assets/ui/pictures/essen/brot.png"
+            }
+          ],
+          "id": "en_k3_s01_t04"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches englische Wort bedeutet „Käse“?",
+          "spoken": "Welches englische Wort bedeutet „Käse“?",
+          "answer": "cheese",
+          "choices": [
+            {
+              "value": "apple",
+              "label": "apple",
+              "image": "res://assets/ui/pictures/essen/apfel.png"
+            },
+            {
+              "value": "cheese",
+              "label": "cheese",
+              "image": "res://assets/ui/pictures/essen/kaese.png"
+            },
+            {
+              "value": "bread",
+              "label": "bread",
+              "image": "res://assets/ui/pictures/essen/brot.png"
+            }
+          ],
+          "id": "en_k3_s01_t05"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches englische Wort bedeutet „Ei“?",
+          "spoken": "Welches englische Wort bedeutet „Ei“?",
+          "answer": "egg",
+          "choices": [
+            {
+              "value": "apple",
+              "label": "apple",
+              "image": "res://assets/ui/pictures/essen/apfel.png"
+            },
+            {
+              "value": "bread",
+              "label": "bread",
+              "image": "res://assets/ui/pictures/essen/brot.png"
+            },
+            {
+              "value": "egg",
+              "label": "egg",
+              "image": "res://assets/ui/pictures/essen/ei.png"
+            }
+          ],
+          "id": "en_k3_s01_t06"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches englische Wort bedeutet „Banane“?",
+          "spoken": "Welches englische Wort bedeutet „Banane“?",
+          "answer": "banana",
+          "choices": [
+            {
+              "value": "banana",
+              "label": "banana",
+              "image": "res://assets/ui/pictures/essen/banane.png"
+            },
+            {
+              "value": "apple",
+              "label": "apple",
+              "image": "res://assets/ui/pictures/essen/apfel.png"
+            },
+            {
+              "value": "bread",
+              "label": "bread",
+              "image": "res://assets/ui/pictures/essen/brot.png"
+            }
+          ],
+          "id": "en_k3_s01_t07"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches englische Wort bedeutet „Saft“?",
+          "spoken": "Welches englische Wort bedeutet „Saft“?",
+          "answer": "juice",
+          "choices": [
+            {
+              "value": "apple",
+              "label": "apple",
+              "image": "res://assets/ui/pictures/essen/apfel.png"
+            },
+            {
+              "value": "juice",
+              "label": "juice",
+              "image": "res://assets/ui/pictures/essen/saft.png"
+            },
+            {
+              "value": "bread",
+              "label": "bread",
+              "image": "res://assets/ui/pictures/essen/brot.png"
+            }
+          ],
+          "id": "en_k3_s01_t08"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches englische Wort bedeutet „Reis“?",
+          "spoken": "Welches englische Wort bedeutet „Reis“?",
+          "answer": "rice",
+          "choices": [
+            {
+              "value": "apple",
+              "label": "apple",
+              "image": "res://assets/ui/pictures/essen/apfel.png"
+            },
+            {
+              "value": "bread",
+              "label": "bread",
+              "image": "res://assets/ui/pictures/essen/brot.png"
+            },
+            "rice"
+          ],
+          "id": "en_k3_s01_t09"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches englische Wort bedeutet „Suppe“?",
+          "spoken": "Welches englische Wort bedeutet „Suppe“?",
+          "answer": "soup",
+          "choices": [
+            {
+              "value": "soup",
+              "label": "soup",
+              "image": "res://assets/ui/pictures/essen/suppe.png"
+            },
+            {
+              "value": "apple",
+              "label": "apple",
+              "image": "res://assets/ui/pictures/essen/apfel.png"
+            },
+            {
+              "value": "bread",
+              "label": "bread",
+              "image": "res://assets/ui/pictures/essen/brot.png"
+            }
+          ],
+          "id": "en_k3_s01_t10"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches englische Wort bedeutet „Kuchen“?",
+          "spoken": "Welches englische Wort bedeutet „Kuchen“?",
+          "answer": "cake",
+          "choices": [
+            {
+              "value": "apple",
+              "label": "apple",
+              "image": "res://assets/ui/pictures/essen/apfel.png"
+            },
+            {
+              "value": "cake",
+              "label": "cake",
+              "image": "res://assets/ui/pictures/essen/kuchen.png"
+            },
+            {
+              "value": "bread",
+              "label": "bread",
+              "image": "res://assets/ui/pictures/essen/brot.png"
+            }
+          ],
+          "id": "en_k3_s01_t11"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches englische Wort bedeutet „Butter“?",
+          "spoken": "Welches englische Wort bedeutet „Butter“?",
+          "answer": "butter",
+          "choices": [
+            {
+              "value": "apple",
+              "label": "apple",
+              "image": "res://assets/ui/pictures/essen/apfel.png"
+            },
+            {
+              "value": "bread",
+              "label": "bread",
+              "image": "res://assets/ui/pictures/essen/brot.png"
+            },
+            "butter"
+          ],
+          "id": "en_k3_s01_t12"
+        }
+      ]
+    },
+    {
+      "id": "en_k3_s02",
+      "title": "My Body",
+      "type": "choice",
+      "tasks": [
+        {
+          "type": "choice",
+          "prompt": "Welches englische Wort bedeutet „Kopf“?",
+          "spoken": "Welches englische Wort bedeutet „Kopf“?",
+          "answer": "head",
+          "choices": [
+            {
+              "value": "head",
+              "label": "head",
+              "image": "res://assets/ui/pictures/koerper/kopf.png"
+            },
+            {
+              "value": "hand",
+              "label": "hand",
+              "image": "res://assets/ui/pictures/koerper/hand.png"
+            },
+            {
+              "value": "foot",
+              "label": "foot",
+              "image": "res://assets/ui/pictures/koerper/fuss.png"
+            }
+          ],
+          "id": "en_k3_s02_t01"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches englische Wort bedeutet „Hand“?",
+          "spoken": "Welches englische Wort bedeutet „Hand“?",
+          "answer": "hand",
+          "choices": [
+            {
+              "value": "head",
+              "label": "head",
+              "image": "res://assets/ui/pictures/koerper/kopf.png"
+            },
+            {
+              "value": "hand",
+              "label": "hand",
+              "image": "res://assets/ui/pictures/koerper/hand.png"
+            },
+            {
+              "value": "foot",
+              "label": "foot",
+              "image": "res://assets/ui/pictures/koerper/fuss.png"
+            }
+          ],
+          "id": "en_k3_s02_t02"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches englische Wort bedeutet „Fuß“?",
+          "spoken": "Welches englische Wort bedeutet „Fuß“?",
+          "answer": "foot",
+          "choices": [
+            {
+              "value": "head",
+              "label": "head",
+              "image": "res://assets/ui/pictures/koerper/kopf.png"
+            },
+            {
+              "value": "hand",
+              "label": "hand",
+              "image": "res://assets/ui/pictures/koerper/hand.png"
+            },
+            {
+              "value": "foot",
+              "label": "foot",
+              "image": "res://assets/ui/pictures/koerper/fuss.png"
+            }
+          ],
+          "id": "en_k3_s02_t03"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches englische Wort bedeutet „Auge“?",
+          "spoken": "Welches englische Wort bedeutet „Auge“?",
+          "answer": "eye",
+          "choices": [
+            {
+              "value": "eye",
+              "label": "eye",
+              "image": "res://assets/ui/pictures/koerper/auge.png"
+            },
+            {
+              "value": "head",
+              "label": "head",
+              "image": "res://assets/ui/pictures/koerper/kopf.png"
+            },
+            {
+              "value": "hand",
+              "label": "hand",
+              "image": "res://assets/ui/pictures/koerper/hand.png"
+            }
+          ],
+          "id": "en_k3_s02_t04"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches englische Wort bedeutet „Ohr“?",
+          "spoken": "Welches englische Wort bedeutet „Ohr“?",
+          "answer": "ear",
+          "choices": [
+            {
+              "value": "head",
+              "label": "head",
+              "image": "res://assets/ui/pictures/koerper/kopf.png"
+            },
+            {
+              "value": "ear",
+              "label": "ear",
+              "image": "res://assets/ui/pictures/koerper/ohr.png"
+            },
+            {
+              "value": "hand",
+              "label": "hand",
+              "image": "res://assets/ui/pictures/koerper/hand.png"
+            }
+          ],
+          "id": "en_k3_s02_t05"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches englische Wort bedeutet „Nase“?",
+          "spoken": "Welches englische Wort bedeutet „Nase“?",
+          "answer": "nose",
+          "choices": [
+            {
+              "value": "head",
+              "label": "head",
+              "image": "res://assets/ui/pictures/koerper/kopf.png"
+            },
+            {
+              "value": "hand",
+              "label": "hand",
+              "image": "res://assets/ui/pictures/koerper/hand.png"
+            },
+            {
+              "value": "nose",
+              "label": "nose",
+              "image": "res://assets/ui/pictures/koerper/nase.png"
+            }
+          ],
+          "id": "en_k3_s02_t06"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches englische Wort bedeutet „Mund“?",
+          "spoken": "Welches englische Wort bedeutet „Mund“?",
+          "answer": "mouth",
+          "choices": [
+            {
+              "value": "mouth",
+              "label": "mouth",
+              "image": "res://assets/ui/pictures/koerper/mund.png"
+            },
+            {
+              "value": "head",
+              "label": "head",
+              "image": "res://assets/ui/pictures/koerper/kopf.png"
+            },
+            {
+              "value": "hand",
+              "label": "hand",
+              "image": "res://assets/ui/pictures/koerper/hand.png"
+            }
+          ],
+          "id": "en_k3_s02_t07"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches englische Wort bedeutet „Arm“?",
+          "spoken": "Welches englische Wort bedeutet „Arm“?",
+          "answer": "arm",
+          "choices": [
+            {
+              "value": "head",
+              "label": "head",
+              "image": "res://assets/ui/pictures/koerper/kopf.png"
+            },
+            {
+              "value": "arm",
+              "label": "arm",
+              "image": "res://assets/ui/pictures/koerper/arm.png"
+            },
+            {
+              "value": "hand",
+              "label": "hand",
+              "image": "res://assets/ui/pictures/koerper/hand.png"
+            }
+          ],
+          "id": "en_k3_s02_t08"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches englische Wort bedeutet „Bein“?",
+          "spoken": "Welches englische Wort bedeutet „Bein“?",
+          "answer": "leg",
+          "choices": [
+            {
+              "value": "head",
+              "label": "head",
+              "image": "res://assets/ui/pictures/koerper/kopf.png"
+            },
+            {
+              "value": "hand",
+              "label": "hand",
+              "image": "res://assets/ui/pictures/koerper/hand.png"
+            },
+            {
+              "value": "leg",
+              "label": "leg",
+              "image": "res://assets/ui/pictures/koerper/bein.png"
+            }
+          ],
+          "id": "en_k3_s02_t09"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches englische Wort bedeutet „Haar“?",
+          "spoken": "Welches englische Wort bedeutet „Haar“?",
+          "answer": "hair",
+          "choices": [
+            {
+              "value": "hair",
+              "label": "hair",
+              "image": "res://assets/ui/pictures/koerper/haare.png"
+            },
+            {
+              "value": "head",
+              "label": "head",
+              "image": "res://assets/ui/pictures/koerper/kopf.png"
+            },
+            {
+              "value": "hand",
+              "label": "hand",
+              "image": "res://assets/ui/pictures/koerper/hand.png"
+            }
+          ],
+          "id": "en_k3_s02_t10"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches englische Wort bedeutet „Finger“?",
+          "spoken": "Welches englische Wort bedeutet „Finger“?",
+          "answer": "finger",
+          "choices": [
+            {
+              "value": "head",
+              "label": "head",
+              "image": "res://assets/ui/pictures/koerper/kopf.png"
+            },
+            "finger",
+            {
+              "value": "hand",
+              "label": "hand",
+              "image": "res://assets/ui/pictures/koerper/hand.png"
+            }
+          ],
+          "id": "en_k3_s02_t11"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches englische Wort bedeutet „Zahn“?",
+          "spoken": "Welches englische Wort bedeutet „Zahn“?",
+          "answer": "tooth",
+          "choices": [
+            {
+              "value": "head",
+              "label": "head",
+              "image": "res://assets/ui/pictures/koerper/kopf.png"
+            },
+            {
+              "value": "hand",
+              "label": "hand",
+              "image": "res://assets/ui/pictures/koerper/hand.png"
+            },
+            "tooth"
+          ],
+          "id": "en_k3_s02_t12"
+        }
+      ]
+    },
+    {
+      "id": "en_k3_s03",
+      "title": "Weather",
+      "type": "choice",
+      "tasks": [
+        {
+          "type": "choice",
+          "prompt": "Welches englische Wort bedeutet „Sonne“?",
+          "spoken": "Welches englische Wort bedeutet „Sonne“?",
+          "answer": "sun",
+          "choices": [
+            {
+              "value": "sun",
+              "label": "sun",
+              "image": "res://assets/ui/pictures/dinge/sonne.png"
+            },
+            {
+              "value": "rain",
+              "label": "rain",
+              "image": "res://assets/ui/pictures/wetter/regen.png"
+            },
+            {
+              "value": "snow",
+              "label": "snow",
+              "image": "res://assets/ui/pictures/wetter/schnee.png"
+            }
+          ],
+          "id": "en_k3_s03_t01"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches englische Wort bedeutet „Regen“?",
+          "spoken": "Welches englische Wort bedeutet „Regen“?",
+          "answer": "rain",
+          "choices": [
+            {
+              "value": "sun",
+              "label": "sun",
+              "image": "res://assets/ui/pictures/dinge/sonne.png"
+            },
+            {
+              "value": "rain",
+              "label": "rain",
+              "image": "res://assets/ui/pictures/wetter/regen.png"
+            },
+            {
+              "value": "snow",
+              "label": "snow",
+              "image": "res://assets/ui/pictures/wetter/schnee.png"
+            }
+          ],
+          "id": "en_k3_s03_t02"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches englische Wort bedeutet „Schnee“?",
+          "spoken": "Welches englische Wort bedeutet „Schnee“?",
+          "answer": "snow",
+          "choices": [
+            {
+              "value": "sun",
+              "label": "sun",
+              "image": "res://assets/ui/pictures/dinge/sonne.png"
+            },
+            {
+              "value": "rain",
+              "label": "rain",
+              "image": "res://assets/ui/pictures/wetter/regen.png"
+            },
+            {
+              "value": "snow",
+              "label": "snow",
+              "image": "res://assets/ui/pictures/wetter/schnee.png"
+            }
+          ],
+          "id": "en_k3_s03_t03"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches englische Wort bedeutet „Wind“?",
+          "spoken": "Welches englische Wort bedeutet „Wind“?",
+          "answer": "wind",
+          "choices": [
+            {
+              "value": "wind",
+              "label": "wind",
+              "image": "res://assets/ui/pictures/wetter/wind.png"
+            },
+            {
+              "value": "sun",
+              "label": "sun",
+              "image": "res://assets/ui/pictures/dinge/sonne.png"
+            },
+            {
+              "value": "rain",
+              "label": "rain",
+              "image": "res://assets/ui/pictures/wetter/regen.png"
+            }
+          ],
+          "id": "en_k3_s03_t04"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches englische Wort bedeutet „Wolke“?",
+          "spoken": "Welches englische Wort bedeutet „Wolke“?",
+          "answer": "cloud",
+          "choices": [
+            {
+              "value": "sun",
+              "label": "sun",
+              "image": "res://assets/ui/pictures/dinge/sonne.png"
+            },
+            {
+              "value": "cloud",
+              "label": "cloud",
+              "image": "res://assets/ui/pictures/wetter/wolke.png"
+            },
+            {
+              "value": "rain",
+              "label": "rain",
+              "image": "res://assets/ui/pictures/wetter/regen.png"
+            }
+          ],
+          "id": "en_k3_s03_t05"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches englische Wort bedeutet „Sturm“?",
+          "spoken": "Welches englische Wort bedeutet „Sturm“?",
+          "answer": "storm",
+          "choices": [
+            {
+              "value": "sun",
+              "label": "sun",
+              "image": "res://assets/ui/pictures/dinge/sonne.png"
+            },
+            {
+              "value": "rain",
+              "label": "rain",
+              "image": "res://assets/ui/pictures/wetter/regen.png"
+            },
+            "storm"
+          ],
+          "id": "en_k3_s03_t06"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches englische Wort bedeutet „Nebel“?",
+          "spoken": "Welches englische Wort bedeutet „Nebel“?",
+          "answer": "fog",
+          "choices": [
+            "fog",
+            {
+              "value": "sun",
+              "label": "sun",
+              "image": "res://assets/ui/pictures/dinge/sonne.png"
+            },
+            {
+              "value": "rain",
+              "label": "rain",
+              "image": "res://assets/ui/pictures/wetter/regen.png"
+            }
+          ],
+          "id": "en_k3_s03_t07"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches englische Wort bedeutet „heiß“?",
+          "spoken": "Welches englische Wort bedeutet „heiß“?",
+          "answer": "hot",
+          "choices": [
+            {
+              "value": "sun",
+              "label": "sun",
+              "image": "res://assets/ui/pictures/dinge/sonne.png"
+            },
+            "hot",
+            {
+              "value": "rain",
+              "label": "rain",
+              "image": "res://assets/ui/pictures/wetter/regen.png"
+            }
+          ],
+          "id": "en_k3_s03_t08"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches englische Wort bedeutet „kalt“?",
+          "spoken": "Welches englische Wort bedeutet „kalt“?",
+          "answer": "cold",
+          "choices": [
+            {
+              "value": "sun",
+              "label": "sun",
+              "image": "res://assets/ui/pictures/dinge/sonne.png"
+            },
+            {
+              "value": "rain",
+              "label": "rain",
+              "image": "res://assets/ui/pictures/wetter/regen.png"
+            },
+            "cold"
+          ],
+          "id": "en_k3_s03_t09"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches englische Wort bedeutet „warm“?",
+          "spoken": "Welches englische Wort bedeutet „warm“?",
+          "answer": "warm",
+          "choices": [
+            "warm",
+            {
+              "value": "sun",
+              "label": "sun",
+              "image": "res://assets/ui/pictures/dinge/sonne.png"
+            },
+            {
+              "value": "rain",
+              "label": "rain",
+              "image": "res://assets/ui/pictures/wetter/regen.png"
+            }
+          ],
+          "id": "en_k3_s03_t10"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches englische Wort bedeutet „sonnig“?",
+          "spoken": "Welches englische Wort bedeutet „sonnig“?",
+          "answer": "sunny",
+          "choices": [
+            {
+              "value": "sun",
+              "label": "sun",
+              "image": "res://assets/ui/pictures/dinge/sonne.png"
+            },
+            "sunny",
+            {
+              "value": "rain",
+              "label": "rain",
+              "image": "res://assets/ui/pictures/wetter/regen.png"
+            }
+          ],
+          "id": "en_k3_s03_t11"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches englische Wort bedeutet „regnerisch“?",
+          "spoken": "Welches englische Wort bedeutet „regnerisch“?",
+          "answer": "rainy",
+          "choices": [
+            {
+              "value": "sun",
+              "label": "sun",
+              "image": "res://assets/ui/pictures/dinge/sonne.png"
+            },
+            {
+              "value": "rain",
+              "label": "rain",
+              "image": "res://assets/ui/pictures/wetter/regen.png"
+            },
+            "rainy"
+          ],
+          "id": "en_k3_s03_t12"
+        }
+      ]
+    },
+    {
+      "id": "en_k3_s04",
+      "title": "Days of the week",
+      "type": "mixed",
+      "tasks": [
+        {
+          "type": "choice",
+          "prompt": "Which day comes after Monday?",
+          "spoken": "Which day comes after Monday?",
+          "answer": "Tuesday",
+          "choices": [
+            "Tuesday",
+            "Monday",
+            "Wednesday"
+          ],
+          "id": "en_k3_s04_t01"
+        },
+        {
+          "type": "choice",
+          "prompt": "Which day comes after Tuesday?",
+          "spoken": "Which day comes after Tuesday?",
+          "answer": "Wednesday",
+          "choices": [
+            "Monday",
+            "Wednesday",
+            "Tuesday"
+          ],
+          "id": "en_k3_s04_t02"
+        },
+        {
+          "type": "choice",
+          "prompt": "Which day comes after Wednesday?",
+          "spoken": "Which day comes after Wednesday?",
+          "answer": "Thursday",
+          "choices": [
+            "Monday",
+            "Tuesday",
+            "Thursday"
+          ],
+          "id": "en_k3_s04_t03"
+        },
+        {
+          "type": "choice",
+          "prompt": "Which day comes after Thursday?",
+          "spoken": "Which day comes after Thursday?",
+          "answer": "Friday",
+          "choices": [
+            "Friday",
+            "Monday",
+            "Tuesday"
+          ],
+          "id": "en_k3_s04_t04"
+        },
+        {
+          "type": "choice",
+          "prompt": "Which day comes after Friday?",
+          "spoken": "Which day comes after Friday?",
+          "answer": "Saturday",
+          "choices": [
+            "Monday",
+            "Saturday",
+            "Tuesday"
+          ],
+          "id": "en_k3_s04_t05"
+        },
+        {
+          "type": "choice",
+          "prompt": "Which day comes after Saturday?",
+          "spoken": "Which day comes after Saturday?",
+          "answer": "Sunday",
+          "choices": [
+            "Monday",
+            "Tuesday",
+            "Sunday"
+          ],
+          "id": "en_k3_s04_t06"
+        },
+        {
+          "type": "choice",
+          "prompt": "Which day comes after Sunday?",
+          "spoken": "Which day comes after Sunday?",
+          "answer": "Monday",
+          "choices": [
+            "Monday",
+            "Tuesday",
+            "Wednesday"
+          ],
+          "id": "en_k3_s04_t07"
+        },
+        {
+          "type": "order",
+          "prompt": "Ordne die Wochentage.",
+          "spoken": "Ordne die Wochentage.",
+          "tiles": [
+            "Monday",
+            "Tuesday",
+            "Wednesday"
+          ],
+          "joiner": " ",
+          "answer": "Monday Tuesday Wednesday",
+          "id": "en_k3_s04_t08"
+        },
+        {
+          "type": "order",
+          "prompt": "Ordne die Wochentage.",
+          "spoken": "Ordne die Wochentage.",
+          "tiles": [
+            "Tuesday",
+            "Wednesday",
+            "Thursday"
+          ],
+          "joiner": " ",
+          "answer": "Tuesday Wednesday Thursday",
+          "id": "en_k3_s04_t09"
+        },
+        {
+          "type": "order",
+          "prompt": "Ordne die Wochentage.",
+          "spoken": "Ordne die Wochentage.",
+          "tiles": [
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "joiner": " ",
+          "answer": "Wednesday Thursday Friday",
+          "id": "en_k3_s04_t10"
+        },
+        {
+          "type": "order",
+          "prompt": "Ordne die Wochentage.",
+          "spoken": "Ordne die Wochentage.",
+          "tiles": [
+            "Thursday",
+            "Friday",
+            "Saturday"
+          ],
+          "joiner": " ",
+          "answer": "Thursday Friday Saturday",
+          "id": "en_k3_s04_t11"
+        },
+        {
+          "type": "order",
+          "prompt": "Ordne die Wochentage.",
+          "spoken": "Ordne die Wochentage.",
+          "tiles": [
+            "Friday",
+            "Saturday",
+            "Sunday"
+          ],
+          "joiner": " ",
+          "answer": "Friday Saturday Sunday",
+          "id": "en_k3_s04_t12"
+        }
+      ]
+    },
+    {
+      "id": "en_k3_s05",
+      "title": "Months & seasons",
+      "type": "choice",
+      "tasks": [
+        {
+          "type": "choice",
+          "prompt": "Which month comes after January?",
+          "spoken": "Which month comes after January?",
+          "answer": "February",
+          "choices": [
+            "February",
+            "January",
+            "March"
+          ],
+          "id": "en_k3_s05_t01"
+        },
+        {
+          "type": "choice",
+          "prompt": "Which month comes after February?",
+          "spoken": "Which month comes after February?",
+          "answer": "March",
+          "choices": [
+            "January",
+            "March",
+            "February"
+          ],
+          "id": "en_k3_s05_t02"
+        },
+        {
+          "type": "choice",
+          "prompt": "Which month comes after March?",
+          "spoken": "Which month comes after March?",
+          "answer": "April",
+          "choices": [
+            "January",
+            "February",
+            "April"
+          ],
+          "id": "en_k3_s05_t03"
+        },
+        {
+          "type": "choice",
+          "prompt": "Which month comes after April?",
+          "spoken": "Which month comes after April?",
+          "answer": "May",
+          "choices": [
+            "May",
+            "January",
+            "February"
+          ],
+          "id": "en_k3_s05_t04"
+        },
+        {
+          "type": "choice",
+          "prompt": "Which month comes after May?",
+          "spoken": "Which month comes after May?",
+          "answer": "June",
+          "choices": [
+            "January",
+            "June",
+            "February"
+          ],
+          "id": "en_k3_s05_t05"
+        },
+        {
+          "type": "choice",
+          "prompt": "Which month comes after June?",
+          "spoken": "Which month comes after June?",
+          "answer": "July",
+          "choices": [
+            "January",
+            "February",
+            "July"
+          ],
+          "id": "en_k3_s05_t06"
+        },
+        {
+          "type": "choice",
+          "prompt": "Which season comes after spring?",
+          "spoken": "Which season comes after spring?",
+          "answer": "summer",
+          "choices": [
+            "summer",
+            "autumn",
+            "winter"
+          ],
+          "id": "en_k3_s05_t07"
+        },
+        {
+          "type": "choice",
+          "prompt": "Which season comes after summer?",
+          "spoken": "Which season comes after summer?",
+          "answer": "autumn",
+          "choices": [
+            "autumn",
+            "winter",
+            "spring"
+          ],
+          "id": "en_k3_s05_t08"
+        },
+        {
+          "type": "choice",
+          "prompt": "Which season comes after autumn?",
+          "spoken": "Which season comes after autumn?",
+          "answer": "winter",
+          "choices": [
+            "winter",
+            "spring",
+            "summer"
+          ],
+          "id": "en_k3_s05_t09"
+        },
+        {
+          "type": "choice",
+          "prompt": "Which season comes after winter?",
+          "spoken": "Which season comes after winter?",
+          "answer": "spring",
+          "choices": [
+            "spring",
+            "summer",
+            "autumn"
+          ],
+          "id": "en_k3_s05_t10"
+        },
+        {
+          "type": "choice",
+          "prompt": "Which month has 28 days in a normal year?",
+          "spoken": "Which month has 28 days in a normal year?",
+          "answer": "February",
+          "choices": [
+            "March",
+            "February",
+            "April"
+          ],
+          "id": "en_k3_s05_t11"
+        },
+        {
+          "type": "choice",
+          "prompt": "Which month starts with O?",
+          "spoken": "Which month starts with O?",
+          "answer": "October",
+          "choices": [
+            "November",
+            "December",
+            "October"
+          ],
+          "id": "en_k3_s05_t12"
+        }
+      ]
+    },
+    {
+      "id": "en_k3_s06",
+      "title": "My house",
+      "type": "choice",
+      "tasks": [
+        {
+          "type": "choice",
+          "prompt": "Welches englische Wort bedeutet „Küche“?",
+          "spoken": "Welches englische Wort bedeutet „Küche“?",
+          "answer": "kitchen",
+          "choices": [
+            "kitchen",
+            "bathroom",
+            "bedroom"
+          ],
+          "id": "en_k3_s06_t01"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches englische Wort bedeutet „Badezimmer“?",
+          "spoken": "Welches englische Wort bedeutet „Badezimmer“?",
+          "answer": "bathroom",
+          "choices": [
+            "kitchen",
+            "bathroom",
+            "bedroom"
+          ],
+          "id": "en_k3_s06_t02"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches englische Wort bedeutet „Schlafzimmer“?",
+          "spoken": "Welches englische Wort bedeutet „Schlafzimmer“?",
+          "answer": "bedroom",
+          "choices": [
+            "kitchen",
+            "bathroom",
+            "bedroom"
+          ],
+          "id": "en_k3_s06_t03"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches englische Wort bedeutet „Wohnzimmer“?",
+          "spoken": "Welches englische Wort bedeutet „Wohnzimmer“?",
+          "answer": "living room",
+          "choices": [
+            "living room",
+            "kitchen",
+            "bathroom"
+          ],
+          "id": "en_k3_s06_t04"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches englische Wort bedeutet „Garten“?",
+          "spoken": "Welches englische Wort bedeutet „Garten“?",
+          "answer": "garden",
+          "choices": [
+            "kitchen",
+            "garden",
+            "bathroom"
+          ],
+          "id": "en_k3_s06_t05"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches englische Wort bedeutet „Bett“?",
+          "spoken": "Welches englische Wort bedeutet „Bett“?",
+          "answer": "bed",
+          "choices": [
+            "kitchen",
+            "bathroom",
+            {
+              "value": "bed",
+              "label": "bed",
+              "image": "res://assets/ui/pictures/dinge/bett.png"
+            }
+          ],
+          "id": "en_k3_s06_t06"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches englische Wort bedeutet „Tisch“?",
+          "spoken": "Welches englische Wort bedeutet „Tisch“?",
+          "answer": "table",
+          "choices": [
+            {
+              "value": "table",
+              "label": "table",
+              "image": "res://assets/ui/pictures/dinge/tisch.png"
+            },
+            "kitchen",
+            "bathroom"
+          ],
+          "id": "en_k3_s06_t07"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches englische Wort bedeutet „Stuhl“?",
+          "spoken": "Welches englische Wort bedeutet „Stuhl“?",
+          "answer": "chair",
+          "choices": [
+            "kitchen",
+            {
+              "value": "chair",
+              "label": "chair",
+              "image": "res://assets/ui/pictures/dinge/stuhl.png"
+            },
+            "bathroom"
+          ],
+          "id": "en_k3_s06_t08"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches englische Wort bedeutet „Fenster“?",
+          "spoken": "Welches englische Wort bedeutet „Fenster“?",
+          "answer": "window",
+          "choices": [
+            "kitchen",
+            "bathroom",
+            "window"
+          ],
+          "id": "en_k3_s06_t09"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches englische Wort bedeutet „Tür“?",
+          "spoken": "Welches englische Wort bedeutet „Tür“?",
+          "answer": "door",
+          "choices": [
+            "door",
+            "kitchen",
+            "bathroom"
+          ],
+          "id": "en_k3_s06_t10"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches englische Wort bedeutet „Haus“?",
+          "spoken": "Welches englische Wort bedeutet „Haus“?",
+          "answer": "house",
+          "choices": [
+            "kitchen",
+            {
+              "value": "house",
+              "label": "house",
+              "image": "res://assets/ui/pictures/dinge/haus.png"
+            },
+            "bathroom"
+          ],
+          "id": "en_k3_s06_t11"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches englische Wort bedeutet „Sofa“?",
+          "spoken": "Welches englische Wort bedeutet „Sofa“?",
+          "answer": "sofa",
+          "choices": [
+            "kitchen",
+            "bathroom",
+            {
+              "value": "sofa",
+              "label": "sofa",
+              "image": "res://assets/ui/pictures/dinge/sofa.png"
+            }
+          ],
+          "id": "en_k3_s06_t12"
+        }
+      ]
+    },
+    {
+      "id": "en_k3_s07",
+      "title": "Spelling",
+      "type": "dictation",
+      "tasks": [
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "cat",
+          "spoken_language": "en",
+          "answer": "cat",
+          "id": "en_k3_s07_t01",
+          "context": "The cat is sleeping on the sofa."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "dog",
+          "spoken_language": "en",
+          "answer": "dog",
+          "id": "en_k3_s07_t02",
+          "context": "The dog runs in the garden."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "red",
+          "spoken_language": "en",
+          "answer": "red",
+          "id": "en_k3_s07_t03",
+          "context": "The apple is red."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "sun",
+          "spoken_language": "en",
+          "answer": "sun",
+          "id": "en_k3_s07_t04",
+          "context": "The sun is shining today."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "ten",
+          "spoken_language": "en",
+          "answer": "ten",
+          "id": "en_k3_s07_t05",
+          "context": "I have ten fingers."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "pen",
+          "spoken_language": "en",
+          "answer": "pen",
+          "id": "en_k3_s07_t06",
+          "context": "This is my blue pen."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "bag",
+          "spoken_language": "en",
+          "answer": "bag",
+          "id": "en_k3_s07_t07",
+          "context": "My bag is on the chair."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "fish",
+          "spoken_language": "en",
+          "answer": "fish",
+          "id": "en_k3_s07_t08",
+          "context": "The fish swims in the water."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "milk",
+          "spoken_language": "en",
+          "answer": "milk",
+          "id": "en_k3_s07_t09",
+          "context": "I drink milk for breakfast."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "book",
+          "spoken_language": "en",
+          "answer": "book",
+          "id": "en_k3_s07_t10",
+          "context": "I read a book."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "hat",
+          "spoken_language": "en",
+          "answer": "hat",
+          "id": "en_k3_s07_t11",
+          "context": "My hat is on my head."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "ball",
+          "spoken_language": "en",
+          "answer": "ball",
+          "id": "en_k3_s07_t12",
+          "context": "We play with a ball."
+        }
+      ]
+    },
+    {
+      "id": "en_k3_s08",
+      "title": "Story Time",
+      "type": "mixed",
+      "tasks": [
+        {
+          "type": "story",
+          "prompt": "Bringe die Geschichte in die richtige Reihenfolge.",
+          "language": "en",
+          "prompt_language": "de",
+          "choice_language": "en",
+          "cards": [
+            {
+              "value": "Mia has a ball.",
+              "label": "Mia has a ball."
+            },
+            {
+              "value": "The ball rolls away.",
+              "label": "The ball rolls away."
+            },
+            {
+              "value": "Mia finds the ball.",
+              "label": "Mia finds the ball."
+            }
+          ],
+          "questions": [
+            {
+              "prompt": "What rolls away?",
+              "choices": [
+                "The ball.",
+                "The cat."
+              ],
+              "answer": "The ball."
+            }
+          ],
+          "answer": "Mia has a ball.>The ball rolls away.>Mia finds the ball.|The ball.",
+          "id": "en_k3_s08_t01"
+        },
+        {
+          "type": "story",
+          "prompt": "Bringe die Geschichte in die richtige Reihenfolge.",
+          "language": "en",
+          "prompt_language": "de",
+          "choice_language": "en",
+          "cards": [
+            {
+              "value": "Tom is hungry.",
+              "label": "Tom is hungry."
+            },
+            {
+              "value": "He makes a sandwich.",
+              "label": "He makes a sandwich."
+            },
+            {
+              "value": "He eats it.",
+              "label": "He eats it."
+            }
+          ],
+          "questions": [
+            {
+              "prompt": "What does Tom make?",
+              "choices": [
+                "A sandwich.",
+                "A cake."
+              ],
+              "answer": "A sandwich."
+            }
+          ],
+          "answer": "Tom is hungry.>He makes a sandwich.>He eats it.|A sandwich.",
+          "id": "en_k3_s08_t02"
+        },
+        {
+          "type": "story",
+          "prompt": "Bringe die Geschichte in die richtige Reihenfolge.",
+          "language": "en",
+          "prompt_language": "de",
+          "choice_language": "en",
+          "cards": [
+            {
+              "value": "It is raining.",
+              "label": "It is raining."
+            },
+            {
+              "value": "Lea takes an umbrella.",
+              "label": "Lea takes an umbrella."
+            },
+            {
+              "value": "She walks to school.",
+              "label": "She walks to school."
+            }
+          ],
+          "questions": [
+            {
+              "prompt": "What does Lea take?",
+              "choices": [
+                "An umbrella.",
+                "A ball."
+              ],
+              "answer": "An umbrella."
+            }
+          ],
+          "answer": "It is raining.>Lea takes an umbrella.>She walks to school.|An umbrella.",
+          "id": "en_k3_s08_t03"
+        },
+        {
+          "type": "story",
+          "prompt": "Bringe die Geschichte in die richtige Reihenfolge.",
+          "language": "en",
+          "prompt_language": "de",
+          "choice_language": "en",
+          "cards": [
+            {
+              "value": "The cat sees a mouse.",
+              "label": "The cat sees a mouse."
+            },
+            {
+              "value": "The cat runs.",
+              "label": "The cat runs."
+            },
+            {
+              "value": "The mouse hides.",
+              "label": "The mouse hides."
+            }
+          ],
+          "questions": [
+            {
+              "prompt": "What does the cat see?",
+              "choices": [
+                "A mouse.",
+                "A dog."
+              ],
+              "answer": "A mouse."
+            }
+          ],
+          "answer": "The cat sees a mouse.>The cat runs.>The mouse hides.|A mouse.",
+          "id": "en_k3_s08_t04"
+        },
+        {
+          "type": "story",
+          "prompt": "Bringe die Geschichte in die richtige Reihenfolge.",
+          "language": "en",
+          "prompt_language": "de",
+          "choice_language": "en",
+          "cards": [
+            {
+              "value": "Ben has a kite.",
+              "label": "Ben has a kite."
+            },
+            {
+              "value": "The wind blows.",
+              "label": "The wind blows."
+            },
+            {
+              "value": "The kite flies high.",
+              "label": "The kite flies high."
+            }
+          ],
+          "questions": [
+            {
+              "prompt": "What flies high?",
+              "choices": [
+                "The kite.",
+                "The cat."
+              ],
+              "answer": "The kite."
+            }
+          ],
+          "answer": "Ben has a kite.>The wind blows.>The kite flies high.|The kite.",
+          "id": "en_k3_s08_t05"
+        },
+        {
+          "type": "story",
+          "prompt": "Bringe die Geschichte in die richtige Reihenfolge.",
+          "language": "en",
+          "prompt_language": "de",
+          "choice_language": "en",
+          "cards": [
+            {
+              "value": "Sofia visits the zoo.",
+              "label": "Sofia visits the zoo."
+            },
+            {
+              "value": "She sees a penguin.",
+              "label": "She sees a penguin."
+            },
+            {
+              "value": "The penguin swims.",
+              "label": "The penguin swims."
+            }
+          ],
+          "questions": [
+            {
+              "prompt": "What does the penguin do?",
+              "choices": [
+                "It swims.",
+                "It flies."
+              ],
+              "answer": "It swims."
+            }
+          ],
+          "answer": "Sofia visits the zoo.>She sees a penguin.>The penguin swims.|It swims.",
+          "id": "en_k3_s08_t06"
+        },
+        {
+          "type": "choice",
+          "prompt": "When does Mia get up?",
+          "spoken": "When does Mia get up?",
+          "language": "en",
+          "choice_language": "en",
+          "answer": "At seven.",
+          "choices": [
+            "At seven.",
+            "At eight.",
+            "At nine."
+          ],
+          "passage": "Mia gets up at seven. She eats breakfast and goes to school.",
+          "id": "en_k3_s08_t07",
+          "prompt_language": "en"
+        },
+        {
+          "type": "choice",
+          "prompt": "What is the dog's name?",
+          "spoken": "What is the dog's name?",
+          "language": "en",
+          "choice_language": "en",
+          "answer": "Max.",
+          "choices": [
+            "Ben.",
+            "Max.",
+            "Mia."
+          ],
+          "passage": "Ben has a dog called Max. Max likes to play in the garden.",
+          "id": "en_k3_s08_t08",
+          "prompt_language": "en"
+        },
+        {
+          "type": "choice",
+          "prompt": "What is the weather like?",
+          "spoken": "What is the weather like?",
+          "language": "en",
+          "choice_language": "en",
+          "answer": "Cold and snowy.",
+          "choices": [
+            "Hot and sunny.",
+            "Warm and rainy.",
+            "Cold and snowy."
+          ],
+          "passage": "It is cold and snowy. Lea puts on a coat and boots.",
+          "id": "en_k3_s08_t09",
+          "prompt_language": "en"
+        },
+        {
+          "type": "choice",
+          "prompt": "What does Tom make?",
+          "spoken": "What does Tom make?",
+          "language": "en",
+          "choice_language": "en",
+          "answer": "A sandwich.",
+          "choices": [
+            "A sandwich.",
+            "A cake.",
+            "A salad."
+          ],
+          "passage": "Tom makes a sandwich. He takes bread, cheese and a tomato.",
+          "id": "en_k3_s08_t10",
+          "prompt_language": "en"
+        },
+        {
+          "type": "choice",
+          "prompt": "What are the children doing?",
+          "spoken": "What are the children doing?",
+          "language": "en",
+          "choice_language": "en",
+          "answer": "Reading books.",
+          "choices": [
+            "Playing football.",
+            "Reading books.",
+            "Sleeping."
+          ],
+          "passage": "The children are reading books. Their teacher writes on the board.",
+          "id": "en_k3_s08_t11",
+          "prompt_language": "en"
+        },
+        {
+          "type": "choice",
+          "prompt": "Which animal is Sofia's favourite?",
+          "spoken": "Which animal is Sofia's favourite?",
+          "language": "en",
+          "choice_language": "en",
+          "answer": "The penguin.",
+          "choices": [
+            "The lion.",
+            "The monkey.",
+            "The penguin."
+          ],
+          "passage": "Sofia visits the zoo. Her favourite animal is the penguin.",
+          "id": "en_k3_s08_t12",
+          "prompt_language": "en"
+        }
+      ]
+    },
+    {
+      "id": "en_k3_s09",
+      "title": "A or An? Plurals",
+      "type": "mixed",
+      "tasks": [
+        {
+          "type": "sort_bins",
+          "prompt": "Sortiere: a oder an?",
+          "language": "en",
+          "choice_language": "en",
+          "bins": [
+            {
+              "id": "a",
+              "label": "a"
+            },
+            {
+              "id": "an",
+              "label": "an"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "cat",
+              "label": "cat",
+              "bin": "a"
+            },
+            {
+              "value": "apple",
+              "label": "apple",
+              "bin": "an"
+            },
+            {
+              "value": "dog",
+              "label": "dog",
+              "bin": "a"
+            },
+            {
+              "value": "egg",
+              "label": "egg",
+              "bin": "an"
+            },
+            {
+              "value": "book",
+              "label": "book",
+              "bin": "a"
+            },
+            {
+              "value": "orange",
+              "label": "orange",
+              "bin": "an"
+            }
+          ],
+          "answer": "a:cat,dog,book|an:apple,egg,orange",
+          "id": "en_k3_s09_t01"
+        },
+        {
+          "type": "sort_bins",
+          "prompt": "Sortiere: a oder an?",
+          "language": "en",
+          "choice_language": "en",
+          "bins": [
+            {
+              "id": "a",
+              "label": "a"
+            },
+            {
+              "id": "an",
+              "label": "an"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "pig",
+              "label": "pig",
+              "bin": "a"
+            },
+            {
+              "value": "arm",
+              "label": "arm",
+              "bin": "an"
+            },
+            {
+              "value": "sun",
+              "label": "sun",
+              "bin": "a"
+            },
+            {
+              "value": "eye",
+              "label": "eye",
+              "bin": "an"
+            },
+            {
+              "value": "table",
+              "label": "table",
+              "bin": "a"
+            },
+            {
+              "value": "umbrella",
+              "label": "umbrella",
+              "bin": "an"
+            }
+          ],
+          "answer": "a:pig,sun,table|an:arm,eye,umbrella",
+          "id": "en_k3_s09_t02"
+        },
+        {
+          "type": "sort_bins",
+          "prompt": "Sortiere: a oder an?",
+          "language": "en",
+          "choice_language": "en",
+          "bins": [
+            {
+              "id": "a",
+              "label": "a"
+            },
+            {
+              "id": "an",
+              "label": "an"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "house",
+              "label": "house",
+              "bin": "a"
+            },
+            {
+              "value": "ice cream",
+              "label": "ice cream",
+              "bin": "an"
+            },
+            {
+              "value": "ball",
+              "label": "ball",
+              "bin": "a"
+            },
+            {
+              "value": "orange",
+              "label": "orange",
+              "bin": "an"
+            },
+            {
+              "value": "tree",
+              "label": "tree",
+              "bin": "a"
+            },
+            {
+              "value": "egg",
+              "label": "egg",
+              "bin": "an"
+            }
+          ],
+          "answer": "a:house,ball,tree|an:ice cream,orange,egg",
+          "id": "en_k3_s09_t03"
+        },
+        {
+          "type": "sort_bins",
+          "prompt": "Sortiere: one oder many?",
+          "language": "en",
+          "choice_language": "en",
+          "bins": [
+            {
+              "id": "one",
+              "label": "one"
+            },
+            {
+              "id": "many",
+              "label": "many"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "cat",
+              "label": "cat",
+              "bin": "one"
+            },
+            {
+              "value": "cats",
+              "label": "cats",
+              "bin": "many"
+            },
+            {
+              "value": "dog",
+              "label": "dog",
+              "bin": "one"
+            },
+            {
+              "value": "dogs",
+              "label": "dogs",
+              "bin": "many"
+            },
+            {
+              "value": "book",
+              "label": "book",
+              "bin": "one"
+            },
+            {
+              "value": "books",
+              "label": "books",
+              "bin": "many"
+            }
+          ],
+          "answer": "one:cat,dog,book|many:cats,dogs,books",
+          "id": "en_k3_s09_t04"
+        },
+        {
+          "type": "sort_bins",
+          "prompt": "Sortiere: one oder many?",
+          "language": "en",
+          "choice_language": "en",
+          "bins": [
+            {
+              "id": "one",
+              "label": "one"
+            },
+            {
+              "id": "many",
+              "label": "many"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "apple",
+              "label": "apple",
+              "bin": "one"
+            },
+            {
+              "value": "apples",
+              "label": "apples",
+              "bin": "many"
+            },
+            {
+              "value": "egg",
+              "label": "egg",
+              "bin": "one"
+            },
+            {
+              "value": "eggs",
+              "label": "eggs",
+              "bin": "many"
+            },
+            {
+              "value": "car",
+              "label": "car",
+              "bin": "one"
+            },
+            {
+              "value": "cars",
+              "label": "cars",
+              "bin": "many"
+            }
+          ],
+          "answer": "one:apple,egg,car|many:apples,eggs,cars",
+          "id": "en_k3_s09_t05"
+        },
+        {
+          "type": "sort_bins",
+          "prompt": "Sortiere: one oder many?",
+          "language": "en",
+          "choice_language": "en",
+          "bins": [
+            {
+              "id": "one",
+              "label": "one"
+            },
+            {
+              "id": "many",
+              "label": "many"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "fish",
+              "label": "fish",
+              "bin": "one"
+            },
+            {
+              "value": "fish",
+              "label": "fish",
+              "bin": "many"
+            },
+            {
+              "value": "pig",
+              "label": "pig",
+              "bin": "one"
+            },
+            {
+              "value": "pigs",
+              "label": "pigs",
+              "bin": "many"
+            },
+            {
+              "value": "ball",
+              "label": "ball",
+              "bin": "one"
+            },
+            {
+              "value": "balls",
+              "label": "balls",
+              "bin": "many"
+            }
+          ],
+          "answer": "one:fish,pig,ball|many:fish,pigs,balls",
+          "id": "en_k3_s09_t06"
+        },
+        {
+          "type": "spot_error",
+          "prompt": "Finde den Fehler: I have a apple .",
+          "language": "en",
+          "choice_language": "en",
+          "tokens": [
+            "I",
+            "have",
+            "a",
+            "apple",
+            "."
+          ],
+          "wrong_index": 2,
+          "fix_choices": [
+            "a",
+            "an"
+          ],
+          "answer": "2:an",
+          "id": "en_k3_s09_t07",
+          "spoken": "Finde den Fehler: I have a apple ."
+        },
+        {
+          "type": "spot_error",
+          "prompt": "Finde den Fehler: She has two cat .",
+          "language": "en",
+          "choice_language": "en",
+          "tokens": [
+            "She",
+            "has",
+            "two",
+            "cat",
+            "."
+          ],
+          "wrong_index": 3,
+          "fix_choices": [
+            "cat",
+            "cats"
+          ],
+          "answer": "3:cats",
+          "id": "en_k3_s09_t08",
+          "spoken": "Finde den Fehler: She has two cat ."
+        },
+        {
+          "type": "spot_error",
+          "prompt": "Finde den Fehler: This is a egg .",
+          "language": "en",
+          "choice_language": "en",
+          "tokens": [
+            "This",
+            "is",
+            "a",
+            "egg",
+            "."
+          ],
+          "wrong_index": 2,
+          "fix_choices": [
+            "a",
+            "an"
+          ],
+          "answer": "2:an",
+          "id": "en_k3_s09_t09",
+          "spoken": "Finde den Fehler: This is a egg ."
+        },
+        {
+          "type": "spot_error",
+          "prompt": "Finde den Fehler: I see three dog .",
+          "language": "en",
+          "choice_language": "en",
+          "tokens": [
+            "I",
+            "see",
+            "three",
+            "dog",
+            "."
+          ],
+          "wrong_index": 3,
+          "fix_choices": [
+            "dog",
+            "dogs"
+          ],
+          "answer": "3:dogs",
+          "id": "en_k3_s09_t10",
+          "spoken": "Finde den Fehler: I see three dog ."
+        },
+        {
+          "type": "spot_error",
+          "prompt": "Finde den Fehler: He are happy .",
+          "language": "en",
+          "choice_language": "en",
+          "tokens": [
+            "He",
+            "are",
+            "happy",
+            "."
+          ],
+          "wrong_index": 1,
+          "fix_choices": [
+            "is",
+            "are"
+          ],
+          "answer": "1:is",
+          "id": "en_k3_s09_t11",
+          "spoken": "Finde den Fehler: He are happy ."
+        },
+        {
+          "type": "spot_error",
+          "prompt": "Finde den Fehler: They is here .",
+          "language": "en",
+          "choice_language": "en",
+          "tokens": [
+            "They",
+            "is",
+            "here",
+            "."
+          ],
+          "wrong_index": 1,
+          "fix_choices": [
+            "is",
+            "are"
+          ],
+          "answer": "1:are",
+          "id": "en_k3_s09_t12",
+          "spoken": "Finde den Fehler: They is here ."
+        }
+      ]
+    }
+  ]
+}

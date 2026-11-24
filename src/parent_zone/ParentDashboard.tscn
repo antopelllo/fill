@@ -1,0 +1,580 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://src/parent_zone/ParentDashboard.gd" id="1_dashboard"]
+[ext_resource type="Texture2D" path="res://assets/mascot/fill_wave.png" id="2_fill"]
+[ext_resource type="PackedScene" path="res://src/parent_zone/AnalyticsView.tscn" id="3_analytics"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_stat"]
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+bg_color = Color(0.956863, 0.972549, 0.976471, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_speech"]
+content_margin_left = 16.0
+content_margin_top = 10.0
+content_margin_right = 16.0
+content_margin_bottom = 10.0
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_color = Color(0.0392157, 0.14902, 0.180392, 0.12)
+shadow_size = 8
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_sound"]
+content_margin_left = 16.0
+content_margin_top = 10.0
+content_margin_right = 16.0
+content_margin_bottom = 10.0
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_color = Color(0.0392157, 0.14902, 0.180392, 0.12)
+shadow_size = 6
+shadow_offset = Vector2(0, 3)
+
+[node name="ParentDashboard" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_dashboard")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.956863, 0.964706, 0.972549, 1)
+
+[node name="RootMargin" type="MarginContainer" parent="."]
+metadata/responsive_margins = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 36
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 36
+theme_override_constants/margin_bottom = 14
+
+[node name="VBox" type="VBoxContainer" parent="RootMargin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Header" type="HBoxContainer" parent="RootMargin/VBox"]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="BackButton" type="Button" parent="RootMargin/VBox/Header"]
+custom_minimum_size = Vector2(54, 54)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 2
+mouse_default_cursor_shape = 2
+text = "←"
+
+[node name="FillIcon" type="TextureRect" parent="RootMargin/VBox/Header"]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("2_fill")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleBox" type="VBoxContainer" parent="RootMargin/VBox/Header"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 0
+
+[node name="TitleLabel" type="Label" parent="RootMargin/VBox/Header/TitleBox"]
+layout_mode = 2
+text = "Elternbereich"
+
+[node name="SubtitleLabel" type="Label" parent="RootMargin/VBox/Header/TitleBox"]
+layout_mode = 2
+text = "Fortschritt & Einstellungen"
+
+[node name="Spacer" type="Control" parent="RootMargin/VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PinChip" type="PanelContainer" parent="RootMargin/VBox/Header"]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="PinLabel" type="Label" parent="RootMargin/VBox/Header/PinChip"]
+layout_mode = 2
+mouse_filter = 2
+text = "Geschützt"
+horizontal_alignment = 1
+
+[node name="Main" type="HBoxContainer" parent="RootMargin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="Left" type="VBoxContainer" parent="RootMargin/VBox/Main"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 14
+
+[node name="StatsRow" type="HBoxContainer" parent="RootMargin/VBox/Main/Left"]
+custom_minimum_size = Vector2(0, 82)
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="CoinCard" type="PanelContainer" parent="RootMargin/VBox/Main/Left/StatsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_stat")
+
+[node name="VBox" type="VBoxContainer" parent="RootMargin/VBox/Main/Left/StatsRow/CoinCard"]
+layout_mode = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Label" type="Label" parent="RootMargin/VBox/Main/Left/StatsRow/CoinCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.32549, 0.396078, 0.431373, 1)
+theme_override_font_sizes/font_size = 14
+text = "Münzen"
+
+[node name="Value" type="Label" parent="RootMargin/VBox/Main/Left/StatsRow/CoinCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.721569, 0.454902, 0, 1)
+theme_override_font_sizes/font_size = 26
+text = "0"
+
+[node name="SectionsCard" type="PanelContainer" parent="RootMargin/VBox/Main/Left/StatsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_stat")
+
+[node name="VBox" type="VBoxContainer" parent="RootMargin/VBox/Main/Left/StatsRow/SectionsCard"]
+layout_mode = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Label" type="Label" parent="RootMargin/VBox/Main/Left/StatsRow/SectionsCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.32549, 0.396078, 0.431373, 1)
+theme_override_font_sizes/font_size = 14
+text = "Abschnitte"
+
+[node name="Value" type="Label" parent="RootMargin/VBox/Main/Left/StatsRow/SectionsCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.0901961, 0.411765, 0.878431, 1)
+theme_override_font_sizes/font_size = 26
+text = "0"
+
+[node name="TimeCard" type="PanelContainer" parent="RootMargin/VBox/Main/Left/StatsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_stat")
+
+[node name="VBox" type="VBoxContainer" parent="RootMargin/VBox/Main/Left/StatsRow/TimeCard"]
+layout_mode = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Label" type="Label" parent="RootMargin/VBox/Main/Left/StatsRow/TimeCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.32549, 0.396078, 0.431373, 1)
+theme_override_font_sizes/font_size = 14
+text = "Lernzeit"
+
+[node name="Value" type="Label" parent="RootMargin/VBox/Main/Left/StatsRow/TimeCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.545098, 0.247059, 0.909804, 1)
+theme_override_font_sizes/font_size = 24
+text = "0 Sek"
+
+[node name="AccuracyCard" type="PanelContainer" parent="RootMargin/VBox/Main/Left/StatsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_stat")
+
+[node name="VBox" type="VBoxContainer" parent="RootMargin/VBox/Main/Left/StatsRow/AccuracyCard"]
+layout_mode = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Label" type="Label" parent="RootMargin/VBox/Main/Left/StatsRow/AccuracyCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.32549, 0.396078, 0.431373, 1)
+theme_override_font_sizes/font_size = 14
+text = "Erfolgsquote"
+
+[node name="Value" type="Label" parent="RootMargin/VBox/Main/Left/StatsRow/AccuracyCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.298039, 0.686275, 0.313726, 1)
+theme_override_font_sizes/font_size = 26
+text = "0 %"
+
+[node name="ReviewCard" type="PanelContainer" parent="RootMargin/VBox/Main/Left/StatsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_stat")
+
+[node name="VBox" type="VBoxContainer" parent="RootMargin/VBox/Main/Left/StatsRow/ReviewCard"]
+layout_mode = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Label" type="Label" parent="RootMargin/VBox/Main/Left/StatsRow/ReviewCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.32549, 0.396078, 0.431373, 1)
+theme_override_font_sizes/font_size = 14
+text = "Wiederholen"
+
+[node name="Value" type="Label" parent="RootMargin/VBox/Main/Left/StatsRow/ReviewCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.721569, 0.454902, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "0"
+
+[node name="WeekSummary" type="Label" parent="RootMargin/VBox/Main/Left"]
+layout_mode = 2
+text = "Diese Woche: 0 Aufgaben · 0 % richtig · 0 Abschnitte"
+autowrap_mode = 3
+
+[node name="Analytics" parent="RootMargin/VBox/Main/Left" instance=ExtResource("3_analytics")]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="SideScroll" type="ScrollContainer" parent="RootMargin/VBox/Main"]
+custom_minimum_size = Vector2(330, 0)
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="Side" type="VBoxContainer" parent="RootMargin/VBox/Main/SideScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="SettingsCard" type="PanelContainer" parent="RootMargin/VBox/Main/SideScroll/Side"]
+layout_mode = 2
+mouse_filter = 0
+
+[node name="VBox" type="VBoxContainer" parent="RootMargin/VBox/Main/SideScroll/Side/SettingsCard"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="SettingsTitle" type="Label" parent="RootMargin/VBox/Main/SideScroll/Side/SettingsCard/VBox"]
+layout_mode = 2
+text = "Einstellungen"
+
+[node name="GeneratorRow" type="HBoxContainer" parent="RootMargin/VBox/Main/SideScroll/Side/SettingsCard/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Text" type="VBoxContainer" parent="RootMargin/VBox/Main/SideScroll/Side/SettingsCard/VBox/GeneratorRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="GeneratorTitle" type="Label" parent="RootMargin/VBox/Main/SideScroll/Side/SettingsCard/VBox/GeneratorRow/Text"]
+layout_mode = 2
+text = "Aufgaben-Generator"
+
+[node name="GeneratorHint" type="Label" parent="RootMargin/VBox/Main/SideScroll/Side/SettingsCard/VBox/GeneratorRow/Text"]
+layout_mode = 2
+text = "Eigene Aufgaben für Fächer"
+autowrap_mode = 3
+
+[node name="GeneratorToggle" type="Button" parent="RootMargin/VBox/Main/SideScroll/Side/SettingsCard/VBox/GeneratorRow"]
+custom_minimum_size = Vector2(88, 50)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 2
+mouse_default_cursor_shape = 2
+text = "Aus"
+
+[node name="GeneratorOpenButton" type="Button" parent="RootMargin/VBox/Main/SideScroll/Side/SettingsCard/VBox"]
+visible = false
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+focus_mode = 2
+mouse_default_cursor_shape = 2
+text = "Aufgaben-Generator öffnen"
+
+[node name="GeneratorDivider" type="ColorRect" parent="RootMargin/VBox/Main/SideScroll/Side/SettingsCard/VBox"]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.862745, 0.898039, 0.909804, 1)
+
+[node name="MiniGamesRow" type="HBoxContainer" parent="RootMargin/VBox/Main/SideScroll/Side/SettingsCard/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Text" type="VBoxContainer" parent="RootMargin/VBox/Main/SideScroll/Side/SettingsCard/VBox/MiniGamesRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="MiniGamesTitle" type="Label" parent="RootMargin/VBox/Main/SideScroll/Side/SettingsCard/VBox/MiniGamesRow/Text"]
+layout_mode = 2
+text = "Mini-Games"
+
+[node name="MiniGamesHint" type="Label" parent="RootMargin/VBox/Main/SideScroll/Side/SettingsCard/VBox/MiniGamesRow/Text"]
+layout_mode = 2
+text = "Spiele erlauben"
+
+[node name="ToggleButton" type="Button" parent="RootMargin/VBox/Main/SideScroll/Side/SettingsCard/VBox/MiniGamesRow"]
+custom_minimum_size = Vector2(88, 50)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 2
+mouse_default_cursor_shape = 2
+text = "An"
+
+[node name="Divider" type="ColorRect" parent="RootMargin/VBox/Main/SideScroll/Side/SettingsCard/VBox"]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.862745, 0.898039, 0.909804, 1)
+
+[node name="NeuralVoiceRow" type="HBoxContainer" parent="RootMargin/VBox/Main/SideScroll/Side/SettingsCard/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Text" type="VBoxContainer" parent="RootMargin/VBox/Main/SideScroll/Side/SettingsCard/VBox/NeuralVoiceRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="NeuralVoiceTitle" type="Label" parent="RootMargin/VBox/Main/SideScroll/Side/SettingsCard/VBox/NeuralVoiceRow/Text"]
+layout_mode = 2
+text = "Klare Stimme"
+
+[node name="NeuralVoiceHint" type="Label" parent="RootMargin/VBox/Main/SideScroll/Side/SettingsCard/VBox/NeuralVoiceRow/Text"]
+layout_mode = 2
+text = "Zusätzliche Stimme"
+autowrap_mode = 3
+
+[node name="NeuralVoiceButton" type="Button" parent="RootMargin/VBox/Main/SideScroll/Side/SettingsCard/VBox/NeuralVoiceRow"]
+custom_minimum_size = Vector2(88, 50)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 2
+mouse_default_cursor_shape = 2
+text = "Aus"
+
+[node name="Divider2" type="ColorRect" parent="RootMargin/VBox/Main/SideScroll/Side/SettingsCard/VBox"]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.862745, 0.898039, 0.909804, 1)
+
+[node name="DataTitle" type="Label" parent="RootMargin/VBox/Main/SideScroll/Side/SettingsCard/VBox"]
+layout_mode = 2
+text = "Daten"
+
+[node name="ResetHint" type="Label" parent="RootMargin/VBox/Main/SideScroll/Side/SettingsCard/VBox"]
+layout_mode = 2
+text = "Löscht Münzen, Fortschritt, Highscores und Analysen. Die Eltern-PIN bleibt."
+autowrap_mode = 3
+
+[node name="ResetButton" type="Button" parent="RootMargin/VBox/Main/SideScroll/Side/SettingsCard/VBox"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+focus_mode = 2
+mouse_default_cursor_shape = 2
+text = "Fortschritt löschen"
+
+[node name="SideSpacer" type="Control" parent="RootMargin/VBox/Main/SideScroll/Side"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_vertical = 3
+
+[node name="SoundCard" type="PanelContainer" parent="RootMargin/VBox/Main/SideScroll/Side"]
+layout_mode = 2
+mouse_filter = 0
+theme_override_styles/panel = SubResource("StyleBox_sound")
+
+[node name="VBox" type="VBoxContainer" parent="RootMargin/VBox/Main/SideScroll/Side/SoundCard"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TitleRow" type="HBoxContainer" parent="RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox/TitleRow"]
+layout_mode = 2
+text = "Ton"
+
+[node name="Spacer" type="Control" parent="RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox/TitleRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Hint" type="Label" parent="RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox/TitleRow"]
+layout_mode = 2
+text = "Gilt für die ganze App"
+
+[node name="SfxRow" type="HBoxContainer" parent="RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="SfxLabel" type="Label" parent="RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox/SfxRow"]
+custom_minimum_size = Vector2(92, 0)
+layout_mode = 2
+text = "Systemtöne"
+
+[node name="SfxSlider" type="HSlider" parent="RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox/SfxRow"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="SfxValue" type="Label" parent="RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox/SfxRow"]
+custom_minimum_size = Vector2(52, 0)
+layout_mode = 2
+text = "100 %"
+horizontal_alignment = 2
+
+[node name="SpeechRow" type="HBoxContainer" parent="RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="SpeechLabel" type="Label" parent="RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox/SpeechRow"]
+custom_minimum_size = Vector2(92, 0)
+layout_mode = 2
+text = "Sprache"
+
+[node name="SpeechSlider" type="HSlider" parent="RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox/SpeechRow"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="SpeechValue" type="Label" parent="RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox/SpeechRow"]
+custom_minimum_size = Vector2(52, 0)
+layout_mode = 2
+text = "100 %"
+horizontal_alignment = 2
+
+[node name="MusicRow" type="HBoxContainer" parent="RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="MusicLabel" type="Label" parent="RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox/MusicRow"]
+custom_minimum_size = Vector2(92, 0)
+layout_mode = 2
+text = "Musik"
+
+[node name="MusicSlider" type="HSlider" parent="RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox/MusicRow"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+focus_mode = 0
+editable = false
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="MusicValue" type="Label" parent="RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox/MusicRow"]
+custom_minimum_size = Vector2(86, 0)
+layout_mode = 2
+text = "Bald verfügbar"
+horizontal_alignment = 2
+
+[node name="ResetOverlay" type="Control" parent="."]
+visible = false
+z_index = 50
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dimmer" type="ColorRect" parent="ResetOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+color = Color(0.0313726, 0.121569, 0.14902, 0.68)
+
+[node name="Center" type="CenterContainer" parent="ResetOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Card" type="PanelContainer" parent="ResetOverlay/Center"]
+custom_minimum_size = Vector2(540, 0)
+layout_mode = 2
+mouse_filter = 0
+
+[node name="VBox" type="VBoxContainer" parent="ResetOverlay/Center/Card"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="ResetOverlay/Center/Card/VBox"]
+layout_mode = 2
+text = "Fortschritt löschen?"
+
+[node name="Message" type="Label" parent="ResetOverlay/Center/Card/VBox"]
+layout_mode = 2
+text = "Münzen, Fortschritt, Highscores und Analysen werden gelöscht. Die Eltern-PIN bleibt erhalten. Das kann nicht rückgängig gemacht werden."
+autowrap_mode = 3
+
+[node name="Buttons" type="HBoxContainer" parent="ResetOverlay/Center/Card/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 2
+
+[node name="CancelButton" type="Button" parent="ResetOverlay/Center/Card/VBox/Buttons"]
+custom_minimum_size = Vector2(150, 46)
+layout_mode = 2
+focus_mode = 2
+mouse_default_cursor_shape = 2
+text = "Abbrechen"
+
+[node name="ConfirmButton" type="Button" parent="ResetOverlay/Center/Card/VBox/Buttons"]
+custom_minimum_size = Vector2(190, 46)
+layout_mode = 2
+focus_mode = 2
+mouse_default_cursor_shape = 2
+text = "Endgültig löschen"

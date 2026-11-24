@@ -1,0 +1,269 @@
+Hier ist deine final ergänzte **Produkt-Spezifikation (PRD)**.
+
+Sie enthält jetzt den neuen **Abschnitt 7**, der der KI strikte Vorgaben für **fehlerfreien Code, ein fertiges Release-Export (APK / HTML5)** und ein **detailliertes `README.md**` mit Schritt-für-Schritt-Anleitungen zur Veröffentlichung auf Play Store, itch.io und F-Droid macht.
+
+---
+
+# Produkt-Spezifikation (PRD): **Fill App-Familie**
+
+## 1. Übersicht & Ziel
+
+* **Projektname:** Fill (All-in-One Lernplattform)
+* **Maskottchen:** **Fill** – eine sehr niedliche Zitrone mit großen Augen und ausdrucksstarker Mimik (Jubel, Nachdenklich, Winken). Fill agiert als Begleiter, Feedback-Geber, Hauptfigur in Mini-Games und Vorlese-Hilfe.
+* **Beschreibung:** Modular aufgebaute, spielerische Lern-App für Kinder von der Vorschule bis zur 4. Klasse. Die Fächer (*FillMath*, *FillEnglish*, *FillDeutsch*, *FillCode* etc.) befinden sich als Untermodule in **einer zentralen Haupt-App**.
+* **Erweiterbarkeit & Token-Effizienz:**
+* Der Code ist strikt modular aufgebaut (keine Monolith-Dateien).
+* Fächer werden über eine **Zentrale Subject Registry** registriert (`register_subject()`).
+* Inaktive Fächer zeigen bei Klick die `ComingSoonView.tscn` (Zitrone Fill mit Holzschild „Bald verfügbar!“).
+* Ein dediziertes **Dateipfad-Verzeichnis (`ARCHITECTURE.md`)** liegt im Projektstamm, damit KIs bei Bugfixes gezielt nur die betroffenen Dateien lesen müssen.
+
+
+* **Zielgruppe:** Kinder ab 6 Jahren (Vorschule bis 4. Klasse) sowie deren Eltern.
+* **Plattformen / Lizenz:** Android (APK), Web (HTML5 Export) | Open-Source (F-Droid, itch.io, Play Store).
+
+---
+
+## 2. Tech-Stack & System-Architektur
+
+* **Engine & Modus:** Godot Engine 4.x (GDScript) | **Landscape Mode (Querformat)**.
+* **Autoloads / Singletons (Sauber & Wartbar):**
+Zentrale globale Manager sind in `project.godot` registriert und von überall erreichbar:
+* `SaveManager` (Speichern/Laden, Backup-Strategie)
+* `CoinManager` (Münzstand & Transaktionen)
+* `TTSManager` (Vorlesefunktion)
+* `SFXManager` (Audio-Effekte & Custom-Audio)
+* `SubjectRegistry` (Fächer-Registrierung)
+* `AnalyticsManager` (Erfolgsquoten & Lernzeit)
+
+
+* **Dynamic Content System:**
+* **Zufallsgeneratoren** (z. B. für *FillMath*) UND **JSON-Lehrpfade** (z. B. in `res://data/lessons/` für *FillDeutsch*).
+
+
+* **Robustes Speichersystem (Crash Safe):**
+* Daten werden atomar über eine temporäre Datei (`save_data.json.tmp`) geschrieben und nach Erfolg in `user://save_data.json` ersetzt, um Beschädigungen bei App-Abstürzen zu verhindern.
+
+
+
+---
+
+## 3. Vollständige Ordner- & Dateistruktur
+
+```text
+res://
+├── ARCHITECTURE.md            # Dateipfad-Guide & Modul-Übersicht für Coding-KIs
+├── README.md                  # Ausführliche Setup-, Build- & Publishing-Anleitung
+├── project.godot
+├── main.tscn                  # Haupt-Einstiegsszene
+│
+├── assets/                    # Assets gruppiert nach Kategorie
+│   ├── audio/                 # UI-Sounds & Custom Audio (z. B. Tiergeräusche)
+│   ├── fonts/                 # Kinderfreundliche Schriften
+│   ├── mascot/                # Zitronen-Sprites ("Fill"): Jubel, Traurig, Holzschild
+│   └── ui/                    # Buttons, Numpad-Grafiken, Progress-Zitronen
+│
+├── data/                      # Externe Inhaltsdateien (Token-sparend & skalierbar)
+│   └── lessons/               # JSON-Lehrpfade für Diktate, Storys, Audio-Quizzes
+│       ├── deutsch_k1.json
+│       └── english_k1.json
+│
+└── src/                       # Quellcode & Szenen
+    ├── autoload/              # Zentrale Managers / Singletons
+    │   ├── SaveManager.gd
+    │   ├── CoinManager.gd
+    │   ├── TTSManager.gd
+    │   ├── SFXManager.gd
+    │   ├── SubjectRegistry.gd
+    │   └── AnalyticsManager.gd
+    │
+    ├── core_ui/               # Wiederverwendbare UI-Bibliothek
+    │   ├── MainMenu.tscn
+    │   ├── ComingSoonView.tscn
+    │   ├── GradeSelector.tscn
+    │   ├── NumpadUI.tscn      # Ziffern mit Bestätigen-Button (Checkmark)
+    │   ├── FullKeyboardUI.tscn# Voll-Tastatur für Diktate
+    │   ├── SpeakerButton.tscn # Vorlese-Trigger
+    │   └── ProgressTracker.tscn # 10-Zitronen-Leiste
+    │
+    ├── parent_zone/           # Geschützter Elternbereich
+    │   ├── PinDialog.tscn
+    │   ├── PinSetup.tscn
+    │   ├── AdultMathReset.tscn# PIN-Reset über Rechenaufgabe
+    │   ├── ParentDashboard.tscn
+    │   └── AnalyticsView.tscn # Dynamische Fächer-Tabs
+    │
+    ├── subjects/              # Modulare, isolierte Fächer-Ordner
+    │   ├── fill_math/
+    │   │   ├── MathGenerator.gd
+    │   │   └── MathRunner.tscn
+    │   └── fill_deutsch/
+    │       ├── LessonLoader.gd
+    │       └── DeutschRunner.tscn
+    │
+    └── minigames/             # Modulare Mini-Games
+        └── flappy_fill/
+            ├── FlappyFill.tscn
+            ├── PlayerFill.gd
+            └── ObstacleSpawner.gd
+
+```
+
+---
+
+## 4. Core UI / UX Layout & Interaktions-Design
+
+### A. Hauptmenü & Fächer-Wahl
+
+* **Layout:** 2x2 Grid aus großen Kacheln (*FillMath*, *FillDeutsch*, *FillEnglish*, *FillCode*).
+* **Design:** Durchgängiger, einheitlicher visueller Stil.
+
+### B. Lektions-Bildschirm (Lesson Runner Layout)
+
+* **Header:** Ausblendbar/dezent platziert während der Aufgabenbearbeitung.
+* **Fortschrittsanzeige:** 10 kleine Zitronen-Icons am oberen Rand (Grün bei Richtig, Rot bei Falsch).
+* **Maskottchen Fill:** Sitzt groß **links neben der Aufgaben-Box** (Touch-Trigger für Vorlesen).
+* **Eingabe-Modi:**
+1. **Typ A1 (Arithmetik / Numpad):** Integrierte Zifferntastatur mit Bestätigen-Button ($\checkmark$).
+2. **Typ A2 (On-Screen Voll-Tastatur):** Einblendbares QWERTZ/Kinder-Keyboard für Diktate (*FillDeutsch*).
+3. **Typ B & C (Drag-and-Drop / Choice):** Freies Ziehen mit **Snap-in-Mechanik** oder Auswahl-Buttons.
+4. **Typ D (Audio-Quiz):** Lautsprecher-Button zum Abspielen von Custom Sounds (z. B. Tiergeräusche).
+
+
+
+### C. „Coming Soon“-Bildschirm
+
+* **Layout:** Zitrone Fill mit Holzschild („Bald verfügbar!“), bunter Hinweistext und riesiger „Zurück zum Hauptmenü“-Button.
+
+---
+
+## 5. Core Features & Logik (MVP)
+
+### Feature 1: Subject Registry & Dynamic Lesson Runner
+
+* **Klassenstufen:** Alle Fächer bieten Inhalte von der **Vorschule bis zur 4. Klasse** an.
+* **Abschnitts-Struktur:** Exakt **10 Aufgaben** pro Abschnitt. Abbruch vor Aufgabe 10 setzt den Durchgang zurück.
+* **Didaktische Vorlese-Logik:**
+* Kein automatisches Vorlesen.
+* Klick auf Lautsprecher bei Fill $\rightarrow$ Liest **nur den Aufgabentext** vor.
+* Klick auf ein Antwort-Element $\rightarrow$ Liest das **angetippte Element** vor.
+
+
+* **Feedback-Animation:** 1 Sekunde Feedback (Grüner Haken/Rotes X bei Fill) $\rightarrow$ automatischer Wechsel zur nächsten Aufgabe.
+
+### Feature 2: Fehler-Toleranz & Belohnung (Reward Economy)
+
+* **50%-Fehler-Regel:**
+* Bei **< 5 Fehlern** ($\ge 6$ von 10 richtig) $\rightarrow$ **1 Münze** Belohnung.
+* Bei **$\ge 5$ Fehlern** ($\ge 50\%$ Fehler) $\rightarrow$ **0 Münzen** + Aufmunterung von Fill & Neustart.
+
+
+* **Belohnungs-Animation:** Goldene Münze fliegt von Fill oben rechts in den Münzzähler inkl. Belohnungs-Sound.
+* **Münz-Verbrauch:** 1 Münze = 1 Versuch im Mini-Game (Permadeath).
+
+### Feature 3: Geschützter Eltern-Bereich (Parental Controls & Dynamic Analytics)
+
+* **Zugang & PIN:** 4-stellige PIN-Einrichtung bei Erststart. PIN-Reset über Erwachsenen-Rechenaufgabe (z. B. $17 \times 4$).
+* **Dynamische Fächer-Analysen:** Das Analytics-Dashboard generiert automatisch für jedes registrierte Fach eigene Auswertungs-Tabs.
+* **Steuerung & Reset:** Toggle-Schalter zum **Sperren der Mini-Games** sowie ein **Daten-Reset-Button** zum Löschen aller Fortschritte.
+
+### Feature 4: Mini-Game „Flappy Fill“
+
+* **Mechanik:** Zitrone Fill fliegt durch Hindernisse (Screen-Tap = Hüpfen). 1 Punkt pro passierter Lücke.
+* **Schwierigkeit:** Lücken werden schmaler UND Hindernisse bewegen sich vertikal auf und ab.
+
+---
+
+## 6. Speicherschema & Token-Save Map
+
+```json
+{
+  "coins": 3,
+  "selected_grade": 0,
+  "completed_sections": 5,
+  "parent_settings": {
+    "pin": "1234",
+    "pin_setup_completed": true,
+    "minigames_enabled": true
+  },
+  "subject_analytics": {
+    "fill_math": {
+      "sections_completed": 5,
+      "total_questions": 50,
+      "correct_answers": 42
+    }
+  },
+  "highscores": {
+    "flappy_fill": 12
+  },
+  "settings": {
+    "tts_enabled": true,
+    "sfx_volume": 1.0
+  }
+}
+
+```
+
+---
+
+## 7. Qualitätssicherung, Export & Veröffentlichungs-Doku (Neu)
+
+### A. Code-Qualität & Fehlerfreiheit
+
+* **Kompilierbarer Code:** Der generierte GDScript-Code muss **100 % fehlerfrei**, ohne Syntax- oder Typfehler und direkt in Godot 4 ausführbar sein.
+* **Keine fehlenden Szenen/Referenzen:** Alle Node-Pfade (z. B. `$Control/Label`) und Signale müssen valide sein.
+* **Clean Code:** Typisierung (z. B. `var coins: int = 0`), klare Funktionen und aussagekräftige Variablen-Namen.
+
+### B. Fertige Export-Konfigurationen (Endprodukt)
+
+Die KI muss das Projekt so vorbereiten, dass fertige Builds per Godot Export vorgenommen werden können:
+
+1. **Android Build:** Erstellung von ready-to-use `.apk` / `.aab` (inkl. konfiguriertem Android Export Preset in Godot).
+2. **Web Build:** HTML5 Export (`index.html` + `.wasm`) für direkte Lauffähigkeit im Browser (itch.io).
+
+### C. Ausführliches `README.md` (Veröffentlichungs-Anleitung)
+
+Das Stammverzeichnis muss eine umfassende `README.md` enthalten mit folgenden Inhalten:
+
+1. **Projekt-Setup & Start:** Anweisung, wie das Projekt in Godot 4 geöffnet und gestartet wird.
+2. **Build & Export Anleitungen:** Schritt-für-Schritt-Anleitung, wie APKs für Android und HTML5-Dateien für das Web exportiert werden.
+3. **Store-Veröffentlichungs-Guide:**
+* **itch.io:** Anleitung zum Hochladen der HTML5-Zip-Datei oder APK.
+* **F-Droid:** Hinweise zur Einreichung des Open-Source-Repositorys.
+* **Google Play Store:** Anleitung zur APK/AAB-Signierung (Keystore-Erstellung), Google Play Console Setup und Hochladen des Builds.
+
+
+
+---
+
+## 8. Entwicklungs-Fahrplan für die Coding-KI
+
+Bitte setze das Projekt **Schritt für Schritt** in Godot 4 (GDScript, Landscape-Modus) um:
+
+1. **Schritt 1: Ordnerstruktur, ARCHITECTURE.md, README.md & Autoloads**
+* Gesamte Ordnerstruktur anlegen.
+* Erstellen der `ARCHITECTURE.md` (Datei-Map) und des vollständigen `README.md` (Veröffentlichungs- & Build-Guide).
+* `SaveManager.gd` (mit `.tmp`-Backup), `SubjectRegistry.gd`, `TTSManager.gd`, `SFXManager.gd` und `AnalyticsManager.gd` als Autoloads in `project.godot` eintragen.
+
+
+2. **Schritt 2: UI-Framework, 2x2 Hauptmenü & Coming-Soon-Screen**
+* Hauptmenü mit 2x2 Grid aus Fächer-Kacheln bauen.
+* Klick auf inaktive Fächer öffnet `ComingSoonView.tscn` (Zitrone Fill mit Holzschild „Bald verfügbar!“ + Zurück-Button).
+* PIN-Eingabe mit Notfall-Erwachsenen-Rechenaufgabe ($17 \times 4$) zum PIN-Reset integrieren.
+
+
+3. **Schritt 3: Geschützter Eltern-Bereich (Dynamische Analysen)**
+* Dashboard mit dynamischer Tab-Erstellung pro Fach aus der `SubjectRegistry.gd` umsetzen.
+* Mini-Game-Toggle und Daten-Reset-Button einbauen.
+
+
+4. **Schritt 4: Dynamic Lesson Runner (Eingabemodi, 10-Zitronen-Progress & Animation)**
+* Lektions-Runner mit 10-Zitronen-Fortschrittsanzeige umsetzen.
+* Eingabemodi bereitstellen: Numpad mit $\checkmark$, On-Screen Voll-Tastatur, Drag-and-Drop mit Snap-in und Audio-Player-Button in `res://src/core_ui/` aufbauen.
+* 1-Sekunden-Feedback-Animation (Haken/X) nach Antwortabgabe.
+* 50%-Fehler-Prüfung am Ende: Bei Erfolg fliegende Münz-Animation auslösen.
+
+
+5. **Schritt 5: Mini-Game „Flappy Fill“ & Export-Vorbereitung**
+* Mini-Game in `res://src/minigames/flappy_fill/` bauen (Screen-Tap, schmalere Lücken, vertikal bewegliche Hindernisse).
+* Münz-Abzug bei Start und Permadeath-Handling.
+* Android- und Web-Export-Presets in Godot anlegen und den Code final auf Fehlerfreiheit prüfen.

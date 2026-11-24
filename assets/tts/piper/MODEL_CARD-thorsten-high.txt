@@ -1,0 +1,25 @@
+# Model card for thorsten (high)
+
+* Language: de_DE (German, Germany)
+* Speakers: 1
+* Quality: high
+* Samplerate: 22,050Hz
+
+## Dataset
+
+* URL: https://github.com/thorstenMueller/Thorsten-Voice
+* License: CC0
+
+## Training
+
+Finetuned from U.S. English lessac voice (high quality).
+
+## Fill-Nutzung
+
+- Piper-Voice: `de_DE-thorsten-high`
+- Quelle: https://huggingface.co/rhasspy/piper-voices/tree/main/de/de_DE/thorsten/high
+- Stimmen-Dateien: https://huggingface.co/rhasspy/piper-voices (Repository MIT)
+- Trainingsdaten: Thorsten-Voice, CC0. Die CC0-Angabe der Model Card bezieht
+  sich auf den Datensatz; das Stimmen-Repository selbst steht unter MIT.
+- Verwendung: deutsche Vorlese-Ausgaben (Linux-Piper und Web-Piper-WASM).
+  Die Voice-Datei wird unverändert weitergegeben.

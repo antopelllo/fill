@@ -1,0 +1,52 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Fill"
+config/description="Fill - spielerische Lernplattform fuer Kinder von der Vorschule bis zur 4. Klasse."
+run/main_scene="res://main.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+boot_splash/bg_color=Color(0.062745, 0.290196, 0.333333, 1)
+boot_splash/show_image=false
+config/icon="res://assets/ui/icon_app.png"
+
+[autoload]
+
+SaveManager="*res://src/autoload/SaveManager.gd"
+CoinManager="*res://src/autoload/CoinManager.gd"
+TaskLibrary="*res://src/autoload/TaskLibrary.gd"
+SubjectRegistry="*res://src/autoload/SubjectRegistry.gd"
+AnalyticsManager="*res://src/autoload/AnalyticsManager.gd"
+SFXManager="*res://src/autoload/SFXManager.gd"
+TTSManager="*res://src/autoload/TTSManager.gd"
+LayoutManager="*res://src/autoload/LayoutManager.gd"
+ReviewManager="*res://src/autoload/ReviewManager.gd"
+RewardManager="*res://src/autoload/RewardManager.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/size/window_width_override=1280
+window/size/window_height_override=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=true
+
+[rendering]
+
+textures/canvas_textures/default_texture_filter=0
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true

@@ -1,0 +1,710 @@
+# ARCHITECTURE – Fill
+
+Zentrale Datei-Map und Modul-Übersicht. Diese Datei ist die erste Anlaufstelle für
+Entwicklung und KI-gestützte Bugfixes: nur die hier gelisteten, betroffenen Dateien lesen.
+
+**Stand:** Schritt 6 abgeschlossen (FillCode, FillEnglish, Lemon Jump, Fill Catcher, Minigame-Hub) inkl. Vorschul-Visuals (Bilder-Rechnen & Mengen-Drag) und FillCode-Stufen 1–5.
+**Engine:** Godot 4.7 (GDScript), Landscape, Basisauflösung 1280x720,
+`canvas_items`-Stretch, `gl_compatibility`, Nearest-Filter für Pixel-Art.
+
+## 1. Grundregeln
+
+- Alle Pfade relativ zu `res://`.
+- Jede Szene hat ein gleichnamiges Skript im selben Ordner (außer rein dekorative Szenen).
+- Speichern/Laden ausschließlich über `SaveManager` (atomar, `.tmp`, `.bak`).
+- Münzen ausschließlich über `CoinManager`.
+- Vorlesen ausschließlich über `TTSManager`; Soundeffekte über `SFXManager`.
+- Fächer werden ausschließlich über `SubjectRegistry` registriert und geladen.
+- Fortschritt/Lernzeit ausschließlich über `AnalyticsManager`.
+- UI-Texte deutsch, kindgerecht, große Touch-Ziele (mind. 64 px).
+- GDScript voll typisiert, keine toten Pfade, keine Platzhalter-Logik.
+
+## 2. Datei-Map
+
+Legende: ✅ vorhanden und geprüft
+
+```text
+res://
+├── ARCHITECTURE.md                     ✅ diese Datei
+├── README.md                           ✅ Setup-, Build- & Publishing-Guide
+├── HANDOFF.md                          ✅ kompakte Übergabe für neue Sitzungen
+├── CONTENT_PLAN.md / CONTENT_TASKS.txt  ✅ Inhaltsplan + Arbeitspakete
+├── THIRD-PARTY-NOTICES.md              ✅ Fremdlizenzen (OFL, MIT, GPLv3 optional)
+├── LICENSE_AUDIT.md                    ✅ Lizenz-, Marken- und TTS-Audit
+├── LICENSES/                           ✅ Volltexte (OFL, MIT, GPL-3.0) + SOURCE-OFFER.md
+├── fdroid/                             ✅ F-Droid-Metadaten + Build-Skripte
+├── LICENSE                             ✅ MIT-Lizenz (Code + eigene Grafiken)
+├── export_presets.cfg                  ✅ Web, Android APK, Android AAB, Android F-Droid (unsigniert)
+├── project.godot                       ✅ Autoloads, Landscape, Renderer, Icon
+├── main.tscn                           ✅ Einstieg (MainMenu-Instanz)
+│
+├── assets/
+│   ├── audio/                          ✅ Ordner (Custom-Sounds: <name>.ogg/.wav)
+│   ├── fonts/                          ✅ NotoSans + Symbol-/Mathe-Fallbacks (OFL)
+│   ├── mascot/                         ✅ fill_wave, fill_thinking, fill_cheer, fill_sad, fill_sign
+│   ├── tts/piper/                      ◐ Linux: Piper + Stimmen (GPLv3/Modelle)
+│   ├── tts/web/                        ✅ Web-Build: Piper-WASM/Stimmen + fill_tts.js
+│   └── ui/                             ✅ Logo, App-Icon, Fächer-Icons, Check/Cross,
+│                                          Lemon, Speaker, 20 Tierbilder (animals/),
+│                                          Bildbibliothek Stufe A+B (pictures/<kategorie>/)
+│
+├── data/
+│   ├── picture_index.json              ✅ 142 Bild-Metadaten (Autor/Validator)
+│   └── lessons/
+│       ├── deutsch_k0.json             ✅ 7 Abschnitte: Bild-Choice/-Drag, Anlaute, Silben, Reime, Farben, Buchstaben
+│       ├── deutsch_k1.json             ✅ 9 Abschnitte: A/M/E/O/I/U, Bild & Wort, Silben-Order, Nomen, Sätze, Bild-Diktat
+│       ├── deutsch_k2.json             ✅ 10 Abschnitte: Wortarten, ie/äu, Satzbau, Doppelmitlaute, ck/tz, Artikel, Plural, Satzzeichen, ABC, Kurztexte
+│       ├── deutsch_k3.json             ✅ 11 Abschnitte: Wortfamilien, Verlängern, Ableiten, Dehnungs-h, Zeitformen, Komposita, Steigern, wörtliche Rede, Sachtexte
+│       ├── deutsch_k4.json             ✅ 11 Abschnitte: Grammatik, das/dass, s/ss/ß, Satzglieder, Fälle, Perfekt/Futur, Kommas, Wortfelder, lange Texte
+│       ├── english_k1.json             ✅ 10 Abschnitte: Hello, Animals, Colours, Numbers, Toys, Family, Phonics, Classroom, Memory, Clothes/Jobs
+│       ├── english_k2.json             ✅ 6 Abschnitte: Numbers 11–20, Clothes, School, Fruit, Classroom, Feelings
+│       ├── english_k3.json             ✅ 7 Abschnitte: Food, Body, Weather, Days, Months, House, Spelling
+│       ├── english_k4.json             ✅ 9 Abschnitte: Jobs, Hobbies, Sentences, Questions, Time, Shopping, Places, Reading, Spelling II
+│       ├── code_k1.json                ✅ 5 Abschnitte: Sequenzen, Ecken, Schleifen, Links/Rechts, kurze Wege
+│       ├── code_k2.json                ✅ 5 Abschnitte: Slalom, Sammeln, Schleifen, Fehlersuche, Sparprogramm
+│       ├── code_k3.json                ✅ 5 Abschnitte: Sammeln, Debug, große Reise, Sammeln mit Schleifen, doppelte Fehlersuche
+│       └── code_k4.json                ✅ 5 Abschnitte: Debug, Sammeln, Meisterpfad, Labyrinth, Meister-Challenge
+│
+├── tools/
+│   ├── build_web.sh                    ✅ Web-Export + TTS-Asset-Kopie
+│   ├── check_math.gd                   ✅ Math-Generator-Test (63 Abschnitte × 50 × 10 Aufgaben)
+│   └── validate_lessons.py             ✅ Lesson-/Code-Inhaltsprüfung (JSON, IDs, Pfade, BFS)
+│
+└── src/
+    ├── autoload/
+    │   ├── SaveManager.gd              ✅ atomares Speichern, Backup, PIN, Settings
+    │   ├── CoinManager.gd              ✅ Münzstand & Transaktionen
+    │   ├── TaskLibrary.gd              ✅ eigene JSON-Sammlungen (`user://generated_lessons/`)
+    │   ├── SubjectRegistry.gd          ✅ Fächer-Registrierung & Default-Fächer
+    │   ├── AnalyticsManager.gd         ✅ Erfolgsquote, Abschnitte, Lernzeit
+    │   ├── SFXManager.gd               ✅ prozedurale Sounds + Custom-Audio
+    │   ├── TTSManager.gd               ✅ Piper (Linux) / Piper-WASM (Web) / System-TTS
+    │   └── LayoutManager.gd            ✅ Fenster-Fit, adaptive Ränder, Safe Area
+    │
+    ├── core_ui/
+    │   ├── FillTheme.gd                 ✅ Theme, Palette, Fonts, Button-Skins, Tabs
+    │   ├── MainMenu.tscn / .gd          ✅ 2x2-Fächer-Grid, Fill, Münzen, Eltern/Spiel
+    │   ├── MinigameHub.tscn / .gd       ✅ Auswahl der 3 Mini-Games, Highscores, Münz-Gate
+    │   ├── SubjectTile.tscn / .gd       ✅ farbige Fächer-Kachel (dynamisch aus Registry)
+    │   ├── ComingSoonView.tscn / .gd    ✅ Fill mit Holzschild, Zurück-Button
+    │   ├── GradeSelector.tscn / .gd     ✅ Vorschule bis Klasse 4
+    │   ├── LessonShell.tscn / .gd       ✅ Lektions-UI, Bild-/Drag-/Kontextaufgaben
+    │   ├── LessonControllerBase.gd      ✅ gemeinsame 10-Aufgaben-/50%-Logik
+    │   ├── NumpadUI.tscn / .gd          ✅ Ziffern + Bestätigen (✓)
+    │   ├── FullKeyboardUI.tscn / .gd    ✅ QWERTZ-Kinder-Tastatur
+    │   ├── SpeakerButton.tscn / .gd     ✅ Vorlese-Trigger (TTS)
+    │   ├── ProgressTracker.tscn / .gd   ✅ 10-Zitronen-Leiste
+    │   ├── RewardCoin.tscn / .gd        ✅ fliegende Münze + Belohnung
+    │   ├── DragTile.gd                  ✅ ziehbarer Text-/Bildbaustein
+    │   └── DropZone.gd                  ✅ Snap-in-Ziel für Drag-and-Drop
+    │
+    ├── parent_zone/
+    │   ├── PinPad.tscn / .gd            ✅ wiederverwendbares 4-Ziffern-Pad
+    │   ├── PinDialog.tscn / .gd         ✅ PIN-Eingabe + „PIN vergessen?“
+    │   ├── PinSetup.tscn / .gd          ✅ 4-stellige PIN beim ersten Elternzugang/Reset
+    │   ├── AdultMathReset.tscn / .gd    ✅ 17 × 4 als Erwachsenen-Hürde
+    │   ├── ParentDashboard.tscn / .gd   ✅ Übersicht, Toggle, Reset, Fächer-Tabs
+    │   ├── TaskGenerator.tscn / .gd     ✅ Aufgaben-Generator (Sammlungen, Aufgabeneditor,
+    │   │                                   alle Lesson-Typen, JSON-Export)
+    │   ├── AssetPicker.tscn / .gd       ✅ Bild-/Audioauswahl für generierte Aufgaben
+    │   └── AnalyticsView.tscn / .gd     ✅ dynamische Auswertung pro Fach
+    │
+    ├── subjects/
+    │   ├── fill_math/
+    │   │   ├── MathGenerator.gd         ✅ CURRICULUM (63 Abschnitte), Grundrechenarten, Geometrie, Uhrzeit, Geld, Größen, schriftliche Verfahren, Körper, Zufall
+    │   │   ├── MathRunner.tscn          ✅ Lektions-Runner (Numpad/Choice)
+    │   │   └── MathRunner.gd            ✅ Runner-Logik mit section_progress
+    │   ├── fill_deutsch/
+    │   │   ├── LessonLoader.gd          ✅ JSON-Lehrpfade laden/validieren
+    │   │   ├── DeutschRunner.tscn       ✅ Lektions-Runner (Tastatur/Choice)
+    │   │   └── DeutschRunner.gd         ✅ Runner-Logik
+    │   ├── fill_english/
+    │   │   ├── EnglishRunner.tscn       ✅ Lektions-Runner (Choice)
+    │   │   └── EnglishRunner.gd         ✅ Runner-Logik
+    │   └── fill_code/
+    │       ├── CodeRunner.tscn / .gd    ✅ 5x5-Grid, Stufen 1–5, Sammeln/Debug, Vorlesen
+    │       └── CodeLessonLoader.gd      ✅ Code-Lehrpfade laden/validieren (Level, Modi, Collectibles)
+    │
+    ├── minigames/
+    │   ├── shared/
+    │   │   ├── game_fx.gd               ✅ Partikel, Shake, Flash, Pause, Countdown, Medaillen
+    │   │   ├── pickup_star.gd           ✅ sammelbarer Stern (Lemon Jump)
+    │   │   └── cloud_puff.gd            ✅ Wolkenform für Hintergründe
+    │   ├── fill_flight/
+    │   │   ├── FillFlight.tscn / .gd    ✅ Minigame-Szene, HUD, Overlays
+    │   │   ├── PlayerFill.tscn / .gd    ✅ Fill-Flight-Physik & Kollision
+    │   │   └── ObstacleSpawner.gd       ✅ Lücken, Tempo, vertikale Bewegung
+    │   ├── lemon_jump/
+    │   │   ├── LemonJump.tscn / .gd     ✅ vertikaler Endless-Jumper, Kamera, Score
+    │   │   └── JumpPlatform.gd          ✅ statisch/bewegt/zerbrechlich/Feder
+    │   └── fill_catcher/
+    │       ├── FillCatcher.tscn / .gd   ✅ Drop-Catcher, Timer/Leben, Score
+    │       └── FallingItem.gd           ✅ Zitrone/Stern/Münze/Hindernis
+```
+
+## 3. Autoloads (Reihenfolge in `project.godot`)
+
+1. `SaveManager` – muss zuerst laden.
+2. `CoinManager` – nutzt SaveManager.
+3. `TaskLibrary` – eigene Aufgaben-JSONs, Toggle `parent_settings.task_generator_enabled`.
+4. `SubjectRegistry` – Default-Fächer, bindet eigene Sammlungen ein.
+5. `AnalyticsManager` – nutzt SaveManager + SubjectRegistry.
+6. `SFXManager` – nutzt SaveManager (Volume).
+7. `TTSManager` – nutzt SaveManager (TTS-Toggle).
+8. `LayoutManager` – Fenster-/Rand-Anpassung (Desktop), Safe-Area (Mobile).
+9. `ReviewManager` – Spacing-Queue für falsch beantwortete JSON-Aufgaben
+   (`review_queue`), Intervall 1/3/7/14/30 Tage, tägliche Wiederholungsrunde.
+10. `RewardManager` – Sticker pro geschafftem Abschnitt, Wochenauftrag
+    (3 Abschnitte → Bonus-Sticker + Münze), Wochenstatistik; `StickerAlbum`.
+
+### Skalierung / Auflösung
+
+Basis ist `1280×720` mit `window/stretch/mode="canvas_items"` und
+`window/stretch/aspect="expand"`. Die Basis ist nur das Layout-Raster; gerendert
+wird in voller Fenster-/Displayauflösung, Texte und UI bleiben scharf. Bei
+breiteren Fenstern wächst die logische Breite, bei schmaleren die Höhe (nie
+unter 720 logischen Pixeln). `LayoutManager` öffnet das Desktop-Fenster mit 90 %
+des nutzbaren Bildschirms, zentriert es (Minimum 960×540) und setzt die äußeren
+Ränder adaptiv (18–56 px). Auf Android/iOS kommen die Insets der Safe Area
+(Notch/Statusleiste) auf die markierten `RootMargin`-Container und die
+LessonShell-Ränder. Opt-in über `metadata/responsive_margins = true` (adaptiv)
+bzw. `"safe"` (nur Safe Area).
+
+### SaveManager
+
+Pfade: `user://save_data.json`, `user://save_data.json.tmp`, `user://save_data.bak`.
+
+Schreiben: JSON → `.tmp` → Parse-Prüfung → altes Save nach `.bak` → `.tmp` per
+`rename` nach `save_data.json`. Bei Rename-Fehler direkter Schreib-Fallback.
+Laden: `save_data.json` → `.bak` → `.tmp` → Defaults. Geladene Daten werden
+rekursiv mit den Defaults gemerged (fehlende neue Felder werden ergänzt).
+
+Signale: `data_loaded`, `data_saved`, `data_reset`.
+
+Wichtige API:
+
+```gdscript
+SaveManager.get_data() -> Dictionary
+SaveManager.get_root(key, default_value) -> Variant
+SaveManager.set_root(key, value, save_now := false)
+SaveManager.get_section(section) -> Dictionary
+SaveManager.get_section_value(section, key, default_value)
+SaveManager.set_section_value(section, key, value, save_now := false)
+SaveManager.request_save()
+SaveManager.save_data() -> bool
+SaveManager.load_data()
+SaveManager.reset_data()
+SaveManager.get_selected_grade() / set_selected_grade(0..4)
+SaveManager.get_section_index(subject_id, grade) -> int
+SaveManager.advance_section(subject_id, grade) -> int   # Erfolg; Runner wrappen
+SaveManager.is_pin_set() / set_pin(pin) / verify_pin(pin)
+SaveManager.is_minigames_enabled() / set_minigames_enabled(bool)
+SaveManager.is_tts_enabled() / set_tts_enabled(bool)
+SaveManager.get_sfx_volume() / set_sfx_volume(0..1)
+SaveManager.get_highscore(game_id) / submit_highscore(game_id, score)
+SaveManager.get_subject_stats(subject_id) / set_subject_stats(...)
+SaveManager.get_completed_sections() / set_completed_sections(int)
+```
+
+### CoinManager
+
+Signale: `coins_changed(coins)`, `coins_added(amount, coins)`,
+`coins_spent(amount, coins)`, `purchase_failed(required, missing)`.
+
+```gdscript
+CoinManager.get_coins() -> int
+CoinManager.can_afford(amount) -> bool
+CoinManager.add_coins(amount) -> int
+CoinManager.spend_coins(amount) -> bool   # speichert sofort
+```
+
+### SubjectRegistry
+
+Default-Fächer: `fill_math` (aktiv, Numpad), `fill_deutsch` (aktiv, Tastatur),
+`fill_english` (aktiv, Choice, Klassen 1–4), `fill_code` (aktiv, Code, Klassen 1–4).
+
+```gdscript
+SubjectRegistry.register_subject(config: Dictionary) -> bool
+SubjectRegistry.get_subjects() -> Array[Dictionary]          # sortiert nach order
+SubjectRegistry.get_active_subjects() -> Array[Dictionary]
+SubjectRegistry.get_subject(id) -> Dictionary
+SubjectRegistry.is_active(id) / set_subject_active(id, bool)
+SubjectRegistry.get_scene_path(id) / has_scene(id)
+SubjectRegistry.is_grade_supported(id, grade)
+```
+
+Config-Felder: `id`, `display_name`, `tagline`, `description`, `color`,
+`scene`, `active`, `order`, `grades` (0=Vorschule … 4), `input_mode`
+(`numpad`, `keyboard`, `choice`, `drag`, `audio`, `code`).
+
+Neues Fach = `register_subject({...})` aufrufen; UI und Analytics-Tabs entstehen
+automatisch aus der Registry. Keine Fächer-Logik in `MainMenu` oder Dashboard hartcodieren.
+
+```gdscript
+SubjectRegistry.register_subject({
+	"id": "fill_english",
+	"display_name": "FillEnglish",
+	"tagline": "Erste englische Wörter",
+	"color": "#E33B3B",
+	"scene": "res://src/subjects/fill_english/EnglishRunner.tscn",
+	"active": true,
+	"order": 3,
+	"grades": [1, 2, 3, 4],
+	"input_mode": "choice"
+})
+```
+
+Icon-Konvention: `res://assets/ui/icon_<id-ohne-"fill_">.png` (z. B.
+`icon_english.png`). Die Kachel und der Analytics-Tab erscheinen automatisch;
+fehlt das Icon, bleibt die Kachel ohne Icon. Erst nach `active = true` wird die
+Runner-Szene geladen, sonst öffnet sich `ComingSoonView`.
+
+### AnalyticsManager
+
+Signale: `analytics_updated(subject_id)`, `learning_time_added(subject_id, seconds)`.
+
+```gdscript
+AnalyticsManager.record_answer(subject_id, correct)
+AnalyticsManager.record_section_started(subject_id)
+AnalyticsManager.record_section_completed(subject_id)   # erhöht auch completed_sections
+AnalyticsManager.start_session(subject_id) / end_session(subject_id)
+AnalyticsManager.get_stats(subject_id) / get_accuracy(subject_id)
+AnalyticsManager.get_overall_accuracy() / get_total_learning_time()
+```
+
+### TTSManager
+
+```gdscript
+TTSManager.speak(text, language := "de")
+TTSManager.stop()
+TTSManager.is_speaking() -> bool
+```
+
+Signale: `speak_started(text)`, `speak_finished`, `speak_unavailable(reason)`.
+Standard ist die System-Sprachausgabe: Linux `spd-say`, Android/Windows/macOS
+`DisplayServer.tts_*` mit `_find_voice(language)` (inkl. `en`), Web die
+Browser-Stimme (`_speak_web_browser`). **Web-Release:** Piper-WASM mit Thorsten
+(de) und Cori (en) ist **fest eingebaut**; die Brücke nutzt zuerst die
+Browser-Stimme und fällt auf Piper zurück. Das Paket enthält espeak-ng
+(GPLv3+); Quellenangebot `SOURCE-OFFER.md`, Lizenz `LICENSES/GPL-3.0.txt`.
+**Android/F-Droid:** System-TTS, kein Piper/GPL in der APK. **Linux:** Piper
+optional aus `user://piper` → `res://assets/tts/piper`
+(`tools/fetch_piper.sh`), auto-aktiv bei vorhandenem Paket
+(`settings.neural_voice_initialized`).
+Ist Piper aktiv und vorhanden, nutzt Linux Piper, sonst `spd-say`.
+`tools/build_web.sh` kopiert das Piper-Paket **standardmäßig** (WASM, ONNX
+Runtime, beide Stimmen) nach `build/web/tts-assets/`, dazu
+`build/web/SOURCE-OFFER.md` und `build/web/LICENSES/`. `FILL_NO_PIPER=1`
+erzeugt einen rein permissiven Web-Build (42 MB). Kein automatisches
+Vorlesen. Ist keine Stimme verfügbar (`speak_unavailable`), zeigen LessonShell
+und CodeRunner einen Hinweis („Vorlesen nicht verfügbar – lies den Text“), heben
+den Aufgabentext kurz hervor und spielen einen SFX; nichts stürzt ab.
+Lizenzübersicht: `THIRD-PARTY-NOTICES.md`, `LICENSES/`.
+
+### SFXManager
+
+Prozedurale Retro-Sounds (keine Binärdateien nötig): `click`, `pop`, `success`,
+`error`, `coin`, `jump`, `point`, `hit`, `spring`, `break`, `fall`, `catch`,
+`gameover`. Eigene Dateien unter `res://assets/audio/<name>.ogg` bzw. `.wav`
+überschreiben den Built-in-Sound.
+
+```gdscript
+SFXManager.play("coin")
+SFXManager.set_volume(0.8)   # speichert in settings.sfx_volume
+TTSManager.set_volume(0.9)   # settings.tts_volume (Piper/Web/System-TTS)
+SaveManager.get_music_volume()  # vorbereitet, noch ohne Musik-Player
+```
+
+## 4. Speicherschema
+
+```json
+{
+  "save_version": 1,
+  "coins": 0,
+  "selected_grade": 0,
+  "completed_sections": 0,
+  "section_progress": {
+    "fill_deutsch": {
+      "0": 0,
+      "1": 0
+    }
+  },
+  "parent_settings": {
+    "pin": "",
+    "pin_setup_completed": false,
+    "minigames_enabled": true,
+    "task_generator_enabled": false
+  },
+  "subject_analytics": {
+    "fill_math": {
+      "sections_completed": 0,
+      "sections_attempted": 0,
+      "total_questions": 0,
+      "correct_answers": 0,
+      "total_time_seconds": 0,
+      "last_played": 0
+    }
+  },
+  "highscores": {
+    "fill_flight": 0,
+    "lemon_jump": 0,
+    "fill_catcher": 0
+  },
+  "review_queue": {},
+  "review_history": {},
+  "stickers": {},
+  "weekly_quest": {},
+  "weekly_stats": {},
+  "settings": {
+    "tts_enabled": true,
+    "neural_voice_enabled": false,
+    "neural_voice_initialized": false,
+    "sfx_volume": 1.0,
+    "tts_volume": 1.0,
+    "music_volume": 1.0
+  }
+}
+```
+
+Hinweise:
+- JSON-Zahlen werden beim Laden als `float` gelesen → immer `int()`/`float()` casten.
+- `section_progress[subject_id][grade]` ist der aktuelle Abschnittsindex
+  (JSON-Schlüssel als Strings). `advance_section()` erhöht ihn bei Erfolg; die
+  Runner wrappen ihn beim Laden über die Abschnittsanzahl des Fachs.
+- PIN ist eine Kindersicherung, keine Kryptografie (Spec-Vorgabe).
+- Neue Save-Felder zuerst in `SaveManager._build_defaults()` ergänzen; der Merge
+  versorgt bestehende Spielstände automatisch.
+
+## 5. UI-Framework & Assets
+
+- `FillTheme.gd` (class_name `FillTheme`) liefert das globale Theme:
+  `FillTheme.get_theme()`, `apply_button_skin()`, `style_label()`,
+  `style_button_text()`, `rounded_style()`, `card_style()`.
+- Jede UI-Szene setzt in `_ready()` `theme = FillTheme.get_theme()`.
+- Schriften: `assets/fonts/NotoSans-Regular.ttf` (Standard) und
+  `NotoSans-Bold.ttf` (Titel/Buttons).
+- Mascot & Icons sind PNGs aus den `.aseprite`-Quelldateien daneben; Nearest-Filter
+  ist global gesetzt. FillWave wird 3×, das Holzschild 3× dargestellt.
+- `MainMenu._open_overlay(scene)` legt Vollbild-Overlays als letztes Kind mit
+  `z_index = 100` ab. Overlays melden `back_requested`/`cancelled` und werden über
+  `MainMenu._close_overlay()` per `queue_free()` entfernt.
+- Das Hauptmenü erzeugt die Fächer-Kacheln dynamisch aus `SubjectRegistry`; ein
+  neues Fach erhält automatisch eine Kachel, sofern ein Icon unter
+  `assets/ui/icon_<id-suffix>.png` liegt (sonst ohne Icon).
+- PIN-Pad (`PinPad`) wird von `PinDialog` und `PinSetup` wiederverwendet; es
+  maskiert die Eingabe mit vier Punkten und unterstützt Tastatur-Eingabe.
+- Der Lesson Runner besteht aus `LessonShell` (UI) und `LessonControllerBase`
+  (Ablauf). Math/Deutsch liefern nur ihre Aufgabenliste über `_build_tasks()`.
+
+## 6. Navigationsfluss
+
+```text
+main.tscn → MainMenu
+  ├─ aktives Fach → GradeSelector → <Subject>Runner → Ergebnis (Belohnung/Neustart)
+  ├─ inaktives Fach → ComingSoonView → MainMenu
+  ├─ Spiel-Icon → MinigameHub → FillFlight / LemonJump / FillCatcher
+  │                 (je eine Münze pro Versuch; Eltern-Toggle sperrt)
+  └─ Eltern-Icon
+       ├─ kein PIN → PinSetup → ParentDashboard
+       ├─ PIN vorhanden → PinDialog → ParentDashboard → AnalyticsView
+       ├─ ParentDashboard → Aufgaben-Generator → eigene JSON-Sammlung
+       └─ „PIN vergessen?“ → AdultMathReset (17 × 4 = 68) → PinSetup → ParentDashboard
+```
+
+Jeder Lektionsdurchgang hat exakt 10 Aufgaben. Abbruch vor Aufgabe 10 setzt den
+Durchgang zurück (keine Belohnung, kein Abschnitts-Fortschritt). Bei ≥ 6/10 richtig:
+eine Münze + Belohnungsanimation; sonst 0 Münzen und Neustart-Aufforderung.
+
+### 6.1 Lektionsablauf
+
+1. `LessonControllerBase._start_session()` holt die Klassenstufe, lädt 10 Aufgaben
+   über `_build_tasks()` und startet Analytics-Session + Abschnittsversuch.
+2. `LessonShell.set_task()` wählt anhand `task.type` den Eingabemodus:
+   `numpad` (Math), `visual_numpad` (Icon-Gruppen + Numpad, auch eine einzelne
+   Gruppe mit `right: 0`/`operator: ""`), `visual_choice` (Icon-Gruppen +
+   Choice), `order` (Kacheln in eine Slot-Reihe, Tippen/Drag), `dictation`
+   (JSON-Diktat), `choice`, `drag`, `drag_count` (Mengen-Drag mit mehreren
+   Items) oder `audio`. Alle Typen können
+   `prompt_image` (max. ~96 px, Nearest) und `passage` (scrollbar, 22 px) tragen;
+   der Vorlese-Button liest Passage + Prompt. Choice-Objekte mit `color` werden
+   als Farbfelder dargestellt (`hide_label` blendet die Beschriftung aus, das
+   Antippen liest das Label). FillCode nutzt einen eigenen Runner mit
+   `task.type = code` (5x5-Grid) und den Modi `move`, `collect`, `debug` und
+   `loop` auf Stufe 1–5; dort lesen zwei Speaker-Buttons Aufgabe und Tipp vor
+   (kein automatisches Vorlesen).
+3. Antworten werden getrimmt, kleingeschrieben, `ß`→`ss` normalisiert; Zahlen
+   werden numerisch verglichen (führende Nullen sind erlaubt).
+4. Feedback: 1 s grüner Haken/rotes X + Fill-Freude/traurig; Fortschritts-Zitrone
+   wird grün/rot markiert. Danach automatisch die nächste Aufgabe.
+5. Nach Aufgabe 10: 60%-Schwelle (≥ 6/10). Erfolg = Abschnitt zählt, eine Münze,
+   fliegende Münze; Misserfolg = Aufmunterung und „Nochmal versuchen“.
+6. Vorlesen nur auf Klick (Fill oder „Vorlesen“); Antwort-Elemente werden beim
+   Antippen vorgelesen. Kein automatisches Vorlesen.
+
+### 6.2 Fill Flight
+
+- `CoinManager.spend_coins(1)` beim Start; ohne Münze oder bei gesperrten
+  Mini-Games startet das Spiel nicht.
+- Screen-Tap/Maus/Space = Hüpfen. Kollision mit Röhre oder Boden = Permadeath.
+- 3-2-1-Countdown, Pause (Button/Esc/P, `get_tree().paused`), Medaillen
+  (5/15/30) und „Neuer Bestwert!“.
+- 1 Punkt pro passierter Lücke; zusätzliche Sammel-Zitronen in den Lücken
+  geben +1. Lücken werden mit dem Score schmaler, Röhren schneller und
+  schwingen ab Score 5 vertikal; die ersten Röhren sind ruhig.
+- Partikel an Flap/Tod, Trail am Spieler, Screenshake, roter Treffer-Blitz,
+  Sonne/Hügel im Hintergrund. Highscore unter `highscores.fill_flight`.
+  „Nochmal“ kostet wieder eine Münze; der Eltern-Toggle blockiert Start/Retry.
+
+### 6.3 Lemon Jump
+
+- `CoinManager.spend_coins(1)` beim Start/Retry; Eltern-Toggle blockiert.
+- Fill springt automatisch ab; links/rechts über Pfeile, A/D oder Touch-Buttons.
+- Prozedurale Plattformen: statisch (Gras), horizontal bewegt
+  (`AnimatableBody2D`), zerbrechlich, Federplattform (starker Sprung).
+  Kamera folgt nur nach oben; Wolken parallaxen zur Kamera.
+- Sterne über Plattformen (+2), perfekte Landungen (+2 und höherer Sprung),
+  Meilensteine alle 250 Höhenpunkte; Countdown, Pause, Medaillen (80/200/400),
+  Kamerashake, Partikel und „Neuer Bestwert!“.
+- Sturz unter den Bildschirm = Game Over; Score = Höhe + Bonus.
+- `highscores.lemon_jump`; SFX `jump`, `spring`, `break`, `fall`.
+
+### 6.4 Fill Catcher
+
+- `CoinManager.spend_coins(1)` beim Start/Retry; Eltern-Toggle blockiert.
+- Fill am unteren Rand; Steuerung per Pfeilen, A/D, Touch oder Ziehen;
+  Countdown, Pause, Medaillen (30/70/120), „Neuer Bestwert!“.
+- Fallende Objekte: Zitrone +1, Stern +2, Münze +3, goldene Zitrone +5 und
+  +1 Leben, Hindernis −1 Leben.
+- Combo-Multiplikator bis ×5; ab 12 Fängen 6 s Fieber-Modus (×2, Gold-Tint).
+  Beste Serie im Ergebnis; Glow/Wobble der Objekte, Fangkurz-Partikel,
+  Screenshake/Blitz, Hintergrund mit Sonne, Wolken und Theke.
+- 30 Sekunden oder 3 Leben; danach `highscores.fill_catcher`.
+- SFX `point`/`coin` beim Fangen, `success` bei golden, `hit`/`error` bei
+  Treffern, `gameover` am Ende.
+
+### 6.5 FillCode-Lehrpfad
+
+- Vier Lehrpfade `code_k1`–`code_k4`, je 5 Abschnitte à 12 Aufgaben (240 Level).
+- Progression: Sequenz → Drehen → Ecken → Schleifen → Fehlersuche; ab Klasse 2
+  Hindernisse/Sammeln/Sparprogramm, ab Klasse 3 längere Wege/Sammeln+Schleifen/
+  zwei Fehler, ab Klasse 4 Labyrinth/Sammelpfad/Debug-Profi/enge Limits.
+- Didaktische Orientierung: **Code.org CS Fundamentals** (Happy Maps, Maze
+  Sequence, Maze Debugging, Bee Loops) und **Bee-Bot**-Progression
+  (Digital Technologies Hub, „Getting to Know Bee-Bot“), reduziert auf
+  Vorwärts/Links/Rechts/Wiederholen.
+- Jeder Abschnitt ist aufsteigend sortiert; der Validator prüft Lösbarkeit,
+  Debug-Startprogramme (dürfen nicht lösen) und ob Loop-Aufgaben ohne Schleife
+  lösbar wären.
+
+## 7. Lesson-JSON-Schema (`data/lessons/<subject>_k<grade>.json`)
+
+```json
+{
+  "subject": "fill_deutsch",
+  "grade": 1,
+  "language": "de",
+  "sections": [
+    {
+      "id": "de_k1_s01",
+      "title": "Wörter mit A",
+      "type": "dictation",
+      "instruction": "Höre Fill zu und schreibe das Wort.",
+      "tasks": [
+        {
+          "id": "de_k1_s01_t01",
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Affe",
+          "context": "Der Affe klettert auf den Baum.",
+          "answer": "Affe"
+        },
+        {
+          "type": "choice",
+          "prompt": "Drücke auf die Ente.",
+          "answer": "Ente",
+          "choices": [
+            {"value": "Ente", "label": "Ente", "image": "res://assets/ui/animals/ente.png"},
+            {"value": "Elefant", "label": "Elefant", "image": "res://assets/ui/animals/elefant.png"},
+            {"value": "Löwe", "label": "Löwe", "image": "res://assets/ui/animals/loewe.png"},
+            {"value": "Möwe", "label": "Möwe", "image": "res://assets/ui/animals/moewe.png"}
+          ]
+        }
+      ]
+    }
+  ]
+}
+```
+
+Aufgabentypen: `dictation` (Voll-Tastatur), `choice` (Text-, Bild- oder
+Farbfeld-Buttons), `drag` (Snap-in/Tap-to-place, Text oder Bild), `audio`
+(Custom-Sound + Choice). Vorschul-Aufgaben nutzen zusätzlich `visual_numpad`
+(Icon-Gruppen + Numpad; `right: 0` und `operator: ""` für eine Zähl-Gruppe),
+`visual_choice` (Icon-Gruppen + Choice-Buttons), `order` (gemischte Kacheln in
+eine Reihe von Slots; Tippen = nächster freier Slot, Tippen im Slot = zurück,
+Drag-and-Drop; Antwort = Slot-Werte mit `joiner` verbunden; max. 6 Kacheln) und
+`drag_count` (mehrere DragTiles in eine zählende DropZone; Antwort = Anzahl).
+`order` nutzt `tiles`, `joiner` (z. B. `"-"`, `" "`, `", "`) und `answer`.
+Neue Interaktionen (Antwort bleibt ein String über `answer_submitted`):
+`match_pairs`/`memory` (`pairs`, Antwort `links:rechts|…`),
+`sort_bins` (`bins`, `tiles`, Antwort `bin:wert,wert|…`),
+`scene_tap` (`items` oder `scene_image`+`hotspots`, `command`, Antwort = id),
+`story` (`cards` + `questions`, Antwort = Kartenreihenfolge `>` + `|` + Antworten),
+`spot_error` (`tokens`, `wrong_index`, `fix_choices`, Antwort `index:fix`),
+`teach_fill` (Choice mit Begründung), `number_line` (`min/max/target/tolerance`),
+`balance` (`left/weights`), `bar_model` (`parts/total/unknown`),
+`clock_set` (`hour/minute`, Antwort `HH:MM`), `money_pay` (`price_cents/coins`),
+`trace` (`glyph/waypoints`) und `tap_rhythm` (`taps`).
+Optionale Felder:
+`prompt_image` (Bild über/neben dem Prompt), `passage` (scrollbarer Lesetext,
+22 px; Vorlesen liest Passage + Prompt), Choice-`color`/`hide_label`.
+FillCode-JSONs (`code_k1`–`code_k4.json`) verwenden `type: code` mit `start`,
+`goal`, `facing`, `walls`, `max_commands`, `level` (1–5), `mode`
+(`move`, `collect`, `debug`, `loop`, `parsons`, `predict`, `trace_path`,
+`modify`), `hint` sowie optional `collectibles`
+(Zielfelder zum Einsammeln) und `initial_commands` (vorbelegtes, fehlerhaftes
+Programm für Debug-Aufgaben).
+`choices` dürfen Strings oder Objekte `{"value","label","image","color","hide_label"}` sein. `spoken`
+ist der Vorlesetext für Diktate; `context` ist ein optionaler Kontextsatz, den
+der Vorlese-Button zusammen mit dem Wort über TTS vorliest. `LessonLoader` übernimmt die
+Lesson-`language` in jede Aufgabe. `spoken_language` steuert gesprochene
+Diktat-/Audio-Texte (Default: `de` bei Diktat/Mathe, Lesson-Sprache bei `audio`);
+`choice_language` steuert Choice-/Drag-Labels (Default: Lesson-Sprache).
+Prompt, Passage und Kontext werden standardmäßig auf Deutsch vorgelesen;
+`prompt_language` überschreibt das (z. B. englische Hörbefehle), `spoken_language`
+bleibt für Diktat/Keyboard/Töne zuständig. `keyboard_layout: "en"` und
+`max_length` konfigurieren die Voll-Tastatur (QWERTY, längere Sätze).
+`case_sensitive: true` (Aufgabe oder Abschnitt) vergleicht ohne `to_lower`;
+`ß`/`ẞ` werden weiterhin zu `ss`/`SS`, Leerraum wird normalisiert. Default
+`false`; Abschnittswerte werden an Aufgaben ohne eigenes Feld vererbt. Die
+Voll-Tastatur hat eine ⇧-Taste (einmal groß, Doppeltipp = feststellen, ≥64 px)
+und zeigt die Buchstaben in Großschreibung. Für Audio-Aufgaben zusätzlich
+`audio_path: "res://assets/audio/..."` setzen; fehlt die Datei, nutzt der Runner
+TTS als Fallback. Antwortvergleich: getrimmt, standardmäßig Groß-/Kleinschreibung
+ignoriert (`case_sensitive: true` behält sie), `ß` = `ss`, Zahlen numerisch
+(führende Nullen erlaubt). Abschnitte enthalten
+mindestens 10 Aufgaben (Pools); der Loader zieht bei mehr als 10 zufällig 10 und
+mischt die Aufgabenreihenfolge (außer `section.ordered: true`, dann die ersten 10
+in Dateireihenfolge). Choice-Optionen werden gemischt, außer
+`task.shuffle: false`. CodeLessonLoader zieht bei mehr als 10 Leveln 10 und
+sortiert sie nach `level`.
+
+### Eigene Aufgaben-Sammlungen (Aufgaben-Generator)
+
+Der Elternbereich kann eigene Lesson-JSONs erzeugen. Sie liegen unter
+`user://generated_lessons/<subject>/k<grade>/<id>.json` (nicht im Export-Paket)
+und haben dasselbe Schema wie die eingebauten Dateien. Eine Sammlung enthält
+genau einen Abschnitt mit beliebig vielen Aufgaben. `TaskLibrary` liest,
+schreibt, löscht und validiert diese Dateien (atomar über `.tmp`). Bei
+aktivem `parent_settings.task_generator_enabled` hängt `LessonLoader` die
+Sammlungen an die Abschnitte des Fachs an; `MathRunner`, `CodeLessonLoader`,
+`SubjectRegistry` und `ReviewManager` binden sie ebenfalls ein. Beim
+Ausschalten bleiben die Dateien erhalten, werden aber nicht mehr geladen.
+Der Generator-Editor unterstützt alle Lesson-Typen aus `LessonShell`
+(`choice`, `dictation`, `keyboard`, `audio`, `drag`, `numpad`, `order`,
+`visual_numpad`, `visual_choice`, `drag_count`, `match_pairs`, `memory`,
+`sort_bins`, `scene_tap`, `story`, `spot_error`, `teach_fill`, `number_line`,
+`balance`, `bar_model`, `clock_set`, `money_pay`, `trace`, `tap_rhythm`,
+`experiment`, `scenario`, `source_check`, `learn_quiz`) sowie `code` für
+FillCode. Die Masken sind klick-/listenbasiert (Körbe und Karten, Bilder,
+Paare, Fragen, Schritte, Prüfpunkte, Münzen, Start/Ziel); ein optionaler
+Expertenmodus blendet zusätzliches JSON für Sonderfälle ein. Jede Aufgabe kann
+einzeln gelöscht werden; ist die letzte Aufgabe entfernt, wird die JSON-Datei
+mit entfernt. Bilder werden über `AssetPicker` aus `data/picture_index.json`,
+`assets/ui` und `assets/mascot` gewählt.
+
+`data/picture_index.json` ist eine Autoren-/Validator-Hilfe (nicht zur Laufzeit):
+eine Liste mit `id`, `path`, `category`, `de`, `article`, `plural`, `syllables`,
+`anlaut` und `en` für alle 142 Bilder. Der Validator prüft die `res://`-Pfade;
+die Laufzeit liest den Index nicht.
+
+Sachunterricht (280 Aufgaben in 28 Abschnitten): Natur, Technik, Körper,
+Lebensräume, Wetter, Karten, Berufe; Lernkarten-Quiz mit Merksatz-Popup.
+Medienkompetenz (260 Aufgaben in 26 Abschnitten): Medienarten, Werbung,
+Privatsphäre, Passwörter, Quellen, Fake News, Netiquette, KI.
+Deutsch-Inhalte (696 Aufgaben in 57 Abschnitten, didaktisch geprüft): phonologische Bewusstheit
+(Anlaute, Silben, Reime), Bild-Wort-Zuordnung, Hörverstehen, Diktate im
+Kontextsatz, Drag-and-Drop-Satzbausteine, Wortarten/Wortfamilien,
+Rechtschreibung, Satzzeichen, ABC, Zeitformen, vier Fälle, wörtliche Rede und
+Leseverstehen. Quelle der Aufgabenformen: Grundschul-Didaktik (ZUM
+Grundschullernportal, Medienwerkstatt Joguri, Kleine Schule,
+Bildungsbibel/Fluxlernen) – siehe Web-Recherche vom 14.11.2026.
+Englisch-Inhalte (468 Aufgaben in 39 Abschnitten): K1/K2 Hören mit englischer
+TTS und Bildern/Farbfeldern, ab K3 Lesen, Order, Questions, Reading, Spelling,
+Phonics/TPR/Memory/Story-Prototyp.
+Code-Inhalte (288 Aufgaben in 24 Abschnitten): Labyrinth, Sammeln mit
+Schleifen, Fehlersuche, Sparprogramm sowie Programm-Puzzle (Parsons,
+Vorhersage, Weg-Tippen). Math ist mit 63 generativen
+Themenabschnitten im `CURRICULUM` strukturiert; `tools/check_math.gd` prüft
+3.150 Abschnitte/31.500 Aufgaben.
+
+## 8. UI-Palette (aus den Referenzbildern)
+
+| Rolle | Hex |
+|---|---|
+| Fill-Gelb | `#FFE14D` |
+| Zitronen-Schatten | `#FFC928` |
+| Tiefes Teal (Text/Dark) | `#0F4A54` |
+| Teal (Header) | `#1FB6C9` |
+| Aqua (Lektions-Hintergrund) | `#3BE0DC` |
+| FillMath Blau | `#1769E0` |
+| FillDeutsch Orange | `#F28C00` |
+| FillEnglish Rot | `#E33B3B` |
+| FillCode Lila | `#8B3FE8` |
+| Erfolg | `#4CAF50` |
+| Fehler | `#E53935` |
+| Off-White | `#F4F6F8` |
+| Ink | `#24323A` |
+
+Stil: große abgerundete Karten, weiße Aufgaben-Kacheln, dicker dunkler Rand,
+Fill sitzt links neben der Aufgabenbox, 10 Zitronen oben. Fonts: Noto Sans
+Regular/Bold. Touch-Ziele mindestens 60×60 px.
+
+## 9. Qualitätssicherung
+
+- Import/Parse-Check: `godot --headless --path . --editor --quit` (bzw.
+  Godot-MCP `godot_run_project` und Debug-Ausgabe prüfen).
+- Inhaltscheck: `python3 tools/validate_lessons.py` prüft JSON-Struktur, IDs,
+  Pfade, Tippfehler und die Code-Lösbarkeit per BFS; muss 0 Fehler liefern.
+  `tools/check_math.gd` prüft zusätzlich 55 Math-Abschnitte × 50 Durchläufe ×
+  10 Aufgaben (27.500 Aufgaben) auf Duplikate, Antworttypen und Grenzen.
+- Szenen-/Pfadcheck über Godot-MCP (`get_project_info`, `run_project`).
+- Jeder Schritt wird erst abgeschlossen, wenn das Projekt fehlerfrei startet.
+- Export-Presets liegen in `export_presets.cfg`: **Web**, **Android APK**,
+  **Android AAB** (Package `org.fill.learning`). `assets/tts/*` wird nicht in die
+  PCK gepackt; die Web-TTS-Dateien werden separat über `tools/build_web.sh`
+  bereitgestellt, Android nutzt System-TTS.
+- F-Droid: unsigniertes Preset `Android F-Droid` exportiert
+  `build/android/fill-unsigned.apk` (keine GPL-Dateien, System-TTS); F-Droid
+  signiert selbst. Build-Skripte/Metadaten unter `fdroid/`.
+- Mini-Games: Countdown/Pause (Esc/P, `get_tree().paused`), Medaillen,
+  Sammel-Zitronen (Flight), Sterne/Perfekt/Feder (Jump), Combo/Fieber/goldene
+  Zitrone (Catcher) in Headless-Tests und 1280×720-Screenshots geprüft.
+- Getestete Abläufe: Save/Backup, PIN-Setup/-Dialog/Reset, Menü-Navigation,
+  Eltern-Toggle/Reset, alle Fächer-/Klassen-Lehrpfade, 10-Aufgaben-Flow inkl.
+  Erfolg/Misserfolg, Feedback, Münzvergabe, Fill-Flight-Score/Highscore/Gate,
+  FillCode-Lösungsdurchlauf, Minigame-Hub-Sperre, Lemon-Jump-Sprung/Highscore,
+  Fill-Catcher-Fangen/Leben/Timer, Vorschul-Bilder-Rechnen und Mengen-Drag
+  (Hinzufügen/Leeren/Prüfen), FillCode-Stufen 1–5 inkl. Sammeln, Debug,
+  Schleifen und Vorlese-/Tipp-Buttons. Aufgaben-Generator: alle Formulare,
+  JSON-Speichern/-Laden, Einzel-Löschen, Mathe-/Code-Einbindung und
+  Aktivieren/Deaktivieren headless geprüft.
+- Szenenwechsel `MainMenu → MathRunner → MainMenu → FillFlight → MainMenu`
+  per Integrationstest geprüft; Web-Build (268 MB) und Android-Debug-APK
+  (41 MB, signiert) erfolgreich erzeugt (`build/web/`,
+  `build/android/fill-debug.apk`). Der Web-Build wurde über einen lokalen
+  HTTP-Server mit 200/`index.html` und TTS-Einbindung geprüft; der APK-Start auf
+  einem Gerät wurde nicht geprüft (adb nicht erreichbar/kein Gerät). Piper-WASM
+  wurde zuvor im Browser (Firefox ohne
+  Web-Speech-Stimmen) synthetisiert und abgespielt; das Android-AAB-Preset ist
+  fertig, die Release-Signatur erfolgt mit dem Keystore des Betreibers.
+
+## 10. Fahrplan-Status
+
+| Schritt | Inhalt | Status |
+|---|---|---|
+| 1 | Struktur, Doku, Autoloads, Speichersystem | ✅ |
+| 2 | UI-Framework, 2x2-Menü, ComingSoon, PIN | ✅ |
+| 3 | Elternbereich, dynamische Tabs, Reset | ✅ |
+| 4 | Lesson Runner, Eingabemodi, Progress, Belohnung | ✅ |
+| 5 | Fill Flight, Export-Presets, Endprüfung | ✅ |
+| 6 | FillCode, FillEnglish, Lemon Jump, Fill Catcher, Minigame-Hub | ✅ |

@@ -1,0 +1,224 @@
+class_name MinigameHub
+extends Control
+
+signal back_requested
+signal game_selected(game_id: String, scene_path: String)
+
+const GAMES := [
+	{
+		"id": "fill_flight",
+		"title": "Fill Flight",
+		"tagline": "Fliege durch die grünen Röhren.",
+		"icon_mode": "flight",
+		"thumbnail": "res://assets/ui/minigames/fill_flight.png",
+		"scene": "res://src/minigames/fill_flight/FillFlight.tscn"
+	},
+	{
+		"id": "lemon_jump",
+		"title": "Lemon Jump",
+		"tagline": "Hüpfe immer höher von Plattform zu Plattform.",
+		"icon_mode": "jump",
+		"thumbnail": "res://assets/ui/minigames/lemon_jump.png",
+		"scene": "res://src/minigames/lemon_jump/LemonJump.tscn"
+	},
+	{
+		"id": "fill_catcher",
+		"title": "Fill Catcher",
+		"tagline": "Fange Sterne und Zitronen, weiche den Stacheln aus.",
+		"icon_mode": "catch",
+		"thumbnail": "res://assets/ui/minigames/fill_catcher.png",
+		"scene": "res://src/minigames/fill_catcher/FillCatcher.tscn"
+	}
+]
+const SPEAK_TEXT := ("Wähle ein Spiel. Jeder Versuch kostet eine Münze. " +
+	"Fill Flight: Fliege durch die Röhren. " +
+	"Lemon Jump: Hüpfe immer höher. " +
+	"Fill Catcher: Fange Sterne und weiche den Stacheln aus.")
+
+var _play_buttons: Dictionary = {}
+var _highscore_labels: Dictionary = {}
+
+@onready var back_button: Button = $RootMargin/VBox/Header/BackButton
+@onready var header: HBoxContainer = $RootMargin/VBox/Header
+@onready var title_label: Label = $RootMargin/VBox/Header/TitleBox/TitleLabel
+@onready var subtitle_label: Label = $RootMargin/VBox/Header/TitleBox/SubtitleLabel
+@onready var coin_label: Label = $RootMargin/VBox/Header/CoinPill/CoinRow/CoinLabel
+@onready var lock_banner: PanelContainer = $RootMargin/VBox/LockBanner
+@onready var lock_label: Label = $RootMargin/VBox/LockBanner/LockLabel
+@onready var games_row: HBoxContainer = $RootMargin/VBox/GamesCenter/GamesRow
+@onready var footer_label: Label = $RootMargin/VBox/FooterLabel
+
+
+func _ready() -> void:
+	theme = FillTheme.get_theme()
+	_build_backdrop()
+	FillTheme.style_title(title_label, 32, FillTheme.TEAL_DEEP)
+	FillTheme.style_label(subtitle_label, 16, FillTheme.MUTED, false)
+	FillTheme.style_label(lock_label, 19, Color("#8A3B00"), true)
+	FillTheme.style_label(footer_label, 16, FillTheme.INK, true)
+	FillTheme.apply_button_skin(back_button, FillTheme.WHITE, FillTheme.TEAL_DEEP, 27)
+	back_button.add_theme_font_override("font", FillTheme.bold_font())
+	back_button.add_theme_font_size_override("font_size", 28)
+	lock_banner.add_theme_stylebox_override("panel", FillTheme.rounded_style(Color("#FFE9A3"), 18, 20, 10))
+	back_button.pressed.connect(_on_back_pressed)
+	_add_speaker()
+	CoinManager.coins_changed.connect(_on_coins_changed)
+	_build_cards()
+	_refresh()
+
+
+func _build_backdrop() -> void:
+	var decor := HubDecor.new()
+	add_child(decor)
+	move_child(decor, 2)
+
+
+func _add_speaker() -> void:
+	var speaker := GameKit.make_speaker(SPEAK_TEXT)
+	speaker.name = "SpeakButton"
+	speaker.custom_minimum_size = Vector2(146, 44)
+	header.add_child(speaker)
+	var spacer := header.get_node_or_null("Spacer")
+	if spacer != null:
+		header.move_child(speaker, spacer.get_index())
+
+
+func _build_cards() -> void:
+	for child in games_row.get_children():
+		games_row.remove_child(child)
+		child.queue_free()
+	_play_buttons.clear()
+	_highscore_labels.clear()
+	for game in GAMES:
+		var card := PanelContainer.new()
+		card.custom_minimum_size = Vector2(330, 474)
+		card.add_theme_stylebox_override("panel", FillTheme.card_style())
+		games_row.add_child(card)
+		var box := VBoxContainer.new()
+		box.add_theme_constant_override("separation", 8)
+		card.add_child(box)
+		box.add_child(_build_banner(game))
+		var title := Label.new()
+		title.text = str(game.get("title", "Mini-Game"))
+		title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		FillTheme.style_title(title, 26, FillTheme.TEAL_DEEP)
+		box.add_child(title)
+		var tagline := Label.new()
+		tagline.text = str(game.get("tagline", ""))
+		tagline.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		tagline.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		FillTheme.style_label(tagline, 16, FillTheme.MUTED, false)
+		box.add_child(tagline)
+		var highscore := Label.new()
+		highscore.text = "Bestwert: 0"
+		highscore.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		FillTheme.style_title(highscore, 19, FillTheme.TEAL_DEEP)
+		box.add_child(highscore)
+		var cost := Label.new()
+		cost.text = "eine Münze pro Versuch"
+		cost.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		FillTheme.style_label(cost, 15, FillTheme.MUTED, false)
+		box.add_child(cost)
+		var spacer := Control.new()
+		spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		box.add_child(spacer)
+		var play_button := Button.new()
+		play_button.text = "Öffnen"
+		play_button.custom_minimum_size = Vector2(0, 64)
+		play_button.focus_mode = Control.FOCUS_ALL
+		play_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		play_button.pressed.connect(_on_play_pressed.bind(game))
+		box.add_child(play_button)
+		var game_id := str(game.get("id", ""))
+		_play_buttons[game_id] = play_button
+		_highscore_labels[game_id] = highscore
+
+
+func _build_banner(game: Dictionary) -> Control:
+	var banner := PanelContainer.new()
+	banner.custom_minimum_size = Vector2(300, 169)
+	banner.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	var style := FillTheme.rounded_style(Color.WHITE, 24, 0, 0)
+	style.shadow_color = Color(0.04, 0.15, 0.18, 0.16)
+	style.shadow_size = 7
+	style.shadow_offset = Vector2(0, 3)
+	banner.add_theme_stylebox_override("panel", style)
+	var thumbnail := str(game.get("thumbnail", ""))
+	if not thumbnail.is_empty() and ResourceLoader.exists(thumbnail):
+		var image := TextureRect.new()
+		image.custom_minimum_size = Vector2(300, 169)
+		image.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		image.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		image.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		image.texture = load(thumbnail) as Texture2D
+		banner.add_child(image)
+		return banner
+	var icon := GameIcon.new()
+	icon.mode = str(game.get("icon_mode", "flight"))
+	icon.custom_minimum_size = Vector2(110, 110)
+	icon.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	banner.add_child(icon)
+	return banner
+
+
+func _refresh() -> void:
+	var enabled := SaveManager.is_minigames_enabled()
+	var coins := CoinManager.get_coins()
+	coin_label.text = str(coins)
+	lock_banner.visible = not enabled
+	footer_label.visible = enabled and coins < 1
+	if not enabled:
+		footer_label.text = ""
+	elif coins < 1:
+		footer_label.text = "Du brauchst eine Münze. Verdiene sie in einer Lektion."
+	else:
+		footer_label.text = ""
+	for game in GAMES:
+		var game_id := str(game.get("id", ""))
+		var highscore := _highscore_labels.get(game_id) as Label
+		if highscore != null:
+			highscore.text = "Bestwert: %d" % SaveManager.get_highscore(game_id)
+		var button := _play_buttons.get(game_id) as Button
+		if button == null:
+			continue
+		button.disabled = not enabled or coins < 1
+		if not enabled:
+			button.text = "Von Eltern gesperrt"
+		elif coins < 1:
+			button.text = "Keine Münze"
+		else:
+			button.text = "Öffnen"
+		var background := FillTheme.YELLOW if not button.disabled else Color("#E4E9EC")
+		var text_color := FillTheme.TEAL_DEEP if not button.disabled else FillTheme.MUTED
+		FillTheme.apply_button_skin(button, background, text_color, 22)
+		FillTheme.style_button_text(button, 21, text_color)
+		button.add_theme_color_override("font_disabled_color", FillTheme.MUTED)
+
+
+func _on_play_pressed(game: Dictionary) -> void:
+	if not SaveManager.is_minigames_enabled():
+		SFXManager.play_error()
+		_refresh()
+		return
+	if not CoinManager.can_afford(1):
+		SFXManager.play_error()
+		_refresh()
+		return
+	var scene_path := str(game.get("scene", ""))
+	if scene_path.is_empty() or not ResourceLoader.exists(scene_path):
+		SFXManager.play_error()
+		return
+	SFXManager.play_pop()
+	game_selected.emit(str(game.get("id", "")), scene_path)
+
+
+func _on_back_pressed() -> void:
+	SFXManager.play_click()
+	back_requested.emit()
+
+
+func _on_coins_changed(_coins: int) -> void:
+	_refresh()

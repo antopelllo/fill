@@ -1,0 +1,41 @@
+# F-Droid-Metadata-Vorlage für Fill (org.fill.learning)
+# Diese Datei gehört in das fdroiddata-Repository (metadata/org.fill.learning.yml),
+# nicht in den App-Build. Platzhalter <...> ersetzen.
+Categories:
+  - Education
+License: MIT
+AuthorName: Fill contributors
+WebSite: https://<deine-domain>/fill
+SourceCode: https://<dein-repo>/fill
+IssueTracker: https://<dein-repo>/fill/issues
+Changelog: https://<dein-repo>/fill/blob/main/CHANGELOG.md
+
+Summary: Lern-App für Vorschule bis Klasse 4
+Description: |
+  Fill begleitet Kinder von der Vorschule bis zur 4. Klasse mit Aufgaben zu
+  Mathematik, Deutsch, Englisch und ersten Programmierkonzepten. Dazu kommen
+  drei Mini-Games. Die App speichert alles lokal, sammelt keine Daten, zeigt
+  keine Werbung und benötigt keine Internetverbindung.
+
+  Auf Android nutzt Fill die System-Sprachausgabe. Das optionale neuronale
+  Piper-Stimmenpaket ist nicht Teil der Android-APK; es steht nur im
+  Web-/Desktop-Release zur Verfügung.
+
+RepoType: git
+Repo: https://<dein-repo>/fill.git
+
+Builds:
+  - versionName: "1.0"
+    versionCode: 1
+    commit: <tag-oder-commit>
+    subdir: .
+    prebuild: ./fdroid/prebuild.sh
+    build: ./fdroid/build.sh
+    output: build/android/fill-unsigned.apk
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+CurrentVersion: "1.0"
+CurrentVersionCode: 1
+
+AntiFeatures: []

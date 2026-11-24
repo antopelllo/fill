@@ -1,0 +1,1369 @@
+{
+  "subject": "fill_sachunterricht",
+  "language": "de",
+  "grade": 4,
+  "sections": [
+    {
+      "id": "su_k4_s01",
+      "title": "Körper & Ernährung",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "su_k4_s01_t01",
+          "type": "learn_quiz",
+          "prompt": "Was stimmt über Körper & Ernährung?",
+          "spoken": "Was stimmt über Körper & Ernährung?",
+          "info_title": "Forscherwissen",
+          "info": "Obst und Gemüse liefern Vitamine. Der Körper braucht Wasser. Zu viel Zucker ist ungesund. Nährstoffe geben Energie.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Obst und Gemüse liefern Vitamine.",
+            "Obst enthält keine Vitamine.",
+            "Der Körper braucht kein Wasser."
+          ],
+          "answer": "Obst und Gemüse liefern Vitamine.",
+          "info_items": [
+            "Obst und Gemüse liefern Vitamine.",
+            "Der Körper braucht Wasser.",
+            "Zu viel Zucker ist ungesund.",
+            "Nährstoffe geben Energie."
+          ]
+        },
+        {
+          "id": "su_k4_s01_t02",
+          "type": "learn_quiz",
+          "prompt": "Was hast du dir gemerkt?",
+          "spoken": "Was hast du dir gemerkt?",
+          "info_title": "Forscherwissen",
+          "info": "Obst und Gemüse liefern Vitamine. Der Körper braucht Wasser. Zu viel Zucker ist ungesund. Nährstoffe geben Energie.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Der Körper braucht Wasser.",
+            "Der Körper braucht kein Wasser.",
+            "Zucker ist ein Gemüse."
+          ],
+          "answer": "Der Körper braucht Wasser.",
+          "info_items": [
+            "Obst und Gemüse liefern Vitamine.",
+            "Der Körper braucht Wasser.",
+            "Zu viel Zucker ist ungesund.",
+            "Nährstoffe geben Energie."
+          ]
+        },
+        {
+          "id": "su_k4_s01_t03",
+          "type": "learn_quiz",
+          "prompt": "Welche Aussage passt zu Körper & Ernährung?",
+          "spoken": "Welche Aussage passt zu Körper & Ernährung?",
+          "info_title": "Forscherwissen",
+          "info": "Obst und Gemüse liefern Vitamine. Der Körper braucht Wasser. Zu viel Zucker ist ungesund. Nährstoffe geben Energie.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Zu viel Zucker ist ungesund.",
+            "Zucker ist ein Gemüse.",
+            "Obst enthält keine Vitamine."
+          ],
+          "answer": "Zu viel Zucker ist ungesund.",
+          "info_items": [
+            "Obst und Gemüse liefern Vitamine.",
+            "Der Körper braucht Wasser.",
+            "Zu viel Zucker ist ungesund.",
+            "Nährstoffe geben Energie."
+          ]
+        },
+        {
+          "id": "su_k4_s01_t04",
+          "type": "learn_quiz",
+          "prompt": "Was gehört zu Körper & Ernährung?",
+          "spoken": "Was gehört zu Körper & Ernährung?",
+          "info_title": "Forscherwissen",
+          "info": "Obst und Gemüse liefern Vitamine. Der Körper braucht Wasser. Zu viel Zucker ist ungesund. Nährstoffe geben Energie.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Nährstoffe geben Energie.",
+            "Obst enthält keine Vitamine.",
+            "Der Körper braucht kein Wasser."
+          ],
+          "answer": "Nährstoffe geben Energie.",
+          "info_items": [
+            "Obst und Gemüse liefern Vitamine.",
+            "Der Körper braucht Wasser.",
+            "Zu viel Zucker ist ungesund.",
+            "Nährstoffe geben Energie."
+          ]
+        },
+        {
+          "id": "su_k4_s01_t05",
+          "type": "learn_quiz",
+          "prompt": "Welche Aussage ist richtig?",
+          "spoken": "Welche Aussage ist richtig?",
+          "info_title": "Forscherwissen",
+          "info": "Obst und Gemüse liefern Vitamine. Der Körper braucht Wasser. Zu viel Zucker ist ungesund. Nährstoffe geben Energie.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Obst und Gemüse liefern Vitamine.",
+            "Der Körper braucht kein Wasser.",
+            "Zucker ist ein Gemüse."
+          ],
+          "answer": "Obst und Gemüse liefern Vitamine.",
+          "info_items": [
+            "Obst und Gemüse liefern Vitamine.",
+            "Der Körper braucht Wasser.",
+            "Zu viel Zucker ist ungesund.",
+            "Nährstoffe geben Energie."
+          ]
+        },
+        {
+          "id": "su_k4_s01_t06",
+          "type": "learn_quiz",
+          "prompt": "Was passt zu Körper & Ernährung?",
+          "spoken": "Was passt zu Körper & Ernährung?",
+          "info_title": "Forscherwissen",
+          "info": "Obst und Gemüse liefern Vitamine. Der Körper braucht Wasser. Zu viel Zucker ist ungesund. Nährstoffe geben Energie.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Der Körper braucht Wasser.",
+            "Obst enthält keine Vitamine.",
+            "Der Körper braucht kein Wasser."
+          ],
+          "answer": "Der Körper braucht Wasser.",
+          "info_items": [
+            "Obst und Gemüse liefern Vitamine.",
+            "Der Körper braucht Wasser.",
+            "Zu viel Zucker ist ungesund.",
+            "Nährstoffe geben Energie."
+          ]
+        },
+        {
+          "id": "su_k4_s01_t07",
+          "type": "learn_quiz",
+          "prompt": "Was hast du gelernt?",
+          "spoken": "Was hast du gelernt?",
+          "info_title": "Forscherwissen",
+          "info": "Obst und Gemüse liefern Vitamine. Der Körper braucht Wasser. Zu viel Zucker ist ungesund. Nährstoffe geben Energie.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Zu viel Zucker ist ungesund.",
+            "Obst enthält keine Vitamine.",
+            "Der Körper braucht kein Wasser."
+          ],
+          "answer": "Zu viel Zucker ist ungesund.",
+          "info_items": [
+            "Obst und Gemüse liefern Vitamine.",
+            "Der Körper braucht Wasser.",
+            "Zu viel Zucker ist ungesund.",
+            "Nährstoffe geben Energie."
+          ]
+        },
+        {
+          "id": "su_k4_s01_t08",
+          "type": "learn_quiz",
+          "prompt": "Welches Wissen passt?",
+          "spoken": "Welches Wissen passt?",
+          "info_title": "Forscherwissen",
+          "info": "Obst und Gemüse liefern Vitamine. Der Körper braucht Wasser. Zu viel Zucker ist ungesund. Nährstoffe geben Energie.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Nährstoffe geben Energie.",
+            "Zucker ist ein Gemüse.",
+            "Obst enthält keine Vitamine."
+          ],
+          "answer": "Nährstoffe geben Energie.",
+          "info_items": [
+            "Obst und Gemüse liefern Vitamine.",
+            "Der Körper braucht Wasser.",
+            "Zu viel Zucker ist ungesund.",
+            "Nährstoffe geben Energie."
+          ]
+        },
+        {
+          "id": "su_k4_s01_t09",
+          "type": "learn_quiz",
+          "prompt": "Was weißt du jetzt?",
+          "spoken": "Was weißt du jetzt?",
+          "info_title": "Forscherwissen",
+          "info": "Obst und Gemüse liefern Vitamine. Der Körper braucht Wasser. Zu viel Zucker ist ungesund. Nährstoffe geben Energie.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Obst und Gemüse liefern Vitamine.",
+            "Obst enthält keine Vitamine.",
+            "Der Körper braucht kein Wasser."
+          ],
+          "answer": "Obst und Gemüse liefern Vitamine.",
+          "info_items": [
+            "Obst und Gemüse liefern Vitamine.",
+            "Der Körper braucht Wasser.",
+            "Zu viel Zucker ist ungesund.",
+            "Nährstoffe geben Energie."
+          ]
+        },
+        {
+          "id": "su_k4_s01_t10",
+          "type": "learn_quiz",
+          "prompt": "Was ist wichtig zu wissen?",
+          "spoken": "Was ist wichtig zu wissen?",
+          "info_title": "Forscherwissen",
+          "info": "Obst und Gemüse liefern Vitamine. Der Körper braucht Wasser. Zu viel Zucker ist ungesund. Nährstoffe geben Energie.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Obst und Gemüse liefern Vitamine.",
+            "Obst enthält keine Vitamine.",
+            "Der Körper braucht kein Wasser."
+          ],
+          "answer": "Obst und Gemüse liefern Vitamine.",
+          "info_items": [
+            "Obst und Gemüse liefern Vitamine.",
+            "Der Körper braucht Wasser.",
+            "Zu viel Zucker ist ungesund.",
+            "Nährstoffe geben Energie."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "su_k4_s02",
+      "title": "Ökosysteme",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "su_k4_s02_t01",
+          "type": "learn_quiz",
+          "prompt": "Was stimmt über Ökosysteme?",
+          "spoken": "Was stimmt über Ökosysteme?",
+          "info_title": "Forscherwissen",
+          "info": "Eine Nahrungskette zeigt, wer wen frisst. Pflanzen sind Produzenten. Tiere finden im Lebensraum Nahrung. Ein Ökosystem besteht aus Lebewesen und Umwelt.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Eine Nahrungskette zeigt, wer wen frisst.",
+            "Pflanzen fressen Tiere.",
+            "Eine Nahrungskette beginnt immer mit Fleisch."
+          ],
+          "answer": "Eine Nahrungskette zeigt, wer wen frisst.",
+          "info_items": [
+            "Eine Nahrungskette zeigt, wer wen frisst.",
+            "Pflanzen sind Produzenten.",
+            "Tiere finden im Lebensraum Nahrung.",
+            "Ein Ökosystem besteht aus Lebewesen und Umwelt."
+          ]
+        },
+        {
+          "id": "su_k4_s02_t02",
+          "type": "learn_quiz",
+          "prompt": "Was hast du dir gemerkt?",
+          "spoken": "Was hast du dir gemerkt?",
+          "info_title": "Forscherwissen",
+          "info": "Eine Nahrungskette zeigt, wer wen frisst. Pflanzen sind Produzenten. Tiere finden im Lebensraum Nahrung. Ein Ökosystem besteht aus Lebewesen und Umwelt.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Pflanzen sind Produzenten.",
+            "Eine Nahrungskette beginnt immer mit Fleisch.",
+            "Ein Ökosystem braucht keine Umwelt."
+          ],
+          "answer": "Pflanzen sind Produzenten.",
+          "info_items": [
+            "Eine Nahrungskette zeigt, wer wen frisst.",
+            "Pflanzen sind Produzenten.",
+            "Tiere finden im Lebensraum Nahrung.",
+            "Ein Ökosystem besteht aus Lebewesen und Umwelt."
+          ]
+        },
+        {
+          "id": "su_k4_s02_t03",
+          "type": "learn_quiz",
+          "prompt": "Welche Aussage passt zu Ökosysteme?",
+          "spoken": "Welche Aussage passt zu Ökosysteme?",
+          "info_title": "Forscherwissen",
+          "info": "Eine Nahrungskette zeigt, wer wen frisst. Pflanzen sind Produzenten. Tiere finden im Lebensraum Nahrung. Ein Ökosystem besteht aus Lebewesen und Umwelt.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Tiere finden im Lebensraum Nahrung.",
+            "Ein Ökosystem braucht keine Umwelt.",
+            "Pflanzen fressen Tiere."
+          ],
+          "answer": "Tiere finden im Lebensraum Nahrung.",
+          "info_items": [
+            "Eine Nahrungskette zeigt, wer wen frisst.",
+            "Pflanzen sind Produzenten.",
+            "Tiere finden im Lebensraum Nahrung.",
+            "Ein Ökosystem besteht aus Lebewesen und Umwelt."
+          ]
+        },
+        {
+          "id": "su_k4_s02_t04",
+          "type": "learn_quiz",
+          "prompt": "Was gehört zu Ökosysteme?",
+          "spoken": "Was gehört zu Ökosysteme?",
+          "info_title": "Forscherwissen",
+          "info": "Eine Nahrungskette zeigt, wer wen frisst. Pflanzen sind Produzenten. Tiere finden im Lebensraum Nahrung. Ein Ökosystem besteht aus Lebewesen und Umwelt.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Ökosystem besteht aus Lebewesen und Umwelt.",
+            "Pflanzen fressen Tiere.",
+            "Eine Nahrungskette beginnt immer mit Fleisch."
+          ],
+          "answer": "Ein Ökosystem besteht aus Lebewesen und Umwelt.",
+          "info_items": [
+            "Eine Nahrungskette zeigt, wer wen frisst.",
+            "Pflanzen sind Produzenten.",
+            "Tiere finden im Lebensraum Nahrung.",
+            "Ein Ökosystem besteht aus Lebewesen und Umwelt."
+          ]
+        },
+        {
+          "id": "su_k4_s02_t05",
+          "type": "learn_quiz",
+          "prompt": "Welche Aussage ist richtig?",
+          "spoken": "Welche Aussage ist richtig?",
+          "info_title": "Forscherwissen",
+          "info": "Eine Nahrungskette zeigt, wer wen frisst. Pflanzen sind Produzenten. Tiere finden im Lebensraum Nahrung. Ein Ökosystem besteht aus Lebewesen und Umwelt.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Eine Nahrungskette zeigt, wer wen frisst.",
+            "Eine Nahrungskette beginnt immer mit Fleisch.",
+            "Ein Ökosystem braucht keine Umwelt."
+          ],
+          "answer": "Eine Nahrungskette zeigt, wer wen frisst.",
+          "info_items": [
+            "Eine Nahrungskette zeigt, wer wen frisst.",
+            "Pflanzen sind Produzenten.",
+            "Tiere finden im Lebensraum Nahrung.",
+            "Ein Ökosystem besteht aus Lebewesen und Umwelt."
+          ]
+        },
+        {
+          "id": "su_k4_s02_t06",
+          "type": "learn_quiz",
+          "prompt": "Was passt zu Ökosysteme?",
+          "spoken": "Was passt zu Ökosysteme?",
+          "info_title": "Forscherwissen",
+          "info": "Eine Nahrungskette zeigt, wer wen frisst. Pflanzen sind Produzenten. Tiere finden im Lebensraum Nahrung. Ein Ökosystem besteht aus Lebewesen und Umwelt.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Pflanzen sind Produzenten.",
+            "Pflanzen fressen Tiere.",
+            "Eine Nahrungskette beginnt immer mit Fleisch."
+          ],
+          "answer": "Pflanzen sind Produzenten.",
+          "info_items": [
+            "Eine Nahrungskette zeigt, wer wen frisst.",
+            "Pflanzen sind Produzenten.",
+            "Tiere finden im Lebensraum Nahrung.",
+            "Ein Ökosystem besteht aus Lebewesen und Umwelt."
+          ]
+        },
+        {
+          "id": "su_k4_s02_t07",
+          "type": "learn_quiz",
+          "prompt": "Was hast du gelernt?",
+          "spoken": "Was hast du gelernt?",
+          "info_title": "Forscherwissen",
+          "info": "Eine Nahrungskette zeigt, wer wen frisst. Pflanzen sind Produzenten. Tiere finden im Lebensraum Nahrung. Ein Ökosystem besteht aus Lebewesen und Umwelt.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Tiere finden im Lebensraum Nahrung.",
+            "Pflanzen fressen Tiere.",
+            "Eine Nahrungskette beginnt immer mit Fleisch."
+          ],
+          "answer": "Tiere finden im Lebensraum Nahrung.",
+          "info_items": [
+            "Eine Nahrungskette zeigt, wer wen frisst.",
+            "Pflanzen sind Produzenten.",
+            "Tiere finden im Lebensraum Nahrung.",
+            "Ein Ökosystem besteht aus Lebewesen und Umwelt."
+          ]
+        },
+        {
+          "id": "su_k4_s02_t08",
+          "type": "learn_quiz",
+          "prompt": "Welches Wissen passt?",
+          "spoken": "Welches Wissen passt?",
+          "info_title": "Forscherwissen",
+          "info": "Eine Nahrungskette zeigt, wer wen frisst. Pflanzen sind Produzenten. Tiere finden im Lebensraum Nahrung. Ein Ökosystem besteht aus Lebewesen und Umwelt.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Ökosystem besteht aus Lebewesen und Umwelt.",
+            "Ein Ökosystem braucht keine Umwelt.",
+            "Pflanzen fressen Tiere."
+          ],
+          "answer": "Ein Ökosystem besteht aus Lebewesen und Umwelt.",
+          "info_items": [
+            "Eine Nahrungskette zeigt, wer wen frisst.",
+            "Pflanzen sind Produzenten.",
+            "Tiere finden im Lebensraum Nahrung.",
+            "Ein Ökosystem besteht aus Lebewesen und Umwelt."
+          ]
+        },
+        {
+          "id": "su_k4_s02_t09",
+          "type": "learn_quiz",
+          "prompt": "Was weißt du jetzt?",
+          "spoken": "Was weißt du jetzt?",
+          "info_title": "Forscherwissen",
+          "info": "Eine Nahrungskette zeigt, wer wen frisst. Pflanzen sind Produzenten. Tiere finden im Lebensraum Nahrung. Ein Ökosystem besteht aus Lebewesen und Umwelt.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Eine Nahrungskette zeigt, wer wen frisst.",
+            "Pflanzen fressen Tiere.",
+            "Eine Nahrungskette beginnt immer mit Fleisch."
+          ],
+          "answer": "Eine Nahrungskette zeigt, wer wen frisst.",
+          "info_items": [
+            "Eine Nahrungskette zeigt, wer wen frisst.",
+            "Pflanzen sind Produzenten.",
+            "Tiere finden im Lebensraum Nahrung.",
+            "Ein Ökosystem besteht aus Lebewesen und Umwelt."
+          ]
+        },
+        {
+          "id": "su_k4_s02_t10",
+          "type": "learn_quiz",
+          "prompt": "Was ist wichtig zu wissen?",
+          "spoken": "Was ist wichtig zu wissen?",
+          "info_title": "Forscherwissen",
+          "info": "Eine Nahrungskette zeigt, wer wen frisst. Pflanzen sind Produzenten. Tiere finden im Lebensraum Nahrung. Ein Ökosystem besteht aus Lebewesen und Umwelt.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Eine Nahrungskette zeigt, wer wen frisst.",
+            "Pflanzen fressen Tiere.",
+            "Eine Nahrungskette beginnt immer mit Fleisch."
+          ],
+          "answer": "Eine Nahrungskette zeigt, wer wen frisst.",
+          "info_items": [
+            "Eine Nahrungskette zeigt, wer wen frisst.",
+            "Pflanzen sind Produzenten.",
+            "Tiere finden im Lebensraum Nahrung.",
+            "Ein Ökosystem besteht aus Lebewesen und Umwelt."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "su_k4_s03",
+      "title": "Experimente & Modelle",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "su_k4_s03_t01",
+          "type": "learn_quiz",
+          "prompt": "Was stimmt über Experimente & Modelle?",
+          "spoken": "Was stimmt über Experimente & Modelle?",
+          "info_title": "Forscherwissen",
+          "info": "Eine Vermutung steht am Anfang eines Experiments. Beim Beobachten achtet man auf Veränderungen. Man verändert nur eine Bedingung. Messen macht Ergebnisse vergleichbar.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Eine Vermutung steht am Anfang eines Experiments.",
+            "Ein Experiment braucht keine Beobachtung.",
+            "Man verändert alle Bedingungen gleichzeitig."
+          ],
+          "answer": "Eine Vermutung steht am Anfang eines Experiments.",
+          "info_items": [
+            "Eine Vermutung steht am Anfang eines Experiments.",
+            "Beim Beobachten achtet man auf Veränderungen.",
+            "Man verändert nur eine Bedingung.",
+            "Messen macht Ergebnisse vergleichbar."
+          ]
+        },
+        {
+          "id": "su_k4_s03_t02",
+          "type": "learn_quiz",
+          "prompt": "Was hast du dir gemerkt?",
+          "spoken": "Was hast du dir gemerkt?",
+          "info_title": "Forscherwissen",
+          "info": "Eine Vermutung steht am Anfang eines Experiments. Beim Beobachten achtet man auf Veränderungen. Man verändert nur eine Bedingung. Messen macht Ergebnisse vergleichbar.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Beim Beobachten achtet man auf Veränderungen.",
+            "Man verändert alle Bedingungen gleichzeitig.",
+            "Messen ist beim Experiment verboten."
+          ],
+          "answer": "Beim Beobachten achtet man auf Veränderungen.",
+          "info_items": [
+            "Eine Vermutung steht am Anfang eines Experiments.",
+            "Beim Beobachten achtet man auf Veränderungen.",
+            "Man verändert nur eine Bedingung.",
+            "Messen macht Ergebnisse vergleichbar."
+          ]
+        },
+        {
+          "id": "su_k4_s03_t03",
+          "type": "learn_quiz",
+          "prompt": "Welche Aussage passt zu Experimente & Modelle?",
+          "spoken": "Welche Aussage passt zu Experimente & Modelle?",
+          "info_title": "Forscherwissen",
+          "info": "Eine Vermutung steht am Anfang eines Experiments. Beim Beobachten achtet man auf Veränderungen. Man verändert nur eine Bedingung. Messen macht Ergebnisse vergleichbar.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Man verändert nur eine Bedingung.",
+            "Messen ist beim Experiment verboten.",
+            "Ein Experiment braucht keine Beobachtung."
+          ],
+          "answer": "Man verändert nur eine Bedingung.",
+          "info_items": [
+            "Eine Vermutung steht am Anfang eines Experiments.",
+            "Beim Beobachten achtet man auf Veränderungen.",
+            "Man verändert nur eine Bedingung.",
+            "Messen macht Ergebnisse vergleichbar."
+          ]
+        },
+        {
+          "id": "su_k4_s03_t04",
+          "type": "learn_quiz",
+          "prompt": "Was gehört zu Experimente & Modelle?",
+          "spoken": "Was gehört zu Experimente & Modelle?",
+          "info_title": "Forscherwissen",
+          "info": "Eine Vermutung steht am Anfang eines Experiments. Beim Beobachten achtet man auf Veränderungen. Man verändert nur eine Bedingung. Messen macht Ergebnisse vergleichbar.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Messen macht Ergebnisse vergleichbar.",
+            "Ein Experiment braucht keine Beobachtung.",
+            "Man verändert alle Bedingungen gleichzeitig."
+          ],
+          "answer": "Messen macht Ergebnisse vergleichbar.",
+          "info_items": [
+            "Eine Vermutung steht am Anfang eines Experiments.",
+            "Beim Beobachten achtet man auf Veränderungen.",
+            "Man verändert nur eine Bedingung.",
+            "Messen macht Ergebnisse vergleichbar."
+          ]
+        },
+        {
+          "id": "su_k4_s03_t05",
+          "type": "learn_quiz",
+          "prompt": "Welche Aussage ist richtig?",
+          "spoken": "Welche Aussage ist richtig?",
+          "info_title": "Forscherwissen",
+          "info": "Eine Vermutung steht am Anfang eines Experiments. Beim Beobachten achtet man auf Veränderungen. Man verändert nur eine Bedingung. Messen macht Ergebnisse vergleichbar.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Eine Vermutung steht am Anfang eines Experiments.",
+            "Man verändert alle Bedingungen gleichzeitig.",
+            "Messen ist beim Experiment verboten."
+          ],
+          "answer": "Eine Vermutung steht am Anfang eines Experiments.",
+          "info_items": [
+            "Eine Vermutung steht am Anfang eines Experiments.",
+            "Beim Beobachten achtet man auf Veränderungen.",
+            "Man verändert nur eine Bedingung.",
+            "Messen macht Ergebnisse vergleichbar."
+          ]
+        },
+        {
+          "id": "su_k4_s03_t06",
+          "type": "learn_quiz",
+          "prompt": "Was passt zu Experimente & Modelle?",
+          "spoken": "Was passt zu Experimente & Modelle?",
+          "info_title": "Forscherwissen",
+          "info": "Eine Vermutung steht am Anfang eines Experiments. Beim Beobachten achtet man auf Veränderungen. Man verändert nur eine Bedingung. Messen macht Ergebnisse vergleichbar.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Beim Beobachten achtet man auf Veränderungen.",
+            "Ein Experiment braucht keine Beobachtung.",
+            "Man verändert alle Bedingungen gleichzeitig."
+          ],
+          "answer": "Beim Beobachten achtet man auf Veränderungen.",
+          "info_items": [
+            "Eine Vermutung steht am Anfang eines Experiments.",
+            "Beim Beobachten achtet man auf Veränderungen.",
+            "Man verändert nur eine Bedingung.",
+            "Messen macht Ergebnisse vergleichbar."
+          ]
+        },
+        {
+          "id": "su_k4_s03_t07",
+          "type": "learn_quiz",
+          "prompt": "Was hast du gelernt?",
+          "spoken": "Was hast du gelernt?",
+          "info_title": "Forscherwissen",
+          "info": "Eine Vermutung steht am Anfang eines Experiments. Beim Beobachten achtet man auf Veränderungen. Man verändert nur eine Bedingung. Messen macht Ergebnisse vergleichbar.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Man verändert nur eine Bedingung.",
+            "Ein Experiment braucht keine Beobachtung.",
+            "Man verändert alle Bedingungen gleichzeitig."
+          ],
+          "answer": "Man verändert nur eine Bedingung.",
+          "info_items": [
+            "Eine Vermutung steht am Anfang eines Experiments.",
+            "Beim Beobachten achtet man auf Veränderungen.",
+            "Man verändert nur eine Bedingung.",
+            "Messen macht Ergebnisse vergleichbar."
+          ]
+        },
+        {
+          "id": "su_k4_s03_t08",
+          "type": "learn_quiz",
+          "prompt": "Welches Wissen passt?",
+          "spoken": "Welches Wissen passt?",
+          "info_title": "Forscherwissen",
+          "info": "Eine Vermutung steht am Anfang eines Experiments. Beim Beobachten achtet man auf Veränderungen. Man verändert nur eine Bedingung. Messen macht Ergebnisse vergleichbar.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Messen macht Ergebnisse vergleichbar.",
+            "Messen ist beim Experiment verboten.",
+            "Ein Experiment braucht keine Beobachtung."
+          ],
+          "answer": "Messen macht Ergebnisse vergleichbar.",
+          "info_items": [
+            "Eine Vermutung steht am Anfang eines Experiments.",
+            "Beim Beobachten achtet man auf Veränderungen.",
+            "Man verändert nur eine Bedingung.",
+            "Messen macht Ergebnisse vergleichbar."
+          ]
+        },
+        {
+          "id": "su_k4_s03_t09",
+          "type": "learn_quiz",
+          "prompt": "Was weißt du jetzt?",
+          "spoken": "Was weißt du jetzt?",
+          "info_title": "Forscherwissen",
+          "info": "Eine Vermutung steht am Anfang eines Experiments. Beim Beobachten achtet man auf Veränderungen. Man verändert nur eine Bedingung. Messen macht Ergebnisse vergleichbar.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Eine Vermutung steht am Anfang eines Experiments.",
+            "Ein Experiment braucht keine Beobachtung.",
+            "Man verändert alle Bedingungen gleichzeitig."
+          ],
+          "answer": "Eine Vermutung steht am Anfang eines Experiments.",
+          "info_items": [
+            "Eine Vermutung steht am Anfang eines Experiments.",
+            "Beim Beobachten achtet man auf Veränderungen.",
+            "Man verändert nur eine Bedingung.",
+            "Messen macht Ergebnisse vergleichbar."
+          ]
+        },
+        {
+          "id": "su_k4_s03_t10",
+          "type": "learn_quiz",
+          "prompt": "Was ist wichtig zu wissen?",
+          "spoken": "Was ist wichtig zu wissen?",
+          "info_title": "Forscherwissen",
+          "info": "Eine Vermutung steht am Anfang eines Experiments. Beim Beobachten achtet man auf Veränderungen. Man verändert nur eine Bedingung. Messen macht Ergebnisse vergleichbar.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Eine Vermutung steht am Anfang eines Experiments.",
+            "Ein Experiment braucht keine Beobachtung.",
+            "Man verändert alle Bedingungen gleichzeitig."
+          ],
+          "answer": "Eine Vermutung steht am Anfang eines Experiments.",
+          "info_items": [
+            "Eine Vermutung steht am Anfang eines Experiments.",
+            "Beim Beobachten achtet man auf Veränderungen.",
+            "Man verändert nur eine Bedingung.",
+            "Messen macht Ergebnisse vergleichbar."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "su_k4_s04",
+      "title": "Deutschland & Europa",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "su_k4_s04_t01",
+          "type": "learn_quiz",
+          "prompt": "Was stimmt über Deutschland & Europa?",
+          "spoken": "Was stimmt über Deutschland & Europa?",
+          "info_title": "Forscherwissen",
+          "info": "Berlin ist die Hauptstadt von Deutschland. Deutschland hat Bundesländer. Deutschland liegt in Europa. Viele Länder arbeiten in der EU zusammen.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Berlin ist die Hauptstadt von Deutschland.",
+            "Berlin liegt in Frankreich.",
+            "Deutschland hat keine Nachbarländer."
+          ],
+          "answer": "Berlin ist die Hauptstadt von Deutschland.",
+          "info_items": [
+            "Berlin ist die Hauptstadt von Deutschland.",
+            "Deutschland hat Bundesländer.",
+            "Deutschland liegt in Europa.",
+            "Viele Länder arbeiten in der EU zusammen."
+          ]
+        },
+        {
+          "id": "su_k4_s04_t02",
+          "type": "learn_quiz",
+          "prompt": "Was hast du dir gemerkt?",
+          "spoken": "Was hast du dir gemerkt?",
+          "info_title": "Forscherwissen",
+          "info": "Berlin ist die Hauptstadt von Deutschland. Deutschland hat Bundesländer. Deutschland liegt in Europa. Viele Länder arbeiten in der EU zusammen.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Deutschland hat Bundesländer.",
+            "Deutschland hat keine Nachbarländer.",
+            "Die EU ist ein Gebirge."
+          ],
+          "answer": "Deutschland hat Bundesländer.",
+          "info_items": [
+            "Berlin ist die Hauptstadt von Deutschland.",
+            "Deutschland hat Bundesländer.",
+            "Deutschland liegt in Europa.",
+            "Viele Länder arbeiten in der EU zusammen."
+          ]
+        },
+        {
+          "id": "su_k4_s04_t03",
+          "type": "learn_quiz",
+          "prompt": "Welche Aussage passt zu Deutschland & Europa?",
+          "spoken": "Welche Aussage passt zu Deutschland & Europa?",
+          "info_title": "Forscherwissen",
+          "info": "Berlin ist die Hauptstadt von Deutschland. Deutschland hat Bundesländer. Deutschland liegt in Europa. Viele Länder arbeiten in der EU zusammen.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Deutschland liegt in Europa.",
+            "Die EU ist ein Gebirge.",
+            "Berlin liegt in Frankreich."
+          ],
+          "answer": "Deutschland liegt in Europa.",
+          "info_items": [
+            "Berlin ist die Hauptstadt von Deutschland.",
+            "Deutschland hat Bundesländer.",
+            "Deutschland liegt in Europa.",
+            "Viele Länder arbeiten in der EU zusammen."
+          ]
+        },
+        {
+          "id": "su_k4_s04_t04",
+          "type": "learn_quiz",
+          "prompt": "Was gehört zu Deutschland & Europa?",
+          "spoken": "Was gehört zu Deutschland & Europa?",
+          "info_title": "Forscherwissen",
+          "info": "Berlin ist die Hauptstadt von Deutschland. Deutschland hat Bundesländer. Deutschland liegt in Europa. Viele Länder arbeiten in der EU zusammen.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Viele Länder arbeiten in der EU zusammen.",
+            "Berlin liegt in Frankreich.",
+            "Deutschland hat keine Nachbarländer."
+          ],
+          "answer": "Viele Länder arbeiten in der EU zusammen.",
+          "info_items": [
+            "Berlin ist die Hauptstadt von Deutschland.",
+            "Deutschland hat Bundesländer.",
+            "Deutschland liegt in Europa.",
+            "Viele Länder arbeiten in der EU zusammen."
+          ]
+        },
+        {
+          "id": "su_k4_s04_t05",
+          "type": "learn_quiz",
+          "prompt": "Welche Aussage ist richtig?",
+          "spoken": "Welche Aussage ist richtig?",
+          "info_title": "Forscherwissen",
+          "info": "Berlin ist die Hauptstadt von Deutschland. Deutschland hat Bundesländer. Deutschland liegt in Europa. Viele Länder arbeiten in der EU zusammen.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Berlin ist die Hauptstadt von Deutschland.",
+            "Deutschland hat keine Nachbarländer.",
+            "Die EU ist ein Gebirge."
+          ],
+          "answer": "Berlin ist die Hauptstadt von Deutschland.",
+          "info_items": [
+            "Berlin ist die Hauptstadt von Deutschland.",
+            "Deutschland hat Bundesländer.",
+            "Deutschland liegt in Europa.",
+            "Viele Länder arbeiten in der EU zusammen."
+          ]
+        },
+        {
+          "id": "su_k4_s04_t06",
+          "type": "learn_quiz",
+          "prompt": "Was passt zu Deutschland & Europa?",
+          "spoken": "Was passt zu Deutschland & Europa?",
+          "info_title": "Forscherwissen",
+          "info": "Berlin ist die Hauptstadt von Deutschland. Deutschland hat Bundesländer. Deutschland liegt in Europa. Viele Länder arbeiten in der EU zusammen.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Deutschland hat Bundesländer.",
+            "Berlin liegt in Frankreich.",
+            "Deutschland hat keine Nachbarländer."
+          ],
+          "answer": "Deutschland hat Bundesländer.",
+          "info_items": [
+            "Berlin ist die Hauptstadt von Deutschland.",
+            "Deutschland hat Bundesländer.",
+            "Deutschland liegt in Europa.",
+            "Viele Länder arbeiten in der EU zusammen."
+          ]
+        },
+        {
+          "id": "su_k4_s04_t07",
+          "type": "learn_quiz",
+          "prompt": "Was hast du gelernt?",
+          "spoken": "Was hast du gelernt?",
+          "info_title": "Forscherwissen",
+          "info": "Berlin ist die Hauptstadt von Deutschland. Deutschland hat Bundesländer. Deutschland liegt in Europa. Viele Länder arbeiten in der EU zusammen.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Deutschland liegt in Europa.",
+            "Berlin liegt in Frankreich.",
+            "Deutschland hat keine Nachbarländer."
+          ],
+          "answer": "Deutschland liegt in Europa.",
+          "info_items": [
+            "Berlin ist die Hauptstadt von Deutschland.",
+            "Deutschland hat Bundesländer.",
+            "Deutschland liegt in Europa.",
+            "Viele Länder arbeiten in der EU zusammen."
+          ]
+        },
+        {
+          "id": "su_k4_s04_t08",
+          "type": "learn_quiz",
+          "prompt": "Welches Wissen passt?",
+          "spoken": "Welches Wissen passt?",
+          "info_title": "Forscherwissen",
+          "info": "Berlin ist die Hauptstadt von Deutschland. Deutschland hat Bundesländer. Deutschland liegt in Europa. Viele Länder arbeiten in der EU zusammen.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Viele Länder arbeiten in der EU zusammen.",
+            "Die EU ist ein Gebirge.",
+            "Berlin liegt in Frankreich."
+          ],
+          "answer": "Viele Länder arbeiten in der EU zusammen.",
+          "info_items": [
+            "Berlin ist die Hauptstadt von Deutschland.",
+            "Deutschland hat Bundesländer.",
+            "Deutschland liegt in Europa.",
+            "Viele Länder arbeiten in der EU zusammen."
+          ]
+        },
+        {
+          "id": "su_k4_s04_t09",
+          "type": "learn_quiz",
+          "prompt": "Was weißt du jetzt?",
+          "spoken": "Was weißt du jetzt?",
+          "info_title": "Forscherwissen",
+          "info": "Berlin ist die Hauptstadt von Deutschland. Deutschland hat Bundesländer. Deutschland liegt in Europa. Viele Länder arbeiten in der EU zusammen.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Berlin ist die Hauptstadt von Deutschland.",
+            "Berlin liegt in Frankreich.",
+            "Deutschland hat keine Nachbarländer."
+          ],
+          "answer": "Berlin ist die Hauptstadt von Deutschland.",
+          "info_items": [
+            "Berlin ist die Hauptstadt von Deutschland.",
+            "Deutschland hat Bundesländer.",
+            "Deutschland liegt in Europa.",
+            "Viele Länder arbeiten in der EU zusammen."
+          ]
+        },
+        {
+          "id": "su_k4_s04_t10",
+          "type": "learn_quiz",
+          "prompt": "Was ist wichtig zu wissen?",
+          "spoken": "Was ist wichtig zu wissen?",
+          "info_title": "Forscherwissen",
+          "info": "Berlin ist die Hauptstadt von Deutschland. Deutschland hat Bundesländer. Deutschland liegt in Europa. Viele Länder arbeiten in der EU zusammen.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Berlin ist die Hauptstadt von Deutschland.",
+            "Berlin liegt in Frankreich.",
+            "Deutschland hat keine Nachbarländer."
+          ],
+          "answer": "Berlin ist die Hauptstadt von Deutschland.",
+          "info_items": [
+            "Berlin ist die Hauptstadt von Deutschland.",
+            "Deutschland hat Bundesländer.",
+            "Deutschland liegt in Europa.",
+            "Viele Länder arbeiten in der EU zusammen."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "su_k4_s05",
+      "title": "Zeit & Geschichte",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "su_k4_s05_t01",
+          "type": "learn_quiz",
+          "prompt": "Was stimmt über Zeit & Geschichte?",
+          "spoken": "Was stimmt über Zeit & Geschichte?",
+          "info_title": "Forscherwissen",
+          "info": "Geschichte untersucht die Vergangenheit. Quellen berichten über früher. Eine Zeitleiste ordnet Ereignisse. Erfindungen verändern das Leben.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Geschichte untersucht die Vergangenheit.",
+            "Geschichte untersucht nur die Zukunft.",
+            "Quellen sind immer erfunden."
+          ],
+          "answer": "Geschichte untersucht die Vergangenheit.",
+          "info_items": [
+            "Geschichte untersucht die Vergangenheit.",
+            "Quellen berichten über früher.",
+            "Eine Zeitleiste ordnet Ereignisse.",
+            "Erfindungen verändern das Leben."
+          ]
+        },
+        {
+          "id": "su_k4_s05_t02",
+          "type": "learn_quiz",
+          "prompt": "Was hast du dir gemerkt?",
+          "spoken": "Was hast du dir gemerkt?",
+          "info_title": "Forscherwissen",
+          "info": "Geschichte untersucht die Vergangenheit. Quellen berichten über früher. Eine Zeitleiste ordnet Ereignisse. Erfindungen verändern das Leben.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Quellen berichten über früher.",
+            "Quellen sind immer erfunden.",
+            "Eine Zeitleiste zeigt das Wetter."
+          ],
+          "answer": "Quellen berichten über früher.",
+          "info_items": [
+            "Geschichte untersucht die Vergangenheit.",
+            "Quellen berichten über früher.",
+            "Eine Zeitleiste ordnet Ereignisse.",
+            "Erfindungen verändern das Leben."
+          ]
+        },
+        {
+          "id": "su_k4_s05_t03",
+          "type": "learn_quiz",
+          "prompt": "Welche Aussage passt zu Zeit & Geschichte?",
+          "spoken": "Welche Aussage passt zu Zeit & Geschichte?",
+          "info_title": "Forscherwissen",
+          "info": "Geschichte untersucht die Vergangenheit. Quellen berichten über früher. Eine Zeitleiste ordnet Ereignisse. Erfindungen verändern das Leben.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Eine Zeitleiste ordnet Ereignisse.",
+            "Eine Zeitleiste zeigt das Wetter.",
+            "Geschichte untersucht nur die Zukunft."
+          ],
+          "answer": "Eine Zeitleiste ordnet Ereignisse.",
+          "info_items": [
+            "Geschichte untersucht die Vergangenheit.",
+            "Quellen berichten über früher.",
+            "Eine Zeitleiste ordnet Ereignisse.",
+            "Erfindungen verändern das Leben."
+          ]
+        },
+        {
+          "id": "su_k4_s05_t04",
+          "type": "learn_quiz",
+          "prompt": "Was gehört zu Zeit & Geschichte?",
+          "spoken": "Was gehört zu Zeit & Geschichte?",
+          "info_title": "Forscherwissen",
+          "info": "Geschichte untersucht die Vergangenheit. Quellen berichten über früher. Eine Zeitleiste ordnet Ereignisse. Erfindungen verändern das Leben.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Erfindungen verändern das Leben.",
+            "Geschichte untersucht nur die Zukunft.",
+            "Quellen sind immer erfunden."
+          ],
+          "answer": "Erfindungen verändern das Leben.",
+          "info_items": [
+            "Geschichte untersucht die Vergangenheit.",
+            "Quellen berichten über früher.",
+            "Eine Zeitleiste ordnet Ereignisse.",
+            "Erfindungen verändern das Leben."
+          ]
+        },
+        {
+          "id": "su_k4_s05_t05",
+          "type": "learn_quiz",
+          "prompt": "Welche Aussage ist richtig?",
+          "spoken": "Welche Aussage ist richtig?",
+          "info_title": "Forscherwissen",
+          "info": "Geschichte untersucht die Vergangenheit. Quellen berichten über früher. Eine Zeitleiste ordnet Ereignisse. Erfindungen verändern das Leben.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Geschichte untersucht die Vergangenheit.",
+            "Quellen sind immer erfunden.",
+            "Eine Zeitleiste zeigt das Wetter."
+          ],
+          "answer": "Geschichte untersucht die Vergangenheit.",
+          "info_items": [
+            "Geschichte untersucht die Vergangenheit.",
+            "Quellen berichten über früher.",
+            "Eine Zeitleiste ordnet Ereignisse.",
+            "Erfindungen verändern das Leben."
+          ]
+        },
+        {
+          "id": "su_k4_s05_t06",
+          "type": "learn_quiz",
+          "prompt": "Was passt zu Zeit & Geschichte?",
+          "spoken": "Was passt zu Zeit & Geschichte?",
+          "info_title": "Forscherwissen",
+          "info": "Geschichte untersucht die Vergangenheit. Quellen berichten über früher. Eine Zeitleiste ordnet Ereignisse. Erfindungen verändern das Leben.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Quellen berichten über früher.",
+            "Geschichte untersucht nur die Zukunft.",
+            "Quellen sind immer erfunden."
+          ],
+          "answer": "Quellen berichten über früher.",
+          "info_items": [
+            "Geschichte untersucht die Vergangenheit.",
+            "Quellen berichten über früher.",
+            "Eine Zeitleiste ordnet Ereignisse.",
+            "Erfindungen verändern das Leben."
+          ]
+        },
+        {
+          "id": "su_k4_s05_t07",
+          "type": "learn_quiz",
+          "prompt": "Was hast du gelernt?",
+          "spoken": "Was hast du gelernt?",
+          "info_title": "Forscherwissen",
+          "info": "Geschichte untersucht die Vergangenheit. Quellen berichten über früher. Eine Zeitleiste ordnet Ereignisse. Erfindungen verändern das Leben.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Eine Zeitleiste ordnet Ereignisse.",
+            "Geschichte untersucht nur die Zukunft.",
+            "Quellen sind immer erfunden."
+          ],
+          "answer": "Eine Zeitleiste ordnet Ereignisse.",
+          "info_items": [
+            "Geschichte untersucht die Vergangenheit.",
+            "Quellen berichten über früher.",
+            "Eine Zeitleiste ordnet Ereignisse.",
+            "Erfindungen verändern das Leben."
+          ]
+        },
+        {
+          "id": "su_k4_s05_t08",
+          "type": "learn_quiz",
+          "prompt": "Welches Wissen passt?",
+          "spoken": "Welches Wissen passt?",
+          "info_title": "Forscherwissen",
+          "info": "Geschichte untersucht die Vergangenheit. Quellen berichten über früher. Eine Zeitleiste ordnet Ereignisse. Erfindungen verändern das Leben.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Erfindungen verändern das Leben.",
+            "Eine Zeitleiste zeigt das Wetter.",
+            "Geschichte untersucht nur die Zukunft."
+          ],
+          "answer": "Erfindungen verändern das Leben.",
+          "info_items": [
+            "Geschichte untersucht die Vergangenheit.",
+            "Quellen berichten über früher.",
+            "Eine Zeitleiste ordnet Ereignisse.",
+            "Erfindungen verändern das Leben."
+          ]
+        },
+        {
+          "id": "su_k4_s05_t09",
+          "type": "learn_quiz",
+          "prompt": "Was weißt du jetzt?",
+          "spoken": "Was weißt du jetzt?",
+          "info_title": "Forscherwissen",
+          "info": "Geschichte untersucht die Vergangenheit. Quellen berichten über früher. Eine Zeitleiste ordnet Ereignisse. Erfindungen verändern das Leben.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Geschichte untersucht die Vergangenheit.",
+            "Geschichte untersucht nur die Zukunft.",
+            "Quellen sind immer erfunden."
+          ],
+          "answer": "Geschichte untersucht die Vergangenheit.",
+          "info_items": [
+            "Geschichte untersucht die Vergangenheit.",
+            "Quellen berichten über früher.",
+            "Eine Zeitleiste ordnet Ereignisse.",
+            "Erfindungen verändern das Leben."
+          ]
+        },
+        {
+          "id": "su_k4_s05_t10",
+          "type": "learn_quiz",
+          "prompt": "Was ist wichtig zu wissen?",
+          "spoken": "Was ist wichtig zu wissen?",
+          "info_title": "Forscherwissen",
+          "info": "Geschichte untersucht die Vergangenheit. Quellen berichten über früher. Eine Zeitleiste ordnet Ereignisse. Erfindungen verändern das Leben.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Geschichte untersucht die Vergangenheit.",
+            "Geschichte untersucht nur die Zukunft.",
+            "Quellen sind immer erfunden."
+          ],
+          "answer": "Geschichte untersucht die Vergangenheit.",
+          "info_items": [
+            "Geschichte untersucht die Vergangenheit.",
+            "Quellen berichten über früher.",
+            "Eine Zeitleiste ordnet Ereignisse.",
+            "Erfindungen verändern das Leben."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "su_k4_s06",
+      "title": "Technik & Erfindungen",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "su_k4_s06_t01",
+          "type": "learn_quiz",
+          "prompt": "Was stimmt über Technik & Erfindungen?",
+          "spoken": "Was stimmt über Technik & Erfindungen?",
+          "info_title": "Forscherwissen",
+          "info": "Das Rad ist eine wichtige Erfindung. Strom treibt viele Geräte an. Computer rechnen mit Strom. Erfindungen werden oft verbessert.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Das Rad ist eine wichtige Erfindung.",
+            "Das Rad wurde zum Fliegen erfunden.",
+            "Computer brauchen keinen Strom."
+          ],
+          "answer": "Das Rad ist eine wichtige Erfindung.",
+          "info_items": [
+            "Das Rad ist eine wichtige Erfindung.",
+            "Strom treibt viele Geräte an.",
+            "Computer rechnen mit Strom.",
+            "Erfindungen werden oft verbessert."
+          ]
+        },
+        {
+          "id": "su_k4_s06_t02",
+          "type": "learn_quiz",
+          "prompt": "Was hast du dir gemerkt?",
+          "spoken": "Was hast du dir gemerkt?",
+          "info_title": "Forscherwissen",
+          "info": "Das Rad ist eine wichtige Erfindung. Strom treibt viele Geräte an. Computer rechnen mit Strom. Erfindungen werden oft verbessert.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Strom treibt viele Geräte an.",
+            "Computer brauchen keinen Strom.",
+            "Erfindungen bleiben immer gleich."
+          ],
+          "answer": "Strom treibt viele Geräte an.",
+          "info_items": [
+            "Das Rad ist eine wichtige Erfindung.",
+            "Strom treibt viele Geräte an.",
+            "Computer rechnen mit Strom.",
+            "Erfindungen werden oft verbessert."
+          ]
+        },
+        {
+          "id": "su_k4_s06_t03",
+          "type": "learn_quiz",
+          "prompt": "Welche Aussage passt zu Technik & Erfindungen?",
+          "spoken": "Welche Aussage passt zu Technik & Erfindungen?",
+          "info_title": "Forscherwissen",
+          "info": "Das Rad ist eine wichtige Erfindung. Strom treibt viele Geräte an. Computer rechnen mit Strom. Erfindungen werden oft verbessert.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Computer rechnen mit Strom.",
+            "Erfindungen bleiben immer gleich.",
+            "Das Rad wurde zum Fliegen erfunden."
+          ],
+          "answer": "Computer rechnen mit Strom.",
+          "info_items": [
+            "Das Rad ist eine wichtige Erfindung.",
+            "Strom treibt viele Geräte an.",
+            "Computer rechnen mit Strom.",
+            "Erfindungen werden oft verbessert."
+          ]
+        },
+        {
+          "id": "su_k4_s06_t04",
+          "type": "learn_quiz",
+          "prompt": "Was gehört zu Technik & Erfindungen?",
+          "spoken": "Was gehört zu Technik & Erfindungen?",
+          "info_title": "Forscherwissen",
+          "info": "Das Rad ist eine wichtige Erfindung. Strom treibt viele Geräte an. Computer rechnen mit Strom. Erfindungen werden oft verbessert.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Erfindungen werden oft verbessert.",
+            "Das Rad wurde zum Fliegen erfunden.",
+            "Computer brauchen keinen Strom."
+          ],
+          "answer": "Erfindungen werden oft verbessert.",
+          "info_items": [
+            "Das Rad ist eine wichtige Erfindung.",
+            "Strom treibt viele Geräte an.",
+            "Computer rechnen mit Strom.",
+            "Erfindungen werden oft verbessert."
+          ]
+        },
+        {
+          "id": "su_k4_s06_t05",
+          "type": "learn_quiz",
+          "prompt": "Welche Aussage ist richtig?",
+          "spoken": "Welche Aussage ist richtig?",
+          "info_title": "Forscherwissen",
+          "info": "Das Rad ist eine wichtige Erfindung. Strom treibt viele Geräte an. Computer rechnen mit Strom. Erfindungen werden oft verbessert.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Das Rad ist eine wichtige Erfindung.",
+            "Computer brauchen keinen Strom.",
+            "Erfindungen bleiben immer gleich."
+          ],
+          "answer": "Das Rad ist eine wichtige Erfindung.",
+          "info_items": [
+            "Das Rad ist eine wichtige Erfindung.",
+            "Strom treibt viele Geräte an.",
+            "Computer rechnen mit Strom.",
+            "Erfindungen werden oft verbessert."
+          ]
+        },
+        {
+          "id": "su_k4_s06_t06",
+          "type": "learn_quiz",
+          "prompt": "Was passt zu Technik & Erfindungen?",
+          "spoken": "Was passt zu Technik & Erfindungen?",
+          "info_title": "Forscherwissen",
+          "info": "Das Rad ist eine wichtige Erfindung. Strom treibt viele Geräte an. Computer rechnen mit Strom. Erfindungen werden oft verbessert.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Strom treibt viele Geräte an.",
+            "Das Rad wurde zum Fliegen erfunden.",
+            "Computer brauchen keinen Strom."
+          ],
+          "answer": "Strom treibt viele Geräte an.",
+          "info_items": [
+            "Das Rad ist eine wichtige Erfindung.",
+            "Strom treibt viele Geräte an.",
+            "Computer rechnen mit Strom.",
+            "Erfindungen werden oft verbessert."
+          ]
+        },
+        {
+          "id": "su_k4_s06_t07",
+          "type": "learn_quiz",
+          "prompt": "Was hast du gelernt?",
+          "spoken": "Was hast du gelernt?",
+          "info_title": "Forscherwissen",
+          "info": "Das Rad ist eine wichtige Erfindung. Strom treibt viele Geräte an. Computer rechnen mit Strom. Erfindungen werden oft verbessert.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Computer rechnen mit Strom.",
+            "Das Rad wurde zum Fliegen erfunden.",
+            "Computer brauchen keinen Strom."
+          ],
+          "answer": "Computer rechnen mit Strom.",
+          "info_items": [
+            "Das Rad ist eine wichtige Erfindung.",
+            "Strom treibt viele Geräte an.",
+            "Computer rechnen mit Strom.",
+            "Erfindungen werden oft verbessert."
+          ]
+        },
+        {
+          "id": "su_k4_s06_t08",
+          "type": "learn_quiz",
+          "prompt": "Welches Wissen passt?",
+          "spoken": "Welches Wissen passt?",
+          "info_title": "Forscherwissen",
+          "info": "Das Rad ist eine wichtige Erfindung. Strom treibt viele Geräte an. Computer rechnen mit Strom. Erfindungen werden oft verbessert.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Erfindungen werden oft verbessert.",
+            "Erfindungen bleiben immer gleich.",
+            "Das Rad wurde zum Fliegen erfunden."
+          ],
+          "answer": "Erfindungen werden oft verbessert.",
+          "info_items": [
+            "Das Rad ist eine wichtige Erfindung.",
+            "Strom treibt viele Geräte an.",
+            "Computer rechnen mit Strom.",
+            "Erfindungen werden oft verbessert."
+          ]
+        },
+        {
+          "id": "su_k4_s06_t09",
+          "type": "learn_quiz",
+          "prompt": "Was weißt du jetzt?",
+          "spoken": "Was weißt du jetzt?",
+          "info_title": "Forscherwissen",
+          "info": "Das Rad ist eine wichtige Erfindung. Strom treibt viele Geräte an. Computer rechnen mit Strom. Erfindungen werden oft verbessert.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Das Rad ist eine wichtige Erfindung.",
+            "Das Rad wurde zum Fliegen erfunden.",
+            "Computer brauchen keinen Strom."
+          ],
+          "answer": "Das Rad ist eine wichtige Erfindung.",
+          "info_items": [
+            "Das Rad ist eine wichtige Erfindung.",
+            "Strom treibt viele Geräte an.",
+            "Computer rechnen mit Strom.",
+            "Erfindungen werden oft verbessert."
+          ]
+        },
+        {
+          "id": "su_k4_s06_t10",
+          "type": "learn_quiz",
+          "prompt": "Was ist wichtig zu wissen?",
+          "spoken": "Was ist wichtig zu wissen?",
+          "info_title": "Forscherwissen",
+          "info": "Das Rad ist eine wichtige Erfindung. Strom treibt viele Geräte an. Computer rechnen mit Strom. Erfindungen werden oft verbessert.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Das Rad ist eine wichtige Erfindung.",
+            "Das Rad wurde zum Fliegen erfunden.",
+            "Computer brauchen keinen Strom."
+          ],
+          "answer": "Das Rad ist eine wichtige Erfindung.",
+          "info_items": [
+            "Das Rad ist eine wichtige Erfindung.",
+            "Strom treibt viele Geräte an.",
+            "Computer rechnen mit Strom.",
+            "Erfindungen werden oft verbessert."
+          ]
+        }
+      ]
+    }
+  ]
+}

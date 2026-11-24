@@ -1,0 +1,2466 @@
+{
+  "subject": "fill_deutsch",
+  "grade": 1,
+  "language": "de",
+  "sections": [
+    {
+      "id": "de_k1_s01",
+      "title": "Wörter mit A",
+      "type": "dictation",
+      "tasks": [
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Affe",
+          "answer": "Affe",
+          "id": "de_k1_s01_t01",
+          "context": "Der Affe klettert geschickt auf den Baum. Im Zoo frisst der Affe eine Banane."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Ampel",
+          "answer": "Ampel",
+          "id": "de_k1_s01_t02",
+          "context": "An der Ampel warten die Kinder. Bei Rot bleiben alle an der Ampel stehen."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Apfel",
+          "answer": "Apfel",
+          "id": "de_k1_s01_t03",
+          "context": "Mia beißt in einen roten Apfel. Der Apfel schmeckt süß und saftig."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Ameise",
+          "answer": "Ameise",
+          "id": "de_k1_s01_t04",
+          "context": "Eine kleine Ameise trägt ein Blatt. Die Ameise läuft zu ihrem Ameisenhaufen."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Arm",
+          "answer": "Arm",
+          "id": "de_k1_s01_t05",
+          "context": "Ben hebt seinen Arm. Sein Arm ist lang und kräftig."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Ananas",
+          "answer": "Ananas",
+          "id": "de_k1_s01_t06",
+          "context": "Auf dem Tisch liegt eine Ananas. Die Ananas hat eine stachelige Schale."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Auto",
+          "answer": "Auto",
+          "id": "de_k1_s01_t07",
+          "context": "Das Auto fährt langsam die Straße entlang. Opa wäscht heute sein Auto."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Auge",
+          "answer": "Auge",
+          "id": "de_k1_s01_t08",
+          "context": "Lena schließt ein Auge. Mit dem anderen Auge sieht sie den Vogel."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Ast",
+          "answer": "Ast",
+          "id": "de_k1_s01_t09",
+          "context": "Ein Vogel sitzt auf dem Ast. Der Ast gehört zu einem großen Baum."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Alarm",
+          "answer": "Alarm",
+          "id": "de_k1_s01_t10",
+          "context": "Die Feuerwehr hört den Alarm. Bei Alarm fahren alle schnell los."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Aprikose",
+          "answer": "Aprikose",
+          "id": "de_k1_s01_t11",
+          "context": "Die Aprikose ist orange und klein. Ich esse eine Aprikose."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Amsel",
+          "answer": "Amsel",
+          "id": "de_k1_s01_t12",
+          "context": "Eine Amsel singt im Garten. Die Amsel hat schwarze Federn."
+        }
+      ]
+    },
+    {
+      "id": "de_k1_s02",
+      "title": "Wörter mit M",
+      "type": "dictation",
+      "tasks": [
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Maus",
+          "answer": "Maus",
+          "id": "de_k1_s02_t01",
+          "context": "Die Maus huscht in ihr Loch. Eine Maus mag Käse."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Mond",
+          "answer": "Mond",
+          "id": "de_k1_s02_t02",
+          "context": "Am Himmel steht der Mond. Der Mond leuchtet in der Nacht."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Mama",
+          "answer": "Mama",
+          "id": "de_k1_s02_t03",
+          "context": "Meine Mama liest mir vor. Mama gibt mir einen Kuss."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Melone",
+          "answer": "Melone",
+          "id": "de_k1_s02_t04",
+          "context": "Die Melone ist saftig und rot. Wir schneiden die Melone auf."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Mofa",
+          "answer": "Mofa",
+          "id": "de_k1_s02_t05",
+          "context": "Jonas fährt mit dem Mofa. Das Mofa ist langsam."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Mut",
+          "answer": "Mut",
+          "id": "de_k1_s02_t06",
+          "context": "Du brauchst Mut, um zu springen. Mit Mut schaffst du es."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Magnet",
+          "answer": "Magnet",
+          "id": "de_k1_s02_t07",
+          "context": "Der Magnet zieht die Büroklammer an. Ein Magnet haftet am Kühlschrank."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Mango",
+          "answer": "Mango",
+          "id": "de_k1_s02_t08",
+          "context": "Die Mango ist gelb und süß. Ich mag Mango im Joghurt."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Mantel",
+          "answer": "Mantel",
+          "id": "de_k1_s02_t09",
+          "context": "Im Winter trägt Lea einen Mantel. Ihr Mantel ist warm."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Milch",
+          "answer": "Milch",
+          "id": "de_k1_s02_t10",
+          "context": "Ich trinke ein Glas Milch. Die Milch kommt von der Kuh."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Mauer",
+          "answer": "Mauer",
+          "id": "de_k1_s02_t11",
+          "context": "Die Mauer ist hoch. Wir malen ein Bild an die Mauer."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Mühle",
+          "answer": "Mühle",
+          "id": "de_k1_s02_t12",
+          "context": "Die Mühle mahlt das Korn. Neben der Mühle fließt ein Bach."
+        }
+      ]
+    },
+    {
+      "id": "de_k1_s03",
+      "title": "Bild und Wort",
+      "type": "choice",
+      "tasks": [
+        {
+          "type": "choice",
+          "prompt": "Drücke auf das Bild zu „Ente“.",
+          "spoken": "Drücke auf das Bild zu „Ente“.",
+          "answer": "Ente",
+          "choices": [
+            {
+              "value": "Ente",
+              "label": "Ente",
+              "image": "res://assets/ui/animals/ente.png"
+            },
+            {
+              "value": "Hund",
+              "label": "Hund",
+              "image": "res://assets/ui/animals/hund.png"
+            },
+            {
+              "value": "Katze",
+              "label": "Katze",
+              "image": "res://assets/ui/animals/katze.png"
+            },
+            {
+              "value": "Maus",
+              "label": "Maus",
+              "image": "res://assets/ui/animals/maus.png"
+            }
+          ],
+          "id": "de_k1_s03_t01"
+        },
+        {
+          "type": "choice",
+          "prompt": "Drücke auf das Bild zu „Hund“.",
+          "spoken": "Drücke auf das Bild zu „Hund“.",
+          "answer": "Hund",
+          "choices": [
+            {
+              "value": "Ente",
+              "label": "Ente",
+              "image": "res://assets/ui/animals/ente.png"
+            },
+            {
+              "value": "Hund",
+              "label": "Hund",
+              "image": "res://assets/ui/animals/hund.png"
+            },
+            {
+              "value": "Katze",
+              "label": "Katze",
+              "image": "res://assets/ui/animals/katze.png"
+            },
+            {
+              "value": "Maus",
+              "label": "Maus",
+              "image": "res://assets/ui/animals/maus.png"
+            }
+          ],
+          "id": "de_k1_s03_t02"
+        },
+        {
+          "type": "choice",
+          "prompt": "Drücke auf das Bild zu „Katze“.",
+          "spoken": "Drücke auf das Bild zu „Katze“.",
+          "answer": "Katze",
+          "choices": [
+            {
+              "value": "Ente",
+              "label": "Ente",
+              "image": "res://assets/ui/animals/ente.png"
+            },
+            {
+              "value": "Hund",
+              "label": "Hund",
+              "image": "res://assets/ui/animals/hund.png"
+            },
+            {
+              "value": "Katze",
+              "label": "Katze",
+              "image": "res://assets/ui/animals/katze.png"
+            },
+            {
+              "value": "Maus",
+              "label": "Maus",
+              "image": "res://assets/ui/animals/maus.png"
+            }
+          ],
+          "id": "de_k1_s03_t03"
+        },
+        {
+          "type": "choice",
+          "prompt": "Drücke auf das Bild zu „Maus“.",
+          "spoken": "Drücke auf das Bild zu „Maus“.",
+          "answer": "Maus",
+          "choices": [
+            {
+              "value": "Ente",
+              "label": "Ente",
+              "image": "res://assets/ui/animals/ente.png"
+            },
+            {
+              "value": "Hund",
+              "label": "Hund",
+              "image": "res://assets/ui/animals/hund.png"
+            },
+            {
+              "value": "Katze",
+              "label": "Katze",
+              "image": "res://assets/ui/animals/katze.png"
+            },
+            {
+              "value": "Maus",
+              "label": "Maus",
+              "image": "res://assets/ui/animals/maus.png"
+            }
+          ],
+          "id": "de_k1_s03_t04"
+        },
+        {
+          "type": "choice",
+          "prompt": "Drücke auf das Bild zu „Fisch“.",
+          "spoken": "Drücke auf das Bild zu „Fisch“.",
+          "answer": "Fisch",
+          "choices": [
+            {
+              "value": "Fisch",
+              "label": "Fisch",
+              "image": "res://assets/ui/animals/fisch.png"
+            },
+            {
+              "value": "Ente",
+              "label": "Ente",
+              "image": "res://assets/ui/animals/ente.png"
+            },
+            {
+              "value": "Hund",
+              "label": "Hund",
+              "image": "res://assets/ui/animals/hund.png"
+            },
+            {
+              "value": "Katze",
+              "label": "Katze",
+              "image": "res://assets/ui/animals/katze.png"
+            }
+          ],
+          "id": "de_k1_s03_t05"
+        },
+        {
+          "type": "choice",
+          "prompt": "Drücke auf das Bild zu „Elefant“.",
+          "spoken": "Drücke auf das Bild zu „Elefant“.",
+          "answer": "Elefant",
+          "choices": [
+            {
+              "value": "Ente",
+              "label": "Ente",
+              "image": "res://assets/ui/animals/ente.png"
+            },
+            {
+              "value": "Elefant",
+              "label": "Elefant",
+              "image": "res://assets/ui/animals/elefant.png"
+            },
+            {
+              "value": "Hund",
+              "label": "Hund",
+              "image": "res://assets/ui/animals/hund.png"
+            },
+            {
+              "value": "Katze",
+              "label": "Katze",
+              "image": "res://assets/ui/animals/katze.png"
+            }
+          ],
+          "id": "de_k1_s03_t06"
+        },
+        {
+          "type": "choice",
+          "prompt": "Drücke auf das Bild zu „Löwe“.",
+          "spoken": "Drücke auf das Bild zu „Löwe“.",
+          "answer": "Löwe",
+          "choices": [
+            {
+              "value": "Ente",
+              "label": "Ente",
+              "image": "res://assets/ui/animals/ente.png"
+            },
+            {
+              "value": "Hund",
+              "label": "Hund",
+              "image": "res://assets/ui/animals/hund.png"
+            },
+            {
+              "value": "Löwe",
+              "label": "Löwe",
+              "image": "res://assets/ui/animals/loewe.png"
+            },
+            {
+              "value": "Katze",
+              "label": "Katze",
+              "image": "res://assets/ui/animals/katze.png"
+            }
+          ],
+          "id": "de_k1_s03_t07"
+        },
+        {
+          "type": "choice",
+          "prompt": "Drücke auf das Bild zu „Möwe“.",
+          "spoken": "Drücke auf das Bild zu „Möwe“.",
+          "answer": "Möwe",
+          "choices": [
+            {
+              "value": "Ente",
+              "label": "Ente",
+              "image": "res://assets/ui/animals/ente.png"
+            },
+            {
+              "value": "Hund",
+              "label": "Hund",
+              "image": "res://assets/ui/animals/hund.png"
+            },
+            {
+              "value": "Katze",
+              "label": "Katze",
+              "image": "res://assets/ui/animals/katze.png"
+            },
+            {
+              "value": "Möwe",
+              "label": "Möwe",
+              "image": "res://assets/ui/animals/moewe.png"
+            }
+          ],
+          "id": "de_k1_s03_t08"
+        },
+        {
+          "type": "choice",
+          "prompt": "Drücke auf das Bild zu „Pferd“.",
+          "spoken": "Drücke auf das Bild zu „Pferd“.",
+          "answer": "Pferd",
+          "choices": [
+            {
+              "value": "Pferd",
+              "label": "Pferd",
+              "image": "res://assets/ui/animals/pferd.png"
+            },
+            {
+              "value": "Ente",
+              "label": "Ente",
+              "image": "res://assets/ui/animals/ente.png"
+            },
+            {
+              "value": "Hund",
+              "label": "Hund",
+              "image": "res://assets/ui/animals/hund.png"
+            },
+            {
+              "value": "Katze",
+              "label": "Katze",
+              "image": "res://assets/ui/animals/katze.png"
+            }
+          ],
+          "id": "de_k1_s03_t09"
+        },
+        {
+          "type": "choice",
+          "prompt": "Drücke auf das Bild zu „Kuh“.",
+          "spoken": "Drücke auf das Bild zu „Kuh“.",
+          "answer": "Kuh",
+          "choices": [
+            {
+              "value": "Ente",
+              "label": "Ente",
+              "image": "res://assets/ui/animals/ente.png"
+            },
+            {
+              "value": "Kuh",
+              "label": "Kuh",
+              "image": "res://assets/ui/animals/kuh.png"
+            },
+            {
+              "value": "Hund",
+              "label": "Hund",
+              "image": "res://assets/ui/animals/hund.png"
+            },
+            {
+              "value": "Katze",
+              "label": "Katze",
+              "image": "res://assets/ui/animals/katze.png"
+            }
+          ],
+          "id": "de_k1_s03_t10"
+        },
+        {
+          "type": "choice",
+          "prompt": "Drücke auf das Bild zu „Hase“.",
+          "spoken": "Drücke auf das Bild zu „Hase“.",
+          "answer": "Hase",
+          "choices": [
+            {
+              "value": "Ente",
+              "label": "Ente",
+              "image": "res://assets/ui/animals/ente.png"
+            },
+            {
+              "value": "Hund",
+              "label": "Hund",
+              "image": "res://assets/ui/animals/hund.png"
+            },
+            {
+              "value": "Hase",
+              "label": "Hase",
+              "image": "res://assets/ui/animals/hase.png"
+            },
+            {
+              "value": "Katze",
+              "label": "Katze",
+              "image": "res://assets/ui/animals/katze.png"
+            }
+          ],
+          "id": "de_k1_s03_t11"
+        },
+        {
+          "type": "choice",
+          "prompt": "Drücke auf das Bild zu „Igel“.",
+          "spoken": "Drücke auf das Bild zu „Igel“.",
+          "answer": "Igel",
+          "choices": [
+            {
+              "value": "Ente",
+              "label": "Ente",
+              "image": "res://assets/ui/animals/ente.png"
+            },
+            {
+              "value": "Hund",
+              "label": "Hund",
+              "image": "res://assets/ui/animals/hund.png"
+            },
+            {
+              "value": "Katze",
+              "label": "Katze",
+              "image": "res://assets/ui/animals/katze.png"
+            },
+            {
+              "value": "Igel",
+              "label": "Igel",
+              "image": "res://assets/ui/animals/igel.png"
+            }
+          ],
+          "id": "de_k1_s03_t12"
+        },
+        {
+          "type": "choice",
+          "prompt": "Drücke auf das Bild zu „Schnecke“.",
+          "spoken": "Drücke auf das Bild zu „Schnecke“.",
+          "answer": "Schnecke",
+          "choices": [
+            {
+              "value": "Schnecke",
+              "label": "Schnecke",
+              "image": "res://assets/ui/animals/schnecke.png"
+            },
+            {
+              "value": "Hund",
+              "label": "Hund",
+              "image": "res://assets/ui/animals/hund.png"
+            },
+            {
+              "value": "Katze",
+              "label": "Katze",
+              "image": "res://assets/ui/animals/katze.png"
+            },
+            {
+              "value": "Maus",
+              "label": "Maus",
+              "image": "res://assets/ui/animals/maus.png"
+            }
+          ],
+          "id": "de_k1_s03_t13"
+        },
+        {
+          "type": "choice",
+          "prompt": "Drücke auf das Bild zu „Biene“.",
+          "spoken": "Drücke auf das Bild zu „Biene“.",
+          "answer": "Biene",
+          "choices": [
+            {
+              "value": "Biene",
+              "label": "Biene",
+              "image": "res://assets/ui/animals/biene.png"
+            },
+            {
+              "value": "Hund",
+              "label": "Hund",
+              "image": "res://assets/ui/animals/hund.png"
+            },
+            {
+              "value": "Katze",
+              "label": "Katze",
+              "image": "res://assets/ui/animals/katze.png"
+            },
+            {
+              "value": "Maus",
+              "label": "Maus",
+              "image": "res://assets/ui/animals/maus.png"
+            }
+          ],
+          "id": "de_k1_s03_t14"
+        },
+        {
+          "type": "choice",
+          "prompt": "Drücke auf das Bild zu „Eule“.",
+          "spoken": "Drücke auf das Bild zu „Eule“.",
+          "answer": "Eule",
+          "choices": [
+            {
+              "value": "Eule",
+              "label": "Eule",
+              "image": "res://assets/ui/animals/eule.png"
+            },
+            {
+              "value": "Hund",
+              "label": "Hund",
+              "image": "res://assets/ui/animals/hund.png"
+            },
+            {
+              "value": "Katze",
+              "label": "Katze",
+              "image": "res://assets/ui/animals/katze.png"
+            },
+            {
+              "value": "Maus",
+              "label": "Maus",
+              "image": "res://assets/ui/animals/maus.png"
+            }
+          ],
+          "id": "de_k1_s03_t15"
+        },
+        {
+          "type": "choice",
+          "prompt": "Drücke auf das Bild zu „Affe“.",
+          "spoken": "Drücke auf das Bild zu „Affe“.",
+          "answer": "Affe",
+          "choices": [
+            {
+              "value": "Affe",
+              "label": "Affe",
+              "image": "res://assets/ui/animals/affe.png"
+            },
+            {
+              "value": "Hund",
+              "label": "Hund",
+              "image": "res://assets/ui/animals/hund.png"
+            },
+            {
+              "value": "Katze",
+              "label": "Katze",
+              "image": "res://assets/ui/animals/katze.png"
+            },
+            {
+              "value": "Maus",
+              "label": "Maus",
+              "image": "res://assets/ui/animals/maus.png"
+            }
+          ],
+          "id": "de_k1_s03_t16"
+        }
+      ]
+    },
+    {
+      "id": "de_k1_s04",
+      "title": "Wörter mit E",
+      "type": "dictation",
+      "tasks": [
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Elefant",
+          "answer": "Elefant",
+          "id": "de_k1_s04_t01",
+          "context": "Der Elefant hat einen langen Rüssel. Der Elefant trinkt mit dem Rüssel."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Esel",
+          "answer": "Esel",
+          "id": "de_k1_s04_t02",
+          "context": "Der Esel steht auf der Wiese. Ein Esel macht Iah."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Ente",
+          "answer": "Ente",
+          "id": "de_k1_s04_t03",
+          "context": "Die Ente schwimmt im Teich. Die Ente hat einen gelben Schnabel."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Eule",
+          "answer": "Eule",
+          "id": "de_k1_s04_t04",
+          "context": "Die Eule schläft am Tag. In der Nacht fliegt die Eule."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Erde",
+          "answer": "Erde",
+          "id": "de_k1_s04_t05",
+          "context": "Die Erde ist rund. Wir pflanzen einen Baum in die Erde."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Eimer",
+          "answer": "Eimer",
+          "id": "de_k1_s04_t06",
+          "context": "Lena füllt Wasser in den Eimer. Der Eimer steht neben der Tür."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Ecke",
+          "answer": "Ecke",
+          "id": "de_k1_s04_t07",
+          "context": "Der Ball rollt in die Ecke. In der Ecke steht ein Korb."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Erbse",
+          "answer": "Erbse",
+          "id": "de_k1_s04_t08",
+          "context": "Eine Erbse ist klein und grün. Auf dem Teller liegen viele Erbsen."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Engel",
+          "answer": "Engel",
+          "id": "de_k1_s04_t09",
+          "context": "Im Krippenspiel ist ein Engel. Der Engel hat weiße Flügel."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Eis",
+          "answer": "Eis",
+          "id": "de_k1_s04_t10",
+          "context": "Im Sommer esse ich Eis. Das Eis schmilzt in der Sonne."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Efeu",
+          "answer": "Efeu",
+          "id": "de_k1_s04_t11",
+          "context": "Der Efeu wächst an der Wand. Efeu ist eine grüne Pflanze."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Ernte",
+          "answer": "Ernte",
+          "id": "de_k1_s04_t12",
+          "context": "Im Herbst ist die Ernte. Die Bauern feiern die Ernte."
+        }
+      ]
+    },
+    {
+      "id": "de_k1_s05",
+      "title": "Wörter mit O, I, U",
+      "type": "dictation",
+      "tasks": [
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Oma",
+          "answer": "Oma",
+          "id": "de_k1_s05_t01",
+          "context": "Meine Oma backt einen Kuchen. Oma wohnt im Nachbarhaus."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Opa",
+          "answer": "Opa",
+          "id": "de_k1_s05_t02",
+          "context": "Opa gießt die Blumen. Mit Opa gehe ich angeln."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Ofen",
+          "answer": "Ofen",
+          "id": "de_k1_s05_t03",
+          "context": "Der Kuchen steht im Ofen. Der Ofen ist heiß."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Obst",
+          "answer": "Obst",
+          "id": "de_k1_s05_t04",
+          "context": "Im Korb liegt Obst. Wir waschen das Obst."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Igel",
+          "answer": "Igel",
+          "id": "de_k1_s05_t05",
+          "context": "Der Igel rollt sich zusammen. Der Igel hat viele Stacheln."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Insel",
+          "answer": "Insel",
+          "id": "de_k1_s05_t06",
+          "context": "Auf der Insel steht eine Hütte. Wir fahren mit dem Boot zur Insel."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Iglu",
+          "answer": "Iglu",
+          "id": "de_k1_s05_t07",
+          "context": "Ein Iglu ist aus Schnee. Im Iglu ist es warm."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Uhu",
+          "answer": "Uhu",
+          "id": "de_k1_s05_t08",
+          "context": "Der Uhu ruft in der Nacht. Ein Uhu ist eine große Eule."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Ufo",
+          "answer": "Ufo",
+          "id": "de_k1_s05_t09",
+          "context": "Im Film fliegt ein Ufo. Das Ufo landet auf der Wiese."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Ulme",
+          "answer": "Ulme",
+          "id": "de_k1_s05_t10",
+          "context": "Die Ulme ist ein großer Baum. Neben der Ulme steht eine Bank."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Ohr",
+          "answer": "Ohr",
+          "id": "de_k1_s05_t11",
+          "context": "Ich höre mit dem Ohr. Mein Ohr tut ein bisschen weh."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "Uhr",
+          "answer": "Uhr",
+          "id": "de_k1_s05_t12",
+          "context": "Die Uhr zeigt drei. Ich schaue auf die Uhr."
+        }
+      ]
+    },
+    {
+      "id": "de_k1_s06",
+      "title": "Silben bauen",
+      "type": "order",
+      "tasks": [
+        {
+          "type": "order",
+          "prompt": "Baue das Wort aus den Silben.",
+          "spoken": "Baue das Wort aus den Silben.",
+          "tiles": [
+            "Ba",
+            "na",
+            "ne"
+          ],
+          "joiner": "-",
+          "answer": "Ba-na-ne",
+          "id": "de_k1_s06_t01"
+        },
+        {
+          "type": "order",
+          "prompt": "Baue das Wort aus den Silben.",
+          "spoken": "Baue das Wort aus den Silben.",
+          "tiles": [
+            "To",
+            "ma",
+            "te"
+          ],
+          "joiner": "-",
+          "answer": "To-ma-te",
+          "id": "de_k1_s06_t02"
+        },
+        {
+          "type": "order",
+          "prompt": "Baue das Wort aus den Silben.",
+          "spoken": "Baue das Wort aus den Silben.",
+          "tiles": [
+            "Me",
+            "lo",
+            "ne"
+          ],
+          "joiner": "-",
+          "answer": "Me-lo-ne",
+          "id": "de_k1_s06_t03"
+        },
+        {
+          "type": "order",
+          "prompt": "Baue das Wort aus den Silben.",
+          "spoken": "Baue das Wort aus den Silben.",
+          "tiles": [
+            "Ra",
+            "ke",
+            "te"
+          ],
+          "joiner": "-",
+          "answer": "Ra-ke-te",
+          "id": "de_k1_s06_t04"
+        },
+        {
+          "type": "order",
+          "prompt": "Baue das Wort aus den Silben.",
+          "spoken": "Baue das Wort aus den Silben.",
+          "tiles": [
+            "So",
+            "fa"
+          ],
+          "joiner": "-",
+          "answer": "So-fa",
+          "id": "de_k1_s06_t05"
+        },
+        {
+          "type": "order",
+          "prompt": "Baue das Wort aus den Silben.",
+          "spoken": "Baue das Wort aus den Silben.",
+          "tiles": [
+            "Ro",
+            "se"
+          ],
+          "joiner": "-",
+          "answer": "Ro-se",
+          "id": "de_k1_s06_t06"
+        },
+        {
+          "type": "order",
+          "prompt": "Baue das Wort aus den Silben.",
+          "spoken": "Baue das Wort aus den Silben.",
+          "tiles": [
+            "Ho",
+            "se"
+          ],
+          "joiner": "-",
+          "answer": "Ho-se",
+          "id": "de_k1_s06_t07"
+        },
+        {
+          "type": "order",
+          "prompt": "Baue das Wort aus den Silben.",
+          "spoken": "Baue das Wort aus den Silben.",
+          "tiles": [
+            "Na",
+            "se"
+          ],
+          "joiner": "-",
+          "answer": "Na-se",
+          "id": "de_k1_s06_t08"
+        },
+        {
+          "type": "order",
+          "prompt": "Baue das Wort aus den Silben.",
+          "spoken": "Baue das Wort aus den Silben.",
+          "tiles": [
+            "Ha",
+            "se"
+          ],
+          "joiner": "-",
+          "answer": "Ha-se",
+          "id": "de_k1_s06_t09"
+        },
+        {
+          "type": "order",
+          "prompt": "Baue das Wort aus den Silben.",
+          "spoken": "Baue das Wort aus den Silben.",
+          "tiles": [
+            "Li",
+            "mo"
+          ],
+          "joiner": "-",
+          "answer": "Li-mo",
+          "id": "de_k1_s06_t10"
+        },
+        {
+          "type": "order",
+          "prompt": "Baue das Wort aus den Silben.",
+          "spoken": "Baue das Wort aus den Silben.",
+          "tiles": [
+            "Ma",
+            "ma"
+          ],
+          "joiner": "-",
+          "answer": "Ma-ma",
+          "id": "de_k1_s06_t11"
+        },
+        {
+          "type": "order",
+          "prompt": "Baue das Wort aus den Silben.",
+          "spoken": "Baue das Wort aus den Silben.",
+          "tiles": [
+            "Ki",
+            "wi"
+          ],
+          "joiner": "-",
+          "answer": "Ki-wi",
+          "id": "de_k1_s06_t12"
+        }
+      ]
+    },
+    {
+      "id": "de_k1_s07",
+      "title": "Nomen schreibt man groß",
+      "type": "choice",
+      "tasks": [
+        {
+          "type": "choice",
+          "prompt": "Welches Wort ist richtig geschrieben? Der ___ bellt.",
+          "spoken": "Welches Wort ist richtig geschrieben? Der ___ bellt.",
+          "answer": "Hund",
+          "choices": [
+            "Hund",
+            "hund",
+            "HUND"
+          ],
+          "id": "de_k1_s07_t01"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Wort ist richtig geschrieben? Die ___ schläft.",
+          "spoken": "Welches Wort ist richtig geschrieben? Die ___ schläft.",
+          "answer": "Katze",
+          "choices": [
+            "katze",
+            "Katze",
+            "KATZE"
+          ],
+          "id": "de_k1_s07_t02"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Wort ist richtig geschrieben? Das ___ ist groß.",
+          "spoken": "Welches Wort ist richtig geschrieben? Das ___ ist groß.",
+          "answer": "Haus",
+          "choices": [
+            "haus",
+            "HAUS",
+            "Haus"
+          ],
+          "id": "de_k1_s07_t03"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Wort ist richtig geschrieben? Der ___ ist grün.",
+          "spoken": "Welches Wort ist richtig geschrieben? Der ___ ist grün.",
+          "answer": "Baum",
+          "choices": [
+            "Baum",
+            "baum",
+            "BAUM"
+          ],
+          "id": "de_k1_s07_t04"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Wort ist richtig geschrieben? Die ___ blüht.",
+          "spoken": "Welches Wort ist richtig geschrieben? Die ___ blüht.",
+          "answer": "Blume",
+          "choices": [
+            "blume",
+            "Blume",
+            "BLUME"
+          ],
+          "id": "de_k1_s07_t05"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Wort ist richtig geschrieben? Das ___ fährt.",
+          "spoken": "Welches Wort ist richtig geschrieben? Das ___ fährt.",
+          "answer": "Auto",
+          "choices": [
+            "auto",
+            "AUTO",
+            "Auto"
+          ],
+          "id": "de_k1_s07_t06"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Wort ist richtig geschrieben? Der ___ rollt.",
+          "spoken": "Welches Wort ist richtig geschrieben? Der ___ rollt.",
+          "answer": "Ball",
+          "choices": [
+            "Ball",
+            "ball",
+            "BALL"
+          ],
+          "id": "de_k1_s07_t07"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Wort ist richtig geschrieben? Die ___ läuft.",
+          "spoken": "Welches Wort ist richtig geschrieben? Die ___ läuft.",
+          "answer": "Maus",
+          "choices": [
+            "maus",
+            "Maus",
+            "MAUS"
+          ],
+          "id": "de_k1_s07_t08"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Wort ist richtig geschrieben? Das ___ ist neu.",
+          "spoken": "Welches Wort ist richtig geschrieben? Das ___ ist neu.",
+          "answer": "Buch",
+          "choices": [
+            "buch",
+            "BUCH",
+            "Buch"
+          ],
+          "id": "de_k1_s07_t09"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Wort ist richtig geschrieben? Der ___ steht hier.",
+          "spoken": "Welches Wort ist richtig geschrieben? Der ___ steht hier.",
+          "answer": "Tisch",
+          "choices": [
+            "Tisch",
+            "tisch",
+            "TISCH"
+          ],
+          "id": "de_k1_s07_t10"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Wort ist richtig geschrieben? Die ___ scheint.",
+          "spoken": "Welches Wort ist richtig geschrieben? Die ___ scheint.",
+          "answer": "Sonne",
+          "choices": [
+            "sonne",
+            "Sonne",
+            "SONNE"
+          ],
+          "id": "de_k1_s07_t11"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Wort ist richtig geschrieben? Der ___ fliegt.",
+          "spoken": "Welches Wort ist richtig geschrieben? Der ___ fliegt.",
+          "answer": "Vogel",
+          "choices": [
+            "vogel",
+            "VOGEL",
+            "Vogel"
+          ],
+          "id": "de_k1_s07_t12"
+        }
+      ]
+    },
+    {
+      "id": "de_k1_s08",
+      "title": "Erste Sätze lesen",
+      "type": "choice",
+      "tasks": [
+        {
+          "type": "choice",
+          "prompt": "Oma hat einen Ball.",
+          "spoken": "Oma hat einen Ball.",
+          "answer": "Ball",
+          "choices": [
+            {
+              "value": "Ball",
+              "label": "Ball",
+              "image": "res://assets/ui/pictures/dinge/ball.png"
+            },
+            {
+              "value": "Ente",
+              "label": "Ente",
+              "image": "res://assets/ui/animals/ente.png"
+            },
+            {
+              "value": "Hund",
+              "label": "Hund",
+              "image": "res://assets/ui/animals/hund.png"
+            },
+            {
+              "value": "Katze",
+              "label": "Katze",
+              "image": "res://assets/ui/animals/katze.png"
+            }
+          ],
+          "id": "de_k1_s08_t01"
+        },
+        {
+          "type": "choice",
+          "prompt": "Der Hund läuft.",
+          "spoken": "Der Hund läuft.",
+          "answer": "Hund",
+          "choices": [
+            {
+              "value": "Ente",
+              "label": "Ente",
+              "image": "res://assets/ui/animals/ente.png"
+            },
+            {
+              "value": "Hund",
+              "label": "Hund",
+              "image": "res://assets/ui/animals/hund.png"
+            },
+            {
+              "value": "Katze",
+              "label": "Katze",
+              "image": "res://assets/ui/animals/katze.png"
+            },
+            {
+              "value": "Maus",
+              "label": "Maus",
+              "image": "res://assets/ui/animals/maus.png"
+            }
+          ],
+          "id": "de_k1_s08_t02"
+        },
+        {
+          "type": "choice",
+          "prompt": "Die Katze schläft.",
+          "spoken": "Die Katze schläft.",
+          "answer": "Katze",
+          "choices": [
+            {
+              "value": "Ente",
+              "label": "Ente",
+              "image": "res://assets/ui/animals/ente.png"
+            },
+            {
+              "value": "Hund",
+              "label": "Hund",
+              "image": "res://assets/ui/animals/hund.png"
+            },
+            {
+              "value": "Katze",
+              "label": "Katze",
+              "image": "res://assets/ui/animals/katze.png"
+            },
+            {
+              "value": "Maus",
+              "label": "Maus",
+              "image": "res://assets/ui/animals/maus.png"
+            }
+          ],
+          "id": "de_k1_s08_t03"
+        },
+        {
+          "type": "choice",
+          "prompt": "Das Auto fährt.",
+          "spoken": "Das Auto fährt.",
+          "answer": "Auto",
+          "choices": [
+            {
+              "value": "Ente",
+              "label": "Ente",
+              "image": "res://assets/ui/animals/ente.png"
+            },
+            {
+              "value": "Hund",
+              "label": "Hund",
+              "image": "res://assets/ui/animals/hund.png"
+            },
+            {
+              "value": "Katze",
+              "label": "Katze",
+              "image": "res://assets/ui/animals/katze.png"
+            },
+            {
+              "value": "Auto",
+              "label": "Auto",
+              "image": "res://assets/ui/pictures/dinge/auto.png"
+            }
+          ],
+          "id": "de_k1_s08_t04"
+        },
+        {
+          "type": "choice",
+          "prompt": "Die Sonne scheint.",
+          "spoken": "Die Sonne scheint.",
+          "answer": "Sonne",
+          "choices": [
+            {
+              "value": "Sonne",
+              "label": "Sonne",
+              "image": "res://assets/ui/pictures/dinge/sonne.png"
+            },
+            {
+              "value": "Ente",
+              "label": "Ente",
+              "image": "res://assets/ui/animals/ente.png"
+            },
+            {
+              "value": "Hund",
+              "label": "Hund",
+              "image": "res://assets/ui/animals/hund.png"
+            },
+            {
+              "value": "Katze",
+              "label": "Katze",
+              "image": "res://assets/ui/animals/katze.png"
+            }
+          ],
+          "id": "de_k1_s08_t05"
+        },
+        {
+          "type": "choice",
+          "prompt": "Der Baum ist grün.",
+          "spoken": "Der Baum ist grün.",
+          "answer": "Baum",
+          "choices": [
+            {
+              "value": "Ente",
+              "label": "Ente",
+              "image": "res://assets/ui/animals/ente.png"
+            },
+            {
+              "value": "Baum",
+              "label": "Baum",
+              "image": "res://assets/ui/pictures/dinge/baum.png"
+            },
+            {
+              "value": "Hund",
+              "label": "Hund",
+              "image": "res://assets/ui/animals/hund.png"
+            },
+            {
+              "value": "Katze",
+              "label": "Katze",
+              "image": "res://assets/ui/animals/katze.png"
+            }
+          ],
+          "id": "de_k1_s08_t06"
+        },
+        {
+          "type": "choice",
+          "prompt": "Das Haus ist groß.",
+          "spoken": "Das Haus ist groß.",
+          "answer": "Haus",
+          "choices": [
+            {
+              "value": "Ente",
+              "label": "Ente",
+              "image": "res://assets/ui/animals/ente.png"
+            },
+            {
+              "value": "Hund",
+              "label": "Hund",
+              "image": "res://assets/ui/animals/hund.png"
+            },
+            {
+              "value": "Haus",
+              "label": "Haus",
+              "image": "res://assets/ui/pictures/dinge/haus.png"
+            },
+            {
+              "value": "Katze",
+              "label": "Katze",
+              "image": "res://assets/ui/animals/katze.png"
+            }
+          ],
+          "id": "de_k1_s08_t07"
+        },
+        {
+          "type": "choice",
+          "prompt": "Die Rose blüht.",
+          "spoken": "Die Rose blüht.",
+          "answer": "Rose",
+          "choices": [
+            {
+              "value": "Ente",
+              "label": "Ente",
+              "image": "res://assets/ui/animals/ente.png"
+            },
+            {
+              "value": "Hund",
+              "label": "Hund",
+              "image": "res://assets/ui/animals/hund.png"
+            },
+            {
+              "value": "Katze",
+              "label": "Katze",
+              "image": "res://assets/ui/animals/katze.png"
+            },
+            {
+              "value": "Rose",
+              "label": "Rose",
+              "image": "res://assets/ui/pictures/dinge/rose.png"
+            }
+          ],
+          "id": "de_k1_s08_t08"
+        },
+        {
+          "type": "choice",
+          "prompt": "Der Fisch schwimmt.",
+          "spoken": "Der Fisch schwimmt.",
+          "answer": "Fisch",
+          "choices": [
+            {
+              "value": "Fisch",
+              "label": "Fisch",
+              "image": "res://assets/ui/animals/fisch.png"
+            },
+            {
+              "value": "Ente",
+              "label": "Ente",
+              "image": "res://assets/ui/animals/ente.png"
+            },
+            {
+              "value": "Hund",
+              "label": "Hund",
+              "image": "res://assets/ui/animals/hund.png"
+            },
+            {
+              "value": "Katze",
+              "label": "Katze",
+              "image": "res://assets/ui/animals/katze.png"
+            }
+          ],
+          "id": "de_k1_s08_t09"
+        },
+        {
+          "type": "choice",
+          "prompt": "Die Maus läuft.",
+          "spoken": "Die Maus läuft.",
+          "answer": "Maus",
+          "choices": [
+            {
+              "value": "Ente",
+              "label": "Ente",
+              "image": "res://assets/ui/animals/ente.png"
+            },
+            {
+              "value": "Maus",
+              "label": "Maus",
+              "image": "res://assets/ui/animals/maus.png"
+            },
+            {
+              "value": "Hund",
+              "label": "Hund",
+              "image": "res://assets/ui/animals/hund.png"
+            },
+            {
+              "value": "Katze",
+              "label": "Katze",
+              "image": "res://assets/ui/animals/katze.png"
+            }
+          ],
+          "id": "de_k1_s08_t10"
+        },
+        {
+          "type": "choice",
+          "prompt": "Der Vogel fliegt.",
+          "spoken": "Der Vogel fliegt.",
+          "answer": "Vogel",
+          "choices": [
+            {
+              "value": "Ente",
+              "label": "Ente",
+              "image": "res://assets/ui/animals/ente.png"
+            },
+            {
+              "value": "Hund",
+              "label": "Hund",
+              "image": "res://assets/ui/animals/hund.png"
+            },
+            {
+              "value": "Vogel",
+              "label": "Vogel",
+              "image": "res://assets/ui/animals/vogel.png"
+            },
+            {
+              "value": "Katze",
+              "label": "Katze",
+              "image": "res://assets/ui/animals/katze.png"
+            }
+          ],
+          "id": "de_k1_s08_t11"
+        },
+        {
+          "type": "choice",
+          "prompt": "Das Buch liegt hier.",
+          "spoken": "Das Buch liegt hier.",
+          "answer": "Buch",
+          "choices": [
+            {
+              "value": "Ente",
+              "label": "Ente",
+              "image": "res://assets/ui/animals/ente.png"
+            },
+            {
+              "value": "Hund",
+              "label": "Hund",
+              "image": "res://assets/ui/animals/hund.png"
+            },
+            {
+              "value": "Katze",
+              "label": "Katze",
+              "image": "res://assets/ui/animals/katze.png"
+            },
+            {
+              "value": "Buch",
+              "label": "Buch",
+              "image": "res://assets/ui/pictures/schule/buch.png"
+            }
+          ],
+          "id": "de_k1_s08_t12"
+        }
+      ]
+    },
+    {
+      "id": "de_k1_s09",
+      "title": "Schreibe, was du siehst",
+      "type": "dictation",
+      "tasks": [
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das du siehst.",
+          "spoken": "Was siehst du?",
+          "answer": "Sofa",
+          "prompt_image": "res://assets/ui/pictures/dinge/sofa.png",
+          "id": "de_k1_s09_t01"
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das du siehst.",
+          "spoken": "Was siehst du?",
+          "answer": "Rose",
+          "prompt_image": "res://assets/ui/pictures/dinge/rose.png",
+          "id": "de_k1_s09_t02"
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das du siehst.",
+          "spoken": "Was siehst du?",
+          "answer": "Hose",
+          "prompt_image": "res://assets/ui/pictures/dinge/hose.png",
+          "id": "de_k1_s09_t03"
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das du siehst.",
+          "spoken": "Was siehst du?",
+          "answer": "Nase",
+          "prompt_image": "res://assets/ui/pictures/koerper/nase.png",
+          "id": "de_k1_s09_t04"
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das du siehst.",
+          "spoken": "Was siehst du?",
+          "answer": "Hase",
+          "prompt_image": "res://assets/ui/animals/hase.png",
+          "id": "de_k1_s09_t05"
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das du siehst.",
+          "spoken": "Was siehst du?",
+          "answer": "Igel",
+          "prompt_image": "res://assets/ui/animals/igel.png",
+          "id": "de_k1_s09_t06"
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das du siehst.",
+          "spoken": "Was siehst du?",
+          "answer": "Rakete",
+          "prompt_image": "res://assets/ui/pictures/dinge/rakete.png",
+          "id": "de_k1_s09_t07"
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das du siehst.",
+          "spoken": "Was siehst du?",
+          "answer": "Tomate",
+          "prompt_image": "res://assets/ui/pictures/essen/tomate.png",
+          "id": "de_k1_s09_t08"
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das du siehst.",
+          "spoken": "Was siehst du?",
+          "answer": "Banane",
+          "prompt_image": "res://assets/ui/pictures/essen/banane.png",
+          "id": "de_k1_s09_t09"
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das du siehst.",
+          "spoken": "Was siehst du?",
+          "answer": "Auto",
+          "prompt_image": "res://assets/ui/pictures/dinge/auto.png",
+          "id": "de_k1_s09_t10"
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das du siehst.",
+          "spoken": "Was siehst du?",
+          "answer": "Ball",
+          "prompt_image": "res://assets/ui/pictures/dinge/ball.png",
+          "id": "de_k1_s09_t11"
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das du siehst.",
+          "spoken": "Was siehst du?",
+          "answer": "Haus",
+          "prompt_image": "res://assets/ui/pictures/dinge/haus.png",
+          "id": "de_k1_s09_t12"
+        }
+      ]
+    },
+    {
+      "id": "de_k1_s10",
+      "title": "Geschichten lesen",
+      "type": "mixed",
+      "tasks": [
+        {
+          "type": "story",
+          "prompt": "Bringe die Geschichte in die richtige Reihenfolge.",
+          "language": "de",
+          "choice_language": "de",
+          "cards": [
+            {
+              "value": "Mia hat einen Ball.",
+              "label": "Mia hat einen Ball."
+            },
+            {
+              "value": "Der Ball rollt weg.",
+              "label": "Der Ball rollt weg."
+            },
+            {
+              "value": "Mia findet den Ball.",
+              "label": "Mia findet den Ball."
+            }
+          ],
+          "questions": [
+            {
+              "prompt": "Was rollt weg?",
+              "choices": [
+                "Der Ball.",
+                "Die Katze."
+              ],
+              "answer": "Der Ball."
+            }
+          ],
+          "answer": "Mia hat einen Ball.>Der Ball rollt weg.>Mia findet den Ball.|Der Ball.",
+          "id": "de_k1_s10_t01"
+        },
+        {
+          "type": "story",
+          "prompt": "Bringe die Geschichte in die richtige Reihenfolge.",
+          "language": "de",
+          "choice_language": "de",
+          "cards": [
+            {
+              "value": "Ben hat Hunger.",
+              "label": "Ben hat Hunger."
+            },
+            {
+              "value": "Er macht ein Brot.",
+              "label": "Er macht ein Brot."
+            },
+            {
+              "value": "Er isst es.",
+              "label": "Er isst es."
+            }
+          ],
+          "questions": [
+            {
+              "prompt": "Was macht Ben?",
+              "choices": [
+                "Ein Brot.",
+                "Ein Haus."
+              ],
+              "answer": "Ein Brot."
+            }
+          ],
+          "answer": "Ben hat Hunger.>Er macht ein Brot.>Er isst es.|Ein Brot.",
+          "id": "de_k1_s10_t02"
+        },
+        {
+          "type": "story",
+          "prompt": "Bringe die Geschichte in die richtige Reihenfolge.",
+          "language": "de",
+          "choice_language": "de",
+          "cards": [
+            {
+              "value": "Es regnet.",
+              "label": "Es regnet."
+            },
+            {
+              "value": "Lea nimmt einen Schirm.",
+              "label": "Lea nimmt einen Schirm."
+            },
+            {
+              "value": "Sie geht zur Schule.",
+              "label": "Sie geht zur Schule."
+            }
+          ],
+          "questions": [
+            {
+              "prompt": "Was nimmt Lea?",
+              "choices": [
+                "Einen Schirm.",
+                "Einen Ball."
+              ],
+              "answer": "Einen Schirm."
+            }
+          ],
+          "answer": "Es regnet.>Lea nimmt einen Schirm.>Sie geht zur Schule.|Einen Schirm.",
+          "id": "de_k1_s10_t03"
+        },
+        {
+          "type": "story",
+          "prompt": "Bringe die Geschichte in die richtige Reihenfolge.",
+          "language": "de",
+          "choice_language": "de",
+          "cards": [
+            {
+              "value": "Die Katze sieht eine Maus.",
+              "label": "Die Katze sieht eine Maus."
+            },
+            {
+              "value": "Die Katze läuft.",
+              "label": "Die Katze läuft."
+            },
+            {
+              "value": "Die Maus versteckt sich.",
+              "label": "Die Maus versteckt sich."
+            }
+          ],
+          "questions": [
+            {
+              "prompt": "Wen sieht die Katze?",
+              "choices": [
+                "Eine Maus.",
+                "Einen Hund."
+              ],
+              "answer": "Eine Maus."
+            }
+          ],
+          "answer": "Die Katze sieht eine Maus.>Die Katze läuft.>Die Maus versteckt sich.|Eine Maus.",
+          "id": "de_k1_s10_t04"
+        },
+        {
+          "type": "story",
+          "prompt": "Bringe die Geschichte in die richtige Reihenfolge.",
+          "language": "de",
+          "choice_language": "de",
+          "cards": [
+            {
+              "value": "Tom hat einen Drachen.",
+              "label": "Tom hat einen Drachen."
+            },
+            {
+              "value": "Der Wind weht.",
+              "label": "Der Wind weht."
+            },
+            {
+              "value": "Der Drachen fliegt hoch.",
+              "label": "Der Drachen fliegt hoch."
+            }
+          ],
+          "questions": [
+            {
+              "prompt": "Was fliegt hoch?",
+              "choices": [
+                "Der Drachen.",
+                "Der Ball."
+              ],
+              "answer": "Der Drachen."
+            }
+          ],
+          "answer": "Tom hat einen Drachen.>Der Wind weht.>Der Drachen fliegt hoch.|Der Drachen.",
+          "id": "de_k1_s10_t05"
+        },
+        {
+          "type": "story",
+          "prompt": "Bringe die Geschichte in die richtige Reihenfolge.",
+          "language": "de",
+          "choice_language": "de",
+          "cards": [
+            {
+              "value": "Sofia geht in den Zoo.",
+              "label": "Sofia geht in den Zoo."
+            },
+            {
+              "value": "Sie sieht einen Pinguin.",
+              "label": "Sie sieht einen Pinguin."
+            },
+            {
+              "value": "Der Pinguin schwimmt.",
+              "label": "Der Pinguin schwimmt."
+            }
+          ],
+          "questions": [
+            {
+              "prompt": "Was macht der Pinguin?",
+              "choices": [
+                "Er schwimmt.",
+                "Er fliegt."
+              ],
+              "answer": "Er schwimmt."
+            }
+          ],
+          "answer": "Sofia geht in den Zoo.>Sie sieht einen Pinguin.>Der Pinguin schwimmt.|Er schwimmt.",
+          "id": "de_k1_s10_t06"
+        },
+        {
+          "type": "choice",
+          "prompt": "Wann steht Mia auf?",
+          "spoken": "Wann steht Mia auf?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Um sieben.",
+            "Um acht.",
+            "Um neun."
+          ],
+          "answer": "Um sieben.",
+          "passage": "Mia steht um sieben auf. Sie frühstückt und geht zur Schule.",
+          "id": "de_k1_s10_t07"
+        },
+        {
+          "type": "choice",
+          "prompt": "Wie heißt der Hund?",
+          "spoken": "Wie heißt der Hund?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ben.",
+            "Max.",
+            "Mia."
+          ],
+          "answer": "Max.",
+          "passage": "Ben hat einen Hund. Der Hund heißt Max. Max spielt gern im Garten.",
+          "id": "de_k1_s10_t08"
+        },
+        {
+          "type": "choice",
+          "prompt": "Wie ist das Wetter?",
+          "spoken": "Wie ist das Wetter?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Warm und sonnig.",
+            "Regnerisch.",
+            "Kalt und verschneit."
+          ],
+          "answer": "Kalt und verschneit.",
+          "passage": "Es ist kalt und es schneit. Lea zieht eine Jacke und Stiefel an.",
+          "id": "de_k1_s10_t09"
+        },
+        {
+          "type": "choice",
+          "prompt": "Was macht Tom?",
+          "spoken": "Was macht Tom?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Brot.",
+            "Einen Kuchen.",
+            "Einen Salat."
+          ],
+          "answer": "Ein Brot.",
+          "passage": "Tom macht ein Brot. Er nimmt Brot, Käse und eine Tomate.",
+          "id": "de_k1_s10_t10"
+        },
+        {
+          "type": "choice",
+          "prompt": "Was machen die Kinder?",
+          "spoken": "Was machen die Kinder?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Sie spielen Fußball.",
+            "Sie lesen.",
+            "Sie schlafen."
+          ],
+          "answer": "Sie lesen.",
+          "passage": "Die Kinder lesen Bücher. Die Lehrerin schreibt an die Tafel.",
+          "id": "de_k1_s10_t11"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Tier mag Sofia?",
+          "spoken": "Welches Tier mag Sofia?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Den Löwen.",
+            "Den Affen.",
+            "Den Pinguin."
+          ],
+          "answer": "Den Pinguin.",
+          "passage": "Sofia besucht den Zoo. Ihr Lieblingstier ist der Pinguin.",
+          "id": "de_k1_s10_t12"
+        }
+      ]
+    },
+    {
+      "id": "de_k1_s11",
+      "title": "Anlaut-Memory",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "de_k1_s11_t01",
+          "type": "memory",
+          "prompt": "Memory: Welcher Buchstabe passt zum Bild?",
+          "language": "de",
+          "choice_language": "de",
+          "pairs": [
+            {
+              "left": {
+                "value": "letter_A",
+                "label": "A"
+              },
+              "right": {
+                "value": "Apfel",
+                "label": "Apfel",
+                "image": "res://assets/ui/pictures/essen/apfel.png"
+              }
+            },
+            {
+              "left": {
+                "value": "letter_E",
+                "label": "E"
+              },
+              "right": {
+                "value": "Elefant",
+                "label": "Elefant",
+                "image": "res://assets/ui/animals/elefant.png"
+              }
+            },
+            {
+              "left": {
+                "value": "letter_I",
+                "label": "I"
+              },
+              "right": {
+                "value": "Igel",
+                "label": "Igel",
+                "image": "res://assets/ui/animals/igel.png"
+              }
+            }
+          ],
+          "answer": "letter_A:Apfel|letter_E:Elefant|letter_I:Igel"
+        },
+        {
+          "id": "de_k1_s11_t02",
+          "type": "memory",
+          "prompt": "Memory: Welcher Buchstabe passt zum Bild?",
+          "language": "de",
+          "choice_language": "de",
+          "pairs": [
+            {
+              "left": {
+                "value": "letter_O",
+                "label": "O"
+              },
+              "right": {
+                "value": "Orange",
+                "label": "Orange",
+                "image": "res://assets/ui/pictures/essen/orange.png"
+              }
+            },
+            {
+              "left": {
+                "value": "letter_U",
+                "label": "U"
+              },
+              "right": {
+                "value": "Uhr",
+                "label": "Uhr",
+                "image": "res://assets/ui/pictures/dinge/uhr.png"
+              }
+            },
+            {
+              "left": {
+                "value": "letter_M",
+                "label": "M"
+              },
+              "right": {
+                "value": "Maus",
+                "label": "Maus",
+                "image": "res://assets/ui/animals/maus.png"
+              }
+            }
+          ],
+          "answer": "letter_M:Maus|letter_O:Orange|letter_U:Uhr"
+        },
+        {
+          "id": "de_k1_s11_t03",
+          "type": "memory",
+          "prompt": "Memory: Welcher Buchstabe passt zum Bild?",
+          "language": "de",
+          "choice_language": "de",
+          "pairs": [
+            {
+              "left": {
+                "value": "letter_L",
+                "label": "L"
+              },
+              "right": {
+                "value": "Löwe",
+                "label": "Löwe",
+                "image": "res://assets/ui/animals/loewe.png"
+              }
+            },
+            {
+              "left": {
+                "value": "letter_S",
+                "label": "S"
+              },
+              "right": {
+                "value": "Sonne",
+                "label": "Sonne",
+                "image": "res://assets/ui/pictures/dinge/sonne.png"
+              }
+            },
+            {
+              "left": {
+                "value": "letter_B",
+                "label": "B"
+              },
+              "right": {
+                "value": "Ball",
+                "label": "Ball",
+                "image": "res://assets/ui/pictures/dinge/ball.png"
+              }
+            }
+          ],
+          "answer": "letter_B:Ball|letter_L:Löwe|letter_S:Sonne"
+        },
+        {
+          "id": "de_k1_s11_t04",
+          "type": "memory",
+          "prompt": "Memory: Welcher Buchstabe passt zum Bild?",
+          "language": "de",
+          "choice_language": "de",
+          "pairs": [
+            {
+              "left": {
+                "value": "letter_K",
+                "label": "K"
+              },
+              "right": {
+                "value": "Katze",
+                "label": "Katze",
+                "image": "res://assets/ui/animals/katze.png"
+              }
+            },
+            {
+              "left": {
+                "value": "letter_H",
+                "label": "H"
+              },
+              "right": {
+                "value": "Hund",
+                "label": "Hund",
+                "image": "res://assets/ui/animals/hund.png"
+              }
+            },
+            {
+              "left": {
+                "value": "letter_T",
+                "label": "T"
+              },
+              "right": {
+                "value": "Tisch",
+                "label": "Tisch",
+                "image": "res://assets/ui/pictures/dinge/tisch.png"
+              }
+            }
+          ],
+          "answer": "letter_H:Hund|letter_K:Katze|letter_T:Tisch"
+        },
+        {
+          "id": "de_k1_s11_t05",
+          "type": "memory",
+          "prompt": "Memory: Welcher Buchstabe passt zum Bild?",
+          "language": "de",
+          "choice_language": "de",
+          "pairs": [
+            {
+              "left": {
+                "value": "letter_F",
+                "label": "F"
+              },
+              "right": {
+                "value": "Fisch",
+                "label": "Fisch",
+                "image": "res://assets/ui/animals/fisch.png"
+              }
+            },
+            {
+              "left": {
+                "value": "letter_R",
+                "label": "R"
+              },
+              "right": {
+                "value": "Rose",
+                "label": "Rose",
+                "image": "res://assets/ui/pictures/dinge/rose.png"
+              }
+            },
+            {
+              "left": {
+                "value": "letter_W",
+                "label": "W"
+              },
+              "right": {
+                "value": "Wolke",
+                "label": "Wolke",
+                "image": "res://assets/ui/pictures/wetter/wolke.png"
+              }
+            }
+          ],
+          "answer": "letter_F:Fisch|letter_R:Rose|letter_W:Wolke"
+        },
+        {
+          "id": "de_k1_s11_t06",
+          "type": "memory",
+          "prompt": "Memory: Welcher Buchstabe passt zum Bild?",
+          "language": "de",
+          "choice_language": "de",
+          "pairs": [
+            {
+              "left": {
+                "value": "letter_N",
+                "label": "N"
+              },
+              "right": {
+                "value": "Nase",
+                "label": "Nase",
+                "image": "res://assets/ui/pictures/koerper/nase.png"
+              }
+            },
+            {
+              "left": {
+                "value": "letter_P",
+                "label": "P"
+              },
+              "right": {
+                "value": "Pferd",
+                "label": "Pferd",
+                "image": "res://assets/ui/animals/pferd.png"
+              }
+            },
+            {
+              "left": {
+                "value": "letter_D",
+                "label": "D"
+              },
+              "right": {
+                "value": "Drachen",
+                "label": "Drachen",
+                "image": "res://assets/ui/pictures/dinge/drachen.png"
+              }
+            }
+          ],
+          "answer": "letter_D:Drachen|letter_N:Nase|letter_P:Pferd"
+        },
+        {
+          "id": "de_k1_s11_t07",
+          "type": "memory",
+          "prompt": "Memory: Buchstabe und Bild.",
+          "language": "de",
+          "choice_language": "de",
+          "pairs": [
+            {
+              "left": {
+                "value": "letter_A",
+                "label": "A"
+              },
+              "right": {
+                "value": "Apfel",
+                "label": "Apfel",
+                "image": "res://assets/ui/pictures/essen/apfel.png"
+              }
+            },
+            {
+              "left": {
+                "value": "letter_E",
+                "label": "E"
+              },
+              "right": {
+                "value": "Elefant",
+                "label": "Elefant",
+                "image": "res://assets/ui/animals/elefant.png"
+              }
+            },
+            {
+              "left": {
+                "value": "letter_I",
+                "label": "I"
+              },
+              "right": {
+                "value": "Igel",
+                "label": "Igel",
+                "image": "res://assets/ui/animals/igel.png"
+              }
+            }
+          ],
+          "answer": "letter_A:Apfel|letter_E:Elefant|letter_I:Igel"
+        },
+        {
+          "id": "de_k1_s11_t08",
+          "type": "memory",
+          "prompt": "Memory: Buchstabe und Bild.",
+          "language": "de",
+          "choice_language": "de",
+          "pairs": [
+            {
+              "left": {
+                "value": "letter_O",
+                "label": "O"
+              },
+              "right": {
+                "value": "Orange",
+                "label": "Orange",
+                "image": "res://assets/ui/pictures/essen/orange.png"
+              }
+            },
+            {
+              "left": {
+                "value": "letter_U",
+                "label": "U"
+              },
+              "right": {
+                "value": "Uhr",
+                "label": "Uhr",
+                "image": "res://assets/ui/pictures/dinge/uhr.png"
+              }
+            },
+            {
+              "left": {
+                "value": "letter_M",
+                "label": "M"
+              },
+              "right": {
+                "value": "Maus",
+                "label": "Maus",
+                "image": "res://assets/ui/animals/maus.png"
+              }
+            }
+          ],
+          "answer": "letter_M:Maus|letter_O:Orange|letter_U:Uhr"
+        },
+        {
+          "id": "de_k1_s11_t09",
+          "type": "memory",
+          "prompt": "Memory: Buchstabe und Bild.",
+          "language": "de",
+          "choice_language": "de",
+          "pairs": [
+            {
+              "left": {
+                "value": "letter_L",
+                "label": "L"
+              },
+              "right": {
+                "value": "Löwe",
+                "label": "Löwe",
+                "image": "res://assets/ui/animals/loewe.png"
+              }
+            },
+            {
+              "left": {
+                "value": "letter_S",
+                "label": "S"
+              },
+              "right": {
+                "value": "Sonne",
+                "label": "Sonne",
+                "image": "res://assets/ui/pictures/dinge/sonne.png"
+              }
+            },
+            {
+              "left": {
+                "value": "letter_B",
+                "label": "B"
+              },
+              "right": {
+                "value": "Ball",
+                "label": "Ball",
+                "image": "res://assets/ui/pictures/dinge/ball.png"
+              }
+            }
+          ],
+          "answer": "letter_B:Ball|letter_L:Löwe|letter_S:Sonne"
+        },
+        {
+          "id": "de_k1_s11_t10",
+          "type": "memory",
+          "prompt": "Memory: Buchstabe und Bild.",
+          "language": "de",
+          "choice_language": "de",
+          "pairs": [
+            {
+              "left": {
+                "value": "letter_K",
+                "label": "K"
+              },
+              "right": {
+                "value": "Katze",
+                "label": "Katze",
+                "image": "res://assets/ui/animals/katze.png"
+              }
+            },
+            {
+              "left": {
+                "value": "letter_H",
+                "label": "H"
+              },
+              "right": {
+                "value": "Hund",
+                "label": "Hund",
+                "image": "res://assets/ui/animals/hund.png"
+              }
+            },
+            {
+              "left": {
+                "value": "letter_T",
+                "label": "T"
+              },
+              "right": {
+                "value": "Tisch",
+                "label": "Tisch",
+                "image": "res://assets/ui/pictures/dinge/tisch.png"
+              }
+            }
+          ],
+          "answer": "letter_H:Hund|letter_K:Katze|letter_T:Tisch"
+        },
+        {
+          "id": "de_k1_s11_t11",
+          "type": "memory",
+          "prompt": "Memory: Buchstabe und Bild.",
+          "language": "de",
+          "choice_language": "de",
+          "pairs": [
+            {
+              "left": {
+                "value": "letter_F",
+                "label": "F"
+              },
+              "right": {
+                "value": "Fisch",
+                "label": "Fisch",
+                "image": "res://assets/ui/animals/fisch.png"
+              }
+            },
+            {
+              "left": {
+                "value": "letter_R",
+                "label": "R"
+              },
+              "right": {
+                "value": "Rose",
+                "label": "Rose",
+                "image": "res://assets/ui/pictures/dinge/rose.png"
+              }
+            },
+            {
+              "left": {
+                "value": "letter_W",
+                "label": "W"
+              },
+              "right": {
+                "value": "Wolke",
+                "label": "Wolke",
+                "image": "res://assets/ui/pictures/wetter/wolke.png"
+              }
+            }
+          ],
+          "answer": "letter_F:Fisch|letter_R:Rose|letter_W:Wolke"
+        },
+        {
+          "id": "de_k1_s11_t12",
+          "type": "memory",
+          "prompt": "Memory: Buchstabe und Bild.",
+          "language": "de",
+          "choice_language": "de",
+          "pairs": [
+            {
+              "left": {
+                "value": "letter_N",
+                "label": "N"
+              },
+              "right": {
+                "value": "Nase",
+                "label": "Nase",
+                "image": "res://assets/ui/pictures/koerper/nase.png"
+              }
+            },
+            {
+              "left": {
+                "value": "letter_P",
+                "label": "P"
+              },
+              "right": {
+                "value": "Pferd",
+                "label": "Pferd",
+                "image": "res://assets/ui/animals/pferd.png"
+              }
+            },
+            {
+              "left": {
+                "value": "letter_D",
+                "label": "D"
+              },
+              "right": {
+                "value": "Drachen",
+                "label": "Drachen",
+                "image": "res://assets/ui/pictures/dinge/drachen.png"
+              }
+            }
+          ],
+          "answer": "letter_D:Drachen|letter_N:Nase|letter_P:Pferd"
+        }
+      ]
+    }
+  ]
+}

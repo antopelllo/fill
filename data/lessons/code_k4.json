@@ -1,0 +1,2799 @@
+{
+  "subject": "fill_code",
+  "grade": 4,
+  "language": "de",
+  "sections": [
+    {
+      "id": "code_k4_s01",
+      "title": "Labyrinth",
+      "type": "code",
+      "instruction": "Finde den Weg durch das Labyrinth.",
+      "level": 5,
+      "mode": "move",
+      "hint": "Wände blockieren – probiere andere Wege.",
+      "tasks": [
+        {
+          "id": "code_k4_s01_t01",
+          "type": "code",
+          "mode": "move",
+          "level": 5,
+          "prompt": "Bringe Fill zum Ziel.",
+          "spoken": "Finde den Weg durch das Labyrinth. Aufgabe eins von 12.",
+          "hint": "Wände blockieren – probiere andere Wege.",
+          "start": {
+            "x": 1,
+            "y": 0
+          },
+          "goal": {
+            "x": 0,
+            "y": 1
+          },
+          "facing": "east",
+          "walls": [
+            {
+              "x": 1,
+              "y": 1
+            },
+            {
+              "x": 1,
+              "y": 3
+            },
+            {
+              "x": 2,
+              "y": 1
+            },
+            {
+              "x": 2,
+              "y": 3
+            },
+            {
+              "x": 3,
+              "y": 1
+            },
+            {
+              "x": 3,
+              "y": 3
+            }
+          ],
+          "collectibles": [],
+          "max_commands": 6
+        },
+        {
+          "id": "code_k4_s01_t02",
+          "type": "code",
+          "mode": "move",
+          "level": 5,
+          "prompt": "Bringe Fill zum Ziel.",
+          "spoken": "Finde den Weg durch das Labyrinth. Aufgabe 2 von 12.",
+          "hint": "Wände blockieren – probiere andere Wege.",
+          "start": {
+            "x": 1,
+            "y": 0
+          },
+          "goal": {
+            "x": 0,
+            "y": 3
+          },
+          "facing": "east",
+          "walls": [
+            {
+              "x": 1,
+              "y": 2
+            },
+            {
+              "x": 1,
+              "y": 3
+            },
+            {
+              "x": 2,
+              "y": 2
+            },
+            {
+              "x": 2,
+              "y": 3
+            },
+            {
+              "x": 3,
+              "y": 2
+            },
+            {
+              "x": 3,
+              "y": 3
+            }
+          ],
+          "collectibles": [],
+          "max_commands": 8
+        },
+        {
+          "id": "code_k4_s01_t03",
+          "type": "code",
+          "mode": "move",
+          "level": 5,
+          "prompt": "Bringe Fill zum Ziel.",
+          "spoken": "Finde den Weg durch das Labyrinth. Aufgabe 3 von 12.",
+          "hint": "Wände blockieren – probiere andere Wege.",
+          "start": {
+            "x": 3,
+            "y": 2
+          },
+          "goal": {
+            "x": 0,
+            "y": 3
+          },
+          "facing": "east",
+          "walls": [
+            {
+              "x": 1,
+              "y": 1
+            },
+            {
+              "x": 1,
+              "y": 3
+            },
+            {
+              "x": 2,
+              "y": 1
+            },
+            {
+              "x": 2,
+              "y": 3
+            },
+            {
+              "x": 3,
+              "y": 1
+            },
+            {
+              "x": 3,
+              "y": 3
+            }
+          ],
+          "collectibles": [],
+          "max_commands": 8
+        },
+        {
+          "id": "code_k4_s01_t04",
+          "type": "code",
+          "mode": "move",
+          "level": 5,
+          "prompt": "Bringe Fill zum Ziel.",
+          "spoken": "Finde den Weg durch das Labyrinth. Aufgabe 4 von 12.",
+          "hint": "Wände blockieren – probiere andere Wege.",
+          "start": {
+            "x": 1,
+            "y": 4
+          },
+          "goal": {
+            "x": 0,
+            "y": 0
+          },
+          "facing": "east",
+          "walls": [
+            {
+              "x": 1,
+              "y": 1
+            },
+            {
+              "x": 1,
+              "y": 3
+            },
+            {
+              "x": 2,
+              "y": 1
+            },
+            {
+              "x": 2,
+              "y": 3
+            },
+            {
+              "x": 3,
+              "y": 1
+            },
+            {
+              "x": 3,
+              "y": 3
+            }
+          ],
+          "collectibles": [],
+          "max_commands": 9
+        },
+        {
+          "id": "code_k4_s01_t05",
+          "type": "code",
+          "mode": "move",
+          "level": 5,
+          "prompt": "Bringe Fill zum Ziel.",
+          "spoken": "Finde den Weg durch das Labyrinth. Aufgabe 5 von 12.",
+          "hint": "Wände blockieren – probiere andere Wege.",
+          "start": {
+            "x": 3,
+            "y": 2
+          },
+          "goal": {
+            "x": 1,
+            "y": 0
+          },
+          "facing": "east",
+          "walls": [
+            {
+              "x": 1,
+              "y": 1
+            },
+            {
+              "x": 1,
+              "y": 3
+            },
+            {
+              "x": 2,
+              "y": 1
+            },
+            {
+              "x": 2,
+              "y": 3
+            },
+            {
+              "x": 3,
+              "y": 1
+            },
+            {
+              "x": 3,
+              "y": 3
+            }
+          ],
+          "collectibles": [],
+          "max_commands": 9
+        },
+        {
+          "id": "code_k4_s01_t06",
+          "type": "code",
+          "mode": "move",
+          "level": 5,
+          "prompt": "Bringe Fill zum Ziel.",
+          "spoken": "Finde den Weg durch das Labyrinth. Aufgabe 6 von 12.",
+          "hint": "Wände blockieren – probiere andere Wege.",
+          "start": {
+            "x": 0,
+            "y": 2
+          },
+          "goal": {
+            "x": 4,
+            "y": 2
+          },
+          "facing": "east",
+          "walls": [
+            {
+              "x": 1,
+              "y": 2
+            },
+            {
+              "x": 1,
+              "y": 3
+            },
+            {
+              "x": 2,
+              "y": 2
+            },
+            {
+              "x": 2,
+              "y": 3
+            },
+            {
+              "x": 3,
+              "y": 2
+            },
+            {
+              "x": 3,
+              "y": 3
+            }
+          ],
+          "collectibles": [],
+          "max_commands": 10
+        },
+        {
+          "id": "code_k4_s01_t07",
+          "type": "code",
+          "mode": "move",
+          "level": 5,
+          "prompt": "Bringe Fill zum Ziel.",
+          "spoken": "Finde den Weg durch das Labyrinth. Aufgabe 7 von 12.",
+          "hint": "Wände blockieren – probiere andere Wege.",
+          "start": {
+            "x": 2,
+            "y": 2
+          },
+          "goal": {
+            "x": 1,
+            "y": 0
+          },
+          "facing": "east",
+          "walls": [
+            {
+              "x": 1,
+              "y": 1
+            },
+            {
+              "x": 1,
+              "y": 3
+            },
+            {
+              "x": 2,
+              "y": 1
+            },
+            {
+              "x": 2,
+              "y": 3
+            },
+            {
+              "x": 3,
+              "y": 1
+            },
+            {
+              "x": 3,
+              "y": 3
+            }
+          ],
+          "collectibles": [],
+          "max_commands": 10
+        },
+        {
+          "id": "code_k4_s01_t08",
+          "type": "code",
+          "mode": "move",
+          "level": 5,
+          "prompt": "Bringe Fill zum Ziel.",
+          "spoken": "Finde den Weg durch das Labyrinth. Aufgabe 8 von 12.",
+          "hint": "Wände blockieren – probiere andere Wege.",
+          "start": {
+            "x": 4,
+            "y": 1
+          },
+          "goal": {
+            "x": 0,
+            "y": 1
+          },
+          "facing": "east",
+          "walls": [
+            {
+              "x": 2,
+              "y": 0
+            },
+            {
+              "x": 2,
+              "y": 1
+            },
+            {
+              "x": 2,
+              "y": 3
+            },
+            {
+              "x": 2,
+              "y": 4
+            }
+          ],
+          "collectibles": [],
+          "max_commands": 10
+        },
+        {
+          "id": "code_k4_s01_t09",
+          "type": "code",
+          "mode": "move",
+          "level": 5,
+          "prompt": "Bringe Fill zum Ziel.",
+          "spoken": "Finde den Weg durch das Labyrinth. Aufgabe 9 von 12.",
+          "hint": "Wände blockieren – probiere andere Wege.",
+          "start": {
+            "x": 1,
+            "y": 0
+          },
+          "goal": {
+            "x": 4,
+            "y": 0
+          },
+          "facing": "east",
+          "walls": [
+            {
+              "x": 2,
+              "y": 0
+            },
+            {
+              "x": 2,
+              "y": 1
+            },
+            {
+              "x": 2,
+              "y": 3
+            },
+            {
+              "x": 2,
+              "y": 4
+            }
+          ],
+          "collectibles": [],
+          "max_commands": 11
+        },
+        {
+          "id": "code_k4_s01_t10",
+          "type": "code",
+          "mode": "move",
+          "level": 5,
+          "prompt": "Bringe Fill zum Ziel.",
+          "spoken": "Finde den Weg durch das Labyrinth. Aufgabe 10 von 12.",
+          "hint": "Wände blockieren – probiere andere Wege.",
+          "start": {
+            "x": 4,
+            "y": 0
+          },
+          "goal": {
+            "x": 1,
+            "y": 4
+          },
+          "facing": "east",
+          "walls": [
+            {
+              "x": 2,
+              "y": 0
+            },
+            {
+              "x": 2,
+              "y": 1
+            },
+            {
+              "x": 2,
+              "y": 3
+            },
+            {
+              "x": 2,
+              "y": 4
+            }
+          ],
+          "collectibles": [],
+          "max_commands": 11
+        },
+        {
+          "id": "code_k4_s01_t11",
+          "type": "code",
+          "mode": "move",
+          "level": 5,
+          "prompt": "Bringe Fill zum Ziel.",
+          "spoken": "Finde den Weg durch das Labyrinth. Aufgabe 11 von 12.",
+          "hint": "Wände blockieren – probiere andere Wege.",
+          "start": {
+            "x": 3,
+            "y": 1
+          },
+          "goal": {
+            "x": 0,
+            "y": 2
+          },
+          "facing": "east",
+          "walls": [
+            {
+              "x": 1,
+              "y": 0
+            },
+            {
+              "x": 1,
+              "y": 1
+            },
+            {
+              "x": 1,
+              "y": 2
+            },
+            {
+              "x": 3,
+              "y": 2
+            },
+            {
+              "x": 3,
+              "y": 3
+            },
+            {
+              "x": 3,
+              "y": 4
+            }
+          ],
+          "collectibles": [],
+          "max_commands": 12
+        },
+        {
+          "id": "code_k4_s01_t12",
+          "type": "code",
+          "mode": "move",
+          "level": 5,
+          "prompt": "Bringe Fill zum Ziel.",
+          "spoken": "Finde den Weg durch das Labyrinth. Aufgabe 12 von 12.",
+          "hint": "Wände blockieren – probiere andere Wege.",
+          "start": {
+            "x": 4,
+            "y": 0
+          },
+          "goal": {
+            "x": 0,
+            "y": 0
+          },
+          "facing": "east",
+          "walls": [
+            {
+              "x": 1,
+              "y": 0
+            },
+            {
+              "x": 1,
+              "y": 1
+            },
+            {
+              "x": 1,
+              "y": 2
+            },
+            {
+              "x": 3,
+              "y": 2
+            },
+            {
+              "x": 3,
+              "y": 3
+            },
+            {
+              "x": 3,
+              "y": 4
+            }
+          ],
+          "collectibles": [],
+          "max_commands": 16
+        }
+      ]
+    },
+    {
+      "id": "code_k4_s02",
+      "title": "Sammelpfad",
+      "type": "code",
+      "instruction": "Sammle alle Sterne auf dem langen Weg.",
+      "level": 5,
+      "mode": "collect",
+      "hint": "Plane die Reihenfolge.",
+      "tasks": [
+        {
+          "id": "code_k4_s02_t01",
+          "type": "code",
+          "mode": "collect",
+          "level": 5,
+          "prompt": "Sammle alle Sterne und bringe Fill zum Ziel.",
+          "spoken": "Sammle alle Sterne auf dem langen Weg. Aufgabe eins von 12.",
+          "hint": "Plane die Reihenfolge.",
+          "start": {
+            "x": 0,
+            "y": 0
+          },
+          "goal": {
+            "x": 3,
+            "y": 2
+          },
+          "facing": "south",
+          "walls": [],
+          "collectibles": [
+            {
+              "x": 0,
+              "y": 1
+            },
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 1,
+              "y": 2
+            },
+            {
+              "x": 2,
+              "y": 2
+            }
+          ],
+          "max_commands": 7
+        },
+        {
+          "id": "code_k4_s02_t02",
+          "type": "code",
+          "mode": "collect",
+          "level": 5,
+          "prompt": "Sammle alle Sterne und bringe Fill zum Ziel.",
+          "spoken": "Sammle alle Sterne auf dem langen Weg. Aufgabe 2 von 12.",
+          "hint": "Plane die Reihenfolge.",
+          "start": {
+            "x": 0,
+            "y": 3
+          },
+          "goal": {
+            "x": 3,
+            "y": 0
+          },
+          "facing": "east",
+          "walls": [],
+          "collectibles": [
+            {
+              "x": 1,
+              "y": 3
+            },
+            {
+              "x": 2,
+              "y": 3
+            },
+            {
+              "x": 3,
+              "y": 2
+            },
+            {
+              "x": 3,
+              "y": 3
+            }
+          ],
+          "max_commands": 8
+        },
+        {
+          "id": "code_k4_s02_t03",
+          "type": "code",
+          "mode": "collect",
+          "level": 5,
+          "prompt": "Sammle alle Sterne und bringe Fill zum Ziel.",
+          "spoken": "Sammle alle Sterne auf dem langen Weg. Aufgabe 3 von 12.",
+          "hint": "Plane die Reihenfolge.",
+          "start": {
+            "x": 2,
+            "y": 2
+          },
+          "goal": {
+            "x": 2,
+            "y": 3
+          },
+          "facing": "west",
+          "walls": [],
+          "collectibles": [
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 0,
+              "y": 3
+            },
+            {
+              "x": 1,
+              "y": 2
+            },
+            {
+              "x": 1,
+              "y": 3
+            }
+          ],
+          "max_commands": 8
+        },
+        {
+          "id": "code_k4_s02_t04",
+          "type": "code",
+          "mode": "collect",
+          "level": 5,
+          "prompt": "Sammle alle Sterne und bringe Fill zum Ziel.",
+          "spoken": "Sammle alle Sterne auf dem langen Weg. Aufgabe 4 von 12.",
+          "hint": "Plane die Reihenfolge.",
+          "start": {
+            "x": 1,
+            "y": 0
+          },
+          "goal": {
+            "x": 1,
+            "y": 2
+          },
+          "facing": "east",
+          "walls": [],
+          "collectibles": [
+            {
+              "x": 2,
+              "y": 0
+            },
+            {
+              "x": 3,
+              "y": 0
+            },
+            {
+              "x": 3,
+              "y": 1
+            },
+            {
+              "x": 3,
+              "y": 2
+            }
+          ],
+          "max_commands": 9
+        },
+        {
+          "id": "code_k4_s02_t05",
+          "type": "code",
+          "mode": "collect",
+          "level": 5,
+          "prompt": "Sammle alle Sterne und bringe Fill zum Ziel.",
+          "spoken": "Sammle alle Sterne auf dem langen Weg. Aufgabe 5 von 12.",
+          "hint": "Plane die Reihenfolge.",
+          "start": {
+            "x": 3,
+            "y": 1
+          },
+          "goal": {
+            "x": 2,
+            "y": 2
+          },
+          "facing": "west",
+          "walls": [],
+          "collectibles": [
+            {
+              "x": 0,
+              "y": 1
+            },
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 1,
+              "y": 1
+            },
+            {
+              "x": 2,
+              "y": 1
+            }
+          ],
+          "max_commands": 9
+        },
+        {
+          "id": "code_k4_s02_t06",
+          "type": "code",
+          "mode": "collect",
+          "level": 5,
+          "prompt": "Sammle alle Sterne und bringe Fill zum Ziel.",
+          "spoken": "Sammle alle Sterne auf dem langen Weg. Aufgabe 6 von 12.",
+          "hint": "Plane die Reihenfolge.",
+          "start": {
+            "x": 0,
+            "y": 4
+          },
+          "goal": {
+            "x": 1,
+            "y": 2
+          },
+          "facing": "east",
+          "walls": [],
+          "collectibles": [
+            {
+              "x": 1,
+              "y": 4
+            },
+            {
+              "x": 2,
+              "y": 4
+            },
+            {
+              "x": 3,
+              "y": 3
+            },
+            {
+              "x": 3,
+              "y": 4
+            }
+          ],
+          "max_commands": 10
+        },
+        {
+          "id": "code_k4_s02_t07",
+          "type": "code",
+          "mode": "collect",
+          "level": 5,
+          "prompt": "Sammle alle Sterne und bringe Fill zum Ziel.",
+          "spoken": "Sammle alle Sterne auf dem langen Weg. Aufgabe 7 von 12.",
+          "hint": "Plane die Reihenfolge.",
+          "start": {
+            "x": 2,
+            "y": 3
+          },
+          "goal": {
+            "x": 3,
+            "y": 3
+          },
+          "facing": "north",
+          "walls": [],
+          "collectibles": [
+            {
+              "x": 2,
+              "y": 0
+            },
+            {
+              "x": 2,
+              "y": 1
+            },
+            {
+              "x": 2,
+              "y": 2
+            },
+            {
+              "x": 3,
+              "y": 0
+            }
+          ],
+          "max_commands": 10
+        },
+        {
+          "id": "code_k4_s02_t08",
+          "type": "code",
+          "mode": "collect",
+          "level": 5,
+          "prompt": "Sammle alle Sterne und bringe Fill zum Ziel.",
+          "spoken": "Sammle alle Sterne auf dem langen Weg. Aufgabe 8 von 12.",
+          "hint": "Plane die Reihenfolge.",
+          "start": {
+            "x": 4,
+            "y": 4
+          },
+          "goal": {
+            "x": 3,
+            "y": 4
+          },
+          "facing": "north",
+          "walls": [],
+          "collectibles": [
+            {
+              "x": 3,
+              "y": 1
+            },
+            {
+              "x": 4,
+              "y": 1
+            },
+            {
+              "x": 4,
+              "y": 2
+            },
+            {
+              "x": 4,
+              "y": 3
+            }
+          ],
+          "max_commands": 10
+        },
+        {
+          "id": "code_k4_s02_t09",
+          "type": "code",
+          "mode": "collect",
+          "level": 5,
+          "prompt": "Sammle alle Sterne und bringe Fill zum Ziel.",
+          "spoken": "Sammle alle Sterne auf dem langen Weg. Aufgabe 9 von 12.",
+          "hint": "Plane die Reihenfolge.",
+          "start": {
+            "x": 2,
+            "y": 1
+          },
+          "goal": {
+            "x": 1,
+            "y": 0
+          },
+          "facing": "south",
+          "walls": [],
+          "collectibles": [
+            {
+              "x": 1,
+              "y": 4
+            },
+            {
+              "x": 2,
+              "y": 2
+            },
+            {
+              "x": 2,
+              "y": 3
+            },
+            {
+              "x": 2,
+              "y": 4
+            }
+          ],
+          "max_commands": 11
+        },
+        {
+          "id": "code_k4_s02_t10",
+          "type": "code",
+          "mode": "collect",
+          "level": 5,
+          "prompt": "Sammle alle Sterne und bringe Fill zum Ziel.",
+          "spoken": "Sammle alle Sterne auf dem langen Weg. Aufgabe 10 von 12.",
+          "hint": "Plane die Reihenfolge.",
+          "start": {
+            "x": 4,
+            "y": 4
+          },
+          "goal": {
+            "x": 4,
+            "y": 2
+          },
+          "facing": "west",
+          "walls": [],
+          "collectibles": [
+            {
+              "x": 1,
+              "y": 3
+            },
+            {
+              "x": 1,
+              "y": 4
+            },
+            {
+              "x": 2,
+              "y": 4
+            },
+            {
+              "x": 3,
+              "y": 4
+            }
+          ],
+          "max_commands": 11
+        },
+        {
+          "id": "code_k4_s02_t11",
+          "type": "code",
+          "mode": "collect",
+          "level": 5,
+          "prompt": "Sammle alle Sterne und bringe Fill zum Ziel.",
+          "spoken": "Sammle alle Sterne auf dem langen Weg. Aufgabe 11 von 12.",
+          "hint": "Plane die Reihenfolge.",
+          "start": {
+            "x": 3,
+            "y": 4
+          },
+          "goal": {
+            "x": 2,
+            "y": 4
+          },
+          "facing": "north",
+          "walls": [],
+          "collectibles": [
+            {
+              "x": 2,
+              "y": 0
+            },
+            {
+              "x": 2,
+              "y": 2
+            },
+            {
+              "x": 3,
+              "y": 1
+            },
+            {
+              "x": 3,
+              "y": 3
+            }
+          ],
+          "max_commands": 12
+        },
+        {
+          "id": "code_k4_s02_t12",
+          "type": "code",
+          "mode": "collect",
+          "level": 5,
+          "prompt": "Sammle alle Sterne und bringe Fill zum Ziel.",
+          "spoken": "Sammle alle Sterne auf dem langen Weg. Aufgabe 12 von 12.",
+          "hint": "Plane die Reihenfolge.",
+          "start": {
+            "x": 4,
+            "y": 4
+          },
+          "goal": {
+            "x": 4,
+            "y": 1
+          },
+          "facing": "west",
+          "walls": [],
+          "collectibles": [
+            {
+              "x": 0,
+              "y": 1
+            },
+            {
+              "x": 0,
+              "y": 3
+            },
+            {
+              "x": 1,
+              "y": 4
+            },
+            {
+              "x": 3,
+              "y": 4
+            }
+          ],
+          "max_commands": 14
+        }
+      ]
+    },
+    {
+      "id": "code_k4_s03",
+      "title": "Debug-Profi",
+      "type": "code",
+      "instruction": "Zwei Fehler im Programm. Repariere es.",
+      "level": 5,
+      "mode": "debug",
+      "hint": "Prüfe Befehl für Befehl.",
+      "tasks": [
+        {
+          "id": "code_k4_s03_t01",
+          "type": "code",
+          "mode": "debug",
+          "level": 5,
+          "prompt": "Finde die Fehler und bringe Fill zum Ziel.",
+          "spoken": "Repariere das Programm und bringe Fill zum Ziel. Aufgabe eins von 12.",
+          "hint": "Prüfe Befehl für Befehl.",
+          "start": {
+            "x": 0,
+            "y": 0
+          },
+          "goal": {
+            "x": 2,
+            "y": 2
+          },
+          "facing": "south",
+          "walls": [],
+          "collectibles": [],
+          "max_commands": 7,
+          "initial_commands": [
+            {
+              "kind": "forward",
+              "repeat": 1
+            },
+            {
+              "kind": "forward",
+              "repeat": 1
+            },
+            {
+              "kind": "forward",
+              "repeat": 1
+            }
+          ]
+        },
+        {
+          "id": "code_k4_s03_t02",
+          "type": "code",
+          "mode": "debug",
+          "level": 5,
+          "prompt": "Finde die Fehler und bringe Fill zum Ziel.",
+          "spoken": "Repariere das Programm und bringe Fill zum Ziel. Aufgabe 2 von 12.",
+          "hint": "Prüfe Befehl für Befehl.",
+          "start": {
+            "x": 1,
+            "y": 3
+          },
+          "goal": {
+            "x": 3,
+            "y": 0
+          },
+          "facing": "east",
+          "walls": [],
+          "collectibles": [],
+          "max_commands": 8,
+          "initial_commands": [
+            {
+              "kind": "forward",
+              "repeat": 1
+            },
+            {
+              "kind": "forward",
+              "repeat": 1
+            },
+            {
+              "kind": "left",
+              "repeat": 1
+            },
+            {
+              "kind": "forward",
+              "repeat": 1
+            },
+            {
+              "kind": "right",
+              "repeat": 1
+            },
+            {
+              "kind": "left",
+              "repeat": 1
+            }
+          ]
+        },
+        {
+          "id": "code_k4_s03_t03",
+          "type": "code",
+          "mode": "debug",
+          "level": 5,
+          "prompt": "Finde die Fehler und bringe Fill zum Ziel.",
+          "spoken": "Repariere das Programm und bringe Fill zum Ziel. Aufgabe 3 von 12.",
+          "hint": "Prüfe Befehl für Befehl.",
+          "start": {
+            "x": 3,
+            "y": 2
+          },
+          "goal": {
+            "x": 4,
+            "y": 1
+          },
+          "facing": "west",
+          "walls": [],
+          "collectibles": [],
+          "max_commands": 8,
+          "initial_commands": [
+            {
+              "kind": "forward",
+              "repeat": 1
+            },
+            {
+              "kind": "forward",
+              "repeat": 1
+            },
+            {
+              "kind": "right",
+              "repeat": 1
+            },
+            {
+              "kind": "right",
+              "repeat": 1
+            },
+            {
+              "kind": "forward",
+              "repeat": 1
+            },
+            {
+              "kind": "forward",
+              "repeat": 1
+            }
+          ]
+        },
+        {
+          "id": "code_k4_s03_t04",
+          "type": "code",
+          "mode": "debug",
+          "level": 5,
+          "prompt": "Finde die Fehler und bringe Fill zum Ziel.",
+          "spoken": "Repariere das Programm und bringe Fill zum Ziel. Aufgabe 4 von 12.",
+          "hint": "Prüfe Befehl für Befehl.",
+          "start": {
+            "x": 4,
+            "y": 2
+          },
+          "goal": {
+            "x": 1,
+            "y": 0
+          },
+          "facing": "north",
+          "walls": [],
+          "collectibles": [],
+          "max_commands": 9,
+          "initial_commands": [
+            {
+              "kind": "forward",
+              "repeat": 1
+            },
+            {
+              "kind": "forward",
+              "repeat": 1
+            },
+            {
+              "kind": "right",
+              "repeat": 1
+            },
+            {
+              "kind": "left",
+              "repeat": 1
+            },
+            {
+              "kind": "forward",
+              "repeat": 1
+            },
+            {
+              "kind": "forward",
+              "repeat": 1
+            },
+            {
+              "kind": "forward",
+              "repeat": 1
+            }
+          ]
+        },
+        {
+          "id": "code_k4_s03_t05",
+          "type": "code",
+          "mode": "debug",
+          "level": 5,
+          "prompt": "Finde die Fehler und bringe Fill zum Ziel.",
+          "spoken": "Repariere das Programm und bringe Fill zum Ziel. Aufgabe 5 von 12.",
+          "hint": "Prüfe Befehl für Befehl.",
+          "start": {
+            "x": 3,
+            "y": 1
+          },
+          "goal": {
+            "x": 3,
+            "y": 0
+          },
+          "facing": "west",
+          "walls": [],
+          "collectibles": [],
+          "max_commands": 9,
+          "initial_commands": [
+            {
+              "kind": "forward",
+              "repeat": 1
+            },
+            {
+              "kind": "forward",
+              "repeat": 1
+            },
+            {
+              "kind": "right",
+              "repeat": 1
+            },
+            {
+              "kind": "right",
+              "repeat": 1
+            },
+            {
+              "kind": "forward",
+              "repeat": 1
+            },
+            {
+              "kind": "forward",
+              "repeat": 1
+            },
+            {
+              "kind": "forward",
+              "repeat": 1
+            }
+          ]
+        },
+        {
+          "id": "code_k4_s03_t06",
+          "type": "code",
+          "mode": "debug",
+          "level": 5,
+          "prompt": "Finde die Fehler und bringe Fill zum Ziel.",
+          "spoken": "Repariere das Programm und bringe Fill zum Ziel. Aufgabe 6 von 12.",
+          "hint": "Prüfe Befehl für Befehl.",
+          "start": {
+            "x": 4,
+            "y": 4
+          },
+          "goal": {
+            "x": 2,
+            "y": 1
+          },
+          "facing": "west",
+          "walls": [],
+          "collectibles": [],
+          "max_commands": 10,
+          "initial_commands": [
+            {
+              "kind": "forward",
+              "repeat": 1
+            },
+            {
+              "kind": "forward",
+              "repeat": 1
+            },
+            {
+              "kind": "forward",
+              "repeat": 1
+            },
+            {
+              "kind": "right",
+              "repeat": 1
+            },
+            {
+              "kind": "forward",
+              "repeat": 1
+            },
+            {
+              "kind": "forward",
+              "repeat": 1
+            },
+            {
+              "kind": "forward",
+              "repeat": 1
+            },
+            {
+              "kind": "forward",
+              "repeat": 1
+            }
+          ]
+        },
+        {
+          "id": "code_k4_s03_t07",
+          "type": "code",
+          "mode": "debug",
+          "level": 5,
+          "prompt": "Finde die Fehler und bringe Fill zum Ziel.",
+          "spoken": "Repariere das Programm und bringe Fill zum Ziel. Aufgabe 7 von 12.",
+          "hint": "Prüfe Befehl für Befehl.",
+          "start": {
+            "x": 2,
+            "y": 3
+          },
+          "goal": {
+            "x": 2,
+            "y": 2
+          },
+          "facing": "east",
+          "walls": [],
+          "collectibles": [],
+          "max_commands": 10,
+          "initial_commands": [
+            {
+              "kind": "forward",
+              "repeat": 1
+            },
+            {
+              "kind": "forward",
+              "repeat": 1
+            },
+            {
+              "kind": "left",
+              "repeat": 1
+            },
+            {
+              "kind": "forward",
+              "repeat": 1
+            },
+            {
+              "kind": "forward",
+              "repeat": 1
+            },
+            {
+              "kind": "left",
+              "repeat": 1
+            },
+            {
+              "kind": "forward",
+              "repeat": 1
+            },
+            {
+              "kind": "right",
+              "repeat": 1
+            }
+          ]
+        },
+        {
+          "id": "code_k4_s03_t08",
+          "type": "code",
+          "mode": "debug",
+          "level": 5,
+          "prompt": "Finde die Fehler und bringe Fill zum Ziel.",
+          "spoken": "Repariere das Programm und bringe Fill zum Ziel. Aufgabe 8 von 12.",
+          "hint": "Prüfe Befehl für Befehl.",
+          "start": {
+            "x": 1,
+            "y": 4
+          },
+          "goal": {
+            "x": 4,
+            "y": 0
+          },
+          "facing": "north",
+          "walls": [],
+          "collectibles": [],
+          "max_commands": 11,
+          "initial_commands": [
+            {
+              "kind": "right",
+              "repeat": 1
+            },
+            {
+              "kind": "forward",
+              "repeat": 1
+            },
+            {
+              "kind": "forward",
+              "repeat": 1
+            },
+            {
+              "kind": "forward",
+              "repeat": 1
+            },
+            {
+              "kind": "right",
+              "repeat": 1
+            },
+            {
+              "kind": "forward",
+              "repeat": 1
+            },
+            {
+              "kind": "forward",
+              "repeat": 1
+            },
+            {
+              "kind": "forward",
+              "repeat": 1
+            },
+            {
+              "kind": "forward",
+              "repeat": 1
+            }
+          ]
+        },
+        {
+          "id": "code_k4_s03_t09",
+          "type": "code",
+          "mode": "debug",
+          "level": 5,
+          "prompt": "Finde die Fehler und bringe Fill zum Ziel.",
+          "spoken": "Repariere das Programm und bringe Fill zum Ziel. Aufgabe 9 von 12.",
+          "hint": "Prüfe Befehl für Befehl.",
+          "start": {
+            "x": 2,
+            "y": 2
+          },
+          "goal": {
+            "x": 3,
+            "y": 1
+          },
+          "facing": "west",
+          "walls": [],
+          "collectibles": [],
+          "max_commands": 11,
+          "initial_commands": [
+            {
+              "kind": "forward",
+              "repeat": 1
+            },
+            {
+              "kind": "left",
+              "repeat": 1
+            },
+            {
+              "kind": "forward",
+              "repeat": 1
+            },
+            {
+              "kind": "right",
+              "repeat": 1
+            },
+            {
+              "kind": "forward",
+              "repeat": 1
+            },
+            {
+              "kind": "right",
+              "repeat": 1
+            },
+            {
+              "kind": "forward",
+              "repeat": 1
+            },
+            {
+              "kind": "forward",
+              "repeat": 1
+            },
+            {
+              "kind": "forward",
+              "repeat": 1
+            }
+          ]
+        },
+        {
+          "id": "code_k4_s03_t10",
+          "type": "code",
+          "mode": "debug",
+          "level": 5,
+          "prompt": "Finde die Fehler und bringe Fill zum Ziel.",
+          "spoken": "Repariere das Programm und bringe Fill zum Ziel. Aufgabe 10 von 12.",
+          "hint": "Prüfe Befehl für Befehl.",
+          "start": {
+            "x": 0,
+            "y": 2
+          },
+          "goal": {
+            "x": 3,
+            "y": 1
+          },
+          "facing": "south",
+          "walls": [],
+          "collectibles": [],
+          "max_commands": 12,
+          "initial_commands": [
+            {
+              "kind": "forward",
+              "repeat": 1
+            },
+            {
+              "kind": "left",
+              "repeat": 1
+            },
+            {
+              "kind": "forward",
+              "repeat": 1
+            },
+            {
+              "kind": "forward",
+              "repeat": 1
+            },
+            {
+              "kind": "forward",
+              "repeat": 1
+            },
+            {
+              "kind": "forward",
+              "repeat": 1
+            },
+            {
+              "kind": "left",
+              "repeat": 1
+            },
+            {
+              "kind": "forward",
+              "repeat": 1
+            },
+            {
+              "kind": "forward",
+              "repeat": 1
+            },
+            {
+              "kind": "forward",
+              "repeat": 1
+            }
+          ]
+        },
+        {
+          "id": "code_k4_s03_t11",
+          "type": "code",
+          "mode": "debug",
+          "level": 5,
+          "prompt": "Finde die Fehler und bringe Fill zum Ziel.",
+          "spoken": "Repariere das Programm und bringe Fill zum Ziel. Aufgabe 11 von 12.",
+          "hint": "Prüfe Befehl für Befehl.",
+          "start": {
+            "x": 3,
+            "y": 3
+          },
+          "goal": {
+            "x": 2,
+            "y": 0
+          },
+          "facing": "west",
+          "walls": [],
+          "collectibles": [],
+          "max_commands": 12,
+          "initial_commands": [
+            {
+              "kind": "forward",
+              "repeat": 1
+            },
+            {
+              "kind": "forward",
+              "repeat": 1
+            },
+            {
+              "kind": "forward",
+              "repeat": 1
+            },
+            {
+              "kind": "forward",
+              "repeat": 1
+            },
+            {
+              "kind": "right",
+              "repeat": 1
+            },
+            {
+              "kind": "forward",
+              "repeat": 1
+            },
+            {
+              "kind": "forward",
+              "repeat": 1
+            },
+            {
+              "kind": "forward",
+              "repeat": 1
+            },
+            {
+              "kind": "right",
+              "repeat": 1
+            },
+            {
+              "kind": "forward",
+              "repeat": 1
+            }
+          ]
+        },
+        {
+          "id": "code_k4_s03_t12",
+          "type": "code",
+          "mode": "debug",
+          "level": 5,
+          "prompt": "Finde die Fehler und bringe Fill zum Ziel.",
+          "spoken": "Repariere das Programm und bringe Fill zum Ziel. Aufgabe 12 von 12.",
+          "hint": "Prüfe Befehl für Befehl.",
+          "start": {
+            "x": 2,
+            "y": 4
+          },
+          "goal": {
+            "x": 4,
+            "y": 1
+          },
+          "facing": "west",
+          "walls": [],
+          "collectibles": [],
+          "max_commands": 15,
+          "initial_commands": [
+            {
+              "kind": "forward",
+              "repeat": 1
+            },
+            {
+              "kind": "forward",
+              "repeat": 1
+            },
+            {
+              "kind": "forward",
+              "repeat": 1
+            },
+            {
+              "kind": "forward",
+              "repeat": 1
+            },
+            {
+              "kind": "right",
+              "repeat": 1
+            },
+            {
+              "kind": "forward",
+              "repeat": 1
+            },
+            {
+              "kind": "forward",
+              "repeat": 1
+            },
+            {
+              "kind": "forward",
+              "repeat": 1
+            },
+            {
+              "kind": "right",
+              "repeat": 1
+            },
+            {
+              "kind": "forward",
+              "repeat": 1
+            },
+            {
+              "kind": "forward",
+              "repeat": 1
+            },
+            {
+              "kind": "forward",
+              "repeat": 1
+            },
+            {
+              "kind": "forward",
+              "repeat": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "code_k4_s04",
+      "title": "Kurz und knapp",
+      "type": "code",
+      "instruction": "Sehr wenige Befehle: Denke in Schleifen.",
+      "level": 5,
+      "mode": "loop",
+      "hint": "Fasse Vierergruppen zusammen.",
+      "tasks": [
+        {
+          "id": "code_k4_s04_t01",
+          "type": "code",
+          "mode": "loop",
+          "level": 5,
+          "prompt": "Erreiche das Ziel mit wenigen Befehlen.",
+          "spoken": "Denke in Schleifen und erreiche das Ziel mit wenigen Befehlen. Aufgabe eins von 12.",
+          "hint": "Fasse Vierergruppen zusammen.",
+          "start": {
+            "x": 0,
+            "y": 0
+          },
+          "goal": {
+            "x": 4,
+            "y": 4
+          },
+          "facing": "south",
+          "walls": [],
+          "collectibles": [],
+          "max_commands": 3
+        },
+        {
+          "id": "code_k4_s04_t02",
+          "type": "code",
+          "mode": "loop",
+          "level": 5,
+          "prompt": "Erreiche das Ziel mit wenigen Befehlen.",
+          "spoken": "Denke in Schleifen und erreiche das Ziel mit wenigen Befehlen. Aufgabe 2 von 12.",
+          "hint": "Fasse Vierergruppen zusammen.",
+          "start": {
+            "x": 0,
+            "y": 0
+          },
+          "goal": {
+            "x": 4,
+            "y": 3
+          },
+          "facing": "south",
+          "walls": [],
+          "collectibles": [],
+          "max_commands": 3
+        },
+        {
+          "id": "code_k4_s04_t03",
+          "type": "code",
+          "mode": "loop",
+          "level": 5,
+          "prompt": "Erreiche das Ziel mit wenigen Befehlen.",
+          "spoken": "Denke in Schleifen und erreiche das Ziel mit wenigen Befehlen. Aufgabe 3 von 12.",
+          "hint": "Fasse Vierergruppen zusammen.",
+          "start": {
+            "x": 0,
+            "y": 1
+          },
+          "goal": {
+            "x": 4,
+            "y": 4
+          },
+          "facing": "south",
+          "walls": [],
+          "collectibles": [],
+          "max_commands": 3
+        },
+        {
+          "id": "code_k4_s04_t04",
+          "type": "code",
+          "mode": "loop",
+          "level": 5,
+          "prompt": "Erreiche das Ziel mit wenigen Befehlen.",
+          "spoken": "Denke in Schleifen und erreiche das Ziel mit wenigen Befehlen. Aufgabe 4 von 12.",
+          "hint": "Fasse Vierergruppen zusammen.",
+          "start": {
+            "x": 0,
+            "y": 4
+          },
+          "goal": {
+            "x": 4,
+            "y": 0
+          },
+          "facing": "north",
+          "walls": [],
+          "collectibles": [],
+          "max_commands": 3
+        },
+        {
+          "id": "code_k4_s04_t05",
+          "type": "code",
+          "mode": "loop",
+          "level": 5,
+          "prompt": "Erreiche das Ziel mit wenigen Befehlen.",
+          "spoken": "Denke in Schleifen und erreiche das Ziel mit wenigen Befehlen. Aufgabe 5 von 12.",
+          "hint": "Fasse Vierergruppen zusammen.",
+          "start": {
+            "x": 0,
+            "y": 4
+          },
+          "goal": {
+            "x": 3,
+            "y": 0
+          },
+          "facing": "east",
+          "walls": [],
+          "collectibles": [],
+          "max_commands": 3
+        },
+        {
+          "id": "code_k4_s04_t06",
+          "type": "code",
+          "mode": "loop",
+          "level": 5,
+          "prompt": "Erreiche das Ziel mit wenigen Befehlen.",
+          "spoken": "Denke in Schleifen und erreiche das Ziel mit wenigen Befehlen. Aufgabe 6 von 12.",
+          "hint": "Fasse Vierergruppen zusammen.",
+          "start": {
+            "x": 1,
+            "y": 4
+          },
+          "goal": {
+            "x": 4,
+            "y": 0
+          },
+          "facing": "north",
+          "walls": [],
+          "collectibles": [],
+          "max_commands": 3
+        },
+        {
+          "id": "code_k4_s04_t07",
+          "type": "code",
+          "mode": "loop",
+          "level": 5,
+          "prompt": "Erreiche das Ziel mit wenigen Befehlen.",
+          "spoken": "Denke in Schleifen und erreiche das Ziel mit wenigen Befehlen. Aufgabe 7 von 12.",
+          "hint": "Fasse Vierergruppen zusammen.",
+          "start": {
+            "x": 3,
+            "y": 0
+          },
+          "goal": {
+            "x": 0,
+            "y": 4
+          },
+          "facing": "west",
+          "walls": [],
+          "collectibles": [],
+          "max_commands": 3
+        },
+        {
+          "id": "code_k4_s04_t08",
+          "type": "code",
+          "mode": "loop",
+          "level": 5,
+          "prompt": "Erreiche das Ziel mit wenigen Befehlen.",
+          "spoken": "Denke in Schleifen und erreiche das Ziel mit wenigen Befehlen. Aufgabe 8 von 12.",
+          "hint": "Fasse Vierergruppen zusammen.",
+          "start": {
+            "x": 4,
+            "y": 0
+          },
+          "goal": {
+            "x": 0,
+            "y": 4
+          },
+          "facing": "south",
+          "walls": [],
+          "collectibles": [],
+          "max_commands": 3
+        },
+        {
+          "id": "code_k4_s04_t09",
+          "type": "code",
+          "mode": "loop",
+          "level": 5,
+          "prompt": "Erreiche das Ziel mit wenigen Befehlen.",
+          "spoken": "Denke in Schleifen und erreiche das Ziel mit wenigen Befehlen. Aufgabe 9 von 12.",
+          "hint": "Fasse Vierergruppen zusammen.",
+          "start": {
+            "x": 4,
+            "y": 0
+          },
+          "goal": {
+            "x": 1,
+            "y": 4
+          },
+          "facing": "west",
+          "walls": [],
+          "collectibles": [],
+          "max_commands": 3
+        },
+        {
+          "id": "code_k4_s04_t10",
+          "type": "code",
+          "mode": "loop",
+          "level": 5,
+          "prompt": "Erreiche das Ziel mit wenigen Befehlen.",
+          "spoken": "Denke in Schleifen und erreiche das Ziel mit wenigen Befehlen. Aufgabe 10 von 12.",
+          "hint": "Fasse Vierergruppen zusammen.",
+          "start": {
+            "x": 4,
+            "y": 3
+          },
+          "goal": {
+            "x": 0,
+            "y": 0
+          },
+          "facing": "west",
+          "walls": [],
+          "collectibles": [],
+          "max_commands": 3
+        },
+        {
+          "id": "code_k4_s04_t11",
+          "type": "code",
+          "mode": "loop",
+          "level": 5,
+          "prompt": "Erreiche das Ziel mit wenigen Befehlen.",
+          "spoken": "Denke in Schleifen und erreiche das Ziel mit wenigen Befehlen. Aufgabe 11 von 12.",
+          "hint": "Fasse Vierergruppen zusammen.",
+          "start": {
+            "x": 4,
+            "y": 4
+          },
+          "goal": {
+            "x": 0,
+            "y": 0
+          },
+          "facing": "west",
+          "walls": [],
+          "collectibles": [],
+          "max_commands": 3
+        },
+        {
+          "id": "code_k4_s04_t12",
+          "type": "code",
+          "mode": "loop",
+          "level": 5,
+          "prompt": "Erreiche das Ziel mit wenigen Befehlen.",
+          "spoken": "Denke in Schleifen und erreiche das Ziel mit wenigen Befehlen. Aufgabe 12 von 12.",
+          "hint": "Fasse Vierergruppen zusammen.",
+          "start": {
+            "x": 4,
+            "y": 4
+          },
+          "goal": {
+            "x": 1,
+            "y": 0
+          },
+          "facing": "west",
+          "walls": [],
+          "collectibles": [],
+          "max_commands": 3
+        }
+      ]
+    },
+    {
+      "id": "code_k4_s05",
+      "title": "Meisterpfad",
+      "type": "code",
+      "instruction": "Meisterpfad: sammle Sterne und nutze Schleifen.",
+      "level": 5,
+      "mode": "loop",
+      "hint": "Kombiniere Sammeln und Wiederholen.",
+      "tasks": [
+        {
+          "id": "code_k4_s05_t01",
+          "type": "code",
+          "mode": "loop",
+          "level": 5,
+          "prompt": "Sammle alle Sterne und erreiche das Ziel mit wenigen Befehlen.",
+          "spoken": "Sammle die Sterne und nutze Schleifen. Aufgabe eins von 12.",
+          "hint": "Kombiniere Sammeln und Wiederholen.",
+          "start": {
+            "x": 0,
+            "y": 0
+          },
+          "goal": {
+            "x": 1,
+            "y": 0
+          },
+          "facing": "south",
+          "walls": [],
+          "collectibles": [
+            {
+              "x": 0,
+              "y": 1
+            },
+            {
+              "x": 1,
+              "y": 3
+            }
+          ],
+          "max_commands": 5
+        },
+        {
+          "id": "code_k4_s05_t02",
+          "type": "code",
+          "mode": "loop",
+          "level": 5,
+          "prompt": "Sammle alle Sterne und erreiche das Ziel mit wenigen Befehlen.",
+          "spoken": "Sammle die Sterne und nutze Schleifen. Aufgabe 2 von 12.",
+          "hint": "Kombiniere Sammeln und Wiederholen.",
+          "start": {
+            "x": 0,
+            "y": 2
+          },
+          "goal": {
+            "x": 0,
+            "y": 1
+          },
+          "facing": "east",
+          "walls": [],
+          "collectibles": [
+            {
+              "x": 1,
+              "y": 2
+            },
+            {
+              "x": 3,
+              "y": 1
+            }
+          ],
+          "max_commands": 5
+        },
+        {
+          "id": "code_k4_s05_t03",
+          "type": "code",
+          "mode": "loop",
+          "level": 5,
+          "prompt": "Sammle alle Sterne und erreiche das Ziel mit wenigen Befehlen.",
+          "spoken": "Sammle die Sterne und nutze Schleifen. Aufgabe 3 von 12.",
+          "hint": "Kombiniere Sammeln und Wiederholen.",
+          "start": {
+            "x": 0,
+            "y": 4
+          },
+          "goal": {
+            "x": 1,
+            "y": 4
+          },
+          "facing": "north",
+          "walls": [],
+          "collectibles": [
+            {
+              "x": 0,
+              "y": 3
+            },
+            {
+              "x": 1,
+              "y": 1
+            }
+          ],
+          "max_commands": 5
+        },
+        {
+          "id": "code_k4_s05_t04",
+          "type": "code",
+          "mode": "loop",
+          "level": 5,
+          "prompt": "Sammle alle Sterne und erreiche das Ziel mit wenigen Befehlen.",
+          "spoken": "Sammle die Sterne und nutze Schleifen. Aufgabe 4 von 12.",
+          "hint": "Kombiniere Sammeln und Wiederholen.",
+          "start": {
+            "x": 1,
+            "y": 1
+          },
+          "goal": {
+            "x": 2,
+            "y": 1
+          },
+          "facing": "south",
+          "walls": [],
+          "collectibles": [
+            {
+              "x": 1,
+              "y": 2
+            },
+            {
+              "x": 2,
+              "y": 4
+            }
+          ],
+          "max_commands": 5
+        },
+        {
+          "id": "code_k4_s05_t05",
+          "type": "code",
+          "mode": "loop",
+          "level": 5,
+          "prompt": "Sammle alle Sterne und erreiche das Ziel mit wenigen Befehlen.",
+          "spoken": "Sammle die Sterne und nutze Schleifen. Aufgabe 5 von 12.",
+          "hint": "Kombiniere Sammeln und Wiederholen.",
+          "start": {
+            "x": 1,
+            "y": 3
+          },
+          "goal": {
+            "x": 0,
+            "y": 4
+          },
+          "facing": "east",
+          "walls": [],
+          "collectibles": [
+            {
+              "x": 2,
+              "y": 3
+            },
+            {
+              "x": 4,
+              "y": 4
+            }
+          ],
+          "max_commands": 5
+        },
+        {
+          "id": "code_k4_s05_t06",
+          "type": "code",
+          "mode": "loop",
+          "level": 5,
+          "prompt": "Sammle alle Sterne und erreiche das Ziel mit wenigen Befehlen.",
+          "spoken": "Sammle die Sterne und nutze Schleifen. Aufgabe 6 von 12.",
+          "hint": "Kombiniere Sammeln und Wiederholen.",
+          "start": {
+            "x": 2,
+            "y": 0
+          },
+          "goal": {
+            "x": 1,
+            "y": 0
+          },
+          "facing": "south",
+          "walls": [],
+          "collectibles": [
+            {
+              "x": 1,
+              "y": 4
+            },
+            {
+              "x": 2,
+              "y": 1
+            }
+          ],
+          "max_commands": 5
+        },
+        {
+          "id": "code_k4_s05_t07",
+          "type": "code",
+          "mode": "loop",
+          "level": 5,
+          "prompt": "Sammle alle Sterne und erreiche das Ziel mit wenigen Befehlen.",
+          "spoken": "Sammle die Sterne und nutze Schleifen. Aufgabe 7 von 12.",
+          "hint": "Kombiniere Sammeln und Wiederholen.",
+          "start": {
+            "x": 2,
+            "y": 4
+          },
+          "goal": {
+            "x": 1,
+            "y": 3
+          },
+          "facing": "north",
+          "walls": [],
+          "collectibles": [
+            {
+              "x": 2,
+              "y": 0
+            },
+            {
+              "x": 2,
+              "y": 3
+            }
+          ],
+          "max_commands": 5
+        },
+        {
+          "id": "code_k4_s05_t08",
+          "type": "code",
+          "mode": "loop",
+          "level": 5,
+          "prompt": "Sammle alle Sterne und erreiche das Ziel mit wenigen Befehlen.",
+          "spoken": "Sammle die Sterne und nutze Schleifen. Aufgabe 8 von 12.",
+          "hint": "Kombiniere Sammeln und Wiederholen.",
+          "start": {
+            "x": 3,
+            "y": 1
+          },
+          "goal": {
+            "x": 4,
+            "y": 2
+          },
+          "facing": "west",
+          "walls": [],
+          "collectibles": [
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 2,
+              "y": 1
+            }
+          ],
+          "max_commands": 5
+        },
+        {
+          "id": "code_k4_s05_t09",
+          "type": "code",
+          "mode": "loop",
+          "level": 5,
+          "prompt": "Sammle alle Sterne und erreiche das Ziel mit wenigen Befehlen.",
+          "spoken": "Sammle die Sterne und nutze Schleifen. Aufgabe 9 von 12.",
+          "hint": "Kombiniere Sammeln und Wiederholen.",
+          "start": {
+            "x": 3,
+            "y": 3
+          },
+          "goal": {
+            "x": 1,
+            "y": 4
+          },
+          "facing": "north",
+          "walls": [],
+          "collectibles": [
+            {
+              "x": 1,
+              "y": 0
+            },
+            {
+              "x": 3,
+              "y": 2
+            }
+          ],
+          "max_commands": 5
+        },
+        {
+          "id": "code_k4_s05_t10",
+          "type": "code",
+          "mode": "loop",
+          "level": 5,
+          "prompt": "Sammle alle Sterne und erreiche das Ziel mit wenigen Befehlen.",
+          "spoken": "Sammle die Sterne und nutze Schleifen. Aufgabe 10 von 12.",
+          "hint": "Kombiniere Sammeln und Wiederholen.",
+          "start": {
+            "x": 4,
+            "y": 0
+          },
+          "goal": {
+            "x": 4,
+            "y": 2
+          },
+          "facing": "west",
+          "walls": [],
+          "collectibles": [
+            {
+              "x": 0,
+              "y": 1
+            },
+            {
+              "x": 3,
+              "y": 0
+            }
+          ],
+          "max_commands": 5
+        },
+        {
+          "id": "code_k4_s05_t11",
+          "type": "code",
+          "mode": "loop",
+          "level": 5,
+          "prompt": "Sammle alle Sterne und erreiche das Ziel mit wenigen Befehlen.",
+          "spoken": "Sammle die Sterne und nutze Schleifen. Aufgabe 11 von 12.",
+          "hint": "Kombiniere Sammeln und Wiederholen.",
+          "start": {
+            "x": 4,
+            "y": 2
+          },
+          "goal": {
+            "x": 4,
+            "y": 0
+          },
+          "facing": "west",
+          "walls": [],
+          "collectibles": [
+            {
+              "x": 0,
+              "y": 1
+            },
+            {
+              "x": 3,
+              "y": 2
+            }
+          ],
+          "max_commands": 5
+        },
+        {
+          "id": "code_k4_s05_t12",
+          "type": "code",
+          "mode": "loop",
+          "level": 5,
+          "prompt": "Sammle alle Sterne und erreiche das Ziel mit wenigen Befehlen.",
+          "spoken": "Sammle die Sterne und nutze Schleifen. Aufgabe 12 von 12.",
+          "hint": "Kombiniere Sammeln und Wiederholen.",
+          "start": {
+            "x": 4,
+            "y": 4
+          },
+          "goal": {
+            "x": 4,
+            "y": 2
+          },
+          "facing": "west",
+          "walls": [],
+          "collectibles": [
+            {
+              "x": 0,
+              "y": 3
+            },
+            {
+              "x": 3,
+              "y": 4
+            }
+          ],
+          "max_commands": 5
+        }
+      ]
+    },
+    {
+      "id": "code_k4_s06",
+      "title": "Meister-Puzzle",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "code_k4_s06_t01",
+          "type": "code",
+          "mode": "parsons",
+          "prompt": "Baue den Weg zum Ziel.",
+          "spoken": "Baue den Weg zum Ziel.",
+          "hint": "Tippe die Teile in der richtigen Reihenfolge an.",
+          "level": 4,
+          "start": [
+            0,
+            0
+          ],
+          "goal": [
+            4,
+            4
+          ],
+          "facing": "east",
+          "max_commands": 3,
+          "chips": [
+            {
+              "kind": "forward",
+              "repeat": 4
+            },
+            {
+              "kind": "right",
+              "repeat": 1
+            },
+            {
+              "kind": "forward",
+              "repeat": 4
+            }
+          ],
+          "program": [
+            {
+              "kind": "forward",
+              "repeat": 4
+            },
+            {
+              "kind": "right",
+              "repeat": 1
+            },
+            {
+              "kind": "forward",
+              "repeat": 4
+            }
+          ]
+        },
+        {
+          "id": "code_k4_s06_t02",
+          "type": "code",
+          "mode": "parsons",
+          "prompt": "Baue den Weg nach Süden.",
+          "spoken": "Baue den Weg nach Süden.",
+          "hint": "Tippe die Teile in der richtigen Reihenfolge an.",
+          "level": 4,
+          "start": [
+            4,
+            0
+          ],
+          "goal": [
+            4,
+            4
+          ],
+          "facing": "south",
+          "max_commands": 1,
+          "chips": [
+            {
+              "kind": "forward",
+              "repeat": 4
+            }
+          ],
+          "program": [
+            {
+              "kind": "forward",
+              "repeat": 4
+            }
+          ]
+        },
+        {
+          "id": "code_k4_s06_t03",
+          "type": "code",
+          "mode": "parsons",
+          "prompt": "Baue den Weg nach Westen.",
+          "spoken": "Baue den Weg nach Westen.",
+          "hint": "Tippe die Teile in der richtigen Reihenfolge an.",
+          "level": 4,
+          "start": [
+            4,
+            4
+          ],
+          "goal": [
+            0,
+            4
+          ],
+          "facing": "west",
+          "max_commands": 1,
+          "chips": [
+            {
+              "kind": "forward",
+              "repeat": 4
+            }
+          ],
+          "program": [
+            {
+              "kind": "forward",
+              "repeat": 4
+            }
+          ]
+        },
+        {
+          "id": "code_k4_s06_t04",
+          "type": "code",
+          "mode": "parsons",
+          "prompt": "Baue den Weg zur Mitte.",
+          "spoken": "Baue den Weg zur Mitte.",
+          "hint": "Tippe die Teile in der richtigen Reihenfolge an.",
+          "level": 4,
+          "start": [
+            0,
+            0
+          ],
+          "goal": [
+            2,
+            2
+          ],
+          "facing": "east",
+          "max_commands": 3,
+          "chips": [
+            {
+              "kind": "forward",
+              "repeat": 2
+            },
+            {
+              "kind": "right",
+              "repeat": 1
+            },
+            {
+              "kind": "forward",
+              "repeat": 2
+            }
+          ],
+          "program": [
+            {
+              "kind": "forward",
+              "repeat": 2
+            },
+            {
+              "kind": "right",
+              "repeat": 1
+            },
+            {
+              "kind": "forward",
+              "repeat": 2
+            }
+          ]
+        },
+        {
+          "id": "code_k4_s06_t05",
+          "type": "code",
+          "mode": "predict",
+          "prompt": "Was passiert am Rand des Gitters?",
+          "spoken": "Was passiert am Rand des Gitters?",
+          "hint": "Lies das Programm und wähle die Vorhersage.",
+          "level": 4,
+          "start": [
+            0,
+            0
+          ],
+          "goal": [
+            4,
+            0
+          ],
+          "facing": "east",
+          "max_commands": 1,
+          "initial_commands": [
+            {
+              "kind": "forward",
+              "repeat": 4
+            }
+          ],
+          "choices": [
+            "Ziel",
+            "Wand",
+            "Nicht am Ziel"
+          ],
+          "answer": "Ziel"
+        },
+        {
+          "id": "code_k4_s06_t06",
+          "type": "code",
+          "mode": "predict",
+          "prompt": "Was passiert nach der Drehung?",
+          "spoken": "Was passiert nach der Drehung?",
+          "hint": "Lies das Programm und wähle die Vorhersage.",
+          "level": 4,
+          "start": [
+            0,
+            0
+          ],
+          "goal": [
+            4,
+            4
+          ],
+          "facing": "east",
+          "max_commands": 3,
+          "initial_commands": [
+            {
+              "kind": "forward",
+              "repeat": 4
+            },
+            {
+              "kind": "right",
+              "repeat": 1
+            },
+            {
+              "kind": "forward",
+              "repeat": 4
+            }
+          ],
+          "choices": [
+            "Ziel",
+            "Wand",
+            "Nicht am Ziel"
+          ],
+          "answer": "Ziel"
+        },
+        {
+          "id": "code_k4_s06_t07",
+          "type": "code",
+          "mode": "predict",
+          "prompt": "Was passiert mit der Wand?",
+          "spoken": "Was passiert mit der Wand?",
+          "hint": "Lies das Programm und wähle die Vorhersage.",
+          "level": 4,
+          "start": [
+            0,
+            0
+          ],
+          "goal": [
+            4,
+            0
+          ],
+          "facing": "east",
+          "max_commands": 1,
+          "initial_commands": [
+            {
+              "kind": "forward",
+              "repeat": 4
+            }
+          ],
+          "choices": [
+            "Ziel",
+            "Wand",
+            "Nicht am Ziel"
+          ],
+          "answer": "Wand",
+          "walls": [
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "code_k4_s06_t08",
+          "type": "code",
+          "mode": "predict",
+          "prompt": "Was passiert bei zwei Schritten nach vorne?",
+          "spoken": "Was passiert bei zwei Schritten nach vorne?",
+          "hint": "Lies das Programm und wähle die Vorhersage.",
+          "level": 4,
+          "start": [
+            2,
+            2
+          ],
+          "goal": [
+            2,
+            4
+          ],
+          "facing": "east",
+          "max_commands": 1,
+          "initial_commands": [
+            {
+              "kind": "forward",
+              "repeat": 2
+            }
+          ],
+          "choices": [
+            "Ziel",
+            "Wand",
+            "Nicht am Ziel"
+          ],
+          "answer": "Nicht am Ziel"
+        },
+        {
+          "id": "code_k4_s06_t09",
+          "type": "code",
+          "mode": "trace_path",
+          "prompt": "Tippe den Weg diagonal.",
+          "spoken": "Tippe den Weg diagonal.",
+          "hint": "Tippe jedes Feld auf dem Weg an.",
+          "level": 4,
+          "start": [
+            0,
+            0
+          ],
+          "goal": [
+            4,
+            4
+          ],
+          "facing": "east",
+          "max_commands": 8,
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "code_k4_s06_t10",
+          "type": "code",
+          "mode": "trace_path",
+          "prompt": "Tippe den Weg nach Süden.",
+          "spoken": "Tippe den Weg nach Süden.",
+          "hint": "Tippe jedes Feld auf dem Weg an.",
+          "level": 4,
+          "start": [
+            4,
+            0
+          ],
+          "goal": [
+            4,
+            4
+          ],
+          "facing": "east",
+          "max_commands": 8,
+          "path": [
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "code_k4_s06_t11",
+          "type": "code",
+          "mode": "trace_path",
+          "prompt": "Tippe den Weg nach Westen.",
+          "spoken": "Tippe den Weg nach Westen.",
+          "hint": "Tippe jedes Feld auf dem Weg an.",
+          "level": 4,
+          "start": [
+            4,
+            4
+          ],
+          "goal": [
+            0,
+            4
+          ],
+          "facing": "east",
+          "max_commands": 8,
+          "path": [
+            [
+              4,
+              4
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              0,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "code_k4_s06_t12",
+          "type": "code",
+          "mode": "trace_path",
+          "prompt": "Tippe den Weg zur Mitte.",
+          "spoken": "Tippe den Weg zur Mitte.",
+          "hint": "Tippe jedes Feld auf dem Weg an.",
+          "level": 4,
+          "start": [
+            0,
+            0
+          ],
+          "goal": [
+            2,
+            2
+          ],
+          "facing": "east",
+          "max_commands": 8,
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

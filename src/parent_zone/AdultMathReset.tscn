@@ -1,0 +1,125 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/parent_zone/AdultMathReset.gd" id="1_math"]
+[ext_resource type="Texture2D" path="res://assets/mascot/fill_thinking.png" id="2_fill"]
+
+[node name="AdultMathReset" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_math")
+
+[node name="Dimmer" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+color = Color(0.0313726, 0.121569, 0.14902, 0.68)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Card" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 2
+mouse_filter = 0
+
+[node name="VBox" type="VBoxContainer" parent="Center/Card"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Header" type="HBoxContainer" parent="Center/Card/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="FillImage" type="TextureRect" parent="Center/Card/VBox/Header"]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("2_fill")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HeaderBox" type="VBoxContainer" parent="Center/Card/VBox/Header"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 0
+
+[node name="TitleLabel" type="Label" parent="Center/Card/VBox/Header/HeaderBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.0588235, 0.290196, 0.329412, 1)
+theme_override_font_sizes/font_size = 28
+text = "Erwachsenen-Aufgabe"
+
+[node name="SubtitleLabel" type="Label" parent="Center/Card/VBox/Header/HeaderBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.32549, 0.396078, 0.431373, 1)
+theme_override_font_sizes/font_size = 16
+text = "PIN zurücksetzen"
+
+[node name="Instruction" type="Label" parent="Center/Card/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.141176, 0.196078, 0.227451, 1)
+theme_override_font_sizes/font_size = 17
+text = "Bitte löse die Aufgabe, um eine neue PIN festzulegen."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Question" type="Label" parent="Center/Card/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.0588235, 0.290196, 0.329412, 1)
+theme_override_font_sizes/font_size = 42
+text = "17 × 4 = ?"
+horizontal_alignment = 1
+
+[node name="AnswerPanel" type="PanelContainer" parent="Center/Card/VBox"]
+custom_minimum_size = Vector2(200, 62)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+
+[node name="AnswerLabel" type="Label" parent="Center/Card/VBox/AnswerPanel"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.32549, 0.396078, 0.431373, 1)
+theme_override_font_sizes/font_size = 34
+text = "?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Keypad" type="VBoxContainer" parent="Center/Card/VBox"]
+custom_minimum_size = Vector2(300, 236)
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ErrorLabel" type="Label" parent="Center/Card/VBox"]
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+text = ""
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Footer" type="HBoxContainer" parent="Center/Card/VBox"]
+layout_mode = 2
+
+[node name="Spacer" type="Control" parent="Center/Card/VBox/Footer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CancelButton" type="Button" parent="Center/Card/VBox/Footer"]
+custom_minimum_size = Vector2(150, 48)
+layout_mode = 2
+focus_mode = 2
+mouse_default_cursor_shape = 2
+text = "Abbrechen"

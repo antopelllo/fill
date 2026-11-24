@@ -1,0 +1,128 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://src/core_ui/ComingSoonView.gd" id="1_view"]
+[ext_resource type="Texture2D" path="res://assets/mascot/hd/fill_sign.png" id="2_sign"]
+
+[sub_resource type="Gradient" id="Gradient_bg"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(0.0431373, 0.247059, 0.286275, 1, 0.054902, 0.360784, 0.4, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_bg"]
+gradient = SubResource("Gradient_bg")
+width = 1280
+height = 720
+fill_from = Vector2(0.1, 0)
+fill_to = Vector2(0.9, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_bubble"]
+bg_color = Color(1, 1, 1, 0.0509804)
+corner_radius_top_left = 220
+corner_radius_top_right = 220
+corner_radius_bottom_right = 220
+corner_radius_bottom_left = 220
+
+[node name="ComingSoonView" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_view")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_bg")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="BubbleLeft" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 0
+offset_left = -120.0
+offset_top = 210.0
+offset_right = 300.0
+offset_bottom = 630.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_bubble")
+
+[node name="BubbleRight" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -360.0
+offset_top = -150.0
+offset_right = 60.0
+offset_bottom = 270.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_bubble")
+
+[node name="RootMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 28
+
+[node name="VBox" type="VBoxContainer" parent="RootMargin"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Heading" type="Label" parent="RootMargin/VBox"]
+layout_mode = 2
+text = "Bald verfügbar"
+
+[node name="CenterArea" type="VBoxContainer" parent="RootMargin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Sign" type="TextureRect" parent="RootMargin/VBox/CenterArea"]
+custom_minimum_size = Vector2(384, 384)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("2_sign")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SubjectPill" type="PanelContainer" parent="RootMargin/VBox/CenterArea"]
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+
+[node name="SubjectLabel" type="Label" parent="RootMargin/VBox/CenterArea/SubjectPill"]
+layout_mode = 2
+mouse_filter = 2
+text = "Fill"
+horizontal_alignment = 1
+
+[node name="Message" type="Label" parent="RootMargin/VBox/CenterArea"]
+custom_minimum_size = Vector2(700, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Dieses Fach wird gerade vorbereitet!"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="BackButton" type="Button" parent="RootMargin/VBox/CenterArea"]
+custom_minimum_size = Vector2(520, 76)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 2
+mouse_default_cursor_shape = 2
+text = "Zurück zum Hauptmenü"

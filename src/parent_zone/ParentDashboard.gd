@@ -1,0 +1,414 @@
+class_name ParentDashboard
+extends Control
+
+signal back_requested
+
+const PROFILE_SCENE := preload("res://src/core_ui/ProfileSetup.tscn")
+const TASK_GENERATOR_SCENE := preload("res://src/parent_zone/TaskGenerator.tscn")
+
+var _recommendation_label: Label
+var _profile_button: Button
+var _profile_overlay: Control
+var _generator_overlay: Control
+
+@onready var back_button: Button = $RootMargin/VBox/Header/BackButton
+@onready var title_label: Label = $RootMargin/VBox/Header/TitleBox/TitleLabel
+@onready var subtitle_label: Label = $RootMargin/VBox/Header/TitleBox/SubtitleLabel
+@onready var pin_chip: PanelContainer = $RootMargin/VBox/Header/PinChip
+@onready var pin_label: Label = $RootMargin/VBox/Header/PinChip/PinLabel
+@onready var coins_value: Label = $RootMargin/VBox/Main/Left/StatsRow/CoinCard/VBox/Value
+@onready var sections_value: Label = $RootMargin/VBox/Main/Left/StatsRow/SectionsCard/VBox/Value
+@onready var time_value: Label = $RootMargin/VBox/Main/Left/StatsRow/TimeCard/VBox/Value
+@onready var accuracy_value: Label = $RootMargin/VBox/Main/Left/StatsRow/AccuracyCard/VBox/Value
+@onready var review_value: Label = $RootMargin/VBox/Main/Left/StatsRow/ReviewCard/VBox/Value
+@onready var week_summary: Label = $RootMargin/VBox/Main/Left/WeekSummary
+@onready var settings_title: Label = $RootMargin/VBox/Main/SideScroll/Side/SettingsCard/VBox/SettingsTitle
+@onready var generator_title: Label = $RootMargin/VBox/Main/SideScroll/Side/SettingsCard/VBox/GeneratorRow/Text/GeneratorTitle
+@onready var generator_hint: Label = $RootMargin/VBox/Main/SideScroll/Side/SettingsCard/VBox/GeneratorRow/Text/GeneratorHint
+@onready var generator_toggle: Button = $RootMargin/VBox/Main/SideScroll/Side/SettingsCard/VBox/GeneratorRow/GeneratorToggle
+@onready var generator_open_button: Button = $RootMargin/VBox/Main/SideScroll/Side/SettingsCard/VBox/GeneratorOpenButton
+@onready var minigames_label: Label = $RootMargin/VBox/Main/SideScroll/Side/SettingsCard/VBox/MiniGamesRow/Text/MiniGamesTitle
+@onready var minigames_hint: Label = $RootMargin/VBox/Main/SideScroll/Side/SettingsCard/VBox/MiniGamesRow/Text/MiniGamesHint
+@onready var toggle_button: Button = $RootMargin/VBox/Main/SideScroll/Side/SettingsCard/VBox/MiniGamesRow/ToggleButton
+@onready var neural_row: HBoxContainer = $RootMargin/VBox/Main/SideScroll/Side/SettingsCard/VBox/NeuralVoiceRow
+@onready var neural_title: Label = $RootMargin/VBox/Main/SideScroll/Side/SettingsCard/VBox/NeuralVoiceRow/Text/NeuralVoiceTitle
+@onready var neural_hint: Label = $RootMargin/VBox/Main/SideScroll/Side/SettingsCard/VBox/NeuralVoiceRow/Text/NeuralVoiceHint
+@onready var neural_button: Button = $RootMargin/VBox/Main/SideScroll/Side/SettingsCard/VBox/NeuralVoiceRow/NeuralVoiceButton
+@onready var data_title: Label = $RootMargin/VBox/Main/SideScroll/Side/SettingsCard/VBox/DataTitle
+@onready var reset_hint: Label = $RootMargin/VBox/Main/SideScroll/Side/SettingsCard/VBox/ResetHint
+@onready var reset_button: Button = $RootMargin/VBox/Main/SideScroll/Side/SettingsCard/VBox/ResetButton
+@onready var reset_overlay: Control = $ResetOverlay
+@onready var reset_cancel: Button = $ResetOverlay/Center/Card/VBox/Buttons/CancelButton
+@onready var reset_confirm: Button = $ResetOverlay/Center/Card/VBox/Buttons/ConfirmButton
+@onready var sfx_slider: HSlider = $RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox/SfxRow/SfxSlider
+@onready var sfx_value: Label = $RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox/SfxRow/SfxValue
+@onready var speech_slider: HSlider = $RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox/SpeechRow/SpeechSlider
+@onready var speech_value: Label = $RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox/SpeechRow/SpeechValue
+@onready var music_slider: HSlider = $RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox/MusicRow/MusicSlider
+@onready var music_value: Label = $RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox/MusicRow/MusicValue
+
+
+func _ready() -> void:
+	theme = FillTheme.get_theme()
+	FillTheme.style_title(title_label, 26, FillTheme.TEAL_DEEP)
+	FillTheme.style_label(subtitle_label, 16, FillTheme.MUTED, false)
+	FillTheme.style_label(pin_label, 14, FillTheme.TEAL_DEEP, true)
+	pin_chip.add_theme_stylebox_override("panel", FillTheme.rounded_style(FillTheme.YELLOW, 16, 14, 4))
+	FillTheme.apply_button_skin(back_button, FillTheme.WHITE, FillTheme.TEAL_DEEP, 27)
+	back_button.add_theme_font_override("font", FillTheme.bold_font())
+	back_button.add_theme_font_size_override("font_size", 24)
+	FillTheme.style_title(settings_title, 21, FillTheme.TEAL_DEEP)
+	FillTheme.style_title(generator_title, 17, FillTheme.INK)
+	FillTheme.style_label(generator_hint, 14, FillTheme.MUTED, false)
+	FillTheme.apply_button_skin(generator_open_button, FillTheme.TEAL_STRONG, FillTheme.WHITE, 18)
+	FillTheme.style_button_text(generator_open_button, 15, FillTheme.WHITE)
+	FillTheme.style_title(minigames_label, 18, FillTheme.INK)
+	FillTheme.style_label(minigames_hint, 15, FillTheme.MUTED, false)
+	FillTheme.style_title(neural_title, 16, FillTheme.INK)
+	FillTheme.style_label(neural_hint, 14, FillTheme.MUTED, false)
+	neural_row.visible = OS.get_name() == "Linux" or OS.has_feature("web")
+	FillTheme.style_title(data_title, 20, FillTheme.TEAL_DEEP)
+	FillTheme.style_label(reset_hint, 14, FillTheme.MUTED, false)
+	FillTheme.style_label(week_summary, 15, FillTheme.MUTED, true)
+	FillTheme.apply_button_skin(reset_button, FillTheme.ERROR, FillTheme.WHITE, 22)
+	FillTheme.style_button_text(reset_button, 18, FillTheme.WHITE)
+	FillTheme.style_title($ResetOverlay/Center/Card/VBox/Title, 26, FillTheme.TEAL_DEEP)
+	FillTheme.style_label($ResetOverlay/Center/Card/VBox/Message, 17, FillTheme.INK, false)
+	var sound_title: Label = $RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox/TitleRow/Title
+	var sound_hint: Label = $RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox/TitleRow/Hint
+	var sfx_label: Label = $RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox/SfxRow/SfxLabel
+	var speech_label: Label = $RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox/SpeechRow/SpeechLabel
+	var music_label: Label = $RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox/MusicRow/MusicLabel
+	FillTheme.style_title(sound_title, 18, FillTheme.TEAL_DEEP)
+	FillTheme.style_label(sound_hint, 13, FillTheme.MUTED, false)
+	FillTheme.style_label(sfx_label, 14, FillTheme.MUTED, false)
+	FillTheme.style_label(speech_label, 14, FillTheme.MUTED, false)
+	FillTheme.style_label(music_label, 14, FillTheme.MUTED, false)
+	FillTheme.style_label(sfx_value, 14, FillTheme.TEAL_DEEP, true)
+	FillTheme.style_label(speech_value, 14, FillTheme.TEAL_DEEP, true)
+	FillTheme.style_label(music_value, 13, FillTheme.MUTED, false)
+	FillTheme.style_slider(sfx_slider)
+	FillTheme.style_slider(speech_slider)
+	FillTheme.style_slider(music_slider)
+	music_slider.editable = false
+	music_slider.modulate = Color(1, 1, 1, 0.55)
+	sfx_slider.value_changed.connect(_on_sfx_volume_changed)
+	sfx_slider.drag_ended.connect(_on_sfx_drag_ended)
+	speech_slider.value_changed.connect(_on_speech_volume_changed)
+	speech_slider.drag_ended.connect(_on_speech_drag_ended)
+	FillTheme.apply_button_skin(reset_cancel, Color("#E4E9EC"), FillTheme.INK, 20)
+	FillTheme.apply_button_skin(reset_confirm, FillTheme.ERROR, FillTheme.WHITE, 20)
+	FillTheme.style_button_text(reset_confirm, 18, FillTheme.WHITE)
+	back_button.pressed.connect(_on_back_pressed)
+	toggle_button.pressed.connect(_on_toggle_pressed)
+	generator_toggle.pressed.connect(_on_generator_toggle_pressed)
+	generator_open_button.pressed.connect(_on_generator_open_pressed)
+	neural_button.pressed.connect(_on_neural_pressed)
+	reset_button.pressed.connect(_on_reset_pressed)
+	reset_cancel.pressed.connect(_hide_reset_overlay)
+	reset_confirm.pressed.connect(_on_reset_confirmed)
+	SaveManager.data_saved.connect(_refresh)
+	SaveManager.data_reset.connect(_refresh)
+	CoinManager.coins_changed.connect(_on_coins_changed)
+	ReviewManager.review_changed.connect(_refresh)
+	RewardManager.rewards_changed.connect(_refresh)
+	AnalyticsManager.analytics_updated.connect(_on_analytics_updated)
+	TaskLibrary.changed.connect(_refresh)
+	reset_overlay.visible = false
+	_build_profile_button()
+	_build_recommendation()
+	_refresh()
+
+
+func _build_profile_button() -> void:
+	var header := get_node_or_null("RootMargin/VBox/Header") as HBoxContainer
+	var pin_chip := get_node_or_null("RootMargin/VBox/Header/PinChip") as Control
+	if header == null:
+		return
+	_profile_button = Button.new()
+	_profile_button.text = "Profil"
+	_profile_button.tooltip_text = "Name, Avatar und Klasse ändern"
+	_profile_button.custom_minimum_size = Vector2(150, 48)
+	_profile_button.focus_mode = Control.FOCUS_ALL
+	_profile_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	FillTheme.apply_button_skin(_profile_button, FillTheme.WHITE, FillTheme.TEAL_DEEP, 18)
+	FillTheme.style_button_text(_profile_button, 15, FillTheme.TEAL_DEEP)
+	_profile_button.pressed.connect(_show_profile_editor)
+	header.add_child(_profile_button)
+	if pin_chip != null:
+		header.move_child(_profile_button, pin_chip.get_index())
+
+
+func _build_recommendation() -> void:
+	var left := get_node_or_null("RootMargin/VBox/Main/Left") as VBoxContainer
+	if left == null:
+		return
+	_recommendation_label = Label.new()
+	_recommendation_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	FillTheme.style_label(_recommendation_label, 15, FillTheme.INK, false)
+	left.add_child(_recommendation_label)
+	var week_summary := get_node_or_null("RootMargin/VBox/Main/Left/WeekSummary") as Control
+	if week_summary != null:
+		left.move_child(_recommendation_label, week_summary.get_index() + 1)
+
+
+func _build_privacy_note() -> void:
+	var side := get_node_or_null("RootMargin/VBox/Main/SideScroll/Side") as VBoxContainer
+	if side == null:
+		return
+	var note := Label.new()
+	note.text = "Alle Daten bleiben auf diesem Gerät."
+	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	FillTheme.style_label(note, 13, FillTheme.MUTED, false)
+	side.add_child(note)
+
+
+func _update_recommendation() -> void:
+	if _recommendation_label == null:
+		return
+	var subject_id := AnalyticsManager.get_last_subject_id()
+	if subject_id.is_empty() or not SubjectRegistry.has_subject(subject_id):
+		var subjects := SubjectRegistry.get_active_subjects()
+		subject_id = str(subjects[0].get("id", "fill_math")) if not subjects.is_empty() else "fill_math"
+	var grade := SaveManager.get_selected_grade()
+	if not SubjectRegistry.is_grade_supported(subject_id, grade):
+		grade = 0
+	var section_title := SubjectRegistry.get_section_title(subject_id, grade, SaveManager.get_section_index(subject_id, grade))
+	var display_name := FillTheme.subject_display_name(subject_id, str(SubjectRegistry.get_subject(subject_id).get("display_name", subject_id)))
+	if section_title.is_empty():
+		_recommendation_label.text = "Tipp: 5 Minuten %s mit Fill." % display_name
+	else:
+		_recommendation_label.text = "Tipp: 5 Minuten %s – %s." % [display_name, section_title]
+
+
+func _show_profile_editor() -> void:
+	SFXManager.play_click()
+	if is_instance_valid(_profile_overlay):
+		return
+	var overlay := PROFILE_SCENE.instantiate() as ProfileSetup
+	if overlay == null:
+		return
+	add_child(overlay)
+	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	overlay.z_index = 150
+	overlay.configure(true)
+	overlay.completed.connect(_on_profile_saved)
+	overlay.cancelled.connect(_close_profile_editor)
+	_profile_overlay = overlay
+
+
+func _on_profile_saved() -> void:
+	_close_profile_editor()
+	_refresh()
+	_show_toast("Profil gespeichert.")
+
+
+func _close_profile_editor() -> void:
+	if is_instance_valid(_profile_overlay):
+		_profile_overlay.queue_free()
+	_profile_overlay = null
+
+
+func _refresh() -> void:
+	_refresh_audio()
+	coins_value.text = str(CoinManager.get_coins())
+	sections_value.text = str(SaveManager.get_completed_sections())
+	time_value.text = _format_time(AnalyticsManager.get_total_learning_time())
+	accuracy_value.text = "%d %%" % int(round(AnalyticsManager.get_overall_accuracy() * 100.0))
+	review_value.text = str(ReviewManager.get_due_count())
+	var weekly := RewardManager.get_weekly_stats()
+	var quest := RewardManager.get_weekly_quest()
+	week_summary.text = "Diese Woche: %d Aufgaben · %d %% richtig · %d Abschnitte · Auftrag %d/%d · %d Sticker" % [
+		int(weekly.get("questions", 0)),
+		int(round(float(weekly.get("accuracy", 0.0)) * 100.0)),
+		int(weekly.get("sections", 0)),
+		mini(int(quest.get("sections", 0)), RewardManager.QUEST_TARGET),
+		RewardManager.QUEST_TARGET,
+		RewardManager.get_sticker_count()
+	]
+	pin_label.text = "PIN an" if SaveManager.is_pin_set() else "PIN aus"
+	if _profile_button != null:
+		_profile_button.tooltip_text = "Profil von %s bearbeiten" % SaveManager.get_profile_name()
+	_update_recommendation()
+	var enabled := SaveManager.is_minigames_enabled()
+	toggle_button.text = "An" if enabled else "Aus"
+	if enabled:
+		FillTheme.apply_button_skin(toggle_button, FillTheme.SUCCESS, FillTheme.WHITE, 20)
+	else:
+		FillTheme.apply_button_skin(toggle_button, Color("#E4E9EC"), FillTheme.INK, 20)
+	FillTheme.style_button_text(toggle_button, 18, FillTheme.WHITE if enabled else FillTheme.INK)
+	var generator_enabled := TaskLibrary.is_enabled()
+	generator_toggle.text = "An" if generator_enabled else "Aus"
+	if generator_enabled:
+		FillTheme.apply_button_skin(generator_toggle, FillTheme.SUCCESS, FillTheme.WHITE, 20)
+	else:
+		FillTheme.apply_button_skin(generator_toggle, Color("#E4E9EC"), FillTheme.INK, 20)
+	FillTheme.style_button_text(generator_toggle, 18, FillTheme.WHITE if generator_enabled else FillTheme.INK)
+	generator_toggle.tooltip_text = "Aufgaben-Generator an/aus"
+	generator_open_button.visible = generator_enabled
+	if not generator_enabled:
+		_close_generator()
+	_refresh_neural_row()
+
+
+func _refresh_audio() -> void:
+	sfx_slider.set_value_no_signal(SaveManager.get_sfx_volume())
+	speech_slider.set_value_no_signal(SaveManager.get_tts_volume())
+	music_slider.set_value_no_signal(SaveManager.get_music_volume())
+	sfx_value.text = _volume_text(sfx_slider.value)
+	speech_value.text = _volume_text(speech_slider.value)
+	music_value.text = "Bald verfügbar"
+
+
+func _volume_text(value: float) -> String:
+	return "%d %%" % int(round(value * 100.0))
+
+
+func _on_sfx_volume_changed(value: float) -> void:
+	SFXManager.set_volume(value)
+	sfx_value.text = _volume_text(value)
+
+
+func _on_sfx_drag_ended(value_changed: bool) -> void:
+	if value_changed:
+		SFXManager.play_click()
+
+
+func _on_speech_volume_changed(value: float) -> void:
+	TTSManager.set_volume(value)
+	speech_value.text = _volume_text(value)
+
+
+func _on_speech_drag_ended(value_changed: bool) -> void:
+	if value_changed:
+		TTSManager.speak("Hallo! Ich bin Fill.", "de")
+
+
+func _refresh_neural_row() -> void:
+	var neural_enabled := SaveManager.is_neural_voice_enabled()
+	neural_button.text = "An" if neural_enabled else "Aus"
+	if neural_enabled:
+		FillTheme.apply_button_skin(neural_button, FillTheme.SUCCESS, FillTheme.WHITE, 20)
+	else:
+		FillTheme.apply_button_skin(neural_button, Color("#E4E9EC"), FillTheme.INK, 20)
+	FillTheme.style_button_text(neural_button, 18, FillTheme.WHITE if neural_enabled else FillTheme.INK)
+	if OS.has_feature("web"):
+		neural_hint.text = "Browser-Stimme wird genutzt"
+	elif TTSManager.is_piper_available():
+		neural_hint.text = "Zusätzliche klare Stimme ist bereit"
+	else:
+		neural_hint.text = "Systemstimme wird genutzt"
+
+
+func _on_neural_pressed() -> void:
+	SFXManager.play_click()
+	var enabling := not SaveManager.is_neural_voice_enabled()
+	if enabling and OS.get_name() == "Linux" and not TTSManager.is_piper_available():
+		_show_toast("Die Zusatzstimme ist auf diesem Gerät nicht installiert. Die Systemstimme bleibt aktiv.")
+		return
+	SaveManager.set_neural_voice_enabled(enabling)
+	TTSManager.refresh_neural_voice()
+	_refresh()
+
+
+func _format_time(total_seconds: int) -> String:
+	if total_seconds >= 3600:
+		return "%d Std" % int(float(total_seconds) / 3600.0)
+	if total_seconds >= 60:
+		return "%d Min" % int(float(total_seconds) / 60.0)
+	return "%d Sek" % total_seconds
+
+
+func _on_toggle_pressed() -> void:
+	SFXManager.play_click()
+	SaveManager.set_minigames_enabled(not SaveManager.is_minigames_enabled())
+	_refresh()
+
+
+func _on_generator_toggle_pressed() -> void:
+	SFXManager.play_click()
+	var enabling := not TaskLibrary.is_enabled()
+	TaskLibrary.set_enabled(enabling)
+	if enabling:
+		_show_toast("Aufgaben-Generator aktiviert.")
+	else:
+		_show_toast("Aufgaben-Generator ausgeschaltet. Eigene Aufgaben bleiben gespeichert.")
+	_refresh()
+
+
+func _on_generator_open_pressed() -> void:
+	SFXManager.play_click()
+	if not TaskLibrary.is_enabled():
+		_show_toast("Bitte den Aufgaben-Generator zuerst einschalten.")
+		return
+	if is_instance_valid(_generator_overlay):
+		return
+	var overlay := TASK_GENERATOR_SCENE.instantiate() as Control
+	if overlay == null:
+		return
+	add_child(overlay)
+	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	overlay.z_index = 150
+	if overlay.has_signal("back_requested"):
+		overlay.connect("back_requested", _close_generator)
+	_generator_overlay = overlay
+
+
+func _close_generator() -> void:
+	if is_instance_valid(_generator_overlay):
+		_generator_overlay.queue_free()
+	_generator_overlay = null
+
+
+func _on_reset_pressed() -> void:
+	SFXManager.play_click()
+	reset_overlay.visible = true
+	reset_overlay.modulate.a = 0.0
+	var tween := create_tween()
+	tween.tween_property(reset_overlay, "modulate:a", 1.0, 0.15)
+
+
+func _hide_reset_overlay() -> void:
+	SFXManager.play_click()
+	reset_overlay.visible = false
+
+
+func _on_reset_confirmed() -> void:
+	SFXManager.play_success()
+	SaveManager.reset_progress()
+	reset_overlay.visible = false
+	_refresh()
+	_show_toast("Fortschritt wurde gelöscht.")
+
+
+func _on_coins_changed(_coins: int) -> void:
+	_refresh()
+
+
+func _on_analytics_updated(_subject_id: String) -> void:
+	_refresh()
+
+
+func _on_back_pressed() -> void:
+	SFXManager.play_click()
+	back_requested.emit()
+
+
+func _show_toast(message: String) -> void:
+	var toast := PanelContainer.new()
+	toast.add_theme_stylebox_override("panel", FillTheme.rounded_style(FillTheme.TEAL_DEEP, 18, 20, 10))
+	toast.z_index = 200
+	toast.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var label := Label.new()
+	label.text = message
+	FillTheme.style_label(label, 18, FillTheme.WHITE, false)
+	toast.add_child(label)
+	add_child(toast)
+	await get_tree().process_frame
+	toast.position = Vector2((size.x - toast.size.x) * 0.5, size.y - toast.size.y - 28.0)
+	toast.modulate.a = 0.0
+	var tween := create_tween()
+	tween.tween_property(toast, "modulate:a", 1.0, 0.15)
+	tween.tween_interval(2.0)
+	tween.tween_property(toast, "modulate:a", 0.0, 0.35)
+	tween.tween_callback(toast.queue_free)
