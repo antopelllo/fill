@@ -211,6 +211,57 @@
     font-size: 13px;
   }
   .preview-empty { color: #083D45; text-align: center; padding: 90px 20px; font-weight: 700; }
+  .image-slot { display: flex; gap: 10px; align-items: stretch; margin-top: 6px; }
+  .image-slot-btn {
+    flex: 1; display: flex; align-items: center; gap: 10px;
+    border: 2px dashed #C8D5DA; background: #F7FAFB; border-radius: 12px;
+    padding: 8px 10px; cursor: pointer; text-align: left; color: var(--ink);
+    min-height: 56px;
+  }
+  .image-slot-btn:hover { border-color: var(--teal); background: #EAF6F7; }
+  .image-slot-btn img { width: 44px; height: 44px; object-fit: contain; border-radius: 8px; background: #fff; }
+  .image-slot-btn span { font-weight: 600; font-size: 13px; }
+  .choice:not(.with-image) { grid-template-columns: 28px 1fr 34px; }
+  .choice.with-image { grid-template-columns: 28px 1fr 74px 34px; }
+  .choice-image-btn {
+    width: 74px; height: 46px; border: 2px dashed #C8D5DA; background: #F7FAFB;
+    border-radius: 10px; cursor: pointer; padding: 3px; display: grid; place-items: center;
+    font-size: 18px; color: var(--muted);
+  }
+  .choice-image-btn img { max-width: 64px; max-height: 38px; object-fit: contain; }
+  .choice-image-btn:hover { border-color: var(--teal); }
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(4,20,24,.58); z-index: 200;
+    display: flex; align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal-backdrop[hidden] { display: none; }
+  .modal {
+    background: #fff; border-radius: 20px; width: min(920px, 100%); max-height: 86vh;
+    display: flex; flex-direction: column; padding: 18px; box-shadow: 0 20px 50px rgba(0,0,0,.25);
+  }
+  .modal-head { display: flex; align-items: center; gap: 12px; }
+  .modal-head h2 { margin: 0; color: var(--teal-deep); font-size: 22px; flex: 1; }
+  .modal-head button {
+    border: 0; background: #EEF2F4; border-radius: 12px; width: 42px; height: 42px;
+    font-size: 22px; cursor: pointer; color: var(--muted);
+  }
+  .modal-tools { display: grid; grid-template-columns: 1fr 220px; gap: 10px; margin: 12px 0 4px; }
+  .modal-tools input, .modal-tools select { margin: 0; }
+  .image-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(98px, 1fr));
+    gap: 10px; overflow: auto; padding: 10px 2px; flex: 1;
+  }
+  .image-tile {
+    border: 2px solid transparent; background: #F4F8F9; border-radius: 12px;
+    padding: 8px 6px; display: flex; flex-direction: column; align-items: center; gap: 5px;
+    cursor: pointer; color: var(--ink); min-height: 104px;
+  }
+  .image-tile:hover { border-color: var(--teal); background: #EAF6F7; }
+  .image-tile img { width: 62px; height: 62px; object-fit: contain; background: #fff; border-radius: 8px; }
+  .image-tile span { font-size: 11px; line-height: 1.2; text-align: center; }
+  .modal-foot { display: flex; align-items: center; gap: 12px; padding-top: 10px; border-top: 1px solid var(--line); margin-top: 6px; }
+  .modal-foot .hint { margin: 0; flex: 1; }
+  .btn.small { padding: 8px 12px; font-size: 13px; }
   /* Export */
   .summary {
     background: #F4F8F9;
@@ -301,9 +352,13 @@
     <textarea id="prompt" placeholder="Wie heißt das?"></textarea>
 
     <div id="imagePromptBox">
-      <label class="field" for="promptImage">Bild (Pfad in der App)</label>
-      <input type="text" id="promptImage" list="imageList" placeholder="res://assets/ui/pictures/essen/apfel.png">
-      <div class="hint">Die App erwartet Pfade wie <code>res://assets/ui/...</code>. Vorschau lädt sie aus dem Fill-Projektordner.</div>
+      <label class="field">Bild</label>
+      <div class="image-slot">
+        <button class="image-slot-btn" id="promptImageBtn" type="button">🖼️ Bild wählen</button>
+        <button class="btn soft small" id="promptImageClear" type="button">Entfernen</button>
+      </div>
+      <input type="hidden" id="promptImage">
+      <div class="hint">Bild aus der Fill-Bibliothek anklicken – kein Pfad tippen.</div>
     </div>
 
     <div id="spokenBox">
@@ -406,42 +461,29 @@
   Es wird nichts hochgeladen. Alles bleibt im Browser.
 </footer>
 
-<datalist id="imageList">
-  <option value="res://assets/ui/pictures/essen/apfel.png"></option>
-  <option value="res://assets/ui/pictures/essen/brot.png"></option>
-  <option value="res://assets/ui/pictures/essen/milch.png"></option>
-  <option value="res://assets/ui/pictures/essen/banane.png"></option>
-  <option value="res://assets/ui/pictures/essen/ei.png"></option>
-  <option value="res://assets/ui/pictures/essen/kaese.png"></option>
-  <option value="res://assets/ui/pictures/essen/karotte.png"></option>
-  <option value="res://assets/ui/pictures/essen/kuchen.png"></option>
-  <option value="res://assets/ui/pictures/essen/tomate.png"></option>
-  <option value="res://assets/ui/pictures/essen/wasser.png"></option>
-  <option value="res://assets/ui/pictures/dinge/buch.png"></option>
-  <option value="res://assets/ui/pictures/dinge/haus.png"></option>
-  <option value="res://assets/ui/pictures/dinge/stuhl.png"></option>
-  <option value="res://assets/ui/pictures/dinge/tisch.png"></option>
-  <option value="res://assets/ui/pictures/dinge/uhr.png"></option>
-  <option value="res://assets/ui/pictures/schule/buch.png"></option>
-  <option value="res://assets/ui/pictures/schule/lineal.png"></option>
-  <option value="res://assets/ui/pictures/schule/schere.png"></option>
-  <option value="res://assets/ui/pictures/schule/stift.png"></option>
-  <option value="res://assets/ui/pictures/wetter/sonne.png"></option>
-  <option value="res://assets/ui/pictures/wetter/regen.png"></option>
-  <option value="res://assets/ui/pictures/wetter/wolke.png"></option>
-  <option value="res://assets/ui/pictures/koerper/auge.png"></option>
-  <option value="res://assets/ui/pictures/koerper/hand.png"></option>
-  <option value="res://assets/ui/pictures/koerper/kopf.png"></option>
-  <option value="res://assets/ui/animals/katze.png"></option>
-  <option value="res://assets/ui/animals/hund.png"></option>
-  <option value="res://assets/ui/animals/fisch.png"></option>
-  <option value="res://assets/ui/animals/ente.png"></option>
-  <option value="res://assets/ui/animals/pferd.png"></option>
-  <option value="res://assets/ui/animals/elefant.png"></option>
-</datalist>
+
+
+<div class="modal-backdrop" id="imageModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="imageModalTitle">
+    <div class="modal-head">
+      <h2 id="imageModalTitle">Bild auswählen</h2>
+      <button id="imageModalClose" type="button" aria-label="Schließen">×</button>
+    </div>
+    <div class="modal-tools">
+      <input type="text" id="imageSearch" placeholder="Suchen: Apfel, Hund, Schule …">
+      <select id="imageCategory"><option value="">Alle Kategorien</option></select>
+    </div>
+    <div class="image-grid" id="imageGrid"></div>
+    <div class="modal-foot">
+      <button class="btn soft small" id="imageNone" type="button">Kein Bild</button>
+      <span class="hint" id="imageCount"></span>
+    </div>
+  </div>
+</div>
 
 <div class="toast" id="toast"></div>
 
+<script src="images.js"></script>
 <script>
 (() => {
   "use strict";
@@ -462,6 +504,9 @@
     dictation: "Diktat",
     numpad: "Zahleneingabe"
   };
+
+  const IMAGE_DATA = window.FILL_IMAGES || { images: [], categories: [] };
+  const IMAGES = Array.isArray(IMAGE_DATA.images) ? IMAGE_DATA.images : [];
 
   const state = {
     tasks: [],
@@ -522,7 +567,7 @@
     const choiceMode = hasChoices(type);
     $("choicesBox").style.display = choiceMode ? "" : "none";
     $("answerBox").style.display = choiceMode ? "none" : "";
-    $("imagePromptBox").style.display = (type === "dictation" || type === "numpad") ? "none" : "";
+    $("imagePromptBox").style.display = (type === "dictation" || type === "numpad" || type === "image_choice") ? "none" : "";
     $("spokenBox").style.display = (type === "numpad") ? "none" : "";
     $("spoken").placeholder = type === "dictation"
       ? "Das Wort, das vorgelesen wird (z. B. spielen)."
@@ -544,52 +589,111 @@
     }));
   }
 
-  function renderChoiceRows() {
-    const existing = readChoices();
-    const type = currentType();
-    const rows = existing.length ? existing : [makeChoice("", "", true), makeChoice("", "", false)];
-    const host = $("choiceRows");
-    host.innerHTML = rows.map((choice, index) => {
-      const imageInput = type === "image_choice"
-        ? `<input type="text" class="choice-image" list="imageList" value="${escapeHtml(choice.image)}" placeholder="Bildpfad (optional)">`
-        : "";
-      return `<div class="choice">
-        <input type="radio" name="correctChoice" ${choice.correct ? "checked" : ""} title="richtige Antwort">
-        <input type="text" class="choice-label" value="${escapeHtml(choice.label)}" placeholder="Antwort ${index + 1}">
-        ${imageInput}
-        <button class="remove" type="button" title="Antwort entfernen">×</button>
-      </div>`;
-    }).join("");
-    host.querySelectorAll(".remove").forEach((button, index) => {
-      button.addEventListener("click", () => {
-        if (host.children.length <= 2) { toast("Mindestens zwei Antworten."); return; }
-        const choices = readChoices();
-        choices.splice(index, 1);
-        if (!choices.some((choice) => choice.correct)) choices[0].correct = true;
-        renderChoiceRowsFrom(choices);
-        renderPreview();
-      });
+  function imageInfo(path) {
+    return IMAGES.find((item) => item.path === path) || null;
+  }
+
+  function renderImageControl(button, path, compact) {
+    if (!button) return;
+    if (!path) {
+      button.innerHTML = compact ? "🖼️" : "🖼️ Bild wählen";
+      button.title = "Bild wählen";
+      return;
+    }
+    const info = imageInfo(path);
+    const label = info ? info.label : path.split("/").pop();
+    button.title = label;
+    button.innerHTML = compact
+      ? `<img src="${escapeHtml(assetSrc(path))}" alt="">`
+      : `<img src="${escapeHtml(assetSrc(path))}" alt=""><span>${escapeHtml(label)}</span>`;
+  }
+
+  function updatePromptImageButton() {
+    renderImageControl($("promptImageBtn"), $("promptImage").value, false);
+  }
+
+  function openImagePicker(target) {
+    window.__imageTarget = target;
+    $("imageModal").hidden = false;
+    $("imageSearch").value = "";
+    renderImageGrid();
+    $("imageSearch").focus();
+  }
+
+  function closeImagePicker() {
+    $("imageModal").hidden = true;
+    window.__imageTarget = null;
+  }
+
+  function setImageTarget(path) {
+    const target = window.__imageTarget;
+    if (!target) return;
+    target.value = path;
+    if (target.id === "promptImage") {
+      updatePromptImageButton();
+    } else {
+      const row = target.closest(".choice");
+      if (row) renderImageControl(row.querySelector(".choice-image-btn"), path, true);
+    }
+    renderPreview();
+    persist();
+    closeImagePicker();
+  }
+
+  function buildImagePicker() {
+    const categories = IMAGE_DATA.categories || [];
+    const select = $("imageCategory");
+    select.innerHTML = `<option value="">Alle Kategorien</option>` +
+      categories.map((category) => `<option value="${escapeHtml(category.id)}">${escapeHtml(category.label)}</option>`).join("");
+    renderImageGrid();
+  }
+
+  function renderImageGrid() {
+    if (!IMAGES.length) {
+      $("imageGrid").innerHTML = `<div class="hint">Keine Bildliste gefunden. Bitte <code>python3 tools/generate_creator_images.py</code> ausführen.</div>`;
+      $("imageCount").textContent = "";
+      return;
+    }
+    const query = $("imageSearch").value.trim().toLowerCase();
+    const category = $("imageCategory").value;
+    const matches = IMAGES.filter((item) => {
+      if (category && item.category !== category) return false;
+      if (!query) return true;
+      const haystack = `${item.label} ${item.en || ""} ${item.id || ""} ${item.category}`.toLowerCase();
+      return haystack.includes(query);
     });
-    host.querySelectorAll("input").forEach((input) => {
-      input.addEventListener("input", renderPreview);
-      if (input.type === "radio") input.addEventListener("change", renderPreview);
+    $("imageGrid").innerHTML = matches.length
+      ? matches.map((item) => `<button class="image-tile" type="button" data-path="${escapeHtml(item.path)}">
+          <img loading="lazy" src="${escapeHtml(assetSrc(item.path))}" alt="">
+          <span>${escapeHtml(item.label)}</span>
+        </button>`).join("")
+      : `<div class="hint">Kein Bild gefunden.</div>`;
+    $("imageCount").textContent = `${matches.length} von ${IMAGES.length} Bildern`;
+    $("imageGrid").querySelectorAll(".image-tile").forEach((button) => {
+      button.addEventListener("click", () => setImageTarget(button.dataset.path));
     });
   }
 
   function renderChoiceRowsFrom(choices) {
     const type = currentType();
+    const withImage = type === "image_choice";
     const host = $("choiceRows");
     host.innerHTML = choices.map((choice, index) => {
-      const imageInput = type === "image_choice"
-        ? `<input type="text" class="choice-image" list="imageList" value="${escapeHtml(choice.image)}" placeholder="Bildpfad (optional)">`
-        : "";
-      return `<div class="choice">
-        <input type="radio" name="correctChoice" ${choice.correct ? "checked" : ""}>
+      const imageCell = withImage
+        ? `<button class="choice-image-btn" type="button" title="Bild wählen">🖼️</button><input type="hidden" class="choice-image" value="${escapeHtml(choice.image || "")}">`
+        : `<input type="hidden" class="choice-image" value="${escapeHtml(choice.image || "")}">`;
+      return `<div class="choice ${withImage ? "with-image" : ""}">
+        <input type="radio" name="correctChoice" ${choice.correct ? "checked" : ""} title="richtige Antwort">
         <input type="text" class="choice-label" value="${escapeHtml(choice.label)}" placeholder="Antwort ${index + 1}">
-        ${imageInput}
-        <button class="remove" type="button">×</button>
+        ${imageCell}
+        <button class="remove" type="button" title="Antwort entfernen">×</button>
       </div>`;
     }).join("");
+    host.querySelectorAll(".choice-image-btn").forEach((button) => {
+      const input = button.closest(".choice").querySelector(".choice-image");
+      renderImageControl(button, input.value, true);
+      button.addEventListener("click", () => openImagePicker(input));
+    });
     host.querySelectorAll(".remove").forEach((button, index) => {
       button.addEventListener("click", () => {
         const current = readChoices();
@@ -600,10 +704,14 @@
         renderPreview();
       });
     });
-    host.querySelectorAll("input").forEach((input) => {
-      input.addEventListener("input", renderPreview);
-      if (input.type === "radio") input.addEventListener("change", renderPreview);
-    });
+    host.querySelectorAll(".choice-label").forEach((input) => input.addEventListener("input", renderPreview));
+    host.querySelectorAll("input[type=radio]").forEach((input) => input.addEventListener("change", renderPreview));
+  }
+
+  function renderChoiceRows() {
+    const existing = readChoices();
+    const rows = existing.length ? existing : [makeChoice("", "", true), makeChoice("", "", false)];
+    renderChoiceRowsFrom(rows);
   }
 
   $("addChoice").addEventListener("click", () => {
@@ -712,6 +820,7 @@
     $("spoken").value = task.spoken || "";
     $("hint").value = task.hint || "";
     $("promptImage").value = task.promptImage || "";
+    updatePromptImageButton();
     $("answer").value = task.answer || "";
     updateFormVisibility();
     if (hasChoices(task.formType)) {
@@ -751,6 +860,7 @@
     $("spoken").value = "";
     $("hint").value = "";
     $("promptImage").value = "";
+    updatePromptImageButton();
     $("answer").value = "";
     $("taskType").value = "choice";
     updateFormVisibility();
@@ -772,7 +882,7 @@
 
     const draft = readForm();
     const prompt = draft.prompt || "(Frage fehlt)";
-    const image = draft.promptImage ? `<img class="preview-image" src="${escapeHtml(assetSrc(draft.promptImage))}" alt="" onerror="this.style.display='none'">` : "";
+    const image = (draft.promptImage && type !== "image_choice") ? `<img class="preview-image" src="${escapeHtml(assetSrc(draft.promptImage))}" alt="" onerror="this.style.display='none'">` : "";
     let body = "";
     if (type === "choice") {
       body = draft.choices.filter((choice) => choice.label).map((choice) => `
@@ -1032,6 +1142,7 @@
     $("spoken").value = "";
     $("hint").value = "";
     $("promptImage").value = "";
+    updatePromptImageButton();
     $("answer").value = "";
     $("taskType").value = "choice";
     updateFormVisibility();
@@ -1041,8 +1152,29 @@
     refreshCheck();
   });
 
+  // Bild-Auswahl
+  $("promptImageBtn").addEventListener("click", () => openImagePicker($("promptImage")));
+  $("promptImageClear").addEventListener("click", () => {
+    $("promptImage").value = "";
+    updatePromptImageButton();
+    renderPreview();
+    persist();
+  });
+  $("imageModalClose").addEventListener("click", closeImagePicker);
+  $("imageModal").addEventListener("click", (event) => {
+    if (event.target === $("imageModal")) closeImagePicker();
+  });
+  $("imageSearch").addEventListener("input", renderImageGrid);
+  $("imageCategory").addEventListener("change", renderImageGrid);
+  $("imageNone").addEventListener("click", () => setImageTarget(""));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !$("imageModal").hidden) closeImagePicker();
+  });
+
   // Initialisierung
   restoreDraft();
+  buildImagePicker();
+  updatePromptImageButton();
   updateFormVisibility();
   renderChoiceRowsFrom([makeChoice("", "", true), makeChoice("", "", false)]);
   updateTaskList();

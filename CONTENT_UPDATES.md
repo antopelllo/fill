@@ -122,11 +122,13 @@ Texteditor:
 
 1. Elternbereich → **Aufgaben-Generator**, Fach und Klasse wählen.
 2. Sammlung anlegen, Aufgaben bearbeiten, **Sammlung speichern**.
-3. **Als Paket exportieren**:
+3. **Bilder** über „Bild wählen“ aus der Bibliothek anklicken (Suche und
+   Kategorien, keine Pfade tippen).
+4. **Als Paket exportieren**:
    - Desktop: Zielort wählen (z. B. `data/content_packs/`).
    - Android: wird nach „Downloads“ geschrieben (Fallback: Dateiauswahl).
    - Web: Browser-Download.
-4. Das Ergebnis ist ein `.fillpack.json` mit `pack_id`, Version, Autor und
+5. Das Ergebnis ist ein `.fillpack.json` mit `pack_id`, Version, Autor und
    SHA-256-Datei. Es kann direkt importiert oder ins Repo gelegt werden.
 
 Für das Repo die Datei als `data/content_packs/<pack_id>.json` ablegen; der

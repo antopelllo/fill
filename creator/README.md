@@ -21,6 +21,10 @@ kein Build, keine Netzwerkverbindung. Alles läuft im Browser.
 
 1. **Aufgabe bauen** (links): Fach, Klasse, Typ, Frage, Bild, Antworten.
    Die richtige Antwort links ankreuzen. „Aufgabe übernehmen“ sammelt sie ein.
+   **Bild:** Auf „Bild wählen“ klicken, im Fenster suchen (z. B. „Apfel“)
+   oder eine Kategorie wählen und das Vorschaubild anklicken. Der Pfad wird
+   automatisch gesetzt; tippen ist nicht nötig. Bei „Bild-Auswahl“ hat jede
+   Antwort ein eigenes Bild-Kästchen.
 2. **Vorschau prüfen** (Mitte): so sieht es auf dem Kinder-Display aus.
 3. **Paket exportieren** (rechts): Paketname, ID, Version, Autor prüfen,
    „Paket prüfen“, dann „JSON herunterladen“.
@@ -58,6 +62,9 @@ Die heruntergeladene Datei heißt z. B.
 - Typen: Text-Auswahl, Bild → Wort, Bild-Auswahl, Diktat, Zahleneingabe.
 - Bilder werden nur **referenziert** (`res://assets/...`); es werden keine
   neuen Bilddateien hochgeladen.
+- Die Bildliste liegt in `creator/images.js` und wird aus
+  `data/picture_index.json` erzeugt. Nach neuen Bildern:
+  `python3 tools/generate_creator_images.py`.
 - Für mehrere Abschnitte, Drag-and-Drop, Memory, Sortieren usw. den
   Aufgaben-Generator in der Haupt-App oder den Builder
   (`tools/build_content_pack.py`) nutzen.

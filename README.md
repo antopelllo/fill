@@ -79,6 +79,7 @@ res://
 ├── tools/check_scenes.gd  Szenen-Rauchtest (23 Szenen)
 ├── tools/check_content_packs.gd Paket-Import/-Override/-Loader-Test
 ├── tools/build_content_pack.py  Content-Paket bauen und prüfen
+├── tools/generate_creator_images.py Bildliste für den Creator erzeugen
 ├── tools/release_content_pack.sh Content-Release bauen/taggen
 ├── tools/bump_app_version.sh     App-Version + versionCode setzen
 ├── tools/run_checks.sh    alle Prüfungen in einem Lauf

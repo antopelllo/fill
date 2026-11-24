@@ -27,6 +27,7 @@ echo "[2/7] Marken"
 python3 tools/check_brands.py
 
 echo "[3/7] Import/Parse"
+python3 tools/generate_creator_images.py --check
 timeout 180 "$GODOT_BIN" --headless --path . --editor --quit >/dev/null
 
 echo "[4/7] SaveManager"
