@@ -87,7 +87,8 @@ res://
     │   ├── AnalyticsManager.gd         ✅ Erfolgsquote, Abschnitte, Lernzeit
     │   ├── SFXManager.gd               ✅ prozedurale Sounds + Custom-Audio
     │   ├── TTSManager.gd               ✅ Piper (Linux) / Piper-WASM (Web) / System-TTS
-    │   └── LayoutManager.gd            ✅ Fenster-Fit, adaptive Ränder, Safe Area
+    │   ├── LayoutManager.gd            ✅ Fenster-Fit, adaptive Ränder, Safe Area
+    │   └── BreakReminder.gd            ✅ Pausen-Erinnerung (Banner, Fokuszeit)
     │
     ├── core_ui/
     │   ├── FillTheme.gd                 ✅ Theme, Palette, Fonts, Button-Skins, Tabs
@@ -165,6 +166,8 @@ res://
    (`review_queue`), Intervall 1/3/7/14/30 Tage, tägliche Wiederholungsrunde.
 10. `RewardManager` – Sticker pro geschafftem Abschnitt, Wochenauftrag
     (3 Abschnitte → Bonus-Sticker + Münze), Wochenstatistik; `StickerAlbum`.
+11. `BreakReminder` – zählt fokussierte Nutzungszeit und zeigt nach der
+    Elterneinstellung ein nicht-blockierendes Pausen-Banner; `reset_timer()`.
 
 ### Skalierung / Auflösung
 
@@ -217,6 +220,7 @@ SaveManager.is_minigames_enabled() / set_minigames_enabled(bool)
 SaveManager.is_tts_enabled() / set_tts_enabled(bool)
 SaveManager.is_tts_autoplay() / set_tts_autoplay(bool)
 SaveManager.is_reduced_motion() / set_reduced_motion(bool)
+SaveManager.get_break_reminder_minutes() / set_break_reminder_minutes(0..120)
 SaveManager.get_sfx_volume() / set_sfx_volume(0..1)
 SaveManager.get_highscore(game_id) / submit_highscore(game_id, score)
 SaveManager.get_subject_stats(subject_id) / set_subject_stats(...)
@@ -381,6 +385,7 @@ SaveManager.get_music_volume()  # vorbereitet, noch ohne Musik-Player
     "tts_enabled": true,
     "tts_autoplay": false,
     "reduced_motion": false,
+    "break_reminder_minutes": 0,
     "neural_voice_enabled": false,
     "neural_voice_initialized": false,
     "sfx_volume": 1.0,

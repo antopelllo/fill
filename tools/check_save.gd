@@ -68,6 +68,12 @@ func _run() -> void:
 		errors.append("Richtige PIN nach Sperrablauf abgelehnt.")
 	sm.reset_pin_failures()
 
+	# Pausen-Erinnerung
+	sm.set_break_reminder_minutes(15)
+	if sm.get_break_reminder_minutes() != 15:
+		errors.append("Pausen-Erinnerung speichert 15 Minuten nicht.")
+	sm.set_break_reminder_minutes(0)
+
 	# Migration eines alten Klartext-Spielstands.
 	sm.set_section_value("parent_settings", "pin", "9999", true)
 	sm.set_section_value("parent_settings", "pin_hash", "", true)

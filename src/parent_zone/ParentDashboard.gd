@@ -14,6 +14,7 @@ var _generator_overlay: Control
 var _credits_overlay: Control
 var _reduced_button: Button
 var _autoplay_button: Button
+var _break_select: OptionButton
 
 @onready var back_button: Button = $RootMargin/VBox/Header/BackButton
 @onready var title_label: Label = $RootMargin/VBox/Header/TitleBox/TitleLabel
@@ -170,6 +171,56 @@ func _build_accessibility_card() -> void:
 	_autoplay_button = _add_toggle_row(box, "Aufgaben vorlesen",
 		"Startet das Vorlesen automatisch.", SaveManager.is_tts_autoplay())
 	_autoplay_button.pressed.connect(_on_autoplay_pressed)
+	_add_break_row(box)
+
+
+func _add_break_row(parent: VBoxContainer) -> void:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 12)
+	parent.add_child(row)
+	var text_box := VBoxContainer.new()
+	text_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	text_box.add_theme_constant_override("separation", 0)
+	row.add_child(text_box)
+	var title := Label.new()
+	title.text = "Pausen-Erinnerung"
+	FillTheme.style_title(title, 16, FillTheme.INK)
+	text_box.add_child(title)
+	var hint := Label.new()
+	hint.text = "Fill erinnert nach dieser Zeit an eine Pause."
+	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	FillTheme.style_label(hint, 13, FillTheme.MUTED, false)
+	text_box.add_child(hint)
+	_break_select = OptionButton.new()
+	_break_select.custom_minimum_size = Vector2(150, 50)
+	_break_select.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_break_select.focus_mode = Control.FOCUS_ALL
+	_break_select.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	FillTheme.apply_button_skin(_break_select, FillTheme.WHITE, FillTheme.TEAL_DEEP, 20)
+	for label_text in ["Aus", "10 Minuten", "15 Minuten", "20 Minuten", "30 Minuten"]:
+		_break_select.add_item(label_text)
+	var minutes := SaveManager.get_break_reminder_minutes()
+	var selected := 0
+	match minutes:
+		10: selected = 1
+		15: selected = 2
+		20: selected = 3
+		30: selected = 4
+	_break_select.select(selected)
+	_break_select.item_selected.connect(_on_break_selected)
+	row.add_child(_break_select)
+
+
+func _on_break_selected(index: int) -> void:
+	var values := [0, 10, 15, 20, 30]
+	var minutes: int = values[clampi(index, 0, values.size() - 1)]
+	SaveManager.set_break_reminder_minutes(minutes)
+	BreakReminder.reset_timer()
+	SFXManager.play_click()
+	if minutes <= 0:
+		_show_toast("Pausen-Erinnerung aus.")
+	else:
+		_show_toast("Pausen-Erinnerung nach %d Minuten." % minutes)
 
 
 func _add_toggle_row(parent: VBoxContainer, title_text: String, hint_text: String, enabled: bool) -> Button:

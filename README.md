@@ -105,6 +105,7 @@ res://
 | `AnalyticsManager` | Erfolgsquote, abgeschlossene Abschnitte, Lernzeit |
 | `SFXManager` | Prozedurale Sounds + optionales Custom-Audio |
 | `TTSManager` | Vorlesen: System-/Browser-TTS; optional Piper (de/en) per Settings-Toggle |
+| `BreakReminder` | Nicht-blockierender Pausenhinweis nach der im Elternbereich gewählten Zeit |
 
 ### Speicherorte
 
@@ -140,7 +141,7 @@ Siehe [`ARCHITECTURE.md`](ARCHITECTURE.md#4-speicherschema). Kurz:
   "highscores": {},
   "settings": {
     "tts_enabled": true, "tts_autoplay": false, "reduced_motion": false,
-    "sfx_volume": 1.0
+    "break_reminder_minutes": 0, "sfx_volume": 1.0
   }
 }
 ```
@@ -204,7 +205,8 @@ Checkliste:
 - [ ] Elternbereich: PIN, PIN-Reset (17 × 4), Minigame-Toggle, getrennte
   Lautstärke für Systemtöne/Sprache (Musik vorbereitet), Fortschritt löschen,
   „Über Fill & Lizenzen“ mit Versionsnummer und lesbaren Lizenztexten,
-  Barrierefreiheit (Bewegung reduzieren, automatisches Vorlesen).
+  Barrierefreiheit (Bewegung reduzieren, automatisches Vorlesen,
+  Pausen-Erinnerung nach 10/15/20/30 Minuten).
 - [ ] Lektion: 10 Zitronen, Numpad/Tastatur/Choice/Drag, 1-s-Feedback, Münzvergabe.
 - [ ] Fill Flight: Münzabzug, Permadeath, Highscore, gesperrter Zugang bei Toggle.
 - [ ] Browser/Android: Touch, Landscape, TTS-Fallback.

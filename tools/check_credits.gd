@@ -72,6 +72,17 @@ func _run() -> void:
 			overlay = dashboard.get("_credits_overlay")
 			if overlay != null and is_instance_valid(overlay):
 				errors.append("Credits-Overlay schließt nicht.")
+		# Pausen-Banner baut sich auf und schließt wieder.
+		var reminder: Variant = root.get_node_or_null("/root/BreakReminder")
+		if reminder == null:
+			errors.append("BreakReminder-Autoload fehlt.")
+		else:
+			reminder.call("_show_reminder")
+			await process_frame
+			if reminder.get("_banner") == null:
+				errors.append("Pausen-Banner wird nicht angezeigt.")
+			reminder.call("_hide_reminder")
+
 		# Barrierefreiheit: beide Schalter vorhanden und speicherbar.
 		var reduced: Button = dashboard.get("_reduced_button")
 		var autoplay: Button = dashboard.get("_autoplay_button")
@@ -88,6 +99,14 @@ func _run() -> void:
 			if not sm.is_tts_autoplay() or autoplay.text != "An":
 				errors.append("Vorlese-Schalter speichert nicht.")
 			dashboard.call("_on_autoplay_pressed")
+			var break_select: OptionButton = dashboard.get("_break_select")
+			if break_select == null:
+				errors.append("Pausen-Auswahl fehlt im Elternbereich.")
+			else:
+				dashboard.call("_on_break_selected", 2)
+				if sm.get_break_reminder_minutes() != 15:
+					errors.append("Pausen-Erinnerung speichert 15 Minuten nicht.")
+				dashboard.call("_on_break_selected", 0)
 		dashboard.queue_free()
 
 	view.queue_free()

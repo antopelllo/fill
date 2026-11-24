@@ -31,6 +31,7 @@ TTSManager="*res://src/autoload/TTSManager.gd"
 LayoutManager="*res://src/autoload/LayoutManager.gd"
 ReviewManager="*res://src/autoload/ReviewManager.gd"
 RewardManager="*res://src/autoload/RewardManager.gd"
+BreakReminder="*res://src/autoload/BreakReminder.gd"
 
 [display]
 

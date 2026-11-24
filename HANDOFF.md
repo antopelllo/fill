@@ -65,7 +65,8 @@ Die komplette MVP-App ist umgesetzt:
   `tools/check_scenes.gd` (22 Szenen), `tools/run_checks.sh` und
   `.github/workflows/ci.yml`. Alle Läufe grün.
 - P1 Barrierefreiheit: „Bewegung reduzieren“ (GameFx, RewardCoin, PIN-Shake,
-  ComingSoon) und „Aufgaben vorlesen“ (autoplay, Standard aus) im Elternbereich.
+  ComingSoon), „Aufgaben vorlesen“ (autoplay, Standard aus) und
+  Pausen-Erinnerung (10/15/20/30 min, Banner oben, nicht blockierend).
 - Bugfix: Englisch/Code klemmen die Klassenstufe jetzt auf den unterstützten
   Bereich (keine `english_k0.json`-Warnung mehr in der Vorschule).
 - Lizenz-/Credits-Bildschirm: `src/core_ui/CreditsView.tscn/.gd`, erreichbar

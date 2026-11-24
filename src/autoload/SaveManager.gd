@@ -527,6 +527,15 @@ func set_reduced_motion(enabled: bool) -> void:
 	set_section_value("settings", "reduced_motion", enabled, true)
 
 
+func get_break_reminder_minutes() -> int:
+	var settings: Dictionary = get_section("settings")
+	return clampi(int(settings.get("break_reminder_minutes", 0)), 0, 120)
+
+
+func set_break_reminder_minutes(minutes: int) -> void:
+	set_section_value("settings", "break_reminder_minutes", clampi(minutes, 0, 120), true)
+
+
 func is_neural_voice_enabled() -> bool:
 	var settings: Dictionary = get_section("settings")
 	return bool(settings.get("neural_voice_enabled", false))
@@ -656,6 +665,7 @@ func _build_defaults() -> Dictionary:
 			"tts_enabled": true,
 			"tts_autoplay": false,
 			"reduced_motion": false,
+			"break_reminder_minutes": 0,
 			"neural_voice_enabled": false,
 			"neural_voice_initialized": false,
 			"sfx_volume": 1.0,
