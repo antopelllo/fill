@@ -1,33 +1,54 @@
-# F-Droid-Metadata-Vorlage für Fill (org.fill.learning)
-# Diese Datei gehört in das fdroiddata-Repository (metadata/org.fill.learning.yml),
-# nicht in den App-Build. Platzhalter <...> ersetzen.
+# F-Droid-Metadaten für Fill (org.fill.learning)
+#
+# Diese Datei gehört nach metadata/org.fill.learning.yml im fdroiddata-Repo.
+# Platzhalter vor der Einreichung ersetzen:
+#   tools/set_repo_url.sh https://github.com/antopelllo/fill
+#
+# F-Droid baut aus dem Tag v1.0.0. Die Android-APK enthält kein Piper/espeak-ng
+# (System-TTS); der Web-Build mit Piper ist nicht Teil der APK.
+
 Categories:
   - Education
+
 License: MIT
+
 AuthorName: Fill contributors
-WebSite: https://<deine-domain>/fill
-SourceCode: https://<dein-repo>/fill
-IssueTracker: https://<dein-repo>/fill/issues
-Changelog: https://<dein-repo>/fill/blob/main/CHANGELOG.md
+
+WebSite: https://github.com/antopelllo/fill
+SourceCode: https://github.com/antopelllo/fill
+IssueTracker: https://github.com/antopelllo/fill/issues
+Changelog: https://github.com/antopelllo/fill/blob/main/CHANGELOG.md
+
+AutoName: Fill
 
 Summary: Lern-App für Vorschule bis Klasse 4
-Description: |
-  Fill begleitet Kinder von der Vorschule bis zur 4. Klasse mit Aufgaben zu
-  Mathematik, Deutsch, Englisch und ersten Programmierkonzepten. Dazu kommen
-  drei Mini-Games. Die App speichert alles lokal, sammelt keine Daten, zeigt
-  keine Werbung und benötigt keine Internetverbindung.
 
-  Auf Android nutzt Fill die System-Sprachausgabe. Das optionale neuronale
-  Piper-Stimmenpaket ist nicht Teil der Android-APK; es steht nur im
-  Web-/Desktop-Release zur Verfügung.
+Description: |
+  Fill ist eine kindgerechte Lern-App für Vorschule bis Klasse 4. Sie übt
+  Mathematik, Deutsch, Englisch, erste Programmierkonzepte, Sachunterricht und
+  Medienkompetenz – mit klaren Aufgaben, Vorlesefunktion und tierischen
+  Belohnungen.
+
+  Dazu kommen echte Tierstimmen (Hund, Katze, Kuh, Löwe und mehr), drei
+  Minigames sowie ein PIN-geschützter Elternbereich mit Fortschritt und
+  Bildschirmzeit-Erinnerung.
+
+  Die App ist vollständig offline nutzbar, zeigt keine Werbung, sammelt keine
+  Daten und hat keine Internet-Berechtigung. Auf Android wird die
+  System-Sprachausgabe verwendet; das optionale Piper-Stimmenpaket ist nicht
+  Teil der APK.
+
+  Fill ist freie Software unter der MIT-Lizenz. Quellcode:
+  https://github.com/antopelllo/fill
 
 RepoType: git
-Repo: https://<dein-repo>/fill.git
+
+Repo: https://github.com/antopelllo/fill.git
 
 Builds:
-  - versionName: "1.0"
+  - versionName: "1.0.0"
     versionCode: 1
-    commit: <tag-oder-commit>
+    commit: v1.0.0
     subdir: .
     prebuild: ./fdroid/prebuild.sh
     build: ./fdroid/build.sh
@@ -35,7 +56,14 @@ Builds:
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
-CurrentVersion: "1.0"
+CurrentVersion: "1.0.0"
 CurrentVersionCode: 1
 
 AntiFeatures: []
+
+MaintainerNotes: |
+  Godot 4.7.2 wird im prebuild von GitHub geladen, die Export-Templates
+  ebenfalls. Der Build ist ein unsigniertes Release-APK (Preset
+  "Android F-Droid"); F-Droid signiert selbst. Piper/espeak-ng (GPLv3+) ist
+  per Exportfilter aus der Android-APK ausgeschlossen. Tierstimmen: 14x CC0,
+  1x Public Domain, 2x CC BY (Namensnennung in LICENSES/ANIMAL-SOUNDS.md).

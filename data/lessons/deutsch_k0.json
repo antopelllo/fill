@@ -471,6 +471,96 @@
             }
           ],
           "id": "de_k0_s01_t16"
+        },
+        {
+          "type": "audio",
+          "prompt": "Hör zu: Welches Tier macht dieses Geräusch?",
+          "animal": "hund",
+          "choice_language": "de",
+          "answer": "Hund",
+          "choices": [
+            {
+              "value": "Hund",
+              "label": "Hund",
+              "image": "res://assets/ui/animals/hund.png"
+            },
+            {
+              "value": "Katze",
+              "label": "Katze",
+              "image": "res://assets/ui/animals/katze.png"
+            },
+            {
+              "value": "Ente",
+              "label": "Ente",
+              "image": "res://assets/ui/animals/ente.png"
+            },
+            {
+              "value": "Vogel",
+              "label": "Vogel",
+              "image": "res://assets/ui/animals/vogel.png"
+            }
+          ],
+          "id": "de_k0_s01_t17"
+        },
+        {
+          "type": "audio",
+          "prompt": "Hör zu: Welches Tier macht dieses Geräusch?",
+          "animal": "katze",
+          "choice_language": "de",
+          "answer": "Katze",
+          "choices": [
+            {
+              "value": "Katze",
+              "label": "Katze",
+              "image": "res://assets/ui/animals/katze.png"
+            },
+            {
+              "value": "Hund",
+              "label": "Hund",
+              "image": "res://assets/ui/animals/hund.png"
+            },
+            {
+              "value": "Schwein",
+              "label": "Schwein",
+              "image": "res://assets/ui/animals/schwein.png"
+            },
+            {
+              "value": "Eule",
+              "label": "Eule",
+              "image": "res://assets/ui/animals/eule.png"
+            }
+          ],
+          "id": "de_k0_s01_t18"
+        },
+        {
+          "type": "audio",
+          "prompt": "Hör zu: Welches Tier macht dieses Geräusch?",
+          "animal": "ente",
+          "choice_language": "de",
+          "answer": "Ente",
+          "choices": [
+            {
+              "value": "Ente",
+              "label": "Ente",
+              "image": "res://assets/ui/animals/ente.png"
+            },
+            {
+              "value": "Frosch",
+              "label": "Frosch",
+              "image": "res://assets/ui/animals/frosch.png"
+            },
+            {
+              "value": "Hund",
+              "label": "Hund",
+              "image": "res://assets/ui/animals/hund.png"
+            },
+            {
+              "value": "Schaf",
+              "label": "Schaf",
+              "image": "res://assets/ui/animals/schaf.png"
+            }
+          ],
+          "id": "de_k0_s01_t19"
         }
       ]
     },

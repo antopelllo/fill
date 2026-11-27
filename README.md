@@ -65,6 +65,11 @@ res://
 ├── LICENSE_AUDIT.md       Lizenz-, Marken- und TTS-Audit
 ├── ASSET_PROVENANCE.md    Herkunftsnachweis für Grafiken, Texte und Töne
 ├── RELEASE.md             P0-Abhakliste für Veröffentlichung (Keystore, Gerät, Marke)
+├── CHANGELOG.md           Versionshistorie
+├── PRIVACY.md             Datenschutzerklärung (Play/F-Droid/Web)
+├── docs/                  Release-Guide, Store-Texte, F-Droid/Play/itch-Anleitung
+├── store/                 Icon 512×512 und Feature-Grafik 1024×500
+├── dist/                  lokale Release-Artefakte (nicht im Git)
 ├── CONTENT_UPDATES.md     Content-Pakete: Format, Workflow, Verteilung, Rollback
 ├── creator/               Fill Content Creator (eigenständiges HTML-Tool)
 ├── export_presets.cfg     Web-, Android-APK- und Android-AAB-Presets
@@ -72,11 +77,15 @@ res://
 ├── tools/build_android_release.sh  Signiertes AAB (Play Store)
 ├── tools/create_release_keystore.sh Release-Keystore anlegen
 ├── tools/install_android_template.sh Android-Gradle-Vorlage installieren
+├── tools/package_releases.sh  APK, AAB und itch-ZIP bauen/paketieren
+├── tools/set_repo_url.sh  GitHub-/Codeberg-URL in Metadaten einsetzen
 ├── tools/fetch_piper.sh   Piper-Paket/Stimmen laden (nicht im Repo)
 ├── tools/check_brands.py  Marken-Check für Inhalte und UI-Texte
+├── tools/check_animal_sounds.py Manifest, Lizenzen und Tierstimmen-Aufgaben
 ├── tools/check_credits.gd Rauchtest für den Lizenz-/Credits-Bildschirm
 ├── tools/check_save.gd    PIN/Save-Tests (isoliertes Test-Verzeichnis)
 ├── tools/check_scenes.gd  Szenen-Rauchtest (25 Szenen)
+├── tools/check_lesson_ui.gd Kopfzeile + Memory-Barrierefreiheit
 ├── tools/check_content_packs.gd Paket-Import/-Override/-Loader-Test
 ├── tools/build_content_pack.py  Content-Paket bauen und prüfen
 ├── tools/generate_creator_images.py Bildliste für den Creator erzeugen
@@ -92,7 +101,7 @@ res://
 ├── data/content_packs/    Beispiel-Spec für Content-Pakete
 └── src/
     ├── autoload/          SaveManager, CoinManager, TaskLibrary, ContentPacks,
-    │                      SubjectRegistry, AnalyticsManager, SFXManager, TTSManager
+    │                      SubjectRegistry, AnalyticsManager, SFXManager, AnimalSounds, TTSManager
     ├── core_ui/           Hauptmenü, GradeSelector, LessonShell, Numpad,
     │                      Voll-Tastatur, ProgressTracker, Drag & Drop,
     │                      CreditsView (Über Fill & Lizenzen)
@@ -113,7 +122,8 @@ res://
 | `CoinManager` | Münzstand, Aufladen/Ausgeben, Transaktions-Signale |
 | `SubjectRegistry` | Registrierung aller Fächer, Aktiv-Status, Szenen-Pfade |
 | `AnalyticsManager` | Erfolgsquote, abgeschlossene Abschnitte, Lernzeit |
-| `SFXManager` | Prozedurale Sounds + optionales Custom-Audio |
+| `SFXManager` | Prozedurale Sounds + Tierstimmen (`play_animal`) + optionales Custom-Audio |
+| `AnimalSounds` | Tierstimmen aus `data/animal_sounds.json`: Liste, Labels, Bildpfade, Wiedergabe |
 | `TTSManager` | Vorlesen: System-/Browser-TTS; optional Piper (de/en) per Settings-Toggle |
 | `BreakReminder` | Nicht-blockierender Pausenhinweis nach der im Elternbereich gewählten Zeit |
 | `ContentPacks` | Offline-Content-Pakete: Import, Validierung, Overrides, Entfernen |
@@ -236,9 +246,9 @@ Checkliste:
 
 - [ ] Projekt startet ohne Fehler in der Debug-Konsole.
 - [ ] Alle Autoloads sind grün (keine „Failed to instantiate“-Meldungen).
-- [ ] Hauptmenü zeigt 6 Fächer (3×2); inaktive Fächer öffnen ComingSoon.
+- [ ] Hauptmenü zeigt 6 Fächer (breit: 6×1, schmal: 3×2); inaktive Fächer öffnen ComingSoon.
 - [ ] Elternbereich: PIN, PIN-Reset (17 × 4), Minigame-Toggle, getrennte
-  Lautstärke für Systemtöne/Sprache (Musik vorbereitet), Fortschritt löschen,
+  Lautstärke für Systemtöne/Sprache, Fortschritt löschen,
   „Über Fill & Lizenzen“ mit Versionsnummer und lesbaren Lizenztexten,
   Barrierefreiheit (Bewegung reduzieren, automatisches Vorlesen,
   Pausen-Erinnerung nach 10/15/20/30 Minuten).
@@ -260,9 +270,21 @@ Checkliste:
 > - `build/web/` – HTML5-Build (`index.html`, `.wasm`, `.pck`, `.js`)
 > - `build/android/fill-debug.apk` – signierte Debug-APK (arm64-v8a, Package
 >   `org.fill.learning`, Landscape)
+> - `build/android/fill-release.apk` – signierte Release-APK
+> - `build/android/fill-release.aab` – signiertes Play-AAB
 >
-> Ein Release-AAB wird bewusst erst mit **deinem** Release-Keystore erzeugt
-> (siehe 6.2), damit kein fremder Signaturschlüssel im Projekt landet.
+> Der Release-Keystore liegt **außerhalb** des Repos (Standard:
+> `~/.config/fill/fill-release.keystore`). Keystore und Passwort sichern; ohne
+> sie sind keine Play-Updates möglich. Kompletter Ablauf:
+> [`docs/RELEASE_GUIDE.md`](docs/RELEASE_GUIDE.md). Alle Upload-Dateien auf
+> einmal erzeugen:
+>
+> ```bash
+> FILL_KEYSTORE="$HOME/.config/fill/fill-release.keystore" \
+> FILL_KEYSTORE_PASSWORD="$(cat "$HOME/.config/fill/keystore-password.txt")" \
+> GODOT_BIN=/pfad/zu/godot tools/package_releases.sh
+> # → dist/fill-1.0.0/ (GitHub-APK, Play-AAB, F-Droid-APK, itch-ZIP, SHA256)
+> ```
 >
 > Der Web-Build enthält das Piper-Paket **standardmäßig**: Piper-WASM, ONNX
 > Runtime und beide Stimmen (ca. **305 MB**). Das Paket enthält **espeak-ng
@@ -385,11 +407,16 @@ F-Droid nimmt nur vollständig freie Software auf. Voraussetzungen:
 2. Öffentliches Git-Repository mit Quellcode und reproduzierbarem Build.
 3. Keine proprietären Abhängigkeiten, keine Google Play Services, keine Werbe-SDKs.
 4. Build-Anleitung muss ohne proprietäre Tools funktionieren; Godot ist FOSS.
-5. F-Droid-Metadata (`fdroid/metadata/org.fill.learning.yml`) mit
-   `Builds`, `AutoUpdateMode`, `UpdateCheckMode` und Anti-Features (`NoAntiFeatures`)
-   ergänzen.
-6. Einreichung über das F-Droid-Forum / den RFP-Prozess (Request For Packaging)
-   oder per Merge Request im `fdroiddata`-Repository.
+5. F-Droid-Metadata (`fdroid/org.fill.learning.yml`) mit
+   `Builds`, `AutoUpdateMode`, `UpdateCheckMode` und Anti-Features ergänzen;
+   Platzhalter mit `tools/set_repo_url.sh https://github.com/antopelllo/fill`
+   ersetzen.
+6. Einreichung über das F-Droid-Forum
+   (<https://forum.f-droid.org/c/requests-for-packaging/11>) oder per Merge
+   Request im `fdroiddata`-Repository
+   (<https://gitlab.com/fdroid/fdroiddata>). Komplette Anleitung und
+   Copy-and-paste-Text: [`docs/RELEASE_GUIDE.md`](docs/RELEASE_GUIDE.md#6-f-droid-einreichen)
+   und [`docs/FDROID_SUBMISSION.md`](docs/FDROID_SUBMISSION.md).
 
 Hinweise: Die App sammelt keine Daten und benötigt kein Internet. Die
 Android-APK enthält **kein** Piper-Paket und nutzt die System-TTS; die
@@ -406,15 +433,19 @@ abhängige Binärblobs (z. B. Audio) nur mit freier Lizenz aufnehmen.
    App-Typ „App“, kostenlos.
 3. **Store-Eintrag:** Kurz-/Langbeschreibung, Screenshots (Landscape),
    Feature-Grafik, App-Icon (512×512 PNG), Datenschutzerklärung-URL.
+   Fertige Texte und Grafiken: [`docs/STORE_LISTING.md`](docs/STORE_LISTING.md),
+   `store/icon-512.png`, `store/feature-graphic-1024x500.png`.
 4. **App-Inhalte:**
    - Zielgruppe: Kinder (Altersfreigabe ausfüllen, Families-Policy beachten)
    - Keine Werbung, keine In-App-Käufe
    - Datensicherheit: „Es werden keine Daten erhoben/übertragen“
    - Inhaltsbewertung: Fragebogen ausfüllen
-5. **Signierung:** Release-Keystore wie oben erstellen; AAB mit dem Preset
-   **Android AAB** bauen. Play Console → **App-Bundle** hochladen.
+5. **Signierung:** AAB aus `dist/fill-1.0.0/fill-1.0.0-play.aab` (oder
+   `tools/package_releases.sh`) in der Play Console unter **App-Bundle**
+   hochladen. Der Keystore liegt außerhalb des Repos; Backup nicht vergessen.
 6. **Test:** Interner Testtrack → Tester einladen → Feedback abwarten.
-7. **Produktion:** Version Code erhöhen, Build hochladen, Rollout starten.
+7. **Produktion:** Version Code erhöhen (`tools/bump_app_version.sh`), Build
+   hochladen, Rollout starten.
 
 Wichtig für Kinder-Apps: keine personalisierte Werbung, keine externen Links ohne
 Elternschutz, keine Datenerhebung. Der Elternbereich ist PIN-geschützt; externe
@@ -424,9 +455,13 @@ Links (Datenschutz, Store) gehören ausschließlich dorthin.
 
 Fill speichert ausschließlich lokal auf dem Gerät: Münzen, Fortschritt,
 Lernstatistiken, Einstellungen und die Eltern-PIN. Es gibt keine Konten, keine
-Netzwerkübertragung, kein Tracking und keine Werbung. Vorlesen erfolgt über die
-System-TTS des Geräts bzw. die Browser-Sprachausgabe; dabei wird der Text lokal
-verarbeitet. Ein Fortschritts-Reset ist im Elternbereich möglich.
+Netzwerkübertragung, kein Tracking und keine Werbung. Die PIN ist eine
+Kindersperre und kein verschlüsselter Schutz der lokalen Datei; sie hält
+neugierige Kinder fern, nicht jemanden mit vollem Dateizugriff. Vorlesen erfolgt über die
+System-TTS des Geräts bzw. die Browser-Sprachausgabe. Die App selbst überträgt
+keine Daten; ob die jeweilige System-/Browser-Stimme lokal oder online arbeitet,
+hängt vom installierten Sprachpaket bzw. Browser ab. Das optionale Piper-Paket
+synthetisiert vollständig lokal. Ein Fortschritts-Reset ist im Elternbereich möglich.
 
 ---
 

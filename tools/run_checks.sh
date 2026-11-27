@@ -20,31 +20,36 @@ if ! command -v "$GODOT_BIN" >/dev/null 2>&1 && [ ! -x "$GODOT_BIN" ]; then
   exit 69
 fi
 
-echo "[1/7] Inhalte"
+echo "[1/8] Inhalte"
 python3 tools/validate_lessons.py
+python3 tools/check_animal_sounds.py
 
-echo "[2/7] Marken"
+echo "[2/8] Marken"
 python3 tools/check_brands.py
 
-echo "[3/7] Import/Parse"
+echo "[3/8] Import/Parse"
 python3 tools/generate_creator_images.py --check
 timeout 180 "$GODOT_BIN" --headless --path . --editor --quit >/dev/null
 
-echo "[4/7] SaveManager"
+echo "[4/8] SaveManager"
 FILL_SAVE_DIR="$CHECK_TMP/save" timeout 180 "$GODOT_BIN" --headless --path . \
   --script res://tools/check_save.gd
 
-echo "[5/7] Zusatzinhalte"
+echo "[5/8] Zusatzinhalte"
 FILL_PACK_DIR="$CHECK_TMP/packs" FILL_SAVE_DIR="$CHECK_TMP/packs-save" timeout 180 "$GODOT_BIN" --headless --path . \
   --script res://tools/check_content_packs.gd
 
-echo "[6/7] Szenen"
+echo "[6/8] Szenen"
 FILL_SAVE_DIR="$CHECK_TMP/scenes" timeout 180 "$GODOT_BIN" --headless --path . \
   --script res://tools/check_scenes.gd
 
-echo "[7/7] Credits + Mathe"
+echo "[7/8] Credits + Mathe"
 FILL_SAVE_DIR="$CHECK_TMP/credits" timeout 180 "$GODOT_BIN" --headless --path . \
   --script res://tools/check_credits.gd
 timeout 300 "$GODOT_BIN" --headless --path . --script res://tools/check_math.gd
+
+echo "[8/8] Lesson-UI"
+FILL_SAVE_DIR="$CHECK_TMP/ui" timeout 120 "$GODOT_BIN" --headless --path . \
+  --script res://tools/check_lesson_ui.gd
 
 echo "Alle Prüfungen bestanden."

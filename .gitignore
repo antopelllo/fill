@@ -6,11 +6,13 @@
 # Builds
 build/
 builds/
+dist/
 export/
 *.apk
 *.aab
 *.pck
 *.zip
+*.idsig
 
 # Android
 # android/ wird von tools/install_android_template.sh erzeugt (Gradle-Vorlage).

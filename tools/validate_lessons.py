@@ -476,8 +476,17 @@ def validate_choices(task: dict[str, Any], location: str, task_type: str) -> boo
         audio_path = task.get("audio_path", task.get("audio"))
         if audio_path is not None:
             resolve_res_path(audio_path, location, "audio path")
-        if (not isinstance(task.get("spoken"), str) or not str(task.get("spoken")).strip()) and audio_path is None:
-            fail(location, "audio task needs spoken or an audio file")
+        animal = task.get("animal")
+        has_animal = False
+        if animal is not None:
+            if not isinstance(animal, str) or not re.fullmatch(r"[a-z0-9_]+", animal):
+                fail(location, f"invalid animal id {animal!r}")
+            elif not (ROOT / "assets" / "audio" / "animals" / f"{animal}.ogg").exists():
+                fail(location, f"unknown animal sound '{animal}'")
+            else:
+                has_animal = True
+        if (not isinstance(task.get("spoken"), str) or not str(task.get("spoken")).strip()) and audio_path is None and not has_animal:
+            fail(location, "audio task needs spoken, an audio file or an animal sound")
     if task_type == "visual_choice":
         left = as_int(task.get("left"))
         right = as_int(task.get("right"))

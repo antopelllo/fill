@@ -379,6 +379,126 @@
             }
           ],
           "id": "en_k1_s01_t12"
+        },
+        {
+          "type": "audio",
+          "prompt": "Hör zu: Welches Tier macht dieses Geräusch?",
+          "animal": "katze",
+          "choice_language": "en",
+          "answer": "cat",
+          "choices": [
+            {
+              "value": "cat",
+              "label": "cat",
+              "image": "res://assets/ui/animals/katze.png"
+            },
+            {
+              "value": "dog",
+              "label": "dog",
+              "image": "res://assets/ui/animals/hund.png"
+            },
+            {
+              "value": "duck",
+              "label": "duck",
+              "image": "res://assets/ui/animals/ente.png"
+            },
+            {
+              "value": "frog",
+              "label": "frog",
+              "image": "res://assets/ui/animals/frosch.png"
+            }
+          ],
+          "id": "en_k1_s01_t13"
+        },
+        {
+          "type": "audio",
+          "prompt": "Hör zu: Welches Tier macht dieses Geräusch?",
+          "animal": "hund",
+          "choice_language": "en",
+          "answer": "dog",
+          "choices": [
+            {
+              "value": "dog",
+              "label": "dog",
+              "image": "res://assets/ui/animals/hund.png"
+            },
+            {
+              "value": "cat",
+              "label": "cat",
+              "image": "res://assets/ui/animals/katze.png"
+            },
+            {
+              "value": "bird",
+              "label": "bird",
+              "image": "res://assets/ui/animals/vogel.png"
+            },
+            {
+              "value": "pig",
+              "label": "pig",
+              "image": "res://assets/ui/animals/schwein.png"
+            }
+          ],
+          "id": "en_k1_s01_t14"
+        },
+        {
+          "type": "audio",
+          "prompt": "Hör zu: Welches Tier macht dieses Geräusch?",
+          "animal": "ente",
+          "choice_language": "en",
+          "answer": "duck",
+          "choices": [
+            {
+              "value": "duck",
+              "label": "duck",
+              "image": "res://assets/ui/animals/ente.png"
+            },
+            {
+              "value": "frog",
+              "label": "frog",
+              "image": "res://assets/ui/animals/frosch.png"
+            },
+            {
+              "value": "cat",
+              "label": "cat",
+              "image": "res://assets/ui/animals/katze.png"
+            },
+            {
+              "value": "horse",
+              "label": "horse",
+              "image": "res://assets/ui/animals/pferd.png"
+            }
+          ],
+          "id": "en_k1_s01_t15"
+        },
+        {
+          "type": "audio",
+          "prompt": "Hör zu: Welches Tier macht dieses Geräusch?",
+          "animal": "frosch",
+          "choice_language": "en",
+          "answer": "frog",
+          "choices": [
+            {
+              "value": "frog",
+              "label": "frog",
+              "image": "res://assets/ui/animals/frosch.png"
+            },
+            {
+              "value": "duck",
+              "label": "duck",
+              "image": "res://assets/ui/animals/ente.png"
+            },
+            {
+              "value": "owl",
+              "label": "owl",
+              "image": "res://assets/ui/animals/eule.png"
+            },
+            {
+              "value": "dog",
+              "label": "dog",
+              "image": "res://assets/ui/animals/hund.png"
+            }
+          ],
+          "id": "en_k1_s01_t16"
         }
       ]
     },
@@ -3424,6 +3544,163 @@
             }
           ],
           "answer": "garden"
+        }
+      ]
+    },
+    {
+      "id": "en_k1_s11",
+      "title": "Days of the week",
+      "type": "mixed",
+      "tasks": [
+        {
+          "type": "choice",
+          "prompt": "Welcher Tag kommt nach Monday?",
+          "spoken": "Which day comes after Monday?",
+          "prompt_language": "de",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "Tuesday",
+          "choices": [
+            "Tuesday",
+            "Wednesday",
+            "Thursday"
+          ],
+          "id": "en_k1_s11_t01"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welcher Tag kommt nach Tuesday?",
+          "spoken": "Which day comes after Tuesday?",
+          "prompt_language": "de",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "Wednesday",
+          "choices": [
+            "Monday",
+            "Wednesday",
+            "Thursday"
+          ],
+          "id": "en_k1_s11_t02"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welcher Tag kommt nach Wednesday?",
+          "spoken": "Which day comes after Wednesday?",
+          "prompt_language": "de",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "Thursday",
+          "choices": [
+            "Monday",
+            "Tuesday",
+            "Thursday"
+          ],
+          "id": "en_k1_s11_t03"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welcher Tag kommt nach Thursday?",
+          "spoken": "Which day comes after Thursday?",
+          "prompt_language": "de",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "Friday",
+          "choices": [
+            "Friday",
+            "Monday",
+            "Tuesday"
+          ],
+          "id": "en_k1_s11_t04"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welcher Tag kommt nach Friday?",
+          "spoken": "Which day comes after Friday?",
+          "prompt_language": "de",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "Saturday",
+          "choices": [
+            "Monday",
+            "Saturday",
+            "Tuesday"
+          ],
+          "id": "en_k1_s11_t05"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welcher Tag kommt nach Saturday?",
+          "spoken": "Which day comes after Saturday?",
+          "prompt_language": "de",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "Sunday",
+          "choices": [
+            "Monday",
+            "Tuesday",
+            "Sunday"
+          ],
+          "id": "en_k1_s11_t06"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welcher Tag kommt nach Sunday?",
+          "spoken": "Which day comes after Sunday?",
+          "prompt_language": "de",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "Monday",
+          "choices": [
+            "Monday",
+            "Tuesday",
+            "Wednesday"
+          ],
+          "id": "en_k1_s11_t07"
+        },
+        {
+          "type": "order",
+          "prompt": "Ordne die Wochentage.",
+          "spoken": "Put the days in order.",
+          "prompt_language": "de",
+          "tiles": [
+            "Monday",
+            "Tuesday",
+            "Wednesday"
+          ],
+          "joiner": " ",
+          "answer": "Monday Tuesday Wednesday",
+          "id": "en_k1_s11_t08",
+          "spoken_language": "en"
+        },
+        {
+          "type": "order",
+          "prompt": "Ordne die Wochentage.",
+          "spoken": "Put the days in order.",
+          "prompt_language": "de",
+          "tiles": [
+            "Thursday",
+            "Friday",
+            "Saturday"
+          ],
+          "joiner": " ",
+          "answer": "Thursday Friday Saturday",
+          "id": "en_k1_s11_t09",
+          "spoken_language": "en"
+        },
+        {
+          "type": "order",
+          "prompt": "Ordne die Wochentage.",
+          "spoken": "Put the days in order.",
+          "prompt_language": "de",
+          "tiles": [
+            "Friday",
+            "Saturday",
+            "Sunday"
+          ],
+          "joiner": " ",
+          "answer": "Friday Saturday Sunday",
+          "id": "en_k1_s11_t10",
+          "spoken_language": "en"
         }
       ]
     }

@@ -8,16 +8,16 @@ Diese Datei ist der Einstieg für eine neue Sitzung. Für Details nur zusätzlic
 Die komplette MVP-App ist umgesetzt:
 
 - Godot 4.7.2, GDScript, Landscape 1280×720, GL Compatibility
-- Hauptmenü 3×2 (6 Fächer), ComingSoon, GradeSelector, PIN-/Elternbereich
+- Hauptmenü 6 Fächer (breit 6×1, schmal 3×2), ComingSoon, GradeSelector, PIN-/Elternbereich
 - Lesson Runner: 10 Zitronen, Numpad, Voll-Tastatur, Choice, Bild-Choice,
   Drag-and-Drop (Text/Bild), Audio-Modus, 1-s-Feedback, 50 %-Regel, Münzbelohnung
 - Deutsch-Inhalte: **696 Aufgaben in 57 Abschnitten** (`data/lessons/deutsch_k0–k4.json`)
-- Englisch-Inhalte: **468 Aufgaben in 39 Abschnitten** (Audio/Bild in K1–K2,
-  Lesen/Schreiben ab K3, neuer Phonics/TPR/Story-Prototyp);
+- Englisch-Inhalte: **478 Aufgaben in 40 Abschnitten** (Audio/Bild in K1–K2,
+  Lesen/Schreiben ab K3, neuer Phonics/TPR/Story-Prototyp, Wochentage in K1);
   Code: **288 Aufgaben in 24 Abschnitten**
 - Sachunterricht: **280 Aufgaben in 28 Abschnitten** (`sachunterricht_k0–k4`)
 - Medienkompetenz: **260 Aufgaben in 26 Abschnitten** (`medien_k0–k4`)
-- Gesamt: **1.992 JSON-Aufgaben in 174 Abschnitten**
+- Gesamt: **2.002 JSON-Aufgaben in 175 Abschnitten**
 - Bildbibliothek: **142 Bilder** (127 Basis + 15 neue Medien-/Forschungs-Icons; 20 Tiere in
   `assets/ui/animals/`, weitere in `assets/ui/pictures/<kategorie>/`) für
   Bild-Auswahl und Bild-Drag; Diktate besitzen `context`, den der Vorlese-Button
@@ -43,7 +43,7 @@ Die komplette MVP-App ist umgesetzt:
   Cori); GPLv3-Quellenangebot `SOURCE-OFFER.md`, Lizenzen in `LICENSES/`.
   Im Desktop-Chromium getestet: Start, Profil, Elternbereich, Credits-Screen,
   Piper-Synthese DE/EN (63.532/83.500 Bytes).
-  Permissiv: `FILL_NO_PIPER=1 tools/build_web.sh` → ca. 42 MB (nur Browser-TTS).
+  Permissiv: `FILL_NO_PIPER=1 tools/build_web.sh` → ca. 43 MB (nur Browser-TTS).
 - Android Debug: `build/android/fill-debug.apk` – **30 MB** (ohne TTS-Paket,
   mit `LICENSES/`, Credits-Screen), Debug-signiert, arm64, System-TTS,
   Package `org.fill.learning`, targetSdk 36, keine Internet-Berechtigung.
@@ -60,6 +60,21 @@ Die komplette MVP-App ist umgesetzt:
 
 ## Letzte Änderungen
 
+- CI stabilisiert: `creator/images.js` enthält kein Tagesdatum mehr; der
+  Generator ist deterministisch, `tools/run_checks.sh` bleibt grün.
+- Lesson-Header ist jetzt über ▲/▼ ausblendbar (Safe-Area-aware); die
+  Memory-Karten haben für reine Bildkarten Tooltip/`accessibility_name`.
+- Musik-Regler aus dem Elternbereich entfernt (keine Musik vorhanden);
+  `settings.music_volume` bleibt im Save-Schema.
+- Deutsch: K1-Diktate und K2-Rechtschreibsektionen prüfen jetzt
+  Groß-/Kleinschreibung (`case_sensitive`), inkl. Hinweis im Prompt.
+- Englisch K1: neue Section „Days of the week“ inkl. Sunday (10 Aufgaben).
+- Hauptmenü aufgeräumt: sechs Fächer in einer Reihe (breite Screens),
+  Untertitel nur noch im Tooltip, reduzierte Sidebar (kein Quest/„Alle
+  Sticker“), kompakter Wiederholen-Button, zweizeiliger Tagesring-Text und
+  klickbare Sprechblase statt separatem Vorlesen-Button.
+- Content-Paket-Import weist auf vertrauenswürdige Quellen hin; README
+  präzisiert Browser-/System-TTS und die PIN als Kindersperre.
 - Paket-Editor im Elternbereich: importierte Content-Pakete unter
   Zusatzinhalte → Bearbeiten öffnen, Aufgaben ändern/ergänzen/löschen,
   lokal speichern (`PackEditorView`, `ContentPacks.get_pack`).
@@ -277,7 +292,7 @@ Die komplette MVP-App ist umgesetzt:
 - P0–P8 neue Fächer: **FillSach** (28 Abschnitte/280 Aufgaben) und
   **FillMedien** (26/260) inkl. SubjectRegistry, Runner, JSONs, Icons,
   Validator, Review/Sticker, Elternanalyse. MainMenu 3×2; 15 neue
-  Medien-/Forschungs-Icons. Gesamt 1.992 JSON-Aufgaben, Validator 0/0,
+  Medien-/Forschungs-Icons. Gesamt 2.002 JSON-Aufgaben, Validator 0/0,
   check_math 31.500. Lernkarten-Quiz (`learn_quiz`) mit seitlichem
   „Wissen“-Button: Quizfrage direkt im Zentrum, Merksätze im Popup als
   separate Vorlese-Buttons; Haupt-Vorlesen liest nur die aktuelle Frage.
@@ -289,13 +304,24 @@ Die komplette MVP-App ist umgesetzt:
 - Adaptive Mathe: `MathGenerator.difficulty` (0,8–1,15) aus der Erfolgsquote
   skaliert Zahlenräume, Faktoren, Preise, Streifen-Teile und Zahlenstrahl sanft;
   Review/Spacing, Sticker/Quests und Wochenreport sind umgesetzt.
+- Tierstimmen (26.11.2026): 17 Aufnahmen in `assets/audio/animals/` (14× CC0,
+  1× Public Domain, 2× CC BY), Manifest `data/animal_sounds.json`, API
+  `SFXManager.play_animal("<id>")` / `has_animal(id)`, Import über Godot
+  geprüft (17/17 laden). Credits unter **Über Fill & Lizenzen → Tierstimmen**,
+  Herkunft in `LICENSES/ANIMAL-SOUNDS.md`. Fisch, Schnecke und Maus haben
+  bewusst keinen Ton (keine hörbare Lautäußerung bzw. Ultraschall).
+  In Aufgaben: `type: "audio"` + `animal: "<id>"` (`AnimalSounds`-Autoload,
+  Button „Tierstimme anhören“), enthalten in `de_k0_s01`, `en_k1_s01`,
+  `su_k0_s03`, `su_k1_s02`; auswählbar im Aufgaben-Generator (Elternbereich),
+  im Paket-Editor und im Web-Creator („Tierstimme“, 4 Bilder per Klick).
 - Audio-Einstellungen: Elternbereich hat jetzt getrennte Lautstärkeregler für
   Systemtöne (`settings.sfx_volume`) und Sprache (`settings.tts_volume`), inkl.
   Prozentanzeige sowie SFX-/Sprach-Probe beim Loslassen. TTS-Lautstärke wirkt auf
   Piper/Web-Wrapper, Browser-Speech und den System-TTS-Parameter (`spd-say -i`,
-  Android-Volume); `music_volume` ist gespeichert und der dritte Regler sichtbar,
-  aber deaktiviert („Bald verfügbar“). Die dekorative SideMascot-Leiste im
-  Elternbereich entfiel zugunsten der Tonkarte; Fill bleibt im Header.
+  Android-Volume); `music_volume` bleibt im Save-Schema, der unfertige
+  Musik-Regler wurde zugunsten einer klaren Tonkarte entfernt. Die dekorative
+  SideMascot-Leiste im Elternbereich entfiel zugunsten der Tonkarte; Fill bleibt
+  im Header.
 - Inhalts-/UI-Audit: K0-Bildaufgaben nutzen jetzt den Akkusativ
   („Drücke auf den Elefanten/Löwen/Hasen/Affen“, „Ziehe den …“), K2-Mehrzahl
   „eine Maus/Hand/Blume“, eindeutige K4-Fall-/Kommaaufgaben, großgeschriebene
@@ -414,21 +440,31 @@ ANDROID_HOME=/home/anto/Android/Sdk JAVA_HOME=/home/anto/android-studio/jbr \
 2. **AAB:** Preset und Gradle-Vorlage sind fertig. Release-Keystore anlegen
    (`tools/create_release_keystore.sh`), Passwort sichern, dann
    `tools/build_android_release.sh`. Details in `RELEASE.md`.
-3. **Web-Größe:** Mit Piper 305 MB, ohne Piper (`FILL_NO_PIPER=1`) 42 MB. Für
+3. **Web-Größe:** Mit Piper 305 MB, ohne Piper (`FILL_NO_PIPER=1`) 43 MB. Für
    kleinere Pakete `de_DE-thorsten-medium/low` wählen; Pfade:
    `TTSManager.PIPER_VOICE_FILES`, `assets/tts/web/fill_tts.js`,
    `tools/build_web.sh`. Android bleibt bei System-TTS (kein Piper-Binary).
 4. **PIN-Erststart:** Aktuell beim ersten Öffnen des Elternbereichs, nicht beim
    App-Start. Das ist bewusst so umgesetzt.
-5. **Lesson-Header:** Kompakt/dezent, aber nicht ausblendbar. PRD erlaubt
-   „ausblendbar/dezent“.
+5. **Lesson-Header:** ~~Kompakt/dezent, aber nicht ausblendbar.~~ Erledigt:
+   ▲ blendet die Kopfzeile aus, ▼ zeigt sie wieder; Safe-Area wird beachtet.
 6. **Weitere Inhalte:** `CONTENT_PLAN.md` ist auf dem erreichten Stand;
    `CONTENT_TASKS.txt` hat alle Pflicht-WPs erledigt. Optional und bewusst offen:
    WP25 (predict/Vorschule) und WP27 (Lernpfad-Ansicht/Sticker/Eltern-Details).
 7. **Automatisierte Tests:** `tools/run_checks.sh` bündelt Validator (0/0),
    Marken-Check, Import, `check_save.gd`, `check_scenes.gd` (25 Szenen),
-   `check_credits.gd` und `check_math.gd` (31.500 Aufgaben). CI:
+   `check_lesson_ui.gd`, `check_credits.gd` und `check_math.gd`
+   (31.500 Aufgaben). CI:
    `.github/workflows/ci.yml`. Visuelle Abnahme bleibt ad hoc.
+8. **Remote/Release-Tags:** In diesem Checkout ist kein Git-Remote und kein
+   Tag gesetzt; die Workflows laufen erst nach Push und `content-*`-Tags.
+9. **Asset-Quellen:** 23 PNGs (u. a. App-/Ziel-/Glühbirnen-Icon,
+   Minigame-Karten, Medien/Forschen) haben noch keine `.aseprite`-Quelle;
+   siehe `ASSET_PROVENANCE.md` §3.
+10. **Technische Schuld:** `TaskGenerator.gd` (3.769 Zeilen),
+    `LessonShell.gd` (3.322) und `MathGenerator.gd` (1.901) in kleinere
+    Services/Controls aufteilen; 409 `Color(...)`-Stellen in
+    `FillTheme`-Tokens überführen; TaskGenerator/PackEditor funktional testen.
 
 ## Token-Regel für die nächste Sitzung
 

@@ -12,7 +12,7 @@ Sprachausgabe. Dies ist eine technische Prüfung, keine Rechtsberatung.
 | Standard-Builds (Web/Android) | keine GPL-Binaries, keine Fremdbilder |
 | Schriften | Noto, SIL OFL 1.1, Lizenz + Copyright in `LICENSES/` und APK/Web |
 | Bilder | eigene Pixelart, `.aseprite`-Quellen vorhanden |
-| Audio | keine Samples; SFX prozedural (`SFXManager.gd`) |
+| Audio | Tierstimmen: 17 freie Aufnahmen (14× CC0, 1× PD, 2× CC BY); übrige SFX prozedural (`SFXManager.gd`) |
 | Mini-Game-Name | „Flappy Fill“ → **„Fill Flight“** (Code, UI, Pfade, Save-Key) |
 | Marken-Check | `tools/check_brands.py`: 0 Treffer |
 | TTS | Web: Piper fest eingebaut (GPLv3 mit Quellenangebot); Android: System-TTS ohne GPL; Linux: Piper optional |
@@ -55,7 +55,9 @@ Prüfungen an den Artefakten:
 - `assets/ui/`, `assets/mascot/`, `assets/ui/animals/`: 96/128/192/512-px-
   Pixelart mit `.aseprite`-Quellen. Einzige Ausnahme: `icon_app_192.png` ist
   die 192-px-Exportversion von `icon_app.aseprite`.
-- `assets/audio/`: leer. Alle Sounds werden prozedural erzeugt.
+- `assets/audio/`: Tierstimmen mit freien Lizenzen (`assets/audio/animals/`,
+  17 Dateien; Quellen und Urheber in `LICENSES/ANIMAL-SOUNDS.md`). Alle
+  übrigen Sounds werden prozedural erzeugt. Keine NC-/ND-/SA-Aufnahmen.
 - `beispiel bilder/` (Gemini-Mockups) und `bug screenshots/`: keine App-Assets;
   per `.gitignore` und Exportfilter ausgeschlossen.
 - Lehrtexte/Aufgaben: eigene Formulierungen. Marken-Scan siehe unten.

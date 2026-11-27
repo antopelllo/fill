@@ -93,6 +93,7 @@ res://
     │   ├── SubjectRegistry.gd          ✅ Fächer-Registrierung & Default-Fächer
     │   ├── AnalyticsManager.gd         ✅ Erfolgsquote, Abschnitte, Lernzeit
     │   ├── SFXManager.gd               ✅ prozedurale Sounds + Custom-Audio
+    │   ├── AnimalSounds.gd             ✅ Tierstimmen-Liste, Labels, Wiedergabe
     │   ├── TTSManager.gd               ✅ Piper (Linux) / Piper-WASM (Web) / System-TTS
     │   ├── LayoutManager.gd            ✅ Fenster-Fit, adaptive Ränder, Safe Area
     │   └── BreakReminder.gd            ✅ Pausen-Erinnerung (Banner, Fokuszeit)
@@ -171,13 +172,15 @@ res://
 5. `SubjectRegistry` – Default-Fächer, bindet eigene Sammlungen ein.
 6. `AnalyticsManager` – nutzt SaveManager + SubjectRegistry.
 7. `SFXManager` – nutzt SaveManager (Volume).
-8. `TTSManager` – nutzt SaveManager (TTS-Toggle).
-9. `LayoutManager` – Fenster-/Rand-Anpassung (Desktop), Safe-Area (Mobile).
-10. `ReviewManager` – Spacing-Queue für falsch beantwortete JSON-Aufgaben
-   (`review_queue`), Intervall 1/3/7/14/30 Tage, tägliche Wiederholungsrunde.
-11. `RewardManager` – Sticker pro geschafftem Abschnitt, Wochenauftrag
+8. `AnimalSounds` – liest `data/animal_sounds.json`, liefert Labels/Bilder und
+   spielt Tierstimmen über SFXManager.
+9. `TTSManager` – nutzt SaveManager (TTS-Toggle).
+10. `LayoutManager` – Fenster-/Rand-Anpassung (Desktop), Safe-Area (Mobile).
+11. `ReviewManager` – Spacing-Queue für falsch beantwortete JSON-Aufgaben
+    (`review_queue`), Intervall 1/3/7/14/30 Tage, tägliche Wiederholungsrunde.
+12. `RewardManager` – Sticker pro geschafftem Abschnitt, Wochenauftrag
     (3 Abschnitte → Bonus-Sticker + Münze), Wochenstatistik; `StickerAlbum`.
-12. `BreakReminder` – zählt fokussierte Nutzungszeit und zeigt nach der
+13. `BreakReminder` – zählt fokussierte Nutzungszeit und zeigt nach der
     Elterneinstellung ein nicht-blockierendes Pausen-Banner; `reset_timer()`.
 
 ### Skalierung / Auflösung
@@ -372,7 +375,7 @@ Prozedurale Retro-Sounds (keine Binärdateien nötig): `click`, `pop`, `success`
 SFXManager.play("coin")
 SFXManager.set_volume(0.8)   # speichert in settings.sfx_volume
 TTSManager.set_volume(0.9)   # settings.tts_volume (Piper/Web/System-TTS)
-SaveManager.get_music_volume()  # vorbereitet, noch ohne Musik-Player
+SaveManager.get_music_volume()  # bleibt im Schema; kein UI-Regler/Player aktiv
 ```
 
 ## 4. Speicherschema
@@ -605,7 +608,8 @@ eine Münze + Belohnungsanimation; sonst 0 Münzen und Neustart-Aufforderung.
 
 Aufgabentypen: `dictation` (Voll-Tastatur), `choice` (Text-, Bild- oder
 Farbfeld-Buttons), `drag` (Snap-in/Tap-to-place, Text oder Bild), `audio`
-(Custom-Sound + Choice). Vorschul-Aufgaben nutzen zusätzlich `visual_numpad`
+(Custom-Sound oder Tierstimme + Choice; `animal: "<id>"` spielt
+`res://assets/audio/animals/<id>.ogg` aus `data/animal_sounds.json`). Vorschul-Aufgaben nutzen zusätzlich `visual_numpad`
 (Icon-Gruppen + Numpad; `right: 0` und `operator: ""` für eine Zähl-Gruppe),
 `visual_choice` (Icon-Gruppen + Choice-Buttons), `order` (gemischte Kacheln in
 eine Reihe von Slots; Tippen = nächster freier Slot, Tippen im Slot = zurück,
@@ -647,7 +651,10 @@ bleibt für Diktat/Keyboard/Töne zuständig. `keyboard_layout: "en"` und
 Voll-Tastatur hat eine ⇧-Taste (einmal groß, Doppeltipp = feststellen, ≥64 px)
 und zeigt die Buchstaben in Großschreibung. Für Audio-Aufgaben zusätzlich
 `audio_path: "res://assets/audio/..."` setzen; fehlt die Datei, nutzt der Runner
-TTS als Fallback. Antwortvergleich: getrimmt, standardmäßig Groß-/Kleinschreibung
+TTS als Fallback. Alternativ setzt `animal: "<id>"` (z. B. `"hund"`) eine
+Tierstimme aus `data/animal_sounds.json`; sie hat Vorrang vor `audio_path` und
+`spoken`. Gültige IDs und Labels liefert der Autoload `AnimalSounds`
+(`all()`, `label()`, `image_path()`, `choice()`, `play()`). Antwortvergleich: getrimmt, standardmäßig Groß-/Kleinschreibung
 ignoriert (`case_sensitive: true` behält sie), `ß` = `ss`, Zahlen numerisch
 (führende Nullen erlaubt). Abschnitte enthalten
 mindestens 10 Aufgaben (Pools); der Loader zieht bei mehr als 10 zufällig 10 und
@@ -700,7 +707,7 @@ Rechtschreibung, Satzzeichen, ABC, Zeitformen, vier Fälle, wörtliche Rede und
 Leseverstehen. Quelle der Aufgabenformen: Grundschul-Didaktik (ZUM
 Grundschullernportal, Medienwerkstatt Joguri, Kleine Schule,
 Bildungsbibel/Fluxlernen) – siehe Web-Recherche vom 14.11.2026.
-Englisch-Inhalte (468 Aufgaben in 39 Abschnitten): K1/K2 Hören mit englischer
+Englisch-Inhalte (478 Aufgaben in 40 Abschnitten): K1/K2 Hören mit englischer
 TTS und Bildern/Farbfeldern, ab K3 Lesen, Order, Questions, Reading, Spelling,
 Phonics/TPR/Memory/Story-Prototyp.
 Code-Inhalte (288 Aufgaben in 24 Abschnitten): Labyrinth, Sammeln mit
@@ -737,14 +744,16 @@ Regular/Bold. Touch-Ziele mindestens 60×60 px.
   Godot-MCP `godot_run_project` und Debug-Ausgabe prüfen).
 - Inhaltscheck: `python3 tools/validate_lessons.py` prüft JSON-Struktur, IDs,
   Pfade, Tippfehler und die Code-Lösbarkeit per BFS; muss 0 Fehler liefern.
-  `tools/check_math.gd` prüft zusätzlich 55 Math-Abschnitte × 50 Durchläufe ×
-  10 Aufgaben (27.500 Aufgaben) auf Duplikate, Antworttypen und Grenzen.
+  `tools/check_math.gd` prüft zusätzlich 63 Math-Abschnitte × 50 Durchläufe ×
+  10 Aufgaben (31.500 Aufgaben) auf Duplikate, Antworttypen und Grenzen.
   `tools/check_credits.gd` baut den Credits-Screen, liest alle Lizenzdateien
   und öffnet/schließt das Overlay über den Elternbereich-Button.
   `tools/check_save.gd` prüft PIN-Hashing/Migration/Sperre und den
   Backup-Fallback; `tools/check_content_packs.gd` validiert, installiert,
   ersetzt und entfernt Content-Pakete inkl. Loader-Einbindung;
-  `tools/check_scenes.gd` instanziiert alle Hauptszenen.
+  `tools/check_scenes.gd` instanziiert alle Hauptszenen;
+  `tools/check_lesson_ui.gd` prüft die ausblendbare Kopfzeile und
+  `accessibility_name` von Memory-Bildkarten.
   `tools/run_checks.sh` bündelt alles, die CI nutzt denselben Einstieg.
   `tools/build_content_pack.py --check` prüft ausgelieferte Pakete.
 - Szenen-/Pfadcheck über Godot-MCP (`get_project_info`, `run_project`).

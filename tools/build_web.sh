@@ -74,7 +74,7 @@ fi
 # Lizenztexte und Quellenangebot gehören in jede Auslieferung.
 if [ -d LICENSES ]; then
   mkdir -p build/web/LICENSES
-  cp LICENSES/*.txt build/web/LICENSES/
+  cp LICENSES/* build/web/LICENSES/
 fi
 if [ -f LICENSE ]; then
   cp LICENSE build/web/LICENSE

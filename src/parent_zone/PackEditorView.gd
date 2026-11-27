@@ -10,6 +10,7 @@ const FORM_TYPES := [
 	{"id": "choice", "label": "Text-Auswahl"},
 	{"id": "image_prompt", "label": "Bild → Wort"},
 	{"id": "image_choice", "label": "Bild-Auswahl"},
+	{"id": "animal_sound", "label": "Tierstimme (Hören → Bild)"},
 	{"id": "dictation", "label": "Diktat"},
 	{"id": "numpad", "label": "Zahleneingabe"},
 	{"id": "other", "label": "Anderer Typ (nur Text)"}
@@ -39,6 +40,10 @@ var _image_row: HBoxContainer
 var _image_button: Button
 var _image_preview: TextureRect
 var _image_clear: Button
+var _sound_row: HBoxContainer
+var _sound_select: OptionButton
+var _sound_play: Button
+var _sound_animals: Array[Dictionary] = []
 var _choices_box: VBoxContainer
 var _choices_label: Label
 var _add_choice_button: Button
@@ -266,6 +271,46 @@ func _build() -> void:
 	_image_clear.pressed.connect(_clear_prompt_image)
 	_image_row.add_child(_image_clear)
 
+	_sound_row = HBoxContainer.new()
+	_sound_row.add_theme_constant_override("separation", 10)
+	form.add_child(_sound_row)
+	var sound_label := Label.new()
+	sound_label.text = "Tierstimme"
+	sound_label.custom_minimum_size = Vector2(60, 0)
+	FillTheme.style_label(sound_label, 13, FillTheme.MUTED, true)
+	_sound_row.add_child(sound_label)
+	_sound_select = OptionButton.new()
+	_sound_select.custom_minimum_size = Vector2(260, 46)
+	_sound_select.focus_mode = Control.FOCUS_ALL
+	_sound_select.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	FillTheme.apply_button_skin(_sound_select, FillTheme.WHITE, FillTheme.TEAL_DEEP, 14)
+	_sound_row.add_child(_sound_select)
+	_sound_animals = AnimalSounds.all()
+	if _sound_animals.is_empty():
+		_sound_select.add_item("Keine Tierstimmen gefunden")
+		_sound_select.disabled = true
+	else:
+		for animal in _sound_animals:
+			var index := _sound_select.item_count
+			_sound_select.add_item(str(animal.get("de", animal.get("id", ""))))
+			_sound_select.set_item_metadata(index, str(animal.get("id", "")))
+		_sound_select.select(0)
+	_sound_select.item_selected.connect(_on_sound_selected)
+	_sound_play = Button.new()
+	_sound_play.text = "Anhören"
+	_sound_play.custom_minimum_size = Vector2(140, 46)
+	_sound_play.focus_mode = Control.FOCUS_ALL
+	_sound_play.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	_sound_play.disabled = _sound_animals.is_empty()
+	FillTheme.apply_button_skin(_sound_play, Color("#DDF4F7"), FillTheme.TEAL_DEEP, 14)
+	FillTheme.style_button_text(_sound_play, 14, FillTheme.TEAL_DEEP)
+	_sound_play.pressed.connect(func() -> void:
+		var animal_id := _selected_animal_id()
+		if not animal_id.is_empty():
+			AnimalSounds.play(animal_id)
+	)
+	_sound_row.add_child(_sound_play)
+
 	_choices_box = VBoxContainer.new()
 	_choices_box.add_theme_constant_override("separation", 6)
 	form.add_child(_choices_box)
@@ -416,7 +461,7 @@ func _refresh_task_list() -> void:
 		button.text = "%d. %s\n%s" % [
 			index + 1,
 			str(task.get("prompt", "(ohne Frage)")),
-			_type_label(str(task.get("type", "choice")))
+			_type_label(_list_type_label(task))
 		]
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		FillTheme.apply_button_skin(button, FillTheme.WHITE if index != _editing_index else Color("#EAF6F7"), FillTheme.INK, 14)
@@ -444,6 +489,8 @@ func _load_task(index: int) -> void:
 		task = _new_task_data()
 	var form_type := _form_type_for_task(task)
 	_select_type(form_type)
+	if form_type == "animal_sound":
+		_select_animal(str(task.get("animal", "")))
 	_prompt_edit.text = str(task.get("prompt", ""))
 	_spoken_edit.text = str(task.get("spoken", ""))
 	_hint_edit.text = str(task.get("hint", ""))
@@ -461,6 +508,8 @@ func _form_type_for_task(task: Dictionary) -> String:
 	var type := str(task.get("type", "choice")).to_lower()
 	if type == "dictation" or type == "numpad":
 		return type
+	if type == "audio" and not str(task.get("animal", "")).strip_edges().is_empty():
+		return "animal_sound"
 	if type != "choice":
 		return "other"
 	var choices: Variant = task.get("choices", [])
@@ -473,11 +522,20 @@ func _form_type_for_task(task: Dictionary) -> String:
 	return "choice"
 
 
+func _list_type_label(task: Dictionary) -> String:
+	var type_id := str(task.get("type", "choice")).to_lower()
+	if type_id == "audio" and not str(task.get("animal", "")).strip_edges().is_empty():
+		return "animal_sound"
+	return type_id
+
+
 func _type_label(type_id: String) -> String:
 	match type_id:
 		"dictation": return "Diktat"
 		"numpad": return "Zahleneingabe"
 		"choice": return "Auswahl"
+		"audio": return "Hören"
+		"animal_sound": return "Tierstimme"
 		"code": return "Code"
 		"drag": return "Drag"
 		"order": return "Reihenfolge"
@@ -496,17 +554,25 @@ func _select_type(form_type: String) -> void:
 
 func _on_type_selected(_index: int) -> void:
 	_update_form_visibility()
-	_rebuild_choices([])
+	if _selected_form_type() == "animal_sound":
+		_autofill_animal_choices()
+	else:
+		_rebuild_choices([])
 
 
 func _update_form_visibility() -> void:
 	var form_type := _selected_form_type()
-	var has_choices := form_type in ["choice", "image_prompt", "image_choice"]
+	var has_choices := form_type in ["choice", "image_prompt", "image_choice", "animal_sound"]
 	_choices_box.visible = has_choices
 	_answer_box.visible = not has_choices
 	_image_row.visible = form_type in ["choice", "image_prompt"]
+	if is_instance_valid(_sound_row):
+		_sound_row.visible = form_type == "animal_sound"
 	_type_note.text = ""
-	if form_type == "other":
+	if form_type == "animal_sound":
+		_type_note.text = ("Das Kind hört die Tierstimme und wählt das passende Bild. "
+			+ "Die vier Antworten werden aus den Tierbildern gefüllt; das gewählte Tier ist die Lösung.")
+	elif form_type == "other":
 		var task: Dictionary = _tasks[_editing_index] if _editing_index >= 0 and _editing_index < _tasks.size() else {}
 		var original := str(task.get("type", "other"))
 		_type_note.text = "Typ „%s“: Frage, Vorlesetext und Hinweis bearbeiten; Spezialfelder bleiben erhalten." % _type_label(original)
@@ -517,6 +583,53 @@ func _selected_form_type() -> String:
 	if index < 0 or index >= FORM_TYPES.size():
 		return "choice"
 	return str(FORM_TYPES[index].get("id", "choice"))
+
+
+func _selected_animal_id() -> String:
+	if not is_instance_valid(_sound_select) or _sound_select.selected < 0:
+		return ""
+	return str(_sound_select.get_item_metadata(_sound_select.selected))
+
+
+func _select_animal(animal_id: String) -> void:
+	if not is_instance_valid(_sound_select) or _sound_select.item_count == 0:
+		return
+	for index in _sound_select.item_count:
+		if str(_sound_select.get_item_metadata(index)) == animal_id:
+			_sound_select.select(index)
+			return
+	_sound_select.select(0)
+
+
+func _on_sound_selected(_index: int) -> void:
+	if _selected_form_type() == "animal_sound":
+		_autofill_animal_choices()
+
+
+func _autofill_animal_choices() -> void:
+	var animal_id := _selected_animal_id()
+	if animal_id.is_empty():
+		return
+	var others: Array[Dictionary] = []
+	for animal in _sound_animals:
+		if str(animal.get("id", "")) != animal_id:
+			others.append(animal)
+	others.shuffle()
+	var picked: Array[Dictionary] = [AnimalSounds.entry(animal_id)]
+	for index in mini(3, others.size()):
+		picked.append(others[index])
+	picked.shuffle()
+	var choices: Array[Dictionary] = []
+	for animal in picked:
+		var id := str(animal.get("id", ""))
+		choices.append({
+			"label": AnimalSounds.label(id),
+			"image": AnimalSounds.image_path(id),
+			"correct": id == animal_id,
+		})
+	_rebuild_choices(choices)
+	_answer_edit.text = AnimalSounds.label(animal_id)
+	_set_status("Tierstimme gewählt: %s. Antworten kannst du unten anpassen." % AnimalSounds.label(animal_id), false)
 
 
 func _task_choices(task: Dictionary, form_type: String) -> Array[Dictionary]:
@@ -535,7 +648,7 @@ func _task_choices(task: Dictionary, form_type: String) -> Array[Dictionary]:
 			else:
 				var label := str(value)
 				result.append({"label": label, "image": "", "correct": label == answer})
-	if result.is_empty() and form_type in ["choice", "image_prompt", "image_choice"]:
+	if result.is_empty() and form_type in ["choice", "image_prompt", "image_choice", "animal_sound"]:
 		result.append({"label": "", "image": "", "correct": true})
 		result.append({"label": "", "image": "", "correct": false})
 	return result
@@ -570,7 +683,7 @@ func _add_choice_row(choice: Dictionary) -> void:
 	row.add_child(label)
 	var image_button := Button.new()
 	image_button.text = "Bild"
-	image_button.visible = _selected_form_type() == "image_choice"
+	image_button.visible = _selected_form_type() in ["image_choice", "animal_sound"]
 	image_button.custom_minimum_size = Vector2(110, 38)
 	image_button.focus_mode = Control.FOCUS_ALL
 	image_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
@@ -773,6 +886,37 @@ func _read_form() -> Dictionary:
 			if not str(task["answer"]).is_valid_int():
 				_set_status("Zahleneingabe braucht eine Zahl als Lösung.", true)
 				return {}
+		"animal_sound":
+			var animal_id := _selected_animal_id()
+			if animal_id.is_empty() or not AnimalSounds.has_sound(animal_id):
+				_set_status("Bitte eine Tierstimme wählen.", true)
+				return {}
+			var wanted := AnimalSounds.label(animal_id)
+			task["type"] = "audio"
+			task["animal"] = animal_id
+			task.erase("audio_path")
+			task.erase("audio")
+			task.erase("prompt_image")
+			var entries: Array = []
+			var found := false
+			for choice in _read_choices():
+				var choice_label := str(choice.get("label", "")).strip_edges()
+				if choice_label.is_empty():
+					continue
+				var value := {"value": choice_label, "label": choice_label}
+				if not str(choice.get("image", "")).is_empty():
+					value["image"] = str(choice.get("image"))
+				entries.append(value)
+				if choice_label == wanted:
+					found = true
+			if entries.size() < 2:
+				_set_status("Mindestens zwei Tierbilder als Antworten eintragen.", true)
+				return {}
+			if not found:
+				_set_status("Das gewählte Tier muss unter den Antworten sein.", true)
+				return {}
+			task["choices"] = entries
+			task["answer"] = wanted
 		"other":
 			task["type"] = str(existing.get("type", "choice"))
 			if _answer_edit.text.strip_edges().is_empty():

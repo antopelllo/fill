@@ -1,7 +1,6 @@
 // Automatisch erzeugt von tools/generate_creator_images.py.
 // Nach neuen Bildern erneut ausführen.
 window.FILL_IMAGES = {
-  "generated": "2026-11-24",
   "categories": [
     {
       "id": "animals",
@@ -959,6 +958,127 @@ window.FILL_IMAGES = {
       "category": "wetter",
       "en": "cloud",
       "id": "wolke"
+    }
+  ],
+  "sounds": [
+    {
+      "id": "affe",
+      "label": "Affe",
+      "en": "monkey",
+      "path": "res://assets/audio/animals/affe.ogg",
+      "image": "res://assets/ui/animals/affe.png"
+    },
+    {
+      "id": "biene",
+      "label": "Biene",
+      "en": "bee",
+      "path": "res://assets/audio/animals/biene.ogg",
+      "image": "res://assets/ui/animals/biene.png"
+    },
+    {
+      "id": "elefant",
+      "label": "Elefant",
+      "en": "elephant",
+      "path": "res://assets/audio/animals/elefant.ogg",
+      "image": "res://assets/ui/animals/elefant.png"
+    },
+    {
+      "id": "ente",
+      "label": "Ente",
+      "en": "duck",
+      "path": "res://assets/audio/animals/ente.ogg",
+      "image": "res://assets/ui/animals/ente.png"
+    },
+    {
+      "id": "eule",
+      "label": "Eule",
+      "en": "owl",
+      "path": "res://assets/audio/animals/eule.ogg",
+      "image": "res://assets/ui/animals/eule.png"
+    },
+    {
+      "id": "frosch",
+      "label": "Frosch",
+      "en": "frog",
+      "path": "res://assets/audio/animals/frosch.ogg",
+      "image": "res://assets/ui/animals/frosch.png"
+    },
+    {
+      "id": "hase",
+      "label": "Hase",
+      "en": "rabbit",
+      "path": "res://assets/audio/animals/hase.ogg",
+      "image": "res://assets/ui/animals/hase.png"
+    },
+    {
+      "id": "hund",
+      "label": "Hund",
+      "en": "dog",
+      "path": "res://assets/audio/animals/hund.ogg",
+      "image": "res://assets/ui/animals/hund.png"
+    },
+    {
+      "id": "igel",
+      "label": "Igel",
+      "en": "hedgehog",
+      "path": "res://assets/audio/animals/igel.ogg",
+      "image": "res://assets/ui/animals/igel.png"
+    },
+    {
+      "id": "katze",
+      "label": "Katze",
+      "en": "cat",
+      "path": "res://assets/audio/animals/katze.ogg",
+      "image": "res://assets/ui/animals/katze.png"
+    },
+    {
+      "id": "kuh",
+      "label": "Kuh",
+      "en": "cow",
+      "path": "res://assets/audio/animals/kuh.ogg",
+      "image": "res://assets/ui/animals/kuh.png"
+    },
+    {
+      "id": "loewe",
+      "label": "Löwe",
+      "en": "lion",
+      "path": "res://assets/audio/animals/loewe.ogg",
+      "image": "res://assets/ui/animals/loewe.png"
+    },
+    {
+      "id": "moewe",
+      "label": "Möwe",
+      "en": "seagull",
+      "path": "res://assets/audio/animals/moewe.ogg",
+      "image": "res://assets/ui/animals/moewe.png"
+    },
+    {
+      "id": "pferd",
+      "label": "Pferd",
+      "en": "horse",
+      "path": "res://assets/audio/animals/pferd.ogg",
+      "image": "res://assets/ui/animals/pferd.png"
+    },
+    {
+      "id": "schaf",
+      "label": "Schaf",
+      "en": "sheep",
+      "path": "res://assets/audio/animals/schaf.ogg",
+      "image": "res://assets/ui/animals/schaf.png"
+    },
+    {
+      "id": "schwein",
+      "label": "Schwein",
+      "en": "pig",
+      "path": "res://assets/audio/animals/schwein.ogg",
+      "image": "res://assets/ui/animals/schwein.png"
+    },
+    {
+      "id": "vogel",
+      "label": "Vogel",
+      "en": "bird",
+      "path": "res://assets/audio/animals/vogel.ogg",
+      "image": "res://assets/ui/animals/vogel.png"
     }
   ]
 };

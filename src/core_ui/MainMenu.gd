@@ -21,7 +21,6 @@ const ICON_CALENDAR := preload("res://assets/ui/icon_calendar.png")
 const ICON_PLAY := preload("res://assets/ui/icon_play.png")
 const ICON_PLAY_WHITE := preload("res://assets/ui/icon_play_white.png")
 const ICON_LOCK := preload("res://assets/ui/icon_lock.png")
-const ICON_SPEAKER := preload("res://assets/ui/icon_speaker.png")
 const FILL_HD := preload("res://assets/mascot/hd/fill_wave.png")
 const FILL_CHEER := preload("res://assets/mascot/fill_cheer.png")
 
@@ -46,7 +45,7 @@ var _parent_button: Button
 var _fill_button: TextureButton
 var _speech_bubble: PanelContainer
 var _speech_label: Label
-var _speaker_button: Button
+var _hero: PanelContainer
 var _next_card: PanelContainer
 var _next_icon: TextureRect
 var _next_title: Label
@@ -64,9 +63,6 @@ var _review_button: Button
 var _sticker_card: PanelContainer
 var _sticker_row: HBoxContainer
 var _sticker_count_label: Label
-var _all_stickers_button: Button
-var _quest_label: Label
-var _quest_progress: ProgressBar
 var _next_subject_id := "fill_math"
 var _profile_edit_mode := false
 
@@ -234,21 +230,23 @@ func _build_content() -> void:
 	_content_margin = MarginContainer.new()
 	_content_margin.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_content_margin.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_content_margin.add_theme_constant_override("margin_left", 24)
+	_content_margin.add_theme_constant_override("margin_left", 20)
 	_content_margin.add_theme_constant_override("margin_top", 14)
-	_content_margin.add_theme_constant_override("margin_right", 24)
+	_content_margin.add_theme_constant_override("margin_right", 20)
 	_content_margin.add_theme_constant_override("margin_bottom", 14)
 	_root_vbox.add_child(_content_margin)
 	_layout_grid = GridContainer.new()
 	_layout_grid.name = "LayoutGrid"
 	_layout_grid.columns = 2
 	_layout_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_layout_grid.add_theme_constant_override("h_separation", 14)
+	_layout_grid.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_layout_grid.add_theme_constant_override("h_separation", 12)
 	_layout_grid.add_theme_constant_override("v_separation", 14)
 	_content_margin.add_child(_layout_grid)
 	_left_column = VBoxContainer.new()
 	_left_column.name = "LeftColumn"
 	_left_column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_left_column.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_left_column.add_theme_constant_override("separation", 8)
 	_layout_grid.add_child(_left_column)
 	_build_hero()
@@ -259,7 +257,8 @@ func _build_content() -> void:
 	_subject_grid = GridContainer.new()
 	_subject_grid.columns = 3
 	_subject_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_subject_grid.add_theme_constant_override("h_separation", 10)
+	_subject_grid.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	_subject_grid.add_theme_constant_override("h_separation", 8)
 	_subject_grid.add_theme_constant_override("v_separation", 8)
 	_left_column.add_child(_subject_grid)
 	_build_subject_cards()
@@ -268,18 +267,18 @@ func _build_content() -> void:
 
 
 func _build_hero() -> void:
-	var hero := PanelContainer.new()
-	hero.name = "Hero"
-	hero.custom_minimum_size = Vector2(0, 170)
-	hero.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-	hero.add_theme_stylebox_override("panel", FillTheme.rounded_style(FillTheme.WHITE, 24, 14, 8))
-	_left_column.add_child(hero)
+	_hero = PanelContainer.new()
+	_hero.name = "Hero"
+	_hero.custom_minimum_size = Vector2(0, 220)
+	_hero.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	_hero.add_theme_stylebox_override("panel", FillTheme.rounded_style(FillTheme.WHITE, 24, 14, 8))
+	_left_column.add_child(_hero)
 	var hero_box := HBoxContainer.new()
 	hero_box.add_theme_constant_override("separation", 16)
-	hero.add_child(hero_box)
+	_hero.add_child(hero_box)
 	_fill_button = TextureButton.new()
 	_fill_button.name = "FillButton"
-	_fill_button.custom_minimum_size = Vector2(104, 104)
+	_fill_button.custom_minimum_size = Vector2(140, 140)
 	_fill_button.texture_normal = FILL_HD
 	_fill_button.ignore_texture_size = true
 	_fill_button.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
@@ -295,24 +294,18 @@ func _build_hero() -> void:
 	hero_box.add_child(speech_column)
 	_speech_bubble = PanelContainer.new()
 	_speech_bubble.name = "SpeechBubble"
+	_speech_bubble.mouse_filter = Control.MOUSE_FILTER_STOP
+	_speech_bubble.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	_speech_bubble.tooltip_text = "Vorlesen"
 	_speech_bubble.add_theme_stylebox_override("panel", FillTheme.rounded_style(Color("#E8F8FA"), 20, 14, 8))
+	_speech_bubble.gui_input.connect(_on_speech_bubble_input)
 	speech_column.add_child(_speech_bubble)
 	_speech_label = Label.new()
 	_speech_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_speech_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	FillTheme.style_title(_speech_label, 16, FillTheme.TEAL_DEEP)
+	_speech_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	FillTheme.style_title(_speech_label, 18, FillTheme.TEAL_DEEP)
 	_speech_bubble.add_child(_speech_label)
-	_speaker_button = Button.new()
-	_speaker_button.text = "Vorlesen"
-	_speaker_button.icon = ICON_SPEAKER
-	_speaker_button.custom_minimum_size = Vector2(110, 44)
-	_speaker_button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	_speaker_button.focus_mode = Control.FOCUS_ALL
-	_speaker_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	FillTheme.apply_button_skin(_speaker_button, FillTheme.WHITE, FillTheme.TEAL_DEEP, 16)
-	FillTheme.style_button_text(_speaker_button, 15, FillTheme.TEAL_DEEP)
-	_speaker_button.pressed.connect(_on_fill_pressed)
-	speech_column.add_child(_speaker_button)
 	_next_card = PanelContainer.new()
 	_next_card.name = "NextCard"
 	_next_card.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
@@ -386,7 +379,7 @@ func _build_subject_cards() -> void:
 func _build_sidebar() -> void:
 	_sidebar = VBoxContainer.new()
 	_sidebar.name = "Sidebar"
-	_sidebar.custom_minimum_size = Vector2(300, 0)
+	_sidebar.custom_minimum_size = Vector2(280, 0)
 	_sidebar.size_flags_horizontal = Control.SIZE_SHRINK_END
 	_sidebar.add_theme_constant_override("separation", 10)
 	_today_card = PanelContainer.new()
@@ -410,7 +403,7 @@ func _build_sidebar() -> void:
 	FillTheme.style_title(today_title, 21, FillTheme.TEAL_DEEP)
 	today_header.add_child(today_title)
 	var ring_holder := Control.new()
-	ring_holder.custom_minimum_size = Vector2(142, 142)
+	ring_holder.custom_minimum_size = Vector2(172, 172)
 	ring_holder.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	today_box.add_child(ring_holder)
 	_daily_ring = DailyRing.new()
@@ -421,25 +414,28 @@ func _build_sidebar() -> void:
 	ring_center.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	ring_holder.add_child(ring_center)
 	var ring_text := VBoxContainer.new()
+	ring_text.custom_minimum_size = Vector2(112, 0)
 	ring_text.alignment = BoxContainer.ALIGNMENT_CENTER
-	ring_text.add_theme_constant_override("separation", 0)
+	ring_text.add_theme_constant_override("separation", 2)
 	ring_text.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	ring_center.add_child(ring_text)
 	_daily_value = Label.new()
 	_daily_value.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	FillTheme.style_title(_daily_value, 30, FillTheme.TEAL_DEEP)
+	FillTheme.style_title(_daily_value, 36, FillTheme.TEAL_DEEP)
 	ring_text.add_child(_daily_value)
 	_daily_caption = Label.new()
-	_daily_caption.text = "Aufgaben geschafft"
+	_daily_caption.text = "Aufgaben\ngeschafft"
 	_daily_caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	FillTheme.style_label(_daily_caption, 13, FillTheme.MUTED, false)
+	_daily_caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_daily_caption.max_lines_visible = 2
+	FillTheme.style_label(_daily_caption, 12, FillTheme.MUTED, false)
 	ring_text.add_child(_daily_caption)
 	_review_button = Button.new()
-	_review_button.custom_minimum_size = Vector2(0, 48)
+	_review_button.custom_minimum_size = Vector2(0, 40)
 	_review_button.focus_mode = Control.FOCUS_ALL
 	_review_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	FillTheme.apply_button_skin(_review_button, FillTheme.YELLOW, FillTheme.TEAL_DEEP, 16)
-	FillTheme.style_button_text(_review_button, 16, FillTheme.TEAL_DEEP)
+	FillTheme.apply_button_skin(_review_button, Color("#E8F8FA"), FillTheme.TEAL_DEEP, 14)
+	FillTheme.style_button_text(_review_button, 14, FillTheme.TEAL_DEEP)
 	_review_button.pressed.connect(_on_review_pressed)
 	_review_button.visible = false
 	today_box.add_child(_review_button)
@@ -472,25 +468,6 @@ func _build_sidebar() -> void:
 	_sticker_row.alignment = BoxContainer.ALIGNMENT_CENTER
 	_sticker_row.add_theme_constant_override("separation", 10)
 	sticker_box.add_child(_sticker_row)
-	_all_stickers_button = Button.new()
-	_all_stickers_button.text = "Alle Sticker"
-	_all_stickers_button.custom_minimum_size = Vector2(0, 42)
-	_all_stickers_button.focus_mode = Control.FOCUS_ALL
-	_all_stickers_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	FillTheme.apply_button_skin(_all_stickers_button, Color("#F4F8F9"), FillTheme.TEAL_DEEP, 16)
-	FillTheme.style_button_text(_all_stickers_button, 15, FillTheme.TEAL_DEEP)
-	_all_stickers_button.pressed.connect(_on_sticker_pressed)
-	sticker_box.add_child(_all_stickers_button)
-	_quest_label = Label.new()
-	FillTheme.style_label(_quest_label, 14, FillTheme.MUTED, false)
-	sticker_box.add_child(_quest_label)
-	_quest_progress = ProgressBar.new()
-	_quest_progress.custom_minimum_size = Vector2(0, 8)
-	_quest_progress.show_percentage = false
-	_quest_progress.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_quest_progress.add_theme_stylebox_override("background", FillTheme.rounded_style(Color("#E4E9EC"), 4, 0, 0))
-	_quest_progress.add_theme_stylebox_override("fill", FillTheme.rounded_style(FillTheme.YELLOW, 4, 0, 0))
-	sticker_box.add_child(_quest_progress)
 
 
 func _make_header_button(text: String, icon: Texture2D, bg: Color, text_color: Color, min_width: int) -> Button:
@@ -548,7 +525,6 @@ func _refresh_all() -> void:
 	_refresh_daily()
 	_refresh_review()
 	_refresh_stickers()
-	_refresh_quest()
 
 
 func _refresh_profile() -> void:
@@ -622,7 +598,7 @@ func _refresh_daily() -> void:
 	var done := int(stats.get("questions", 0))
 	_daily_ring.set_progress(mini(done, goal), goal)
 	_daily_value.text = "%d/%d" % [mini(done, goal), goal]
-	_daily_caption.text = "Aufgaben geschafft" if done < goal else "Tagesziel geschafft!"
+	_daily_caption.text = "Aufgaben\ngeschafft" if done < goal else "Tagesziel\ngeschafft!"
 
 
 func _refresh_review() -> void:
@@ -661,16 +637,6 @@ func _refresh_stickers() -> void:
 			icon.texture = ICON_STAR
 			icon.modulate = Color(1, 1, 1, 0.25)
 		slot.add_child(icon)
-	_all_stickers_button.text = "Alle Sticker (%d)" % count
-
-
-func _refresh_quest() -> void:
-	var quest := RewardManager.get_weekly_quest()
-	var sections := int(quest.get("sections", 0))
-	var target := RewardManager.QUEST_TARGET
-	_quest_label.text = "Wochenauftrag: %d/%d Abschnitte" % [mini(sections, target), target]
-	_quest_progress.max_value = target
-	_quest_progress.value = mini(sections, target)
 
 
 func _sticker_icon(sticker: Dictionary) -> Texture2D:
@@ -716,8 +682,26 @@ func _on_resized() -> void:
 	else:
 		_layout_grid.columns = 1
 		_sidebar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var compact := width < 1100.0 or size.y < 680.0
+	var hero_height := 160.0 if compact else 220.0
+	if _hero != null:
+		_hero.custom_minimum_size = Vector2(0, hero_height)
+	if _fill_button != null:
+		_fill_button.custom_minimum_size = Vector2(110, 110) if compact else Vector2(140, 140)
+	if _speech_label != null:
+		FillTheme.style_title(_speech_label, 16 if compact else 18, FillTheme.TEAL_DEEP)
 	if _subject_grid != null:
-		_subject_grid.columns = 3 if width >= 760.0 else 2
+		var columns := 6 if width >= 1120.0 else (3 if width >= 760.0 else 2)
+		_subject_grid.columns = columns
+		var rows := 1 if columns == 6 else (2 if columns == 3 else 3)
+		var available := size.y - 72.0 - 28.0 - hero_height - 46.0
+		var card_height := clampf(available / float(rows), 120.0, 270.0)
+		for card_value in _subject_cards.values():
+			var card := card_value as SubjectTile
+			if card == null:
+				continue
+			card.custom_minimum_size = Vector2(0, card_height)
+			card.set_compact(compact or card_height < 220.0)
 	if _profile_button != null:
 		_profile_button.custom_minimum_size = Vector2(250 if width >= 1100.0 else 210, 58)
 
@@ -890,6 +874,13 @@ func _on_tts_unavailable(reason: String) -> void:
 	if reason == "tts_disabled":
 		return
 	_show_toast("Vorlesen nicht verfügbar – lies den Text.")
+
+
+func _on_speech_bubble_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		_on_fill_pressed()
+	elif event is InputEventScreenTouch and event.pressed:
+		_on_fill_pressed()
 
 
 func _on_fill_pressed() -> void:

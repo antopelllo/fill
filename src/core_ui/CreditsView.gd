@@ -12,6 +12,7 @@ const LICENSE_ENTRIES := [
 	{"label": "espeak-ng – GPLv3+", "path": "res://LICENSES/GPL-3.0.txt"},
 	{"label": "Quellenangebot (GPLv3)", "path": "res://LICENSES/SOURCE-OFFER.md"},
 	{"label": "Hinweise zu Fremdkomponenten", "path": "res://THIRD-PARTY-NOTICES.md"},
+	{"label": "Tierstimmen – CC0 / Public Domain / CC BY", "path": "res://LICENSES/ANIMAL-SOUNDS.md"},
 ]
 
 var _license_select: OptionButton
@@ -157,7 +158,9 @@ func _build() -> void:
 		+ "SIL Open Font License 1.1.")
 	_add_section(right_column, "Sprachausgabe", _tts_text())
 	_add_section(right_column, "Bilder und Ton", "Eigene Pixelart mit .aseprite-Quellen. "
-		+ "Alle Klänge werden zur Laufzeit erzeugt; es werden keine Audio-Samples ausgeliefert.")
+		+ "Soundeffekte werden zur Laufzeit erzeugt. Tierstimmen: 17 freie Aufnahmen "
+		+ "(CC0, Public Domain, CC BY 3.0/4.0) – Urheber und Lizenzen unter "
+		+ "„Lizenztexte“ → „Tierstimmen“.")
 	_add_section(right_column, "Datenschutz", "Keine Werbung, keine In-App-Käufe, kein Tracking, "
 		+ "keine Netzwerkverbindung. Alle Daten bleiben lokal auf diesem Gerät (save_data.json).")
 

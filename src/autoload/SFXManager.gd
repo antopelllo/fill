@@ -2,6 +2,7 @@ extends Node
 
 const SAMPLE_RATE := 22050
 const PLAYER_POOL_SIZE := 6
+const ANIMAL_DIR := "res://assets/audio/animals/"
 
 var _players: Array[AudioStreamPlayer] = []
 var _next_player := 0
@@ -23,7 +24,26 @@ func _ready() -> void:
 
 func play(sound_name: String, extra_volume_db: float = 0.0) -> void:
 	var stream := _get_stream(sound_name)
-	if stream == null or _players.is_empty():
+	if stream == null:
+		return
+	_play_stream(stream, extra_volume_db)
+
+
+## Spielt die Tierstimme zu einer ID aus data/animal_sounds.json
+## (z. B. "hund", "katze", "kuh"). Ohne Datei passiert nichts.
+func play_animal(animal_id: String, extra_volume_db: float = 0.0) -> void:
+	var stream := _get_animal_stream(animal_id)
+	if stream == null:
+		return
+	_play_stream(stream, extra_volume_db)
+
+
+func has_animal(animal_id: String) -> bool:
+	return ResourceLoader.exists(ANIMAL_DIR + animal_id + ".ogg")
+
+
+func _play_stream(stream: AudioStream, extra_volume_db: float) -> void:
+	if _players.is_empty():
 		return
 	var player := _players[_next_player]
 	_next_player = (_next_player + 1) % _players.size()
@@ -67,6 +87,19 @@ func _get_stream(sound_name: String) -> AudioStream:
 	if custom != null:
 		_cache[sound_name] = custom
 		return custom
+	return null
+
+
+func _get_animal_stream(animal_id: String) -> AudioStream:
+	var key := "animal:" + animal_id
+	if _cache.has(key):
+		return _cache[key] as AudioStream
+	var path := ANIMAL_DIR + animal_id + ".ogg"
+	if ResourceLoader.exists(path):
+		var resource := load(path)
+		if resource is AudioStream:
+			_cache[key] = resource
+			return resource as AudioStream
 	return null
 
 

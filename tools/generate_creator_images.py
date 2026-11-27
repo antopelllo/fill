@@ -12,11 +12,11 @@ from __future__ import annotations
 
 import json
 import sys
-from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 INDEX = ROOT / "data" / "picture_index.json"
+SOUNDS_INDEX = ROOT / "data" / "animal_sounds.json"
 OUT = ROOT / "creator" / "images.js"
 
 CATEGORY_LABELS = {
@@ -76,13 +76,34 @@ def main() -> None:
     images.sort(key=lambda item: (item["category"].lower(), item["label"].lower()))
 
     categories = sorted({item["category"] for item in images})
+
+    sounds = []
+    if SOUNDS_INDEX.exists():
+        for entry in json.loads(SOUNDS_INDEX.read_text(encoding="utf-8")).get("sounds", []):
+            animal_id = str(entry.get("id", "")).strip()
+            if not animal_id:
+                continue
+            audio_path = f"res://assets/audio/animals/{animal_id}.ogg"
+            if not (ROOT / audio_path[len("res://"):]).exists():
+                continue
+            image_path = f"res://assets/ui/animals/{animal_id}.png"
+            sounds.append({
+                "id": animal_id,
+                "label": str(entry.get("de", animal_id)),
+                "en": str(entry.get("en", "")),
+                "path": audio_path,
+                "image": image_path if (ROOT / image_path[len("res://"):]).exists() else "",
+            })
+        sounds.sort(key=lambda item: item["label"].lower())
+    # Bewusst ohne Zeitstempel: Der Check in tools/run_checks.sh vergleicht die
+    # Datei byte-genau und würde sonst an jedem neuen Tag fehlschlagen.
     payload = {
-        "generated": date.today().isoformat(),
         "categories": [
             {"id": category, "label": CATEGORY_LABELS.get(category, category.title())}
             for category in categories
         ],
         "images": images,
+        "sounds": sounds,
     }
     content = (
         "// Automatisch erzeugt von tools/generate_creator_images.py.\n"
@@ -97,10 +118,10 @@ def main() -> None:
             print("FEHLER: creator/images.js ist nicht aktuell.", file=sys.stderr)
             print("Bitte python3 tools/generate_creator_images.py ausführen.", file=sys.stderr)
             raise SystemExit(1)
-        print(f"OK: creator/images.js ist aktuell ({len(images)} Bilder).")
+        print(f"OK: creator/images.js ist aktuell ({len(images)} Bilder, {len(sounds)} Tierstimmen).")
         return
     OUT.write_text(content, encoding="utf-8")
-    print(f"OK: {OUT} ({len(images)} Bilder, {len(categories)} Kategorien)")
+    print(f"OK: {OUT} ({len(images)} Bilder, {len(categories)} Kategorien, {len(sounds)} Tierstimmen)")
 
 
 if __name__ == "__main__":

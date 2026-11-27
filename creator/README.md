@@ -25,6 +25,8 @@ kein Build, keine Netzwerkverbindung. Alles läuft im Browser.
    oder eine Kategorie wählen und das Vorschaubild anklicken. Der Pfad wird
    automatisch gesetzt; tippen ist nicht nötig. Bei „Bild-Auswahl“ hat jede
    Antwort ein eigenes Bild-Kästchen.
+   **Tierstimme:** Typ „Tierstimme (Hören → Bild)“ wählen, Tier aus der Liste
+   suchen, „🔊 Anhören“ testen und „4 Tierbilder einsetzen“ klicken.
 2. **Vorschau prüfen** (Mitte): so sieht es auf dem Kinder-Display aus.
 3. **Paket exportieren** (rechts): Paketname, ID, Version, Autor prüfen,
    „Paket prüfen“, dann „JSON herunterladen“.
@@ -61,13 +63,17 @@ ohne erneuten Creator-Export).
 ## Grenzen (bewusst einfach)
 
 - Ein Paket enthält **einen Abschnitt** mit bis zu 50 Aufgaben.
-- Typen: Text-Auswahl, Bild → Wort, Bild-Auswahl, Diktat, Zahleneingabe.
+- Typen: Text-Auswahl, Bild → Wort, Bild-Auswahl, Tierstimme (Hören → Bild),
+  Diktat, Zahleneingabe.
 - Bilder werden nur **referenziert** (`res://assets/...`); es werden keine
   neuen Bilddateien hochgeladen.
+- **Tierstimmen** werden ebenfalls nur referenziert. Bei „Tierstimme“ wählst
+  du ein Tier, hörst die Aufnahme an und setzt mit einem Klick vier Tierbilder
+  als Antworten ein. Exportiert wird eine `audio`-Aufgabe mit `animal`.
 - Die Bildliste liegt in `creator/images.js`. Der Generator liest
-  `data/picture_index.json` **und** scannt `assets/ui/pictures/` sowie
-  `assets/ui/animals/`. Nach neuen Bildern:
-  `python3 tools/generate_creator_images.py`.
+  `data/picture_index.json`, `data/animal_sounds.json` **und** scannt
+  `assets/ui/pictures/` sowie `assets/ui/animals/`. Nach neuen Bildern oder
+  Tierstimmen: `python3 tools/generate_creator_images.py`.
   Einträge in `data/picture_index.json` sind optional, geben aber schönere
   Namen/Artikel/Englisch ab.
 - **Neue Bilddateien brauchen ein App-Update.** Ein Content-Paket enthält nur

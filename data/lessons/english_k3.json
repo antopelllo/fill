@@ -936,7 +936,7 @@
         {
           "type": "order",
           "prompt": "Ordne die Wochentage.",
-          "spoken": "Ordne die Wochentage.",
+          "spoken": "Put the days in order.",
           "tiles": [
             "Monday",
             "Tuesday",
@@ -944,12 +944,13 @@
           ],
           "joiner": " ",
           "answer": "Monday Tuesday Wednesday",
-          "id": "en_k3_s04_t08"
+          "id": "en_k3_s04_t08",
+          "spoken_language": "en"
         },
         {
           "type": "order",
           "prompt": "Ordne die Wochentage.",
-          "spoken": "Ordne die Wochentage.",
+          "spoken": "Put the days in order.",
           "tiles": [
             "Tuesday",
             "Wednesday",
@@ -957,12 +958,13 @@
           ],
           "joiner": " ",
           "answer": "Tuesday Wednesday Thursday",
-          "id": "en_k3_s04_t09"
+          "id": "en_k3_s04_t09",
+          "spoken_language": "en"
         },
         {
           "type": "order",
           "prompt": "Ordne die Wochentage.",
-          "spoken": "Ordne die Wochentage.",
+          "spoken": "Put the days in order.",
           "tiles": [
             "Wednesday",
             "Thursday",
@@ -970,12 +972,13 @@
           ],
           "joiner": " ",
           "answer": "Wednesday Thursday Friday",
-          "id": "en_k3_s04_t10"
+          "id": "en_k3_s04_t10",
+          "spoken_language": "en"
         },
         {
           "type": "order",
           "prompt": "Ordne die Wochentage.",
-          "spoken": "Ordne die Wochentage.",
+          "spoken": "Put the days in order.",
           "tiles": [
             "Thursday",
             "Friday",
@@ -983,12 +986,13 @@
           ],
           "joiner": " ",
           "answer": "Thursday Friday Saturday",
-          "id": "en_k3_s04_t11"
+          "id": "en_k3_s04_t11",
+          "spoken_language": "en"
         },
         {
           "type": "order",
           "prompt": "Ordne die Wochentage.",
-          "spoken": "Ordne die Wochentage.",
+          "spoken": "Put the days in order.",
           "tiles": [
             "Friday",
             "Saturday",
@@ -996,7 +1000,8 @@
           ],
           "joiner": " ",
           "answer": "Friday Saturday Sunday",
-          "id": "en_k3_s04_t12"
+          "id": "en_k3_s04_t12",
+          "spoken_language": "en"
         }
       ]
     },

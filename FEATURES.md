@@ -10,6 +10,10 @@ eigene Bühnen, Rückweg zum Mini-Spiele-Hub). FillCode, FillEnglish und die
 erweiterten Mathe-Generatoren sind integriert.
 **UI/UX-Stand:** Hauptmenü mit Profil (Name, Avatar, Klasse), „Weiterlernen“-Hero,
 Tagesziel-Ring, Sticker-Vorschau und sechs Fächerkarten mit Icons und Fortschritt.
+Bei breiten Screens stehen die sechs Fächer in einer Reihe; Untertitel wandern in
+den Tooltip, damit die Kacheln aufgeräumt bleiben. Der Tagesziel-Ring zeigt
+„x/y“ und „Aufgaben geschafft“ zweizeilig innerhalb des Kreises; die Sidebar
+beschränkt sich auf Heute, Wiederholen und die Sticker-Vorschau.
 Onboarding-Profil beim ersten Start, Profilbearbeitung im Hauptmenü und
 Elternbereich, kindgerechte Fächernamen, neue Lektionskopfzeile mit Zähler,
 Tipp-/Vorlese-Status, Exit-Bestätigung und farbenblind-sichere Fortschrittsicons.
@@ -74,14 +78,15 @@ und Analytics-Tabs entstehen automatisch aus der Registry.
 
 ### FillEnglish (`fill_english`) – aktiv, Klassen 1–4
 
-- `english_k1.json`: 10 Abschnitte (Hello, Animals, Colours, Numbers, Toys,
-  Family, Phonics, Classroom, Memory, Clothes/Jobs), 120 Aufgaben.
+- `english_k1.json`: 11 Abschnitte (Hello, Animals, Colours, Numbers, Toys,
+  Family, Phonics, Classroom, Memory, Clothes/Jobs, Days of the week),
+  130 Aufgaben.
 - `english_k2.json`: 9 Abschnitte (+ Listen & Do, Sight Words, Satzbau),
   108 Aufgaben.
 - `english_k3.json`: 9 Abschnitte (+ Story Time, A/An & Plurals), 108 Aufgaben.
 - `english_k4.json`: 11 Abschnitte (+ Reading: Why?, Write & Explain),
   132 Aufgaben.
-- **468 Aufgaben in 39 Abschnitten**; Prototyp der neuen Interaktionen:
+- **478 Aufgaben in 40 Abschnitten**; Prototyp der neuen Interaktionen:
   Phonics-Paare, TPR-Bildhören (`scene_tap`), Memory, Sortieren, Geschichten
   mit PEER/CROWD-Fragen, Fehler finden, englische Tastatur und Erklär-Aufgaben.
 - Choice-, Audio- und Bildaufgaben mit deutschem Prompt, englischer Antwort,
@@ -310,13 +315,13 @@ Start nur mit mindestens eine Münze; jeder Versuch (auch „Nochmal“) kostet
   `set_minigames_enabled()`); bei „Aus“ zeigen Hauptmenü und Minigame-Hub
   „Von Eltern gesperrt“.
 - **Lautstärke:** getrennte Regler für Systemtöne (`settings.sfx_volume`) und
-  Sprache (`settings.tts_volume`) mit Prozentanzeige; ein dritter Regler für
-  Musik ist vorbereitet (`settings.music_volume`), aber deaktiviert, bis Musik
-  eingebaut ist. Beim Loslassen gibt es eine kurze Probe: ein SFX-Klick bzw.
-  „Hallo! Ich bin Fill.“ über die eingestellte Sprachlautstärke.
+  Sprache (`settings.tts_volume`) mit Prozentanzeige. Beim Loslassen gibt es
+  eine kurze Probe: ein SFX-Klick bzw. „Hallo! Ich bin Fill.“ über die
+  eingestellte Sprachlautstärke. `settings.music_volume` bleibt für spätere
+  Musik im Save-Schema, hat aber bewusst keinen sichtbaren Regler mehr.
 - **Getrennte Regelung:** SFX und Sprache werden getrennt geregelt; die Sprachlautstärke
   wirkt auf Piper/Web-Browser und den System-TTS-Volume-Parameter (`spd-say -i`
-  bzw. Android-TTS). Musik erhält später denselben Regler.
+  bzw. Android-TTS).
 - **Analytics-Tabs:** pro Fach automatisch aus der `SubjectRegistry`, mit
   Abschnitten (abgeschlossen/versucht), Aufgaben, richtigen Antworten,
   Erfolgsquote, Lernzeit und Datum; Fortschrittsbalken.
@@ -379,6 +384,18 @@ Start nur mit mindestens eine Münze; jeder Versuch (auch „Nochmal“) kostet
 - Eigene Dateien unter `res://assets/audio/<name>.ogg` bzw. `.wav` überschreiben
   den Built-in-Sound; Lautstärke über `SFXManager.set_volume()` in
   `settings.sfx_volume` oder den Eltern-Regler.
+- **Tierstimmen:** `assets/audio/animals/<id>.ogg` (17 Aufnahmen),
+  Manifest `data/animal_sounds.json`, Aufruf `SFXManager.play_animal("hund")`;
+  `has_animal(id)` prüft, ob eine Datei vorhanden ist. Herkunft und Lizenzen:
+  `LICENSES/ANIMAL-SOUNDS.md`. Fisch, Schnecke und Maus haben bewusst keinen
+  Ton (keine für Menschen hörbare Lautäußerung bzw. nur Ultraschall).
+- **Tierstimmen in Aufgaben:** `type: "audio"` plus `animal: "<id>"`; der
+  Button heißt dann „Tierstimme anhören“ und spielt die Aufnahme statt TTS.
+  Der Autoload `AnimalSounds` liefert Liste, Labels, Bildpfade und Choice-
+  Objekte. In den Lektionen `de_k0_s01`, `en_k1_s01`, `su_k0_s03` und
+  `su_k1_s02` sind Tierstimmen-Aufgaben enthalten; der Aufgaben-Generator
+  (Elternbereich), der Paket-Editor und der Web-Creator bieten den Typ
+  „Tierstimme“ an.
 
 ## 7. Minigame-Hub
 

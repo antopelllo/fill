@@ -1,0 +1,56 @@
+# Changelog
+
+Alle wichtigen Änderungen an Fill. Das Format orientiert sich an
+[Keep a Changelog](https://keepachangelog.com/de/1.1.0/), die Versionen an
+[Semantic Versioning](https://semver.org/lang/de/).
+
+## [1.0.0] – 2026-11-27
+
+Erste öffentliche Version.
+
+### Fächer und Inhalte
+
+- **FillMath**, **FillDeutsch**, **FillEnglish**, **FillCode**, **FillSach**
+  und **FillMedien** für Vorschule bis Klasse 4.
+- Über 2.000 Aufgaben in 175 Abschnitten, zusätzlich 31.500 generierte
+  Mathe-Aufgaben.
+- Eigene Aufgaben-Sammlungen und Offline-Content-Pakete (Import/Export im
+  Elternbereich, Bearbeiten importierter Pakete).
+- Web-Creator (`creator/index.html`) für Aufgaben-Pakete ohne Installation.
+
+### Tierstimmen
+
+- 17 freie Tieraufnahmen (14× CC0, 1× Public Domain, 2× CC BY) in
+  `assets/audio/animals/`, mono 44,1 kHz, OGG Vorbis.
+- Neuer Aufgabentyp: `type: "audio"` mit `animal: "<id>"` – das Kind hört die
+  Stimme und wählt das passende Tierbild.
+- Tierstimmen-Aufgaben in Deutsch (Vorschule), Englisch (Klasse 1) und
+  Sachunterricht (Vorschule/Klasse 1).
+- Auswahl und Vorschau im Aufgaben-Generator (Elternbereich), im Paket-Editor
+  und im Web-Creator (inkl. „4 Tierbilder einsetzen“).
+- Herkunft, Urheber und Lizenzen: `LICENSES/ANIMAL-SOUNDS.md`; maschinenlesbar
+  in `data/animal_sounds.json`.
+
+### Minigames und Motivation
+
+- **Fill Flight**, **Lemon Jump** und **Fill Catcher** mit Countdown, Pause,
+  Medaillen, Combos und Fieber-Modus.
+- Münzen, Sticker, Wochenauftrag, Review-Queue und Fortschrittsanzeige.
+
+### Technik und Datenschutz
+
+- Godot 4.7 (GDScript), Android/Web/Linux, Querformat 1280×720.
+- Keine Werbung, keine In-App-Käufe, kein Tracking, keine Internet-Berechtigung
+  in der Android-App; alle Daten bleiben lokal.
+- Sprachausgabe über System-TTS (Android/Linux) bzw. Browser-TTS; optional
+  Piper im Web-/Linux-Release.
+- Lizenz-/Credits-Bildschirm im Elternbereich, vollständige
+  Drittanbieter-Hinweise in `THIRD-PARTY-NOTICES.md` und `LICENSES/`.
+
+### Release
+
+- Android: signierte APK und signiertes AAB (Package `org.fill.learning`,
+  versionCode 1, minSdk 24, targetSdk 36).
+- F-Droid: unsigniertes APK-Preset, Build-Rezept und Metadaten-Vorlage unter
+  `fdroid/`.
+- itch.io: permissiver Web-Build ohne GPL-Komponenten (ca. 43 MB).

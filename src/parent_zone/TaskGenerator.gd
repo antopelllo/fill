@@ -50,8 +50,9 @@ const TASK_TYPES := {
 		"description": "Ein Geräusch oder Wort wird abgespielt, dann wird eine Antwort gewählt.",
 		"default_prompt": "Hör zu und tippe auf die richtige Antwort.",
 		"fields": [
+			{"key": "animal", "label": "Tierstimme (optional)", "kind": "animal", "default": ""},
 			{"key": "choices", "label": "Antwortmöglichkeiten", "kind": "choices"},
-			{"key": "audio_path", "label": "Audiodatei (optional, sonst Vorlesen)", "kind": "asset", "asset_mode": "audio", "default": ""}
+			{"key": "audio_path", "label": "Eigene Audiodatei (optional, sonst Vorlesen)", "kind": "asset", "asset_mode": "audio", "default": ""}
 		]
 	},
 	"drag": {
@@ -2668,6 +2669,8 @@ func _rebuild_type_fields() -> void:
 				_field_controls[key] = edit
 			"asset":
 				_type_fields_host.add_child(_make_asset_field(key, value, str(field.get("asset_mode", "image"))))
+			"animal":
+				_type_fields_host.add_child(_make_animal_field(key, str(value)))
 			"json":
 				var edit := _make_text_edit(90)
 				edit.add_theme_font_override("font", FillTheme.regular_font())
@@ -2721,6 +2724,99 @@ func _make_asset_field(key: String, value: Variant, mode: String) -> Control:
 		preview = null
 	_asset_controls[key] = {"path": path_edit, "preview": preview, "mode": mode}
 	return row
+
+
+func _make_animal_field(key: String, value: String) -> Control:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 6)
+	var option := OptionButton.new()
+	option.custom_minimum_size = Vector2(0, 40)
+	option.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	option.focus_mode = Control.FOCUS_ALL
+	option.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	FillTheme.apply_button_skin(option, FillTheme.WHITE, FillTheme.TEAL_DEEP, 14)
+	FillTheme.style_button_text(option, 15, FillTheme.TEAL_DEEP)
+	option.add_item("— keine Tierstimme —")
+	option.set_item_metadata(0, "")
+	var selected := 0
+	for animal in AnimalSounds.all():
+		var animal_id := str(animal.get("id", ""))
+		var index := option.item_count
+		option.add_item(str(animal.get("de", animal_id)))
+		option.set_item_metadata(index, animal_id)
+		if animal_id == value:
+			selected = index
+	if option.item_count > 0:
+		option.select(selected)
+	row.add_child(option)
+	var play := Button.new()
+	play.text = "🔊 Anhören"
+	play.custom_minimum_size = Vector2(130, 40)
+	play.focus_mode = Control.FOCUS_ALL
+	play.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	FillTheme.apply_button_skin(play, Color("#DDF4F7"), FillTheme.TEAL_DEEP, 14)
+	FillTheme.style_button_text(play, 14, FillTheme.TEAL_DEEP)
+	play.disabled = _animal_id_at(option, option.selected).is_empty()
+	row.add_child(play)
+	var fill := Button.new()
+	fill.text = "4 Tierbilder einsetzen"
+	fill.custom_minimum_size = Vector2(190, 40)
+	fill.focus_mode = Control.FOCUS_ALL
+	fill.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	FillTheme.apply_button_skin(fill, FillTheme.WHITE, FillTheme.TEAL_DEEP, 14)
+	FillTheme.style_button_text(fill, 14, FillTheme.TEAL_DEEP)
+	fill.disabled = play.disabled
+	row.add_child(fill)
+	option.item_selected.connect(func(index: int) -> void:
+		var animal_id := _animal_id_at(option, index)
+		play.disabled = animal_id.is_empty()
+		fill.disabled = animal_id.is_empty()
+	)
+	play.pressed.connect(func() -> void:
+		var animal_id := _animal_id_at(option, option.selected)
+		if not animal_id.is_empty():
+			AnimalSounds.play(animal_id)
+	)
+	fill.pressed.connect(func() -> void:
+		var animal_id := _animal_id_at(option, option.selected)
+		if not animal_id.is_empty():
+			_fill_animal_choices(animal_id)
+	)
+	_field_controls[key] = option
+	return row
+
+
+func _animal_id_at(option: OptionButton, index: int) -> String:
+	if option == null or index < 0 or index >= option.item_count:
+		return ""
+	return str(option.get_item_metadata(index))
+
+
+func _fill_animal_choices(animal_id: String) -> void:
+	if not AnimalSounds.has_sound(animal_id):
+		return
+	var others: Array[Dictionary] = []
+	for animal in AnimalSounds.all():
+		if str(animal.get("id", "")) != animal_id:
+			others.append(animal)
+	others.shuffle()
+	var wanted := AnimalSounds.label(animal_id)
+	var choices: Array = [{"value": wanted, "label": wanted, "image": AnimalSounds.image_path(animal_id)}]
+	for index in mini(3, others.size()):
+		var other := others[index]
+		var text := str(other.get("de", other.get("id", "")))
+		var choice := {"value": text, "label": text}
+		var image := str(other.get("image", ""))
+		if not image.is_empty():
+			choice["image"] = image
+		choices.append(choice)
+	choices.shuffle()
+	_draft["animal"] = animal_id
+	_draft["choices"] = choices
+	_task_answer_edit.text = wanted
+	_draft["answer"] = wanted
+	_rebuild_type_fields()
+	_set_status("Tierstimme %s eingesetzt. Antworten kannst du oben anpassen." % wanted, false)
 
 
 func _build_choices_editor(value: Variant) -> void:
@@ -3111,6 +3207,11 @@ func _collect_dynamic_fields() -> Dictionary:
 					result[key] = str(option.get_item_metadata(option.selected))
 				else:
 					result[key] = str(field.get("default", ""))
+			"animal":
+				var animal_option := _field_controls.get(key) as OptionButton
+				var animal_id := _animal_id_at(animal_option, animal_option.selected if animal_option != null else -1)
+				if not animal_id.is_empty():
+					result[key] = animal_id
 			"cell":
 				var controls: Variant = _field_controls.get(key, null)
 				if controls is Dictionary:
@@ -3430,6 +3531,9 @@ func _on_save_task_pressed() -> void:
 
 func _validate_task(task: Dictionary) -> String:
 	var type_id := str(task.get("type", "choice"))
+	var animal_id := str(task.get("animal", "")).strip_edges()
+	if not animal_id.is_empty() and not AnimalSounds.has_sound(animal_id):
+		return "Die gewählte Tierstimme ist unbekannt."
 	var choices_value: Variant = task.get("choices", [])
 	var choices: Array = choices_value as Array if choices_value is Array else []
 	match type_id:

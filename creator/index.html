@@ -221,6 +221,9 @@
   .image-slot-btn:hover { border-color: var(--teal); background: #EAF6F7; }
   .image-slot-btn img { width: 44px; height: 44px; object-fit: contain; border-radius: 8px; background: #fff; }
   .image-slot-btn span { font-weight: 600; font-size: 13px; }
+  .sound-slot { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 6px; }
+  .sound-slot select { min-width: 220px; }
+  .sound-slot .hint { flex-basis: 100%; }
   .choice:not(.with-image) { grid-template-columns: 28px 1fr 34px; }
   .choice.with-image { grid-template-columns: 28px 1fr 74px 34px; }
   .choice-image-btn {
@@ -342,6 +345,7 @@
           <option value="choice">Text-Auswahl</option>
           <option value="image_prompt">Bild → Wort</option>
           <option value="image_choice">Bild-Auswahl</option>
+          <option value="animal_sound">Tierstimme (Hören → Bild)</option>
           <option value="dictation">Diktat</option>
           <option value="numpad">Zahleneingabe</option>
         </select>
@@ -359,6 +363,16 @@
       </div>
       <input type="hidden" id="promptImage">
       <div class="hint">Bild aus der Fill-Bibliothek anklicken – kein Pfad tippen.</div>
+    </div>
+
+    <div id="soundBox" style="display:none">
+      <label class="field" for="animalSound">Tierstimme</label>
+      <div class="sound-slot">
+        <select id="animalSound"></select>
+        <button class="btn soft small" id="playAnimalSound" type="button">🔊 Anhören</button>
+        <button class="btn soft small" id="fillAnimalChoices" type="button">4 Tierbilder einsetzen</button>
+      </div>
+      <div class="hint">Das Kind hört die Stimme und wählt das passende Tierbild. Die Antworten werden automatisch gefüllt.</div>
     </div>
 
     <div id="spokenBox">
@@ -505,12 +519,14 @@
     choice: "Text-Auswahl",
     image_prompt: "Bild → Wort",
     image_choice: "Bild-Auswahl",
+    animal_sound: "Tierstimme",
     dictation: "Diktat",
     numpad: "Zahleneingabe"
   };
 
   const IMAGE_DATA = window.FILL_IMAGES || { images: [], categories: [] };
   const IMAGES = Array.isArray(IMAGE_DATA.images) ? IMAGE_DATA.images : [];
+  const SOUNDS = Array.isArray(IMAGE_DATA.sounds) ? IMAGE_DATA.sounds : [];
 
   const state = {
     tasks: [],
@@ -563,7 +579,7 @@
   }
 
   function hasChoices(type = currentType()) {
-    return type === "choice" || type === "image_prompt" || type === "image_choice";
+    return type === "choice" || type === "image_prompt" || type === "image_choice" || type === "animal_sound";
   }
 
   function updateFormVisibility() {
@@ -571,7 +587,8 @@
     const choiceMode = hasChoices(type);
     $("choicesBox").style.display = choiceMode ? "" : "none";
     $("answerBox").style.display = choiceMode ? "none" : "";
-    $("imagePromptBox").style.display = (type === "dictation" || type === "numpad" || type === "image_choice") ? "none" : "";
+    $("imagePromptBox").style.display = (type === "dictation" || type === "numpad" || type === "image_choice" || type === "animal_sound") ? "none" : "";
+    $("soundBox").style.display = type === "animal_sound" ? "" : "none";
     $("spokenBox").style.display = (type === "numpad") ? "none" : "";
     $("spoken").placeholder = type === "dictation"
       ? "Das Wort, das vorgelesen wird (z. B. spielen)."
@@ -680,7 +697,7 @@
 
   function renderChoiceRowsFrom(choices) {
     const type = currentType();
-    const withImage = type === "image_choice";
+    const withImage = type === "image_choice" || type === "animal_sound";
     const host = $("choiceRows");
     host.innerHTML = choices.map((choice, index) => {
       const imageCell = withImage
@@ -726,7 +743,58 @@
     renderPreview();
   });
 
-  $("taskType").addEventListener("change", updateFormVisibility);
+  function selectedSound() {
+    const id = $("animalSound").value;
+    return SOUNDS.find((sound) => sound.id === id) || null;
+  }
+
+  function buildSoundOptions() {
+    $("animalSound").innerHTML = SOUNDS
+      .map((sound) => `<option value="${escapeHtml(sound.id)}">${escapeHtml(sound.label)}</option>`)
+      .join("");
+  }
+
+  function soundLabel(sound) {
+    const language = $("packLanguage").value || "de";
+    return language.startsWith("en") ? (sound.en || sound.label) : sound.label;
+  }
+
+  function animalChoices(animalId) {
+    const target = SOUNDS.find((sound) => sound.id === animalId) || SOUNDS[0];
+    if (!target) return [];
+    const others = SOUNDS.filter((sound) => sound.id !== target.id)
+      .sort(() => Math.random() - 0.5).slice(0, 3);
+    const picked = [target, ...others].sort(() => Math.random() - 0.5);
+    return picked.map((sound) => ({
+      label: soundLabel(sound),
+      image: sound.image || "",
+      correct: sound.id === target.id
+    }));
+  }
+
+  function applyAnimalChoices() {
+    const sound = selectedSound();
+    if (!sound) { toast("Keine Tierstimme ausgewählt."); return; }
+    renderChoiceRowsFrom(animalChoices(sound.id));
+    renderPreview();
+  }
+
+  $("animalSound").addEventListener("change", applyAnimalChoices);
+  $("packLanguage").addEventListener("change", () => {
+    if (currentType() === "animal_sound") applyAnimalChoices();
+  });
+  $("fillAnimalChoices").addEventListener("click", applyAnimalChoices);
+  $("playAnimalSound").addEventListener("click", () => {
+    const sound = selectedSound();
+    if (!sound) return;
+    const audio = new Audio(assetSrc(sound.path));
+    audio.play().catch(() => toast("Vorschau nicht möglich (Datei fehlt?)."));
+  });
+
+  $("taskType").addEventListener("change", () => {
+    updateFormVisibility();
+    if (currentType() === "animal_sound") applyAnimalChoices();
+  });
   $("subject").addEventListener("change", () => {
     const subject = $("subject").value;
     if ((subject === "fill_english") && Number($("grade").value) === 0) $("grade").value = "1";
@@ -744,12 +812,13 @@
     const choices = choiceMode ? readChoices() : [];
     const correct = choices.find((choice) => choice.correct);
     const task = {
-      type: type === "image_prompt" ? "choice" : (type === "image_choice" ? "choice" : type),
+      type: type === "image_prompt" ? "choice" : (type === "image_choice" ? "choice" : (type === "animal_sound" ? "audio" : type)),
       formType: type,
       prompt: $("prompt").value.trim(),
       spoken: $("spoken").value.trim(),
       hint: $("hint").value.trim(),
       promptImage: $("promptImage").value.trim(),
+      animal: type === "animal_sound" ? $("animalSound").value : "",
       answer: choiceMode ? (correct ? correct.label : "") : $("answer").value.trim(),
       choices: choices,
       hadImageChoice: type === "image_choice"
@@ -770,6 +839,16 @@
     if (task.formType === "image_choice") {
       if (task.choices.filter((choice) => choice.label).length < 2) errors.push("Mindestens zwei Bild-Antworten.");
       if (!task.choices.some((choice) => choice.correct && choice.label)) errors.push("Richtige Bild-Antwort ankreuzen.");
+    }
+    if (task.formType === "animal_sound") {
+      const sound = SOUNDS.find((item) => item.id === task.animal);
+      if (!sound) errors.push("Bitte eine Tierstimme wählen.");
+      const filled = task.choices.filter((choice) => choice.label);
+      if (filled.length < 2) errors.push("Mindestens zwei Tierbilder als Antworten.");
+      if (!task.choices.some((choice) => choice.correct && choice.label)) errors.push("Richtige Antwort ankreuzen.");
+      if (sound && !filled.some((choice) => choice.label === soundLabel(sound))) {
+        errors.push("Das gewählte Tier muss unter den Antworten sein.");
+      }
     }
     if (task.formType === "dictation") {
       if (!task.answer) errors.push("Die Lösung fehlt.");
@@ -824,6 +903,7 @@
     $("spoken").value = task.spoken || "";
     $("hint").value = task.hint || "";
     $("promptImage").value = task.promptImage || "";
+    $("animalSound").value = task.animal || "";
     updatePromptImageButton();
     $("answer").value = task.answer || "";
     updateFormVisibility();
@@ -886,7 +966,7 @@
 
     const draft = readForm();
     const prompt = draft.prompt || "(Frage fehlt)";
-    const image = (draft.promptImage && type !== "image_choice") ? `<img class="preview-image" src="${escapeHtml(assetSrc(draft.promptImage))}" alt="" onerror="this.style.display='none'">` : "";
+    const image = (draft.promptImage && type !== "image_choice" && type !== "animal_sound") ? `<img class="preview-image" src="${escapeHtml(assetSrc(draft.promptImage))}" alt="" onerror="this.style.display='none'">` : "";
     let body = "";
     if (type === "choice") {
       body = draft.choices.filter((choice) => choice.label).map((choice) => `
@@ -896,6 +976,12 @@
         <div class="preview-choice">${escapeHtml(choice.label)}</div>`).join("");
     } else if (type === "image_choice") {
       body = draft.choices.filter((choice) => choice.label).map((choice) => `
+        <div class="preview-choice">
+          ${choice.image ? `<img src="${escapeHtml(assetSrc(choice.image))}" alt="" onerror="this.style.display='none'">` : ""}
+          ${escapeHtml(choice.label)}
+        </div>`).join("");
+    } else if (type === "animal_sound") {
+      body = `<div class="preview-input">🔊 Tierstimme …</div>` + draft.choices.filter((choice) => choice.label).map((choice) => `
         <div class="preview-choice">
           ${choice.image ? `<img src="${escapeHtml(assetSrc(choice.image))}" alt="" onerror="this.style.display='none'">` : ""}
           ${escapeHtml(choice.label)}
@@ -942,6 +1028,15 @@
         base.choices = task.choices.map((choice) => choice.label).filter(Boolean);
         base.answer = (task.choices.find((choice) => choice.correct) || {}).label || "";
       } else if (task.formType === "image_choice") {
+        base.choices = task.choices.filter((choice) => choice.label).map((choice) => {
+          const obj = { value: choice.label, label: choice.label };
+          if (choice.image) obj.image = choice.image;
+          return obj;
+        });
+        base.answer = (task.choices.find((choice) => choice.correct) || {}).label || "";
+      } else if (task.formType === "animal_sound") {
+        base.type = "audio";
+        if (task.animal) base.animal = task.animal;
         base.choices = task.choices.filter((choice) => choice.label).map((choice) => {
           const obj = { value: choice.label, label: choice.label };
           if (choice.image) obj.image = choice.image;
@@ -1001,6 +1096,18 @@
       }
       if ((task.type === "dictation" || task.type === "numpad") && !task.answer) {
         errors.push(`Aufgabe ${task.id}: Lösung fehlt.`);
+      }
+      if (task.type === "audio" && task.animal) {
+        if (!SOUNDS.some((sound) => sound.id === task.animal)) {
+          errors.push(`Aufgabe ${task.id}: unbekannte Tierstimme.`);
+        }
+        if (!Array.isArray(task.choices) || task.choices.length < 2) {
+          errors.push(`Aufgabe ${task.id}: mindestens zwei Tierbilder.`);
+        }
+        if (!task.answer) errors.push(`Aufgabe ${task.id}: richtige Antwort fehlt.`);
+        if (Array.isArray(task.choices) && !task.choices.some((choice) => (typeof choice === "string" ? choice : choice.value) === task.answer)) {
+          errors.push(`Aufgabe ${task.id}: Antwort kommt in den Auswahlmöglichkeiten nicht vor.`);
+        }
       }
     });
     return errors;
@@ -1180,6 +1287,7 @@
   });
 
   // Initialisierung
+  buildSoundOptions();
   restoreDraft();
   buildImagePicker();
   updatePromptImageButton();

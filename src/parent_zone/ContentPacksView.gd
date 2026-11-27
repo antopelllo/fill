@@ -132,7 +132,7 @@ func _build() -> void:
 	scroll.add_child(_list)
 
 	var footer := Label.new()
-	footer.text = "Pakete liegen lokal unter user://content_packs/. Es wird nichts hochgeladen."
+	footer.text = "Pakete liegen lokal unter user://content_packs/. Es wird nichts hochgeladen. Nur Pakete aus vertrauenswürdiger Quelle importieren."
 	footer.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	FillTheme.style_label(footer, 12, FillTheme.MUTED, false)
 	box.add_child(footer)

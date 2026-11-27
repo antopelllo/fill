@@ -10,7 +10,7 @@
       "tasks": [
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "prompt": "Schreibe das Wort. Achte auf Groß- und Kleinschreibung.",
           "spoken": "Affe",
           "answer": "Affe",
           "id": "de_k1_s01_t01",
@@ -18,7 +18,7 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "prompt": "Schreibe das Wort. Achte auf Groß- und Kleinschreibung.",
           "spoken": "Ampel",
           "answer": "Ampel",
           "id": "de_k1_s01_t02",
@@ -26,7 +26,7 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "prompt": "Schreibe das Wort. Achte auf Groß- und Kleinschreibung.",
           "spoken": "Apfel",
           "answer": "Apfel",
           "id": "de_k1_s01_t03",
@@ -34,7 +34,7 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "prompt": "Schreibe das Wort. Achte auf Groß- und Kleinschreibung.",
           "spoken": "Ameise",
           "answer": "Ameise",
           "id": "de_k1_s01_t04",
@@ -42,7 +42,7 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "prompt": "Schreibe das Wort. Achte auf Groß- und Kleinschreibung.",
           "spoken": "Arm",
           "answer": "Arm",
           "id": "de_k1_s01_t05",
@@ -50,7 +50,7 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "prompt": "Schreibe das Wort. Achte auf Groß- und Kleinschreibung.",
           "spoken": "Ananas",
           "answer": "Ananas",
           "id": "de_k1_s01_t06",
@@ -58,7 +58,7 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "prompt": "Schreibe das Wort. Achte auf Groß- und Kleinschreibung.",
           "spoken": "Auto",
           "answer": "Auto",
           "id": "de_k1_s01_t07",
@@ -66,7 +66,7 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "prompt": "Schreibe das Wort. Achte auf Groß- und Kleinschreibung.",
           "spoken": "Auge",
           "answer": "Auge",
           "id": "de_k1_s01_t08",
@@ -74,7 +74,7 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "prompt": "Schreibe das Wort. Achte auf Groß- und Kleinschreibung.",
           "spoken": "Ast",
           "answer": "Ast",
           "id": "de_k1_s01_t09",
@@ -82,7 +82,7 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "prompt": "Schreibe das Wort. Achte auf Groß- und Kleinschreibung.",
           "spoken": "Alarm",
           "answer": "Alarm",
           "id": "de_k1_s01_t10",
@@ -90,7 +90,7 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "prompt": "Schreibe das Wort. Achte auf Groß- und Kleinschreibung.",
           "spoken": "Aprikose",
           "answer": "Aprikose",
           "id": "de_k1_s01_t11",
@@ -98,13 +98,14 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "prompt": "Schreibe das Wort. Achte auf Groß- und Kleinschreibung.",
           "spoken": "Amsel",
           "answer": "Amsel",
           "id": "de_k1_s01_t12",
           "context": "Eine Amsel singt im Garten. Die Amsel hat schwarze Federn."
         }
-      ]
+      ],
+      "case_sensitive": true
     },
     {
       "id": "de_k1_s02",
@@ -113,7 +114,7 @@
       "tasks": [
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "prompt": "Schreibe das Wort. Achte auf Groß- und Kleinschreibung.",
           "spoken": "Maus",
           "answer": "Maus",
           "id": "de_k1_s02_t01",
@@ -121,7 +122,7 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "prompt": "Schreibe das Wort. Achte auf Groß- und Kleinschreibung.",
           "spoken": "Mond",
           "answer": "Mond",
           "id": "de_k1_s02_t02",
@@ -129,7 +130,7 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "prompt": "Schreibe das Wort. Achte auf Groß- und Kleinschreibung.",
           "spoken": "Mama",
           "answer": "Mama",
           "id": "de_k1_s02_t03",
@@ -137,7 +138,7 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "prompt": "Schreibe das Wort. Achte auf Groß- und Kleinschreibung.",
           "spoken": "Melone",
           "answer": "Melone",
           "id": "de_k1_s02_t04",
@@ -145,7 +146,7 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "prompt": "Schreibe das Wort. Achte auf Groß- und Kleinschreibung.",
           "spoken": "Mofa",
           "answer": "Mofa",
           "id": "de_k1_s02_t05",
@@ -153,7 +154,7 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "prompt": "Schreibe das Wort. Achte auf Groß- und Kleinschreibung.",
           "spoken": "Mut",
           "answer": "Mut",
           "id": "de_k1_s02_t06",
@@ -161,7 +162,7 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "prompt": "Schreibe das Wort. Achte auf Groß- und Kleinschreibung.",
           "spoken": "Magnet",
           "answer": "Magnet",
           "id": "de_k1_s02_t07",
@@ -169,7 +170,7 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "prompt": "Schreibe das Wort. Achte auf Groß- und Kleinschreibung.",
           "spoken": "Mango",
           "answer": "Mango",
           "id": "de_k1_s02_t08",
@@ -177,7 +178,7 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "prompt": "Schreibe das Wort. Achte auf Groß- und Kleinschreibung.",
           "spoken": "Mantel",
           "answer": "Mantel",
           "id": "de_k1_s02_t09",
@@ -185,7 +186,7 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "prompt": "Schreibe das Wort. Achte auf Groß- und Kleinschreibung.",
           "spoken": "Milch",
           "answer": "Milch",
           "id": "de_k1_s02_t10",
@@ -193,7 +194,7 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "prompt": "Schreibe das Wort. Achte auf Groß- und Kleinschreibung.",
           "spoken": "Mauer",
           "answer": "Mauer",
           "id": "de_k1_s02_t11",
@@ -201,13 +202,14 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "prompt": "Schreibe das Wort. Achte auf Groß- und Kleinschreibung.",
           "spoken": "Mühle",
           "answer": "Mühle",
           "id": "de_k1_s02_t12",
           "context": "Die Mühle mahlt das Korn. Neben der Mühle fließt ein Bach."
         }
-      ]
+      ],
+      "case_sensitive": true
     },
     {
       "id": "de_k1_s03",
@@ -687,7 +689,7 @@
       "tasks": [
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "prompt": "Schreibe das Wort. Achte auf Groß- und Kleinschreibung.",
           "spoken": "Elefant",
           "answer": "Elefant",
           "id": "de_k1_s04_t01",
@@ -695,7 +697,7 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "prompt": "Schreibe das Wort. Achte auf Groß- und Kleinschreibung.",
           "spoken": "Esel",
           "answer": "Esel",
           "id": "de_k1_s04_t02",
@@ -703,7 +705,7 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "prompt": "Schreibe das Wort. Achte auf Groß- und Kleinschreibung.",
           "spoken": "Ente",
           "answer": "Ente",
           "id": "de_k1_s04_t03",
@@ -711,7 +713,7 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "prompt": "Schreibe das Wort. Achte auf Groß- und Kleinschreibung.",
           "spoken": "Eule",
           "answer": "Eule",
           "id": "de_k1_s04_t04",
@@ -719,7 +721,7 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "prompt": "Schreibe das Wort. Achte auf Groß- und Kleinschreibung.",
           "spoken": "Erde",
           "answer": "Erde",
           "id": "de_k1_s04_t05",
@@ -727,7 +729,7 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "prompt": "Schreibe das Wort. Achte auf Groß- und Kleinschreibung.",
           "spoken": "Eimer",
           "answer": "Eimer",
           "id": "de_k1_s04_t06",
@@ -735,7 +737,7 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "prompt": "Schreibe das Wort. Achte auf Groß- und Kleinschreibung.",
           "spoken": "Ecke",
           "answer": "Ecke",
           "id": "de_k1_s04_t07",
@@ -743,7 +745,7 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "prompt": "Schreibe das Wort. Achte auf Groß- und Kleinschreibung.",
           "spoken": "Erbse",
           "answer": "Erbse",
           "id": "de_k1_s04_t08",
@@ -751,7 +753,7 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "prompt": "Schreibe das Wort. Achte auf Groß- und Kleinschreibung.",
           "spoken": "Engel",
           "answer": "Engel",
           "id": "de_k1_s04_t09",
@@ -759,7 +761,7 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "prompt": "Schreibe das Wort. Achte auf Groß- und Kleinschreibung.",
           "spoken": "Eis",
           "answer": "Eis",
           "id": "de_k1_s04_t10",
@@ -767,7 +769,7 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "prompt": "Schreibe das Wort. Achte auf Groß- und Kleinschreibung.",
           "spoken": "Efeu",
           "answer": "Efeu",
           "id": "de_k1_s04_t11",
@@ -775,13 +777,14 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "prompt": "Schreibe das Wort. Achte auf Groß- und Kleinschreibung.",
           "spoken": "Ernte",
           "answer": "Ernte",
           "id": "de_k1_s04_t12",
           "context": "Im Herbst ist die Ernte. Die Bauern feiern die Ernte."
         }
-      ]
+      ],
+      "case_sensitive": true
     },
     {
       "id": "de_k1_s05",
@@ -790,7 +793,7 @@
       "tasks": [
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "prompt": "Schreibe das Wort. Achte auf Groß- und Kleinschreibung.",
           "spoken": "Oma",
           "answer": "Oma",
           "id": "de_k1_s05_t01",
@@ -798,7 +801,7 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "prompt": "Schreibe das Wort. Achte auf Groß- und Kleinschreibung.",
           "spoken": "Opa",
           "answer": "Opa",
           "id": "de_k1_s05_t02",
@@ -806,7 +809,7 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "prompt": "Schreibe das Wort. Achte auf Groß- und Kleinschreibung.",
           "spoken": "Ofen",
           "answer": "Ofen",
           "id": "de_k1_s05_t03",
@@ -814,7 +817,7 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "prompt": "Schreibe das Wort. Achte auf Groß- und Kleinschreibung.",
           "spoken": "Obst",
           "answer": "Obst",
           "id": "de_k1_s05_t04",
@@ -822,7 +825,7 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "prompt": "Schreibe das Wort. Achte auf Groß- und Kleinschreibung.",
           "spoken": "Igel",
           "answer": "Igel",
           "id": "de_k1_s05_t05",
@@ -830,7 +833,7 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "prompt": "Schreibe das Wort. Achte auf Groß- und Kleinschreibung.",
           "spoken": "Insel",
           "answer": "Insel",
           "id": "de_k1_s05_t06",
@@ -838,7 +841,7 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "prompt": "Schreibe das Wort. Achte auf Groß- und Kleinschreibung.",
           "spoken": "Iglu",
           "answer": "Iglu",
           "id": "de_k1_s05_t07",
@@ -846,7 +849,7 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "prompt": "Schreibe das Wort. Achte auf Groß- und Kleinschreibung.",
           "spoken": "Uhu",
           "answer": "Uhu",
           "id": "de_k1_s05_t08",
@@ -854,7 +857,7 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "prompt": "Schreibe das Wort. Achte auf Groß- und Kleinschreibung.",
           "spoken": "Ufo",
           "answer": "Ufo",
           "id": "de_k1_s05_t09",
@@ -862,7 +865,7 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "prompt": "Schreibe das Wort. Achte auf Groß- und Kleinschreibung.",
           "spoken": "Ulme",
           "answer": "Ulme",
           "id": "de_k1_s05_t10",
@@ -870,7 +873,7 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "prompt": "Schreibe das Wort. Achte auf Groß- und Kleinschreibung.",
           "spoken": "Ohr",
           "answer": "Ohr",
           "id": "de_k1_s05_t11",
@@ -878,13 +881,14 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "prompt": "Schreibe das Wort. Achte auf Groß- und Kleinschreibung.",
           "spoken": "Uhr",
           "answer": "Uhr",
           "id": "de_k1_s05_t12",
           "context": "Die Uhr zeigt drei. Ich schaue auf die Uhr."
         }
-      ]
+      ],
+      "case_sensitive": true
     },
     {
       "id": "de_k1_s06",
@@ -1554,7 +1558,7 @@
       "tasks": [
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das du siehst.",
+          "prompt": "Schreibe das Wort zum Bild. Achte auf Groß-/Kleinschreibung.",
           "spoken": "Was siehst du?",
           "answer": "Sofa",
           "prompt_image": "res://assets/ui/pictures/dinge/sofa.png",
@@ -1562,7 +1566,7 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das du siehst.",
+          "prompt": "Schreibe das Wort zum Bild. Achte auf Groß-/Kleinschreibung.",
           "spoken": "Was siehst du?",
           "answer": "Rose",
           "prompt_image": "res://assets/ui/pictures/dinge/rose.png",
@@ -1570,7 +1574,7 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das du siehst.",
+          "prompt": "Schreibe das Wort zum Bild. Achte auf Groß-/Kleinschreibung.",
           "spoken": "Was siehst du?",
           "answer": "Hose",
           "prompt_image": "res://assets/ui/pictures/dinge/hose.png",
@@ -1578,7 +1582,7 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das du siehst.",
+          "prompt": "Schreibe das Wort zum Bild. Achte auf Groß-/Kleinschreibung.",
           "spoken": "Was siehst du?",
           "answer": "Nase",
           "prompt_image": "res://assets/ui/pictures/koerper/nase.png",
@@ -1586,7 +1590,7 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das du siehst.",
+          "prompt": "Schreibe das Wort zum Bild. Achte auf Groß-/Kleinschreibung.",
           "spoken": "Was siehst du?",
           "answer": "Hase",
           "prompt_image": "res://assets/ui/animals/hase.png",
@@ -1594,7 +1598,7 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das du siehst.",
+          "prompt": "Schreibe das Wort zum Bild. Achte auf Groß-/Kleinschreibung.",
           "spoken": "Was siehst du?",
           "answer": "Igel",
           "prompt_image": "res://assets/ui/animals/igel.png",
@@ -1602,7 +1606,7 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das du siehst.",
+          "prompt": "Schreibe das Wort zum Bild. Achte auf Groß-/Kleinschreibung.",
           "spoken": "Was siehst du?",
           "answer": "Rakete",
           "prompt_image": "res://assets/ui/pictures/dinge/rakete.png",
@@ -1610,7 +1614,7 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das du siehst.",
+          "prompt": "Schreibe das Wort zum Bild. Achte auf Groß-/Kleinschreibung.",
           "spoken": "Was siehst du?",
           "answer": "Tomate",
           "prompt_image": "res://assets/ui/pictures/essen/tomate.png",
@@ -1618,7 +1622,7 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das du siehst.",
+          "prompt": "Schreibe das Wort zum Bild. Achte auf Groß-/Kleinschreibung.",
           "spoken": "Was siehst du?",
           "answer": "Banane",
           "prompt_image": "res://assets/ui/pictures/essen/banane.png",
@@ -1626,7 +1630,7 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das du siehst.",
+          "prompt": "Schreibe das Wort zum Bild. Achte auf Groß-/Kleinschreibung.",
           "spoken": "Was siehst du?",
           "answer": "Auto",
           "prompt_image": "res://assets/ui/pictures/dinge/auto.png",
@@ -1634,7 +1638,7 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das du siehst.",
+          "prompt": "Schreibe das Wort zum Bild. Achte auf Groß-/Kleinschreibung.",
           "spoken": "Was siehst du?",
           "answer": "Ball",
           "prompt_image": "res://assets/ui/pictures/dinge/ball.png",
@@ -1642,13 +1646,14 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das du siehst.",
+          "prompt": "Schreibe das Wort zum Bild. Achte auf Groß-/Kleinschreibung.",
           "spoken": "Was siehst du?",
           "answer": "Haus",
           "prompt_image": "res://assets/ui/pictures/dinge/haus.png",
           "id": "de_k1_s09_t12"
         }
-      ]
+      ],
+      "case_sensitive": true
     },
     {
       "id": "de_k1_s10",

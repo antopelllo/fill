@@ -19,7 +19,8 @@ stammen. Es ergänzt `LICENSE` und `LICENSE_AUDIT.md`.
 | Lehrplan-Aufgaben | `data/lessons/*.json` | eigene Formulierungen | Git-Historie, `CONTENT_PLAN.md` |
 | Lernpfad-Generator | `src/subjects/fill_math/MathGenerator.gd` | eigener Code | Quellcode |
 | Soundeffekte | `src/autoload/SFXManager.gd` | prozedural erzeugt | Quellcode, keine Samples |
-| Musik | – | nicht enthalten | `assets/audio/` ist leer |
+| Tierstimmen | `assets/audio/animals/` | BigSoundBank (12× CC0), Wikimedia Commons (2× CC0, 1× Public Domain, 1× CC BY 3.0, 1× CC BY 4.0) | Quell-URL, Urheber und Lizenz pro Datei in `LICENSES/ANIMAL-SOUNDS.md` und `data/animal_sounds.json` |
+| Musik | – | nicht enthalten | – |
 | Sprachausgabe | `assets/tts/web/`, `tools/fetch_piper.sh` | Fremdkomponenten | `LICENSES/`, `THIRD-PARTY-NOTICES.md` |
 | Referenzbilder | `beispiel bilder/`, `bug screenshots/` | Moodboards/Screenshots | **nicht** Teil der App, per `.gitignore` und Exportfilter ausgeschlossen |
 
@@ -43,8 +44,15 @@ stammen. Es ergänzt `LICENSE` und `LICENSE_AUDIT.md`.
 
 - [ ] `.aseprite`-Quellen für alle ausgelieferten PNGs vorhanden
       (`tools/validate_lessons.py` prüft die JSON-Inhalte, nicht die Bilder).
+      **Stand 25.11.2026:** 23 PNGs ohne `.aseprite`-Quelle, u. a.
+      `icon_target`, `icon_bulb`, `icon_app_192`, die drei Minigame-Karten
+      sowie je ein Teil der Medien-/Forschen-Bilder. Vor einer
+      Veröffentlichung Quelle nachziehen oder die Herkunft anders belegen.
 - [ ] `python3 tools/check_brands.py` meldet 0 Treffer.
 - [ ] `LICENSES/` und `THIRD-PARTY-NOTICES.md` liegen in jeder Auslieferung.
+- [ ] Tierstimmen: `LICENSES/ANIMAL-SOUNDS.md` ist in jeder Auslieferung
+      enthalten und im Elternbereich unter **Über Fill & Lizenzen** lesbar
+      (CC-BY-Namensnennung für Affe und Schwein).
 - [ ] In der App unter **Elternbereich → Über Fill & Lizenzen** sind alle
       Lizenztexte lesbar.
 - [ ] Erklärung in Abschnitt 2 ausgefüllt und im Repository abgelegt.

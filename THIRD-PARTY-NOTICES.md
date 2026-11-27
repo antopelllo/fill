@@ -12,6 +12,17 @@ unter eigenen Lizenzen.
 | Godot Engine (Builds) | `project.godot`, `build/` | MIT | Copyright Godot Engine contributors; Lizenz: `LICENSES/MIT-Godot.txt` |
 | Noto Sans, Noto Sans Math, Noto Sans Symbols 2 | `assets/fonts/` | SIL OFL 1.1 | Copyright The Noto Project Authors; Volltext: `LICENSES/OFL-1.1.txt` |
 | fill_tts.js (gebündelte Browser-Brücke) | `assets/tts/web/` | MIT | ONNX Runtime Web, piper-tts-web, piper-wasm, Piper; Hinweise am Datei-Ende, `LICENSES/MIT-WebTTS.txt` |
+| Tierstimmen | `assets/audio/animals/` | CC0 1.0, Public Domain, CC BY 3.0, CC BY 4.0 | Quellen, Urheber und Lizenzen: `LICENSES/ANIMAL-SOUNDS.md`, maschinenlesbar: `data/animal_sounds.json` |
+
+## Tierstimmen
+
+17 Aufnahmen liegen in `assets/audio/animals/`: 14 unter **CC0 1.0**, eine
+unter **Public Domain**, eine unter **CC BY 3.0** (Schwein, Urheber „erdie“)
+und eine unter **CC BY 4.0** (Affe, British Library). Die CC-BY-Aufnahmen
+werden mit Urheber und Lizenz-URL genannt; die Bearbeitung (Ausschnitt, mono,
+normiert, OGG Vorbis) ist dokumentiert. Die MIT-Lizenz des Projekts bleibt
+unberührt. Vollständige Tabelle: `LICENSES/ANIMAL-SOUNDS.md`; maschinenlesbar:
+`data/animal_sounds.json`.
 
 ## Piper-Paket (Web-Release: enthalten; Android: nicht; Linux: optional)
 
@@ -70,8 +81,9 @@ durchgeführt und wird vor einer kommerziellen Veröffentlichung empfohlen.
   Aseprite erstellt; die `.aseprite`-Quelldateien liegen jeweils daneben.
   `assets/ui/icon_app_192.png` ist die 192-px-Exportversion von
   `icon_app.aseprite` (Launcher-Icon).
-- `assets/audio/`: leer; alle Soundeffekte werden prozedural in
-  `SFXManager.gd` erzeugt (keine Fremd-Samples).
+- `assets/audio/`: Tierstimmen (17 Dateien, Herkunft und Lizenzen siehe
+  `LICENSES/ANIMAL-SOUNDS.md`); alle übrigen Soundeffekte werden prozedural in
+  `SFXManager.gd` erzeugt (keine weiteren Fremd-Samples).
 - Schriften: Noto Sans/Math/Symbols, OFL 1.1 (siehe oben).
 - `beispiel bilder/`, `bug screenshots/`: keine App-Assets; per `.gitignore`
   und Exportfilter ausgeschlossen.

@@ -51,8 +51,6 @@ var _break_select: OptionButton
 @onready var sfx_value: Label = $RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox/SfxRow/SfxValue
 @onready var speech_slider: HSlider = $RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox/SpeechRow/SpeechSlider
 @onready var speech_value: Label = $RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox/SpeechRow/SpeechValue
-@onready var music_slider: HSlider = $RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox/MusicRow/MusicSlider
-@onready var music_value: Label = $RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox/MusicRow/MusicValue
 
 
 func _ready() -> void:
@@ -85,20 +83,14 @@ func _ready() -> void:
 	var sound_hint: Label = $RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox/TitleRow/Hint
 	var sfx_label: Label = $RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox/SfxRow/SfxLabel
 	var speech_label: Label = $RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox/SpeechRow/SpeechLabel
-	var music_label: Label = $RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox/MusicRow/MusicLabel
 	FillTheme.style_title(sound_title, 18, FillTheme.TEAL_DEEP)
 	FillTheme.style_label(sound_hint, 13, FillTheme.MUTED, false)
 	FillTheme.style_label(sfx_label, 14, FillTheme.MUTED, false)
 	FillTheme.style_label(speech_label, 14, FillTheme.MUTED, false)
-	FillTheme.style_label(music_label, 14, FillTheme.MUTED, false)
 	FillTheme.style_label(sfx_value, 14, FillTheme.TEAL_DEEP, true)
 	FillTheme.style_label(speech_value, 14, FillTheme.TEAL_DEEP, true)
-	FillTheme.style_label(music_value, 13, FillTheme.MUTED, false)
 	FillTheme.style_slider(sfx_slider)
 	FillTheme.style_slider(speech_slider)
-	FillTheme.style_slider(music_slider)
-	music_slider.editable = false
-	music_slider.modulate = Color(1, 1, 1, 0.55)
 	sfx_slider.value_changed.connect(_on_sfx_volume_changed)
 	sfx_slider.drag_ended.connect(_on_sfx_drag_ended)
 	speech_slider.value_changed.connect(_on_speech_volume_changed)
@@ -484,10 +476,8 @@ func _refresh() -> void:
 func _refresh_audio() -> void:
 	sfx_slider.set_value_no_signal(SaveManager.get_sfx_volume())
 	speech_slider.set_value_no_signal(SaveManager.get_tts_volume())
-	music_slider.set_value_no_signal(SaveManager.get_music_volume())
 	sfx_value.text = _volume_text(sfx_slider.value)
 	speech_value.text = _volume_text(speech_slider.value)
-	music_value.text = "Bald verfügbar"
 
 
 func _volume_text(value: float) -> String:

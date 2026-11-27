@@ -10,7 +10,7 @@
       "tasks": [
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "prompt": "Schreibe das Wort. Achte auf Groß- und Kleinschreibung.",
           "spoken": "spielen",
           "answer": "spielen",
           "id": "de_k2_s01_t01",
@@ -18,7 +18,7 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "prompt": "Schreibe das Wort. Achte auf Groß- und Kleinschreibung.",
           "spoken": "Schule",
           "answer": "Schule",
           "id": "de_k2_s01_t02",
@@ -26,7 +26,7 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "prompt": "Schreibe das Wort. Achte auf Groß- und Kleinschreibung.",
           "spoken": "Stern",
           "answer": "Stern",
           "id": "de_k2_s01_t03",
@@ -34,7 +34,7 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "prompt": "Schreibe das Wort. Achte auf Groß- und Kleinschreibung.",
           "spoken": "Buch",
           "answer": "Buch",
           "id": "de_k2_s01_t04",
@@ -42,7 +42,7 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "prompt": "Schreibe das Wort. Achte auf Groß- und Kleinschreibung.",
           "spoken": "Fenster",
           "answer": "Fenster",
           "id": "de_k2_s01_t05",
@@ -50,7 +50,7 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "prompt": "Schreibe das Wort. Achte auf Groß- und Kleinschreibung.",
           "spoken": "Wolke",
           "answer": "Wolke",
           "id": "de_k2_s01_t06",
@@ -100,7 +100,7 @@
           "choices": [
             "der Hund",
             "der hund",
-            "Der Hund"
+            "die Hund"
           ],
           "id": "de_k2_s01_t10"
         },
@@ -128,7 +128,8 @@
           ],
           "id": "de_k2_s01_t12"
         }
-      ]
+      ],
+      "case_sensitive": true
     },
     {
       "id": "de_k2_s02",
@@ -391,7 +392,7 @@
       "tasks": [
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "prompt": "Schreibe das Wort. Achte auf Groß- und Kleinschreibung.",
           "spoken": "Sonne",
           "answer": "Sonne",
           "id": "de_k2_s04_t01",
@@ -399,7 +400,7 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "prompt": "Schreibe das Wort. Achte auf Groß- und Kleinschreibung.",
           "spoken": "Kanne",
           "answer": "Kanne",
           "id": "de_k2_s04_t02",
@@ -407,7 +408,7 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "prompt": "Schreibe das Wort. Achte auf Groß- und Kleinschreibung.",
           "spoken": "Teller",
           "answer": "Teller",
           "id": "de_k2_s04_t03",
@@ -415,7 +416,7 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "prompt": "Schreibe das Wort. Achte auf Groß- und Kleinschreibung.",
           "spoken": "Butter",
           "answer": "Butter",
           "id": "de_k2_s04_t04",
@@ -423,7 +424,7 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "prompt": "Schreibe das Wort. Achte auf Groß- und Kleinschreibung.",
           "spoken": "Puppe",
           "answer": "Puppe",
           "id": "de_k2_s04_t05",
@@ -431,7 +432,7 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "prompt": "Schreibe das Wort. Achte auf Groß- und Kleinschreibung.",
           "spoken": "Tasse",
           "answer": "Tasse",
           "id": "de_k2_s04_t06",
@@ -509,7 +510,8 @@
           ],
           "id": "de_k2_s04_t12"
         }
-      ]
+      ],
+      "case_sensitive": true
     },
     {
       "id": "de_k2_s05",
@@ -518,7 +520,7 @@
       "tasks": [
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "prompt": "Schreibe das Wort. Achte auf Groß- und Kleinschreibung.",
           "spoken": "Jacke",
           "answer": "Jacke",
           "id": "de_k2_s05_t01",
@@ -526,7 +528,7 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "prompt": "Schreibe das Wort. Achte auf Groß- und Kleinschreibung.",
           "spoken": "Decke",
           "answer": "Decke",
           "id": "de_k2_s05_t02",
@@ -534,7 +536,7 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "prompt": "Schreibe das Wort. Achte auf Groß- und Kleinschreibung.",
           "spoken": "Zucker",
           "answer": "Zucker",
           "id": "de_k2_s05_t03",
@@ -542,7 +544,7 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "prompt": "Schreibe das Wort. Achte auf Groß- und Kleinschreibung.",
           "spoken": "Glocke",
           "answer": "Glocke",
           "id": "de_k2_s05_t04",
@@ -550,7 +552,7 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "prompt": "Schreibe das Wort. Achte auf Groß- und Kleinschreibung.",
           "spoken": "Schnecke",
           "answer": "Schnecke",
           "id": "de_k2_s05_t05",
@@ -558,7 +560,7 @@
         },
         {
           "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "prompt": "Schreibe das Wort. Achte auf Groß- und Kleinschreibung.",
           "spoken": "Rucksack",
           "answer": "Rucksack",
           "id": "de_k2_s05_t06",
@@ -636,7 +638,8 @@
           ],
           "id": "de_k2_s05_t12"
         }
-      ]
+      ],
+      "case_sensitive": true
     },
     {
       "id": "de_k2_s06",

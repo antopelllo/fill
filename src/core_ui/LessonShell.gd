@@ -96,6 +96,11 @@ var _knowledge_button: Button
 var _knowledge_popup: Control
 var _feedback_choice_overlay: Control
 var _hint_button: Button
+var _header_toggle: Button
+var _header_restore: Button
+var _header_hidden := false
+
+const HEADER_HEIGHT := 76.0
 var _exit_overlay: Control
 
 @onready var back_button: Button = $TopBar/HBox/BackButton
@@ -165,6 +170,7 @@ func _ready() -> void:
 	TTSManager.speak_started.connect(_on_speak_started)
 	TTSManager.speak_finished.connect(_on_speak_finished)
 	_build_hint_button()
+	_build_header_toggle()
 	_build_goal_dots()
 	_refresh_goal()
 	restart_button.pressed.connect(_on_restart_pressed)
@@ -694,7 +700,9 @@ func _make_choice_box(options: Array, with_audio: bool) -> VBoxContainer:
 	box.custom_minimum_size = Vector2(560, 0)
 	box.add_theme_constant_override("separation", 10)
 	if with_audio:
-		var audio_button := _make_wide_button("Geräusch anhören", FillTheme.TEAL_DEEP, FillTheme.WHITE)
+		var animal_id := str(_task.get("animal", "")).strip_edges()
+		var audio_label := "Tierstimme anhören" if not animal_id.is_empty() else "Geräusch anhören"
+		var audio_button := _make_wide_button(audio_label, FillTheme.TEAL_DEEP, FillTheme.WHITE)
 		audio_button.icon = SPEAKER_ICON
 		audio_button.add_theme_color_override("icon_normal_color", FillTheme.WHITE)
 		audio_button.add_theme_color_override("icon_hover_color", FillTheme.WHITE)
@@ -1232,6 +1240,10 @@ func _build_match_pairs() -> void:
 	var cards_total := pairs.size() * 2
 	var compact := get_viewport_rect().size.y < 620.0 or get_viewport_rect().size.x < 1120.0
 	var card_size := Vector2(132, 110) if compact else Vector2(148, 122)
+	if _match_memory:
+		# Memory-Karten zeigen nur ein Bild oder nur ein Wort – da darf die
+		# Kachel etwas groesser sein, damit die Bilder gut sichtbar sind.
+		card_size = Vector2(140, 116) if compact else Vector2(156, 132)
 	var grid := GridContainer.new()
 	grid.columns = 3 if cards_total <= 6 else 4
 	grid.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
@@ -1259,38 +1271,59 @@ func _add_match_card(grid: GridContainer, pair_index: int, side: String, data: D
 	var value := str(data.get("value", data.get("label", "")))
 	var label := str(data.get("label", value))
 	var texture := _choice_image(data)
+	var image_only := texture != null and label.strip_edges().is_empty()
+	var accessible_label := label.strip_edges()
+	if accessible_label.is_empty() and texture != null:
+		# Bei reinen Bildkarten gibt es keinen sichtbaren Text. Für Tooltip und
+		# Screenreader leiten wir deshalb einen lesbaren Namen aus dem Bildpfad ab.
+		var image_path := str(data.get("image", data.get("path", "")))
+		accessible_label = image_path.get_file().get_basename().replace("_", " ").capitalize()
+	var face_pad := 5.0 if image_only else 8.0
 	var button := Button.new()
 	button.custom_minimum_size = card_size
 	button.focus_mode = Control.FOCUS_ALL
 	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	button.tooltip_text = label
+	# Im Memory-Spiel liegt die Karte verdeckt. Ein konkreter Tooltip würde die
+	# Lösung verraten; beim Aufdecken wird der Name in _reveal_match_card gesetzt.
+	var exposed_label := "Memory-Karte" if _match_memory else accessible_label
+	button.tooltip_text = exposed_label
+	button.accessibility_name = exposed_label
 	FillTheme.apply_button_skin(button, FillTheme.WHITE, FillTheme.INK, 18)
 	var face := VBoxContainer.new()
 	face.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	face.offset_left = 8.0
-	face.offset_top = 8.0
-	face.offset_right = -8.0
-	face.offset_bottom = -8.0
+	face.offset_left = face_pad
+	face.offset_top = face_pad
+	face.offset_right = -face_pad
+	face.offset_bottom = -face_pad
 	face.alignment = BoxContainer.ALIGNMENT_CENTER
 	face.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	button.add_child(face)
 	if texture != null:
 		var image := TextureRect.new()
 		image.texture = texture
-		image.custom_minimum_size = Vector2(60, 48)
-		image.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		image.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		if image_only:
+			image.custom_minimum_size = Vector2(48, 48)
+			image.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			image.size_flags_vertical = Control.SIZE_EXPAND_FILL
+			# Die Bild-Assets sind 96x96 Pixel. In der groesseren Memory-Kachel
+			# werden sie hochskaliert, daher linear filtern statt harter Pixelkanten.
+			image.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		else:
+			image.custom_minimum_size = Vector2(60, 48)
+			image.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		face.add_child(image)
 	var label_node := Label.new()
 	label_node.text = label
+	label_node.visible = not label.strip_edges().is_empty()
 	label_node.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label_node.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	label_node.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label_node.max_lines_visible = 2
 	label_node.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	FillTheme.style_label(label_node, 15, FillTheme.INK, true)
+	FillTheme.style_label(label_node, 21 if _match_memory else 15, FillTheme.INK, true)
 	face.add_child(label_node)
 	var back := Label.new()
 	back.text = "?"
@@ -1310,6 +1343,7 @@ func _add_match_card(grid: GridContainer, pair_index: int, side: String, data: D
 		"side": side,
 		"value": value,
 		"label": label,
+		"accessible_label": accessible_label,
 		"matched": false
 	}
 	_match_cards.append(card)
@@ -1375,12 +1409,21 @@ func _reveal_match_card(card: Dictionary) -> void:
 	if _match_memory:
 		(card.get("face") as Control).visible = true
 		(card.get("back") as Control).visible = false
+		var button := card.get("button") as Button
+		if is_instance_valid(button):
+			var label := str(card.get("accessible_label", "Memory-Karte"))
+			button.tooltip_text = label
+			button.accessibility_name = label
 
 
 func _hide_match_card(card: Dictionary) -> void:
 	if _match_memory:
 		(card.get("face") as Control).visible = false
 		(card.get("back") as Control).visible = true
+		var button := card.get("button") as Button
+		if is_instance_valid(button):
+			button.tooltip_text = "Memory-Karte"
+			button.accessibility_name = "Memory-Karte"
 
 
 func _build_sort_bins() -> void:
@@ -2821,6 +2864,64 @@ func _set_input_enabled(enabled: bool) -> void:
 			slider.mouse_filter = Control.MOUSE_FILTER_STOP if enabled else Control.MOUSE_FILTER_IGNORE
 
 
+func _build_header_toggle() -> void:
+	var top_bar := get_node_or_null("TopBar") as MarginContainer
+	var top_box := get_node_or_null("TopBar/HBox") as HBoxContainer
+	var main := get_node_or_null("Main") as MarginContainer
+	if top_bar == null or top_box == null or main == null:
+		return
+
+	_header_toggle = Button.new()
+	_header_toggle.name = "HeaderToggle"
+	_header_toggle.text = "▲"
+	_header_toggle.tooltip_text = "Kopfzeile ausblenden"
+	_header_toggle.accessibility_name = "Kopfzeile ausblenden"
+	_header_toggle.custom_minimum_size = Vector2(44, 44)
+	_header_toggle.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_header_toggle.focus_mode = Control.FOCUS_ALL
+	_header_toggle.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	FillTheme.apply_button_skin(_header_toggle, FillTheme.WHITE, FillTheme.TEAL_DEEP, 18)
+	FillTheme.style_button_text(_header_toggle, 20, FillTheme.TEAL_DEEP)
+	_header_toggle.pressed.connect(_on_header_toggle)
+	top_box.add_child(_header_toggle)
+
+	_header_restore = Button.new()
+	_header_restore.name = "HeaderRestore"
+	_header_restore.text = "▼"
+	_header_restore.tooltip_text = "Kopfzeile einblenden"
+	_header_restore.accessibility_name = "Kopfzeile einblenden"
+	_header_restore.focus_mode = Control.FOCUS_ALL
+	_header_restore.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	_header_restore.anchor_left = 1.0
+	_header_restore.anchor_right = 1.0
+	_header_restore.offset_left = -56.0
+	_header_restore.offset_top = 8.0
+	_header_restore.offset_right = -12.0
+	_header_restore.offset_bottom = 52.0
+	_header_restore.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	_header_restore.z_index = 30
+	_header_restore.visible = false
+	FillTheme.apply_button_skin(_header_restore, FillTheme.WHITE, FillTheme.TEAL_DEEP, 18)
+	FillTheme.style_button_text(_header_restore, 20, FillTheme.TEAL_DEEP)
+	_header_restore.pressed.connect(_on_header_toggle)
+	add_child(_header_restore)
+
+
+func _on_header_toggle() -> void:
+	var top_bar := get_node_or_null("TopBar") as MarginContainer
+	var main := get_node_or_null("Main") as MarginContainer
+	if top_bar == null or main == null:
+		return
+	_header_hidden = not _header_hidden
+	top_bar.visible = not _header_hidden
+	main.offset_top = LayoutManager.safe_insets(size).y if _header_hidden else HEADER_HEIGHT
+	_header_restore.visible = _header_hidden
+	if _header_hidden:
+		_header_restore.grab_focus()
+	elif is_instance_valid(_header_toggle):
+		_header_toggle.grab_focus()
+
+
 func _build_hint_button() -> void:
 	if actions_column == null:
 		return
@@ -2933,6 +3034,10 @@ func _on_shell_resized() -> void:
 		answer_display.custom_minimum_size = Vector2(0, 54 if compact else 62)
 	if passage_card != null:
 		passage_card.custom_minimum_size = Vector2(0, 80 if compact else 104)
+	if is_instance_valid(_header_restore):
+		var safe_top := LayoutManager.safe_insets(size).y
+		_header_restore.offset_top = safe_top + 8.0
+		_header_restore.offset_bottom = safe_top + 52.0
 	call_deferred("_sync_input_host_height")
 
 
@@ -3213,6 +3318,10 @@ func _speech_text() -> String:
 
 func _play_task_audio() -> void:
 	SFXManager.play_click()
+	var animal_id := str(_task.get("animal", "")).strip_edges()
+	if not animal_id.is_empty() and AnimalSounds.play(animal_id):
+		TTSManager.stop()
+		return
 	var audio_ref := str(_task.get("audio_path", _task.get("audio", "")))
 	if not audio_ref.is_empty() and ResourceLoader.exists(audio_ref):
 		var stream := load(audio_ref)

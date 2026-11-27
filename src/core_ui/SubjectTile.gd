@@ -13,12 +13,13 @@ var _name_label: Label
 var _subtitle_label: Label
 var _progress_bar: ProgressBar
 var _progress_label: Label
+var _compact := false
 
 
 func _ready() -> void:
 	focus_mode = Control.FOCUS_ALL
 	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	custom_minimum_size = Vector2(0, 186)
+	custom_minimum_size = Vector2(0, 300)
 	size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	size_flags_vertical = Control.SIZE_EXPAND_FILL
 	pressed.connect(_on_pressed)
@@ -35,6 +36,15 @@ func setup(subject: Dictionary) -> void:
 	_style = FillTheme.subject_style(subject_id)
 	if is_node_ready():
 		_apply()
+
+
+func set_compact(compact: bool) -> void:
+	_compact = compact
+	if _illustration == null:
+		return
+	_illustration.custom_minimum_size = Vector2(0, 88 if compact else 150)
+	_name_label.add_theme_font_size_override("font_size", 15 if compact else 16)
+	_progress_label.add_theme_font_size_override("font_size", 12 if compact else 14)
 
 
 func update_progress(completed: int, total: int) -> void:
@@ -56,6 +66,9 @@ func _apply() -> void:
 	_name_label.text = FillTheme.subject_display_name(subject_id, str(_subject.get("display_name", "Fach")))
 	_subtitle_label.text = str(_style.get("subtitle", _subject.get("tagline", "")))
 	_name_label.add_theme_color_override("font_color", accent)
+	_name_label.add_theme_font_size_override("font_size", 15 if _compact else 16)
+	_progress_label.add_theme_font_size_override("font_size", 12 if _compact else 14)
+	_illustration.custom_minimum_size = Vector2(0, 88 if _compact else 150)
 	_progress_bar.add_theme_stylebox_override("background", FillTheme.rounded_style(Color(1, 1, 1, 0.72), 5, 0, 0))
 	_progress_bar.add_theme_stylebox_override("fill", FillTheme.rounded_style(accent, 5, 0, 0))
 	_progress_label.add_theme_color_override("font_color", accent)
@@ -78,25 +91,30 @@ func _build_content() -> void:
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	content.add_child(box)
 	_illustration = TextureRect.new()
-	_illustration.custom_minimum_size = Vector2(0, 74)
+	_illustration.custom_minimum_size = Vector2(0, 150)
+	_illustration.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	_illustration.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_illustration.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	_illustration.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	box.add_child(_illustration)
+	var top_spacer := Control.new()
+	top_spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	top_spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.add_child(top_spacer)
 	_name_label = Label.new()
 	_name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	_name_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	FillTheme.style_title(_name_label, 22)
+	_name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_name_label.max_lines_visible = 2
+	FillTheme.style_title(_name_label, 16)
 	box.add_child(_name_label)
+	# Untertitel bleiben als Tooltip erhalten, verschwinden aber aus der Kachel.
 	_subtitle_label = Label.new()
-	_subtitle_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-	_subtitle_label.autowrap_mode = TextServer.AUTOWRAP_OFF
-	_subtitle_label.clip_text = true
+	_subtitle_label.visible = false
 	_subtitle_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	FillTheme.style_label(_subtitle_label, 13, FillTheme.INK, false)
 	box.add_child(_subtitle_label)
 	var spacer := Control.new()
-	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	spacer.custom_minimum_size = Vector2(0, 4)
 	spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	box.add_child(spacer)
 	var progress_row := HBoxContainer.new()

@@ -1,22 +1,28 @@
 # Release-Vorbereitung (P0)
 
-Diese Datei ist die Abhakliste für die Veröffentlichung. Stand: 24.11.2026.
+Diese Datei ist die Abhakliste für die Veröffentlichung. Stand: 27.11.2026.
 
 ## Status
 
 | Punkt | Status | Nachweis / nächster Schritt |
 |---|---|---|
-| Git-Repository | **erledigt** | `git log`, erster Commit `Initialer Stand` |
+| Git-Repository | **lokal fertig** | Remote (GitHub/Codeberg) noch eintragen, dann pushen |
 | Web-Export-Hänger | **erledigt** | Export nach `/tmp` und `build/web/` je 2–3 s, Exit 0; Bauskript prüft jetzt zusätzlich die Artefakte |
 | Web-Build mit Piper | **im Browser geprüft** | Desktop-Chromium: DE 63.532 Bytes, EN 83.500 Bytes, keine Konsolenfehler |
+| Web-Build ohne Piper | **im Browser geprüft** | 43 MB, Profil-Dialog und Hauptmenü laden, keine Konsolenfehler |
 | Lizenz-/Credits-Bildschirm | **erledigt** | Elternbereich → „Über Fill & Lizenzen“, `tools/check_credits.gd` grün |
 | Versionsnummer | **erledigt** | `application/config/version="1.0.0"`, im Credits-Screen sichtbar |
 | Eigenproduktions-Nachweis | **Vorlage fertig** | `ASSET_PROVENANCE.md` ausfüllen und unterschreiben |
 | Android-Gerätetest | **offen** | Checkliste unten, Gerät per `adb` anschließen |
 | Android-Gradle-Vorlage | **erledigt** | `tools/install_android_template.sh` (entpackt `android_source.zip`, setzt `android/.build_version`) |
-| AAB signiert | **Werkzeugkette getestet** | Debug-Zertifikat: 28 MB AAB, `jarsigner` gültig; nur der echte Release-Keystore fehlt |
+| Release-Keystore | **erledigt (lokal)** | `~/.config/fill/fill-release.keystore`, Alias `fill`, Passwort separat; **sichern** |
+| Release-APK | **erledigt** | `dist/fill-1.0.0/fill-1.0.0-release.apk`, `apksigner` gültig |
+| Play-AAB | **erledigt** | `dist/fill-1.0.0/fill-1.0.0-play.aab`, `jarsigner` gültig |
+| F-Droid-APK | **erledigt** | `dist/fill-1.0.0/fill-1.0.0-fdroid-unsigned.apk` |
+| itch.io-Web-ZIP | **erledigt** | `dist/fill-1.0.0/fill-1.0.0-itch-web.zip` (43 MB, `index.html` im Root) |
+| Store-Metadaten | **teilweise** | Texte in `docs/STORE_LISTING.md`, Icon/Feature-Grafik in `store/`; Screenshots und Datenschutz-URL offen |
+| F-Droid-Metadaten | **Vorlage fertig** | `fdroid/org.fill.learning.yml`, Platzhalter per `tools/set_repo_url.sh` ersetzen |
 | Markenrecherche „Fill“ | **offen** | Recherche links unten, vor kommerzieller Veröffentlichung |
-| Store-Metadaten | **offen** | Screenshots, Beschreibung, Datenschutztext |
 | Content-Updates | **erledigt** | Offline-Pakete, Import im Elternbereich; `CONTENT_UPDATES.md` |
 
 ## 1. Release-Keystore
@@ -45,9 +51,13 @@ bereits in `.gitignore`.
 ```bash
 tools/install_android_template.sh          # einmalig, für Gradle-Build
 export FILL_KEYSTORE="$HOME/.config/fill/fill-release.keystore"
-export FILL_KEYSTORE_PASSWORD="…"
+export FILL_KEYSTORE_PASSWORD="$(cat "$HOME/.config/fill/keystore-password.txt")"
 tools/build_android_release.sh
 # → build/android/fill-release.aab
+
+# Alle Upload-Dateien auf einmal:
+GODOT_BIN=/pfad/zu/godot tools/package_releases.sh
+# → dist/fill-1.0.0/ (APK, AAB, F-Droid-APK, itch-ZIP, SHA256)
 ```
 
 Das Skript übergibt die Zugangsdaten nur über die von Godot unterstützten
@@ -71,12 +81,13 @@ jarsigner -verify -verbose build/android/fill-release.aab | head
 keytool -printcert -jarfile build/android/fill-release.aab
 ```
 
-### Getestet am 24.11.2026
+### Getestet am 27.11.2026
 
 - Vorlage installiert, `android/.build_version` = `4.7.2.stable`.
-- AAB mit Debug-Zertifikat gebaut (`fill-signed-test.aab`, 28 MB).
-- `jarsigner -verify`: „JAR-Datei verifiziert“.
-- Der Test-Keystore ist **nicht** der Release-Keystore und wurde gelöscht.
+- Signiertes AAB mit Release-Keystore gebaut (`fill-release.aab`, 29 MB).
+- `jarsigner -verify`: gültig; `apksigner verify` für die Release-APK: gültig.
+- Package `org.fill.learning`, versionCode 1, versionName 1.0.0,
+  minSdk 24, targetSdk 36.
 
 ## 3. Google-Play-Pflichten
 
@@ -147,7 +158,7 @@ FILL_NO_PIPER=1 GODOT_BIN=… tools/build_web.sh
 
 - Standardbau: 306 MB inkl. Piper (GPLv3+ wegen espeak-ng) mit
   `SOURCE-OFFER.md` und `LICENSES/`.
-- Permissiver Bau: ca. 42 MB, nur Browser-TTS.
+- Permissiver Bau: ca. 43 MB, nur Browser-TTS.
 - Vor dem Upload `build/web/` über HTTPS ausliefern (kein `file://`).
 - itch.io: Querformat, Vollbild, `index.html` als Einstieg.
 
@@ -158,5 +169,6 @@ GODOT_BIN=/pfad/zu/godot tools/run_checks.sh
 ```
 
 Das umfasst Inhalte, Marken, Import, SaveManager (PIN-Hash, Sperre,
-Backup-Fallback), 22 Szenen, Credits und 31.500 Mathe-Aufgaben. Alle Schritte
+Backup-Fallback), 25 Szenen, Lesson-UI (Kopfzeile/Memory-Barrierefreiheit),
+Credits und 31.500 Mathe-Aufgaben. Alle Schritte
 müssen mit Exit-Code 0 enden; dieselbe Prüfung läuft in der CI.

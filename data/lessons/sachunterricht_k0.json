@@ -729,6 +729,96 @@
             "Ein Hund bellt.",
             "Eine Rose ist eine Blume."
           ]
+        },
+        {
+          "type": "audio",
+          "prompt": "Hör zu: Welches Tier macht dieses Geräusch?",
+          "animal": "kuh",
+          "choice_language": "de",
+          "answer": "Kuh",
+          "choices": [
+            {
+              "value": "Kuh",
+              "label": "Kuh",
+              "image": "res://assets/ui/animals/kuh.png"
+            },
+            {
+              "value": "Schaf",
+              "label": "Schaf",
+              "image": "res://assets/ui/animals/schaf.png"
+            },
+            {
+              "value": "Schwein",
+              "label": "Schwein",
+              "image": "res://assets/ui/animals/schwein.png"
+            },
+            {
+              "value": "Pferd",
+              "label": "Pferd",
+              "image": "res://assets/ui/animals/pferd.png"
+            }
+          ],
+          "id": "su_k0_s03_t11"
+        },
+        {
+          "type": "audio",
+          "prompt": "Hör zu: Welches Tier macht dieses Geräusch?",
+          "animal": "schaf",
+          "choice_language": "de",
+          "answer": "Schaf",
+          "choices": [
+            {
+              "value": "Schaf",
+              "label": "Schaf",
+              "image": "res://assets/ui/animals/schaf.png"
+            },
+            {
+              "value": "Kuh",
+              "label": "Kuh",
+              "image": "res://assets/ui/animals/kuh.png"
+            },
+            {
+              "value": "Schwein",
+              "label": "Schwein",
+              "image": "res://assets/ui/animals/schwein.png"
+            },
+            {
+              "value": "Hund",
+              "label": "Hund",
+              "image": "res://assets/ui/animals/hund.png"
+            }
+          ],
+          "id": "su_k0_s03_t12"
+        },
+        {
+          "type": "audio",
+          "prompt": "Hör zu: Welches Tier macht dieses Geräusch?",
+          "animal": "schwein",
+          "choice_language": "de",
+          "answer": "Schwein",
+          "choices": [
+            {
+              "value": "Schwein",
+              "label": "Schwein",
+              "image": "res://assets/ui/animals/schwein.png"
+            },
+            {
+              "value": "Kuh",
+              "label": "Kuh",
+              "image": "res://assets/ui/animals/kuh.png"
+            },
+            {
+              "value": "Schaf",
+              "label": "Schaf",
+              "image": "res://assets/ui/animals/schaf.png"
+            },
+            {
+              "value": "Katze",
+              "label": "Katze",
+              "image": "res://assets/ui/animals/katze.png"
+            }
+          ],
+          "id": "su_k0_s03_t13"
         }
       ]
     },

@@ -1,10 +1,23 @@
 # F-Droid-Vorbereitung für Fill
 
-**Status:** Die Android-APK ist permissiv (MIT + OFL + CC0/PD) und nutzt die
-**Android-System-TTS**. Das Piper-Paket ist **nicht** in der APK; es enthält
+**Status:** Die Android-APK ist permissiv (MIT + OFL + CC0/PD/CC BY) und nutzt
+die **Android-System-TTS**. Das Piper-Paket ist **nicht** in der APK; es enthält
 espeak-ng (GPLv3+) und wäre auf Android ohnehin nicht lauffähig (das vorhandene
 Binary ist Linux x86_64). Der Web-/Desktop-Release bündelt Piper separat mit
 Quellenangebot (`SOURCE-OFFER.md`).
+
+Die fertige Metadaten-Vorlage liegt unter `fdroid/org.fill.learning.yml`
+(Version 1.0.0, Tag `v1.0.0`). Vor der Einreichung die Platzhalter ersetzen:
+
+```bash
+tools/set_repo_url.sh https://github.com/antopelllo/fill \
+                      https://codeberg.org/DEINNAME/fill
+```
+
+Die unsignierte APK für die Einreichung liegt nach
+`tools/package_releases.sh` unter
+`dist/fill-1.0.0/fill-1.0.0-fdroid-unsigned.apk` (oder
+`build/android/fill-unsigned.apk`).
 
 ## Was für F-Droid gebraucht wird
 
@@ -14,9 +27,10 @@ Quellenangebot (`SOURCE-OFFER.md`).
 - Android SDK (targetSdk 36, minSdk 24) und ein JDK; `ANDROID_HOME`/`JAVA_HOME`
   werden vom Buildserver gesetzt.
 - Die **unsignierte** Release-APK aus dem Preset **Android F-Droid**
-  (`build/android/fill-unsigned.apk`). F-Droid signiert selbst.
+  (`build/android/fill-unsigned.apk`).
 - Metadaten aus `fdroid/org.fill.learning.yml` in das `fdroiddata`-Repository
-  übernehmen und Platzhalter (`<dein-repo>`, `<tag>`) ersetzen.
+  übernehmen (Platzhalter `<dein-repo>` vorher ersetzen) und den Tag `v1.0.0`
+  veröffentlichen.
 
 ## Build lokal testen
 
@@ -59,5 +73,7 @@ enthält Piper fest und dokumentiert die GPLv3-Quellen in `SOURCE-OFFER.md`.
 - App-Code: MIT (`LICENSE`).
 - Schriften: Noto, OFL 1.1 (`LICENSES/OFL-1.1.txt`).
 - Bilder: eigene Pixelart (`.aseprite`-Quellen).
+- Tierstimmen: 14× CC0, 1× Public Domain, 2× CC BY
+  (`LICENSES/ANIMAL-SOUNDS.md`; Namensnennung für Affe und Schwein).
 - Keine GPL-Komponenten in der Android-APK; `THIRD-PARTY-NOTICES.md` und
   `LICENSES/` liegen in der APK bei.
