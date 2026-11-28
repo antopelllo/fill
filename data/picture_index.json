@@ -572,6 +572,17 @@
     "en": "monkey"
   },
   {
+    "id": "pinguin",
+    "path": "res://assets/ui/animals/pinguin.png",
+    "category": "animals",
+    "de": "Pinguin",
+    "article": "der",
+    "plural": "Pinguine",
+    "syllables": "Pin-guin",
+    "anlaut": "P",
+    "en": "penguin"
+  },
+  {
     "id": "orange",
     "path": "res://assets/ui/pictures/essen/orange.png",
     "category": "essen",

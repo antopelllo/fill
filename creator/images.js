@@ -169,6 +169,13 @@ window.FILL_IMAGES = {
       "id": "pferd"
     },
     {
+      "path": "res://assets/ui/animals/pinguin.png",
+      "label": "Pinguin",
+      "category": "animals",
+      "en": "penguin",
+      "id": "pinguin"
+    },
+    {
       "path": "res://assets/ui/animals/schaf.png",
       "label": "Schaf",
       "category": "animals",
