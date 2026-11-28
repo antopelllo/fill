@@ -432,7 +432,8 @@ abhängige Binärblobs (z. B. Audio) nur mit freier Lizenz aufnehmen.
 2. Neue App anlegen: Name „Fill – Lernabenteuer“, Standardsprache Deutsch,
    App-Typ „App“, kostenlos.
 3. **Store-Eintrag:** Kurz-/Langbeschreibung, Screenshots (Landscape),
-   Feature-Grafik, App-Icon (512×512 PNG), Datenschutzerklärung-URL.
+   Feature-Grafik, App-Icon (512×512 PNG), Datenschutzerklärung-URL
+   (`https://antopelllo.github.io/fill/privacy.html`).
    Fertige Texte und Grafiken: [`docs/STORE_LISTING.md`](docs/STORE_LISTING.md),
    `store/icon-512.png`, `store/feature-graphic-1024x500.png`.
 4. **App-Inhalte:**

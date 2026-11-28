@@ -199,9 +199,8 @@ Wichtig für die Einreichung:
   selbst aus der App aufnehmen (Hauptmenü, Aufgabe, Minigame, Elternbereich).
 - **Kategorie:** Bildung; **Altersfreigabe:** Kinder (keine Werbung, keine
   Käufe, keine externen Links).
-- **Datenschutz-URL:** öffentlich erreichbare Fassung von `PRIVACY.md`
-  (GitHub Pages/Codeberg Pages), z. B.
-  `https://antopelllo.github.io/fill/PRIVACY.html`.
+- **Datenschutz-URL:** `https://antopelllo.github.io/fill/privacy.html`
+  (GitHub Pages, bereits aktiv; Inhalt aus `PRIVACY.md`).
 
 ### 7.3 Data Safety / Inhaltsbewertung
 
