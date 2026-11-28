@@ -19,6 +19,11 @@ Der aktuelle Arbeitsstand, Builds und nächste Schritte stehen in
 [`HANDOFF.md`](HANDOFF.md). Die Produkt-Spezifikation liegt unter
 `prudukt-spezifikation/PRD`.
 
+**Links:** [GitHub-Repository](https://github.com/antopelllo/fill) ·
+[Releases](https://github.com/antopelllo/fill/releases) ·
+[itch.io](https://fill-a-gab-games.itch.io/fill-lernabenteuer) ·
+[Datenschutz](https://antopelllo.github.io/fill/privacy.html)
+
 ---
 
 ## 1. Projekt starten
@@ -392,11 +397,13 @@ In den Presets für Release zusätzlich setzen:
 
 ### 7.1 itch.io
 
+**Veröffentlicht:** https://fill-a-gab-games.itch.io/fill-lernabenteuer
+
 1. Kostenlosen itch.io-Account erstellen → **Dashboard → Create new project**.
 2. Titel, Beschreibung, Screenshots und Cover hochladen.
 3. **Kind of project:** HTML (für den Web-Build) oder Download (APK).
-4. Web-Build: ZIP aus `build/web/` hochladen, „This file will be played in the
-   browser“ aktivieren, Viewport auf 1280×720 setzen.
+4. Web-Build: `fill-1.0.1-itch-web.zip` aus `dist/` hochladen, „This file will
+   be played in the browser“ aktivieren, Viewport auf 1280×720 setzen.
 5. APK optional als zusätzlicher Download (Android).
 6. Sichtbarkeit „Public“, Preis frei wählbar (z. B. 0 oder Spende), veröffentlichen.
 

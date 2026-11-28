@@ -95,6 +95,8 @@ Englisch, Programmieren, Kinder, offline, werbefrei
 
 ## itch.io
 
+**Veröffentlicht:** https://fill-a-gab-games.itch.io/fill-lernabenteuer
+
 **Titel:** Fill – Lernabenteuer
 
 **Kurzbeschreibung:**

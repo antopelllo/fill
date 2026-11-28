@@ -20,6 +20,7 @@ Diese Datei ist die Abhakliste für die Veröffentlichung. Stand: 27.11.2026.
 | Play-AAB | **erledigt** | `dist/fill-1.0.1/fill-1.0.1-play.aab`, `jarsigner` gültig |
 | F-Droid-APK | **erledigt** | `dist/fill-1.0.1/fill-1.0.1-fdroid-unsigned.apk` |
 | itch.io-Web-ZIP | **erledigt** | `dist/fill-1.0.1/fill-1.0.1-itch-web.zip` (43 MB, `index.html` im Root) |
+| itch.io-Seite | **veröffentlicht** | https://fill-a-gab-games.itch.io/fill-lernabenteuer |
 | Store-Metadaten | **teilweise** | Texte in `docs/STORE_LISTING.md`, Icon/Feature-Grafik in `store/`; Screenshots und Datenschutz-URL offen |
 | F-Droid-Metadaten | **Vorlage fertig** | `fdroid/org.fill.learning.yml`, Platzhalter per `tools/set_repo_url.sh` ersetzen |
 | Markenrecherche „Fill“ | **offen** | Recherche links unten, vor kommerzieller Veröffentlichung |
