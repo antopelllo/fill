@@ -146,12 +146,14 @@ git push codeberg v1.0.1
 
 Zwei Wege (einer genügt):
 
-1. **RFP (Request For Packaging):** Thema im F-Droid-Forum
-   <https://forum.f-droid.org/c/requests-for-packaging/11> anlegen. Titel:
+1. **RFP (Request For Packaging):** Issue im GitLab-Projekt `fdroid/rfp`
+   anlegen: <https://gitlab.com/fdroid/rfp/-/issues/new>. Titel:
    `RFP: Fill – Lern-App für Vorschule bis Klasse 4 (org.fill.learning)`.
    Inhalt: Repo-URL, Lizenz MIT, Kategorie Education, keine Anti-Features,
    Hinweis „Android nutzt System-TTS, keine GPL-Binaries in der APK“.
    Vorlage: [`docs/FDROID_SUBMISSION.md`](FDROID_SUBMISSION.md).
+   Falls GitLab die Registrierung blockiert: Ersatzweise im Forum unter
+   <https://forum.f-droid.org/c/apps/9> mit Tag `fdroiddata` posten.
 2. **Merge Request:** `https://gitlab.com/fdroid/fdroiddata` forken, Datei
    `metadata/org.fill.learning.yml` aus diesem Repo übernehmen, committen und
    MR gegen `master` stellen:

@@ -4,7 +4,7 @@ Vorher `tools/set_repo_url.sh` ausführen und den Tag `v1.0.1` pushen.
 
 ## RFP-Issue (Text)
 
-**Wo:** <https://forum.f-droid.org/c/requests-for-packaging/11>
+**Wo:** <https://gitlab.com/fdroid/rfp/-/issues/new>
 
 **Titel:** `RFP: Fill – Lern-App für Vorschule bis Klasse 4 (org.fill.learning)`
 

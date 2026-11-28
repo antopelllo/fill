@@ -412,8 +412,8 @@ F-Droid nimmt nur vollständig freie Software auf. Voraussetzungen:
    `Builds`, `AutoUpdateMode`, `UpdateCheckMode` und Anti-Features ergänzen;
    Platzhalter mit `tools/set_repo_url.sh https://github.com/antopelllo/fill`
    ersetzen.
-6. Einreichung über das F-Droid-Forum
-   (<https://forum.f-droid.org/c/requests-for-packaging/11>) oder per Merge
+6. Einreichung als RFP-Issue im `fdroid/rfp`-Projekt
+   (<https://gitlab.com/fdroid/rfp/-/issues/new>) oder per Merge
    Request im `fdroiddata`-Repository
    (<https://gitlab.com/fdroid/fdroiddata>). Komplette Anleitung und
    Copy-and-paste-Text: [`docs/RELEASE_GUIDE.md`](docs/RELEASE_GUIDE.md#6-f-droid-einreichen)
