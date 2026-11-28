@@ -114,8 +114,10 @@ Die komplette MVP-App ist umgesetzt:
   Bereich (keine `english_k0.json`-Warnung mehr in der Vorschule).
 - Lizenz-/Credits-Bildschirm: `src/core_ui/CreditsView.tscn/.gd`, erreichbar
   über Elternbereich → „Über Fill & Lizenzen“. Zwei Reiter (Über Fill /
-  Lizenztexte), Versionsnummer aus `application/config/version` (1.0.0),
+  Lizenztexte), Versionsnummer aus `application/config/version` (1.0.1),
   vollständige Texte aus `res://LICENSES/` + `LICENSE` + `THIRD-PARTY-NOTICES.md`.
+  Zusätzlich „Kontakt & Rechtliches“ mit GitHub-Issues, Datenschutz-URL und
+  Quellcode (Buttons öffnen den Browser; nur im Elternbereich).
   Rauchtest: `godot --headless --path . --script res://tools/check_credits.gd`.
 - Exportfilter um `LICENSE` erweitert (Web/APK/AAB/F-Droid), damit der
   Credits-Screen die MIT-Lizenz auch in Builds lesen kann.

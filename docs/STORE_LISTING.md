@@ -1,6 +1,6 @@
 # Store-Texte (Play Store, F-Droid, itch.io)
 
-Stand: 27.11.2026 · Version 1.0.0
+Stand: 27.11.2026 · Version 1.0.1
 
 ## Google Play
 
@@ -105,10 +105,16 @@ Englisch, Programmieren, Kinder, offline, werbefrei
 
 **Tags:** education, kids, learning, offline, godot, german, elementary-school
 
-**Upload:** `fill-1.0.0-itch-web.zip` (HTML5, 1280×720, Fullscreen).
-Optional zusätzlich `fill-1.0.0-release.apk` als Download.
+**Upload:** `fill-1.0.1-itch-web.zip` (HTML5, 1280×720, Fullscreen).
+Optional zusätzlich `fill-1.0.1-release.apk` als Download.
 
 ## Textbausteine für Release-Notes
+
+**1.0.1:**
+
+> Elternbereich: neue Sektion „Kontakt & Rechtliches“ mit GitHub-Issues,
+> Datenschutz und Quellcode. Fill ist ein privates, nicht-kommerzielles
+> Open-Source-Projekt unter der MIT-Lizenz. versionCode 2.
 
 **1.0.0:**
 

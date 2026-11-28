@@ -4,6 +4,20 @@ Alle wichtigen Änderungen an Fill. Das Format orientiert sich an
 [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), die Versionen an
 [Semantic Versioning](https://semver.org/lang/de/).
 
+## [1.0.1] – 2026-11-28
+
+### Elternbereich
+
+- Neue Sektion **„Kontakt & Rechtliches“** unter *Über Fill & Lizenzen*:
+  GitHub-Issues, Datenschutzerklärung und Quellcode sind direkt erreichbar.
+- Klarstellung: Fill ist ein privates, nicht-kommerzielles Open-Source-Projekt
+  unter der MIT-Lizenz; keine Werbung, keine In-App-Käufe, kein Tracking.
+
+### Release
+
+- versionCode 2, versionName 1.0.1 (Android APK/AAB).
+- F-Droid-Metadaten auf 1.0.1 / versionCode 2 aktualisiert.
+
 ## [1.0.0] – 2026-11-27
 
 Erste öffentliche Version.

@@ -250,6 +250,7 @@ Checkliste:
 - [ ] Elternbereich: PIN, PIN-Reset (17 × 4), Minigame-Toggle, getrennte
   Lautstärke für Systemtöne/Sprache, Fortschritt löschen,
   „Über Fill & Lizenzen“ mit Versionsnummer und lesbaren Lizenztexten,
+  „Kontakt & Rechtliches“ (GitHub-Issues, Datenschutz, Quellcode),
   Barrierefreiheit (Bewegung reduzieren, automatisches Vorlesen,
   Pausen-Erinnerung nach 10/15/20/30 Minuten).
 - [ ] Lektion: 10 Zitronen, Numpad/Tastatur/Choice/Drag, 1-s-Feedback, Münzvergabe.
@@ -283,7 +284,7 @@ Checkliste:
 > FILL_KEYSTORE="$HOME/.config/fill/fill-release.keystore" \
 > FILL_KEYSTORE_PASSWORD="$(cat "$HOME/.config/fill/keystore-password.txt")" \
 > GODOT_BIN=/pfad/zu/godot tools/package_releases.sh
-> # → dist/fill-1.0.0/ (GitHub-APK, Play-AAB, F-Droid-APK, itch-ZIP, SHA256)
+> # → dist/fill-1.0.1/ (GitHub-APK, Play-AAB, F-Droid-APK, itch-ZIP, SHA256)
 > ```
 >
 > Der Web-Build enthält das Piper-Paket **standardmäßig**: Piper-WASM, ONNX
@@ -441,7 +442,7 @@ abhängige Binärblobs (z. B. Audio) nur mit freier Lizenz aufnehmen.
    - Keine Werbung, keine In-App-Käufe
    - Datensicherheit: „Es werden keine Daten erhoben/übertragen“
    - Inhaltsbewertung: Fragebogen ausfüllen
-5. **Signierung:** AAB aus `dist/fill-1.0.0/fill-1.0.0-play.aab` (oder
+5. **Signierung:** AAB aus `dist/fill-1.0.1/fill-1.0.1-play.aab` (oder
    `tools/package_releases.sh`) in der Play Console unter **App-Bundle**
    hochladen. Der Keystore liegt außerhalb des Repos; Backup nicht vergessen.
 6. **Test:** Interner Testtrack → Tester einladen → Feedback abwarten.

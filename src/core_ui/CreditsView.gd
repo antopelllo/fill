@@ -3,6 +3,10 @@ extends Control
 
 signal closed
 
+const PROJECT_URL := "https://github.com/antopelllo/fill"
+const ISSUES_URL := "https://github.com/antopelllo/fill/issues"
+const PRIVACY_URL := "https://antopelllo.github.io/fill/privacy.html"
+
 const LICENSE_ENTRIES := [
 	{"label": "Fill – MIT-Lizenz", "path": "res://LICENSE"},
 	{"label": "Godot Engine – MIT", "path": "res://LICENSES/MIT-Godot.txt"},
@@ -163,6 +167,7 @@ func _build() -> void:
 		+ "„Lizenztexte“ → „Tierstimmen“.")
 	_add_section(right_column, "Datenschutz", "Keine Werbung, keine In-App-Käufe, kein Tracking, "
 		+ "keine Netzwerkverbindung. Alle Daten bleiben lokal auf diesem Gerät (save_data.json).")
+	_add_contact_section(right_column)
 
 	_license_panel = VBoxContainer.new()
 	_license_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -247,6 +252,39 @@ func _add_section(parent: VBoxContainer, heading: String, body: String) -> void:
 	label.add_theme_font_size_override("normal_font_size", 14)
 	label.add_theme_color_override("default_color", FillTheme.INK)
 	parent.add_child(label)
+
+
+func _add_contact_section(parent: VBoxContainer) -> void:
+	_add_section(parent, "Kontakt & Rechtliches",
+		"Fill ist ein privates, nicht-kommerzielles Open-Source-Projekt unter der MIT-Lizenz. "
+		+ "Kontakt, Fehlerberichte und Wünsche bitte über die GitHub-Issues. "
+		+ "Es gibt keine Werbung, keine In-App-Käufe und kein Tracking. "
+		+ "Die Datenschutzerklärung gilt auch für die Store- und Web-Version.")
+	var links := HFlowContainer.new()
+	links.add_theme_constant_override("h_separation", 8)
+	links.add_theme_constant_override("v_separation", 6)
+	parent.add_child(links)
+	_add_link_button(links, "GitHub-Issues", ISSUES_URL)
+	_add_link_button(links, "Datenschutz", PRIVACY_URL)
+	_add_link_button(links, "Quellcode", PROJECT_URL)
+
+
+func _add_link_button(parent: Control, text: String, url: String) -> void:
+	var button := Button.new()
+	button.text = text
+	button.custom_minimum_size = Vector2(0, 38)
+	button.focus_mode = Control.FOCUS_ALL
+	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	button.tooltip_text = url
+	FillTheme.apply_button_skin(button, Color("#E6EEF1"), FillTheme.TEAL_DEEP, 14)
+	FillTheme.style_button_text(button, 13, FillTheme.TEAL_DEEP)
+	button.pressed.connect(func() -> void:
+		var sfx := get_node_or_null("/root/SFXManager")
+		if sfx != null:
+			sfx.call("play_click")
+		OS.shell_open(url)
+	)
+	parent.add_child(button)
 
 
 func _tts_text() -> String:
