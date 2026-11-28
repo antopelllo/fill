@@ -9,28 +9,29 @@ Teil der App-Auslieferung.
 | `feature-graphic-1024x500.png` | 1024×500 PNG, RGB | Play-Store-Feature-Grafik (Pflicht) |
 | `itch-cover-630x500.png` | 630×500 PNG, RGB | itch.io-Cover |
 
-## Screenshots (noch selbst aufnehmen)
+## Screenshots
 
-Play Store verlangt mindestens **2 Querformat-Screenshots** (Handy und/oder
-Tablet), empfohlen 16:9, mindestens 320 px, maximal 3840 px pro Seite.
+Fertige Aufnahmen aus der App (1280×720, 16:9) liegen in
+`store/screenshots/`:
 
-Empfohlene Motive:
+| Datei | Motiv |
+|---|---|
+| `01-hauptmenue.png` | Hauptmenü mit Fächerkacheln, Münzen und Stickern |
+| `02-mathe.png` | Mathe-Aufgabe mit Zahlenblock |
+| `03-tierstimme.png` | Tierstimmen-Aufgabe (Hören → Bild wählen) |
+| `04-minigames.png` | Minigame-Auswahl (Fill Flight, Lemon Jump, Fill Catcher) |
 
-1. Hauptmenü mit Fächerkacheln und Fill
-2. Mathe-Aufgabe mit Zahlenblock
-3. Tierstimmen-Aufgabe (Hören → Bild wählen)
-4. Fill Flight oder Lemon Jump
-5. Elternbereich mit Fortschritt und Lautstärke
+Play Store verlangt mindestens **2 Querformat-Screenshots**, empfohlen 16:9,
+mindestens 320 px, maximal 3840 px pro Seite. Die Dateien können direkt
+hochgeladen werden.
 
-Aufnahme auf Android:
+Weitere Aufnahmen auf Android:
 
 ```bash
-adb exec-out screencap -p > store/screenshot-01.png
+adb exec-out screencap -p > store/screenshots/05-android.png
 ```
 
-Aufnahme im Browser: Fill im Querformat öffnen und einen Screenshot des
-Canvas-Bereichs erstellen. Keine Gemini-Mockups oder Referenzbilder aus
-`beispiel bilder/` verwenden.
+Keine Gemini-Mockups oder Referenzbilder aus `beispiel bilder/` verwenden.
 
 ## Gestaltung
 
