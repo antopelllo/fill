@@ -39,27 +39,31 @@ Die komplette MVP-App ist umgesetzt:
 
 ## Builds
 
-- Web: `build/web/` – **306 MB** mit Piper-Paket (WASM, ONNX Runtime, Thorsten +
-  Cori); GPLv3-Quellenangebot `SOURCE-OFFER.md`, Lizenzen in `LICENSES/`.
+- Web: `build/web/` – permissiver 1.0.3-Build **43 MB** (nur Browser-TTS).
+  Optional mit Piper-Paket **~306 MB** (WASM, ONNX Runtime, Thorsten + Cori);
+  GPLv3-Quellenangebot `SOURCE-OFFER.md`, Lizenzen in `LICENSES/`.
   Im Desktop-Chromium getestet: Start, Profil, Elternbereich, Credits-Screen,
   Piper-Synthese DE/EN (63.532/83.500 Bytes).
-  Permissiv: `FILL_NO_PIPER=1 tools/build_web.sh` → ca. 43 MB (nur Browser-TTS).
 - Android Debug: `build/android/fill-debug.apk` – **30 MB** (ohne TTS-Paket,
   mit `LICENSES/`, Credits-Screen), Debug-signiert, arm64, System-TTS,
   Package `org.fill.learning`, targetSdk 36, keine Internet-Berechtigung.
-- F-Droid: `build/android/fill-unsigned.apk` – **28 MB**, unsigniert (F-Droid
+- F-Droid: `build/android/fill-unsigned.apk` – **29 MB**, unsigniert (F-Droid
   signiert), keine GPL-Binaries, System-TTS; Preset `Android F-Droid`,
   Metadaten/Build-Skripte unter `fdroid/`.
-- AAB: Gradle-Buildvorlage installiert (`android/build/`, per `.gitignore`
-  ausgeschlossen); `tools/build_android_release.sh` signiert per
-  `GODOT_ANDROID_KEYSTORE_RELEASE_*`. Release-Keystore noch anlegen
-  (`tools/create_release_keystore.sh`), siehe `RELEASE.md`.
+- AAB/APK: Gradle-Buildvorlage installiert (`android/build/`, per `.gitignore`
+  ausgeschlossen); Release-Keystore liegt unter
+  `~/.config/fill/fill-release.keystore` (Alias `fill`, Passwort separat).
+  1.0.3 signiert gebaut und geprüft (`apksigner`/`jarsigner`), siehe
+  `dist/fill-1.0.3/` und `RELEASE.md`.
 - Export-Templates installiert unter `~/.local/share/godot/export_templates/4.7.2.stable`
 - Java-SDK in Godot: `/home/anto/android-studio/jbr`
 - Debug-Keystore: `~/.local/share/godot/keystores/debug.keystore`
 
 ## Letzte Änderungen
 
+- Release 1.0.3 (29.11.2026): versionCode 4; signierte APK/AAB (je 29 MB),
+  F-Droid-APK (29 MB) und itch-Web-ZIP (13 MB) unter `dist/fill-1.0.3/`,
+  Prüfsummen und Signaturen kontrolliert.
 - Assets (29.11.2026): sechs Fächer-Icons neu gezeichnet (140×140 px,
   Aseprite-Quellen 70×70) und der Pinguin (96×96) in die Bildbibliothek
   aufgenommen (`data/picture_index.json`, 143 Bilder). `creator/images.js`
@@ -457,9 +461,9 @@ ANDROID_HOME=/home/anto/Android/Sdk JAVA_HOME=/home/anto/android-studio/jbr \
 1. **Web-Export-Hänger:** Am 24.11.2026 nicht reproduzierbar (2–3 s, Exit 0,
    auch bei laufendem Editor). `tools/build_web.sh` behandelt einen Timeout
    jetzt nur dann als Erfolg, wenn alle Export-Artefakte frisch sind.
-2. **AAB:** Preset und Gradle-Vorlage sind fertig. Release-Keystore anlegen
-   (`tools/create_release_keystore.sh`), Passwort sichern, dann
-   `tools/build_android_release.sh`. Details in `RELEASE.md`.
+2. **Play-Upload:** Keystore, APK/AAB und Vorlage sind fertig (1.0.3 gebaut).
+   Offen sind der Android-Gerätetest (`RELEASE.md` §4) und der Upload in die
+   Play Console. Details in `RELEASE.md`.
 3. **Web-Größe:** Mit Piper 305 MB, ohne Piper (`FILL_NO_PIPER=1`) 43 MB. Für
    kleinere Pakete `de_DE-thorsten-medium/low` wählen; Pfade:
    `TTSManager.PIPER_VOICE_FILES`, `assets/tts/web/fill_tts.js`,
@@ -476,8 +480,9 @@ ANDROID_HOME=/home/anto/Android/Sdk JAVA_HOME=/home/anto/android-studio/jbr \
    `check_lesson_ui.gd`, `check_credits.gd` und `check_math.gd`
    (31.500 Aufgaben). CI:
    `.github/workflows/ci.yml`. Visuelle Abnahme bleibt ad hoc.
-8. **Remote/Release-Tags:** In diesem Checkout ist kein Git-Remote und kein
-   Tag gesetzt; die Workflows laufen erst nach Push und `content-*`-Tags.
+8. **Remote/Release-Tags:** `origin` zeigt auf GitHub; `v1.0.0`–`v1.0.2` sind
+   veröffentlicht. `v1.0.3` wird mit diesem Stand gepusht; die
+   Content-Workflows laufen bei `content-*`-Tags.
 9. **Asset-Quellen:** 23 PNGs (u. a. App-/Ziel-/Glühbirnen-Icon,
    Minigame-Karten, Medien/Forschen) haben noch keine `.aseprite`-Quelle;
    siehe `ASSET_PROVENANCE.md` §3.

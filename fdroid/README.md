@@ -7,7 +7,7 @@ Binary ist Linux x86_64). Der Web-/Desktop-Release bündelt Piper separat mit
 Quellenangebot (`SOURCE-OFFER.md`).
 
 Die fertige Metadaten-Vorlage liegt unter `fdroid/org.fill.learning.yml`
-(Version 1.0.2, Tag `v1.0.2`). Vor der Einreichung die Platzhalter ersetzen:
+(Version 1.0.3, Tag `v1.0.3`). Vor der Einreichung die Platzhalter ersetzen:
 
 ```bash
 tools/set_repo_url.sh https://github.com/antopelllo/fill \
@@ -16,7 +16,7 @@ tools/set_repo_url.sh https://github.com/antopelllo/fill \
 
 Die unsignierte APK für die Einreichung liegt nach
 `tools/package_releases.sh` unter
-`dist/fill-1.0.2/fill-1.0.2-fdroid-unsigned.apk` (oder
+`dist/fill-1.0.3/fill-1.0.3-fdroid-unsigned.apk` (oder
 `build/android/fill-unsigned.apk`).
 
 ## Was für F-Droid gebraucht wird
@@ -29,7 +29,7 @@ Die unsignierte APK für die Einreichung liegt nach
 - Die **unsignierte** Release-APK aus dem Preset **Android F-Droid**
   (`build/android/fill-unsigned.apk`).
 - Metadaten aus `fdroid/org.fill.learning.yml` in das `fdroiddata`-Repository
-  übernehmen (Platzhalter `<dein-repo>` vorher ersetzen) und den Tag `v1.0.2`
+  übernehmen (Platzhalter `<dein-repo>` vorher ersetzen) und den Tag `v1.0.3`
   veröffentlichen.
 
 ## Build lokal testen

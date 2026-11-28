@@ -291,7 +291,7 @@ Checkliste:
 > FILL_KEYSTORE="$HOME/.config/fill/fill-release.keystore" \
 > FILL_KEYSTORE_PASSWORD="$(cat "$HOME/.config/fill/keystore-password.txt")" \
 > GODOT_BIN=/pfad/zu/godot tools/package_releases.sh
-> # → dist/fill-1.0.2/ (GitHub-APK, Play-AAB, F-Droid-APK, itch-ZIP, SHA256)
+> # → dist/fill-1.0.3/ (GitHub-APK, Play-AAB, F-Droid-APK, itch-ZIP, SHA256)
 > ```
 >
 > Der Web-Build enthält das Piper-Paket **standardmäßig**: Piper-WASM, ONNX
@@ -414,7 +414,7 @@ In den Presets für Release zusätzlich setzen:
 1. Kostenlosen itch.io-Account erstellen → **Dashboard → Create new project**.
 2. Titel, Beschreibung, Screenshots und Cover hochladen.
 3. **Kind of project:** HTML (für den Web-Build) oder Download (APK).
-4. Web-Build: `fill-1.0.2-itch-web.zip` aus `dist/` hochladen, „This file will
+4. Web-Build: `fill-1.0.3-itch-web.zip` aus `dist/` hochladen, „This file will
    be played in the browser“ aktivieren, Viewport auf 1280×720 setzen.
 5. APK optional als zusätzlicher Download (Android).
 6. Sichtbarkeit „Public“, Preis frei wählbar (z. B. 0 oder Spende), veröffentlichen.
@@ -461,7 +461,7 @@ abhängige Binärblobs (z. B. Audio) nur mit freier Lizenz aufnehmen.
    - Keine Werbung, keine In-App-Käufe
    - Datensicherheit: „Es werden keine Daten erhoben/übertragen“
    - Inhaltsbewertung: Fragebogen ausfüllen
-5. **Signierung:** AAB aus `dist/fill-1.0.2/fill-1.0.2-play.aab` (oder
+5. **Signierung:** AAB aus `dist/fill-1.0.3/fill-1.0.3-play.aab` (oder
    `tools/package_releases.sh`) in der Play Console unter **App-Bundle**
    hochladen. Der Keystore liegt außerhalb des Repos; Backup nicht vergessen.
 6. **Test:** Interner Testtrack → Tester einladen → Feedback abwarten.

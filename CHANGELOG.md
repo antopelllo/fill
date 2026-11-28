@@ -4,7 +4,7 @@ Alle wichtigen Änderungen an Fill. Das Format orientiert sich an
 [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), die Versionen an
 [Semantic Versioning](https://semver.org/lang/de/).
 
-## [Unveröffentlicht]
+## [1.0.3] – 2026-11-29
 
 ### Fächer-Icons
 
@@ -19,6 +19,23 @@ Alle wichtigen Änderungen an Fill. Das Format orientiert sich an
 - Neues Tier **Pinguin** (`assets/ui/animals/pinguin.png`, 96×96) mit
   Aseprite-Quelle und `picture_index.json`-Eintrag. In Aseprite neu gezeichnet
   (10 Farben); ein PixelLab-Entwurf diente nur als Vorlage.
+
+### Inhalte
+
+- Der Pinguin ist jetzt auch in Aufgaben: Deutsch K0 („Tiere erkennen“,
+  „Tiere ziehen“), Englisch K1 („Animals“) und Sachunterricht K1
+  („Tiere & Lebensräume“).
+- Aufgabenzahlen abgeglichen: 2.019 Aufgaben in 175 Abschnitten
+  (Deutsch 701, Englisch 483, Code 288, Sach 287, Medien 260).
+
+### Technik
+
+- Exportfilter schließt `dist/` aus, damit Release-Screenshots nicht im Spiel
+  landen; `main.tscn` ohne versehentlichen 1-px-Versatz gespeichert.
+
+### Release
+
+- versionCode 4, versionName 1.0.3 (Android APK/AAB, F-Droid, itch.io-Web-ZIP).
 
 ## [1.0.2] – 2026-11-28
 

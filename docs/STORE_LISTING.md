@@ -1,6 +1,6 @@
 # Store-Texte (Play Store, F-Droid, itch.io)
 
-Stand: 28.11.2026 · Version 1.0.2
+Stand: 29.11.2026 · Version 1.0.3
 
 ## Google Play
 
@@ -107,10 +107,17 @@ Englisch, Programmieren, Kinder, offline, werbefrei
 
 **Tags:** education, kids, learning, offline, godot, german, elementary-school
 
-**Upload:** `fill-1.0.2-itch-web.zip` (HTML5, 1280×720, Fullscreen).
-Optional zusätzlich `fill-1.0.2-release.apk` als Download.
+**Upload:** `fill-1.0.3-itch-web.zip` (HTML5, 1280×720, Fullscreen).
+Optional zusätzlich `fill-1.0.3-release.apk` als Download.
 
 ## Textbausteine für Release-Notes
+
+**1.0.3:**
+
+> Neue Fächer-Icons im Hauptmenü, der Pinguin in der Bildbibliothek und in
+> Aufgaben für Deutsch, Englisch und Sachunterricht. Dazu ein aufgeräumterer
+> Export und aktualisierte Zahlen in der Dokumentation. Keine Änderungen an
+> Berechtigungen, Netzwerk oder Lizenzen.
 
 **1.0.2:**
 
