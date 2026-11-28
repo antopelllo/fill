@@ -1,21 +1,21 @@
 # Release-Guide: GitHub/Codeberg, F-Droid, Play Store, itch.io
 
-Stand: 27.11.2026 · Version 1.0.1 (versionCode 2)
+Stand: 27.11.2026 · Version 1.0.2 (versionCode 2)
 
 Diese Anleitung führt von einem sauberen Checkout bis zu den Upload-Dateien.
 Alle Pfade sind relativ zum Projektordner.
 
 ## 0. Was am Ende herauskommt
 
-`tools/package_releases.sh` legt in `dist/fill-1.0.1/` ab:
+`tools/package_releases.sh` legt in `dist/fill-1.0.2/` ab:
 
 | Datei | Zweck |
 |---|---|
-| `fill-1.0.1-fdroid-unsigned.apk` | F-Droid-Einreichung (F-Droid signiert selbst) |
-| `fill-1.0.1-release.apk` | Direktinstallation / GitHub-/Codeberg-Release |
-| `fill-1.0.1-play.aab` | Google Play Console Upload |
-| `fill-1.0.1-itch-web.zip` | itch.io HTML5-Upload |
-| `SHA256SUMS-1.0.1.txt` | Prüfsummen für alle Dateien |
+| `fill-1.0.2-fdroid-unsigned.apk` | F-Droid-Einreichung (F-Droid signiert selbst) |
+| `fill-1.0.2-release.apk` | Direktinstallation / GitHub-/Codeberg-Release |
+| `fill-1.0.2-play.aab` | Google Play Console Upload |
+| `fill-1.0.2-itch-web.zip` | itch.io HTML5-Upload |
+| `SHA256SUMS-1.0.2.txt` | Prüfsummen für alle Dateien |
 
 `dist/` ist per `.gitignore` ausgeschlossen und gehört **nicht** ins Repository.
 
@@ -69,11 +69,11 @@ bleiben. Zugangsdaten kommen nur über die Umgebungsvariablen oben.
 Ergebnis prüfen:
 
 ```bash
-ls -lh dist/fill-1.0.1/
-(cd dist/fill-1.0.1 && sha256sum -c SHA256SUMS-1.0.1.txt)
+ls -lh dist/fill-1.0.2/
+(cd dist/fill-1.0.2 && sha256sum -c SHA256SUMS-1.0.2.txt)
 "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs \
-  dist/fill-1.0.1/fill-1.0.1-release.apk
-jarsigner -verify dist/fill-1.0.1/fill-1.0.1-play.aab | head
+  dist/fill-1.0.2/fill-1.0.2-release.apk
+jarsigner -verify dist/fill-1.0.2/fill-1.0.2-play.aab | head
 ```
 
 ## 4. GitHub hochladen
@@ -83,15 +83,15 @@ Repository anlegen (leer, ohne README), dann:
 ```bash
 git remote add origin https://github.com/antopelllo/fill.git
 git push -u origin main
-git push origin v1.0.1
+git push origin v1.0.2
 ```
 
-Release anlegen (GitHub → Releases → *Draft a new release* → Tag `v1.0.1`):
+Release anlegen (GitHub → Releases → *Draft a new release* → Tag `v1.0.2`):
 
-- `fill-1.0.1-release.apk`
-- `fill-1.0.1-play.aab` (optional; Play-Upload reicht)
-- `fill-1.0.1-itch-web.zip`
-- `SHA256SUMS-1.0.1.txt`
+- `fill-1.0.2-release.apk`
+- `fill-1.0.2-play.aab` (optional; Play-Upload reicht)
+- `fill-1.0.2-itch-web.zip`
+- `SHA256SUMS-1.0.2.txt`
 
 Die F-Droid-unsigned-APK nicht als Installationsdatei anbieten – sie ist
 unsigniert. Für direkte Installation die `release.apk` verwenden.
@@ -103,7 +103,7 @@ Sobald dein Codeberg-Repo existiert (URL unten ersetzen):
 ```bash
 git remote add codeberg https://codeberg.org/DEINNAME/fill.git
 git push codeberg main
-git push codeberg v1.0.1
+git push codeberg v1.0.2
 ```
 
 Auf Codeberg unter *Releases* dieselben Dateien anhängen. Beide Remotes
@@ -141,9 +141,9 @@ grep -n "SourceCode\|Repo:\|IssueTracker\|Changelog" fdroid/org.fill.learning.ym
 F-Droid baut aus einem Tag. Der Tag muss gepusht sein:
 
 ```bash
-git tag -a v1.0.1 -m "Fill 1.0.1"   # falls noch nicht vorhanden
-git push origin v1.0.1
-git push codeberg v1.0.1
+git tag -a v1.0.2 -m "Fill 1.0.2"   # falls noch nicht vorhanden
+git push origin v1.0.2
+git push codeberg v1.0.2
 ```
 
 ### 6.3 Einreichung
@@ -177,7 +177,7 @@ Der Build nutzt `fdroid/prebuild.sh` (Godot + Templates) und
 
 Wichtig für die Einreichung:
 
-- Repo öffentlich, Tag `v1.0.1` vorhanden.
+- Repo öffentlich, Tag `v1.0.2` vorhanden.
 - Keine GPL-Binaries in der Android-APK (Piper ist per Exportfilter
   ausgeschlossen; die App nutzt System-TTS).
 - `THIRD-PARTY-NOTICES.md`, `LICENSES/` und `LICENSES/ANIMAL-SOUNDS.md` liegen
@@ -190,7 +190,7 @@ Wichtig für die Einreichung:
 
 1. Play Console → *App erstellen* (Name z. B. „Fill – Lernabenteuer“,
    Standardsprache Deutsch, App, kostenlos).
-2. *Interner Test* → *Neue Version* → `fill-1.0.1-play.aab` hochladen.
+2. *Interner Test* → *Neue Version* → `fill-1.0.2-play.aab` hochladen.
 3. Release-Notes aus `CHANGELOG.md` übernehmen, Track „Intern“ veröffentlichen.
 4. Erst nach erfolgreichem Test in „Geschlossen“/„Produktion“ befördern.
 
@@ -222,7 +222,7 @@ Wichtig für die Einreichung:
 
 1. *Dashboard → Create new project*.
 2. **Kind of project:** HTML.
-3. `fill-1.0.1-itch-web.zip` hochladen und „This file will be played in the
+3. `fill-1.0.2-itch-web.zip` hochladen und „This file will be played in the
    browser“ aktivieren.
 4. **Viewport:** 1280 × 720, „Fullscreen button“ an, „Mobile“ optional.
 5. Der permissive Build (~43 MB) enthält kein Piper; die Sprachausgabe läuft
@@ -234,7 +234,7 @@ Wichtig für die Einreichung:
 ## 9. Nach dem Release
 
 - [ ] Keystore + Passwort gesichert (Passwortmanager/Offsite-Backup).
-- [ ] `SHA256SUMS-1.0.1.txt` zu allen Uploads gelegt.
+- [ ] `SHA256SUMS-1.0.2.txt` zu allen Uploads gelegt.
 - [ ] GitHub- und Codeberg-Release identisch.
 - [ ] F-Droid-MR/RFP mit Repo-URL und Tag verlinkt.
 - [ ] Play-Testtrack auf mindestens einem Gerät geprüft.

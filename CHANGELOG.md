@@ -4,6 +4,24 @@ Alle wichtigen Änderungen an Fill. Das Format orientiert sich an
 [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), die Versionen an
 [Semantic Versioning](https://semver.org/lang/de/).
 
+## [1.0.2] – 2026-11-28
+
+### Elternbereich
+
+- **Touch-Scrollen repariert:** Die Seitenleiste lässt sich auf Android auch
+  dann scrollen, wenn der Finger auf einem Button oder einer Karte beginnt.
+  `TouchScrollContainer` setzt Kinder auf `MOUSE_FILTER_PASS`, eine Deadzone
+  von 12 px trennt Tipp und Drag.
+- Gilt auch für dynamisch erzeugte Karten wie „Barrierefreiheit“ und für den
+  Info-Bereich unter „Über Fill & Lizenzen“.
+- Slider, Textfelder und verschachtelte Scroller bleiben eigenständig bedienbar.
+- Neuer Regressionstest: `tools/check_parent_scroll.gd`.
+
+### Release
+
+- versionCode 3, versionName 1.0.2 (Android APK/AAB).
+- F-Droid-Metadaten auf 1.0.2 / versionCode 3 aktualisiert.
+
 ## [1.0.1] – 2026-11-28
 
 ### Elternbereich

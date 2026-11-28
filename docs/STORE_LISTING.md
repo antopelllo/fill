@@ -1,6 +1,6 @@
 # Store-Texte (Play Store, F-Droid, itch.io)
 
-Stand: 27.11.2026 · Version 1.0.1
+Stand: 28.11.2026 · Version 1.0.2
 
 ## Google Play
 
@@ -107,10 +107,16 @@ Englisch, Programmieren, Kinder, offline, werbefrei
 
 **Tags:** education, kids, learning, offline, godot, german, elementary-school
 
-**Upload:** `fill-1.0.1-itch-web.zip` (HTML5, 1280×720, Fullscreen).
-Optional zusätzlich `fill-1.0.1-release.apk` als Download.
+**Upload:** `fill-1.0.2-itch-web.zip` (HTML5, 1280×720, Fullscreen).
+Optional zusätzlich `fill-1.0.2-release.apk` als Download.
 
 ## Textbausteine für Release-Notes
+
+**1.0.2:**
+
+> Elternbereich: Touch-Scrollen funktioniert jetzt auch, wenn der Finger auf
+> einem Button oder einer Karte beginnt – inklusive Barrierefreiheit und
+> Lizenz-Info. Keine Änderungen an Berechtigungen, Netzwerk oder Lizenzen.
 
 **1.0.1:**
 

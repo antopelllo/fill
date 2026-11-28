@@ -1,6 +1,6 @@
 # F-Droid-Einreichung: Copy-and-paste
 
-Vorher `tools/set_repo_url.sh` ausführen und den Tag `v1.0.1` pushen.
+Vorher `tools/set_repo_url.sh` ausführen und den Tag `v1.0.2` pushen.
 
 ## RFP-Issue (Text)
 
@@ -19,8 +19,8 @@ Vorher `tools/set_repo_url.sh` ausführen und den Tag `v1.0.1` pushen.
 - **Category:** Education
 - **Source:** https://github.com/antopelllo/fill
 - **Mirror:** (optional) https://codeberg.org/DEINNAME/fill
-- **Tag:** v1.0.1
-- **Version:** 1.0.1 (versionCode 2)
+- **Tag:** v1.0.2
+- **Version:** 1.0.2 (versionCode 3)
 
 ### Beschreibung
 
