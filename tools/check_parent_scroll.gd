@@ -48,6 +48,21 @@ func _run() -> void:
 		if clicks[0] != 1:
 			errors.append("Drag löst ungewollt einen Button-Klick aus (clicks=%d)." % clicks[0])
 
+	# Dynamisch gebaute Barrierefreiheits-Karte: muss ebenfalls PASS bekommen.
+	var reduced := dashboard.get("_reduced_button") as Button
+	if reduced == null:
+		errors.append("Barrierefreiheits-Button fehlt.")
+	else:
+		if reduced.mouse_filter != Control.MOUSE_FILTER_PASS:
+			errors.append("Barrierefreiheits-Button blockiert Touch-Scroll (mouse_filter=%d)." % reduced.mouse_filter)
+		scroll.ensure_control_visible(reduced)
+		await process_frame
+		var before_accessibility := scroll.scroll_vertical
+		var access_start := reduced.get_global_rect().get_center()
+		await _drag(access_start, Vector2(0, 120))
+		if scroll.scroll_vertical >= before_accessibility:
+			errors.append("Scrollen aus der Barrierefreiheits-Karte funktioniert nicht (%d -> %d)." % [before_accessibility, scroll.scroll_vertical])
+
 	dashboard.queue_free()
 	if errors.is_empty():
 		print("check_parent_scroll: OK (Deadzone, Tap und Drag vom Button)")

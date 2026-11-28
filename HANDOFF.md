@@ -347,7 +347,9 @@ Die komplette MVP-App ist umgesetzt:
   `TouchScrollContainer` (`src/core_ui/TouchScrollContainer.gd`). Drag startet
   auch auf Buttons/Panels, `scroll_deadzone=12` (global
   `gui/common/default_scroll_deadzone`) trennt Tipp und Scrollen; Slider,
-  Textfelder und verschachtelte Scroller bleiben STOP. Test:
+  Textfelder und verschachtelte Scroller bleiben STOP. Dynamisch ergänzte
+  Karten (z. B. „Barrierefreiheit“) werden über `child_entered_tree` erfasst.
+  Test:
   `FILL_SAVE_DIR=/tmp/fill tools/check_parent_scroll.gd` (in `run_checks`).
 - Zahlwörter: Alle Zahlen in Mathe-Prompts außer reinen Rechenaufgaben
   (Grundrechenarten, schriftliches Rechnen, Überschlagen) stehen jetzt als

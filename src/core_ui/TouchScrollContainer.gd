@@ -22,17 +22,33 @@ const KEEP_STOP := [
 func _ready() -> void:
 	scroll_deadzone = maxi(deadzone, 0)
 	_apply_mouse_filter(self)
+	_watch_tree(self)
+
+
+## Neue Karten/Buttons können jederzeit per Code entstehen (z. B. die
+## Barrierefreiheits-Karte im Elternbereich). Dann müssen die Filter erneut
+## gesetzt werden, sonst blockieren die neuen Controls das Scrollen wieder.
+func _watch_tree(node: Node) -> void:
+	if not node.child_entered_tree.is_connected(_on_child_entered):
+		node.child_entered_tree.connect(_on_child_entered)
+	for child in node.get_children():
+		_watch_tree(child)
+
+
+func _on_child_entered(child: Node) -> void:
+	_apply_mouse_filter(child)
+	_watch_tree(child)
 
 
 func _apply_mouse_filter(node: Node) -> void:
+	if node is Control:
+		var control := node as Control
+		var keep := false
+		for type_name in KEEP_STOP:
+			if control.is_class(type_name):
+				keep = true
+				break
+		if not keep and control.mouse_filter != Control.MOUSE_FILTER_IGNORE:
+			control.mouse_filter = Control.MOUSE_FILTER_PASS
 	for child in node.get_children():
-		if child is Control:
-			var control := child as Control
-			var keep := false
-			for type_name in KEEP_STOP:
-				if control.is_class(type_name):
-					keep = true
-					break
-			if not keep and control.mouse_filter != Control.MOUSE_FILTER_IGNORE:
-				control.mouse_filter = Control.MOUSE_FILTER_PASS
 		_apply_mouse_filter(child)
