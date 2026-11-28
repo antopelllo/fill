@@ -21,6 +21,14 @@ android/build/
 android/release/
 *.keystore
 *.jks
+*.p12
+*.pepk
+keystore.properties
+key.properties
+signing.properties
+export_presets.local.cfg
+.env
+.env.*
 
 # OS / Editor
 .DS_Store

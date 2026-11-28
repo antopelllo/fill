@@ -72,6 +72,7 @@ res://
 ├── RELEASE.md             P0-Abhakliste für Veröffentlichung (Keystore, Gerät, Marke)
 ├── CHANGELOG.md           Versionshistorie
 ├── PRIVACY.md             Datenschutzerklärung (Play/F-Droid/Web)
+├── SECURITY.md            Keystore-/Secret-Regeln und Meldeweg
 ├── docs/                  Release-Guide, Store-Texte, F-Droid/Play/itch-Anleitung
 ├── store/                 Icon 512×512 und Feature-Grafik 1024×500
 ├── dist/                  lokale Release-Artefakte (nicht im Git)
@@ -87,6 +88,7 @@ res://
 ├── tools/fetch_piper.sh   Piper-Paket/Stimmen laden (nicht im Repo)
 ├── tools/check_brands.py  Marken-Check für Inhalte und UI-Texte
 ├── tools/check_animal_sounds.py Manifest, Lizenzen und Tierstimmen-Aufgaben
+├── tools/check_repo_hygiene.py Keystore-/Secret-/Build-Artefakt-Check
 ├── tools/check_credits.gd Rauchtest für den Lizenz-/Credits-Bildschirm
 ├── tools/check_save.gd    PIN/Save-Tests (isoliertes Test-Verzeichnis)
 ├── tools/check_scenes.gd  Szenen-Rauchtest (25 Szenen)
@@ -369,10 +371,20 @@ keytool -genkeypair -v \
   -keyalg RSA -keysize 2048 -validity 10000
 ```
 
-Den Keystore **niemals** committen. In den Export-Presets den Pfad, Alias,
-Benutzer und das Passwort eintragen (oder für CI über Umgebungsvariablen /
-separate lokale Preset-Kopie arbeiten). Ohne denselben Keystore sind spätere
-Updates im Play Store nicht möglich.
+Den Keystore **niemals** committen. Für Releases den Pfad **nicht** in
+`export_presets.cfg` eintragen (Godot speichert Passwörter dort im Klartext),
+sondern die Umgebungsvariablen von `tools/build_android_release.sh` nutzen:
+
+```bash
+export FILL_KEYSTORE="$HOME/.config/fill/fill-release.keystore"
+export FILL_KEYSTORE_USER="fill"
+export FILL_KEYSTORE_PASSWORD="…"   # aus dem Passwortmanager
+tools/build_android_release.sh
+```
+
+Ohne denselben Keystore sind spätere Updates im Play Store nicht möglich.
+`python3 tools/check_repo_hygiene.py` prüft, dass keine Keystore-Felder oder
+Schlüsseldateien im Repository landen.
 
 #### Release-Builds
 

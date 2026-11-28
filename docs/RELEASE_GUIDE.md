@@ -57,10 +57,14 @@ export GODOT_BIN="$HOME/Schreibtisch/Godot_v4.7.2-stable_linux.x86_64"
 export FILL_KEYSTORE="$HOME/.config/fill/fill-release.keystore"
 export FILL_KEYSTORE_PASSWORD="$(cat "$HOME/.config/fill/keystore-password.txt")"
 
+python3 tools/check_repo_hygiene.py        # keine Secrets/Build-Artefakte
 tools/package_releases.sh                 # Web permissiv (ohne Piper), ~43 MB
 tools/package_releases.sh --with-piper    # Web mit Piper (GPLv3+, ~306 MB)
 tools/package_releases.sh --skip-build    # nur vorhandene Builds paketieren
 ```
+
+`export_presets.cfg` bleibt im Repo, aber die Keystore-Felder müssen leer
+bleiben. Zugangsdaten kommen nur über die Umgebungsvariablen oben.
 
 Ergebnis prüfen:
 

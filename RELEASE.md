@@ -44,8 +44,15 @@ Sicher aufbewahren (nicht im Repository):
 - Alias (`fill`)
 - Zertifikats-Fingerprint (`keytool -list -v -keystore …`)
 
-Das Skript legt die Datei mit `chmod 600` an; `*.keystore` und `*.jks` sind
-bereits in `.gitignore`.
+Das Skript legt die Datei mit `chmod 600` an; `*.keystore`, `*.jks`,
+`*.p12`, `*.pepk` und lokale Signing-Properties sind in `.gitignore`.
+
+**Wichtig:** `export_presets.cfg` bleibt absichtlich im Repository, damit
+Beitragende und F-Droid bauen können. Trage dort **niemals** Keystore-Pfad oder
+Passwort ein – Godot speichert beides im Klartext. Die Felder
+`keystore/release*` und `keystore/debug*` müssen leer bleiben; Zugangsdaten
+kommen ausschließlich über Umgebungsvariablen. `tools/check_repo_hygiene.py`
+bricht den Build ab, wenn dort etwas eingetragen ist.
 
 ## 2. Signiertes AAB bauen
 
