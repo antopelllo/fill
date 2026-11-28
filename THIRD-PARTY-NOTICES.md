@@ -81,6 +81,11 @@ durchgeführt und wird vor einer kommerziellen Veröffentlichung empfohlen.
   Aseprite erstellt; die `.aseprite`-Quelldateien liegen jeweils daneben.
   `assets/ui/icon_app_192.png` ist die 192-px-Exportversion von
   `icon_app.aseprite` (Launcher-Icon).
+- `assets/ui/animals/pinguin.png`: in Aseprite neu gezeichnet (10-Farben-
+  Palette, `.aseprite`-Quelle daneben). Ein PixelLab-Entwurf diente nur als
+  Vorlage und ist nicht enthalten.
+- `assets/ui/subjects/*.png`: Fächer-Kacheln (Buch, Chip, Abakus, Sprechblasen,
+  Globus, Kopfhörer), in Aseprite neu gezeichnet (140×140 px, 70×70-Quellen).
 - `assets/audio/`: Tierstimmen (17 Dateien, Herkunft und Lizenzen siehe
   `LICENSES/ANIMAL-SOUNDS.md`); alle übrigen Soundeffekte werden prozedural in
   `SFXManager.gd` erzeugt (keine weiteren Fremd-Samples).

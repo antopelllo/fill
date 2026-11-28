@@ -4,7 +4,7 @@ Dieses Dokument bestätigt, dass alle in Fill enthaltenen Grafiken, Texte und
 Klänge eigenständig erstellt wurden oder aus Quellen mit eindeutig freier Lizenz
 stammen. Es ergänzt `LICENSE` und `LICENSE_AUDIT.md`.
 
-**Stand:** 24.11.2026
+**Stand:** 29.11.2026
 
 ## 1. Übersicht
 
@@ -23,6 +23,16 @@ stammen. Es ergänzt `LICENSE` und `LICENSE_AUDIT.md`.
 | Musik | – | nicht enthalten | – |
 | Sprachausgabe | `assets/tts/web/`, `tools/fetch_piper.sh` | Fremdkomponenten | `LICENSES/`, `THIRD-PARTY-NOTICES.md` |
 | Referenzbilder | `beispiel bilder/`, `bug screenshots/` | Moodboards/Screenshots | **nicht** Teil der App, per `.gitignore` und Exportfilter ausgeschlossen |
+
+> **Hinweis Pinguin (29.11.2026):** `assets/ui/animals/pinguin.png` wurde in
+> Aseprite neu gezeichnet (10-Farben-Palette, `.aseprite`-Quelle daneben). Als
+> Vorlage diente ein PixelLab-Entwurf; dieser ist nicht Bestandteil der
+> Auslieferung.
+>
+> **Hinweis Fächer-Icons (29.11.2026):** Die sechs Kachelbilder unter
+> `assets/ui/subjects/` wurden in Aseprite neu gezeichnet (140×140 px,
+> 70×70-Quellen, einheitliche Palette). `subject_base.aseprite` ist die leere
+> Vorlage und wird nicht ausgeliefert.
 
 ## 2. Erklärung
 

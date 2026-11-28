@@ -4,6 +4,22 @@ Alle wichtigen Änderungen an Fill. Das Format orientiert sich an
 [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), die Versionen an
 [Semantic Versioning](https://semver.org/lang/de/).
 
+## [Unveröffentlicht]
+
+### Fächer-Icons
+
+- Die sechs Fächer-Kacheln im Hauptmenü neu gezeichnet
+  (`assets/ui/subjects/*.png`, 140×140, Aseprite-Quellen 70×70): Buch
+  (Deutsch), Chip (Code), Abakus (Mathe), Sprechblasen (Englisch), Globus
+  (Sachunterricht), Kopfhörer (Medien). Klarere Silhouetten und eine
+  einheitliche Palette.
+
+### Bildbibliothek
+
+- Neues Tier **Pinguin** (`assets/ui/animals/pinguin.png`, 96×96) mit
+  Aseprite-Quelle und `picture_index.json`-Eintrag. In Aseprite neu gezeichnet
+  (10 Farben); ein PixelLab-Entwurf diente nur als Vorlage.
+
 ## [1.0.2] – 2026-11-28
 
 ### Elternbereich

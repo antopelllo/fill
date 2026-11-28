@@ -45,25 +45,27 @@ res://
 │   ├── tts/piper/                      ◐ Linux: Piper + Stimmen (GPLv3/Modelle)
 │   ├── tts/web/                        ✅ Web-Build: Piper-WASM/Stimmen + fill_tts.js
 │   └── ui/                             ✅ Logo, App-Icon, Fächer-Icons, Check/Cross,
-│                                          Lemon, Speaker, 20 Tierbilder (animals/),
+│                                          Lemon, Speaker, 21 Tierbilder (animals/),
 │                                          Bildbibliothek Stufe A+B (pictures/<kategorie>/)
 │
 ├── data/
-│   ├── picture_index.json              ✅ 142 Bild-Metadaten (Autor/Validator)
+│   ├── picture_index.json              ✅ 143 Bild-Metadaten (Autor/Validator)
 │   └── lessons/
-│       ├── deutsch_k0.json             ✅ 7 Abschnitte: Bild-Choice/-Drag, Anlaute, Silben, Reime, Farben, Buchstaben
-│       ├── deutsch_k1.json             ✅ 9 Abschnitte: A/M/E/O/I/U, Bild & Wort, Silben-Order, Nomen, Sätze, Bild-Diktat
-│       ├── deutsch_k2.json             ✅ 10 Abschnitte: Wortarten, ie/äu, Satzbau, Doppelmitlaute, ck/tz, Artikel, Plural, Satzzeichen, ABC, Kurztexte
-│       ├── deutsch_k3.json             ✅ 11 Abschnitte: Wortfamilien, Verlängern, Ableiten, Dehnungs-h, Zeitformen, Komposita, Steigern, wörtliche Rede, Sachtexte
-│       ├── deutsch_k4.json             ✅ 11 Abschnitte: Grammatik, das/dass, s/ss/ß, Satzglieder, Fälle, Perfekt/Futur, Kommas, Wortfelder, lange Texte
-│       ├── english_k1.json             ✅ 10 Abschnitte: Hello, Animals, Colours, Numbers, Toys, Family, Phonics, Classroom, Memory, Clothes/Jobs
-│       ├── english_k2.json             ✅ 6 Abschnitte: Numbers 11–20, Clothes, School, Fruit, Classroom, Feelings
-│       ├── english_k3.json             ✅ 7 Abschnitte: Food, Body, Weather, Days, Months, House, Spelling
-│       ├── english_k4.json             ✅ 9 Abschnitte: Jobs, Hobbies, Sentences, Questions, Time, Shopping, Places, Reading, Spelling II
-│       ├── code_k1.json                ✅ 5 Abschnitte: Sequenzen, Ecken, Schleifen, Links/Rechts, kurze Wege
-│       ├── code_k2.json                ✅ 5 Abschnitte: Slalom, Sammeln, Schleifen, Fehlersuche, Sparprogramm
-│       ├── code_k3.json                ✅ 5 Abschnitte: Sammeln, Debug, große Reise, Sammeln mit Schleifen, doppelte Fehlersuche
-│       └── code_k4.json                ✅ 5 Abschnitte: Debug, Sammeln, Meisterpfad, Labyrinth, Meister-Challenge
+│       ├── deutsch_k0.json             ✅ 10 Abschnitte: Bild-Choice/-Drag, Anlaute, Silben, Reime, Farben, Buchstaben
+│       ├── deutsch_k1.json             ✅ 11 Abschnitte: A/M/E/O/I/U, Bild & Wort, Silben-Order, Nomen, Sätze, Bild-Diktat
+│       ├── deutsch_k2.json             ✅ 11 Abschnitte: Wortarten, ie/äu, Satzbau, Doppelmitlaute, ck/tz, Artikel, Plural, Satzzeichen, ABC, Kurztexte
+│       ├── deutsch_k3.json             ✅ 12 Abschnitte: Wortfamilien, Verlängern, Ableiten, Dehnungs-h, Zeitformen, Komposita, Steigern, wörtliche Rede, Sachtexte
+│       ├── deutsch_k4.json             ✅ 13 Abschnitte: Grammatik, das/dass, s/ss/ß, Satzglieder, Fälle, Perfekt/Futur, Kommas, Wortfelder, lange Texte
+│       ├── english_k1.json             ✅ 11 Abschnitte: Hello, Animals, Colours, Numbers, Toys, Family, Phonics, Classroom, Memory, Clothes/Jobs
+│       ├── english_k2.json             ✅ 9 Abschnitte: Numbers 11–20, Clothes, School, Fruit, Classroom, Feelings
+│       ├── english_k3.json             ✅ 9 Abschnitte: Food, Body, Weather, Days, Months, House, Spelling
+│       ├── english_k4.json             ✅ 11 Abschnitte: Jobs, Hobbies, Sentences, Questions, Time, Shopping, Places, Reading, Spelling II
+│       ├── code_k1.json                ✅ 6 Abschnitte: Sequenzen, Ecken, Schleifen, Links/Rechts, kurze Wege
+│       ├── code_k2.json                ✅ 6 Abschnitte: Slalom, Sammeln, Schleifen, Fehlersuche, Sparprogramm
+│       ├── code_k3.json                ✅ 6 Abschnitte: Sammeln, Debug, große Reise, Sammeln mit Schleifen, doppelte Fehlersuche
+│       ├── code_k4.json                ✅ 6 Abschnitte: Debug, Sammeln, Meisterpfad, Labyrinth, Meister-Challenge
+│       ├── sachunterricht_k0–k4.json   ✅ 4/6/6/6/6 Abschnitte: Sinne, Wetter, Tiere, Lebensräume, Magnete, Karten, Recycling
+│       └── medien_k0–k4.json           ✅ 4/5/5/6/6 Abschnitte: Medienarten, Werbung, Privatsphäre, Quellen, Netiquette, KI
 │
 ├── .github/workflows/ci.yml            ✅ CI: Inhalte + Godot-Tests
 ├── .github/workflows/content-release.yml ✅ Content-Pakete als GitHub-Release
@@ -555,7 +557,7 @@ eine Münze + Belohnungsanimation; sonst 0 Münzen und Neustart-Aufforderung.
 
 ### 6.5 FillCode-Lehrpfad
 
-- Vier Lehrpfade `code_k1`–`code_k4`, je 5 Abschnitte à 12 Aufgaben (240 Level).
+- Vier Lehrpfade `code_k1`–`code_k4`, je 6 Abschnitte à 12 Aufgaben (288 Level).
 - Progression: Sequenz → Drehen → Ecken → Schleifen → Fehlersuche; ab Klasse 2
   Hindernisse/Sammeln/Sparprogramm, ab Klasse 3 längere Wege/Sammeln+Schleifen/
   zwei Fehler, ab Klasse 4 Labyrinth/Sammelpfad/Debug-Profi/enge Limits.
@@ -693,21 +695,21 @@ ein `fill.contentpack`-JSON (v1) mit Prüfsumme umwandeln; der Export nutzt
 
 `data/picture_index.json` ist eine Autoren-/Validator-Hilfe (nicht zur Laufzeit):
 eine Liste mit `id`, `path`, `category`, `de`, `article`, `plural`, `syllables`,
-`anlaut` und `en` für alle 142 Bilder. Der Validator prüft die `res://`-Pfade;
+`anlaut` und `en` für alle 143 Bilder. Der Validator prüft die `res://`-Pfade;
 die Laufzeit liest den Index nicht.
 
-Sachunterricht (280 Aufgaben in 28 Abschnitten): Natur, Technik, Körper,
+Sachunterricht (287 Aufgaben in 28 Abschnitten): Natur, Technik, Körper,
 Lebensräume, Wetter, Karten, Berufe; Lernkarten-Quiz mit Merksatz-Popup.
 Medienkompetenz (260 Aufgaben in 26 Abschnitten): Medienarten, Werbung,
 Privatsphäre, Passwörter, Quellen, Fake News, Netiquette, KI.
-Deutsch-Inhalte (696 Aufgaben in 57 Abschnitten, didaktisch geprüft): phonologische Bewusstheit
+Deutsch-Inhalte (701 Aufgaben in 57 Abschnitten, didaktisch geprüft): phonologische Bewusstheit
 (Anlaute, Silben, Reime), Bild-Wort-Zuordnung, Hörverstehen, Diktate im
 Kontextsatz, Drag-and-Drop-Satzbausteine, Wortarten/Wortfamilien,
 Rechtschreibung, Satzzeichen, ABC, Zeitformen, vier Fälle, wörtliche Rede und
 Leseverstehen. Quelle der Aufgabenformen: Grundschul-Didaktik (ZUM
 Grundschullernportal, Medienwerkstatt Joguri, Kleine Schule,
 Bildungsbibel/Fluxlernen) – siehe Web-Recherche vom 14.11.2026.
-Englisch-Inhalte (478 Aufgaben in 40 Abschnitten): K1/K2 Hören mit englischer
+Englisch-Inhalte (483 Aufgaben in 40 Abschnitten): K1/K2 Hören mit englischer
 TTS und Bildern/Farbfeldern, ab K3 Lesen, Order, Questions, Reading, Spelling,
 Phonics/TPR/Memory/Story-Prototyp.
 Code-Inhalte (288 Aufgaben in 24 Abschnitten): Labyrinth, Sammeln mit

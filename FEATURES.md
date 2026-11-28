@@ -67,7 +67,7 @@ und Analytics-Tabs entstehen automatisch aus der Registry.
 ### FillDeutsch (`fill_deutsch`) – aktiv, Klassen 0–4
 
 - 5 Lehrpfade (`deutsch_k0.json` … `deutsch_k4.json`), insgesamt **57 Abschnitte
-  mit 696 Aufgaben**; das Spiel zieht 10 Aufgaben pro Runde. Neu: Memory
+  mit 701 Aufgaben**; das Spiel zieht 10 Aufgaben pro Runde. Neu: Memory
   Bild↔Wort, Silben klopfen, Geschichten ordnen, Wörter sortieren, Fehler
   finden und „Erklär es Fill“.
 - Phonologische Bewusstheit (Anlaute, Silben, Reime), Bild-Wort-Zuordnung,
@@ -80,13 +80,13 @@ und Analytics-Tabs entstehen automatisch aus der Registry.
 
 - `english_k1.json`: 11 Abschnitte (Hello, Animals, Colours, Numbers, Toys,
   Family, Phonics, Classroom, Memory, Clothes/Jobs, Days of the week),
-  130 Aufgaben.
+  135 Aufgaben.
 - `english_k2.json`: 9 Abschnitte (+ Listen & Do, Sight Words, Satzbau),
   108 Aufgaben.
 - `english_k3.json`: 9 Abschnitte (+ Story Time, A/An & Plurals), 108 Aufgaben.
 - `english_k4.json`: 11 Abschnitte (+ Reading: Why?, Write & Explain),
   132 Aufgaben.
-- **478 Aufgaben in 40 Abschnitten**; Prototyp der neuen Interaktionen:
+- **483 Aufgaben in 40 Abschnitten**; Prototyp der neuen Interaktionen:
   Phonics-Paare, TPR-Bildhören (`scene_tap`), Memory, Sortieren, Geschichten
   mit PEER/CROWD-Fragen, Fehler finden, englische Tastatur und Erklär-Aufgaben.
 - Choice-, Audio- und Bildaufgaben mit deutschem Prompt, englischer Antwort,
@@ -95,7 +95,7 @@ und Analytics-Tabs entstehen automatisch aus der Registry.
 
 ### FillSach (`fill_sachunterricht`) – aktiv, Klassen 0–4
 
-- 28 Abschnitte/280 Aufgaben: Sinne, Wetter, Tiere/Pflanzen, Körper, Wasser/Luft,
+- 28 Abschnitte/287 Aufgaben: Sinne, Wetter, Tiere/Pflanzen, Körper, Wasser/Luft,
   Lebensräume, Magnete/Strom, Schwimmen/Sinken, Verkehr, Wasserkreislauf,
   Kräfte, Karten, Berufe, Recycling, Ernährung, Ökosysteme und Technik.
 - **Lernkarten-Quiz** (`learn_quiz`): Quizfrage direkt im Zentrum; seitlicher

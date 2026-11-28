@@ -11,14 +11,14 @@ Die komplette MVP-App ist umgesetzt:
 - Hauptmenü 6 Fächer (breit 6×1, schmal 3×2), ComingSoon, GradeSelector, PIN-/Elternbereich
 - Lesson Runner: 10 Zitronen, Numpad, Voll-Tastatur, Choice, Bild-Choice,
   Drag-and-Drop (Text/Bild), Audio-Modus, 1-s-Feedback, 50 %-Regel, Münzbelohnung
-- Deutsch-Inhalte: **696 Aufgaben in 57 Abschnitten** (`data/lessons/deutsch_k0–k4.json`)
-- Englisch-Inhalte: **478 Aufgaben in 40 Abschnitten** (Audio/Bild in K1–K2,
+- Deutsch-Inhalte: **701 Aufgaben in 57 Abschnitten** (`data/lessons/deutsch_k0–k4.json`)
+- Englisch-Inhalte: **483 Aufgaben in 40 Abschnitten** (Audio/Bild in K1–K2,
   Lesen/Schreiben ab K3, neuer Phonics/TPR/Story-Prototyp, Wochentage in K1);
   Code: **288 Aufgaben in 24 Abschnitten**
-- Sachunterricht: **280 Aufgaben in 28 Abschnitten** (`sachunterricht_k0–k4`)
+- Sachunterricht: **287 Aufgaben in 28 Abschnitten** (`sachunterricht_k0–k4`)
 - Medienkompetenz: **260 Aufgaben in 26 Abschnitten** (`medien_k0–k4`)
-- Gesamt: **2.002 JSON-Aufgaben in 175 Abschnitten**
-- Bildbibliothek: **142 Bilder** (127 Basis + 15 neue Medien-/Forschungs-Icons; 20 Tiere in
+- Gesamt: **2.019 JSON-Aufgaben in 175 Abschnitten**
+- Bildbibliothek: **143 Bilder** (127 Basis + 15 neue Medien-/Forschungs-Icons + 1 Pinguin; 21 Tiere in
   `assets/ui/animals/`, weitere in `assets/ui/pictures/<kategorie>/`) für
   Bild-Auswahl und Bild-Drag; Diktate besitzen `context`, den der Vorlese-Button
   zusammen mit dem Wort liest
@@ -60,6 +60,16 @@ Die komplette MVP-App ist umgesetzt:
 
 ## Letzte Änderungen
 
+- Assets (29.11.2026): sechs Fächer-Icons neu gezeichnet (140×140 px,
+  Aseprite-Quellen 70×70) und der Pinguin (96×96) in die Bildbibliothek
+  aufgenommen (`data/picture_index.json`, 143 Bilder). `creator/images.js`
+  neu erzeugt; Exportfilter schließt jetzt `dist/` aus; `main.tscn` ohne
+  1-px-Versatz gespeichert (Godot-4.7-`unique_id`).
+- Pinguin in Inhalte eingebunden: Deutsch K0 „Tiere erkennen“/„Tiere ziehen“,
+  Englisch K1 „Animals“ und Sachunterricht K1 „Tiere & Lebensräume“.
+- Doku-Zahlen abgeglichen: 2.019 Aufgaben in 175 Abschnitten
+  (Deutsch 701, Englisch 483, Code 288, Sach 287, Medien 260); Abschnitts-
+  zahlen in `ARCHITECTURE.md` und `FEATURES.md` korrigiert.
 - CI stabilisiert: `creator/images.js` enthält kein Tagesdatum mehr; der
   Generator ist deterministisch, `tools/run_checks.sh` bleibt grün.
 - Lesson-Header ist jetzt über ▲/▼ ausblendbar (Safe-Area-aware); die
