@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fill – Datenschutzerklärung</title>
+<style>
+  :root { --teal:#0e4a55; --teal2:#125c67; --cream:#fffaf0; --ink:#122a30; --muted:#5b747b; --gold:#f6c453; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: "Noto Sans", system-ui, -apple-system, Segoe UI, sans-serif; color:var(--ink); background:var(--cream); line-height:1.65; }
+  header { background:var(--teal); color:var(--cream); padding:34px 20px; }
+  header .wrap, main { max-width: 820px; margin: 0 auto; }
+  h1 { margin:0 0 6px; font-size: clamp(28px, 4vw, 40px); }
+  header p { margin:0; color:#bfe0e5; }
+  main { padding: 30px 20px 60px; }
+  h2 { color:var(--teal); margin-top: 34px; font-size: 1.35rem; }
+  h3 { color:var(--teal2); margin-bottom: 4px; }
+  a { color:var(--teal2); }
+  .card { background:#fff; border:1px solid #dbe7ea; border-radius:16px; padding:18px 20px; margin:18px 0; }
+  .muted { color:var(--muted); font-size:.95rem; }
+  ul { padding-left: 1.2rem; }
+  footer { border-top:1px solid #dbe7ea; margin-top:40px; padding-top:16px; font-size:.9rem; color:var(--muted); }
+  code { background:#eef5f6; padding:1px 5px; border-radius:6px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Datenschutzerklärung</h1>
+    <p>Fill – Lern-App für Vorschule bis Klasse 4 · Stand: 28.11.2026</p>
+  </div>
+</header>
+<main>
+  <div class="card">
+    <strong>Kurzfassung:</strong> Fill sammelt keine personenbezogenen Daten, überträgt keine Daten an Server und enthält keine Werbung, kein Tracking und keine In-App-Käufe. Die Android-App hat keine Internet-Berechtigung. Alle Lernstände bleiben lokal auf dem Gerät.
+  </div>
+
+  <h2>1. Verantwortlich</h2>
+  <p>Fill contributors · Kontakt über die Issues des Projekts:
+    <a href="https://github.com/antopelllo/fill/issues">github.com/antopelllo/fill/issues</a><br>
+    Projekt: <a href="https://github.com/antopelllo/fill">github.com/antopelllo/fill</a>
+  </p>
+
+  <h2>2. Welche Daten verarbeitet die App?</h2>
+  <ul>
+    <li><strong>Lernstände und Einstellungen:</strong> Name des Kindes (frei wählbar), Klasse, Avatar, Münzen, Sticker, Fortschritt, Highscores, Lautstärke- und TTS-Einstellungen. Diese Daten werden ausschließlich lokal in <code>user://save_data.json</code> gespeichert (mit <code>.tmp</code>/<code>.bak</code>-Sicherung).</li>
+    <li><strong>Eigene Aufgaben und Content-Pakete:</strong> lokal unter <code>user://generated_lessons/</code> bzw. <code>user://content_packs/</code>.</li>
+    <li><strong>Keine</strong> Standort-, Kamera-, Mikrofon- oder Kontaktdaten.</li>
+    <li><strong>Keine</strong> Geräte-ID, Werbe-ID, IP-Adresse oder Nutzungsanalyse.</li>
+  </ul>
+
+  <h2>3. Netzwerk und Sprachausgabe</h2>
+  <p>Die Android-App besitzt keine Internet-Berechtigung und baut keine Verbindungen auf. Die Sprachausgabe nutzt die System-TTS des Geräts. Dabei kann das Betriebssystem oder die installierte TTS-Engine Text lokal verarbeiten oder – abhängig von der Systemeinstellung – Stimmen nachladen. Fill selbst sendet keinen Text an Server.</p>
+  <p>Der Web-Build kann Browser-TTS oder ein optionales, lokal gebündeltes Piper-Paket nutzen. Auch dort werden keine Inhalte an Fill-Server gesendet.</p>
+
+  <h2>4. Kinder und Jugendschutz</h2>
+  <p>Fill richtet sich an Kinder im Vorschul- und Grundschulalter. Es gibt keine Konten, Chats, Werbung, Käufe oder externen Links für Kinder. Der Elternbereich ist PIN-geschützt. Es werden keine Daten von Kindern erhoben oder weitergegeben.</p>
+
+  <h2>5. Speicherdauer und Löschung</h2>
+  <ul>
+    <li>Daten bleiben auf dem Gerät, bis die App gelöscht oder der Fortschritt zurückgesetzt wird.</li>
+    <li><strong>Fortschritt zurücksetzen:</strong> Elternbereich → Einstellungen → Fortschritt löschen.</li>
+    <li><strong>Alles löschen:</strong> App deinstallieren; damit werden die lokalen Daten entfernt.</li>
+  </ul>
+
+  <h2>6. Weitergabe an Dritte</h2>
+  <p>Es findet keine Weitergabe statt. Die App enthält keine Analyse-, Werbe- oder Crash-Reporting-SDKs. Eingebundene freie Komponenten (Godot, Noto-Schriften, Tierstimmen) sind in <a href="https://github.com/antopelllo/fill/blob/main/THIRD-PARTY-NOTICES.md">THIRD-PARTY-NOTICES.md</a> und <code>LICENSES/</code> dokumentiert.</p>
+
+  <h2>7. Änderungen</h2>
+  <p>Änderungen dieser Erklärung werden im Repository veröffentlicht. Die jeweils aktuelle Fassung gilt mit dem nächsten Release.</p>
+
+  <h2>Privacy Policy (English summary)</h2>
+  <p>Fill collects no personal data, sends no data to any server, and contains no ads, tracking, or in-app purchases. The Android app has no internet permission. Learning progress and settings are stored only locally in <code>user://save_data.json</code>. Speech output uses the device's system TTS; Fill itself transmits no text. Data is deleted by uninstalling the app or resetting progress in the parent area. Contact: project issues at <a href="https://github.com/antopelllo/fill/issues">github.com/antopelllo/fill/issues</a>.</p>
+
+  <footer>
+    <p>Fill steht unter der MIT-Lizenz. Keine Werbung · kein Tracking · keine Datenerhebung.</p>
+  </footer>
+</main>
+</body>
+</html>
