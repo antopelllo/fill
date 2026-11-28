@@ -576,6 +576,32 @@
             }
           ],
           "id": "su_k1_s02_t13"
+        },
+        {
+          "id": "su_k1_s02_t14",
+          "type": "choice",
+          "prompt": "Finde das Bild: Pinguin.",
+          "spoken": "Finde Pinguin.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Pinguin",
+          "choices": [
+            {
+              "value": "Frosch",
+              "label": "Frosch",
+              "image": "res://assets/ui/animals/frosch.png"
+            },
+            {
+              "value": "Pinguin",
+              "label": "Pinguin",
+              "image": "res://assets/ui/animals/pinguin.png"
+            },
+            {
+              "value": "Vogel",
+              "label": "Vogel",
+              "image": "res://assets/ui/animals/vogel.png"
+            }
+          ]
         }
       ]
     },

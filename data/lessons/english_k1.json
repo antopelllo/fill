@@ -499,6 +499,37 @@
             }
           ],
           "id": "en_k1_s01_t16"
+        },
+        {
+          "type": "audio",
+          "prompt": "Hör zu und tippe auf das Tier.",
+          "spoken": "penguin",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "penguin",
+          "choices": [
+            {
+              "value": "penguin",
+              "label": "penguin",
+              "image": "res://assets/ui/animals/pinguin.png"
+            },
+            {
+              "value": "cat",
+              "label": "cat",
+              "image": "res://assets/ui/animals/katze.png"
+            },
+            {
+              "value": "duck",
+              "label": "duck",
+              "image": "res://assets/ui/animals/ente.png"
+            },
+            {
+              "value": "mouse",
+              "label": "mouse",
+              "image": "res://assets/ui/animals/maus.png"
+            }
+          ],
+          "id": "en_k1_s01_t17"
         }
       ]
     },

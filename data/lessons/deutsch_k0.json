@@ -561,6 +561,35 @@
             }
           ],
           "id": "de_k0_s01_t19"
+        },
+        {
+          "type": "choice",
+          "prompt": "Drücke auf den Pinguin.",
+          "spoken": "Drücke auf den Pinguin.",
+          "answer": "Pinguin",
+          "choices": [
+            {
+              "value": "Pinguin",
+              "label": "Pinguin",
+              "image": "res://assets/ui/animals/pinguin.png"
+            },
+            {
+              "value": "Ente",
+              "label": "Ente",
+              "image": "res://assets/ui/animals/ente.png"
+            },
+            {
+              "value": "Elefant",
+              "label": "Elefant",
+              "image": "res://assets/ui/animals/elefant.png"
+            },
+            {
+              "value": "Möwe",
+              "label": "Möwe",
+              "image": "res://assets/ui/animals/moewe.png"
+            }
+          ],
+          "id": "de_k0_s01_t20"
         }
       ]
     },
@@ -1032,6 +1061,35 @@
             }
           ],
           "id": "de_k0_s02_t16"
+        },
+        {
+          "type": "drag",
+          "prompt": "Ziehe den Pinguin in das Feld.",
+          "spoken": "Ziehe den Pinguin in das Feld.",
+          "answer": "Pinguin",
+          "choices": [
+            {
+              "value": "Pinguin",
+              "label": "Pinguin",
+              "image": "res://assets/ui/animals/pinguin.png"
+            },
+            {
+              "value": "Ente",
+              "label": "Ente",
+              "image": "res://assets/ui/animals/ente.png"
+            },
+            {
+              "value": "Elefant",
+              "label": "Elefant",
+              "image": "res://assets/ui/animals/elefant.png"
+            },
+            {
+              "value": "Möwe",
+              "label": "Möwe",
+              "image": "res://assets/ui/animals/moewe.png"
+            }
+          ],
+          "id": "de_k0_s02_t17"
         }
       ]
     },
