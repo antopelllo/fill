@@ -311,6 +311,10 @@ Start nur mit mindestens eine Münze; jeder Versuch (auch „Nochmal“) kostet
   PIN setzen.
 - **Dashboard:** Münzstand, abgeschlossene Abschnitte, Lernzeit,
   Gesamt-Erfolgsquote, PIN-Status.
+- **Touch-Scrollen:** `TouchScrollContainer` macht die Seitenleiste und die
+  Info-Ansicht auch auf Touchscreens scrollbar, wenn der Finger auf einem
+  Button oder Panel beginnt. Eine Deadzone von 12 px trennt Tipp und Drag;
+  Slider/Textfelder bleiben eigenständig bedienbar.
 - **Toggles:** Mini-Games an/aus (`SaveManager.is_minigames_enabled()` /
   `set_minigames_enabled()`); bei „Aus“ zeigen Hauptmenü und Minigame-Hub
   „Von Eltern gesperrt“.

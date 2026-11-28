@@ -1,8 +1,9 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://src/parent_zone/ParentDashboard.gd" id="1_dashboard"]
 [ext_resource type="Texture2D" path="res://assets/mascot/fill_wave.png" id="2_fill"]
 [ext_resource type="PackedScene" path="res://src/parent_zone/AnalyticsView.tscn" id="3_analytics"]
+[ext_resource type="Script" path="res://src/core_ui/TouchScrollContainer.gd" id="4_touchscroll"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBox_stat"]
 content_margin_left = 14.0
@@ -273,6 +274,8 @@ size_flags_vertical = 3
 custom_minimum_size = Vector2(330, 0)
 layout_mode = 2
 horizontal_scroll_mode = 0
+script = ExtResource("4_touchscroll")
+deadzone = 12
 
 [node name="Side" type="VBoxContainer" parent="RootMargin/VBox/Main/SideScroll"]
 layout_mode = 2

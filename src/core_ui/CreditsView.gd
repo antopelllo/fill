@@ -132,7 +132,7 @@ func _build() -> void:
 	_license_button.pressed.connect(_show_license_panel)
 	switch_row.add_child(_license_button)
 
-	var info_scroll := ScrollContainer.new()
+	var info_scroll := TouchScrollContainer.new()
 	info_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	info_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	box.add_child(info_scroll)

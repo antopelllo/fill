@@ -343,6 +343,12 @@ Die komplette MVP-App ist umgesetzt:
   zentriert, wodurch das Fill-Bild oben abgeschnitten war. Seitenleiste
   kompakter (Maskottchen 104 px, kleinere Abstände/Ränder/Schriften), jetzt
   exakt 720 px; Kopf und Sprachblase vollständig sichtbar.
+- Elternbereich-Scrollen (28.11.2026): `SideScroll` und die Credits-Info nutzen
+  `TouchScrollContainer` (`src/core_ui/TouchScrollContainer.gd`). Drag startet
+  auch auf Buttons/Panels, `scroll_deadzone=12` (global
+  `gui/common/default_scroll_deadzone`) trennt Tipp und Scrollen; Slider,
+  Textfelder und verschachtelte Scroller bleiben STOP. Test:
+  `FILL_SAVE_DIR=/tmp/fill tools/check_parent_scroll.gd` (in `run_checks`).
 - Zahlwörter: Alle Zahlen in Mathe-Prompts außer reinen Rechenaufgaben
   (Grundrechenarten, schriftliches Rechnen, Überschlagen) stehen jetzt als
   deutsche Zahlwörter: Uhrzeiten („Es ist drei Uhr dreißig“), Geld („einen Euro

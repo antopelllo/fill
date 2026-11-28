@@ -52,5 +52,7 @@ timeout 300 "$GODOT_BIN" --headless --path . --script res://tools/check_math.gd
 echo "[8/8] Lesson-UI"
 FILL_SAVE_DIR="$CHECK_TMP/ui" timeout 120 "$GODOT_BIN" --headless --path . \
   --script res://tools/check_lesson_ui.gd
+FILL_SAVE_DIR="$CHECK_TMP/parent-scroll" timeout 120 "$GODOT_BIN" --headless --path . \
+  --script res://tools/check_parent_scroll.gd
 
 echo "Alle Prüfungen bestanden."
