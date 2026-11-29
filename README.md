@@ -26,6 +26,29 @@ Der aktuelle Arbeitsstand, Builds und nächste Schritte stehen in
 
 ---
 
+## Screenshots
+
+Echte Aufnahmen aus Fill 1.0.4 (1280 × 720):
+
+<img src="store/screenshots/05-an-die-richtige-stelle.png" alt="Aufgabentyp „An die richtige Stelle“: Ein Schneemann wird aus Teilen zusammengesetzt." width="100%">
+
+**Neu: „An die richtige Stelle“** – Bildpuzzle mit Drag-and-Drop oder Antippen, Schattenbildern und kindgerechten Erklärungen.
+
+<table>
+  <tr>
+    <td width="50%"><img src="store/screenshots/01-hauptmenue.png" alt="Hauptmenü mit sechs Fächerkacheln, Münzen und Stickern." width="100%"><br><sub>Hauptmenü mit sechs Fächern, Münzen und Stickern.</sub></td>
+    <td width="50%"><img src="store/screenshots/02-mathe.png" alt="Mathe-Aufgabe: Wie viel ist 7 plus 5?" width="100%"><br><sub>FillMath: Plus und Minus mit Übergang, Klasse 2.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="store/screenshots/03-tierstimme.png" alt="Sachunterricht: Tierstimme hören und Tier erkennen." width="100%"><br><sub>Sachunterricht: Tierstimme hören und Tier erkennen.</sub></td>
+    <td width="50%"><img src="store/screenshots/04-minigames.png" alt="Minigames Fill Flight, Lemon Jump und Fill Catcher." width="100%"><br><sub>Fill Flight, Lemon Jump und Fill Catcher mit Medaillen und Combos.</sub></td>
+  </tr>
+</table>
+
+Im Browser spielen: [fill-a-gab-games.itch.io/fill-lernabenteuer](https://fill-a-gab-games.itch.io/fill-lernabenteuer)
+
+---
+
 ## 1. Projekt starten
 
 ### Voraussetzungen

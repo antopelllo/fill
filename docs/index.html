@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fill – Lern-App für Vorschule bis Klasse 4</title>
 <meta name="description" content="Fill ist eine werbefreie, offline nutzbare Lern-App für Vorschule bis Klasse 4 – MIT-lizenziert.">
+<meta property="og:title" content="Fill – Lern-App für Vorschule bis Klasse 4">
+<meta property="og:description" content="Sechs Fächer, echte Tierstimmen, Minigames – werbefrei, offline und MIT-lizenziert.">
+<meta property="og:image" content="https://antopelllo.github.io/fill/screenshots/05-an-die-richtige-stelle.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <style>
   :root { --teal:#0e4a55; --cream:#fffaf0; --ink:#122a30; --gold:#f6c453; --muted:#5b747b; }
   * { box-sizing: border-box; }
@@ -18,8 +23,19 @@
   .grid { display:grid; gap:18px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); margin:24px 0; }
   .card { background:#fff; border:1px solid #dbe7ea; border-radius:16px; padding:20px; }
   .card h2 { margin:0 0 8px; color:var(--teal); font-size:1.15rem; }
+  .shots { margin:8px 0 40px; }
+  .shots h2 { color:var(--teal); font-size:clamp(26px,3.5vw,36px); margin:0 0 6px; }
+  .shots > p { margin:0 0 20px; color:var(--muted); }
+  .gallery { display:grid; gap:18px; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .shot { margin:0; background:#fff; border:1px solid #dbe7ea; border-radius:16px; overflow:hidden; box-shadow:0 10px 24px rgba(14,74,85,.08); }
+  .shot img { display:block; width:100%; height:auto; }
+  .shot figcaption { padding:12px 16px; font-size:.95rem; color:var(--muted); }
+  .shot.featured { grid-column:1 / -1; }
+  .shot.featured figcaption { font-size:1rem; }
+  @media (max-width:640px) { .gallery { grid-template-columns:1fr; } }
   a { color:#0f5c68; }
-  .links a { display:inline-block; margin:6px 14px 6px 0; font-weight:600; }
+  .links a { display:inline-block; margin:6px 14px 6px 0; font-weight:600; color:var(--cream); text-decoration-color:rgba(255,250,240,.45); }
+  .links a:hover { color:var(--gold); }
   footer { border-top:1px solid #dbe7ea; padding-top:18px; margin-top:36px; color:var(--muted); font-size:.9rem; }
 </style>
 </head>
@@ -40,6 +56,37 @@
 </div>
 <main>
   <div class="wrap">
+    <section class="shots">
+      <h2>Ein Blick in die App</h2>
+      <p>Echte Screenshots aus Fill 1.0.4 – keine Mockups, 1280 × 720.</p>
+      <div class="gallery">
+        <figure class="shot featured">
+          <img src="screenshots/05-an-die-richtige-stelle.png" width="1280" height="720" loading="lazy"
+               alt="Aufgabentyp „An die richtige Stelle“: Ein Schneemann wird aus Teilen zusammengesetzt.">
+          <figcaption><strong>Neu: „An die richtige Stelle“</strong> – Bildpuzzle mit Drag-and-Drop oder Antippen, Schattenbildern und kindgerechten Erklärungen.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="screenshots/01-hauptmenue.png" width="1280" height="720" loading="lazy"
+               alt="Hauptmenü mit sechs Fächerkacheln, Münzen und Stickern.">
+          <figcaption>Hauptmenü mit sechs Fächern, Münzen und Stickern.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="screenshots/02-mathe.png" width="1280" height="720" loading="lazy"
+               alt="Mathe-Aufgabe: Wie viel ist 7 plus 5? Mit Zahlenblock.">
+          <figcaption>FillMath: Plus und Minus mit Übergang, Klasse 2.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="screenshots/03-tierstimme.png" width="1280" height="720" loading="lazy"
+               alt="Sachunterricht-Aufgabe: Tierstimme anhören und das richtige Tier wählen.">
+          <figcaption>Sachunterricht: Tierstimme hören und Tier erkennen.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="screenshots/04-minigames.png" width="1280" height="720" loading="lazy"
+               alt="Auswahl der Minigames Fill Flight, Lemon Jump und Fill Catcher.">
+          <figcaption>Fill Flight, Lemon Jump und Fill Catcher mit Medaillen und Combos.</figcaption>
+        </figure>
+      </div>
+    </section>
     <div class="grid">
       <div class="card">
         <h2>Sechs Fächer</h2>

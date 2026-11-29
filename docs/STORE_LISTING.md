@@ -60,8 +60,9 @@ Englisch, Programmieren, Kinder, offline, werbefrei
 1. Hauptmenü mit Fächerkacheln und Fill
 2. Mathe-Aufgabe mit Zahlenblock
 3. Tierstimmen-Aufgabe (Hör zu → Bild wählen)
-4. Fill Flight oder Lemon Jump
-5. Elternbereich mit Fortschritt und Lautstärke
+4. „An die richtige Stelle“ (Bildpuzzle, neu in 1.0.4)
+5. Fill Flight oder Lemon Jump
+6. Elternbereich mit Fortschritt und Lautstärke
 
 **Feature-Grafik:** `store/feature-graphic-1024x500.png`
 **Icon:** `store/icon-512.png`

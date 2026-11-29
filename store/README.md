@@ -20,6 +20,7 @@ Fertige Aufnahmen aus der App (1280×720, 16:9) liegen in
 | `02-mathe.png` | Mathe-Aufgabe mit Zahlenblock |
 | `03-tierstimme.png` | Tierstimmen-Aufgabe (Hören → Bild wählen) |
 | `04-minigames.png` | Minigame-Auswahl (Fill Flight, Lemon Jump, Fill Catcher) |
+| `05-an-die-richtige-stelle.png` | „An die richtige Stelle“: Schneemann-Puzzle (neu in 1.0.4) |
 
 Play Store verlangt mindestens **2 Querformat-Screenshots**, empfohlen 16:9,
 mindestens 320 px, maximal 3840 px pro Seite. Die Dateien können direkt
