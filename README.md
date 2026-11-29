@@ -419,7 +419,8 @@ In den Presets für Release zusätzlich setzen:
 4. Web-Build: `fill-1.0.3-itch-web.zip` aus `dist/` im Dashboard hochladen
    („This file will be played in the browser“, Viewport 1280×720) – oder direkt
    per butler: `tools/install_butler.sh`, einmalig `butler login`, dann
-   `tools/publish_itch.sh --build`.
+   `tools/publish_itch.sh --build`. Beim ersten Push den Channel einmal im
+   Dashboard als „Play in browser“ markieren.
 5. APK optional als zusätzlicher Download (Android).
 6. Sichtbarkeit „Public“, Preis frei wählbar (z. B. 0 oder Spende), veröffentlichen.
 

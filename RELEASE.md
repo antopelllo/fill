@@ -172,7 +172,8 @@ FILL_NO_PIPER=1 GODOT_BIN=… tools/build_web.sh
 - Direkt-Upload: `tools/install_butler.sh`, einmalig `butler login`, dann
   `tools/publish_itch.sh --build`. Ziel und Channel lassen sich über
   `ITCH_TARGET`/`ITCH_CHANNEL` überschreiben (Standard:
-  `fill-a-gab-games/fill-lernabenteuer:html5`).
+  `fill-a-gab-games/fill-lernabenteuer:html5`). Beim ersten Push den Channel
+  im Dashboard unter *Uploads* als „Play in browser“ markieren.
 
 ## 7. Automatische Prüfungen
 

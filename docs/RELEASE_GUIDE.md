@@ -232,6 +232,11 @@ Das Ziel ist standardmäßig `fill-a-gab-games/fill-lernabenteuer:html5`
 (überschreibbar mit `ITCH_TARGET`/`ITCH_CHANNEL`). `--dry-run` zeigt den
 Upload vorher an, `--force` lädt auch bei unverändertem Build.
 
+Beim **ersten** Push legt butler den Channel `html5` an. Danach einmalig im
+Dashboard unter *Edit game → Uploads* die neue Datei mit „This file will be
+played in the browser“ markieren und speichern. Weitere Pushes auf denselben
+Channel aktualisieren den Web-Build automatisch.
+
 Manuell im Dashboard:
 
 1. *Dashboard → Create new project*.

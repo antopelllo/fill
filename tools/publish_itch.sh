@@ -81,7 +81,7 @@ if [ -z "${BUTLER_API_KEY:-}" ] && [ ! -s "$HOME/.config/itch/butler_creds" ]; t
   exit 67
 fi
 
-ARGS=(push --userversion "$VERSION")
+ARGS=(push --assume-yes --userversion "$VERSION")
 if [ "$IF_CHANGED" -eq 1 ]; then
   ARGS+=(--if-changed)
 fi
