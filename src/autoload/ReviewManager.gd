@@ -13,7 +13,7 @@ const SUPPORTED_TYPES := {
 	"number_line": true, "balance": true, "bar_model": true,
 	"clock_set": true, "money_pay": true, "trace": true, "tap_rhythm": true,
 	"experiment": true, "scenario": true, "source_check": true,
-	"learn_quiz": true
+	"learn_quiz": true, "place_parts": true
 }
 
 var _index: Dictionary = {}

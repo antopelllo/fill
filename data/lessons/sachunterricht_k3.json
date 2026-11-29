@@ -1364,6 +1364,473 @@
           ]
         }
       ]
+    },
+    {
+      "id": "su_k3_s07",
+      "title": "Auto-Teile an die richtige Stelle",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "su_k3_s07_t01",
+          "type": "place_parts",
+          "prompt": "Baue das Auto zusammen.",
+          "spoken": "Ziehe die Teile an die richtige Stelle am Auto.",
+          "answer": "karosserie:karosserie|motor:motor|rad_hinten:rad_hinten|rad_vorne:rad_vorne|scheinwerfer:scheinwerfer",
+          "board_image": "res://assets/ui/place/car/board_car.png",
+          "board_aspect": 1.6,
+          "show_ghosts": true,
+          "pieces": [
+            {
+              "id": "karosserie",
+              "label": "Karosserie",
+              "image": "res://assets/ui/place/car/body.png"
+            },
+            {
+              "id": "rad_hinten",
+              "label": "Hinterrad",
+              "image": "res://assets/ui/place/car/wheel.png"
+            },
+            {
+              "id": "rad_vorne",
+              "label": "Vorderrad",
+              "image": "res://assets/ui/place/car/wheel.png"
+            },
+            {
+              "id": "motor",
+              "label": "Motor",
+              "image": "res://assets/ui/place/car/motor.png"
+            },
+            {
+              "id": "scheinwerfer",
+              "label": "Scheinwerfer",
+              "image": "res://assets/ui/place/car/headlight.png"
+            }
+          ],
+          "slots": [
+            {
+              "id": "karosserie",
+              "label": "Karosserie",
+              "rect": [
+                0.21875,
+                0.275,
+                0.5625,
+                0.4
+              ],
+              "piece": "karosserie"
+            },
+            {
+              "id": "rad_hinten",
+              "label": "Hinterrad",
+              "rect": [
+                0.2734375,
+                0.6125,
+                0.140625,
+                0.225
+              ],
+              "piece": "rad_hinten"
+            },
+            {
+              "id": "rad_vorne",
+              "label": "Vorderrad",
+              "rect": [
+                0.578125,
+                0.6125,
+                0.140625,
+                0.225
+              ],
+              "piece": "rad_vorne"
+            },
+            {
+              "id": "motor",
+              "label": "Motor",
+              "rect": [
+                0.625,
+                0.45,
+                0.11,
+                0.145
+              ],
+              "piece": "motor"
+            },
+            {
+              "id": "scheinwerfer",
+              "label": "Scheinwerfer",
+              "rect": [
+                0.734375,
+                0.55,
+                0.046875,
+                0.06
+              ],
+              "piece": "scheinwerfer"
+            }
+          ],
+          "prefilled": [],
+          "explanation": "Der Motor sitzt vorne und treibt die Räder an. Die Räder rollen auf der Straße. Die Scheinwerfer leuchten nach vorne. Die Karosserie schützt alle Teile."
+        },
+        {
+          "id": "su_k3_s07_t02",
+          "type": "place_parts",
+          "prompt": "Die Karosserie steht. Setze Räder, Motor und Licht ein.",
+          "spoken": "Die Karosserie ist schon da. Setze die beiden Räder, den Motor und den Scheinwerfer ein.",
+          "answer": "karosserie:karosserie|motor:motor|rad_hinten:rad_hinten|rad_vorne:rad_vorne|scheinwerfer:scheinwerfer",
+          "board_image": "res://assets/ui/place/car/board_car.png",
+          "board_aspect": 1.6,
+          "show_ghosts": true,
+          "pieces": [
+            {
+              "id": "karosserie",
+              "label": "Karosserie",
+              "image": "res://assets/ui/place/car/body.png"
+            },
+            {
+              "id": "rad_hinten",
+              "label": "Hinterrad",
+              "image": "res://assets/ui/place/car/wheel.png"
+            },
+            {
+              "id": "rad_vorne",
+              "label": "Vorderrad",
+              "image": "res://assets/ui/place/car/wheel.png"
+            },
+            {
+              "id": "motor",
+              "label": "Motor",
+              "image": "res://assets/ui/place/car/motor.png"
+            },
+            {
+              "id": "scheinwerfer",
+              "label": "Scheinwerfer",
+              "image": "res://assets/ui/place/car/headlight.png"
+            }
+          ],
+          "slots": [
+            {
+              "id": "karosserie",
+              "label": "Karosserie",
+              "rect": [
+                0.21875,
+                0.275,
+                0.5625,
+                0.4
+              ],
+              "piece": "karosserie"
+            },
+            {
+              "id": "rad_hinten",
+              "label": "Hinterrad",
+              "rect": [
+                0.2734375,
+                0.6125,
+                0.140625,
+                0.225
+              ],
+              "piece": "rad_hinten"
+            },
+            {
+              "id": "rad_vorne",
+              "label": "Vorderrad",
+              "rect": [
+                0.578125,
+                0.6125,
+                0.140625,
+                0.225
+              ],
+              "piece": "rad_vorne"
+            },
+            {
+              "id": "motor",
+              "label": "Motor",
+              "rect": [
+                0.625,
+                0.45,
+                0.11,
+                0.145
+              ],
+              "piece": "motor"
+            },
+            {
+              "id": "scheinwerfer",
+              "label": "Scheinwerfer",
+              "rect": [
+                0.734375,
+                0.55,
+                0.046875,
+                0.06
+              ],
+              "piece": "scheinwerfer"
+            }
+          ],
+          "prefilled": [
+            "karosserie"
+          ],
+          "explanation": "Der Motor sitzt vorne und treibt die Räder an. Die Räder rollen auf der Straße. Die Scheinwerfer leuchten nach vorne. Die Karosserie schützt alle Teile."
+        },
+        {
+          "id": "su_k3_s07_t03",
+          "type": "place_parts",
+          "prompt": "Die Räder sind schon da. Setze den Rest ein.",
+          "spoken": "Die Räder sind schon da. Setze Karosserie, Motor und Scheinwerfer ein.",
+          "answer": "karosserie:karosserie|motor:motor|rad_hinten:rad_hinten|rad_vorne:rad_vorne|scheinwerfer:scheinwerfer",
+          "board_image": "res://assets/ui/place/car/board_car.png",
+          "board_aspect": 1.6,
+          "show_ghosts": true,
+          "pieces": [
+            {
+              "id": "karosserie",
+              "label": "Karosserie",
+              "image": "res://assets/ui/place/car/body.png"
+            },
+            {
+              "id": "rad_hinten",
+              "label": "Hinterrad",
+              "image": "res://assets/ui/place/car/wheel.png"
+            },
+            {
+              "id": "rad_vorne",
+              "label": "Vorderrad",
+              "image": "res://assets/ui/place/car/wheel.png"
+            },
+            {
+              "id": "motor",
+              "label": "Motor",
+              "image": "res://assets/ui/place/car/motor.png"
+            },
+            {
+              "id": "scheinwerfer",
+              "label": "Scheinwerfer",
+              "image": "res://assets/ui/place/car/headlight.png"
+            }
+          ],
+          "slots": [
+            {
+              "id": "karosserie",
+              "label": "Karosserie",
+              "rect": [
+                0.21875,
+                0.275,
+                0.5625,
+                0.4
+              ],
+              "piece": "karosserie"
+            },
+            {
+              "id": "rad_hinten",
+              "label": "Hinterrad",
+              "rect": [
+                0.2734375,
+                0.6125,
+                0.140625,
+                0.225
+              ],
+              "piece": "rad_hinten"
+            },
+            {
+              "id": "rad_vorne",
+              "label": "Vorderrad",
+              "rect": [
+                0.578125,
+                0.6125,
+                0.140625,
+                0.225
+              ],
+              "piece": "rad_vorne"
+            },
+            {
+              "id": "motor",
+              "label": "Motor",
+              "rect": [
+                0.625,
+                0.45,
+                0.11,
+                0.145
+              ],
+              "piece": "motor"
+            },
+            {
+              "id": "scheinwerfer",
+              "label": "Scheinwerfer",
+              "rect": [
+                0.734375,
+                0.55,
+                0.046875,
+                0.06
+              ],
+              "piece": "scheinwerfer"
+            }
+          ],
+          "prefilled": [
+            "rad_hinten",
+            "rad_vorne"
+          ],
+          "explanation": "Der Motor sitzt vorne und treibt die Räder an. Die Räder rollen auf der Straße. Die Scheinwerfer leuchten nach vorne. Die Karosserie schützt alle Teile."
+        },
+        {
+          "id": "su_k3_s07_t04",
+          "type": "place_parts",
+          "prompt": "Motor und Licht sind schon da. Setze den Rest ein.",
+          "spoken": "Motor und Scheinwerfer sind schon da. Setze die Karosserie und die beiden Räder ein.",
+          "answer": "karosserie:karosserie|motor:motor|rad_hinten:rad_hinten|rad_vorne:rad_vorne|scheinwerfer:scheinwerfer",
+          "board_image": "res://assets/ui/place/car/board_car.png",
+          "board_aspect": 1.6,
+          "show_ghosts": true,
+          "pieces": [
+            {
+              "id": "karosserie",
+              "label": "Karosserie",
+              "image": "res://assets/ui/place/car/body.png"
+            },
+            {
+              "id": "rad_hinten",
+              "label": "Hinterrad",
+              "image": "res://assets/ui/place/car/wheel.png"
+            },
+            {
+              "id": "rad_vorne",
+              "label": "Vorderrad",
+              "image": "res://assets/ui/place/car/wheel.png"
+            },
+            {
+              "id": "motor",
+              "label": "Motor",
+              "image": "res://assets/ui/place/car/motor.png"
+            },
+            {
+              "id": "scheinwerfer",
+              "label": "Scheinwerfer",
+              "image": "res://assets/ui/place/car/headlight.png"
+            }
+          ],
+          "slots": [
+            {
+              "id": "karosserie",
+              "label": "Karosserie",
+              "rect": [
+                0.21875,
+                0.275,
+                0.5625,
+                0.4
+              ],
+              "piece": "karosserie"
+            },
+            {
+              "id": "rad_hinten",
+              "label": "Hinterrad",
+              "rect": [
+                0.2734375,
+                0.6125,
+                0.140625,
+                0.225
+              ],
+              "piece": "rad_hinten"
+            },
+            {
+              "id": "rad_vorne",
+              "label": "Vorderrad",
+              "rect": [
+                0.578125,
+                0.6125,
+                0.140625,
+                0.225
+              ],
+              "piece": "rad_vorne"
+            },
+            {
+              "id": "motor",
+              "label": "Motor",
+              "rect": [
+                0.625,
+                0.45,
+                0.11,
+                0.145
+              ],
+              "piece": "motor"
+            },
+            {
+              "id": "scheinwerfer",
+              "label": "Scheinwerfer",
+              "rect": [
+                0.734375,
+                0.55,
+                0.046875,
+                0.06
+              ],
+              "piece": "scheinwerfer"
+            }
+          ],
+          "prefilled": [
+            "motor",
+            "scheinwerfer"
+          ],
+          "explanation": "Der Motor sitzt vorne und treibt die Räder an. Die Räder rollen auf der Straße. Die Scheinwerfer leuchten nach vorne. Die Karosserie schützt alle Teile."
+        },
+        {
+          "id": "su_k3_s07_t05",
+          "type": "choice",
+          "prompt": "Was macht der Motor?",
+          "spoken": "Was macht der Motor?",
+          "answer": "Er treibt die Räder an.",
+          "choices": [
+            "Er lenkt das Auto.",
+            "Er leuchtet nachts.",
+            "Er treibt die Räder an."
+          ]
+        },
+        {
+          "id": "su_k3_s07_t06",
+          "type": "choice",
+          "prompt": "Womit lenkt man ein Auto?",
+          "spoken": "Womit lenkt man ein Auto?",
+          "answer": "Lenkrad",
+          "choices": [
+            "Scheinwerfer",
+            "Kofferraum",
+            "Lenkrad"
+          ]
+        },
+        {
+          "id": "su_k3_s07_t07",
+          "type": "choice",
+          "prompt": "Was leuchtet nachts vor dem Auto?",
+          "spoken": "Was leuchtet nachts vor dem Auto?",
+          "answer": "Scheinwerfer",
+          "choices": [
+            "Räder",
+            "Motor",
+            "Scheinwerfer"
+          ]
+        },
+        {
+          "id": "su_k3_s07_t08",
+          "type": "numpad",
+          "prompt": "Wie viele Räder hat ein Auto?",
+          "spoken": "Wie viele Räder hat ein Auto?",
+          "answer": "4"
+        },
+        {
+          "id": "su_k3_s07_t09",
+          "type": "order",
+          "prompt": "Wie fährst du sicher los?",
+          "spoken": "Steige ein. Schnalle dich an. Dann geht es los.",
+          "answer": "Einsteigen → Anschnallen → Los",
+          "tiles": [
+            "Einsteigen",
+            "Anschnallen",
+            "Los"
+          ],
+          "joiner": " → "
+        },
+        {
+          "id": "su_k3_s07_t10",
+          "type": "choice",
+          "prompt": "Was braucht ein Auto zum Fahren?",
+          "spoken": "Was braucht ein Auto zum Fahren?",
+          "answer": "Kraftstoff oder Strom",
+          "choices": [
+            "Nur Wasser",
+            "Kraftstoff oder Strom",
+            "Nur Luft"
+          ]
+        }
+      ]
     }
   ]
 }

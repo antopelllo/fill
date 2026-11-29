@@ -195,7 +195,7 @@
             {
               "value": "Handy",
               "label": "Handy",
-              "bin": "hoeren"
+              "bin": "sehen"
             },
             {
               "value": "Tablet",
@@ -208,7 +208,7 @@
               "bin": "hoeren"
             }
           ],
-          "answer": "hoeren:Radio,Handy,Musik|sehen:Buch,Fernseher,Tablet",
+          "answer": "hoeren:Radio,Musik|sehen:Buch,Fernseher,Handy,Tablet",
           "spoken": "Sortiere: hören oder sehen?",
           "id": "me_k0_s01_t04"
         },
@@ -592,7 +592,7 @@
             {
               "value": "Handy",
               "label": "Handy",
-              "bin": "hoeren"
+              "bin": "sehen"
             },
             {
               "value": "Tablet",
@@ -605,7 +605,7 @@
               "bin": "hoeren"
             }
           ],
-          "answer": "hoeren:Radio,Handy,Musik|sehen:Buch,Fernseher,Tablet",
+          "answer": "hoeren:Radio,Musik|sehen:Buch,Fernseher,Handy,Tablet",
           "spoken": "Sortiere: hören oder sehen?",
           "id": "me_k0_s02_t04"
         },
@@ -989,7 +989,7 @@
             {
               "value": "Handy",
               "label": "Handy",
-              "bin": "hoeren"
+              "bin": "sehen"
             },
             {
               "value": "Tablet",
@@ -1002,7 +1002,7 @@
               "bin": "hoeren"
             }
           ],
-          "answer": "hoeren:Radio,Handy,Musik|sehen:Buch,Fernseher,Tablet",
+          "answer": "hoeren:Radio,Musik|sehen:Buch,Fernseher,Handy,Tablet",
           "spoken": "Sortiere: hören oder sehen?",
           "id": "me_k0_s03_t04"
         },
@@ -1386,7 +1386,7 @@
             {
               "value": "Handy",
               "label": "Handy",
-              "bin": "hoeren"
+              "bin": "sehen"
             },
             {
               "value": "Tablet",
@@ -1399,7 +1399,7 @@
               "bin": "hoeren"
             }
           ],
-          "answer": "hoeren:Radio,Handy,Musik|sehen:Buch,Fernseher,Tablet",
+          "answer": "hoeren:Radio,Musik|sehen:Buch,Fernseher,Handy,Tablet",
           "spoken": "Sortiere: hören oder sehen?",
           "id": "me_k0_s04_t04"
         },

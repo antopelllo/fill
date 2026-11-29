@@ -79,9 +79,11 @@ ohne erneuten Creator-Export).
 - **Neue Bilddateien brauchen ein App-Update.** Ein Content-Paket enthält nur
   Pfade, keine Bilder. Wenn ein Paket neue Bilder verwendet, im Export
   „Mindest-App-Version“ auf die App-Version setzen, die die Bilder enthält.
-- Für mehrere Abschnitte, Drag-and-Drop, Memory, Sortieren usw. den
-  Aufgaben-Generator in der Haupt-App oder den Builder
-  (`tools/build_content_pack.py`) nutzen.
+- Für mehrere Abschnitte, Drag-and-Drop, Memory, Sortieren, `place_parts`
+  (An die richtige Stelle) usw. den Aufgaben-Generator in der Haupt-App oder
+  den Builder (`tools/build_content_pack.py`) nutzen. `place_parts` wird im
+  Creator noch nicht als eigenes Formular angeboten; die App und der
+  Aufgaben-Generator unterstützen den Typ vollständig.
 - Die App prüft Pakete beim Import. Es wird nichts automatisch hochgeladen.
 
 ## Update-Benachrichtigung

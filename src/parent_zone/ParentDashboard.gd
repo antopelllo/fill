@@ -49,6 +49,8 @@ var _break_select: OptionButton
 @onready var reset_confirm: Button = $ResetOverlay/Center/Card/VBox/Buttons/ConfirmButton
 @onready var sfx_slider: HSlider = $RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox/SfxRow/SfxSlider
 @onready var sfx_value: Label = $RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox/SfxRow/SfxValue
+@onready var media_slider: HSlider = $RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox/MediaRow/MediaSlider
+@onready var media_value: Label = $RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox/MediaRow/MediaValue
 @onready var speech_slider: HSlider = $RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox/SpeechRow/SpeechSlider
 @onready var speech_value: Label = $RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox/SpeechRow/SpeechValue
 
@@ -82,17 +84,23 @@ func _ready() -> void:
 	var sound_title: Label = $RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox/TitleRow/Title
 	var sound_hint: Label = $RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox/TitleRow/Hint
 	var sfx_label: Label = $RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox/SfxRow/SfxLabel
+	var media_label: Label = $RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox/MediaRow/MediaLabel
 	var speech_label: Label = $RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox/SpeechRow/SpeechLabel
 	FillTheme.style_title(sound_title, 18, FillTheme.TEAL_DEEP)
 	FillTheme.style_label(sound_hint, 13, FillTheme.MUTED, false)
 	FillTheme.style_label(sfx_label, 14, FillTheme.MUTED, false)
+	FillTheme.style_label(media_label, 14, FillTheme.MUTED, false)
 	FillTheme.style_label(speech_label, 14, FillTheme.MUTED, false)
 	FillTheme.style_label(sfx_value, 14, FillTheme.TEAL_DEEP, true)
+	FillTheme.style_label(media_value, 14, FillTheme.TEAL_DEEP, true)
 	FillTheme.style_label(speech_value, 14, FillTheme.TEAL_DEEP, true)
 	FillTheme.style_slider(sfx_slider)
+	FillTheme.style_slider(media_slider)
 	FillTheme.style_slider(speech_slider)
 	sfx_slider.value_changed.connect(_on_sfx_volume_changed)
 	sfx_slider.drag_ended.connect(_on_sfx_drag_ended)
+	media_slider.value_changed.connect(_on_media_volume_changed)
+	media_slider.drag_ended.connect(_on_media_drag_ended)
 	speech_slider.value_changed.connect(_on_speech_volume_changed)
 	speech_slider.drag_ended.connect(_on_speech_drag_ended)
 	FillTheme.apply_button_skin(reset_cancel, Color("#E4E9EC"), FillTheme.INK, 20)
@@ -475,8 +483,10 @@ func _refresh() -> void:
 
 func _refresh_audio() -> void:
 	sfx_slider.set_value_no_signal(SaveManager.get_sfx_volume())
+	media_slider.set_value_no_signal(SaveManager.get_media_volume())
 	speech_slider.set_value_no_signal(SaveManager.get_tts_volume())
 	sfx_value.text = _volume_text(sfx_slider.value)
+	media_value.text = _volume_text(media_slider.value)
 	speech_value.text = _volume_text(speech_slider.value)
 
 
@@ -492,6 +502,16 @@ func _on_sfx_volume_changed(value: float) -> void:
 func _on_sfx_drag_ended(value_changed: bool) -> void:
 	if value_changed:
 		SFXManager.play_click()
+
+
+func _on_media_volume_changed(value: float) -> void:
+	SFXManager.set_media_volume(value)
+	media_value.text = _volume_text(value)
+
+
+func _on_media_drag_ended(value_changed: bool) -> void:
+	if value_changed:
+		AnimalSounds.play("hund")
 
 
 func _on_speech_volume_changed(value: float) -> void:

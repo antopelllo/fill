@@ -8,7 +8,7 @@ Android (APK/AAB), Web (HTML5/itch.io) und F-Droid gedacht.
 - Engine: Godot 4.7 (GDScript), GL Compatibility
 - Auflösung: 1280×720, Landscape, `canvas_items`-Stretch
 - Speicherung: lokal in `user://save_data.json` (atomar mit `.tmp` + `.bak`)
-- Sprachausgabe: Standard System-/Browser-TTS; optional Piper (neuronal, offline) auf Linux/Web über den Elternbereich; Systemtöne und Sprache haben getrennte Lautstärkeregler
+- Sprachausgabe: Standard System-/Browser-TTS; optional Piper (neuronal, offline) auf Linux/Web über den Elternbereich; Systemtöne, Tierstimmen/Audio und Sprache haben getrennte Lautstärkeregler
 - Mini-Games: Fill Flight, Lemon Jump, Fill Catcher – mit Countdown, Pause,
   Medaillen, Sammelobjekten, Combos/Fieber-Modus, Partikeln und Screenshake
 - Keine Werbung, keine In-App-Käufe, keine Netzwerk-/Tracking-Dienste
@@ -195,7 +195,7 @@ Siehe [`ARCHITECTURE.md`](ARCHITECTURE.md#4-speicherschema). Kurz:
   "highscores": {},
   "settings": {
     "tts_enabled": true, "tts_autoplay": false, "reduced_motion": false,
-    "break_reminder_minutes": 0, "sfx_volume": 1.0
+    "break_reminder_minutes": 0, "sfx_volume": 1.0, "media_volume": 1.0
   }
 }
 ```
@@ -223,6 +223,9 @@ gilt eine Sperre (30 s, danach verdoppelt bis 5 min).
 - Deutsch-Aufgaben: Bild-Auswahl und Bild-Drag-and-Drop in der Vorschule,
   Anlaute/Silben/Reime, Bild-Wort-Zuordnung, Diktate im Kontext,
   Satzbausteine, Wortarten/Wortfamilien, Rechtschreibung und Leseverstehen.
+- **An die richtige Stelle** (`place_parts`): Bildpuzzle mit Drag-and-Drop oder
+  Antippen – Schneemann (Vorschule), Körperteile (K1), Organe (K2), Auto-Teile
+  (K3) und Computer/Programmieren (K4), jeweils mit kindgerechter Erklärung.
 - eine Münze = ein Versuch in **Fill Flight** (Permadeath). Ein Screen-Tap lässt Fill
   hüpfen; 1 Punkt pro Lücke. Lücken werden schmaler, Röhren schneller und bewegen
   sich vertikal. Der Highscore wird gespeichert; „Nochmal“ kostet wieder eine Münze.
@@ -293,7 +296,7 @@ Checkliste:
 > FILL_KEYSTORE="$HOME/.config/fill/fill-release.keystore" \
 > FILL_KEYSTORE_PASSWORD="$(cat "$HOME/.config/fill/keystore-password.txt")" \
 > GODOT_BIN=/pfad/zu/godot tools/package_releases.sh
-> # → dist/fill-1.0.3/ (GitHub-APK, Play-AAB, F-Droid-APK, itch-ZIP, SHA256)
+> # → dist/fill-1.0.4/ (GitHub-APK, Play-AAB, F-Droid-APK, itch-ZIP, SHA256)
 > ```
 >
 > Der Web-Build enthält das Piper-Paket **standardmäßig**: Piper-WASM, ONNX
@@ -416,7 +419,7 @@ In den Presets für Release zusätzlich setzen:
 1. Kostenlosen itch.io-Account erstellen → **Dashboard → Create new project**.
 2. Titel, Beschreibung, Screenshots und Cover hochladen.
 3. **Kind of project:** HTML (für den Web-Build) oder Download (APK).
-4. Web-Build: `fill-1.0.3-itch-web.zip` aus `dist/` im Dashboard hochladen
+4. Web-Build: `fill-1.0.4-itch-web.zip` aus `dist/` im Dashboard hochladen
    („This file will be played in the browser“, Viewport 1280×720) – oder direkt
    per butler: `tools/install_butler.sh`, einmalig `butler login`, dann
    `tools/publish_itch.sh --build --with-apk`. Beim ersten Push die Channels
@@ -467,7 +470,7 @@ abhängige Binärblobs (z. B. Audio) nur mit freier Lizenz aufnehmen.
    - Keine Werbung, keine In-App-Käufe
    - Datensicherheit: „Es werden keine Daten erhoben/übertragen“
    - Inhaltsbewertung: Fragebogen ausfüllen
-5. **Signierung:** AAB aus `dist/fill-1.0.3/fill-1.0.3-play.aab` (oder
+5. **Signierung:** AAB aus `dist/fill-1.0.4/fill-1.0.4-play.aab` (oder
    `tools/package_releases.sh`) in der Play Console unter **App-Bundle**
    hochladen. Der Keystore liegt außerhalb des Repos; Backup nicht vergessen.
 6. **Test:** Interner Testtrack → Tester einladen → Feedback abwarten.

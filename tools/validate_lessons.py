@@ -58,6 +58,7 @@ KNOWN_TASK_TYPES = {
     "scenario",
     "source_check",
     "learn_quiz",
+    "place_parts",
 }
 KNOWN_SECTION_TYPES = KNOWN_TASK_TYPES | {"mixed"}
 DICTATION_ALLOWED = set("abcdefghijklmnopqrstuvwxyzäöüß .,?-")
@@ -368,6 +369,8 @@ def validate_file(path: Path) -> None:
                 validate_source_check(task, location)
             elif task_type == "learn_quiz":
                 validate_learn_quiz(task, location)
+            elif task_type == "place_parts":
+                validate_place_parts(task, location)
             elif task_type == "drag_count":
                 validate_drag_count(task, location)
             elif task_type == "teach_fill":
@@ -826,6 +829,112 @@ def validate_drag_count(task: dict[str, Any], location: str) -> None:
     answer = task.get("answer")
     if not isinstance(answer, str) or not answer.isdigit():
         fail(location, "drag_count answer must be a number")
+
+
+def validate_place_parts(task: dict[str, Any], location: str) -> None:
+    pieces = task.get("pieces")
+    slots = task.get("slots")
+    if not isinstance(pieces, list) or not 2 <= len(pieces) <= 8:
+        fail(location, "place_parts needs 2-8 pieces")
+        return
+    if not isinstance(slots, list) or not 2 <= len(slots) <= 8:
+        fail(location, "place_parts needs 2-8 slots")
+        return
+    piece_ids: list[str] = []
+    piece_values: list[str] = []
+    for index, piece in enumerate(pieces):
+        piece_location = f"{location}:piece{index + 1}"
+        if not isinstance(piece, dict):
+            fail(piece_location, "piece must be an object")
+            continue
+        piece_id = piece.get("id")
+        label = piece.get("label")
+        if not isinstance(piece_id, str) or not piece_id.strip():
+            fail(piece_location, "piece needs an id")
+            continue
+        if piece_id in piece_ids:
+            fail(piece_location, f"duplicate piece id '{piece_id}'")
+            continue
+        piece_ids.append(piece_id)
+        piece_value = piece.get("value", piece_id)
+        if not isinstance(piece_value, str) or not piece_value.strip():
+            fail(piece_location, "piece value must be a non-empty string")
+            continue
+        piece_values.append(piece_value)
+        if not isinstance(label, str) or not label.strip():
+            fail(piece_location, "piece needs a label")
+        resolve_res_path(piece.get("image"), piece_location, "piece image")
+
+    slot_ids: list[str] = []
+    used_values: list[str] = []
+    expected: dict[str, str] = {}
+    for index, slot in enumerate(slots):
+        slot_location = f"{location}:slot{index + 1}"
+        if not isinstance(slot, dict):
+            fail(slot_location, "slot must be an object")
+            continue
+        slot_id = slot.get("id")
+        expected_value = slot.get("piece")
+        label = slot.get("label")
+        if not isinstance(slot_id, str) or not slot_id.strip():
+            fail(slot_location, "slot needs an id")
+            continue
+        if slot_id in slot_ids:
+            fail(slot_location, f"duplicate slot id '{slot_id}'")
+            continue
+        slot_ids.append(slot_id)
+        if not isinstance(label, str) or not label.strip():
+            fail(slot_location, "slot needs a label")
+        if not isinstance(expected_value, str) or expected_value not in piece_values:
+            fail(slot_location, f"slot piece value '{expected_value}' is not a known piece value")
+            continue
+        used_values.append(expected_value)
+        expected[slot_id] = expected_value
+        if not _norm_rect(slot.get("rect"), f"slot {slot_id} rect", location):
+            continue
+
+    if sorted(used_values) != sorted(piece_values):
+        fail(location, "the number of pieces and slots per value must match")
+
+    prefilled = task.get("prefilled", [])
+    if prefilled is not None:
+        if not isinstance(prefilled, list):
+            fail(location, "prefilled must be an array of slot ids")
+        else:
+            for raw_slot_id in prefilled:
+                if not isinstance(raw_slot_id, str) or raw_slot_id not in slot_ids:
+                    fail(location, f"prefilled slot '{raw_slot_id}' is unknown")
+
+    expected_answer = "|".join(f"{slot_id}:{expected[slot_id]}" for slot_id in sorted(expected))
+    answer = task.get("answer")
+    if not isinstance(answer, str) or answer != expected_answer:
+        fail(location, f"place_parts answer must be '{expected_answer}'")
+
+    board_image = task.get("board_image")
+    if board_image is not None:
+        resolve_res_path(board_image, location, "board_image")
+    board_color = task.get("board_color")
+    if board_color is not None:
+        if not isinstance(board_color, str) or not COLOR_RE.fullmatch(board_color):
+            fail(location, f"invalid board_color '{board_color}'")
+    show_ghosts = task.get("show_ghosts")
+    if show_ghosts is not None and not isinstance(show_ghosts, bool):
+        fail(location, "show_ghosts must be a boolean")
+    board_aspect = task.get("board_aspect")
+    if board_aspect is not None:
+        try:
+            aspect = float(board_aspect)
+        except (TypeError, ValueError):
+            fail(location, "board_aspect must be a number")
+        else:
+            if not 1.0 <= aspect <= 2.5:
+                fail(location, "board_aspect must be between 1.0 and 2.5")
+    explanation = task.get("explanation")
+    if explanation is not None:
+        if not isinstance(explanation, str):
+            fail(location, "explanation must be a string")
+        elif len(explanation) > 280:
+            warn(location, "explanation is longer than 280 characters")
 
 
 def validate_experiment(task: dict[str, Any], location: str) -> None:

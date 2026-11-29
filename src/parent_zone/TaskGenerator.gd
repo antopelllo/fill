@@ -16,7 +16,8 @@ const TYPE_ORDER := [
 	"visual_numpad", "visual_choice", "drag_count", "match_pairs", "memory",
 	"sort_bins", "scene_tap", "story", "spot_error", "teach_fill",
 	"number_line", "balance", "bar_model", "clock_set", "money_pay", "trace",
-	"tap_rhythm", "experiment", "scenario", "source_check", "learn_quiz", "code"
+	"tap_rhythm", "experiment", "scenario", "source_check", "learn_quiz",
+	"place_parts", "code"
 ]
 
 const TASK_TYPES := {
@@ -276,6 +277,26 @@ const TASK_TYPES := {
 			{"key": "info_title", "label": "Titel des Wissen-Kastens", "kind": "text", "default": "Wissen"},
 			{"key": "info", "label": "Merksatz", "kind": "multiline", "default": ""},
 			{"key": "info_items", "label": "Merksätze (einer pro Zeile)", "kind": "lines", "default": []}
+		]
+	},
+	"place_parts": {
+		"label": "An die richtige Stelle (Bildpuzzle)",
+		"description": "Teile werden an die richtige Stelle im Bild gezogen. Teile und Felder werden als JSON eingetragen; die Antwort wird aus den Feldern berechnet.",
+		"default_prompt": "Ziehe die Teile an die richtige Stelle.",
+		"fields": [
+			{"key": "board_image", "label": "Hintergrundbild (optional)", "kind": "asset", "asset_mode": "image", "default": ""},
+			{"key": "board_aspect", "label": "Seitenverhältnis (Breite/Höhe)", "kind": "float", "default": 1.6, "min": 1.0, "max": 2.5},
+			{"key": "show_ghosts", "label": "Schattenbilder in den Feldern zeigen", "kind": "bool", "default": true},
+			{"key": "explanation", "label": "Erklärung (Warum-Button)", "kind": "multiline", "default": "Die Sonne steht oben am Himmel. Die Wolke schwebt darunter."},
+			{"key": "pieces", "label": "Teile als JSON", "kind": "json", "default": [
+				{"id": "sonne", "label": "Sonne", "image": "res://assets/ui/pictures/wetter/sonne.png"},
+				{"id": "wolke", "label": "Wolke", "image": "res://assets/ui/pictures/wetter/wolke.png"}
+			]},
+			{"key": "slots", "label": "Felder als JSON (rect: x, y, Breite, Höhe von 0 bis 1)", "kind": "json", "default": [
+				{"id": "oben", "label": "Oben", "rect": [0.55, 0.10, 0.15625, 0.25], "piece": "sonne"},
+				{"id": "unten", "label": "Unten", "rect": [0.20, 0.55, 0.15625, 0.25], "piece": "wolke"}
+			]},
+			{"key": "prefilled", "label": "Schon eingesetzte Felder (eine ID pro Zeile)", "kind": "lines", "default": []}
 		]
 	},
 	"code": {
@@ -3460,6 +3481,16 @@ func _compute_answer(task: Dictionary) -> String:
 				return "|".join(selected)
 		"scene_tap":
 			return str(task.get("answer", ""))
+		"place_parts":
+			var place_slots: Variant = task.get("slots", [])
+			if place_slots is Array:
+				var place_parts: Array[String] = []
+				for raw_slot in (place_slots as Array):
+					if raw_slot is Dictionary:
+						var slot := raw_slot as Dictionary
+						place_parts.append("%s:%s" % [str(slot.get("id", "")), str(slot.get("piece", ""))])
+				place_parts.sort()
+				return "|".join(place_parts)
 	return ""
 
 
@@ -3688,6 +3719,40 @@ func _validate_task(task: Dictionary) -> String:
 					break
 			if not has_correct:
 				return "Bitte mindestens einen Prüfpunkt als „muss geprüft werden“ markieren."
+		"place_parts":
+			var place_pieces: Variant = task.get("pieces", [])
+			var place_slots: Variant = task.get("slots", [])
+			if not (place_pieces is Array) or (place_pieces as Array).size() < 2:
+				return "Bitte mindestens zwei Teile als JSON anlegen."
+			if not (place_slots is Array) or (place_slots as Array).size() < 2:
+				return "Bitte mindestens zwei Felder als JSON anlegen."
+			var piece_counts: Dictionary = {}
+			for raw_piece in (place_pieces as Array):
+				if not (raw_piece is Dictionary):
+					return "Jedes Teil muss ein JSON-Objekt sein."
+				var piece := raw_piece as Dictionary
+				var piece_id := str(piece.get("id", "")).strip_edges()
+				if piece_id.is_empty():
+					return "Jedes Teil braucht eine ID."
+				var piece_value := str(piece.get("value", piece_id)).strip_edges()
+				if piece_value.is_empty():
+					piece_value = piece_id
+				piece_counts[piece_value] = int(piece_counts.get(piece_value, 0)) + 1
+			var slot_counts: Dictionary = {}
+			for raw_slot in (place_slots as Array):
+				if not (raw_slot is Dictionary):
+					return "Jedes Feld muss ein JSON-Objekt sein."
+				var slot := raw_slot as Dictionary
+				var slot_id := str(slot.get("id", "")).strip_edges()
+				var slot_piece := str(slot.get("piece", "")).strip_edges()
+				if slot_id.is_empty() or not piece_counts.has(slot_piece):
+					return "Jedes Feld braucht eine ID und ein bekanntes Teil."
+				slot_counts[slot_piece] = int(slot_counts.get(slot_piece, 0)) + 1
+				var rect_value: Variant = slot.get("rect", [])
+				if not (rect_value is Array) or (rect_value as Array).size() != 4:
+					return "Jedes Feld braucht rect mit vier Zahlen."
+			if piece_counts != slot_counts:
+				return "Die Anzahl der Teile und Felder pro Wert muss übereinstimmen."
 		"code":
 			var start: Dictionary = task.get("start", {}) as Dictionary
 			var goal: Dictionary = task.get("goal", {}) as Dictionary

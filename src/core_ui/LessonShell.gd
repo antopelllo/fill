@@ -40,6 +40,9 @@ var _order_tiles: Array[DragTile] = []
 var _order_slots: Array[DropZone] = []
 var _order_slot_values: Array[String] = []
 var _order_slot_tiles: Array[int] = []
+var _placement_board: PlacementBoard
+var _placement_pieces: Array[PlacementPiece] = []
+var _placement_selected := ""
 var _coin_tween: Tween
 var _match_cards: Array[Dictionary] = []
 var _match_selected: Array[Dictionary] = []
@@ -153,6 +156,8 @@ func _ready() -> void:
 	FillTheme.style_label(passage_label, 21, FillTheme.INK, false)
 	FillTheme.style_title(fill_name, 20, FillTheme.TEAL_DEEP)
 	FillTheme.style_label(speech_label, 17, FillTheme.TEAL_DEEP, true)
+	speech_label.max_lines_visible = 4
+	speech_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	FillTheme.style_title(goal_label, 17, FillTheme.TEAL_DEEP)
 	FillTheme.style_title(result_title, 32, FillTheme.TEAL_DEEP)
 	FillTheme.style_title(result_stats, 24, FillTheme.INK)
@@ -229,6 +234,9 @@ func set_task(task: Dictionary, index: int, total: int) -> void:
 	_order_slots.clear()
 	_order_slot_values.clear()
 	_order_slot_tiles.clear()
+	_placement_board = null
+	_placement_pieces.clear()
+	_placement_selected = ""
 	_extra_sliders.clear()
 	result_overlay.visible = false
 	feedback_badge.visible = false
@@ -254,6 +262,9 @@ func set_task(task: Dictionary, index: int, total: int) -> void:
 	prompt_label.scale = Vector2.ONE
 	prompt_label.modulate = Color.WHITE
 	speech_label.text = _encouragement(task_type)
+	speech_label.tooltip_text = ""
+	if _speech_bubble_panel != null:
+		_speech_bubble_panel.tooltip_text = ""
 	tts_hint.visible = false
 	prompt_image.texture = null
 	prompt_image.visible = false
@@ -287,6 +298,8 @@ func set_task(task: Dictionary, index: int, total: int) -> void:
 			_build_drag(_get_choices())
 		"drag_count":
 			_build_drag_count()
+		"place_parts":
+			_build_place_parts()
 		"audio":
 			_build_choice(_get_choices(), true)
 		"match_pairs", "memory":
@@ -341,6 +354,9 @@ func show_feedback(correct: bool) -> void:
 	fill_button.texture_normal = FILL_CHEER_HD if correct else FILL_SAD_HD
 	progress_tracker.mark(_current_index, correct)
 	speech_label.text = "Super gemacht!" if correct else "Fast! Du schaffst das!"
+	speech_label.tooltip_text = ""
+	if _speech_bubble_panel != null:
+		_speech_bubble_panel.tooltip_text = ""
 	_refresh_goal()
 	var fill_rect := fill_button.get_global_rect()
 	feedback_badge.global_position = Vector2(fill_rect.position.x + fill_rect.size.x - 58.0, fill_rect.position.y + 18.0)
@@ -425,6 +441,9 @@ func _on_feedback_choice_pressed(action: String) -> void:
 
 func _show_solution() -> void:
 	_close_feedback_choice()
+	if str(_task.get("type", "")).to_lower() == "place_parts":
+		_show_placement_solution()
+		return
 	var overlay := Control.new()
 	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	overlay.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -447,7 +466,7 @@ func _show_solution() -> void:
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	FillTheme.style_title(title, 24, FillTheme.TEAL_DEEP)
 	box.add_child(title)
-	var answer := str(_task.get("answer", "")).replace("|", " · ")
+	var answer := _solution_answer_text()
 	var answer_label := Label.new()
 	answer_label.text = answer
 	answer_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -460,6 +479,79 @@ func _show_solution() -> void:
 	FillTheme.style_label(next_label, 16, FillTheme.MUTED, false)
 	box.add_child(next_label)
 	var continue_button := _make_wide_button("Weiter", FillTheme.TEAL_DEEP, FillTheme.WHITE)
+	continue_button.pressed.connect(_on_solution_continue)
+	box.add_child(continue_button)
+	overlay.z_index = 90
+	add_child(overlay)
+	_feedback_choice_overlay = overlay
+
+
+func _solution_answer_text() -> String:
+	if str(_task.get("type", "")).to_lower() == "sort_bins":
+		var labels: Dictionary = {}
+		for raw_bin in _task.get("bins", []):
+			if raw_bin is Dictionary:
+				var bin_data := raw_bin as Dictionary
+				labels[str(bin_data.get("id", ""))] = str(bin_data.get("label", bin_data.get("id", "")))
+		var parts: Array[String] = []
+		for raw_part in str(_task.get("answer", "")).split("|", false):
+			var split := str(raw_part).split(":", true, 1)
+			if split.size() != 2:
+				continue
+			var bin_label := str(labels.get(split[0], split[0]))
+			parts.append("%s: %s" % [bin_label, split[1].replace(",", ", ")])
+		if not parts.is_empty():
+			return " · ".join(parts)
+	return str(_task.get("answer", "")).replace("|", " · ")
+
+
+func _show_placement_solution() -> void:
+	var overlay := Control.new()
+	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	overlay.mouse_filter = Control.MOUSE_FILTER_STOP
+	var dim := ColorRect.new()
+	dim.color = Color(0.04, 0.10, 0.12, 0.55)
+	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	overlay.add_child(dim)
+	var center := CenterContainer.new()
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	overlay.add_child(center)
+	var panel := PanelContainer.new()
+	panel.custom_minimum_size = Vector2(700, 0)
+	panel.add_theme_stylebox_override("panel", FillTheme.rounded_style(Color("#F7FBFC"), 24, 20, 14))
+	center.add_child(panel)
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 8)
+	panel.add_child(box)
+	var title := Label.new()
+	title.text = "So ist es richtig"
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	FillTheme.style_title(title, 24, FillTheme.TEAL_DEEP)
+	box.add_child(title)
+
+	var board_aspect := clampf(float(_task.get("board_aspect", 1.6)), 1.2, 2.2)
+	var holder := AspectRatioContainer.new()
+	holder.ratio = board_aspect
+	holder.stretch_mode = AspectRatioContainer.STRETCH_WIDTH_CONTROLS_HEIGHT
+	holder.custom_minimum_size = Vector2(600, 600.0 / board_aspect)
+	holder.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	var board := PlacementBoard.new()
+	holder.add_child(board)
+	board.setup(_task, false)
+	board.show_solution()
+	box.add_child(holder)
+
+	var explanation := str(_task.get("explanation", "")).strip_edges()
+	if not explanation.is_empty():
+		var explanation_label := Label.new()
+		explanation_label.text = explanation
+		explanation_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		explanation_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		FillTheme.style_label(explanation_label, 15, FillTheme.INK, false)
+		box.add_child(explanation_label)
+
+	var continue_button := _make_wide_button("Weiter", FillTheme.TEAL_DEEP, FillTheme.WHITE)
+	continue_button.custom_minimum_size = Vector2(0, 50)
 	continue_button.pressed.connect(_on_solution_continue)
 	box.add_child(continue_button)
 	overlay.z_index = 90
@@ -613,13 +705,13 @@ func _build_learn_quiz() -> void:
 	_add_centered(_make_choice_box(_get_choices(), false))
 
 
-func _add_knowledge_button() -> void:
+func _add_knowledge_button(label_text: String = "Wissen", tooltip: String = "Merksätze anzeigen") -> void:
 	if actions_column == null:
 		return
 	var button := Button.new()
 	button.name = "KnowledgeButton"
-	button.text = "Wissen"
-	button.tooltip_text = "Merksätze anzeigen"
+	button.text = label_text
+	button.tooltip_text = tooltip
 	button.custom_minimum_size = Vector2(0, 48)
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	button.focus_mode = Control.FOCUS_ALL
@@ -647,26 +739,35 @@ func _open_knowledge_popup() -> void:
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	popup.add_child(center)
 	var panel := PanelContainer.new()
-	panel.custom_minimum_size = Vector2(760, 0)
+	var popup_width := clampf(get_viewport_rect().size.x - 80.0, 520.0, 760.0)
+	panel.custom_minimum_size = Vector2(popup_width, 0)
 	panel.add_theme_stylebox_override("panel", FillTheme.rounded_style(Color("#F7FBFC"), 24, 20, 14))
 	center.add_child(panel)
 	var content := VBoxContainer.new()
 	content.add_theme_constant_override("separation", 8)
+	content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	panel.add_child(content)
 	var title := Label.new()
-	title.text = str(_task.get("info_title", "Wissen"))
+	title.text = str(_task.get("info_title", "Warum ist das so?" if not str(_task.get("explanation", "")).strip_edges().is_empty() else "Wissen"))
 	FillTheme.style_title(title, 24, FillTheme.TEAL_DEEP)
 	content.add_child(title)
 	var facts: Array = _task.get("info_items", [])
 	if facts.is_empty():
-		facts = [str(_task.get("info", ""))]
+		var fallback := str(_task.get("info", "")).strip_edges()
+		if fallback.is_empty():
+			fallback = str(_task.get("explanation", "")).strip_edges()
+		facts = [fallback]
 	for fact in facts:
 		var fact_text := str(fact)
 		if fact_text.strip_edges().is_empty():
 			continue
 		var fact_button := _make_wide_button(fact_text, FillTheme.WHITE, FillTheme.INK)
-		fact_button.custom_minimum_size = Vector2(700, 44)
+		fact_button.custom_minimum_size = Vector2(0, 44)
+		fact_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		fact_button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		fact_button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		fact_button.add_theme_font_size_override("font_size", 16)
+		fact_button.tooltip_text = "Antippen zum Vorlesen"
 		fact_button.pressed.connect(_on_learn_fact.bind(fact_text))
 		content.add_child(fact_button)
 	var close_button := _make_wide_button("Zurück zur Frage", FillTheme.TEAL_DEEP, FillTheme.WHITE)
@@ -1007,13 +1108,12 @@ func _build_order() -> void:
 		_order_slots.append(slot)
 		_order_slot_values.append("")
 		_order_slot_tiles.append(-1)
-	var tray_wrap := CenterContainer.new()
 	var tray := HFlowContainer.new()
 	tray.alignment = FlowContainer.ALIGNMENT_CENTER
+	tray.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	tray.add_theme_constant_override("h_separation", 8)
 	tray.add_theme_constant_override("v_separation", 8)
-	tray_wrap.add_child(tray)
-	box.add_child(tray_wrap)
+	box.add_child(tray)
 	for index in values.size():
 		var tile := DragTile.new()
 		tray.add_child(tile)
@@ -1184,6 +1284,123 @@ func _build_drag_count() -> void:
 	_action_buttons.append(_confirm_button)
 	box.add_child(actions)
 	_add_centered(box)
+
+
+func _build_place_parts() -> void:
+	var raw_slots: Variant = _task.get("slots", [])
+	var raw_pieces: Variant = _task.get("pieces", [])
+	if not (raw_slots is Array) or not (raw_pieces is Array) or (raw_slots as Array).is_empty() or (raw_pieces as Array).is_empty():
+		_build_choice(_get_choices(), false)
+		return
+	var box := HBoxContainer.new()
+	box.custom_minimum_size = Vector2(660, 0)
+	box.add_theme_constant_override("separation", 10)
+	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+
+	var board_aspect := clampf(float(_task.get("board_aspect", 1.6)), 1.2, 2.2)
+	var board_holder := AspectRatioContainer.new()
+	board_holder.ratio = board_aspect
+	board_holder.stretch_mode = AspectRatioContainer.STRETCH_WIDTH_CONTROLS_HEIGHT
+	board_holder.custom_minimum_size = Vector2(320, 320.0 / board_aspect)
+	board_holder.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	board_holder.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var board := PlacementBoard.new()
+	board.name = "PlacementBoard"
+	board_holder.add_child(board)
+	board.setup(_task)
+	board.answer_changed.connect(_on_placement_answer_changed)
+	board.selection_changed.connect(_on_placement_selection_changed)
+	board.piece_used.connect(_on_placement_piece_used)
+	board.piece_freed.connect(_on_placement_piece_freed)
+	_placement_board = board
+	box.add_child(board_holder)
+
+	var side := VBoxContainer.new()
+	side.custom_minimum_size = Vector2(200, 0)
+	side.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	side.add_theme_constant_override("separation", 6)
+	var tray_title := Label.new()
+	tray_title.text = "Teile"
+	tray_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	FillTheme.style_title(tray_title, 16, FillTheme.TEAL_DEEP)
+	side.add_child(tray_title)
+	var tray_wrap := CenterContainer.new()
+	var tray := GridContainer.new()
+	tray.columns = 2
+	tray.add_theme_constant_override("h_separation", 6)
+	tray.add_theme_constant_override("v_separation", 6)
+	tray_wrap.add_child(tray)
+	side.add_child(tray_wrap)
+	for piece_data in board.get_piece_data_list():
+		var piece_button := PlacementPiece.new()
+		tray.add_child(piece_button)
+		piece_button.setup(piece_data)
+		piece_button.piece_pressed.connect(_on_placement_piece_pressed)
+		piece_button.preview_requested.connect(_on_placement_piece_preview)
+		var piece_id := str(piece_data.get("id", ""))
+		piece_button.set_used(board.is_piece_used(piece_id))
+		_placement_pieces.append(piece_button)
+		_action_buttons.append(piece_button)
+
+	var explanation := str(_task.get("explanation", "")).strip_edges()
+	if not explanation.is_empty():
+		_add_knowledge_button("Warum?", "Erklärung anzeigen")
+
+	_confirm_button = _make_confirm_button()
+	_confirm_button.custom_minimum_size = Vector2(160, 48)
+	_confirm_button.text = "✓ Prüfen"
+	var confirm_wrap := CenterContainer.new()
+	confirm_wrap.add_child(_confirm_button)
+	_action_buttons.append(_confirm_button)
+	side.add_child(confirm_wrap)
+	box.add_child(side)
+	_add_centered(box)
+	_on_placement_answer_changed(board.get_answer(), board.is_complete())
+
+
+func _on_placement_piece_pressed(piece_id: String) -> void:
+	if _input_locked or _placement_board == null:
+		return
+	SFXManager.play_click()
+	_placement_board.select_piece(piece_id)
+
+
+func _on_placement_piece_preview(label_text: String) -> void:
+	if _input_locked:
+		return
+	var spoken := label_text.strip_edges()
+	if not spoken.is_empty():
+		TTSManager.speak(spoken, _choice_language())
+
+
+func _on_placement_selection_changed(piece_id: String) -> void:
+	_placement_selected = piece_id
+	for piece_button in _placement_pieces:
+		if is_instance_valid(piece_button):
+			piece_button.set_selected(piece_button.piece_id == piece_id)
+
+
+func _on_placement_piece_used(piece_id: String) -> void:
+	SFXManager.play_click()
+	for piece_button in _placement_pieces:
+		if is_instance_valid(piece_button) and piece_button.piece_id == piece_id:
+			piece_button.set_used(true)
+			piece_button.set_selected(false)
+
+
+func _on_placement_piece_freed(piece_id: String) -> void:
+	SFXManager.play_click()
+	for piece_button in _placement_pieces:
+		if is_instance_valid(piece_button) and piece_button.piece_id == piece_id:
+			piece_button.set_used(false)
+
+
+func _on_placement_answer_changed(answer: String, complete: bool) -> void:
+	if _input_locked:
+		return
+	_selected_value = answer if complete else ""
+	if _confirm_button != null and is_instance_valid(_confirm_button):
+		_confirm_button.disabled = not complete
 
 
 func _new_box(width: float) -> VBoxContainer:
@@ -2855,9 +3072,14 @@ func _set_input_enabled(enabled: bool) -> void:
 			slot.set_enabled_state(enabled)
 			if enabled:
 				slot.set_drop_enabled(_order_slot_values[index].is_empty())
+	if _placement_board != null and is_instance_valid(_placement_board):
+		_placement_board.set_enabled_state(enabled)
 	for button in _action_buttons:
 		if is_instance_valid(button):
-			button.disabled = not enabled
+			if button is PlacementPiece:
+				(button as PlacementPiece).set_enabled_state(enabled)
+			else:
+				button.disabled = not enabled
 	for slider in _extra_sliders:
 		if is_instance_valid(slider):
 			slider.editable = enabled
@@ -2960,6 +3182,8 @@ func _encouragement(task_type: String) -> String:
 			return "Schau genau hin!"
 		"story":
 			return "Bring die Bilder in Ordnung."
+		"place_parts":
+			return "Ordne die Teile!"
 		_:
 			return "Du schaffst das!"
 
@@ -3070,9 +3294,25 @@ func _on_hint_pressed() -> void:
 		return
 	SFXManager.play_click()
 	var hint_text := _hint_text()
-	speech_label.text = "Tipp: " + hint_text
+	speech_label.text = "Tipp: " + _speech_tip(hint_text)
+	speech_label.tooltip_text = hint_text
+	if _speech_bubble_panel != null:
+		_speech_bubble_panel.tooltip_text = hint_text
 	TTSManager.speak(hint_text, "de")
 	_pulse_speech_bubble()
+
+
+func _speech_tip(text: String) -> String:
+	# Keep the visible speech bubble compact; the full tip stays in the tooltip
+	# and is still read aloud.
+	var cleaned := text.strip_edges()
+	if cleaned.length() <= 80:
+		return cleaned
+	for separator in [". ", "? ", "! "]:
+		var cut := cleaned.find(separator)
+		if cut > 12 and cut <= 74:
+			return cleaned.substr(0, cut + 1)
+	return cleaned.substr(0, 74).strip_edges() + "…"
 
 
 func _pulse_speech_bubble() -> void:
@@ -3128,6 +3368,8 @@ func _generated_hint() -> String:
 			return "Lies alle Antworten genau durch. Schließe zuerst die aus, die eindeutig nicht passen."
 		"drag", "order":
 			return "Überlege zuerst, welches Teil an den Anfang gehört. Sortiere dann Schritt für Schritt weiter."
+		"place_parts":
+			return "Lege zuerst die großen Teile, dann die kleinen. Antippen geht auch."
 		"drag_count":
 			return "Zähle die Bilder einzeln ab. Lege genau so viele in den Behälter."
 		"match_pairs", "memory":
@@ -3327,6 +3569,7 @@ func _play_task_audio() -> void:
 		var stream := load(audio_ref)
 		if stream is AudioStream:
 			_audio_player.stream = stream
+			_audio_player.volume_db = _media_volume_db()
 			_audio_player.play()
 			return
 	var spoken := str(_task.get("spoken", "")).strip_edges()
@@ -3334,6 +3577,13 @@ func _play_task_audio() -> void:
 		TTSManager.speak(spoken, _spoken_language())
 	else:
 		TTSManager.speak(_speech_text(), _speech_language())
+
+
+func _media_volume_db() -> float:
+	var volume := SaveManager.get_media_volume()
+	if volume <= 0.001:
+		return -80.0
+	return linear_to_db(volume)
 
 
 func _get_choices() -> Array:

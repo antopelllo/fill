@@ -3,7 +3,7 @@
 Zentrale Datei-Map und Modul-Übersicht. Diese Datei ist die erste Anlaufstelle für
 Entwicklung und KI-gestützte Bugfixes: nur die hier gelisteten, betroffenen Dateien lesen.
 
-**Stand:** Schritt 6 abgeschlossen (FillCode, FillEnglish, Lemon Jump, Fill Catcher, Minigame-Hub) inkl. Vorschul-Visuals (Bilder-Rechnen & Mengen-Drag) und FillCode-Stufen 1–5.
+**Stand:** Schritt 6 abgeschlossen (FillCode, FillEnglish, Lemon Jump, Fill Catcher, Minigame-Hub) inkl. Vorschul-Visuals (Bilder-Rechnen & Mengen-Drag) und FillCode-Stufen 1–5. Neu: Aufgabentyp **`place_parts`** („An die richtige Stelle“) mit Bildpuzzle-Boards für Schneemann, Körper, Organe, Auto und Computer.
 **Engine:** Godot 4.7 (GDScript), Landscape, Basisauflösung 1280x720,
 `canvas_items`-Stretch, `gl_compatibility`, Nearest-Filter für Pixel-Art.
 
@@ -46,7 +46,8 @@ res://
 │   ├── tts/web/                        ✅ Web-Build: Piper-WASM/Stimmen + fill_tts.js
 │   └── ui/                             ✅ Logo, App-Icon, Fächer-Icons, Check/Cross,
 │                                          Lemon, Speaker, 21 Tierbilder (animals/),
-│                                          Bildbibliothek Stufe A+B (pictures/<kategorie>/)
+│                                          Bildbibliothek Stufe A+B (pictures/<kategorie>/),
+│                                          place/<thema>/ (Boards + Puzzle-Teile)
 │
 ├── data/
 │   ├── picture_index.json              ✅ 143 Bild-Metadaten (Autor/Validator)
@@ -64,7 +65,7 @@ res://
 │       ├── code_k2.json                ✅ 6 Abschnitte: Slalom, Sammeln, Schleifen, Fehlersuche, Sparprogramm
 │       ├── code_k3.json                ✅ 6 Abschnitte: Sammeln, Debug, große Reise, Sammeln mit Schleifen, doppelte Fehlersuche
 │       ├── code_k4.json                ✅ 6 Abschnitte: Debug, Sammeln, Meisterpfad, Labyrinth, Meister-Challenge
-│       ├── sachunterricht_k0–k4.json   ✅ 4/6/6/6/6 Abschnitte: Sinne, Wetter, Tiere, Lebensräume, Magnete, Karten, Recycling
+│       ├── sachunterricht_k0–k4.json   ✅ 5/7/7/7/7 Abschnitte: Sinne, Wetter, Tiere, Lebensräume, Magnete, Karten, Recycling + place_parts (Schneemann, Körper, Organe, Auto, Computer)
 │       └── medien_k0–k4.json           ✅ 4/5/5/6/6 Abschnitte: Medienarten, Werbung, Privatsphäre, Quellen, Netiquette, KI
 │
 ├── .github/workflows/ci.yml            ✅ CI: Inhalte + Godot-Tests
@@ -75,6 +76,9 @@ res://
 │   ├── build_android_release.sh        ✅ signiertes AAB über GODOT_ANDROID_KEYSTORE_RELEASE_*
 │   ├── create_release_keystore.sh      ✅ Release-Keystore anlegen (PKCS12, 100 Jahre)
 │   ├── install_android_template.sh     ✅ Gradle-Buildvorlage aus den Export-Templates
+│   ├── generate_place_assets.py        ✅ Boards/Teile für place_parts zeichnen (Pillow)
+│   ├── author_place_sections.py        ✅ place_parts-Abschnitte der Sach-JSONs pflegen
+│   ├── check_placement.gd              ✅ place_parts-Board, Drag-Nutzlast, Antworten, UI
 │   ├── check_math.gd                   ✅ Math-Generator-Test (63 Abschnitte × 50 × 10 Aufgaben)
 │   ├── check_credits.gd                ✅ Credits-Screen, Lizenztexte, Elternbereich-Button
 │   ├── check_save.gd                   ✅ PIN-Hash/-Migration/-Sperre, Backup-Fallback
@@ -116,6 +120,9 @@ res://
     │   ├── RewardCoin.tscn / .gd        ✅ fliegende Münze + Belohnung
     │   ├── DragTile.gd                  ✅ ziehbarer Text-/Bildbaustein
     │   ├── DropZone.gd                  ✅ Snap-in-Ziel für Drag-and-Drop
+    │   ├── PlacementBoard.gd            ✅ Bildpuzzle-Board für place_parts (Felder, Teile, Vorbelegung)
+    │   ├── PlacementSlot.gd             ✅ Zielfeld mit Schattenbild, Tap-/Drop-Ziel
+    │   ├── PlacementPiece.gd            ✅ ziehbares Puzzle-Teil mit Bild und Label
     │   └── CreditsView.tscn / .gd       ✅ „Über Fill & Lizenzen“ (Version, Reiter, Lizenztexte)
     │
     ├── parent_zone/
@@ -238,6 +245,7 @@ SaveManager.is_tts_autoplay() / set_tts_autoplay(bool)
 SaveManager.is_reduced_motion() / set_reduced_motion(bool)
 SaveManager.get_break_reminder_minutes() / set_break_reminder_minutes(0..120)
 SaveManager.get_sfx_volume() / set_sfx_volume(0..1)
+SaveManager.get_media_volume() / set_media_volume(0..1)   # Tierstimmen/Audio
 SaveManager.get_highscore(game_id) / submit_highscore(game_id, score)
 SaveManager.get_subject_stats(subject_id) / set_subject_stats(...)
 SaveManager.get_completed_sections() / set_completed_sections(int)
@@ -375,9 +383,11 @@ Prozedurale Retro-Sounds (keine Binärdateien nötig): `click`, `pop`, `success`
 
 ```gdscript
 SFXManager.play("coin")
-SFXManager.set_volume(0.8)   # speichert in settings.sfx_volume
-TTSManager.set_volume(0.9)   # settings.tts_volume (Piper/Web/System-TTS)
-SaveManager.get_music_volume()  # bleibt im Schema; kein UI-Regler/Player aktiv
+SFXManager.play_animal("hund")   # nutzt settings.media_volume
+SFXManager.set_volume(0.8)       # speichert in settings.sfx_volume
+SFXManager.set_media_volume(1.0) # Tierstimmen/Audio-Aufgaben, settings.media_volume
+TTSManager.set_volume(0.9)       # settings.tts_volume (Piper/Web/System-TTS)
+SaveManager.get_music_volume()   # bleibt im Schema; kein UI-Regler/Player aktiv
 ```
 
 ## 4. Speicherschema
@@ -434,6 +444,7 @@ SaveManager.get_music_volume()  # bleibt im Schema; kein UI-Regler/Player aktiv
     "neural_voice_initialized": false,
     "sfx_volume": 1.0,
     "tts_volume": 1.0,
+    "media_volume": 1.0,
     "music_volume": 1.0
   }
 }
@@ -497,7 +508,8 @@ eine Münze + Belohnungsanimation; sonst 0 Münzen und Neustart-Aufforderung.
    Gruppe mit `right: 0`/`operator: ""`), `visual_choice` (Icon-Gruppen +
    Choice), `order` (Kacheln in eine Slot-Reihe, Tippen/Drag), `dictation`
    (JSON-Diktat), `choice`, `drag`, `drag_count` (Mengen-Drag mit mehreren
-   Items) oder `audio`. Alle Typen können
+   Items), `place_parts` (Teile an die richtige Stelle im Bild ziehen oder
+   antippen) oder `audio`. Alle Typen können
    `prompt_image` (max. ~96 px, Nearest) und `passage` (scrollbar, 22 px) tragen;
    der Vorlese-Button liest Passage + Prompt. Choice-Objekte mit `color` werden
    als Farbfelder dargestellt (`hide_label` blendet die Beschriftung aus, das
@@ -627,7 +639,16 @@ Neue Interaktionen (Antwort bleibt ein String über `answer_submitted`):
 `teach_fill` (Choice mit Begründung), `number_line` (`min/max/target/tolerance`),
 `balance` (`left/weights`), `bar_model` (`parts/total/unknown`),
 `clock_set` (`hour/minute`, Antwort `HH:MM`), `money_pay` (`price_cents/coins`),
-`trace` (`glyph/waypoints`) und `tap_rhythm` (`taps`).
+`trace` (`glyph/waypoints`), `tap_rhythm` (`taps`) und
+`place_parts` (`pieces`, `slots`, `prefilled`, `board_image`, `board_aspect`,
+`show_ghosts`, `explanation`; Antwort = sortierte Zuordnung
+`slot_id:value|…`). Jedes Teil wird genau einem Feld zugeordnet; `rect` ist
+`[x,y,breite,höhe]` normalisiert auf 0–1. Ein Teil kann optional `value` tragen;
+Feld-`piece` verweist dann auf diesen Wert statt auf die Teil-ID. Teile mit
+gleichem `value` sind austauschbar (z. B. zwei Arme), die Anzahl der Teile und
+Felder pro Wert muss übereinstimmen. `prefilled` enthält Slot-IDs, die schon
+mit ihrem richtigen Teil belegt starten; diese Teile liegen nicht in der
+Ablage. `explanation` öffnet den seitlichen „Warum?“-Button.
 Optionale Felder:
 `prompt_image` (Bild über/neben dem Prompt), `passage` (scrollbarer Lesetext,
 22 px; Vorlesen liest Passage + Prompt), Choice-`color`/`hide_label`.
@@ -681,10 +702,12 @@ Der Generator-Editor unterstützt alle Lesson-Typen aus `LessonShell`
 `visual_numpad`, `visual_choice`, `drag_count`, `match_pairs`, `memory`,
 `sort_bins`, `scene_tap`, `story`, `spot_error`, `teach_fill`, `number_line`,
 `balance`, `bar_model`, `clock_set`, `money_pay`, `trace`, `tap_rhythm`,
-`experiment`, `scenario`, `source_check`, `learn_quiz`) sowie `code` für
-FillCode. Die Masken sind klick-/listenbasiert (Körbe und Karten, Bilder,
-Paare, Fragen, Schritte, Prüfpunkte, Münzen, Start/Ziel); ein optionaler
-Expertenmodus blendet zusätzliches JSON für Sonderfälle ein. Jede Aufgabe kann
+`experiment`, `scenario`, `source_check`, `learn_quiz`, `place_parts`) sowie
+`code` für FillCode. Die Masken sind klick-/listenbasiert (Körbe und Karten,
+Bilder, Paare, Fragen, Schritte, Prüfpunkte, Münzen, Start/Ziel); für
+`place_parts` werden Teile und Felder als JSON eingetragen, die Antwort wird
+automatisch aus den Feldern berechnet. Ein optionaler Expertenmodus blendet
+zusätzliches JSON für Sonderfälle ein. Jede Aufgabe kann
 einzeln gelöscht werden; ist die letzte Aufgabe entfernt, wird die JSON-Datei
 mit entfernt. Bilder werden über `AssetPicker` aus `data/picture_index.json`,
 `assets/ui` und `assets/mascot` gewählt.
@@ -698,10 +721,14 @@ eine Liste mit `id`, `path`, `category`, `de`, `article`, `plural`, `syllables`,
 `anlaut` und `en` für alle 143 Bilder. Der Validator prüft die `res://`-Pfade;
 die Laufzeit liest den Index nicht.
 
-Sachunterricht (287 Aufgaben in 28 Abschnitten): Natur, Technik, Körper,
-Lebensräume, Wetter, Karten, Berufe; Lernkarten-Quiz mit Merksatz-Popup.
+Sachunterricht (337 Aufgaben in 33 Abschnitten): Natur, Technik, Körper,
+Lebensräume, Wetter, Karten, Berufe; Lernkarten-Quiz mit Merksatz-Popup und
+fünf `place_parts`-Abschnitte (Schneemann K0, Körperteile K1, Organe K2,
+Auto-Teile K3, Computer/Programmieren K4).
 Medienkompetenz (260 Aufgaben in 26 Abschnitten): Medienarten, Werbung,
 Privatsphäre, Passwörter, Quellen, Fake News, Netiquette, KI.
+Gesamt: **2.069 Aufgaben in 180 Abschnitten** (Deutsch 701, Englisch 483,
+Code 288, Sach 337, Medien 260).
 Deutsch-Inhalte (701 Aufgaben in 57 Abschnitten, didaktisch geprüft): phonologische Bewusstheit
 (Anlaute, Silben, Reime), Bild-Wort-Zuordnung, Hörverstehen, Diktate im
 Kontextsatz, Drag-and-Drop-Satzbausteine, Wortarten/Wortfamilien,
@@ -755,7 +782,9 @@ Regular/Bold. Touch-Ziele mindestens 60×60 px.
   ersetzt und entfernt Content-Pakete inkl. Loader-Einbindung;
   `tools/check_scenes.gd` instanziiert alle Hauptszenen;
   `tools/check_lesson_ui.gd` prüft die ausblendbare Kopfzeile und
-  `accessibility_name` von Memory-Bildkarten.
+  `accessibility_name` von Memory-Bildkarten; `tools/check_placement.gd`
+  prüft alle 20 `place_parts`-Aufgaben (Felder, Vorbelegung, Drag-Nutzlast,
+  Antippen, Antwort, Lösungsboard und LessonShell-Anbindung).
   `tools/run_checks.sh` bündelt alles, die CI nutzt denselben Einstieg.
   `tools/build_content_pack.py --check` prüft ausgelieferte Pakete.
 - Szenen-/Pfadcheck über Godot-MCP (`get_project_info`, `run_project`).
@@ -799,3 +828,4 @@ Regular/Bold. Touch-Ziele mindestens 60×60 px.
 | 4 | Lesson Runner, Eingabemodi, Progress, Belohnung | ✅ |
 | 5 | Fill Flight, Export-Presets, Endprüfung | ✅ |
 | 6 | FillCode, FillEnglish, Lemon Jump, Fill Catcher, Minigame-Hub | ✅ |
+| 7 | `place_parts`: Bildpuzzle-Boards, Sach-Abschnitte K0–K4, Assets, Test | ✅ |

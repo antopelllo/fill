@@ -113,6 +113,45 @@ func _run() -> void:
 		if not cache.has("animal:hund"):
 			errors.append("Tierstimme wurde nicht über SFXManager geladen.")
 
+	var tip_task := {
+		"type": "choice",
+		"prompt": "Was ist richtig?",
+		"choices": ["A", "B"],
+		"answer": "A"
+	}
+	shell.call("set_task", tip_task, 0, 10)
+	await process_frame
+	shell.call("_on_hint_pressed")
+	await process_frame
+	await process_frame
+	var tip_bubble := shell.get("_speech_bubble_panel") as Control
+	var tip_button := shell.get("_hint_button") as Control
+	if tip_bubble != null and tip_button != null:
+		if tip_bubble.get_global_rect().intersects(tip_button.get_global_rect()):
+			errors.append("Tipp-Text überdeckt den Tipp-Button.")
+		if tip_bubble.size.y > 220.0:
+			errors.append("Tipp-Text wird zu hoch (%d px)." % int(tip_bubble.size.y))
+
+	var order_task := {
+		"type": "order",
+		"prompt": "Bringe die Kacheln in die richtige Reihenfolge.",
+		"tiles": ["Eins", "Zwei", "Drei"],
+		"joiner": " → ",
+		"answer": "Eins → Zwei → Drei"
+	}
+	shell.call("set_task", order_task, 0, 10)
+	await process_frame
+	await process_frame
+	var order_tiles: Array = shell.get("_order_tiles")
+	if order_tiles.size() != 3:
+		errors.append("Order-Aufgabe baut %d statt 3 Kacheln auf." % order_tiles.size())
+	elif order_tiles.size() >= 2:
+		var first_y := (order_tiles[0] as Control).global_position.y
+		for index in range(1, order_tiles.size()):
+			if absf((order_tiles[index] as Control).global_position.y - first_y) > 2.0:
+				errors.append("Order-Kacheln liegen untereinander statt nebeneinander.")
+				break
+
 	shell.queue_free()
 	if errors.is_empty():
 		print("check_lesson_ui: OK")

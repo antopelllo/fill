@@ -1,6 +1,6 @@
 # Store-Texte (Play Store, F-Droid, itch.io)
 
-Stand: 29.11.2026 · Version 1.0.3
+Stand: 29.11.2026 · Version 1.0.4
 
 ## Google Play
 
@@ -107,10 +107,18 @@ Englisch, Programmieren, Kinder, offline, werbefrei
 
 **Tags:** education, kids, learning, offline, godot, german, elementary-school
 
-**Upload:** `fill-1.0.3-itch-web.zip` (HTML5, 1280×720, Fullscreen).
-Optional zusätzlich `fill-1.0.3-release.apk` als Download.
+**Upload:** `fill-1.0.4-itch-web.zip` (HTML5, 1280×720, Fullscreen).
+Optional zusätzlich `fill-1.0.4-release.apk` als Download.
 
 ## Textbausteine für Release-Notes
+
+**1.0.4:**
+
+> Neuer Aufgabentyp „An die richtige Stelle“: Bildpuzzle mit Drag-and-Drop
+> oder Antippen für Schneemann, Körperteile, Organe, Auto-Teile und
+> Computer/Programmieren. Dazu ein eigener Medien-Regler für Tierstimmen,
+> bessere Lesbarkeit von Erklärungen und kleinere Korrekturen. Keine
+> Änderungen an Berechtigungen, Netzwerk oder Lizenzen.
 
 **1.0.3:**
 

@@ -1364,6 +1364,545 @@
           ]
         }
       ]
+    },
+    {
+      "id": "su_k4_s07",
+      "title": "Computer-Teile & Programmieren",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "su_k4_s07_t01",
+          "type": "place_parts",
+          "prompt": "Baue den Computer zusammen.",
+          "spoken": "Ziehe die Teile an die richtige Stelle im Computer.",
+          "answer": "cpu:cpu|festplatte:festplatte|gpu:gpu|mainboard:mainboard|netzteil:netzteil|ram:ram",
+          "board_image": "res://assets/ui/place/computer/board_computer.png",
+          "board_aspect": 1.6,
+          "show_ghosts": true,
+          "pieces": [
+            {
+              "id": "mainboard",
+              "label": "Mainboard",
+              "image": "res://assets/ui/place/computer/mainboard.png"
+            },
+            {
+              "id": "cpu",
+              "label": "Prozessor (CPU)",
+              "image": "res://assets/ui/place/computer/cpu.png"
+            },
+            {
+              "id": "ram",
+              "label": "RAM",
+              "image": "res://assets/ui/place/computer/ram.png"
+            },
+            {
+              "id": "gpu",
+              "label": "Grafikkarte",
+              "image": "res://assets/ui/place/computer/gpu.png"
+            },
+            {
+              "id": "festplatte",
+              "label": "Festplatte",
+              "image": "res://assets/ui/place/computer/storage.png"
+            },
+            {
+              "id": "netzteil",
+              "label": "Netzteil",
+              "image": "res://assets/ui/place/computer/power_supply.png"
+            }
+          ],
+          "slots": [
+            {
+              "id": "mainboard",
+              "label": "Mainboard",
+              "rect": [
+                0.28125,
+                0.25,
+                0.3125,
+                0.575
+              ],
+              "piece": "mainboard"
+            },
+            {
+              "id": "cpu",
+              "label": "Prozessor (CPU)",
+              "rect": [
+                0.371875,
+                0.35,
+                0.075,
+                0.12
+              ],
+              "piece": "cpu"
+            },
+            {
+              "id": "ram",
+              "label": "Arbeitsspeicher",
+              "rect": [
+                0.478125,
+                0.325,
+                0.0375,
+                0.25
+              ],
+              "piece": "ram"
+            },
+            {
+              "id": "gpu",
+              "label": "Grafikkarte",
+              "rect": [
+                0.328125,
+                0.575,
+                0.21875,
+                0.1
+              ],
+              "piece": "gpu"
+            },
+            {
+              "id": "festplatte",
+              "label": "Festplatte",
+              "rect": [
+                0.59375,
+                0.3,
+                0.15625,
+                0.15
+              ],
+              "piece": "festplatte"
+            },
+            {
+              "id": "netzteil",
+              "label": "Netzteil",
+              "rect": [
+                0.59375,
+                0.625,
+                0.15625,
+                0.175
+              ],
+              "piece": "netzteil"
+            }
+          ],
+          "prefilled": [],
+          "explanation": "Die CPU ist das Gehirn des Computers: Sie rechnet die Befehle. Der Arbeitsspeicher merkt sich, was gerade gebraucht wird. Die Grafikkarte erzeugt die Bilder. Die Festplatte speichert alles. Das Netzteil gibt Strom."
+        },
+        {
+          "id": "su_k4_s07_t02",
+          "type": "place_parts",
+          "prompt": "Das Mainboard ist schon da. Setze die Teile ein.",
+          "spoken": "Das Mainboard ist schon da. Setze CPU, Arbeitsspeicher, Grafikkarte, Festplatte und Netzteil ein.",
+          "answer": "cpu:cpu|festplatte:festplatte|gpu:gpu|mainboard:mainboard|netzteil:netzteil|ram:ram",
+          "board_image": "res://assets/ui/place/computer/board_computer.png",
+          "board_aspect": 1.6,
+          "show_ghosts": true,
+          "pieces": [
+            {
+              "id": "mainboard",
+              "label": "Mainboard",
+              "image": "res://assets/ui/place/computer/mainboard.png"
+            },
+            {
+              "id": "cpu",
+              "label": "Prozessor (CPU)",
+              "image": "res://assets/ui/place/computer/cpu.png"
+            },
+            {
+              "id": "ram",
+              "label": "RAM",
+              "image": "res://assets/ui/place/computer/ram.png"
+            },
+            {
+              "id": "gpu",
+              "label": "Grafikkarte",
+              "image": "res://assets/ui/place/computer/gpu.png"
+            },
+            {
+              "id": "festplatte",
+              "label": "Festplatte",
+              "image": "res://assets/ui/place/computer/storage.png"
+            },
+            {
+              "id": "netzteil",
+              "label": "Netzteil",
+              "image": "res://assets/ui/place/computer/power_supply.png"
+            }
+          ],
+          "slots": [
+            {
+              "id": "mainboard",
+              "label": "Mainboard",
+              "rect": [
+                0.28125,
+                0.25,
+                0.3125,
+                0.575
+              ],
+              "piece": "mainboard"
+            },
+            {
+              "id": "cpu",
+              "label": "Prozessor (CPU)",
+              "rect": [
+                0.371875,
+                0.35,
+                0.075,
+                0.12
+              ],
+              "piece": "cpu"
+            },
+            {
+              "id": "ram",
+              "label": "Arbeitsspeicher",
+              "rect": [
+                0.478125,
+                0.325,
+                0.0375,
+                0.25
+              ],
+              "piece": "ram"
+            },
+            {
+              "id": "gpu",
+              "label": "Grafikkarte",
+              "rect": [
+                0.328125,
+                0.575,
+                0.21875,
+                0.1
+              ],
+              "piece": "gpu"
+            },
+            {
+              "id": "festplatte",
+              "label": "Festplatte",
+              "rect": [
+                0.59375,
+                0.3,
+                0.15625,
+                0.15
+              ],
+              "piece": "festplatte"
+            },
+            {
+              "id": "netzteil",
+              "label": "Netzteil",
+              "rect": [
+                0.59375,
+                0.625,
+                0.15625,
+                0.175
+              ],
+              "piece": "netzteil"
+            }
+          ],
+          "prefilled": [
+            "mainboard"
+          ],
+          "explanation": "Die CPU ist das Gehirn des Computers: Sie rechnet die Befehle. Der Arbeitsspeicher merkt sich, was gerade gebraucht wird. Die Grafikkarte erzeugt die Bilder. Die Festplatte speichert alles. Das Netzteil gibt Strom."
+        },
+        {
+          "id": "su_k4_s07_t03",
+          "type": "place_parts",
+          "prompt": "Mainboard, CPU und Arbeitsspeicher sind da. Setze den Rest ein.",
+          "spoken": "Mainboard, CPU und Arbeitsspeicher sind schon da. Setze Grafikkarte, Festplatte und Netzteil ein.",
+          "answer": "cpu:cpu|festplatte:festplatte|gpu:gpu|mainboard:mainboard|netzteil:netzteil|ram:ram",
+          "board_image": "res://assets/ui/place/computer/board_computer.png",
+          "board_aspect": 1.6,
+          "show_ghosts": true,
+          "pieces": [
+            {
+              "id": "mainboard",
+              "label": "Mainboard",
+              "image": "res://assets/ui/place/computer/mainboard.png"
+            },
+            {
+              "id": "cpu",
+              "label": "Prozessor (CPU)",
+              "image": "res://assets/ui/place/computer/cpu.png"
+            },
+            {
+              "id": "ram",
+              "label": "RAM",
+              "image": "res://assets/ui/place/computer/ram.png"
+            },
+            {
+              "id": "gpu",
+              "label": "Grafikkarte",
+              "image": "res://assets/ui/place/computer/gpu.png"
+            },
+            {
+              "id": "festplatte",
+              "label": "Festplatte",
+              "image": "res://assets/ui/place/computer/storage.png"
+            },
+            {
+              "id": "netzteil",
+              "label": "Netzteil",
+              "image": "res://assets/ui/place/computer/power_supply.png"
+            }
+          ],
+          "slots": [
+            {
+              "id": "mainboard",
+              "label": "Mainboard",
+              "rect": [
+                0.28125,
+                0.25,
+                0.3125,
+                0.575
+              ],
+              "piece": "mainboard"
+            },
+            {
+              "id": "cpu",
+              "label": "Prozessor (CPU)",
+              "rect": [
+                0.371875,
+                0.35,
+                0.075,
+                0.12
+              ],
+              "piece": "cpu"
+            },
+            {
+              "id": "ram",
+              "label": "Arbeitsspeicher",
+              "rect": [
+                0.478125,
+                0.325,
+                0.0375,
+                0.25
+              ],
+              "piece": "ram"
+            },
+            {
+              "id": "gpu",
+              "label": "Grafikkarte",
+              "rect": [
+                0.328125,
+                0.575,
+                0.21875,
+                0.1
+              ],
+              "piece": "gpu"
+            },
+            {
+              "id": "festplatte",
+              "label": "Festplatte",
+              "rect": [
+                0.59375,
+                0.3,
+                0.15625,
+                0.15
+              ],
+              "piece": "festplatte"
+            },
+            {
+              "id": "netzteil",
+              "label": "Netzteil",
+              "rect": [
+                0.59375,
+                0.625,
+                0.15625,
+                0.175
+              ],
+              "piece": "netzteil"
+            }
+          ],
+          "prefilled": [
+            "mainboard",
+            "cpu",
+            "ram"
+          ],
+          "explanation": "Die CPU ist das Gehirn des Computers: Sie rechnet die Befehle. Der Arbeitsspeicher merkt sich, was gerade gebraucht wird. Die Grafikkarte erzeugt die Bilder. Die Festplatte speichert alles. Das Netzteil gibt Strom."
+        },
+        {
+          "id": "su_k4_s07_t04",
+          "type": "place_parts",
+          "prompt": "Mainboard und Grafikkarte sind da. Setze den Rest ein.",
+          "spoken": "Mainboard und Grafikkarte sind schon da. Setze CPU, Arbeitsspeicher, Festplatte und Netzteil ein.",
+          "answer": "cpu:cpu|festplatte:festplatte|gpu:gpu|mainboard:mainboard|netzteil:netzteil|ram:ram",
+          "board_image": "res://assets/ui/place/computer/board_computer.png",
+          "board_aspect": 1.6,
+          "show_ghosts": true,
+          "pieces": [
+            {
+              "id": "mainboard",
+              "label": "Mainboard",
+              "image": "res://assets/ui/place/computer/mainboard.png"
+            },
+            {
+              "id": "cpu",
+              "label": "Prozessor (CPU)",
+              "image": "res://assets/ui/place/computer/cpu.png"
+            },
+            {
+              "id": "ram",
+              "label": "RAM",
+              "image": "res://assets/ui/place/computer/ram.png"
+            },
+            {
+              "id": "gpu",
+              "label": "Grafikkarte",
+              "image": "res://assets/ui/place/computer/gpu.png"
+            },
+            {
+              "id": "festplatte",
+              "label": "Festplatte",
+              "image": "res://assets/ui/place/computer/storage.png"
+            },
+            {
+              "id": "netzteil",
+              "label": "Netzteil",
+              "image": "res://assets/ui/place/computer/power_supply.png"
+            }
+          ],
+          "slots": [
+            {
+              "id": "mainboard",
+              "label": "Mainboard",
+              "rect": [
+                0.28125,
+                0.25,
+                0.3125,
+                0.575
+              ],
+              "piece": "mainboard"
+            },
+            {
+              "id": "cpu",
+              "label": "Prozessor (CPU)",
+              "rect": [
+                0.371875,
+                0.35,
+                0.075,
+                0.12
+              ],
+              "piece": "cpu"
+            },
+            {
+              "id": "ram",
+              "label": "Arbeitsspeicher",
+              "rect": [
+                0.478125,
+                0.325,
+                0.0375,
+                0.25
+              ],
+              "piece": "ram"
+            },
+            {
+              "id": "gpu",
+              "label": "Grafikkarte",
+              "rect": [
+                0.328125,
+                0.575,
+                0.21875,
+                0.1
+              ],
+              "piece": "gpu"
+            },
+            {
+              "id": "festplatte",
+              "label": "Festplatte",
+              "rect": [
+                0.59375,
+                0.3,
+                0.15625,
+                0.15
+              ],
+              "piece": "festplatte"
+            },
+            {
+              "id": "netzteil",
+              "label": "Netzteil",
+              "rect": [
+                0.59375,
+                0.625,
+                0.15625,
+                0.175
+              ],
+              "piece": "netzteil"
+            }
+          ],
+          "prefilled": [
+            "mainboard",
+            "gpu"
+          ],
+          "explanation": "Die CPU ist das Gehirn des Computers: Sie rechnet die Befehle. Der Arbeitsspeicher merkt sich, was gerade gebraucht wird. Die Grafikkarte erzeugt die Bilder. Die Festplatte speichert alles. Das Netzteil gibt Strom."
+        },
+        {
+          "id": "su_k4_s07_t05",
+          "type": "choice",
+          "prompt": "Was ist die CPU?",
+          "spoken": "Was ist die CPU?",
+          "answer": "Das Gehirn des Computers.",
+          "choices": [
+            "Der Bildschirm.",
+            "Das Gehirn des Computers.",
+            "Die Maus."
+          ]
+        },
+        {
+          "id": "su_k4_s07_t06",
+          "type": "choice",
+          "prompt": "Wo werden Programme und Bilder dauerhaft gespeichert?",
+          "spoken": "Wo werden Programme und Bilder dauerhaft gespeichert?",
+          "answer": "Auf der Festplatte.",
+          "choices": [
+            "Im Netzteil.",
+            "In der Tastatur.",
+            "Auf der Festplatte."
+          ]
+        },
+        {
+          "id": "su_k4_s07_t07",
+          "type": "choice",
+          "prompt": "Was macht die Grafikkarte?",
+          "spoken": "Was macht die Grafikkarte?",
+          "answer": "Sie erzeugt Bilder für den Bildschirm.",
+          "choices": [
+            "Sie speichert Texte.",
+            "Sie erzeugt Bilder für den Bildschirm.",
+            "Sie gibt Strom."
+          ]
+        },
+        {
+          "id": "su_k4_s07_t08",
+          "type": "choice",
+          "prompt": "Was gibt dem Computer Strom?",
+          "spoken": "Was gibt dem Computer Strom?",
+          "answer": "Das Netzteil.",
+          "choices": [
+            "Die Grafikkarte.",
+            "Das Netzteil.",
+            "Der Arbeitsspeicher."
+          ]
+        },
+        {
+          "id": "su_k4_s07_t09",
+          "type": "order",
+          "prompt": "Wie führt ein Computer ein Programm aus?",
+          "spoken": "Ein Befehl steht im Programm. Die CPU rechnet ihn aus. Dann erscheint das Ergebnis.",
+          "answer": "Befehl → Rechnen → Ergebnis",
+          "tiles": [
+            "Befehl",
+            "Rechnen",
+            "Ergebnis"
+          ],
+          "joiner": " → "
+        },
+        {
+          "id": "su_k4_s07_t10",
+          "type": "learn_quiz",
+          "prompt": "Warum braucht ein Computer ein Programm?",
+          "spoken": "Warum braucht ein Computer ein Programm?",
+          "answer": "Das Programm sagt ihm, was es tun soll.",
+          "choices": [
+            "Damit er schneller kalt wird.",
+            "Das Programm sagt ihm, was es tun soll.",
+            "Damit der Bildschirm größer wird."
+          ],
+          "info_title": "Forscherwissen",
+          "info": "Ein Programm ist eine Reihe von Befehlen. Die CPU führt die Befehle Schritt für Schritt aus."
+        }
+      ]
     }
   ]
 }

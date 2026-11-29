@@ -61,6 +61,9 @@ Regeln:
 - Erlaubte Fächer: `fill_deutsch`, `fill_english`, `fill_sachunterricht`,
   `fill_medienkompetenz`, `fill_math`, `fill_code`.
 - Englisch und Code beginnen in Klasse 1.
+- `place_parts` („An die richtige Stelle“) wird unterstützt: `pieces`, `slots`,
+  `prefilled`, `board_image`, `show_ghosts` und `explanation` wie in
+  `ARCHITECTURE.md` §7. Die referenzierten Bilder müssen im App-Paket liegen.
 - Maximal 2 MB, 100 Abschnitte, 50 Aufgaben pro Abschnitt, 5.000 Aufgaben.
 - Nur JSON, keine Skripte, keine Pfade außerhalb des Pakets.
 

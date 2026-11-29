@@ -4,6 +4,51 @@ Alle wichtigen Änderungen an Fill. Das Format orientiert sich an
 [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), die Versionen an
 [Semantic Versioning](https://semver.org/lang/de/).
 
+## [1.0.4] – 2026-11-29
+
+### Neuer Aufgabentyp „An die richtige Stelle“
+
+- `place_parts`: Kindgerechtes Bildpuzzle mit Drag-and-Drop und
+  Tap-to-place, großen Touch-Zielen, Schattenbildern in den Zielfeldern,
+  optionaler Vorbelegung, „Warum?“-Erklärung und eigener Lösungsansicht.
+- Neue Controls `PlacementBoard`, `PlacementSlot` und `PlacementPiece`;
+  barrierefreie Namen und Tooltips für alle Teile und Felder.
+- Fünf neue Sach-Abschnitte mit 20 Aufgaben: Schneemann (K0), Körperteile
+  (K1), Organe (K2), Auto-Teile (K3), Computer/Programmieren (K4).
+- Eigene Boards und Puzzle-Teile unter `assets/ui/place/`, deterministisch
+  erzeugt mit `tools/generate_place_assets.py`.
+- Aufgaben-Generator und Content-Pakete unterstützen `place_parts`;
+  Validator, `tools/check_placement.gd` und `tools/run_checks.sh` prüfen den
+  neuen Typ.
+- Gesamtstand: 2.069 JSON-Aufgaben in 180 Abschnitten (Sach 337/33).
+
+### Korrekturen nach Sichtprüfung
+
+- Schneemann-Nase zeigt jetzt nach außen (Karottenspitze rechts).
+- Das „Warum?“-/Wissen-Popup bricht lange Texte um und bleibt innerhalb
+  des Bildschirms; die Breite richtet sich nach dem Viewport.
+- `order`-Kacheln liegen wieder nebeneinander statt untereinander; die neuen
+  Reihenfolge-Aufgaben nutzen kurze, passende Kacheltexte.
+- Organ-Board: Kopf und Rumpf haben mehr Kontrast, damit das Gehirn sichtbar
+  im Kopf sitzt.
+- Tipp-Texte bleiben im Sprechblasen-Bereich (max. vier Zeilen, vollständiger
+  Text als Tooltip und weiterhin vorgelesen); der Platzierungs-Tipp ist kürzer.
+- Medien K0 „hören oder sehen?“: Das Handy zählt jetzt zu „sehen“; die
+  Lösungsansicht zeigt „hören: …“ und „sehen: …“ statt technischer IDs.
+- **Eigener Medien-Regler:** Tierstimmen und Audio-Aufgaben werden nicht mehr
+  vom Regler „Systemtöne“ mitgesteuert. Der Elternbereich hat unter **Ton**
+  jetzt den zusätzlichen Regler **Medien** (`settings.media_volume`) mit
+  Tierstimmen-Probe; Systemtöne, Medien und Sprache sind unabhängig.
+- Körperteile-Aufgabe: Arme und Beine heißen jetzt einfach „Arm“ und „Bein“.
+  Beide Arme bzw. Beine sind austauschbar; jedes Arm-Teil passt in jedes
+  Arm-Feld, jedes Bein-Teil in jedes Bein-Feld. Dafür unterstützt `place_parts`
+  jetzt optionale Teilewerte (`value`): gleiche Werte bilden eine austauschbare
+  Gruppe, die Antwort wird gruppenweise geprüft.
+
+### Release
+
+- versionCode 5, versionName 1.0.4 (Android APK/AAB, F-Droid, itch.io-Web-ZIP).
+
 ## [1.0.3] – 2026-11-29
 
 ### Fächer-Icons

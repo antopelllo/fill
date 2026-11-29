@@ -1064,6 +1064,547 @@
           ]
         }
       ]
+    },
+    {
+      "id": "su_k0_s05",
+      "title": "Schneemann bauen",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "su_k0_s05_t01",
+          "type": "place_parts",
+          "prompt": "Baue den Schneemann fertig.",
+          "spoken": "Ziehe die Teile an die richtige Stelle. Baue den Schneemann.",
+          "answer": "arme:arme|hut:hut|kopf:kopf|mitte:kugel_mitte|nase:nase|unten:kugel_unten",
+          "board_image": "res://assets/ui/place/snowman/board_snowman.png",
+          "board_aspect": 1.6,
+          "show_ghosts": true,
+          "pieces": [
+            {
+              "id": "kugel_unten",
+              "label": "Untere Kugel",
+              "image": "res://assets/ui/place/snowman/ball_bottom.png"
+            },
+            {
+              "id": "kugel_mitte",
+              "label": "Mittlere Kugel",
+              "image": "res://assets/ui/place/snowman/ball_middle.png"
+            },
+            {
+              "id": "kopf",
+              "label": "Kopf",
+              "image": "res://assets/ui/place/snowman/head.png"
+            },
+            {
+              "id": "nase",
+              "label": "Nase",
+              "image": "res://assets/ui/place/snowman/nose.png"
+            },
+            {
+              "id": "hut",
+              "label": "Hut",
+              "image": "res://assets/ui/place/snowman/hat.png"
+            },
+            {
+              "id": "arme",
+              "label": "Arme",
+              "image": "res://assets/ui/place/snowman/arms.png"
+            }
+          ],
+          "slots": [
+            {
+              "id": "arme",
+              "label": "Arme",
+              "rect": [
+                0.28,
+                0.36,
+                0.44,
+                0.18
+              ],
+              "piece": "arme"
+            },
+            {
+              "id": "unten",
+              "label": "Untere Kugel",
+              "rect": [
+                0.36,
+                0.58,
+                0.25,
+                0.375
+              ],
+              "piece": "kugel_unten"
+            },
+            {
+              "id": "mitte",
+              "label": "Mittlere Kugel",
+              "rect": [
+                0.405,
+                0.4,
+                0.18125,
+                0.2875
+              ],
+              "piece": "kugel_mitte"
+            },
+            {
+              "id": "kopf",
+              "label": "Kopf",
+              "rect": [
+                0.44,
+                0.22,
+                0.13125,
+                0.21
+              ],
+              "piece": "kopf"
+            },
+            {
+              "id": "nase",
+              "label": "Nase",
+              "rect": [
+                0.49,
+                0.3,
+                0.06875,
+                0.045
+              ],
+              "piece": "nase"
+            },
+            {
+              "id": "hut",
+              "label": "Hut",
+              "rect": [
+                0.43,
+                0.14,
+                0.15,
+                0.13
+              ],
+              "piece": "hut"
+            }
+          ],
+          "prefilled": [],
+          "explanation": "Der Schneemann wird von unten nach oben gebaut: Die große Kugel liegt unten, die mittlere Kugel kommt darauf, und der Kopf sitzt oben. Die Arme stecken seitlich in der mittleren Kugel. Die Nase und der Hut kommen an den Kopf."
+        },
+        {
+          "id": "su_k0_s05_t02",
+          "type": "place_parts",
+          "prompt": "Zwei Kugeln stehen schon. Setze den Rest ein.",
+          "spoken": "Die untere und die mittlere Kugel sind schon da. Setze Kopf, Nase, Arme und Hut ein.",
+          "answer": "arme:arme|hut:hut|kopf:kopf|mitte:kugel_mitte|nase:nase|unten:kugel_unten",
+          "board_image": "res://assets/ui/place/snowman/board_snowman.png",
+          "board_aspect": 1.6,
+          "show_ghosts": true,
+          "pieces": [
+            {
+              "id": "kugel_unten",
+              "label": "Untere Kugel",
+              "image": "res://assets/ui/place/snowman/ball_bottom.png"
+            },
+            {
+              "id": "kugel_mitte",
+              "label": "Mittlere Kugel",
+              "image": "res://assets/ui/place/snowman/ball_middle.png"
+            },
+            {
+              "id": "kopf",
+              "label": "Kopf",
+              "image": "res://assets/ui/place/snowman/head.png"
+            },
+            {
+              "id": "nase",
+              "label": "Nase",
+              "image": "res://assets/ui/place/snowman/nose.png"
+            },
+            {
+              "id": "hut",
+              "label": "Hut",
+              "image": "res://assets/ui/place/snowman/hat.png"
+            },
+            {
+              "id": "arme",
+              "label": "Arme",
+              "image": "res://assets/ui/place/snowman/arms.png"
+            }
+          ],
+          "slots": [
+            {
+              "id": "arme",
+              "label": "Arme",
+              "rect": [
+                0.28,
+                0.36,
+                0.44,
+                0.18
+              ],
+              "piece": "arme"
+            },
+            {
+              "id": "unten",
+              "label": "Untere Kugel",
+              "rect": [
+                0.36,
+                0.58,
+                0.25,
+                0.375
+              ],
+              "piece": "kugel_unten"
+            },
+            {
+              "id": "mitte",
+              "label": "Mittlere Kugel",
+              "rect": [
+                0.405,
+                0.4,
+                0.18125,
+                0.2875
+              ],
+              "piece": "kugel_mitte"
+            },
+            {
+              "id": "kopf",
+              "label": "Kopf",
+              "rect": [
+                0.44,
+                0.22,
+                0.13125,
+                0.21
+              ],
+              "piece": "kopf"
+            },
+            {
+              "id": "nase",
+              "label": "Nase",
+              "rect": [
+                0.49,
+                0.3,
+                0.06875,
+                0.045
+              ],
+              "piece": "nase"
+            },
+            {
+              "id": "hut",
+              "label": "Hut",
+              "rect": [
+                0.43,
+                0.14,
+                0.15,
+                0.13
+              ],
+              "piece": "hut"
+            }
+          ],
+          "prefilled": [
+            "unten",
+            "mitte"
+          ],
+          "explanation": "Der Schneemann wird von unten nach oben gebaut: Die große Kugel liegt unten, die mittlere Kugel kommt darauf, und der Kopf sitzt oben. Die Arme stecken seitlich in der mittleren Kugel. Die Nase und der Hut kommen an den Kopf."
+        },
+        {
+          "id": "su_k0_s05_t03",
+          "type": "place_parts",
+          "prompt": "Kopf und Hut sind schon da. Baue den Bauch.",
+          "spoken": "Kopf, Nase und Hut sind schon da. Setze die beiden Kugeln und die Arme ein.",
+          "answer": "arme:arme|hut:hut|kopf:kopf|mitte:kugel_mitte|nase:nase|unten:kugel_unten",
+          "board_image": "res://assets/ui/place/snowman/board_snowman.png",
+          "board_aspect": 1.6,
+          "show_ghosts": true,
+          "pieces": [
+            {
+              "id": "kugel_unten",
+              "label": "Untere Kugel",
+              "image": "res://assets/ui/place/snowman/ball_bottom.png"
+            },
+            {
+              "id": "kugel_mitte",
+              "label": "Mittlere Kugel",
+              "image": "res://assets/ui/place/snowman/ball_middle.png"
+            },
+            {
+              "id": "kopf",
+              "label": "Kopf",
+              "image": "res://assets/ui/place/snowman/head.png"
+            },
+            {
+              "id": "nase",
+              "label": "Nase",
+              "image": "res://assets/ui/place/snowman/nose.png"
+            },
+            {
+              "id": "hut",
+              "label": "Hut",
+              "image": "res://assets/ui/place/snowman/hat.png"
+            },
+            {
+              "id": "arme",
+              "label": "Arme",
+              "image": "res://assets/ui/place/snowman/arms.png"
+            }
+          ],
+          "slots": [
+            {
+              "id": "arme",
+              "label": "Arme",
+              "rect": [
+                0.28,
+                0.36,
+                0.44,
+                0.18
+              ],
+              "piece": "arme"
+            },
+            {
+              "id": "unten",
+              "label": "Untere Kugel",
+              "rect": [
+                0.36,
+                0.58,
+                0.25,
+                0.375
+              ],
+              "piece": "kugel_unten"
+            },
+            {
+              "id": "mitte",
+              "label": "Mittlere Kugel",
+              "rect": [
+                0.405,
+                0.4,
+                0.18125,
+                0.2875
+              ],
+              "piece": "kugel_mitte"
+            },
+            {
+              "id": "kopf",
+              "label": "Kopf",
+              "rect": [
+                0.44,
+                0.22,
+                0.13125,
+                0.21
+              ],
+              "piece": "kopf"
+            },
+            {
+              "id": "nase",
+              "label": "Nase",
+              "rect": [
+                0.49,
+                0.3,
+                0.06875,
+                0.045
+              ],
+              "piece": "nase"
+            },
+            {
+              "id": "hut",
+              "label": "Hut",
+              "rect": [
+                0.43,
+                0.14,
+                0.15,
+                0.13
+              ],
+              "piece": "hut"
+            }
+          ],
+          "prefilled": [
+            "kopf",
+            "nase",
+            "hut"
+          ],
+          "explanation": "Der Schneemann wird von unten nach oben gebaut: Die große Kugel liegt unten, die mittlere Kugel kommt darauf, und der Kopf sitzt oben. Die Arme stecken seitlich in der mittleren Kugel. Die Nase und der Hut kommen an den Kopf."
+        },
+        {
+          "id": "su_k0_s05_t04",
+          "type": "place_parts",
+          "prompt": "Arme und Kugeln sind schon da. Setze Kopf, Nase und Hut ein.",
+          "spoken": "Arme und Kugeln sind schon da. Setze Kopf, Nase und Hut ein.",
+          "answer": "arme:arme|hut:hut|kopf:kopf|mitte:kugel_mitte|nase:nase|unten:kugel_unten",
+          "board_image": "res://assets/ui/place/snowman/board_snowman.png",
+          "board_aspect": 1.6,
+          "show_ghosts": true,
+          "pieces": [
+            {
+              "id": "kugel_unten",
+              "label": "Untere Kugel",
+              "image": "res://assets/ui/place/snowman/ball_bottom.png"
+            },
+            {
+              "id": "kugel_mitte",
+              "label": "Mittlere Kugel",
+              "image": "res://assets/ui/place/snowman/ball_middle.png"
+            },
+            {
+              "id": "kopf",
+              "label": "Kopf",
+              "image": "res://assets/ui/place/snowman/head.png"
+            },
+            {
+              "id": "nase",
+              "label": "Nase",
+              "image": "res://assets/ui/place/snowman/nose.png"
+            },
+            {
+              "id": "hut",
+              "label": "Hut",
+              "image": "res://assets/ui/place/snowman/hat.png"
+            },
+            {
+              "id": "arme",
+              "label": "Arme",
+              "image": "res://assets/ui/place/snowman/arms.png"
+            }
+          ],
+          "slots": [
+            {
+              "id": "arme",
+              "label": "Arme",
+              "rect": [
+                0.28,
+                0.36,
+                0.44,
+                0.18
+              ],
+              "piece": "arme"
+            },
+            {
+              "id": "unten",
+              "label": "Untere Kugel",
+              "rect": [
+                0.36,
+                0.58,
+                0.25,
+                0.375
+              ],
+              "piece": "kugel_unten"
+            },
+            {
+              "id": "mitte",
+              "label": "Mittlere Kugel",
+              "rect": [
+                0.405,
+                0.4,
+                0.18125,
+                0.2875
+              ],
+              "piece": "kugel_mitte"
+            },
+            {
+              "id": "kopf",
+              "label": "Kopf",
+              "rect": [
+                0.44,
+                0.22,
+                0.13125,
+                0.21
+              ],
+              "piece": "kopf"
+            },
+            {
+              "id": "nase",
+              "label": "Nase",
+              "rect": [
+                0.49,
+                0.3,
+                0.06875,
+                0.045
+              ],
+              "piece": "nase"
+            },
+            {
+              "id": "hut",
+              "label": "Hut",
+              "rect": [
+                0.43,
+                0.14,
+                0.15,
+                0.13
+              ],
+              "piece": "hut"
+            }
+          ],
+          "prefilled": [
+            "arme",
+            "unten",
+            "mitte"
+          ],
+          "explanation": "Der Schneemann wird von unten nach oben gebaut: Die große Kugel liegt unten, die mittlere Kugel kommt darauf, und der Kopf sitzt oben. Die Arme stecken seitlich in der mittleren Kugel. Die Nase und der Hut kommen an den Kopf."
+        },
+        {
+          "id": "su_k0_s05_t05",
+          "type": "choice",
+          "prompt": "Was ziehst du im Winter an?",
+          "spoken": "Was ziehst du im Winter an?",
+          "answer": "Mütze",
+          "choices": [
+            "Badehose",
+            "Mütze",
+            "Sonnenhut"
+          ]
+        },
+        {
+          "id": "su_k0_s05_t06",
+          "type": "choice",
+          "prompt": "Woraus ist ein Schneemann?",
+          "spoken": "Woraus ist ein Schneemann?",
+          "answer": "Schnee",
+          "choices": [
+            "Sand",
+            "Blätter",
+            "Schnee"
+          ]
+        },
+        {
+          "id": "su_k0_s05_t07",
+          "type": "order",
+          "prompt": "Wie baust du einen Schneemann?",
+          "spoken": "Rolle zuerst den Schnee. Staple dann die Kugeln. Setze zum Schluss das Gesicht ein.",
+          "answer": "Rollen → Stapeln → Gesicht",
+          "tiles": [
+            "Rollen",
+            "Stapeln",
+            "Gesicht"
+          ],
+          "joiner": " → "
+        },
+        {
+          "id": "su_k0_s05_t08",
+          "type": "choice",
+          "prompt": "Was setzt du auf den Kopf?",
+          "spoken": "Was setzt du auf den Kopf?",
+          "answer": "Mütze",
+          "choices": [
+            "Hose",
+            "Mütze",
+            "Schuh"
+          ]
+        },
+        {
+          "id": "su_k0_s05_t09",
+          "type": "choice",
+          "prompt": "Was passiert mit Schnee in der warmen Sonne?",
+          "spoken": "Was passiert mit Schnee in der warmen Sonne?",
+          "answer": "Er schmilzt.",
+          "choices": [
+            "Er wird Stein.",
+            "Er fliegt weg.",
+            "Er schmilzt."
+          ]
+        },
+        {
+          "id": "su_k0_s05_t10",
+          "type": "learn_quiz",
+          "prompt": "Was stimmt über Schnee?",
+          "spoken": "Was stimmt über Schnee?",
+          "answer": "Schnee besteht aus kleinen Eiskristallen.",
+          "choices": [
+            "Schnee ist immer warm.",
+            "Schnee ist flüssiges Wasser.",
+            "Schnee besteht aus kleinen Eiskristallen."
+          ],
+          "info_title": "Forscherwissen",
+          "info": "Schnee besteht aus vielen kleinen Eiskristallen. In der Sonne schmilzt er zu Wasser."
+        }
+      ]
     }
   ]
 }

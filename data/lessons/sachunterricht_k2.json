@@ -1364,6 +1364,480 @@
           ]
         }
       ]
+    },
+    {
+      "id": "su_k2_s07",
+      "title": "Organe an die richtige Stelle",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "su_k2_s07_t01",
+          "type": "place_parts",
+          "prompt": "Wo sitzen die Organe? Setze sie ein.",
+          "spoken": "Ziehe die Organe an die richtige Stelle im Körper.",
+          "answer": "darm:darm|gehirn:gehirn|herz:herz|lunge:lunge|magen:magen",
+          "board_image": "res://assets/ui/place/organs/board_organs.png",
+          "board_aspect": 1.6,
+          "show_ghosts": true,
+          "pieces": [
+            {
+              "id": "gehirn",
+              "label": "Gehirn",
+              "image": "res://assets/ui/place/organs/brain.png"
+            },
+            {
+              "id": "lunge",
+              "label": "Lunge",
+              "image": "res://assets/ui/place/organs/lungs.png"
+            },
+            {
+              "id": "herz",
+              "label": "Herz",
+              "image": "res://assets/ui/place/organs/heart.png"
+            },
+            {
+              "id": "magen",
+              "label": "Magen",
+              "image": "res://assets/ui/place/organs/stomach.png"
+            },
+            {
+              "id": "darm",
+              "label": "Darm",
+              "image": "res://assets/ui/place/organs/intestines.png"
+            }
+          ],
+          "slots": [
+            {
+              "id": "lunge",
+              "label": "Lunge",
+              "rect": [
+                0.43125,
+                0.32,
+                0.1375,
+                0.2
+              ],
+              "piece": "lunge"
+            },
+            {
+              "id": "darm",
+              "label": "Darm",
+              "rect": [
+                0.44375,
+                0.67,
+                0.1125,
+                0.155
+              ],
+              "piece": "darm"
+            },
+            {
+              "id": "magen",
+              "label": "Magen",
+              "rect": [
+                0.446875,
+                0.5875,
+                0.059375,
+                0.085
+              ],
+              "piece": "magen"
+            },
+            {
+              "id": "herz",
+              "label": "Herz",
+              "rect": [
+                0.46875,
+                0.475,
+                0.06875,
+                0.11
+              ],
+              "piece": "herz"
+            },
+            {
+              "id": "gehirn",
+              "label": "Gehirn",
+              "rect": [
+                0.459375,
+                0.095,
+                0.08125,
+                0.11
+              ],
+              "piece": "gehirn"
+            }
+          ],
+          "prefilled": [],
+          "explanation": "Das Gehirn sitzt im Kopf und steuert den Körper. Die Lunge liegt in der Brust und holt Luft. Das Herz pumpt Blut durch den Körper. Magen und Darm verdauen das Essen."
+        },
+        {
+          "id": "su_k2_s07_t02",
+          "type": "place_parts",
+          "prompt": "Lunge und Darm sind schon da. Setze den Rest ein.",
+          "spoken": "Lunge und Darm sind schon da. Setze Gehirn, Herz und Magen ein.",
+          "answer": "darm:darm|gehirn:gehirn|herz:herz|lunge:lunge|magen:magen",
+          "board_image": "res://assets/ui/place/organs/board_organs.png",
+          "board_aspect": 1.6,
+          "show_ghosts": true,
+          "pieces": [
+            {
+              "id": "gehirn",
+              "label": "Gehirn",
+              "image": "res://assets/ui/place/organs/brain.png"
+            },
+            {
+              "id": "lunge",
+              "label": "Lunge",
+              "image": "res://assets/ui/place/organs/lungs.png"
+            },
+            {
+              "id": "herz",
+              "label": "Herz",
+              "image": "res://assets/ui/place/organs/heart.png"
+            },
+            {
+              "id": "magen",
+              "label": "Magen",
+              "image": "res://assets/ui/place/organs/stomach.png"
+            },
+            {
+              "id": "darm",
+              "label": "Darm",
+              "image": "res://assets/ui/place/organs/intestines.png"
+            }
+          ],
+          "slots": [
+            {
+              "id": "lunge",
+              "label": "Lunge",
+              "rect": [
+                0.43125,
+                0.32,
+                0.1375,
+                0.2
+              ],
+              "piece": "lunge"
+            },
+            {
+              "id": "darm",
+              "label": "Darm",
+              "rect": [
+                0.44375,
+                0.67,
+                0.1125,
+                0.155
+              ],
+              "piece": "darm"
+            },
+            {
+              "id": "magen",
+              "label": "Magen",
+              "rect": [
+                0.446875,
+                0.5875,
+                0.059375,
+                0.085
+              ],
+              "piece": "magen"
+            },
+            {
+              "id": "herz",
+              "label": "Herz",
+              "rect": [
+                0.46875,
+                0.475,
+                0.06875,
+                0.11
+              ],
+              "piece": "herz"
+            },
+            {
+              "id": "gehirn",
+              "label": "Gehirn",
+              "rect": [
+                0.459375,
+                0.095,
+                0.08125,
+                0.11
+              ],
+              "piece": "gehirn"
+            }
+          ],
+          "prefilled": [
+            "lunge",
+            "darm"
+          ],
+          "explanation": "Das Gehirn sitzt im Kopf und steuert den Körper. Die Lunge liegt in der Brust und holt Luft. Das Herz pumpt Blut durch den Körper. Magen und Darm verdauen das Essen."
+        },
+        {
+          "id": "su_k2_s07_t03",
+          "type": "place_parts",
+          "prompt": "Gehirn und Herz sind schon da. Setze den Rest ein.",
+          "spoken": "Gehirn und Herz sind schon da. Setze Lunge, Magen und Darm ein.",
+          "answer": "darm:darm|gehirn:gehirn|herz:herz|lunge:lunge|magen:magen",
+          "board_image": "res://assets/ui/place/organs/board_organs.png",
+          "board_aspect": 1.6,
+          "show_ghosts": true,
+          "pieces": [
+            {
+              "id": "gehirn",
+              "label": "Gehirn",
+              "image": "res://assets/ui/place/organs/brain.png"
+            },
+            {
+              "id": "lunge",
+              "label": "Lunge",
+              "image": "res://assets/ui/place/organs/lungs.png"
+            },
+            {
+              "id": "herz",
+              "label": "Herz",
+              "image": "res://assets/ui/place/organs/heart.png"
+            },
+            {
+              "id": "magen",
+              "label": "Magen",
+              "image": "res://assets/ui/place/organs/stomach.png"
+            },
+            {
+              "id": "darm",
+              "label": "Darm",
+              "image": "res://assets/ui/place/organs/intestines.png"
+            }
+          ],
+          "slots": [
+            {
+              "id": "lunge",
+              "label": "Lunge",
+              "rect": [
+                0.43125,
+                0.32,
+                0.1375,
+                0.2
+              ],
+              "piece": "lunge"
+            },
+            {
+              "id": "darm",
+              "label": "Darm",
+              "rect": [
+                0.44375,
+                0.67,
+                0.1125,
+                0.155
+              ],
+              "piece": "darm"
+            },
+            {
+              "id": "magen",
+              "label": "Magen",
+              "rect": [
+                0.446875,
+                0.5875,
+                0.059375,
+                0.085
+              ],
+              "piece": "magen"
+            },
+            {
+              "id": "herz",
+              "label": "Herz",
+              "rect": [
+                0.46875,
+                0.475,
+                0.06875,
+                0.11
+              ],
+              "piece": "herz"
+            },
+            {
+              "id": "gehirn",
+              "label": "Gehirn",
+              "rect": [
+                0.459375,
+                0.095,
+                0.08125,
+                0.11
+              ],
+              "piece": "gehirn"
+            }
+          ],
+          "prefilled": [
+            "gehirn",
+            "herz"
+          ],
+          "explanation": "Das Gehirn sitzt im Kopf und steuert den Körper. Die Lunge liegt in der Brust und holt Luft. Das Herz pumpt Blut durch den Körper. Magen und Darm verdauen das Essen."
+        },
+        {
+          "id": "su_k2_s07_t04",
+          "type": "place_parts",
+          "prompt": "Herz und Magen sind schon da. Setze den Rest ein.",
+          "spoken": "Herz und Magen sind schon da. Setze Gehirn, Lunge und Darm ein.",
+          "answer": "darm:darm|gehirn:gehirn|herz:herz|lunge:lunge|magen:magen",
+          "board_image": "res://assets/ui/place/organs/board_organs.png",
+          "board_aspect": 1.6,
+          "show_ghosts": true,
+          "pieces": [
+            {
+              "id": "gehirn",
+              "label": "Gehirn",
+              "image": "res://assets/ui/place/organs/brain.png"
+            },
+            {
+              "id": "lunge",
+              "label": "Lunge",
+              "image": "res://assets/ui/place/organs/lungs.png"
+            },
+            {
+              "id": "herz",
+              "label": "Herz",
+              "image": "res://assets/ui/place/organs/heart.png"
+            },
+            {
+              "id": "magen",
+              "label": "Magen",
+              "image": "res://assets/ui/place/organs/stomach.png"
+            },
+            {
+              "id": "darm",
+              "label": "Darm",
+              "image": "res://assets/ui/place/organs/intestines.png"
+            }
+          ],
+          "slots": [
+            {
+              "id": "lunge",
+              "label": "Lunge",
+              "rect": [
+                0.43125,
+                0.32,
+                0.1375,
+                0.2
+              ],
+              "piece": "lunge"
+            },
+            {
+              "id": "darm",
+              "label": "Darm",
+              "rect": [
+                0.44375,
+                0.67,
+                0.1125,
+                0.155
+              ],
+              "piece": "darm"
+            },
+            {
+              "id": "magen",
+              "label": "Magen",
+              "rect": [
+                0.446875,
+                0.5875,
+                0.059375,
+                0.085
+              ],
+              "piece": "magen"
+            },
+            {
+              "id": "herz",
+              "label": "Herz",
+              "rect": [
+                0.46875,
+                0.475,
+                0.06875,
+                0.11
+              ],
+              "piece": "herz"
+            },
+            {
+              "id": "gehirn",
+              "label": "Gehirn",
+              "rect": [
+                0.459375,
+                0.095,
+                0.08125,
+                0.11
+              ],
+              "piece": "gehirn"
+            }
+          ],
+          "prefilled": [
+            "herz",
+            "magen"
+          ],
+          "explanation": "Das Gehirn sitzt im Kopf und steuert den Körper. Die Lunge liegt in der Brust und holt Luft. Das Herz pumpt Blut durch den Körper. Magen und Darm verdauen das Essen."
+        },
+        {
+          "id": "su_k2_s07_t05",
+          "type": "choice",
+          "prompt": "Welches Organ pumpt das Blut?",
+          "spoken": "Welches Organ pumpt das Blut?",
+          "answer": "Herz",
+          "choices": [
+            "Magen",
+            "Herz",
+            "Lunge"
+          ]
+        },
+        {
+          "id": "su_k2_s07_t06",
+          "type": "choice",
+          "prompt": "Womit atmest du?",
+          "spoken": "Womit atmest du?",
+          "answer": "Lunge",
+          "choices": [
+            "Darm",
+            "Gehirn",
+            "Lunge"
+          ]
+        },
+        {
+          "id": "su_k2_s07_t07",
+          "type": "choice",
+          "prompt": "Was steuert deinen Körper?",
+          "spoken": "Was steuert deinen Körper?",
+          "answer": "Gehirn",
+          "choices": [
+            "Magen",
+            "Gehirn",
+            "Herz"
+          ]
+        },
+        {
+          "id": "su_k2_s07_t08",
+          "type": "choice",
+          "prompt": "Wo landet das Essen zuerst?",
+          "spoken": "Wo landet das Essen zuerst?",
+          "answer": "Magen",
+          "choices": [
+            "Lunge",
+            "Gehirn",
+            "Magen"
+          ]
+        },
+        {
+          "id": "su_k2_s07_t09",
+          "type": "choice",
+          "prompt": "Was nimmt die Nährstoffe aus dem Essen auf?",
+          "spoken": "Was nimmt die Nährstoffe aus dem Essen auf?",
+          "answer": "Darm",
+          "choices": [
+            "Herz",
+            "Darm",
+            "Lunge"
+          ]
+        },
+        {
+          "id": "su_k2_s07_t10",
+          "type": "learn_quiz",
+          "prompt": "Warum ist das Herz wichtig?",
+          "spoken": "Warum ist das Herz wichtig?",
+          "answer": "Es pumpt Blut durch den Körper.",
+          "choices": [
+            "Es holt Luft.",
+            "Es verdaut Essen.",
+            "Es pumpt Blut durch den Körper."
+          ],
+          "info_title": "Forscherwissen",
+          "info": "Das Herz pumpt Blut durch den ganzen Körper. Das Blut bringt Sauerstoff und Nährstoffe zu den Organen."
+        }
+      ]
     }
   ]
 }

@@ -1,4 +1,4 @@
-# HANDOFF – Fill (Stand 23.11.2026)
+# HANDOFF – Fill (Stand 29.11.2026)
 
 Diese Datei ist der Einstieg für eine neue Sitzung. Für Details nur zusätzlich
 `ARCHITECTURE.md` lesen; nicht den gesamten Quellbaum scannen.
@@ -15,9 +15,11 @@ Die komplette MVP-App ist umgesetzt:
 - Englisch-Inhalte: **483 Aufgaben in 40 Abschnitten** (Audio/Bild in K1–K2,
   Lesen/Schreiben ab K3, neuer Phonics/TPR/Story-Prototyp, Wochentage in K1);
   Code: **288 Aufgaben in 24 Abschnitten**
-- Sachunterricht: **287 Aufgaben in 28 Abschnitten** (`sachunterricht_k0–k4`)
+- Sachunterricht: **337 Aufgaben in 33 Abschnitten** (`sachunterricht_k0–k4`),
+  inkl. fünf `place_parts`-Abschnitte (Schneemann, Körperteile, Organe,
+  Auto-Teile, Computer/Programmieren)
 - Medienkompetenz: **260 Aufgaben in 26 Abschnitten** (`medien_k0–k4`)
-- Gesamt: **2.019 JSON-Aufgaben in 175 Abschnitten**
+- Gesamt: **2.069 JSON-Aufgaben in 180 Abschnitten**
 - Bildbibliothek: **143 Bilder** (127 Basis + 15 neue Medien-/Forschungs-Icons + 1 Pinguin; 21 Tiere in
   `assets/ui/animals/`, weitere in `assets/ui/pictures/<kategorie>/`) für
   Bild-Auswahl und Bild-Drag; Diktate besitzen `context`, den der Vorlese-Button
@@ -39,7 +41,7 @@ Die komplette MVP-App ist umgesetzt:
 
 ## Builds
 
-- Web: `build/web/` – permissiver 1.0.3-Build **43 MB** (nur Browser-TTS).
+- Web: `build/web/` – permissiver 1.0.4-Build **43 MB** (nur Browser-TTS).
   Optional mit Piper-Paket **~306 MB** (WASM, ONNX Runtime, Thorsten + Cori);
   GPLv3-Quellenangebot `SOURCE-OFFER.md`, Lizenzen in `LICENSES/`.
   Im Desktop-Chromium getestet: Start, Profil, Elternbereich, Credits-Screen,
@@ -53,14 +55,37 @@ Die komplette MVP-App ist umgesetzt:
 - AAB/APK: Gradle-Buildvorlage installiert (`android/build/`, per `.gitignore`
   ausgeschlossen); Release-Keystore liegt unter
   `~/.config/fill/fill-release.keystore` (Alias `fill`, Passwort separat).
-  1.0.3 signiert gebaut und geprüft (`apksigner`/`jarsigner`), siehe
-  `dist/fill-1.0.3/` und `RELEASE.md`.
+  1.0.4 signiert gebaut und geprüft (`apksigner`/`jarsigner`), siehe
+  `dist/fill-1.0.4/` und `RELEASE.md`.
 - Export-Templates installiert unter `~/.local/share/godot/export_templates/4.7.2.stable`
 - Java-SDK in Godot: `/home/anto/android-studio/jbr`
 - Debug-Keystore: `~/.local/share/godot/keystores/debug.keystore`
 
 ## Letzte Änderungen
 
+- **Neu: Aufgabentyp `place_parts` („An die richtige Stelle“, 29.11.2026).**
+  Kindgerechtes Bildpuzzle: Teile per Drag-and-Drop oder Antippen in
+  markierte Felder setzen, mit Schattenbildern, großen Touch-Zielen,
+  Vorbelegung (`prefilled`), „Warum?“-Erklärung und eigener Lösungsansicht.
+  Neue Controls `PlacementBoard`, `PlacementSlot`, `PlacementPiece`; Einbau in
+  `LessonShell`, Validator, ContentPacks und Aufgaben-Generator (JSON-Felder).
+  Fünf neue Sach-Abschnitte: Schneemann (K0), Körperteile (K1), Organe (K2),
+  Auto-Teile (K3), Computer/Programmieren (K4); 20 Aufgaben insgesamt.
+  Eigene Boards/Teile unter `assets/ui/place/` (reproduzierbar über
+  `tools/generate_place_assets.py`), Inhalte über
+  `tools/author_place_sections.py`, Test `tools/check_placement.gd`.
+  Austauschbare Teile: `place_parts` unterstützt `value`-Gruppen (z. B. beide
+  Arme = „Arm“, beide Beine = „Bein“); gleiche Werte dürfen beliebig in den
+  passenden Feldern getauscht werden.
+- **Eigener Medien-Regler (29.11.2026):** Tierstimmen und `audio_path`-Aufgaben
+  nutzen jetzt `settings.media_volume` statt `settings.sfx_volume`. Im
+  Elternbereich unter **Ton** gibt es dafür den Regler **Medien** mit
+  Tierstimmen-Probe; Systemtöne und Sprache bleiben unabhängig.
+  `SFXManager.set_media_volume`/`get_media_volume`, Save-Default 1.0,
+  Test `tools/check_audio.gd`.
+- Release 1.0.4 (29.11.2026): versionCode 5; neuer Aufgabentyp `place_parts`
+  und eigener Medien-Regler. Web- und Android-Artefakte unter
+  `dist/fill-1.0.4/`; GitHub-Tag `v1.0.4`, itch.io aktualisiert.
 - Release 1.0.3 (29.11.2026): versionCode 4; signierte APK/AAB (je 29 MB),
   F-Droid-APK (29 MB) und itch-Web-ZIP (13 MB) unter `dist/fill-1.0.3/`,
   Prüfsummen und Signaturen kontrolliert.
@@ -466,7 +491,7 @@ ANDROID_HOME=/home/anto/Android/Sdk JAVA_HOME=/home/anto/android-studio/jbr \
 1. **Web-Export-Hänger:** Am 24.11.2026 nicht reproduzierbar (2–3 s, Exit 0,
    auch bei laufendem Editor). `tools/build_web.sh` behandelt einen Timeout
    jetzt nur dann als Erfolg, wenn alle Export-Artefakte frisch sind.
-2. **Play-Upload:** Keystore, APK/AAB und Vorlage sind fertig (1.0.3 gebaut).
+2. **Play-Upload:** Keystore, APK/AAB und Vorlage sind fertig (1.0.4 gebaut).
    Offen sind der Android-Gerätetest (`RELEASE.md` §4) und der Upload in die
    Play Console. Details in `RELEASE.md`.
 3. **Web-Größe:** Mit Piper 305 MB, ohne Piper (`FILL_NO_PIPER=1`) 43 MB. Für
@@ -485,8 +510,8 @@ ANDROID_HOME=/home/anto/Android/Sdk JAVA_HOME=/home/anto/android-studio/jbr \
    `check_lesson_ui.gd`, `check_credits.gd` und `check_math.gd`
    (31.500 Aufgaben). CI:
    `.github/workflows/ci.yml`. Visuelle Abnahme bleibt ad hoc.
-8. **Remote/Release-Tags:** `origin` zeigt auf GitHub; `v1.0.0`–`v1.0.2` sind
-   veröffentlicht. `v1.0.3` wird mit diesem Stand gepusht; die
+8. **Remote/Release-Tags:** `origin` zeigt auf GitHub; `v1.0.0`–`v1.0.3` sind
+   veröffentlicht. `v1.0.4` wird mit diesem Stand gepusht; die
    Content-Workflows laufen bei `content-*`-Tags.
 9. **Asset-Quellen:** 23 PNGs (u. a. App-/Ziel-/Glühbirnen-Icon,
    Minigame-Karten, Medien/Forschen) haben noch keine `.aseprite`-Quelle;

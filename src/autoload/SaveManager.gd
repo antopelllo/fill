@@ -571,6 +571,14 @@ func set_tts_volume(volume: float) -> void:
 	set_section_value("settings", "tts_volume", clampf(volume, 0.0, 1.0))
 
 
+func get_media_volume() -> float:
+	return clampf(float(get_section_value("settings", "media_volume", 1.0)), 0.0, 1.0)
+
+
+func set_media_volume(volume: float) -> void:
+	set_section_value("settings", "media_volume", clampf(volume, 0.0, 1.0))
+
+
 func get_music_volume() -> float:
 	return clampf(float(get_section_value("settings", "music_volume", 1.0)), 0.0, 1.0)
 
@@ -670,6 +678,7 @@ func _build_defaults() -> Dictionary:
 			"neural_voice_initialized": false,
 			"sfx_volume": 1.0,
 			"tts_volume": 1.0,
+			"media_volume": 1.0,
 			"music_volume": 1.0
 		}
 	}

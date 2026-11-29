@@ -8,6 +8,7 @@ var _players: Array[AudioStreamPlayer] = []
 var _next_player := 0
 var _cache: Dictionary = {}
 var _volume := 1.0
+var _media_volume := 1.0
 
 
 func _ready() -> void:
@@ -35,29 +36,40 @@ func play_animal(animal_id: String, extra_volume_db: float = 0.0) -> void:
 	var stream := _get_animal_stream(animal_id)
 	if stream == null:
 		return
-	_play_stream(stream, extra_volume_db)
+	# Tierstimmen und Audio-Aufgaben haben einen eigenen Medien-Regler.
+	_play_stream(stream, extra_volume_db, _media_volume)
 
 
 func has_animal(animal_id: String) -> bool:
 	return ResourceLoader.exists(ANIMAL_DIR + animal_id + ".ogg")
 
 
-func _play_stream(stream: AudioStream, extra_volume_db: float) -> void:
+func _play_stream(stream: AudioStream, extra_volume_db: float, volume_override: float = -1.0) -> void:
 	if _players.is_empty():
 		return
 	var player := _players[_next_player]
 	_next_player = (_next_player + 1) % _players.size()
+	var volume := volume_override if volume_override >= 0.0 else _volume
 	player.stream = stream
-	if _volume <= 0.001:
+	if volume <= 0.001:
 		player.volume_db = -80.0
 	else:
-		player.volume_db = linear_to_db(_volume) + extra_volume_db
+		player.volume_db = linear_to_db(volume) + extra_volume_db
 	player.play()
 
 
 func set_volume(value: float) -> void:
 	_volume = clampf(value, 0.0, 1.0)
 	SaveManager.set_sfx_volume(_volume)
+
+
+func set_media_volume(value: float) -> void:
+	_media_volume = clampf(value, 0.0, 1.0)
+	SaveManager.set_media_volume(_media_volume)
+
+
+func get_media_volume() -> float:
+	return _media_volume
 
 
 func play_click() -> void:
@@ -105,6 +117,7 @@ func _get_animal_stream(animal_id: String) -> AudioStream:
 
 func _refresh_volume() -> void:
 	_volume = SaveManager.get_sfx_volume()
+	_media_volume = SaveManager.get_media_volume()
 
 
 func _build_builtin_sounds() -> void:

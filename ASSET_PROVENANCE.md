@@ -13,6 +13,7 @@ stammen. Es ergänzt `LICENSE` und `LICENSE_AUDIT.md`.
 | Maskottchen „Fill“ | `assets/mascot/` | eigene Pixelart | `.aseprite`-Quelldateien |
 | UI-Symbole | `assets/ui/*.png` | eigene Pixelart | `.aseprite`-Quelldateien |
 | Bildbibliothek | `assets/ui/pictures/`, `assets/ui/animals/` | eigene Pixelart | `.aseprite`-Quelldateien, `data/picture_index.json` |
+| An-die-richtige-Stelle-Boards | `assets/ui/place/` | eigene Illustrationen | `tools/generate_place_assets.py` (deterministisch, ohne Fremdmaterial) |
 | Fächer-Kacheln | `assets/ui/subjects/` | eigene Pixelart | `.aseprite`-Quelldateien |
 | App-Icon | `assets/ui/icon_app.aseprite` | eigene Pixelart | `.aseprite`-Quelle, PNG-Export |
 | Schriften | `assets/fonts/` | Noto-Projekt | SIL OFL 1.1, `LICENSES/OFL-1.1.txt` |
@@ -33,6 +34,12 @@ stammen. Es ergänzt `LICENSE` und `LICENSE_AUDIT.md`.
 > `assets/ui/subjects/` wurden in Aseprite neu gezeichnet (140×140 px,
 > 70×70-Quellen, einheitliche Palette). `subject_base.aseprite` ist die leere
 > Vorlage und wird nicht ausgeliefert.
+>
+> **Hinweis place_parts (29.11.2026):** Alle Boards und Puzzle-Teile unter
+> `assets/ui/place/` sind eigene, mit `tools/generate_place_assets.py` aus
+> geometrischen Formen erzeugte Illustrationen. Es wurden keine externen
+> Bilder, Vorlagen oder KI-Bildgeneratoren verwendet. Das Skript ist die
+> reproduzierbare Quelle; die PNGs werden bei Bedarf neu erzeugt.
 
 ## 2. Erklärung
 
@@ -52,8 +59,11 @@ stammen. Es ergänzt `LICENSE` und `LICENSE_AUDIT.md`.
 
 ## 3. Prüfungen vor Veröffentlichung
 
-- [ ] `.aseprite`-Quellen für alle ausgelieferten PNGs vorhanden
+- [ ] Quellen für alle ausgelieferten PNGs vorhanden
       (`tools/validate_lessons.py` prüft die JSON-Inhalte, nicht die Bilder).
+      Die `place_parts`-Boards/Teile sind über
+      `tools/generate_place_assets.py` reproduzierbar; alle übrigen Bilder
+      benötigen eine `.aseprite`-Quelle.
       **Stand 25.11.2026:** 23 PNGs ohne `.aseprite`-Quelle, u. a.
       `icon_target`, `icon_bulb`, `icon_app_192`, die drei Minigame-Karten
       sowie je ein Teil der Medien-/Forschen-Bilder. Vor einer

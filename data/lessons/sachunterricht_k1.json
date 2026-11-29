@@ -1576,6 +1576,557 @@
           ]
         }
       ]
+    },
+    {
+      "id": "su_k1_s07",
+      "title": "Körperteile an die richtige Stelle",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "su_k1_s07_t01",
+          "type": "place_parts",
+          "prompt": "Setze die Körperteile richtig zusammen.",
+          "spoken": "Ziehe Kopf, Arme und Beine an die richtige Stelle.",
+          "answer": "arm_links:arm|arm_rechts:arm|bein_links:bein|bein_rechts:bein|koerper:koerper|kopf:kopf",
+          "board_image": "res://assets/ui/place/body/board_body.png",
+          "board_aspect": 1.6,
+          "show_ghosts": true,
+          "pieces": [
+            {
+              "id": "kopf",
+              "label": "Kopf",
+              "image": "res://assets/ui/place/body/head.png"
+            },
+            {
+              "id": "koerper",
+              "label": "Körper",
+              "image": "res://assets/ui/place/body/torso.png"
+            },
+            {
+              "id": "arm_links",
+              "label": "Arm",
+              "image": "res://assets/ui/place/body/arm_left.png",
+              "value": "arm"
+            },
+            {
+              "id": "arm_rechts",
+              "label": "Arm",
+              "image": "res://assets/ui/place/body/arm_right.png",
+              "value": "arm"
+            },
+            {
+              "id": "bein_links",
+              "label": "Bein",
+              "image": "res://assets/ui/place/body/leg_left.png",
+              "value": "bein"
+            },
+            {
+              "id": "bein_rechts",
+              "label": "Bein",
+              "image": "res://assets/ui/place/body/leg_right.png",
+              "value": "bein"
+            }
+          ],
+          "slots": [
+            {
+              "id": "bein_links",
+              "label": "Bein",
+              "rect": [
+                0.44375,
+                0.6,
+                0.05625,
+                0.3
+              ],
+              "piece": "bein"
+            },
+            {
+              "id": "bein_rechts",
+              "label": "Bein",
+              "rect": [
+                0.5,
+                0.6,
+                0.05625,
+                0.3
+              ],
+              "piece": "bein"
+            },
+            {
+              "id": "arm_links",
+              "label": "Arm",
+              "rect": [
+                0.3625,
+                0.35,
+                0.075,
+                0.25
+              ],
+              "piece": "arm"
+            },
+            {
+              "id": "arm_rechts",
+              "label": "Arm",
+              "rect": [
+                0.5625,
+                0.35,
+                0.075,
+                0.25
+              ],
+              "piece": "arm"
+            },
+            {
+              "id": "koerper",
+              "label": "Körper",
+              "rect": [
+                0.43125,
+                0.33,
+                0.1375,
+                0.275
+              ],
+              "piece": "koerper"
+            },
+            {
+              "id": "kopf",
+              "label": "Kopf",
+              "rect": [
+                0.434375,
+                0.12,
+                0.13125,
+                0.21
+              ],
+              "piece": "kopf"
+            }
+          ],
+          "prefilled": [],
+          "explanation": "Der Kopf sitzt oben auf dem Körper. Die Arme sitzen an den beiden Seiten des Körpers, die Beine unten. So kann sich dein Körper bewegen."
+        },
+        {
+          "id": "su_k1_s07_t02",
+          "type": "place_parts",
+          "prompt": "Körper und Beine stehen. Setze Kopf und Arme ein.",
+          "spoken": "Körper und Beine sind schon da. Setze den Kopf und die beiden Arme ein.",
+          "answer": "arm_links:arm|arm_rechts:arm|bein_links:bein|bein_rechts:bein|koerper:koerper|kopf:kopf",
+          "board_image": "res://assets/ui/place/body/board_body.png",
+          "board_aspect": 1.6,
+          "show_ghosts": true,
+          "pieces": [
+            {
+              "id": "kopf",
+              "label": "Kopf",
+              "image": "res://assets/ui/place/body/head.png"
+            },
+            {
+              "id": "koerper",
+              "label": "Körper",
+              "image": "res://assets/ui/place/body/torso.png"
+            },
+            {
+              "id": "arm_links",
+              "label": "Arm",
+              "image": "res://assets/ui/place/body/arm_left.png",
+              "value": "arm"
+            },
+            {
+              "id": "arm_rechts",
+              "label": "Arm",
+              "image": "res://assets/ui/place/body/arm_right.png",
+              "value": "arm"
+            },
+            {
+              "id": "bein_links",
+              "label": "Bein",
+              "image": "res://assets/ui/place/body/leg_left.png",
+              "value": "bein"
+            },
+            {
+              "id": "bein_rechts",
+              "label": "Bein",
+              "image": "res://assets/ui/place/body/leg_right.png",
+              "value": "bein"
+            }
+          ],
+          "slots": [
+            {
+              "id": "bein_links",
+              "label": "Bein",
+              "rect": [
+                0.44375,
+                0.6,
+                0.05625,
+                0.3
+              ],
+              "piece": "bein"
+            },
+            {
+              "id": "bein_rechts",
+              "label": "Bein",
+              "rect": [
+                0.5,
+                0.6,
+                0.05625,
+                0.3
+              ],
+              "piece": "bein"
+            },
+            {
+              "id": "arm_links",
+              "label": "Arm",
+              "rect": [
+                0.3625,
+                0.35,
+                0.075,
+                0.25
+              ],
+              "piece": "arm"
+            },
+            {
+              "id": "arm_rechts",
+              "label": "Arm",
+              "rect": [
+                0.5625,
+                0.35,
+                0.075,
+                0.25
+              ],
+              "piece": "arm"
+            },
+            {
+              "id": "koerper",
+              "label": "Körper",
+              "rect": [
+                0.43125,
+                0.33,
+                0.1375,
+                0.275
+              ],
+              "piece": "koerper"
+            },
+            {
+              "id": "kopf",
+              "label": "Kopf",
+              "rect": [
+                0.434375,
+                0.12,
+                0.13125,
+                0.21
+              ],
+              "piece": "kopf"
+            }
+          ],
+          "prefilled": [
+            "koerper",
+            "bein_links",
+            "bein_rechts"
+          ],
+          "explanation": "Der Kopf sitzt oben auf dem Körper. Die Arme sitzen an den beiden Seiten des Körpers, die Beine unten. So kann sich dein Körper bewegen."
+        },
+        {
+          "id": "su_k1_s07_t03",
+          "type": "place_parts",
+          "prompt": "Kopf und Körper stehen. Setze Arme und Beine ein.",
+          "spoken": "Kopf und Körper sind schon da. Setze die Arme und die Beine ein.",
+          "answer": "arm_links:arm|arm_rechts:arm|bein_links:bein|bein_rechts:bein|koerper:koerper|kopf:kopf",
+          "board_image": "res://assets/ui/place/body/board_body.png",
+          "board_aspect": 1.6,
+          "show_ghosts": true,
+          "pieces": [
+            {
+              "id": "kopf",
+              "label": "Kopf",
+              "image": "res://assets/ui/place/body/head.png"
+            },
+            {
+              "id": "koerper",
+              "label": "Körper",
+              "image": "res://assets/ui/place/body/torso.png"
+            },
+            {
+              "id": "arm_links",
+              "label": "Arm",
+              "image": "res://assets/ui/place/body/arm_left.png",
+              "value": "arm"
+            },
+            {
+              "id": "arm_rechts",
+              "label": "Arm",
+              "image": "res://assets/ui/place/body/arm_right.png",
+              "value": "arm"
+            },
+            {
+              "id": "bein_links",
+              "label": "Bein",
+              "image": "res://assets/ui/place/body/leg_left.png",
+              "value": "bein"
+            },
+            {
+              "id": "bein_rechts",
+              "label": "Bein",
+              "image": "res://assets/ui/place/body/leg_right.png",
+              "value": "bein"
+            }
+          ],
+          "slots": [
+            {
+              "id": "bein_links",
+              "label": "Bein",
+              "rect": [
+                0.44375,
+                0.6,
+                0.05625,
+                0.3
+              ],
+              "piece": "bein"
+            },
+            {
+              "id": "bein_rechts",
+              "label": "Bein",
+              "rect": [
+                0.5,
+                0.6,
+                0.05625,
+                0.3
+              ],
+              "piece": "bein"
+            },
+            {
+              "id": "arm_links",
+              "label": "Arm",
+              "rect": [
+                0.3625,
+                0.35,
+                0.075,
+                0.25
+              ],
+              "piece": "arm"
+            },
+            {
+              "id": "arm_rechts",
+              "label": "Arm",
+              "rect": [
+                0.5625,
+                0.35,
+                0.075,
+                0.25
+              ],
+              "piece": "arm"
+            },
+            {
+              "id": "koerper",
+              "label": "Körper",
+              "rect": [
+                0.43125,
+                0.33,
+                0.1375,
+                0.275
+              ],
+              "piece": "koerper"
+            },
+            {
+              "id": "kopf",
+              "label": "Kopf",
+              "rect": [
+                0.434375,
+                0.12,
+                0.13125,
+                0.21
+              ],
+              "piece": "kopf"
+            }
+          ],
+          "prefilled": [
+            "kopf",
+            "koerper"
+          ],
+          "explanation": "Der Kopf sitzt oben auf dem Körper. Die Arme sitzen an den beiden Seiten des Körpers, die Beine unten. So kann sich dein Körper bewegen."
+        },
+        {
+          "id": "su_k1_s07_t04",
+          "type": "place_parts",
+          "prompt": "Arme und Beine sind schon da. Setze Kopf und Körper ein.",
+          "spoken": "Arme und Beine sind schon da. Setze den Kopf und den Körper ein.",
+          "answer": "arm_links:arm|arm_rechts:arm|bein_links:bein|bein_rechts:bein|koerper:koerper|kopf:kopf",
+          "board_image": "res://assets/ui/place/body/board_body.png",
+          "board_aspect": 1.6,
+          "show_ghosts": true,
+          "pieces": [
+            {
+              "id": "kopf",
+              "label": "Kopf",
+              "image": "res://assets/ui/place/body/head.png"
+            },
+            {
+              "id": "koerper",
+              "label": "Körper",
+              "image": "res://assets/ui/place/body/torso.png"
+            },
+            {
+              "id": "arm_links",
+              "label": "Arm",
+              "image": "res://assets/ui/place/body/arm_left.png",
+              "value": "arm"
+            },
+            {
+              "id": "arm_rechts",
+              "label": "Arm",
+              "image": "res://assets/ui/place/body/arm_right.png",
+              "value": "arm"
+            },
+            {
+              "id": "bein_links",
+              "label": "Bein",
+              "image": "res://assets/ui/place/body/leg_left.png",
+              "value": "bein"
+            },
+            {
+              "id": "bein_rechts",
+              "label": "Bein",
+              "image": "res://assets/ui/place/body/leg_right.png",
+              "value": "bein"
+            }
+          ],
+          "slots": [
+            {
+              "id": "bein_links",
+              "label": "Bein",
+              "rect": [
+                0.44375,
+                0.6,
+                0.05625,
+                0.3
+              ],
+              "piece": "bein"
+            },
+            {
+              "id": "bein_rechts",
+              "label": "Bein",
+              "rect": [
+                0.5,
+                0.6,
+                0.05625,
+                0.3
+              ],
+              "piece": "bein"
+            },
+            {
+              "id": "arm_links",
+              "label": "Arm",
+              "rect": [
+                0.3625,
+                0.35,
+                0.075,
+                0.25
+              ],
+              "piece": "arm"
+            },
+            {
+              "id": "arm_rechts",
+              "label": "Arm",
+              "rect": [
+                0.5625,
+                0.35,
+                0.075,
+                0.25
+              ],
+              "piece": "arm"
+            },
+            {
+              "id": "koerper",
+              "label": "Körper",
+              "rect": [
+                0.43125,
+                0.33,
+                0.1375,
+                0.275
+              ],
+              "piece": "koerper"
+            },
+            {
+              "id": "kopf",
+              "label": "Kopf",
+              "rect": [
+                0.434375,
+                0.12,
+                0.13125,
+                0.21
+              ],
+              "piece": "kopf"
+            }
+          ],
+          "prefilled": [
+            "arm_links",
+            "arm_rechts",
+            "bein_links",
+            "bein_rechts"
+          ],
+          "explanation": "Der Kopf sitzt oben auf dem Körper. Die Arme sitzen an den beiden Seiten des Körpers, die Beine unten. So kann sich dein Körper bewegen."
+        },
+        {
+          "id": "su_k1_s07_t05",
+          "type": "choice",
+          "prompt": "Womit siehst du?",
+          "spoken": "Womit siehst du?",
+          "answer": "Auge",
+          "choices": [
+            "Ohr",
+            "Auge",
+            "Nase"
+          ]
+        },
+        {
+          "id": "su_k1_s07_t06",
+          "type": "choice",
+          "prompt": "Womit hörst du?",
+          "spoken": "Womit hörst du?",
+          "answer": "Ohr",
+          "choices": [
+            "Auge",
+            "Mund",
+            "Ohr"
+          ]
+        },
+        {
+          "id": "su_k1_s07_t07",
+          "type": "choice",
+          "prompt": "Womit riechst du?",
+          "spoken": "Womit riechst du?",
+          "answer": "Nase",
+          "choices": [
+            "Hand",
+            "Nase",
+            "Fuß"
+          ]
+        },
+        {
+          "id": "su_k1_s07_t08",
+          "type": "choice",
+          "prompt": "Womit schmeckst du?",
+          "spoken": "Womit schmeckst du?",
+          "answer": "Mund",
+          "choices": [
+            "Ohr",
+            "Mund",
+            "Auge"
+          ]
+        },
+        {
+          "id": "su_k1_s07_t09",
+          "type": "order",
+          "prompt": "Ordne von oben nach unten.",
+          "spoken": "Ordne von oben nach unten.",
+          "answer": "Kopf → Bauch → Beine",
+          "tiles": [
+            "Kopf",
+            "Bauch",
+            "Beine"
+          ],
+          "joiner": " → "
+        },
+        {
+          "id": "su_k1_s07_t10",
+          "type": "numpad",
+          "prompt": "Wie viele Beine hat ein Kind?",
+          "spoken": "Wie viele Beine hat ein Kind?",
+          "answer": "2"
+        }
+      ]
     }
   ]
 }

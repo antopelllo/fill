@@ -7,7 +7,8 @@ vorhanden ist, statt sie doppelt zu bauen.
 **Stand:** Mini-Games Fill Flight, Lemon Jump und Fill Catcher sind auf
 Touch-/Android-Niveau ausgebaut (Tutorial, Vorlesen, Safe-Area, Medaillen,
 eigene Bühnen, Rückweg zum Mini-Spiele-Hub). FillCode, FillEnglish und die
-erweiterten Mathe-Generatoren sind integriert.
+erweiterten Mathe-Generatoren sind integriert. Neu: der Bildpuzzle-Typ
+`place_parts` („An die richtige Stelle“) mit fünf Sach-Abschnitten.
 **UI/UX-Stand:** Hauptmenü mit Profil (Name, Avatar, Klasse), „Weiterlernen“-Hero,
 Tagesziel-Ring, Sticker-Vorschau und sechs Fächerkarten mit Icons und Fortschritt.
 Bei breiten Screens stehen die sechs Fächer in einer Reihe; Untertitel wandern in
@@ -95,9 +96,16 @@ und Analytics-Tabs entstehen automatisch aus der Registry.
 
 ### FillSach (`fill_sachunterricht`) – aktiv, Klassen 0–4
 
-- 28 Abschnitte/287 Aufgaben: Sinne, Wetter, Tiere/Pflanzen, Körper, Wasser/Luft,
+- 33 Abschnitte/337 Aufgaben: Sinne, Wetter, Tiere/Pflanzen, Körper, Wasser/Luft,
   Lebensräume, Magnete/Strom, Schwimmen/Sinken, Verkehr, Wasserkreislauf,
   Kräfte, Karten, Berufe, Recycling, Ernährung, Ökosysteme und Technik.
+- **An die richtige Stelle (`place_parts`):** Fünf eigene Bildpuzzle-Boards mit
+  Schattenbildern und drag-/antippbaren Teilen – Schneemann (K0), Körperteile
+  (K1), Organe (K2), Auto-Teile (K3) und Computer/Programmieren (K4). Jede
+  Aufgabe hat eine kindgerechte „Warum?“-Erklärung; die Lösung zeigt das
+  vollständig zusammengesetzte Board. Bei den Körperteilen sind beide Arme
+  bzw. Beine gleichwertig und dürfen beliebig in den beiden passenden Feldern
+  platziert werden.
 - **Lernkarten-Quiz** (`learn_quiz`): Quizfrage direkt im Zentrum; seitlicher
   „Wissen“-Button öffnet die Merksätze als separate Vorlese-Buttons. Der
   Vorlese-Button liest nur die aktuelle Frage. In K0/K1 zusätzlich
@@ -183,6 +191,7 @@ vorgesehen, weil sie für die 5×5-Befehlsleiste eigene UI-Konzepte brauchen.
 | `scenario` | mehrstufige Alltagssituationen | Medienkompetenz |
 | `source_check` | Quelle/Behauptung mit Kriterien prüfen | Medienkompetenz |
 | `learn_quiz` | Seitliches „Wissen“-Popup, dann Quizfrage beantworten | Sachunterricht, Medienkompetenz |
+| `place_parts` | Bildteile per Drag-and-Drop oder Antippen an die richtige Stelle setzen; Schattenbilder, Vorbelegung, „Warum?“-Erklärung | Sachunterricht, eigene Bildpuzzles |
 
 `DropZone` unterstützt neben der Einzelantwort den Zählmodus: Sie sammelt
 mehrere per Drag-and-Drop abgelegte Icons, zeigt den Zähler und meldet die
@@ -318,10 +327,11 @@ Start nur mit mindestens eine Münze; jeder Versuch (auch „Nochmal“) kostet
 - **Toggles:** Mini-Games an/aus (`SaveManager.is_minigames_enabled()` /
   `set_minigames_enabled()`); bei „Aus“ zeigen Hauptmenü und Minigame-Hub
   „Von Eltern gesperrt“.
-- **Lautstärke:** getrennte Regler für Systemtöne (`settings.sfx_volume`) und
+- **Lautstärke:** getrennte Regler für Systemtöne (`settings.sfx_volume`),
+  **Medien** (`settings.media_volume`: Tierstimmen und Audio-Aufgaben) und
   Sprache (`settings.tts_volume`) mit Prozentanzeige. Beim Loslassen gibt es
-  eine kurze Probe: ein SFX-Klick bzw. „Hallo! Ich bin Fill.“ über die
-  eingestellte Sprachlautstärke. `settings.music_volume` bleibt für spätere
+  eine kurze Probe: ein SFX-Klick, eine Tierstimme bzw. „Hallo! Ich bin Fill.“
+  über die jeweilige Lautstärke. `settings.music_volume` bleibt für spätere
   Musik im Save-Schema, hat aber bewusst keinen sichtbaren Regler mehr.
 - **Getrennte Regelung:** SFX und Sprache werden getrennt geregelt; die Sprachlautstärke
   wirkt auf Piper/Web-Browser und den System-TTS-Volume-Parameter (`spd-say -i`
@@ -345,7 +355,9 @@ Start nur mit mindestens eine Münze; jeder Versuch (auch „Nochmal“) kostet
   Audio, Drag, Numpad, Reihenfolge, Bilder-Rechnen, Mengen-Drag, Paare/Memory,
   Sortieren, Bild antippen, Geschichte, Fehler finden, Erklärfragen, Zahlenstrahl,
   Waage, Streifenmodell, Uhr, Geld, Nachspuren, Rhythmus, Experiment, Szenario,
-  Quellencheck, Lernkarten-Quiz) sowie FillCode-Aufgaben. Die Eingaben sind
+  Quellencheck, Lernkarten-Quiz, An die richtige Stelle) sowie FillCode-Aufgaben.
+  Für `place_parts` werden Teile/Felder als JSON eingetragen; die Antwort wird
+  automatisch aus den Feldern berechnet. Die Eingaben sind
   klick- und listenbasiert (Körbe, Karten, Paare, Bilder, Fragen, Münzen,
   Start/Ziel) – JSON ist nur ein optionaler Expertenmodus für Sonderfälle.
   Aufgaben lassen sich anlegen, bearbeiten, duplizieren und einzeln löschen;
