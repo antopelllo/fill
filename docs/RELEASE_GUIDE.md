@@ -225,7 +225,7 @@ Direkt per butler (empfohlen, hält die Seite aktuell):
 ```bash
 tools/install_butler.sh      # installiert/aktualisiert butler nach ~/.local/bin
 butler login                 # einmalig, öffnet den Browser
-tools/publish_itch.sh --build
+tools/publish_itch.sh --build --with-apk
 ```
 
 Das Ziel ist standardmäßig `fill-a-gab-games/fill-lernabenteuer:html5`

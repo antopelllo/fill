@@ -8,11 +8,13 @@
 # Aufruf:
 #   tools/publish_itch.sh                 # vorhandenen build/web hochladen
 #   tools/publish_itch.sh --build         # vorher permissiven Web-Build erzeugen
+#   tools/publish_itch.sh --with-apk      # zusätzlich die Release-APK hochladen
 #   tools/publish_itch.sh --dry-run       # nur zeigen, was hochgeladen würde
 #
 # Überschreiben per Umgebung:
 #   ITCH_TARGET="fill-a-gab-games/fill-lernabenteuer"
 #   ITCH_CHANNEL="html5"
+#   ITCH_APK_CHANNEL="android"
 #   ITCH_VERSION="1.0.3"
 #   BUTLER_BIN="$HOME/.local/bin/butler"
 
@@ -22,16 +24,19 @@ cd "$ROOT"
 
 TARGET="${ITCH_TARGET:-fill-a-gab-games/fill-lernabenteuer}"
 CHANNEL="${ITCH_CHANNEL:-html5}"
+APK_CHANNEL="${ITCH_APK_CHANNEL:-android}"
 BUILD=0
+WITH_APK=0
 DRY_RUN=0
 IF_CHANGED=1
 
 while [ $# -gt 0 ]; do
   case "$1" in
     --build) BUILD=1 ;;
+    --with-apk) WITH_APK=1 ;;
     --dry-run) DRY_RUN=1 ;;
     --force) IF_CHANGED=0 ;;
-    -h|--help) sed -n '2,24p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,19p' "$0"; exit 0 ;;
     *) echo "Unbekannte Option: $1" >&2; exit 64 ;;
   esac
   shift
@@ -94,6 +99,18 @@ echo "Ziel:   $TARGET:$CHANNEL"
 echo "Version: $VERSION"
 echo "Quelle: $SRC"
 "$BUTLER_BIN" "${ARGS[@]}" "$SRC" "$TARGET:$CHANNEL"
+
+if [ "$WITH_APK" -eq 1 ]; then
+  APK="$ROOT/dist/fill-$VERSION/fill-$VERSION-release.apk"
+  if [ ! -f "$APK" ]; then
+    echo "Release-APK fehlt: $APK (zuerst tools/package_releases.sh ausführen)." >&2
+    exit 68
+  fi
+  echo
+  echo "APK:    $APK"
+  echo "Ziel:   $TARGET:$APK_CHANNEL"
+  "$BUTLER_BIN" "${ARGS[@]}" "$APK" "$TARGET:$APK_CHANNEL"
+fi
 
 if [ "$DRY_RUN" -eq 0 ]; then
   echo "Fertig. Seite: https://${TARGET%%/*}.itch.io/${TARGET##*/}"
