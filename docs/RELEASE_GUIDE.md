@@ -220,6 +220,20 @@ Wichtig für die Einreichung:
 
 ## 8. itch.io
 
+Direkt per butler (empfohlen, hält die Seite aktuell):
+
+```bash
+tools/install_butler.sh      # installiert/aktualisiert butler nach ~/.local/bin
+butler login                 # einmalig, öffnet den Browser
+tools/publish_itch.sh --build
+```
+
+Das Ziel ist standardmäßig `fill-a-gab-games/fill-lernabenteuer:html5`
+(überschreibbar mit `ITCH_TARGET`/`ITCH_CHANNEL`). `--dry-run` zeigt den
+Upload vorher an, `--force` lädt auch bei unverändertem Build.
+
+Manuell im Dashboard:
+
 1. *Dashboard → Create new project*.
 2. **Kind of project:** HTML.
 3. `fill-1.0.3-itch-web.zip` hochladen und „This file will be played in the

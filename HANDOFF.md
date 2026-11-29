@@ -415,6 +415,11 @@ tools/fetch_piper.sh --web        # Web-Paket
 # Web lokal testen
 cd build/web && python3 -m http.server 8000
 
+# itch.io aktualisieren (butler)
+tools/install_butler.sh          # einmalig bzw. zum Aktualisieren
+butler login                     # einmalig
+tools/publish_itch.sh --build    # Build + Upload (--dry-run zum Prüfen)
+
 # Lesson-Inhalte und Code-Level prüfen
 python3 tools/validate_lessons.py
 

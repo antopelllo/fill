@@ -169,6 +169,10 @@ FILL_NO_PIPER=1 GODOT_BIN=… tools/build_web.sh
 - Permissiver Bau: ca. 43 MB, nur Browser-TTS.
 - Vor dem Upload `build/web/` über HTTPS ausliefern (kein `file://`).
 - itch.io: Querformat, Vollbild, `index.html` als Einstieg.
+- Direkt-Upload: `tools/install_butler.sh`, einmalig `butler login`, dann
+  `tools/publish_itch.sh --build`. Ziel und Channel lassen sich über
+  `ITCH_TARGET`/`ITCH_CHANNEL` überschreiben (Standard:
+  `fill-a-gab-games/fill-lernabenteuer:html5`).
 
 ## 7. Automatische Prüfungen
 

@@ -84,6 +84,8 @@ res://
 ├── tools/create_release_keystore.sh Release-Keystore anlegen
 ├── tools/install_android_template.sh Android-Gradle-Vorlage installieren
 ├── tools/package_releases.sh  APK, AAB und itch-ZIP bauen/paketieren
+├── tools/install_butler.sh  itch.io-butler installieren/aktualisieren
+├── tools/publish_itch.sh   Web-Build direkt zu itch.io hochladen
 ├── tools/set_repo_url.sh  GitHub-/Codeberg-URL in Metadaten einsetzen
 ├── tools/fetch_piper.sh   Piper-Paket/Stimmen laden (nicht im Repo)
 ├── tools/check_brands.py  Marken-Check für Inhalte und UI-Texte
@@ -414,8 +416,10 @@ In den Presets für Release zusätzlich setzen:
 1. Kostenlosen itch.io-Account erstellen → **Dashboard → Create new project**.
 2. Titel, Beschreibung, Screenshots und Cover hochladen.
 3. **Kind of project:** HTML (für den Web-Build) oder Download (APK).
-4. Web-Build: `fill-1.0.3-itch-web.zip` aus `dist/` hochladen, „This file will
-   be played in the browser“ aktivieren, Viewport auf 1280×720 setzen.
+4. Web-Build: `fill-1.0.3-itch-web.zip` aus `dist/` im Dashboard hochladen
+   („This file will be played in the browser“, Viewport 1280×720) – oder direkt
+   per butler: `tools/install_butler.sh`, einmalig `butler login`, dann
+   `tools/publish_itch.sh --build`.
 5. APK optional als zusätzlicher Download (Android).
 6. Sichtbarkeit „Public“, Preis frei wählbar (z. B. 0 oder Spende), veröffentlichen.
 
