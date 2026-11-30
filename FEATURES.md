@@ -8,7 +8,9 @@ vorhanden ist, statt sie doppelt zu bauen.
 Touch-/Android-Niveau ausgebaut (Tutorial, Vorlesen, Safe-Area, Medaillen,
 eigene Bühnen, Rückweg zum Mini-Spiele-Hub). FillCode, FillEnglish und die
 erweiterten Mathe-Generatoren sind integriert. Neu: der Bildpuzzle-Typ
-`place_parts` („An die richtige Stelle“) mit fünf Sach-Abschnitten.
+`place_parts` („An die richtige Stelle“) mit fünf Sach-Abschnitten sowie der
+Aufgabentyp `puzzle` mit Zahlenhäusern, fehlenden Zahlen, Uhrzeit lesen,
+Zahlen nachspuren und Geräusch-zu-Bild-Ziehen.
 **UI/UX-Stand:** Hauptmenü mit Profil (Name, Avatar, Klasse), „Weiterlernen“-Hero,
 Tagesziel-Ring, Sticker-Vorschau und sechs Fächerkarten mit Icons und Fortschritt.
 Bei breiten Screens stehen die sechs Fächer in einer Reihe; Untertitel wandern in
@@ -49,7 +51,13 @@ und Analytics-Tabs entstehen automatisch aus der Registry.
   Kantenzahl, Formeigenschaften und Kombinationen (Ecken + Kanten).
 - **Uhrzeit:** Digital- und Analoguhr; Zeitsprünge vorwärts/rückwärts
   („30 Minuten nach 14:15 Uhr“), Minuten bis zur vollen Stunde, großer Zeiger,
-  Tageszeiten (7–20 Uhr) ab Klasse 3.
+  Tageszeiten (7–20 Uhr) ab Klasse 3. Neue Puzzle-Abschnitte „Uhrzeit lesen“
+  zeigen ein Ziffernblatt und vier Zeitangaben zur Auswahl.
+- **Zahlen-Puzzles:** Zahlenhäuser (Dach = Summe der beiden Fenster),
+  fehlende Zahlen in Rechnungen („4 + ? = 10“) und Zahlen nachspuren (0–9).
+  Die Mathe-Lehrpfade haben acht neue Abschnitte: Zahlen schreiben,
+  Zahlenhäuser und „Welche Zahl fehlt?“ (K0/K1), Zahlenhäuser bis 100 (K2)
+  sowie Uhrzeit lesen (K1/K2).
 - **Geldwerte:** Euro-/Cent-Beträge addieren und subtrahieren, Wechselgeld
   berechnen, Cent-Umrechnung (z. B. „3 € und 50 Cent“).
 - **Einmaleins-Trainer:** 1er- bis 10er-Reihe, gezielte Reihenauswahl über
@@ -62,15 +70,16 @@ und Analytics-Tabs entstehen automatisch aus der Registry.
   Faktoren, Preise und Streifen-Teile sanft, hohe Quote nutzt den vollen Bereich.
 - **Ausgabe:** `generate_task(grade)` und `generate_section(grade, 10)` liefern
   validierte Task-Dictionaries mit `type` (u. a. `numpad`, `choice`,
-  `number_line`, `balance`, `clock_set`, `money_pay`, `bar_model`), `prompt`,
-  `spoken`, `answer` und typspezifischen Feldern.
+  `number_line`, `balance`, `clock_set`, `money_pay`, `bar_model`, `puzzle`),
+  `prompt`, `spoken`, `answer` und typspezifischen Feldern.
 
 ### FillDeutsch (`fill_deutsch`) – aktiv, Klassen 0–4
 
-- 5 Lehrpfade (`deutsch_k0.json` … `deutsch_k4.json`), insgesamt **57 Abschnitte
-  mit 701 Aufgaben**; das Spiel zieht 10 Aufgaben pro Runde. Neu: Memory
+- 5 Lehrpfade (`deutsch_k0.json` … `deutsch_k4.json`), insgesamt **58 Abschnitte
+  mit 711 Aufgaben**; das Spiel zieht 10 Aufgaben pro Runde. Neu: Memory
   Bild↔Wort, Silben klopfen, Geschichten ordnen, Wörter sortieren, Fehler
-  finden und „Erklär es Fill“.
+  finden, „Erklär es Fill“ und der Puzzle-Abschnitt „Tierstimmen ziehen“
+  (Geräusch hören, passendes Tierbild in den Rahmen ziehen).
 - Phonologische Bewusstheit (Anlaute, Silben, Reime), Bild-Wort-Zuordnung,
   Hörverstehen, Diktate **mit Kontextsatz** (Vorlesen = Kontext + Wort),
   Drag-and-Drop-Satzbausteine, Wortarten/Wortfamilien, Rechtschreibung,
@@ -192,6 +201,7 @@ vorgesehen, weil sie für die 5×5-Befehlsleiste eigene UI-Konzepte brauchen.
 | `source_check` | Quelle/Behauptung mit Kriterien prüfen | Medienkompetenz |
 | `learn_quiz` | Seitliches „Wissen“-Popup, dann Quizfrage beantworten | Sachunterricht, Medienkompetenz |
 | `place_parts` | Bildteile per Drag-and-Drop oder Antippen an die richtige Stelle setzen; Schattenbilder, Vorbelegung, „Warum?“-Erklärung | Sachunterricht, eigene Bildpuzzles |
+| `puzzle` | Fünf Puzzle-Arten: Zahlenhaus, fehlende Zahl, Uhrzeit lesen, Zahl nachspuren, Geräusch zu Bild ziehen | Mathe, Deutsch, eigene Puzzles |
 
 `DropZone` unterstützt neben der Einzelantwort den Zählmodus: Sie sammelt
 mehrere per Drag-and-Drop abgelegte Icons, zeigt den Zähler und meldet die
@@ -355,11 +365,14 @@ Start nur mit mindestens eine Münze; jeder Versuch (auch „Nochmal“) kostet
   Audio, Drag, Numpad, Reihenfolge, Bilder-Rechnen, Mengen-Drag, Paare/Memory,
   Sortieren, Bild antippen, Geschichte, Fehler finden, Erklärfragen, Zahlenstrahl,
   Waage, Streifenmodell, Uhr, Geld, Nachspuren, Rhythmus, Experiment, Szenario,
-  Quellencheck, Lernkarten-Quiz, An die richtige Stelle) sowie FillCode-Aufgaben.
+  Quellencheck, Lernkarten-Quiz, An die richtige Stelle, Puzzle) sowie
+  FillCode-Aufgaben.
   Für `place_parts` werden Teile/Felder als JSON eingetragen; die Antwort wird
   automatisch aus den Feldern berechnet. Die Eingaben sind
   klick- und listenbasiert (Körbe, Karten, Paare, Bilder, Fragen, Münzen,
   Start/Ziel) – JSON ist nur ein optionaler Expertenmodus für Sonderfälle.
+  Eine Live-Vorschau zeigt Prompt, Antworten und Puzzle-Grafiken direkt beim
+  Bearbeiten; die Lösung wird laufend berechnet.
   Aufgaben lassen sich anlegen, bearbeiten, duplizieren und einzeln löschen;
   die letzte Aufgabe löscht auch die JSON-Datei. **„Als Paket exportieren“**
   schreibt die Sammlung als `.fillpack.json` (Content-Paket v1) inkl.

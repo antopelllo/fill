@@ -24,7 +24,8 @@ func _ready() -> void:
 
 
 func apply_fit(max_height: float) -> void:
-	var factor := clampf(max_height / 230.0, 0.82, 1.0)
+	# Tippziele nicht unter 56 px verkleinern (Vorgabe in ARCHITECTURE.md).
+	var factor := clampf(max_height / 230.0, 0.97, 1.0)
 	if absf(factor - _scale_factor) < 0.01:
 		return
 	_scale_factor = factor

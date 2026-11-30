@@ -102,7 +102,8 @@ def scan_animal_uses(errors):
                 if animal_id not in valid:
                     errors.append(f"{path}: unbekannte Tierstimme '{animal_id}'")
                 elif str(node.get("type", "")) != "audio":
-                    errors.append(f"{path}: Tierstimme nur bei type audio erlaubt")
+                    if not (str(node.get("type", "")) == "puzzle" and str(node.get("puzzle_kind", "")) == "sound_picture"):
+                        errors.append(f"{path}: Tierstimme nur bei type audio oder Puzzle 'sound_picture' erlaubt")
             for value in node.values():
                 walk(value, path)
         elif isinstance(node, list):

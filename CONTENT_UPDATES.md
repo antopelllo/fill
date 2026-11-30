@@ -64,6 +64,9 @@ Regeln:
 - `place_parts` („An die richtige Stelle“) wird unterstützt: `pieces`, `slots`,
   `prefilled`, `board_image`, `show_ghosts` und `explanation` wie in
   `ARCHITECTURE.md` §7. Die referenzierten Bilder müssen im App-Paket liegen.
+- `puzzle` (Zahlenhaus, fehlende Zahl, Uhrzeit lesen, Zahl nachspuren,
+  Geräusch zu Bild) wird mit `puzzle_kind` und den Feldern aus
+  `ARCHITECTURE.md` §7 unterstützt.
 - Maximal 2 MB, 100 Abschnitte, 50 Aufgaben pro Abschnitt, 5.000 Aufgaben.
 - Nur JSON, keine Skripte, keine Pfade außerhalb des Pakets.
 

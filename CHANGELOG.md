@@ -4,6 +4,58 @@ Alle wichtigen Änderungen an Fill. Das Format orientiert sich an
 [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), die Versionen an
 [Semantic Versioning](https://semver.org/lang/de/).
 
+## [1.0.5] – 2026-11-30
+
+### Neuer Aufgabentyp „Puzzle“
+
+- `puzzle` bündelt fünf kindgerechte Arten über `puzzle_kind`:
+  **Zahlenhäuser** (Dach = Summe der Fenster), **fehlende Zahl**
+  („4 + ? = 10“), **Uhrzeit lesen** (Ziffernblatt + vier Zeitangaben),
+  **Zahlen schreiben** (0–9 nachspuren) und **Geräusch zu Bild** (Tierstimme
+  hören, passendes Bild in den Rahmen ziehen).
+- Acht neue Mathe-Abschnitte: „Zahlen schreiben“, „Zahlenhäuser“ und
+  „Welche Zahl fehlt?“ (K0/K1), „Zahlenhäuser bis 100“ (K2) sowie
+  „Uhrzeit lesen“ (K1/K2).
+- Neuer Deutsch-Abschnitt „Tierstimmen ziehen“ (K0) mit zehn
+  Geräusch-zu-Bild-Aufgaben.
+- Aufgaben-Generator und Content-Pakete unterstützen `puzzle`; Validator,
+  `tools/check_puzzle.gd`, `tools/check_math.gd` und `tools/run_checks.sh`
+  prüfen den neuen Typ.
+- Der eigenständige HTML-Content-Creator (`creator/index.html`) bietet jetzt
+  ebenfalls `puzzle` mit allen fünf Arten und `place_parts` als Formulare an.
+  Lösungen, Uhr-Antworten und Tierbild-Auswahl werden automatisch erzeugt.
+- Der Aufgaben-Generator im Elternbereich hat eine Live-Vorschau: Prompt,
+  Antworten und die neuen Puzzle-Arten (Zahlenhaus, Rechnung, Uhr, Nachspuren,
+  Tierstimme) werden während der Eingabe direkt angezeigt; die Lösung wird
+  automatisch berechnet. `ContentPacks` akzeptiert `puzzle` im Paketimport
+  (auch für den Generator-Export); `tools/check_content_packs.gd` deckt beides ab.
+- Gesamtstand: 2.079 JSON-Aufgaben in 181 Abschnitten (Deutsch 711/58),
+  dazu 71 generative Mathe-Abschnitte.
+- Layout-Nachbesserung nach Sichtprüfung: Puzzle-Inhalte sind kompakt und
+  vertikal zentriert, das Zahlenhaus wird als echtes Haus mit Dach, Fenstern,
+  Schornstein und Tür gezeichnet, die Uhr hat kürzere Zeiger und eine
+  2×2-Zeitauswahl neben dem Ziffernblatt.
+- Uhr symmetrisch: Ziffern werden anhand der Schrift-Grundlinie exakt auf
+  ihrer Position zentriert (vorher saßen 3/9 zu hoch, 12/6 zu nah am Rand) und
+  haben rundum denselben Abstand zu den Skalenstrichen.
+- Layout-Fix: Die Aufgabenkarte konnte durch eine Rückkopplung in
+  `_sync_input_host_height` auf mehrere Tausend Pixel wachsen und Kopfzeile,
+  Seitenleiste sowie Ziel-Leiste verdecken. Die Höhe wird nun aus der festen
+  Shell-Größe abgeleitet und auf den verfügbaren Platz begrenzt;
+  `tools/check_puzzle.gd` prüft die Grenzen für alle Puzzle-Arten.
+- Bedienbarkeit: Der Zahlenblock schrumpft nicht mehr unter 56 px pro Taste
+  (vorher 48 px), die Uhr-Antworten sind 64 px hoch. `check_puzzle` prüft die
+  Mindesthöhen; die Doku nennt die tatsächlichen Werte (56 px, Hauptaktionen
+  ≥ 60 px).
+- Doku: „50 %-Regel“ heißt jetzt korrekt **60 %-Regel** (≥ 6/10), veraltete
+  Versionsangaben (1.0.1) auf 1.0.4 bzw. dynamisch korrigiert.
+
+### Release
+
+- versionCode 6, versionName 1.0.5 (Android APK/AAB, F-Droid, itch.io-Web-ZIP).
+- Gesamtstand 2.079 Aufgaben in 181 Abschnitten, 71 generative
+  Mathe-Abschnitte.
+
 ## [1.0.4] – 2026-11-29
 
 ### Neuer Aufgabentyp „An die richtige Stelle“

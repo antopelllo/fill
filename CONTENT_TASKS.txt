@@ -1,12 +1,12 @@
 FILL – CONTENT-UMSETZUNG · Aufgabenliste für die nächste KI
 Stand: 25.11.2026 · Grundlage: CONTENT_PLAN.md (Begründungen, Wortlisten, Tabellen)
 
-AKTUELLER STAND (29.11.2026): 23 Lesson-Dateien, 180 Abschnitte, 2.069
+AKTUELLER STAND (30.11.2026): 23 Lesson-Dateien, 181 Abschnitte, 2.079
 JSON-Aufgaben. FillSach 337/33 (inkl. 5 place_parts-Abschnitte), FillMedien
 260/26; je 10 Aufgaben pro Abschnitt.
-Neu: Englisch K1 „Days of the week“, deutsche K1/K2-Diktate mit
-Groß-/Kleinschreibungsprüfung. Ältere Einträge unten sind historische
-Zwischenstände.
+Neu: Deutsch K0 „Tierstimmen ziehen“ (`puzzle`/sound_picture), Mathe-Puzzles
+(Zahlenhäuser, fehlende Zahl, Uhrzeit lesen, Zahlen nachspuren). Ältere
+Einträge unten sind historische Zwischenstände.
 =====================================================================================
 
 STARTSATZ

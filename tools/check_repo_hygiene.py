@@ -8,6 +8,7 @@ Geprüft wird:
 - keine großen Binärdateien (> 5 MiB) im Tracked-Set oder in der Git-Historie
 - keine offensichtlichen Token/Private-Key-Muster in getrackten Textdateien
 - die wichtigsten .gitignore-Regeln sind vorhanden
+- docs/screenshots ist eine aktuelle Kopie von store/screenshots
 
 Aufruf: python3 tools/check_repo_hygiene.py
 """
@@ -57,6 +58,21 @@ def fail(errors: list[str]) -> int:
     for error in errors:
         print("check_repo_hygiene: " + error, file=sys.stderr)
     return 1
+
+
+def check_screenshot_copies(errors: list[str]) -> None:
+    """docs/screenshots wird von GitHub Pages ausgeliefert und muss die
+    Store-Aufnahmen unverändert spiegeln (Git speichert gleiche Blobs nur einmal)."""
+    store = ROOT / "store" / "screenshots"
+    docs = ROOT / "docs" / "screenshots"
+    if not store.is_dir() or not docs.is_dir():
+        return
+    for path in sorted(docs.glob("*.png")):
+        mirror = store / path.name
+        if not mirror.is_file():
+            errors.append(f"docs/screenshots/{path.name} fehlt in store/screenshots/")
+        elif mirror.read_bytes() != path.read_bytes():
+            errors.append(f"docs/screenshots/{path.name} weicht von store/screenshots/ ab")
 
 
 def main() -> int:
@@ -112,6 +128,8 @@ def main() -> int:
     for pattern in REQUIRED_IGNORES:
         if pattern not in ignore_text:
             errors.append(f".gitignore-Regel fehlt: {pattern}")
+
+    check_screenshot_copies(errors)
 
     if errors:
         return fail(errors)

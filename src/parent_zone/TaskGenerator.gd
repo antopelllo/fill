@@ -17,7 +17,7 @@ const TYPE_ORDER := [
 	"sort_bins", "scene_tap", "story", "spot_error", "teach_fill",
 	"number_line", "balance", "bar_model", "clock_set", "money_pay", "trace",
 	"tap_rhythm", "experiment", "scenario", "source_check", "learn_quiz",
-	"place_parts", "code"
+	"place_parts", "puzzle", "code"
 ]
 
 const TASK_TYPES := {
@@ -299,6 +299,35 @@ const TASK_TYPES := {
 			{"key": "prefilled", "label": "Schon eingesetzte Felder (eine ID pro Zeile)", "kind": "lines", "default": []}
 		]
 	},
+	"puzzle": {
+		"label": "Puzzle (Zahlenhaus, Rechnen, Uhr, Schreiben, Geräusch)",
+		"description": "Ein kindgerechtes Puzzle: Zahlenhaus, fehlende Zahl, Uhrzeit lesen, Zahl nachspuren oder Geräusch-Bild zuordnen. Nur die Felder der gewählten Puzzle-Art werden benutzt.",
+		"default_prompt": "Löse das Puzzle.",
+		"fields": [
+			{"key": "puzzle_kind", "label": "Puzzle-Art", "kind": "dropdown", "default": "number_house", "options": [
+				{"value": "number_house", "label": "Zahlenhaus"},
+				{"value": "missing_number", "label": "Fehlende Zahl (4 + ? = 10)"},
+				{"value": "clock_read", "label": "Uhrzeit lesen"},
+				{"value": "number_trace", "label": "Zahl nachspuren"},
+				{"value": "sound_picture", "label": "Geräusch zu Bild ziehen"}
+			]},
+			{"key": "roof", "label": "Zahlenhaus: Dachzahl", "kind": "int", "default": 10, "min": 2, "max": 1000},
+			{"key": "left", "label": "Zahlenhaus: linkes Fenster", "kind": "int", "default": 4, "min": 0, "max": 1000},
+			{"key": "right", "label": "Zahlenhaus: rechtes Fenster", "kind": "int", "default": 6, "min": 0, "max": 1000},
+			{"key": "missing", "label": "Zahlenhaus: fehlende Seite", "kind": "dropdown", "default": "right", "options": [
+				{"value": "left", "label": "links"},
+				{"value": "right", "label": "rechts"}
+			]},
+			{"key": "equation", "label": "Fehlende Zahl: Rechnung mit ?", "kind": "text", "default": "4 + ? = 10"},
+			{"key": "clock_hour", "label": "Uhr: Stunde (1–12)", "kind": "int", "default": 3, "min": 1, "max": 12},
+			{"key": "clock_minute", "label": "Uhr: Minute", "kind": "int", "default": 30, "min": 0, "max": 59},
+			{"key": "glyph", "label": "Zahl nachspuren: Ziffer", "kind": "text", "default": "3"},
+			{"key": "waypoints", "label": "Zahl nachspuren: Wegpunkte", "kind": "points", "default": [[0.32, 0.25], [0.6, 0.2], [0.62, 0.45], [0.45, 0.5], [0.65, 0.6], [0.6, 0.8], [0.32, 0.78]]},
+			{"key": "animal", "label": "Geräusch: Tierstimme", "kind": "animal", "default": ""},
+			{"key": "choices", "label": "Antwortmöglichkeiten (Uhr/Geräusch)", "kind": "choices"}
+		],
+		"extras": {"min_coverage": 0.4, "trace_tolerance": 0.22}
+	},
 	"code": {
 		"label": "Programmieraufgabe (FillCode)",
 		"description": "Lege Start und Ziel im 5×5-Feld fest. Alles Weitere ist optional.",
@@ -398,6 +427,12 @@ var _spot_wrong_option: OptionButton
 var _spot_correction_edit: LineEdit
 var _spot_extra_fixes_edit: LineEdit
 var _form_error := ""
+var _preview_panel: PanelContainer
+var _preview_host: VBoxContainer
+var _preview_solution: Label
+var _preview_toggle: CheckButton
+var _preview_timer: Timer
+var _preview_signature := ""
 
 
 func _ready() -> void:
@@ -424,6 +459,8 @@ func _on_resized() -> void:
 	var compact := size.x < 1180.0
 	_subject_option.custom_minimum_size = Vector2(160 if compact else 200, 48)
 	_grade_option.custom_minimum_size = Vector2(132 if compact else 160, 48)
+	if _preview_panel != null:
+		_preview_panel.custom_minimum_size = Vector2(0, 240 if size.y < 760.0 else 320)
 
 
 func _build_ui() -> void:
@@ -627,9 +664,16 @@ func _build_editor_header() -> void:
 	title_box.add_child(_collection_instruction_edit)
 	_collection_title_edit.text_changed.connect(_on_collection_meta_changed)
 	_collection_instruction_edit.text_changed.connect(_on_collection_meta_changed)
+	_preview_toggle = CheckButton.new()
+	_preview_toggle.text = "Vorschau"
+	_preview_toggle.tooltip_text = "Live-Vorschau der Aufgabe ein- oder ausblenden"
+	_preview_toggle.button_pressed = true
+	_preview_toggle.add_theme_font_size_override("font_size", 14)
+	_preview_toggle.toggled.connect(_on_preview_toggled)
+	header.add_child(_preview_toggle)
 	_save_collection_button = Button.new()
-	_save_collection_button.text = "Sammlung speichern"
-	_save_collection_button.custom_minimum_size = Vector2(148, 44)
+	_save_collection_button.text = "Speichern"
+	_save_collection_button.custom_minimum_size = Vector2(120, 44)
 	_save_collection_button.focus_mode = Control.FOCUS_ALL
 	_save_collection_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	FillTheme.apply_button_skin(_save_collection_button, FillTheme.SUCCESS, FillTheme.WHITE, 16)
@@ -637,9 +681,9 @@ func _build_editor_header() -> void:
 	_save_collection_button.pressed.connect(_on_save_collection_pressed)
 	header.add_child(_save_collection_button)
 	_export_pack_button = Button.new()
-	_export_pack_button.text = "Als Paket exportieren"
+	_export_pack_button.text = "Exportieren"
 	_export_pack_button.tooltip_text = "Sammlung als .fillpack.json für Repo oder GitHub-Release exportieren"
-	_export_pack_button.custom_minimum_size = Vector2(196, 44)
+	_export_pack_button.custom_minimum_size = Vector2(140, 44)
 	_export_pack_button.focus_mode = Control.FOCUS_ALL
 	_export_pack_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	FillTheme.apply_button_skin(_export_pack_button, FillTheme.TEAL_STRONG, FillTheme.WHITE, 16)
@@ -724,7 +768,9 @@ func _export_pack_web(payload: Dictionary, file_name: String) -> void:
 
 
 func _build_editor_body() -> void:
+	_build_preview_panel(_editor_root)
 	var scroll := ScrollContainer.new()
+	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_editor_root.add_child(scroll)
@@ -761,6 +807,46 @@ func _build_editor_body() -> void:
 	_status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	FillTheme.style_label(_status_label, 13, FillTheme.MUTED, false)
 	_editor_root.add_child(_status_label)
+
+
+func _build_preview_panel(parent: Container) -> void:
+	_preview_panel = PanelContainer.new()
+	_preview_panel.custom_minimum_size = Vector2(0, 320)
+	_preview_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_preview_panel.add_theme_stylebox_override("panel", FillTheme.rounded_style(Color("#EAF6F7"), 18, 10, 10))
+	parent.add_child(_preview_panel)
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 6)
+	_preview_panel.add_child(box)
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override("separation", 6)
+	box.add_child(head)
+	var title := Label.new()
+	title.text = "Vorschau"
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	FillTheme.style_title(title, 18, FillTheme.TEAL_DEEP)
+	head.add_child(title)
+	var hide := _make_small_button("Ausblenden", Color("#DDF4F7"), FillTheme.TEAL_DEEP)
+	hide.pressed.connect(_on_preview_hide_pressed)
+	head.add_child(hide)
+	var scroll := ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	box.add_child(scroll)
+	_preview_host = VBoxContainer.new()
+	_preview_host.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_preview_host.add_theme_constant_override("separation", 6)
+	scroll.add_child(_preview_host)
+	_preview_solution = Label.new()
+	_preview_solution.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	FillTheme.style_label(_preview_solution, 13, FillTheme.TEAL_DEEP, true)
+	box.add_child(_preview_solution)
+	_preview_timer = Timer.new()
+	_preview_timer.wait_time = 0.35
+	_preview_timer.autostart = true
+	_preview_timer.timeout.connect(_on_preview_timer)
+	add_child(_preview_timer)
+	_show_preview_placeholder()
 
 
 func _build_task_editor(panel: PanelContainer) -> void:
@@ -2377,6 +2463,8 @@ func _show_task_editor(title: String) -> void:
 	_task_editor_title.text = title
 	_task_editor.visible = true
 	_task_editor.modulate.a = 0.0
+	_preview_signature = ""
+	_refresh_preview()
 	var tween := create_tween()
 	tween.tween_property(_task_editor, "modulate:a", 1.0, 0.12)
 
@@ -2385,6 +2473,366 @@ func _close_task_editor() -> void:
 	_task_editor.visible = false
 	_editing_task_index = -1
 	_draft = {}
+	_show_preview_placeholder()
+
+
+func _on_preview_toggled(pressed: bool) -> void:
+	if _preview_panel != null:
+		_preview_panel.visible = pressed
+	if pressed:
+		_preview_signature = ""
+		_refresh_preview()
+
+
+func _on_preview_hide_pressed() -> void:
+	if _preview_toggle != null:
+		_preview_toggle.button_pressed = false
+	else:
+		_on_preview_toggled(false)
+
+
+func _on_preview_timer() -> void:
+	if _preview_panel == null or not _preview_panel.visible:
+		return
+	if _task_editor == null or not _task_editor.visible:
+		return
+	_refresh_preview()
+
+
+func _clear_preview() -> void:
+	if _preview_host == null:
+		return
+	for child in _preview_host.get_children():
+		_preview_host.remove_child(child)
+		child.queue_free()
+
+
+func _show_preview_placeholder() -> void:
+	if _preview_host == null:
+		return
+	_clear_preview()
+	var label := Label.new()
+	label.text = "Wähle eine Aufgabe zum Bearbeiten – hier erscheint die Vorschau."
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	FillTheme.style_label(label, 14, FillTheme.MUTED, false)
+	_preview_host.add_child(label)
+	if _preview_solution != null:
+		_preview_solution.text = ""
+	_preview_signature = ""
+
+
+func _refresh_preview() -> void:
+	if _preview_host == null:
+		return
+	if _task_editor == null or not _task_editor.visible:
+		_show_preview_placeholder()
+		return
+	var task := _collect_current_task()
+	if task.is_empty():
+		_clear_preview()
+		var problem := Label.new()
+		problem.text = "Vorschau: " + (_form_error if not _form_error.is_empty() else "Bitte Felder ausfüllen.")
+		problem.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		FillTheme.style_label(problem, 14, FillTheme.ORANGE, false)
+		_preview_host.add_child(problem)
+		if _preview_solution != null:
+			_preview_solution.text = ""
+		_preview_signature = ""
+		return
+	var signature := JSON.stringify(task)
+	if signature == _preview_signature:
+		return
+	_preview_signature = signature
+	_clear_preview()
+	_preview_add_prompt(task)
+	var type_id := str(task.get("type", "choice"))
+	match type_id:
+		"choice", "audio", "drag", "teach_fill", "learn_quiz", "visual_choice":
+			_preview_add_choices(task)
+		"puzzle":
+			_preview_puzzle(task)
+		"clock_set":
+			_preview_clock_set(task)
+		"trace":
+			_preview_trace(task)
+		"place_parts":
+			_preview_place_parts(task)
+		"order":
+			var tiles: Variant = task.get("tiles", [])
+			_preview_add_text("Reihenfolge: " + _preview_join_array(tiles))
+		"drag_count":
+			_preview_add_text("Mengen ziehen: %d Teile" % int(task.get("available", 0)))
+		"match_pairs", "memory":
+			var pairs: Variant = task.get("pairs", [])
+			_preview_add_text("Paare: %d" % ((pairs as Array).size() if pairs is Array else 0))
+		"sort_bins":
+			var bins: Variant = task.get("bins", [])
+			_preview_add_text("Körbe: " + _preview_join_array(bins, "label"))
+		"story":
+			var cards: Variant = task.get("cards", [])
+			_preview_add_text("Geschichte: %d Karten" % ((cards as Array).size() if cards is Array else 0))
+		"spot_error":
+			_preview_add_text("Fehler finden: " + _preview_join_array(task.get("tokens", []), "", " "))
+		"scenario":
+			var steps: Variant = task.get("steps", [])
+			_preview_add_text("Alltagssituation: %d Schritte" % ((steps as Array).size() if steps is Array else 0))
+		"source_check":
+			_preview_add_text("Quelle prüfen: " + str(task.get("claim", "")))
+		"experiment":
+			_preview_add_text("Vermutung: " + str(task.get("predict_answer", "")))
+		"number_line":
+			_preview_add_text("Zahlenstrahl: %d bis %d" % [int(task.get("min", 0)), int(task.get("max", 0))])
+		"balance":
+			_preview_add_text("Waage: links %d" % int(task.get("left", 0)))
+		"bar_model":
+			_preview_add_text("Streifenmodell: " + _preview_join_array(task.get("parts", []), "", " + "))
+		"money_pay":
+			_preview_add_text("Bezahlen: %d,%02d €" % [int(task.get("price_cents", 0)) / 100, int(task.get("price_cents", 0)) % 100])
+		"dictation":
+			_preview_add_text("Diktat: Wort hören und schreiben")
+		"keyboard":
+			_preview_add_text("Freie Eingabe mit der Kinder-Tastatur")
+		"numpad", "visual_numpad":
+			_preview_add_text("Antwort mit dem Zahlenblock")
+		"code":
+			_preview_add_text("FillCode: 5×5-Feld")
+		_:
+			_preview_add_text(_type_label(type_id))
+	var answer := str(task.get("answer", "")).strip_edges()
+	if answer.is_empty():
+		answer = _compute_answer(task)
+	if _preview_solution != null:
+		_preview_solution.text = "Lösung: " + _preview_solution_text(task, answer)
+
+
+func _preview_solution_text(task: Dictionary, answer: String) -> String:
+	if answer.is_empty():
+		return "noch offen"
+	var type_id := str(task.get("type", ""))
+	if type_id == "spot_error":
+		var parts := answer.split(":", true, 1)
+		if parts.size() == 2 and str(parts[0]).is_valid_int():
+			return "Wort %d → %s" % [int(parts[0]) + 1, str(parts[1])]
+	if type_id == "place_parts" or type_id == "sort_bins":
+		return answer.replace("|", " · ").replace(":", ": ")
+	return answer
+
+
+func _preview_add_prompt(task: Dictionary) -> void:
+	var prompt := str(task.get("prompt", "")).strip_edges()
+	var label := Label.new()
+	label.text = prompt if not prompt.is_empty() else "(Aufgabentext fehlt)"
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	FillTheme.style_title(label, 17, FillTheme.INK)
+	_preview_host.add_child(label)
+	var image_path := str(task.get("prompt_image", "")).strip_edges()
+	if image_path.is_empty() or not ResourceLoader.exists(image_path):
+		return
+	var texture := load(image_path)
+	if texture is Texture2D:
+		var image := TextureRect.new()
+		image.texture = texture as Texture2D
+		image.custom_minimum_size = Vector2(120, 120)
+		image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		image.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		image.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_preview_host.add_child(image)
+
+
+func _preview_add_text(text: String, color: Color = FillTheme.MUTED, font_size: int = 14) -> void:
+	var label := Label.new()
+	label.text = text
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	FillTheme.style_label(label, font_size, color, false)
+	_preview_host.add_child(label)
+
+
+func _preview_join_array(values: Variant, key: String = "", separator: String = ", ") -> String:
+	if not (values is Array):
+		return ""
+	var parts: Array[String] = []
+	for raw in (values as Array):
+		if raw is Dictionary and not key.is_empty():
+			parts.append(str((raw as Dictionary).get(key, "")))
+		elif raw is Dictionary:
+			parts.append(str((raw as Dictionary).get("value", (raw as Dictionary).get("label", ""))))
+		else:
+			parts.append(str(raw))
+	return separator.join(parts)
+
+
+func _preview_add_choices(task: Dictionary) -> void:
+	var choices_value: Variant = task.get("choices", [])
+	if not (choices_value is Array) or (choices_value as Array).is_empty():
+		_preview_add_text("Noch keine Antworten")
+		return
+	var shown := 0
+	for raw in (choices_value as Array):
+		if shown >= 4:
+			break
+		var label_text := ""
+		var image_path := ""
+		if raw is Dictionary:
+			var choice := raw as Dictionary
+			label_text = str(choice.get("label", choice.get("value", "")))
+			image_path = str(choice.get("image", ""))
+		else:
+			label_text = str(raw)
+		if label_text.is_empty() and image_path.is_empty():
+			continue
+		var panel := PanelContainer.new()
+		panel.add_theme_stylebox_override("panel", FillTheme.rounded_style(Color.WHITE, 12, 8, 6))
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 6)
+		panel.add_child(row)
+		if not image_path.is_empty() and ResourceLoader.exists(image_path):
+			var texture := load(image_path)
+			if texture is Texture2D:
+				var image := TextureRect.new()
+				image.texture = texture as Texture2D
+				image.custom_minimum_size = Vector2(38, 38)
+				image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+				image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+				image.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				row.add_child(image)
+		var label := Label.new()
+		label.text = label_text
+		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		FillTheme.style_label(label, 14, FillTheme.INK, false)
+		row.add_child(label)
+		_preview_host.add_child(panel)
+		shown += 1
+
+
+func _preview_puzzle(task: Dictionary) -> void:
+	var kind := str(task.get("puzzle_kind", ""))
+	match kind:
+		"number_house":
+			var house := NumberHouse.new()
+			house.custom_minimum_size = Vector2(220, 130)
+			house.setup(
+				int(task.get("roof", 10)),
+				int(task.get("left", 0)),
+				int(task.get("right", 0)),
+				str(task.get("missing", "right"))
+			)
+			house.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+			_preview_host.add_child(house)
+		"missing_number":
+			var row := HBoxContainer.new()
+			row.alignment = BoxContainer.ALIGNMENT_CENTER
+			row.add_theme_constant_override("separation", 4)
+			for token in _puzzle_equation_tokens(task):
+				if token == "?":
+					var blank := PanelContainer.new()
+					blank.add_theme_stylebox_override("panel", FillTheme.rounded_style(Color("#FFF8D6"), 10, 6, 2))
+					var blank_label := Label.new()
+					blank_label.text = "?"
+					blank_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+					FillTheme.style_title(blank_label, 22, FillTheme.MUTED)
+					blank.add_child(blank_label)
+					row.add_child(blank)
+				else:
+					var label := Label.new()
+					label.text = token
+					FillTheme.style_title(label, 22, FillTheme.TEAL_DEEP)
+					row.add_child(label)
+			_preview_host.add_child(row)
+		"clock_read":
+			var face := ClockFace.new()
+			face.custom_minimum_size = Vector2(150, 150)
+			face.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+			face.set_time(int(task.get("clock_hour", 12)), int(task.get("clock_minute", 0)))
+			_preview_host.add_child(face)
+			_preview_add_choices(task)
+		"number_trace":
+			var glyph := str(task.get("glyph", "3"))
+			var label := Label.new()
+			label.text = glyph
+			label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			FillTheme.style_title(label, 64, Color("#DDE8EB"))
+			_preview_host.add_child(label)
+			_preview_add_text("Mit dem Finger nachspuren")
+		"sound_picture":
+			var animal := str(task.get("animal", ""))
+			var image_path := AnimalSounds.image_path(animal)
+			if not image_path.is_empty() and ResourceLoader.exists(image_path):
+				var texture := load(image_path)
+				if texture is Texture2D:
+					var image := TextureRect.new()
+					image.texture = texture as Texture2D
+					image.custom_minimum_size = Vector2(90, 90)
+					image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+					image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+					image.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+					image.mouse_filter = Control.MOUSE_FILTER_IGNORE
+					_preview_host.add_child(image)
+			_preview_add_text("🔊 Tierstimme anhören")
+			_preview_add_choices(task)
+		_:
+			_preview_add_text("Bitte eine Puzzle-Art wählen")
+
+
+func _preview_clock_set(task: Dictionary) -> void:
+	var face := ClockFace.new()
+	face.custom_minimum_size = Vector2(150, 150)
+	face.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	face.set_time(int(task.get("hour", 12)), int(task.get("minute", 0)))
+	_preview_host.add_child(face)
+	_preview_add_text("Uhr stellen: %02d:%02d Uhr" % [int(task.get("hour", 12)), int(task.get("minute", 0))])
+
+
+func _preview_trace(task: Dictionary) -> void:
+	var glyph := str(task.get("glyph", ""))
+	var label := Label.new()
+	label.text = glyph if not glyph.is_empty() else "?"
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	FillTheme.style_title(label, 64, Color("#DDE8EB"))
+	_preview_host.add_child(label)
+	_preview_add_text("Nachspuren")
+
+
+func _preview_place_parts(task: Dictionary) -> void:
+	var board_image := str(task.get("board_image", "")).strip_edges()
+	if not board_image.is_empty() and ResourceLoader.exists(board_image):
+		var texture := load(board_image)
+		if texture is Texture2D:
+			var image := TextureRect.new()
+			image.texture = texture as Texture2D
+			image.custom_minimum_size = Vector2(200, 120)
+			image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			image.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+			image.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			_preview_host.add_child(image)
+	var pieces: Variant = task.get("pieces", [])
+	_preview_add_text("Teile: " + _preview_join_array(pieces, "label"))
+	var slots: Variant = task.get("slots", [])
+	_preview_add_text("Felder: %d" % ((slots as Array).size() if slots is Array else 0))
+
+
+func _puzzle_equation_tokens(task: Dictionary) -> Array[String]:
+	var tokens: Array[String] = []
+	var raw: Variant = task.get("equation", [])
+	if raw is Array:
+		for value in (raw as Array):
+			tokens.append(str(value))
+	elif raw is String:
+		for value in str(raw).split(" ", false):
+			tokens.append(str(value))
+	return tokens
+
+
+func _split_equation_text(text: String) -> Array[String]:
+	var tokens: Array[String] = []
+	for value in text.strip_edges().split(" ", false):
+		tokens.append(str(value))
+	return tokens
 
 
 func _fill_task_form() -> void:
@@ -2424,6 +2872,8 @@ func _fill_task_form() -> void:
 	_rebuild_type_fields()
 	_update_advanced_text()
 	_set_status("", false)
+	_preview_signature = ""
+	_refresh_preview()
 
 
 func _on_task_type_selected(_index: int) -> void:
@@ -2435,6 +2885,8 @@ func _on_task_type_selected(_index: int) -> void:
 	_rebuild_type_fields()
 	_update_advanced_text()
 	_set_status(str(TASK_TYPES.get(type_id, {}).get("description", "")), false)
+	_preview_signature = ""
+	_refresh_preview()
 
 
 func _collect_common_fields() -> Dictionary:
@@ -2650,6 +3102,9 @@ func _rebuild_type_fields() -> void:
 								selected = option_index
 						option_index += 1
 				option.select(selected)
+				option.item_selected.connect(func(index: int) -> void:
+					_draft[key] = str(option.get_item_metadata(index))
+				)
 				_type_fields_host.add_child(option)
 				_field_controls[key] = option
 			"cell":
@@ -2816,16 +3271,17 @@ func _animal_id_at(option: OptionButton, index: int) -> String:
 func _fill_animal_choices(animal_id: String) -> void:
 	if not AnimalSounds.has_sound(animal_id):
 		return
+	var language := "en" if _subject_id == "fill_english" else "de"
 	var others: Array[Dictionary] = []
 	for animal in AnimalSounds.all():
 		if str(animal.get("id", "")) != animal_id:
 			others.append(animal)
 	others.shuffle()
-	var wanted := AnimalSounds.label(animal_id)
+	var wanted := AnimalSounds.label(animal_id, language)
 	var choices: Array = [{"value": wanted, "label": wanted, "image": AnimalSounds.image_path(animal_id)}]
 	for index in mini(3, others.size()):
 		var other := others[index]
-		var text := str(other.get("de", other.get("id", "")))
+		var text := str(other.get(language, other.get("de", other.get("id", ""))))
 		var choice := {"value": text, "label": text}
 		var image := str(other.get("image", ""))
 		if not image.is_empty():
@@ -2838,6 +3294,40 @@ func _fill_animal_choices(animal_id: String) -> void:
 	_draft["answer"] = wanted
 	_rebuild_type_fields()
 	_set_status("Tierstimme %s eingesetzt. Antworten kannst du oben anpassen." % wanted, false)
+
+
+func _fill_clock_choices(hour: int, minute: int) -> void:
+	var base := "%02d:%02d" % [_wrap_clock_hour(hour), posmod(minute, 60)]
+	var options: Array[String] = [base]
+	var candidates: Array[String] = [
+		"%02d:%02d" % [_wrap_clock_hour(hour + 1), posmod(minute, 60)],
+		"%02d:%02d" % [_wrap_clock_hour(hour - 1), posmod(minute, 60)],
+		"%02d:%02d" % [_wrap_clock_hour(hour), posmod(minute + 15, 60)],
+		"%02d:%02d" % [_wrap_clock_hour(hour), posmod(minute - 15, 60)],
+		"%02d:%02d" % [_wrap_clock_hour(hour + 2), posmod(minute, 60)],
+		"%02d:%02d" % [_wrap_clock_hour(hour - 2), posmod(minute, 60)]
+	]
+	for candidate in candidates:
+		if not options.has(candidate):
+			options.append(candidate)
+		if options.size() >= 4:
+			break
+	var choices: Array = []
+	for option in options:
+		choices.append({"value": option, "label": option})
+	choices.shuffle()
+	_draft["puzzle_kind"] = "clock_read"
+	_draft["choices"] = choices
+	_draft["clock_hour"] = hour
+	_draft["clock_minute"] = minute
+	_task_answer_edit.text = base
+	_draft["answer"] = base
+	_rebuild_type_fields()
+	_set_status("Zeitangaben eingesetzt. Du kannst sie oben anpassen.", false)
+
+
+func _wrap_clock_hour(hour: int) -> int:
+	return posmod(hour - 1, 12) + 1
 
 
 func _build_choices_editor(value: Variant) -> void:
@@ -3305,6 +3795,10 @@ func _collect_current_task() -> Dictionary:
 	result["hint"] = str(result.get("hint", "")).strip_edges()
 	result["prompt_image"] = str(result.get("prompt_image", "")).strip_edges()
 	result["answer"] = str(result.get("answer", "")).strip_edges()
+	if str(result.get("type", "")) == "puzzle" and str(result.get("puzzle_kind", "")) == "missing_number":
+		var raw_equation: Variant = result.get("equation", [])
+		if raw_equation is String:
+			result["equation"] = _split_equation_text(str(raw_equation))
 	# Zusatz-JSON übernehmen
 	var extra_text := _advanced_edit.text.strip_edges()
 	if not extra_text.is_empty() and extra_text != "{}":
@@ -3358,6 +3852,21 @@ func _on_auto_answer_pressed() -> void:
 	if current.is_empty():
 		_set_status(_form_error, true)
 		return
+	if str(current.get("type", "")) == "puzzle":
+		var kind := str(current.get("puzzle_kind", ""))
+		var choices_value: Variant = current.get("choices", [])
+		var no_choices := not (choices_value is Array) or (choices_value as Array).is_empty()
+		if kind == "clock_read" and no_choices:
+			_fill_clock_choices(int(current.get("clock_hour", 3)), int(current.get("clock_minute", 0)))
+			_refresh_preview()
+			return
+		if kind == "sound_picture" and no_choices:
+			var animal_id := str(current.get("animal", "")).strip_edges()
+			if not animal_id.is_empty():
+				_draft["puzzle_kind"] = "sound_picture"
+				_fill_animal_choices(animal_id)
+				_refresh_preview()
+				return
 	var answer := _compute_answer(current)
 	if answer.is_empty():
 		_set_status("Für diesen Typ kann die Antwort nicht automatisch berechnet werden. Bitte oben eintragen.", true)
@@ -3366,6 +3875,54 @@ func _on_auto_answer_pressed() -> void:
 	_draft["answer"] = answer
 	SFXManager.play_success()
 	_set_status("Antwort berechnet: %s" % answer, false)
+
+
+func _compute_puzzle_answer(task: Dictionary) -> String:
+	var kind := str(task.get("puzzle_kind", ""))
+	match kind:
+		"number_house":
+			var missing := str(task.get("missing", "right"))
+			return str(int(task.get("left", 0)) if missing == "left" else int(task.get("right", 0)))
+		"missing_number":
+			var value: Variant = _parse_puzzle_equation(_puzzle_equation_tokens(task))
+			return str(value) if value != null else ""
+		"clock_read":
+			return "%02d:%02d" % [int(task.get("clock_hour", 0)), int(task.get("clock_minute", 0))]
+		"number_trace":
+			return str(task.get("glyph", ""))
+		"sound_picture":
+			var animal_id := str(task.get("animal", "")).strip_edges()
+			if not animal_id.is_empty() and AnimalSounds.has_sound(animal_id):
+				return AnimalSounds.label(animal_id, "en" if _subject_id == "fill_english" else "de")
+	return ""
+
+
+func _parse_puzzle_equation(tokens: Array[String]) -> Variant:
+	if tokens.size() != 5:
+		return null
+	var a := tokens[0]
+	var op := tokens[1]
+	var b := tokens[2]
+	var equals := tokens[3]
+	var c := tokens[4]
+	if equals != "=" or (op != "+" and op != "-"):
+		return null
+	var questions := 0
+	for token in tokens:
+		if token == "?":
+			questions += 1
+	if questions != 1:
+		return null
+	var value_a: Variant = int(a) if a.is_valid_int() else null
+	var value_b: Variant = int(b) if b.is_valid_int() else null
+	var value_c: Variant = int(c) if c.is_valid_int() else null
+	if a == "?" and value_b != null and value_c != null:
+		var result := int(value_c) - int(value_b) if op == "+" else int(value_c) + int(value_b)
+		return result if result >= 0 else null
+	if b == "?" and value_a != null and value_c != null:
+		var result := int(value_c) - int(value_a) if op == "+" else int(value_a) - int(value_c)
+		return result if result >= 0 else null
+	return null
 
 
 func _compute_answer(task: Dictionary) -> String:
@@ -3481,6 +4038,8 @@ func _compute_answer(task: Dictionary) -> String:
 				return "|".join(selected)
 		"scene_tap":
 			return str(task.get("answer", ""))
+		"puzzle":
+			return _compute_puzzle_answer(task)
 		"place_parts":
 			var place_slots: Variant = task.get("slots", [])
 			if place_slots is Array:
@@ -3719,6 +4278,75 @@ func _validate_task(task: Dictionary) -> String:
 					break
 			if not has_correct:
 				return "Bitte mindestens einen Prüfpunkt als „muss geprüft werden“ markieren."
+		"puzzle":
+			var puzzle_kind := str(task.get("puzzle_kind", ""))
+			var puzzle_answer := str(task.get("answer", "")).strip_edges()
+			match puzzle_kind:
+				"number_house":
+					var roof := int(task.get("roof", 0))
+					var left := int(task.get("left", 0))
+					var right := int(task.get("right", 0))
+					if roof < 2 or left < 0 or right < 0 or left + right != roof:
+						return "Zahlenhaus: Die Dachzahl muss linkes Fenster + rechtes Fenster ergeben."
+					var missing := str(task.get("missing", "right"))
+					if missing != "left" and missing != "right":
+						return "Zahlenhaus: Bitte die fehlende Seite auswählen."
+					var expected := left if missing == "left" else right
+					if puzzle_answer != str(expected):
+						return "Zahlenhaus: Die Lösung muss die fehlende Seite sein."
+				"missing_number":
+					var value: Variant = _parse_puzzle_equation(_puzzle_equation_tokens(task))
+					if value == null:
+						return "Fehlende Zahl: Bitte eine Rechnung wie „4 + ? = 10“ eintragen."
+					if puzzle_answer != str(value):
+						return "Fehlende Zahl: Die Lösung passt nicht zur Rechnung."
+				"clock_read":
+					var hour := int(task.get("clock_hour", 0))
+					var minute := int(task.get("clock_minute", 0))
+					if hour < 1 or hour > 12:
+						return "Uhrzeit: Die Stunde muss zwischen 1 und 12 liegen."
+					if minute < 0 or minute > 59 or minute % 5 != 0:
+						return "Uhrzeit: Die Minute muss durch 5 teilbar sein."
+					var expected_time := "%02d:%02d" % [hour, minute]
+					if puzzle_answer != expected_time:
+						return "Uhrzeit: Die Lösung muss %s sein." % expected_time
+					var clock_choices: Variant = task.get("choices", [])
+					if not (clock_choices is Array) or (clock_choices as Array).size() < 3:
+						return "Uhrzeit: Bitte mindestens drei Zeitangaben anlegen."
+					var clock_found := false
+					for raw_choice in (clock_choices as Array):
+						var choice_value := str((raw_choice as Dictionary).get("value", "")) if raw_choice is Dictionary else str(raw_choice)
+						if choice_value == puzzle_answer:
+							clock_found = true
+							break
+					if not clock_found:
+						return "Uhrzeit: Die Lösung muss unter den Zeitangaben sein."
+				"number_trace":
+					var glyph := str(task.get("glyph", "")).strip_edges()
+					if not glyph.is_valid_int() or glyph.length() != 1:
+						return "Zahl nachspuren: Bitte eine Ziffer 0–9 wählen."
+					var waypoints: Variant = task.get("waypoints", [])
+					if not (waypoints is Array) or (waypoints as Array).size() < 3:
+						return "Zahl nachspuren: Bitte mindestens drei Wegpunkte angeben."
+					if puzzle_answer != glyph:
+						return "Zahl nachspuren: Die Lösung muss die Ziffer sein."
+				"sound_picture":
+					var sound_animal_id := str(task.get("animal", "")).strip_edges()
+					if sound_animal_id.is_empty() or not AnimalSounds.has_sound(sound_animal_id):
+						return "Geräusch zu Bild: Bitte eine Tierstimme wählen."
+					var sound_choices: Variant = task.get("choices", [])
+					if not (sound_choices is Array) or (sound_choices as Array).size() < 2:
+						return "Geräusch zu Bild: Bitte mindestens zwei Tierbilder anlegen."
+					var sound_found := false
+					for raw_choice in (sound_choices as Array):
+						var choice_value := str((raw_choice as Dictionary).get("value", "")) if raw_choice is Dictionary else str(raw_choice)
+						if choice_value == puzzle_answer:
+							sound_found = true
+							break
+					if not sound_found:
+						return "Geräusch zu Bild: Die Lösung muss unter den Tierbildern sein."
+				_:
+					return "Bitte eine Puzzle-Art wählen."
 		"place_parts":
 			var place_pieces: Variant = task.get("pieces", [])
 			var place_slots: Variant = task.get("slots", [])

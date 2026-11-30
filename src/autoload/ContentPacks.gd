@@ -29,7 +29,7 @@ const SUPPORTED_TASK_TYPES := [
 	"scene_tap", "story", "spot_error", "number_line", "balance",
 	"bar_model", "clock_set", "money_pay", "trace", "tap_rhythm",
 	"teach_fill", "experiment", "scenario", "source_check", "learn_quiz",
-	"place_parts", "code", "parsons", "predict", "trace_path"
+	"place_parts", "puzzle", "code", "parsons", "predict", "trace_path"
 ]
 
 var _root := ROOT

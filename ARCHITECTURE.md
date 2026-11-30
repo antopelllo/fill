@@ -3,7 +3,7 @@
 Zentrale Datei-Map und Modul-Übersicht. Diese Datei ist die erste Anlaufstelle für
 Entwicklung und KI-gestützte Bugfixes: nur die hier gelisteten, betroffenen Dateien lesen.
 
-**Stand:** Schritt 6 abgeschlossen (FillCode, FillEnglish, Lemon Jump, Fill Catcher, Minigame-Hub) inkl. Vorschul-Visuals (Bilder-Rechnen & Mengen-Drag) und FillCode-Stufen 1–5. Neu: Aufgabentyp **`place_parts`** („An die richtige Stelle“) mit Bildpuzzle-Boards für Schneemann, Körper, Organe, Auto und Computer.
+**Stand:** Schritt 6 abgeschlossen (FillCode, FillEnglish, Lemon Jump, Fill Catcher, Minigame-Hub) inkl. Vorschul-Visuals (Bilder-Rechnen & Mengen-Drag) und FillCode-Stufen 1–5. Neu: Aufgabentyp **`place_parts`** („An die richtige Stelle“) mit Bildpuzzle-Boards für Schneemann, Körper, Organe, Auto und Computer. Dazu der Aufgabentyp **`puzzle`** mit Zahlenhäusern, fehlenden Zahlen, Uhrzeit lesen, Zahlen nachspuren und Geräusch-zu-Bild-Ziehen.
 **Engine:** Godot 4.7 (GDScript), Landscape, Basisauflösung 1280x720,
 `canvas_items`-Stretch, `gl_compatibility`, Nearest-Filter für Pixel-Art.
 
@@ -16,7 +16,7 @@ Entwicklung und KI-gestützte Bugfixes: nur die hier gelisteten, betroffenen Dat
 - Vorlesen ausschließlich über `TTSManager`; Soundeffekte über `SFXManager`.
 - Fächer werden ausschließlich über `SubjectRegistry` registriert und geladen.
 - Fortschritt/Lernzeit ausschließlich über `AnalyticsManager`.
-- UI-Texte deutsch, kindgerecht, große Touch-Ziele (mind. 64 px).
+- UI-Texte deutsch, kindgerecht, große Touch-Ziele (mind. 56 px, Hauptaktionen ≥ 60 px).
 - GDScript voll typisiert, keine toten Pfade, keine Platzhalter-Logik.
 
 ## 2. Datei-Map
@@ -79,7 +79,8 @@ res://
 │   ├── generate_place_assets.py        ✅ Boards/Teile für place_parts zeichnen (Pillow)
 │   ├── author_place_sections.py        ✅ place_parts-Abschnitte der Sach-JSONs pflegen
 │   ├── check_placement.gd              ✅ place_parts-Board, Drag-Nutzlast, Antworten, UI
-│   ├── check_math.gd                   ✅ Math-Generator-Test (63 Abschnitte × 50 × 10 Aufgaben)
+│   ├── check_puzzle.gd                 ✅ Puzzle-Arten, Numpad/Uhr/Trace/Drag, Generator
+│   ├── check_math.gd                   ✅ Math-Generator-Test (71 Abschnitte × 50 × 10 Aufgaben)
 │   ├── check_credits.gd                ✅ Credits-Screen, Lizenztexte, Elternbereich-Button
 │   ├── check_save.gd                   ✅ PIN-Hash/-Migration/-Sperre, Backup-Fallback
 │   ├── check_content_packs.gd          ✅ Import, Override, Loader, Entfernen
@@ -112,7 +113,7 @@ res://
     │   ├── ComingSoonView.tscn / .gd    ✅ Fill mit Holzschild, Zurück-Button
     │   ├── GradeSelector.tscn / .gd     ✅ Vorschule bis Klasse 4
     │   ├── LessonShell.tscn / .gd       ✅ Lektions-UI, Bild-/Drag-/Kontextaufgaben
-    │   ├── LessonControllerBase.gd      ✅ gemeinsame 10-Aufgaben-/50%-Logik
+    │   ├── LessonControllerBase.gd      ✅ gemeinsame 10-Aufgaben-/60-%-Logik
     │   ├── NumpadUI.tscn / .gd          ✅ Ziffern + Bestätigen (✓)
     │   ├── FullKeyboardUI.tscn / .gd    ✅ QWERTZ-Kinder-Tastatur
     │   ├── SpeakerButton.tscn / .gd     ✅ Vorlese-Trigger (TTS)
@@ -123,6 +124,7 @@ res://
     │   ├── PlacementBoard.gd            ✅ Bildpuzzle-Board für place_parts (Felder, Teile, Vorbelegung)
     │   ├── PlacementSlot.gd             ✅ Zielfeld mit Schattenbild, Tap-/Drop-Ziel
     │   ├── PlacementPiece.gd            ✅ ziehbares Puzzle-Teil mit Bild und Label
+    │   ├── NumberHouse.gd               ✅ gezeichnetes Zahlenhaus für puzzle
     │   └── CreditsView.tscn / .gd       ✅ „Über Fill & Lizenzen“ (Version, Reiter, Lizenztexte)
     │
     ├── parent_zone/
@@ -141,7 +143,7 @@ res://
     │
     ├── subjects/
     │   ├── fill_math/
-    │   │   ├── MathGenerator.gd         ✅ CURRICULUM (63 Abschnitte), Grundrechenarten, Geometrie, Uhrzeit, Geld, Größen, schriftliche Verfahren, Körper, Zufall
+    │   │   ├── MathGenerator.gd         ✅ CURRICULUM (71 Abschnitte), Grundrechenarten, Geometrie, Uhrzeit, Geld, Größen, schriftliche Verfahren, Körper, Zufall
     │   │   ├── MathRunner.tscn          ✅ Lektions-Runner (Numpad/Choice)
     │   │   └── MathRunner.gd            ✅ Runner-Logik mit section_progress
     │   ├── fill_deutsch/
@@ -204,6 +206,16 @@ Ränder adaptiv (18–56 px). Auf Android/iOS kommen die Insets der Safe Area
 (Notch/Statusleiste) auf die markierten `RootMargin`-Container und die
 LessonShell-Ränder. Opt-in über `metadata/responsive_margins = true` (adaptiv)
 bzw. `"safe"` (nur Safe Area).
+
+**Layout-Regel für Aufgabenbereiche:** Karten und Eingabefelder dürfen ihre
+Höhe nie aus einer Größe ableiten, die sie selbst beeinflussen
+(`column.size.y`, `card.size` o. ä.). Das erzeugt eine Rückkopplung: Die
+Mindesthöhe wächst bei jedem Layout-Durchlauf, bis der Inhalt Kopfzeile,
+Seitenleiste und Ziel-Leiste verdeckt. Verfügbare Höhe immer aus der festen
+Shell-/Viewport-Größe minus feste Offsets berechnen, die Karte auf
+`min(Inhalt, verfügbar)` begrenzen und `Control.SIZE_EXPAND_FILL` in einem
+`ScrollContainer` vermeiden. `tools/check_puzzle.gd` prüft diese Grenzen für
+alle Puzzle-Arten automatisch.
 
 ### SaveManager
 
@@ -509,7 +521,8 @@ eine Münze + Belohnungsanimation; sonst 0 Münzen und Neustart-Aufforderung.
    Choice), `order` (Kacheln in eine Slot-Reihe, Tippen/Drag), `dictation`
    (JSON-Diktat), `choice`, `drag`, `drag_count` (Mengen-Drag mit mehreren
    Items), `place_parts` (Teile an die richtige Stelle im Bild ziehen oder
-   antippen) oder `audio`. Alle Typen können
+   antippen), `puzzle` (Zahlenhaus, fehlende Zahl, Uhrzeit lesen, Zahl
+   nachspuren, Geräusch zu Bild ziehen) oder `audio`. Alle Typen können
    `prompt_image` (max. ~96 px, Nearest) und `passage` (scrollbar, 22 px) tragen;
    der Vorlese-Button liest Passage + Prompt. Choice-Objekte mit `color` werden
    als Farbfelder dargestellt (`hide_label` blendet die Beschriftung aus, das
@@ -649,6 +662,14 @@ gleichem `value` sind austauschbar (z. B. zwei Arme), die Anzahl der Teile und
 Felder pro Wert muss übereinstimmen. `prefilled` enthält Slot-IDs, die schon
 mit ihrem richtigen Teil belegt starten; diese Teile liegen nicht in der
 Ablage. `explanation` öffnet den seitlichen „Warum?“-Button.
+`puzzle` bündelt fünf Arten über `puzzle_kind`: `number_house` (`roof`, `left`,
+`right`, `missing`), `missing_number` (`equation` mit genau einem `?`),
+`clock_read` (`clock_hour`, `clock_minute`, `choices` im Format `HH:MM`),
+`number_trace` (`glyph`, `waypoints`, `min_coverage`, `trace_tolerance`) und
+`sound_picture` (`animal`, `choices` mit Bildern; Antwort = Tiername).
+Zahlenhaus und fehlende Zahl nutzen den Zahlenblock, Uhrzeit lesen das
+Ziffernblatt mit Auswahl, Zahl nachspuren die TraceCanvas und Geräusch zu Bild
+den Tierstimmen-Button plus Drag-and-Drop.
 Optionale Felder:
 `prompt_image` (Bild über/neben dem Prompt), `passage` (scrollbarer Lesetext,
 22 px; Vorlesen liest Passage + Prompt), Choice-`color`/`hide_label`.
@@ -702,11 +723,18 @@ Der Generator-Editor unterstützt alle Lesson-Typen aus `LessonShell`
 `visual_numpad`, `visual_choice`, `drag_count`, `match_pairs`, `memory`,
 `sort_bins`, `scene_tap`, `story`, `spot_error`, `teach_fill`, `number_line`,
 `balance`, `bar_model`, `clock_set`, `money_pay`, `trace`, `tap_rhythm`,
-`experiment`, `scenario`, `source_check`, `learn_quiz`, `place_parts`) sowie
-`code` für FillCode. Die Masken sind klick-/listenbasiert (Körbe und Karten,
+`experiment`, `scenario`, `source_check`, `learn_quiz`, `place_parts`,
+`puzzle`) sowie
+`code` für FillCode. Der eigenständige HTML-Creator unter `creator/` bietet
+zusätzlich `puzzle` (fünf Arten) und `place_parts` als eigene Formulare an.
+Der Eltern-Generator zeigt außerdem eine Live-Vorschau der aktuellen Aufgabe
+(Prompt, Antworten, Zahlenhaus, Uhr, Nachspur-Ziffer, Tierstimme) und berechnet
+die Lösung während der Eingabe. Die Masken sind klick-/listenbasiert (Körbe und Karten,
 Bilder, Paare, Fragen, Schritte, Prüfpunkte, Münzen, Start/Ziel); für
 `place_parts` werden Teile und Felder als JSON eingetragen, die Antwort wird
-automatisch aus den Feldern berechnet. Ein optionaler Expertenmodus blendet
+automatisch aus den Feldern berechnet. Für `puzzle` wählt der Editor die
+Puzzle-Art und zeigt die passenden Felder für Zahlenhaus, Rechnung, Uhr,
+Nachspuren und Tierstimme. Ein optionaler Expertenmodus blendet
 zusätzliches JSON für Sonderfälle ein. Jede Aufgabe kann
 einzeln gelöscht werden; ist die letzte Aufgabe entfernt, wird die JSON-Datei
 mit entfernt. Bilder werden über `AssetPicker` aus `data/picture_index.json`,
@@ -727,13 +755,14 @@ fünf `place_parts`-Abschnitte (Schneemann K0, Körperteile K1, Organe K2,
 Auto-Teile K3, Computer/Programmieren K4).
 Medienkompetenz (260 Aufgaben in 26 Abschnitten): Medienarten, Werbung,
 Privatsphäre, Passwörter, Quellen, Fake News, Netiquette, KI.
-Gesamt: **2.069 Aufgaben in 180 Abschnitten** (Deutsch 701, Englisch 483,
+Gesamt: **2.079 Aufgaben in 181 Abschnitten** (Deutsch 711, Englisch 483,
 Code 288, Sach 337, Medien 260).
-Deutsch-Inhalte (701 Aufgaben in 57 Abschnitten, didaktisch geprüft): phonologische Bewusstheit
+Deutsch-Inhalte (711 Aufgaben in 58 Abschnitten, didaktisch geprüft): phonologische Bewusstheit
 (Anlaute, Silben, Reime), Bild-Wort-Zuordnung, Hörverstehen, Diktate im
 Kontextsatz, Drag-and-Drop-Satzbausteine, Wortarten/Wortfamilien,
-Rechtschreibung, Satzzeichen, ABC, Zeitformen, vier Fälle, wörtliche Rede und
-Leseverstehen. Quelle der Aufgabenformen: Grundschul-Didaktik (ZUM
+Rechtschreibung, Satzzeichen, ABC, Zeitformen, vier Fälle, wörtliche Rede,
+Leseverstehen und zehn Geräusch-zu-Bild-Ziehaufgaben im neuen
+`puzzle`-Abschnitt „Tierstimmen ziehen“. Quelle der Aufgabenformen: Grundschul-Didaktik (ZUM
 Grundschullernportal, Medienwerkstatt Joguri, Kleine Schule,
 Bildungsbibel/Fluxlernen) – siehe Web-Recherche vom 14.11.2026.
 Englisch-Inhalte (483 Aufgaben in 40 Abschnitten): K1/K2 Hören mit englischer
@@ -741,9 +770,9 @@ TTS und Bildern/Farbfeldern, ab K3 Lesen, Order, Questions, Reading, Spelling,
 Phonics/TPR/Memory/Story-Prototyp.
 Code-Inhalte (288 Aufgaben in 24 Abschnitten): Labyrinth, Sammeln mit
 Schleifen, Fehlersuche, Sparprogramm sowie Programm-Puzzle (Parsons,
-Vorhersage, Weg-Tippen). Math ist mit 63 generativen
+Vorhersage, Weg-Tippen). Math ist mit 71 generativen
 Themenabschnitten im `CURRICULUM` strukturiert; `tools/check_math.gd` prüft
-3.150 Abschnitte/31.500 Aufgaben.
+3.550 Abschnitte/35.500 Aufgaben.
 
 ## 8. UI-Palette (aus den Referenzbildern)
 
@@ -765,7 +794,8 @@ Themenabschnitten im `CURRICULUM` strukturiert; `tools/check_math.gd` prüft
 
 Stil: große abgerundete Karten, weiße Aufgaben-Kacheln, dicker dunkler Rand,
 Fill sitzt links neben der Aufgabenbox, 10 Zitronen oben. Fonts: Noto Sans
-Regular/Bold. Touch-Ziele mindestens 60×60 px.
+Regular/Bold. Touch-Ziele mindestens 56×56 px; Hauptaktionen (Weiter/Prüfen)
+≥ 60 px, kleine Sekundär-Buttons (Tipp, Info) dürfen kompakter sein.
 
 ## 9. Qualitätssicherung
 
@@ -773,8 +803,8 @@ Regular/Bold. Touch-Ziele mindestens 60×60 px.
   Godot-MCP `godot_run_project` und Debug-Ausgabe prüfen).
 - Inhaltscheck: `python3 tools/validate_lessons.py` prüft JSON-Struktur, IDs,
   Pfade, Tippfehler und die Code-Lösbarkeit per BFS; muss 0 Fehler liefern.
-  `tools/check_math.gd` prüft zusätzlich 63 Math-Abschnitte × 50 Durchläufe ×
-  10 Aufgaben (31.500 Aufgaben) auf Duplikate, Antworttypen und Grenzen.
+  `tools/check_math.gd` prüft zusätzlich 71 Math-Abschnitte × 50 Durchläufe ×
+  10 Aufgaben (35.500 Aufgaben) auf Duplikate, Antworttypen und Grenzen.
   `tools/check_credits.gd` baut den Credits-Screen, liest alle Lizenzdateien
   und öffnet/schließt das Overlay über den Elternbereich-Button.
   `tools/check_save.gd` prüft PIN-Hashing/Migration/Sperre und den
@@ -785,6 +815,10 @@ Regular/Bold. Touch-Ziele mindestens 60×60 px.
   `accessibility_name` von Memory-Bildkarten; `tools/check_placement.gd`
   prüft alle 20 `place_parts`-Aufgaben (Felder, Vorbelegung, Drag-Nutzlast,
   Antippen, Antwort, Lösungsboard und LessonShell-Anbindung).
+  `tools/check_puzzle.gd` prüft die fünf `puzzle`-Arten im LessonShell
+  (Zahlenblock, Ziffernblatt, Nachspurfläche, Tierstimmen-Drag), die acht
+  neuen Generator-Abschnitte und dass die Aufgabenkarte bei 1280×800 innerhalb
+  des Hauptbereichs bleibt (kein Überdecken von Seitenleiste/Ziel-Leiste).
   `tools/run_checks.sh` bündelt alles, die CI nutzt denselben Einstieg.
   `tools/build_content_pack.py --check` prüft ausgelieferte Pakete.
 - Szenen-/Pfadcheck über Godot-MCP (`get_project_info`, `run_project`).
@@ -829,3 +863,4 @@ Regular/Bold. Touch-Ziele mindestens 60×60 px.
 | 5 | Fill Flight, Export-Presets, Endprüfung | ✅ |
 | 6 | FillCode, FillEnglish, Lemon Jump, Fill Catcher, Minigame-Hub | ✅ |
 | 7 | `place_parts`: Bildpuzzle-Boards, Sach-Abschnitte K0–K4, Assets, Test | ✅ |
+| 8 | `puzzle`: Zahlenhäuser, fehlende Zahlen, Uhrzeit lesen, Zahlen schreiben, Geräusch zu Bild | ✅ |

@@ -1,4 +1,4 @@
-# HANDOFF – Fill (Stand 29.11.2026)
+# HANDOFF – Fill (Stand 30.11.2026)
 
 Diese Datei ist der Einstieg für eine neue Sitzung. Für Details nur zusätzlich
 `ARCHITECTURE.md` lesen; nicht den gesamten Quellbaum scannen.
@@ -10,8 +10,9 @@ Die komplette MVP-App ist umgesetzt:
 - Godot 4.7.2, GDScript, Landscape 1280×720, GL Compatibility
 - Hauptmenü 6 Fächer (breit 6×1, schmal 3×2), ComingSoon, GradeSelector, PIN-/Elternbereich
 - Lesson Runner: 10 Zitronen, Numpad, Voll-Tastatur, Choice, Bild-Choice,
-  Drag-and-Drop (Text/Bild), Audio-Modus, 1-s-Feedback, 50 %-Regel, Münzbelohnung
-- Deutsch-Inhalte: **701 Aufgaben in 57 Abschnitten** (`data/lessons/deutsch_k0–k4.json`)
+  Drag-and-Drop (Text/Bild), Audio-Modus, 1-s-Feedback, 60 %-Regel, Münzbelohnung
+- Deutsch-Inhalte: **711 Aufgaben in 58 Abschnitten** (`data/lessons/deutsch_k0–k4.json`),
+  inkl. neuem `puzzle`-Abschnitt „Tierstimmen ziehen“ (Geräusch zu Bild)
 - Englisch-Inhalte: **483 Aufgaben in 40 Abschnitten** (Audio/Bild in K1–K2,
   Lesen/Schreiben ab K3, neuer Phonics/TPR/Story-Prototyp, Wochentage in K1);
   Code: **288 Aufgaben in 24 Abschnitten**
@@ -19,13 +20,14 @@ Die komplette MVP-App ist umgesetzt:
   inkl. fünf `place_parts`-Abschnitte (Schneemann, Körperteile, Organe,
   Auto-Teile, Computer/Programmieren)
 - Medienkompetenz: **260 Aufgaben in 26 Abschnitten** (`medien_k0–k4`)
-- Gesamt: **2.069 JSON-Aufgaben in 180 Abschnitten**
+- Gesamt: **2.079 JSON-Aufgaben in 181 Abschnitten**
 - Bildbibliothek: **143 Bilder** (127 Basis + 15 neue Medien-/Forschungs-Icons + 1 Pinguin; 21 Tiere in
   `assets/ui/animals/`, weitere in `assets/ui/pictures/<kategorie>/`) für
   Bild-Auswahl und Bild-Drag; Diktate besitzen `context`, den der Vorlese-Button
   zusammen mit dem Wort liest
-- FillMath: **63 generative Themenabschnitte** in `MathGenerator.CURRICULUM`
-  (neu: interaktiver Zahlenstrahl, Waage, Uhr, Geld, Streifenmodell),
+- FillMath: **71 generative Themenabschnitte** in `MathGenerator.CURRICULUM`
+  (neu: interaktiver Zahlenstrahl, Waage, Uhr, Geld, Streifenmodell, Zahlenhaus,
+  fehlende Zahl, Uhrzeit lesen, Zahlen nachspuren),
   Fortschritt pro Klasse über `section_progress`
 - Mini-Games **Fill Flight, Lemon Jump, Fill Catcher** mit Münzabzug,
   Highscore, Eltern-Toggle, Medaillen, „So geht's“-Tutorial, Touch-Gesten,
@@ -41,7 +43,7 @@ Die komplette MVP-App ist umgesetzt:
 
 ## Builds
 
-- Web: `build/web/` – permissiver 1.0.4-Build **43 MB** (nur Browser-TTS).
+- Web: `build/web/` – permissiver 1.0.5-Build **44 MB** (nur Browser-TTS).
   Optional mit Piper-Paket **~306 MB** (WASM, ONNX Runtime, Thorsten + Cori);
   GPLv3-Quellenangebot `SOURCE-OFFER.md`, Lizenzen in `LICENSES/`.
   Im Desktop-Chromium getestet: Start, Profil, Elternbereich, Credits-Screen,
@@ -55,14 +57,32 @@ Die komplette MVP-App ist umgesetzt:
 - AAB/APK: Gradle-Buildvorlage installiert (`android/build/`, per `.gitignore`
   ausgeschlossen); Release-Keystore liegt unter
   `~/.config/fill/fill-release.keystore` (Alias `fill`, Passwort separat).
-  1.0.4 signiert gebaut und geprüft (`apksigner`/`jarsigner`), siehe
-  `dist/fill-1.0.4/` und `RELEASE.md`.
+  1.0.5 signiert gebaut und geprüft (`apksigner`/`jarsigner`), siehe
+  `dist/fill-1.0.5/` und `RELEASE.md`.
 - Export-Templates installiert unter `~/.local/share/godot/export_templates/4.7.2.stable`
 - Java-SDK in Godot: `/home/anto/android-studio/jbr`
 - Debug-Keystore: `~/.local/share/godot/keystores/debug.keystore`
 
 ## Letzte Änderungen
 
+- Release 1.0.5 (30.11.2026): versionCode 6; neuer Aufgabentyp `puzzle`
+  (Zahlenhaus, fehlende Zahl, Uhrzeit, Nachspuren, Geräusch zu Bild),
+  acht neue Mathe-Abschnitte, Deutsch „Tierstimmen ziehen“ und
+  Generator-Live-Vorschau. Signierte APK/AAB (je 29 MB), F-Droid-APK und
+  itch-Web-ZIP (13 MB) unter `dist/fill-1.0.5/`; alle Checks grün.
+- **Puzzle-Pakete + Tippziele (30.11.2026):** `ContentPacks` akzeptiert den
+  Aufgabentyp `puzzle` jetzt auch im Paketimport und im Generator-Export
+  (`tools/check_content_packs.gd` deckt beides ab). Der Zahlenblock schrumpft
+  nicht mehr unter 56 px pro Taste, Uhr-Antworten sind 64 px hoch;
+  `tools/check_puzzle.gd` prüft zusätzlich Antwortabgabe, Tippzielhöhen und das
+  Layout bei 1280×720. Doku auf 60 %-Regel und Version 1.0.4 gebracht.
+- **Layout-Fix Aufgabenkarte (30.11.2026):** Die `puzzle`-Karte wuchs durch
+  eine Rückkopplung in `_sync_input_host_height` über den ganzen Bildschirm
+  und verdeckte Kopfzeile, Seitenleiste und Ziel-Leiste. Die verfügbare Höhe
+  wird jetzt aus der festen Shell-Größe (nicht aus `column.size.y`) berechnet,
+  die Karte bleibt auf `min(Inhalt, verfügbar)` begrenzt und der Eingabe-Host
+  dehnt sich nicht mehr vertikal aus. `tools/check_puzzle.gd` prüft die Grenzen
+  für alle fünf Puzzle-Arten bei 1280×800; Regel in `ARCHITECTURE.md`.
 - **Neu: Aufgabentyp `place_parts` („An die richtige Stelle“, 29.11.2026).**
   Kindgerechtes Bildpuzzle: Teile per Drag-and-Drop oder Antippen in
   markierte Felder setzen, mit Schattenbildern, großen Touch-Zielen,
@@ -153,7 +173,7 @@ Die komplette MVP-App ist umgesetzt:
   Bereich (keine `english_k0.json`-Warnung mehr in der Vorschule).
 - Lizenz-/Credits-Bildschirm: `src/core_ui/CreditsView.tscn/.gd`, erreichbar
   über Elternbereich → „Über Fill & Lizenzen“. Zwei Reiter (Über Fill /
-  Lizenztexte), Versionsnummer aus `application/config/version` (1.0.1),
+  Lizenztexte), Versionsnummer aus `application/config/version`,
   vollständige Texte aus `res://LICENSES/` + `LICENSE` + `THIRD-PARTY-NOTICES.md`.
   Zusätzlich „Kontakt & Rechtliches“ mit GitHub-Issues, Datenschutz-URL und
   Quellcode (Buttons öffnen den Browser; nur im Elternbereich).
@@ -491,7 +511,7 @@ ANDROID_HOME=/home/anto/Android/Sdk JAVA_HOME=/home/anto/android-studio/jbr \
 1. **Web-Export-Hänger:** Am 24.11.2026 nicht reproduzierbar (2–3 s, Exit 0,
    auch bei laufendem Editor). `tools/build_web.sh` behandelt einen Timeout
    jetzt nur dann als Erfolg, wenn alle Export-Artefakte frisch sind.
-2. **Play-Upload:** Keystore, APK/AAB und Vorlage sind fertig (1.0.4 gebaut).
+2. **Play-Upload:** Keystore, APK/AAB und Vorlage sind fertig (1.0.5 gebaut).
    Offen sind der Android-Gerätetest (`RELEASE.md` §4) und der Upload in die
    Play Console. Details in `RELEASE.md`.
 3. **Web-Größe:** Mit Piper 305 MB, ohne Piper (`FILL_NO_PIPER=1`) 43 MB. Für
@@ -508,10 +528,10 @@ ANDROID_HOME=/home/anto/Android/Sdk JAVA_HOME=/home/anto/android-studio/jbr \
 7. **Automatisierte Tests:** `tools/run_checks.sh` bündelt Validator (0/0),
    Marken-Check, Import, `check_save.gd`, `check_scenes.gd` (25 Szenen),
    `check_lesson_ui.gd`, `check_credits.gd` und `check_math.gd`
-   (31.500 Aufgaben). CI:
+   (35.500 Aufgaben). CI:
    `.github/workflows/ci.yml`. Visuelle Abnahme bleibt ad hoc.
-8. **Remote/Release-Tags:** `origin` zeigt auf GitHub; `v1.0.0`–`v1.0.3` sind
-   veröffentlicht. `v1.0.4` wird mit diesem Stand gepusht; die
+8. **Remote/Release-Tags:** `origin` zeigt auf GitHub; `v1.0.0`–`v1.0.4` sind
+   veröffentlicht. `v1.0.5` wird mit diesem Stand gepusht; die
    Content-Workflows laufen bei `content-*`-Tags.
 9. **Asset-Quellen:** 23 PNGs (u. a. App-/Ziel-/Glühbirnen-Icon,
    Minigame-Karten, Medien/Forschen) haben noch keine `.aseprite`-Quelle;

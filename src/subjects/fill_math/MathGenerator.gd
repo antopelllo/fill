@@ -26,7 +26,10 @@ const CURRICULUM := {
 		{"id": "k0_s05", "title": "Bilder-Minus", "topics": ["visual_sub"]},
 		{"id": "k0_s06", "title": "Formen erkennen", "topics": ["shapes_picture"]},
 		{"id": "k0_s07", "title": "Reihen fortsetzen", "topics": ["sequence"]},
-		{"id": "k0_s08", "title": "Mix", "topics": ["count", "drag_count", "compare_groups", "visual_add", "visual_sub", "shapes_picture", "sequence"]}
+		{"id": "k0_s08", "title": "Mix", "topics": ["count", "drag_count", "compare_groups", "visual_add", "visual_sub", "shapes_picture", "sequence"]},
+		{"id": "k0_s09", "title": "Zahlen schreiben", "topics": ["number_trace"]},
+		{"id": "k0_s10", "title": "Zahlenhäuser", "topics": ["number_house"]},
+		{"id": "k0_s11", "title": "Welche Zahl fehlt?", "topics": ["missing_number_10"]}
 	],
 	1: [
 		{"id": "k1_s01", "title": "Zahlen bis 20", "topics": ["numbers_20"]},
@@ -41,7 +44,10 @@ const CURRICULUM := {
 		{"id": "k1_s10", "title": "Sachaufgaben", "topics": ["word_problem_1"]},
 		{"id": "k1_s11", "title": "Mix", "topics": ["numbers_20", "compare_numbers", "decompose", "add_sub_10", "double_half", "cross_ten", "clock", "money_coins", "geometry", "word_problem_1"]},
 		{"id": "k1_s12", "title": "Am Zahlenstrahl", "topics": ["number_line_estimation"]},
-		{"id": "k1_s13", "title": "Die Waage", "topics": ["balance"]}
+		{"id": "k1_s13", "title": "Die Waage", "topics": ["balance"]},
+		{"id": "k1_s14", "title": "Zahlenhäuser", "topics": ["number_house"]},
+		{"id": "k1_s15", "title": "Welche Zahl fehlt?", "topics": ["missing_number_20"]},
+		{"id": "k1_s16", "title": "Uhrzeit lesen", "topics": ["clock_read"]}
 	],
 	2: [
 		{"id": "k2_s01", "title": "Zahlen bis 100", "topics": ["place_value_100"]},
@@ -58,7 +64,9 @@ const CURRICULUM := {
 		{"id": "k2_s12", "title": "Mix", "topics": ["place_value_100", "compare_numbers_100", "add_sub_100", "add_sub_100_carry", "times_core", "times_all", "division", "clock", "money", "length_cm_m", "word_problem_2"]},
 		{"id": "k2_s13", "title": "Interaktiv: Strahl, Waage, Uhr, Geld", "topics": ["number_line_estimation", "balance", "clock_set", "money_pay"]},
 		{"id": "k2_s14", "title": "Uhr stellen", "topics": ["clock_set"]},
-		{"id": "k2_s15", "title": "Geld bezahlen", "topics": ["money_pay"]}
+		{"id": "k2_s15", "title": "Geld bezahlen", "topics": ["money_pay"]},
+		{"id": "k2_s16", "title": "Zahlenhäuser bis 100", "topics": ["number_house"]},
+		{"id": "k2_s17", "title": "Uhrzeit lesen", "topics": ["clock_read"]}
 	],
 	3: [
 		{"id": "k3_s01", "title": "Zahlen bis 1000", "topics": ["place_value_1000"]},
@@ -113,11 +121,26 @@ const CLOCK_STEPS := [15, 30, 45, 60]
 const CLOCK_MINUTES_K1 := [0, 30]
 const CLOCK_STEPS_K1 := [30, 60]
 
+const DIGIT_WAYPOINTS := {
+	"0": [[0.5, 0.2], [0.7, 0.5], [0.5, 0.8], [0.3, 0.5], [0.5, 0.2]],
+	"1": [[0.4, 0.3], [0.5, 0.2], [0.5, 0.8], [0.35, 0.8]],
+	"2": [[0.32, 0.3], [0.5, 0.2], [0.68, 0.3], [0.35, 0.8], [0.7, 0.8]],
+	"3": [[0.32, 0.25], [0.6, 0.2], [0.62, 0.45], [0.45, 0.5], [0.65, 0.6], [0.6, 0.8], [0.32, 0.78]],
+	"4": [[0.6, 0.2], [0.3, 0.6], [0.7, 0.6], [0.6, 0.2], [0.6, 0.8]],
+	"5": [[0.65, 0.2], [0.35, 0.2], [0.35, 0.45], [0.6, 0.45], [0.65, 0.65], [0.5, 0.8], [0.3, 0.75]],
+	"6": [[0.6, 0.2], [0.4, 0.35], [0.32, 0.6], [0.4, 0.8], [0.6, 0.75], [0.65, 0.6], [0.5, 0.48], [0.35, 0.55]],
+	"7": [[0.3, 0.2], [0.7, 0.2], [0.45, 0.8]],
+	"8": [[0.5, 0.45], [0.35, 0.35], [0.5, 0.2], [0.65, 0.35], [0.5, 0.45], [0.35, 0.65], [0.5, 0.8], [0.65, 0.65], [0.5, 0.45]],
+	"9": [[0.65, 0.45], [0.5, 0.3], [0.35, 0.45], [0.4, 0.6], [0.55, 0.6], [0.65, 0.45], [0.6, 0.75], [0.45, 0.8]]
+}
+
 const PURE_TOPICS := [
 	"arithmetic", "times", "add_sub_10", "add_sub_100", "add_sub_100_carry",
 	"add_sub_1000", "cross_ten", "decompose", "times_core", "times_all",
 	"times_pro", "division", "division_remainder", "written_add", "written_sub",
-	"written_add_sub", "written_mul", "written_div", "rounding_estimate"
+	"written_add_sub", "written_mul", "written_div", "rounding_estimate",
+	"number_house", "missing_number_10", "missing_number_20", "clock_read",
+	"number_trace"
 ]
 
 const ONES := ["", "ein", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun"]
@@ -282,6 +305,16 @@ static func _task_for_topic(topic: String, grade: int, rng: RandomNumberGenerato
 			return _clock_set_task(rng)
 		"money_pay":
 			return _money_pay_task(rng)
+		"number_house":
+			return _number_house_task(rng, grade)
+		"missing_number_10":
+			return _missing_number_task(rng, 10)
+		"missing_number_20":
+			return _missing_number_task(rng, 20)
+		"clock_read":
+			return _clock_read_task(rng, grade)
+		"number_trace":
+			return _number_trace_task(rng)
 		"bar_model":
 			return _bar_model_task(rng)
 		"place_value_100":
@@ -793,6 +826,116 @@ static func _decompose_task(rng: RandomNumberGenerator) -> Dictionary:
 	var answer := 10 - part
 	var prompt := "10 = %d + ?" % part
 	return _numpad_task(prompt, "Welche Zahl fehlt? 10 ist %d plus wie viel?" % part, answer)
+
+
+static func _number_house_task(rng: RandomNumberGenerator, grade: int) -> Dictionary:
+	var roof := rng.randi_range(6, 10)
+	if grade >= 2:
+		roof = rng.randi_range(21, 100)
+	var left := rng.randi_range(1, roof - 1)
+	var right := roof - left
+	var missing_left := rng.randi_range(0, 1) == 0
+	var answer := left if missing_left else right
+	var prompt := ""
+	if missing_left:
+		prompt = "Zahlenhaus: Oben %d, rechts %d. Welche Zahl fehlt links?" % [roof, right]
+	else:
+		prompt = "Zahlenhaus: Oben %d, links %d. Welche Zahl fehlt rechts?" % [roof, left]
+	var known := right if missing_left else left
+	return {
+		"type": "puzzle",
+		"puzzle_kind": "number_house",
+		"prompt": prompt,
+		"spoken": "Im Zahlenhaus steht oben %d. Auf einer Seite steht %d. Welche Zahl fehlt auf der anderen Seite?" % [roof, known],
+		"answer": str(answer),
+		"roof": roof,
+		"left": left,
+		"right": right,
+		"missing": "left" if missing_left else "right"
+	}
+
+
+static func _missing_number_task(rng: RandomNumberGenerator, limit: int) -> Dictionary:
+	var total := rng.randi_range(2, limit)
+	var part := rng.randi_range(1, total - 1)
+	var other := total - part
+	var equation: Array[String] = []
+	var answer := 0
+	match rng.randi_range(0, 3):
+		0:
+			equation = [str(part), "+", "?", "=", str(total)]
+			answer = other
+		1:
+			equation = ["?", "+", str(other), "=", str(total)]
+			answer = part
+		2:
+			equation = [str(total), "-", "?", "=", str(part)]
+			answer = other
+		_:
+			equation = ["?", "-", str(other), "=", str(part)]
+			answer = total
+	var prompt := "Trage die passende Zahl ein: " + " ".join(equation)
+	return {
+		"type": "puzzle",
+		"puzzle_kind": "missing_number",
+		"prompt": prompt,
+		"spoken": prompt,
+		"answer": str(answer),
+		"equation": equation
+	}
+
+
+static func _clock_read_task(rng: RandomNumberGenerator, grade: int) -> Dictionary:
+	var minute_values: Array = CLOCK_MINUTES_K1 if grade <= 1 else CLOCK_MINUTES
+	var hour := rng.randi_range(1, 12)
+	var minute := int(minute_values[rng.randi_range(0, minute_values.size() - 1)])
+	var answer := "%02d:%02d" % [hour, minute]
+	var options: Array[String] = [answer]
+	var guard := 0
+	while options.size() < 4 and guard < 60:
+		guard += 1
+		var choice_hour := hour
+		var choice_minute := minute
+		match rng.randi_range(0, 2):
+			0:
+				choice_hour = posmod(hour + rng.randi_range(1, 3) - 1, 12) + 1
+			1:
+				choice_minute = int(minute_values[rng.randi_range(0, minute_values.size() - 1)])
+			_:
+				choice_hour = posmod(hour - rng.randi_range(1, 3) - 1, 12) + 1
+		var candidate := "%02d:%02d" % [choice_hour, choice_minute]
+		if not options.has(candidate):
+			options.append(candidate)
+	if options.size() < 3:
+		options.append("%02d:%02d" % [posmod(hour, 12) + 1, posmod(minute + 30, 60)])
+	var person := str(NAMES[rng.randi_range(0, NAMES.size() - 1)])
+	var prompt := "%s schaut auf die Uhr. Wie viel Uhr ist es?" % person
+	return {
+		"type": "puzzle",
+		"puzzle_kind": "clock_read",
+		"prompt": prompt,
+		"spoken": prompt,
+		"answer": answer,
+		"clock_hour": hour,
+		"clock_minute": minute,
+		"choices": options
+	}
+
+
+static func _number_trace_task(rng: RandomNumberGenerator) -> Dictionary:
+	var digit := str(rng.randi_range(0, 9))
+	var prompt := "Spure die Zahl %s mit dem Finger nach." % digit
+	return {
+		"type": "puzzle",
+		"puzzle_kind": "number_trace",
+		"prompt": prompt,
+		"spoken": prompt,
+		"answer": digit,
+		"glyph": digit,
+		"waypoints": (DIGIT_WAYPOINTS.get(digit, []) as Array).duplicate(true),
+		"min_coverage": 0.4,
+		"trace_tolerance": 0.22
+	}
 
 
 static func _add_sub_task(rng: RandomNumberGenerator, limit: int) -> Dictionary:

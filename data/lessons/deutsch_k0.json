@@ -3520,6 +3520,333 @@
           "trace_tolerance": 0.22
         }
       ]
+    },
+    {
+      "id": "de_k0_s11",
+      "title": "Tierstimmen ziehen",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "de_k0_s11_t01",
+          "type": "puzzle",
+          "puzzle_kind": "sound_picture",
+          "prompt": "Hör zu und ziehe das passende Bild in den Rahmen.",
+          "spoken": "Hör zu und ziehe das passende Bild in den Rahmen.",
+          "animal": "hund",
+          "choice_language": "de",
+          "answer": "Hund",
+          "choices": [
+            {
+              "value": "Hund",
+              "label": "Hund",
+              "image": "res://assets/ui/animals/hund.png"
+            },
+            {
+              "value": "Katze",
+              "label": "Katze",
+              "image": "res://assets/ui/animals/katze.png"
+            },
+            {
+              "value": "Schwein",
+              "label": "Schwein",
+              "image": "res://assets/ui/animals/schwein.png"
+            },
+            {
+              "value": "Frosch",
+              "label": "Frosch",
+              "image": "res://assets/ui/animals/frosch.png"
+            }
+          ]
+        },
+        {
+          "id": "de_k0_s11_t02",
+          "type": "puzzle",
+          "puzzle_kind": "sound_picture",
+          "prompt": "Hör zu und ziehe das passende Bild in den Rahmen.",
+          "spoken": "Hör zu und ziehe das passende Bild in den Rahmen.",
+          "animal": "katze",
+          "choice_language": "de",
+          "answer": "Katze",
+          "choices": [
+            {
+              "value": "Kuh",
+              "label": "Kuh",
+              "image": "res://assets/ui/animals/kuh.png"
+            },
+            {
+              "value": "Schaf",
+              "label": "Schaf",
+              "image": "res://assets/ui/animals/schaf.png"
+            },
+            {
+              "value": "Eule",
+              "label": "Eule",
+              "image": "res://assets/ui/animals/eule.png"
+            },
+            {
+              "value": "Katze",
+              "label": "Katze",
+              "image": "res://assets/ui/animals/katze.png"
+            }
+          ]
+        },
+        {
+          "id": "de_k0_s11_t03",
+          "type": "puzzle",
+          "puzzle_kind": "sound_picture",
+          "prompt": "Hör zu und ziehe das passende Bild in den Rahmen.",
+          "spoken": "Hör zu und ziehe das passende Bild in den Rahmen.",
+          "animal": "kuh",
+          "choice_language": "de",
+          "answer": "Kuh",
+          "choices": [
+            {
+              "value": "Kuh",
+              "label": "Kuh",
+              "image": "res://assets/ui/animals/kuh.png"
+            },
+            {
+              "value": "Ente",
+              "label": "Ente",
+              "image": "res://assets/ui/animals/ente.png"
+            },
+            {
+              "value": "Pferd",
+              "label": "Pferd",
+              "image": "res://assets/ui/animals/pferd.png"
+            },
+            {
+              "value": "Vogel",
+              "label": "Vogel",
+              "image": "res://assets/ui/animals/vogel.png"
+            }
+          ]
+        },
+        {
+          "id": "de_k0_s11_t04",
+          "type": "puzzle",
+          "puzzle_kind": "sound_picture",
+          "prompt": "Hör zu und ziehe das passende Bild in den Rahmen.",
+          "spoken": "Hör zu und ziehe das passende Bild in den Rahmen.",
+          "animal": "ente",
+          "choice_language": "de",
+          "answer": "Ente",
+          "choices": [
+            {
+              "value": "Schwein",
+              "label": "Schwein",
+              "image": "res://assets/ui/animals/schwein.png"
+            },
+            {
+              "value": "Frosch",
+              "label": "Frosch",
+              "image": "res://assets/ui/animals/frosch.png"
+            },
+            {
+              "value": "Hund",
+              "label": "Hund",
+              "image": "res://assets/ui/animals/hund.png"
+            },
+            {
+              "value": "Ente",
+              "label": "Ente",
+              "image": "res://assets/ui/animals/ente.png"
+            }
+          ]
+        },
+        {
+          "id": "de_k0_s11_t05",
+          "type": "puzzle",
+          "puzzle_kind": "sound_picture",
+          "prompt": "Hör zu und ziehe das passende Bild in den Rahmen.",
+          "spoken": "Hör zu und ziehe das passende Bild in den Rahmen.",
+          "animal": "schwein",
+          "choice_language": "de",
+          "answer": "Schwein",
+          "choices": [
+            {
+              "value": "Schwein",
+              "label": "Schwein",
+              "image": "res://assets/ui/animals/schwein.png"
+            },
+            {
+              "value": "Schaf",
+              "label": "Schaf",
+              "image": "res://assets/ui/animals/schaf.png"
+            },
+            {
+              "value": "Eule",
+              "label": "Eule",
+              "image": "res://assets/ui/animals/eule.png"
+            },
+            {
+              "value": "Katze",
+              "label": "Katze",
+              "image": "res://assets/ui/animals/katze.png"
+            }
+          ]
+        },
+        {
+          "id": "de_k0_s11_t06",
+          "type": "puzzle",
+          "puzzle_kind": "sound_picture",
+          "prompt": "Hör zu und ziehe das passende Bild in den Rahmen.",
+          "spoken": "Hör zu und ziehe das passende Bild in den Rahmen.",
+          "animal": "schaf",
+          "choice_language": "de",
+          "answer": "Schaf",
+          "choices": [
+            {
+              "value": "Pferd",
+              "label": "Pferd",
+              "image": "res://assets/ui/animals/pferd.png"
+            },
+            {
+              "value": "Vogel",
+              "label": "Vogel",
+              "image": "res://assets/ui/animals/vogel.png"
+            },
+            {
+              "value": "Kuh",
+              "label": "Kuh",
+              "image": "res://assets/ui/animals/kuh.png"
+            },
+            {
+              "value": "Schaf",
+              "label": "Schaf",
+              "image": "res://assets/ui/animals/schaf.png"
+            }
+          ]
+        },
+        {
+          "id": "de_k0_s11_t07",
+          "type": "puzzle",
+          "puzzle_kind": "sound_picture",
+          "prompt": "Hör zu und ziehe das passende Bild in den Rahmen.",
+          "spoken": "Hör zu und ziehe das passende Bild in den Rahmen.",
+          "animal": "pferd",
+          "choice_language": "de",
+          "answer": "Pferd",
+          "choices": [
+            {
+              "value": "Pferd",
+              "label": "Pferd",
+              "image": "res://assets/ui/animals/pferd.png"
+            },
+            {
+              "value": "Frosch",
+              "label": "Frosch",
+              "image": "res://assets/ui/animals/frosch.png"
+            },
+            {
+              "value": "Hund",
+              "label": "Hund",
+              "image": "res://assets/ui/animals/hund.png"
+            },
+            {
+              "value": "Ente",
+              "label": "Ente",
+              "image": "res://assets/ui/animals/ente.png"
+            }
+          ]
+        },
+        {
+          "id": "de_k0_s11_t08",
+          "type": "puzzle",
+          "puzzle_kind": "sound_picture",
+          "prompt": "Hör zu und ziehe das passende Bild in den Rahmen.",
+          "spoken": "Hör zu und ziehe das passende Bild in den Rahmen.",
+          "animal": "frosch",
+          "choice_language": "de",
+          "answer": "Frosch",
+          "choices": [
+            {
+              "value": "Eule",
+              "label": "Eule",
+              "image": "res://assets/ui/animals/eule.png"
+            },
+            {
+              "value": "Katze",
+              "label": "Katze",
+              "image": "res://assets/ui/animals/katze.png"
+            },
+            {
+              "value": "Schwein",
+              "label": "Schwein",
+              "image": "res://assets/ui/animals/schwein.png"
+            },
+            {
+              "value": "Frosch",
+              "label": "Frosch",
+              "image": "res://assets/ui/animals/frosch.png"
+            }
+          ]
+        },
+        {
+          "id": "de_k0_s11_t09",
+          "type": "puzzle",
+          "puzzle_kind": "sound_picture",
+          "prompt": "Hör zu und ziehe das passende Bild in den Rahmen.",
+          "spoken": "Hör zu und ziehe das passende Bild in den Rahmen.",
+          "animal": "eule",
+          "choice_language": "de",
+          "answer": "Eule",
+          "choices": [
+            {
+              "value": "Eule",
+              "label": "Eule",
+              "image": "res://assets/ui/animals/eule.png"
+            },
+            {
+              "value": "Vogel",
+              "label": "Vogel",
+              "image": "res://assets/ui/animals/vogel.png"
+            },
+            {
+              "value": "Kuh",
+              "label": "Kuh",
+              "image": "res://assets/ui/animals/kuh.png"
+            },
+            {
+              "value": "Schaf",
+              "label": "Schaf",
+              "image": "res://assets/ui/animals/schaf.png"
+            }
+          ]
+        },
+        {
+          "id": "de_k0_s11_t10",
+          "type": "puzzle",
+          "puzzle_kind": "sound_picture",
+          "prompt": "Hör zu und ziehe das passende Bild in den Rahmen.",
+          "spoken": "Hör zu und ziehe das passende Bild in den Rahmen.",
+          "animal": "vogel",
+          "choice_language": "de",
+          "answer": "Vogel",
+          "choices": [
+            {
+              "value": "Hund",
+              "label": "Hund",
+              "image": "res://assets/ui/animals/hund.png"
+            },
+            {
+              "value": "Ente",
+              "label": "Ente",
+              "image": "res://assets/ui/animals/ente.png"
+            },
+            {
+              "value": "Pferd",
+              "label": "Pferd",
+              "image": "res://assets/ui/animals/pferd.png"
+            },
+            {
+              "value": "Vogel",
+              "label": "Vogel",
+              "image": "res://assets/ui/animals/vogel.png"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -202,6 +202,17 @@
     font-weight: 700;
     letter-spacing: .2em;
   }
+  .preview-equation { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 16px; font-size: 30px; font-weight: 800; color: var(--teal-deep); }
+  .preview-equation .blank { min-width: 54px; padding: 4px 10px; border: 3px solid #D99A00; border-radius: 10px; background: #FFF8D6; color: var(--muted); }
+  .preview-house { width: 220px; margin: 14px auto 0; }
+  .preview-house .roof { width: 100%; height: 72px; background: #FFE14D; border: 3px solid var(--teal-deep); clip-path: polygon(50% 0, 100% 100%, 0 100%); display: grid; place-items: center; font-size: 24px; font-weight: 800; color: var(--teal-deep); }
+  .preview-house .body { margin: 0 14px; border: 3px solid var(--teal-deep); border-top: 0; background: #FFFDF5; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 12px; }
+  .preview-house .window { border: 3px solid var(--teal-deep); border-radius: 10px; min-height: 54px; display: grid; place-items: center; font-size: 24px; font-weight: 800; color: var(--teal-deep); background: #fff; }
+  .preview-clock { font-size: 62px; line-height: 1; margin-top: 12px; }
+  .preview-trace { font-size: 96px; font-weight: 800; color: #DDE8EB; margin-top: 6px; line-height: 1; }
+  .preview-note { margin-top: 10px; color: var(--muted); font-size: 13px; font-weight: 600; }
+  .puzzle-fields { margin-top: 10px; }
+  .puzzle-fields textarea { font-family: ui-monospace, monospace; font-size: 12px; }
   .preview-solution {
     margin-top: 12px;
     background: rgba(15,74,84,.08);
@@ -346,6 +357,8 @@
           <option value="image_prompt">Bild → Wort</option>
           <option value="image_choice">Bild-Auswahl</option>
           <option value="animal_sound">Tierstimme (Hören → Bild)</option>
+          <option value="puzzle">Puzzle (5 Arten)</option>
+          <option value="place_parts">An die richtige Stelle</option>
           <option value="dictation">Diktat</option>
           <option value="numpad">Zahleneingabe</option>
         </select>
@@ -373,6 +386,98 @@
         <button class="btn soft small" id="fillAnimalChoices" type="button">4 Tierbilder einsetzen</button>
       </div>
       <div class="hint">Das Kind hört die Stimme und wählt das passende Tierbild. Die Antworten werden automatisch gefüllt.</div>
+    </div>
+
+    <div id="puzzleBox" style="display:none">
+      <label class="field" for="puzzleKind">Puzzle-Art</label>
+      <select id="puzzleKind">
+        <option value="number_house">Zahlenhaus</option>
+        <option value="missing_number">Fehlende Zahl (4 + ? = 10)</option>
+        <option value="clock_read">Uhrzeit lesen</option>
+        <option value="number_trace">Zahl nachspuren</option>
+        <option value="sound_picture">Geräusch zu Bild ziehen</option>
+      </select>
+
+      <div class="puzzle-fields" id="numberHouseBox">
+        <div class="row3">
+          <div>
+            <label class="field" for="puzzleRoof">Dachzahl</label>
+            <input type="number" id="puzzleRoof" value="10" min="2" max="1000">
+          </div>
+          <div>
+            <label class="field" for="puzzleLeft">Linkes Fenster</label>
+            <input type="number" id="puzzleLeft" value="4" min="0" max="1000">
+          </div>
+          <div>
+            <label class="field" for="puzzleRight">Rechtes Fenster</label>
+            <input type="number" id="puzzleRight" value="6" min="0" max="1000">
+          </div>
+        </div>
+        <label class="field" for="puzzleMissing">Welche Seite fehlt?</label>
+        <select id="puzzleMissing">
+          <option value="right">rechts</option>
+          <option value="left">links</option>
+        </select>
+        <div class="hint">Dachzahl = linkes Fenster + rechtes Fenster. Die fehlende Seite wird zur Lösung.</div>
+      </div>
+
+      <div class="puzzle-fields" id="missingNumberBox" style="display:none">
+        <label class="field" for="puzzleEquation">Rechnung mit genau einem ?</label>
+        <input type="text" id="puzzleEquation" value="4 + ? = 10">
+        <div class="hint">Unterstützt a + ? = c, ? + b = c, a - ? = c und ? - b = c. Die Lösung wird berechnet.</div>
+      </div>
+
+      <div class="puzzle-fields" id="clockReadBox" style="display:none">
+        <div class="row">
+          <div>
+            <label class="field" for="puzzleHour">Stunde (1–12)</label>
+            <input type="number" id="puzzleHour" value="3" min="1" max="12">
+          </div>
+          <div>
+            <label class="field" for="puzzleMinute">Minute</label>
+            <input type="number" id="puzzleMinute" value="30" min="0" max="59" step="5">
+          </div>
+        </div>
+        <div class="hint">Die vier Zeitangaben werden automatisch erzeugt.</div>
+      </div>
+
+      <div class="puzzle-fields" id="numberTraceBox" style="display:none">
+        <label class="field" for="puzzleGlyph">Ziffer</label>
+        <select id="puzzleGlyph">
+          <option value="0">0</option><option value="1">1</option><option value="2">2</option>
+          <option value="3">3</option><option value="4">4</option><option value="5">5</option>
+          <option value="6">6</option><option value="7">7</option><option value="8">8</option>
+          <option value="9">9</option>
+        </select>
+        <div class="hint">Die Nachspurpunkte werden automatisch gesetzt.</div>
+      </div>
+
+      <div class="puzzle-fields" id="puzzleSoundBox" style="display:none">
+        <label class="field" for="puzzleAnimal">Tierstimme</label>
+        <div class="sound-slot">
+          <select id="puzzleAnimal"></select>
+          <button class="btn soft small" id="playPuzzleAnimal" type="button">🔊 Anhören</button>
+        </div>
+        <div class="hint">Vier Tierbilder werden automatisch als Antworten erzeugt.</div>
+      </div>
+    </div>
+
+    <div id="placePartsBox" style="display:none">
+      <label class="field">Hintergrundbild (optional)</label>
+      <div class="image-slot">
+        <button class="image-slot-btn" id="partsBoardBtn" type="button">🖼️ Bild wählen</button>
+        <button class="btn soft small" id="partsBoardClear" type="button">Entfernen</button>
+      </div>
+      <input type="hidden" id="partsBoardImage">
+      <label class="field" for="partsPieces">Teile als JSON</label>
+      <textarea id="partsPieces" rows="5">[{"id":"hund","label":"Hund","image":"res://assets/ui/animals/hund.png"},{"id":"katze","label":"Katze","image":"res://assets/ui/animals/katze.png"}]</textarea>
+      <label class="field" for="partsSlots">Felder als JSON</label>
+      <textarea id="partsSlots" rows="5">[{"id":"links","label":"Links","rect":[0.12,0.35,0.25,0.3],"piece":"hund"},{"id":"rechts","label":"Rechts","rect":[0.63,0.35,0.25,0.3],"piece":"katze"}]</textarea>
+      <label class="field" for="partsPrefilled">Schon eingesetzt (Slot-IDs, Komma)</label>
+      <input type="text" id="partsPrefilled" placeholder="z. B. links">
+      <label class="field" for="partsExplanation">Erklärung (Warum?)</label>
+      <input type="text" id="partsExplanation" placeholder="Der Hund gehört nach links, die Katze nach rechts.">
+      <div class="hint">Die Antwort wird automatisch aus den Feldern berechnet. <code>rect</code> ist [x, y, Breite, Höhe] von 0 bis 1.</div>
     </div>
 
     <div id="spokenBox">
@@ -520,6 +625,8 @@
     image_prompt: "Bild → Wort",
     image_choice: "Bild-Auswahl",
     animal_sound: "Tierstimme",
+    puzzle: "Puzzle",
+    place_parts: "An die richtige Stelle",
     dictation: "Diktat",
     numpad: "Zahleneingabe"
   };
@@ -527,6 +634,19 @@
   const IMAGE_DATA = window.FILL_IMAGES || { images: [], categories: [] };
   const IMAGES = Array.isArray(IMAGE_DATA.images) ? IMAGE_DATA.images : [];
   const SOUNDS = Array.isArray(IMAGE_DATA.sounds) ? IMAGE_DATA.sounds : [];
+
+  const DIGIT_WAYPOINTS = {
+    "0": [[0.5, 0.2], [0.7, 0.5], [0.5, 0.8], [0.3, 0.5], [0.5, 0.2]],
+    "1": [[0.4, 0.3], [0.5, 0.2], [0.5, 0.8], [0.35, 0.8]],
+    "2": [[0.32, 0.3], [0.5, 0.2], [0.68, 0.3], [0.35, 0.8], [0.7, 0.8]],
+    "3": [[0.32, 0.25], [0.6, 0.2], [0.62, 0.45], [0.45, 0.5], [0.65, 0.6], [0.6, 0.8], [0.32, 0.78]],
+    "4": [[0.6, 0.2], [0.3, 0.6], [0.7, 0.6], [0.6, 0.2], [0.6, 0.8]],
+    "5": [[0.65, 0.2], [0.35, 0.2], [0.35, 0.45], [0.6, 0.45], [0.65, 0.65], [0.5, 0.8], [0.3, 0.75]],
+    "6": [[0.6, 0.2], [0.4, 0.35], [0.32, 0.6], [0.4, 0.8], [0.6, 0.75], [0.65, 0.6], [0.5, 0.48], [0.35, 0.55]],
+    "7": [[0.3, 0.2], [0.7, 0.2], [0.45, 0.8]],
+    "8": [[0.5, 0.45], [0.35, 0.35], [0.5, 0.2], [0.65, 0.35], [0.5, 0.45], [0.35, 0.65], [0.5, 0.8], [0.65, 0.65], [0.5, 0.45]],
+    "9": [[0.65, 0.45], [0.5, 0.3], [0.35, 0.45], [0.4, 0.6], [0.55, 0.6], [0.65, 0.45], [0.6, 0.75], [0.45, 0.8]]
+  };
 
   const state = {
     tasks: [],
@@ -582,17 +702,31 @@
     return type === "choice" || type === "image_prompt" || type === "image_choice" || type === "animal_sound";
   }
 
+  function updatePuzzleVisibility() {
+    const kind = $("puzzleKind").value;
+    $("numberHouseBox").style.display = kind === "number_house" ? "" : "none";
+    $("missingNumberBox").style.display = kind === "missing_number" ? "" : "none";
+    $("clockReadBox").style.display = kind === "clock_read" ? "" : "none";
+    $("numberTraceBox").style.display = kind === "number_trace" ? "" : "none";
+    $("puzzleSoundBox").style.display = kind === "sound_picture" ? "" : "none";
+  }
+
   function updateFormVisibility() {
     const type = currentType();
     const choiceMode = hasChoices(type);
+    const isPuzzle = type === "puzzle";
+    const isPlaceParts = type === "place_parts";
     $("choicesBox").style.display = choiceMode ? "" : "none";
-    $("answerBox").style.display = choiceMode ? "none" : "";
-    $("imagePromptBox").style.display = (type === "dictation" || type === "numpad" || type === "image_choice" || type === "animal_sound") ? "none" : "";
+    $("answerBox").style.display = (choiceMode || isPuzzle || isPlaceParts) ? "none" : "";
+    $("imagePromptBox").style.display = (type === "dictation" || type === "numpad" || type === "image_choice" || type === "animal_sound" || isPuzzle || isPlaceParts) ? "none" : "";
     $("soundBox").style.display = type === "animal_sound" ? "" : "none";
+    $("puzzleBox").style.display = isPuzzle ? "" : "none";
+    $("placePartsBox").style.display = isPlaceParts ? "" : "none";
     $("spokenBox").style.display = (type === "numpad") ? "none" : "";
     $("spoken").placeholder = type === "dictation"
       ? "Das Wort, das vorgelesen wird (z. B. spielen)."
       : "Wird vorgelesen, wenn leer: die Frage.";
+    updatePuzzleVisibility();
     if (choiceMode) renderChoiceRows();
     renderPreview();
   }
@@ -633,6 +767,10 @@
     renderImageControl($("promptImageBtn"), $("promptImage").value, false);
   }
 
+  function updatePartsBoardButton() {
+    renderImageControl($("partsBoardBtn"), $("partsBoardImage").value, false);
+  }
+
   function openImagePicker(target) {
     window.__imageTarget = target;
     $("imageModal").hidden = false;
@@ -652,6 +790,8 @@
     target.value = path;
     if (target.id === "promptImage") {
       updatePromptImageButton();
+    } else if (target.id === "partsBoardImage") {
+      updatePartsBoardButton();
     } else {
       const row = target.closest(".choice");
       if (row) renderImageControl(row.querySelector(".choice-image-btn"), path, true);
@@ -749,9 +889,11 @@
   }
 
   function buildSoundOptions() {
-    $("animalSound").innerHTML = SOUNDS
+    const options = SOUNDS
       .map((sound) => `<option value="${escapeHtml(sound.id)}">${escapeHtml(sound.label)}</option>`)
       .join("");
+    $("animalSound").innerHTML = options;
+    $("puzzleAnimal").innerHTML = options;
   }
 
   function soundLabel(sound) {
@@ -770,6 +912,146 @@
       image: sound.image || "",
       correct: sound.id === target.id
     }));
+  }
+
+  function formatClock(hour, minute) {
+    const h = ((Number(hour) - 1) % 12 + 12) % 12 + 1;
+    const m = ((Number(minute) % 60) + 60) % 60;
+    return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
+  }
+
+  function clockChoices(hour, minute) {
+    const base = formatClock(hour, minute);
+    const options = [base];
+    const candidates = [
+      formatClock(hour + 1, minute),
+      formatClock(hour - 1, minute),
+      formatClock(hour, minute + 15),
+      formatClock(hour, minute - 15),
+      formatClock(hour + 2, minute),
+      formatClock(hour - 2, minute),
+      formatClock(hour, minute + 30)
+    ];
+    for (const candidate of candidates) {
+      if (!options.includes(candidate)) options.push(candidate);
+      if (options.length >= 4) break;
+    }
+    return options;
+  }
+
+  function parseEquation(text) {
+    const tokens = String(text || "").trim().split(/\s+/);
+    if (tokens.length !== 5) return null;
+    const [a, op, b, eq, c] = tokens;
+    if (eq !== "=" || (op !== "+" && op !== "-")) return null;
+    if ([a, b, c].filter((value) => value === "?").length !== 1) return null;
+    const toInt = (value) => /^\d+$/.test(value) ? Number(value) : null;
+    const A = a === "?" ? null : toInt(a);
+    const B = b === "?" ? null : toInt(b);
+    const C = c === "?" ? null : toInt(c);
+    if (a === "?" && B !== null && C !== null) {
+      const value = op === "+" ? C - B : C + B;
+      return value >= 0 ? value : null;
+    }
+    if (b === "?" && A !== null && C !== null) {
+      const value = op === "+" ? C - A : A - C;
+      return value >= 0 ? value : null;
+    }
+    return null;
+  }
+
+  function readPuzzle() {
+    const intValue = (id) => {
+      const value = Number($(id).value);
+      return Number.isInteger(value) ? value : 0;
+    };
+    return {
+      kind: $("puzzleKind").value,
+      roof: intValue("puzzleRoof"),
+      left: intValue("puzzleLeft"),
+      right: intValue("puzzleRight"),
+      missing: $("puzzleMissing").value,
+      equation: $("puzzleEquation").value.trim(),
+      hour: intValue("puzzleHour"),
+      minute: intValue("puzzleMinute"),
+      glyph: $("puzzleGlyph").value,
+      animal: $("puzzleAnimal").value
+    };
+  }
+
+  function puzzleAnswer(puzzle) {
+    if (!puzzle) return "";
+    if (puzzle.kind === "number_house") {
+      return puzzle.missing === "left" ? puzzle.left : puzzle.right;
+    }
+    if (puzzle.kind === "missing_number") {
+      return parseEquation(puzzle.equation);
+    }
+    if (puzzle.kind === "clock_read") {
+      return formatClock(puzzle.hour, puzzle.minute);
+    }
+    if (puzzle.kind === "number_trace") {
+      return puzzle.glyph;
+    }
+    if (puzzle.kind === "sound_picture") {
+      const sound = SOUNDS.find((item) => item.id === puzzle.animal);
+      return sound ? soundLabel(sound) : "";
+    }
+    return "";
+  }
+
+  function puzzleChoices(puzzle) {
+    if (!puzzle) return [];
+    if (puzzle.kind === "clock_read") {
+      return clockChoices(puzzle.hour, puzzle.minute);
+    }
+    if (puzzle.kind === "sound_picture") {
+      return puzzleAnimalChoices(puzzle.animal);
+    }
+    return [];
+  }
+
+  function puzzleAnimalChoices(animalId) {
+    const target = SOUNDS.find((sound) => sound.id === animalId);
+    if (!target) return [];
+    const others = SOUNDS.filter((sound) => sound.id !== target.id).slice(0, 3);
+    return [target, ...others].map((sound) => ({
+      label: soundLabel(sound),
+      image: sound.image || "",
+      correct: sound.id === target.id
+    }));
+  }
+
+  function parseJsonArray(text) {
+    try {
+      const parsed = JSON.parse(text);
+      return Array.isArray(parsed) ? parsed : null;
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function readPlaceParts() {
+    return {
+      boardImage: $("partsBoardImage").value.trim(),
+      pieces: parseJsonArray($("partsPieces").value),
+      slots: parseJsonArray($("partsSlots").value),
+      prefilled: $("partsPrefilled").value.split(",").map((value) => value.trim()).filter(Boolean),
+      explanation: $("partsExplanation").value.trim()
+    };
+  }
+
+  function placePartsAnswer(parts) {
+    if (!parts || !Array.isArray(parts.slots)) return "";
+    return [...parts.slots]
+      .sort((a, b) => String(a.id).localeCompare(String(b.id)))
+      .map((slot) => `${slot.id}:${slot.piece}`)
+      .join("|");
+  }
+
+  function validRect(rect) {
+    return Array.isArray(rect) && rect.length === 4
+      && rect.every((value) => typeof value === "number" && value >= 0 && value <= 1);
   }
 
   function applyAnimalChoices() {
@@ -795,6 +1077,26 @@
     updateFormVisibility();
     if (currentType() === "animal_sound") applyAnimalChoices();
   });
+  $("puzzleKind").addEventListener("change", () => {
+    updatePuzzleVisibility();
+    renderPreview();
+  });
+  ["puzzleRoof", "puzzleLeft", "puzzleRight", "puzzleMissing", "puzzleEquation", "puzzleHour", "puzzleMinute", "puzzleGlyph", "puzzleAnimal", "partsPieces", "partsSlots", "partsPrefilled", "partsExplanation"].forEach((id) => {
+    $(id).addEventListener("input", renderPreview);
+    $(id).addEventListener("change", renderPreview);
+  });
+  $("playPuzzleAnimal").addEventListener("click", () => {
+    const sound = SOUNDS.find((item) => item.id === $("puzzleAnimal").value);
+    if (!sound) return;
+    const audio = new Audio(assetSrc(sound.path));
+    audio.play().catch(() => toast("Vorschau nicht möglich (Datei fehlt?)."));
+  });
+  $("partsBoardBtn").addEventListener("click", () => openImagePicker($("partsBoardImage")));
+  $("partsBoardClear").addEventListener("click", () => {
+    $("partsBoardImage").value = "";
+    updatePartsBoardButton();
+    renderPreview();
+  });
   $("subject").addEventListener("change", () => {
     const subject = $("subject").value;
     if ((subject === "fill_english") && Number($("grade").value) === 0) $("grade").value = "1";
@@ -811,6 +1113,19 @@
     const choiceMode = hasChoices(type);
     const choices = choiceMode ? readChoices() : [];
     const correct = choices.find((choice) => choice.correct);
+    const puzzle = type === "puzzle" ? readPuzzle() : null;
+    const parts = type === "place_parts" ? readPlaceParts() : null;
+    let answer = choiceMode ? (correct ? correct.label : "") : $("answer").value.trim();
+    let taskChoices = choices;
+    if (puzzle) {
+      const value = puzzleAnswer(puzzle);
+      answer = value === null || value === undefined ? "" : String(value);
+      taskChoices = puzzleChoices(puzzle);
+    }
+    if (parts) {
+      answer = placePartsAnswer(parts);
+      taskChoices = [];
+    }
     const task = {
       type: type === "image_prompt" ? "choice" : (type === "image_choice" ? "choice" : (type === "animal_sound" ? "audio" : type)),
       formType: type,
@@ -818,10 +1133,12 @@
       spoken: $("spoken").value.trim(),
       hint: $("hint").value.trim(),
       promptImage: $("promptImage").value.trim(),
-      animal: type === "animal_sound" ? $("animalSound").value : "",
-      answer: choiceMode ? (correct ? correct.label : "") : $("answer").value.trim(),
-      choices: choices,
-      hadImageChoice: type === "image_choice"
+      animal: type === "animal_sound" ? $("animalSound").value : (puzzle && puzzle.kind === "sound_picture" ? puzzle.animal : ""),
+      answer: answer,
+      choices: taskChoices,
+      hadImageChoice: type === "image_choice",
+      puzzle: puzzle,
+      parts: parts
     };
     return task;
   }
@@ -856,6 +1173,57 @@
     }
     if (task.formType === "numpad") {
       if (!/^-?\d+$/.test(task.answer)) errors.push("Die Lösung muss eine Zahl sein.");
+    }
+    if (task.formType === "puzzle") {
+      const puzzle = task.puzzle;
+      if (!puzzle) {
+        errors.push("Puzzle-Daten fehlen.");
+      } else if (puzzle.kind === "number_house") {
+        if (!Number.isInteger(puzzle.roof) || puzzle.roof < 2 || puzzle.left < 0 || puzzle.right < 0 || puzzle.left + puzzle.right !== puzzle.roof) {
+          errors.push("Zahlenhaus: Dachzahl muss linkes Fenster + rechtes Fenster ergeben.");
+        }
+        if (puzzle.missing !== "left" && puzzle.missing !== "right") errors.push("Zahlenhaus: fehlende Seite wählen.");
+      } else if (puzzle.kind === "missing_number") {
+        if (parseEquation(puzzle.equation) === null) errors.push("Fehlende Zahl: Rechnung wie „4 + ? = 10“ eingeben.");
+      } else if (puzzle.kind === "clock_read") {
+        if (!(puzzle.hour >= 1 && puzzle.hour <= 12)) errors.push("Uhrzeit: Stunde muss 1–12 sein.");
+        if (!(puzzle.minute >= 0 && puzzle.minute <= 59) || puzzle.minute % 5 !== 0) errors.push("Uhrzeit: Minute muss durch 5 teilbar sein.");
+      } else if (puzzle.kind === "number_trace") {
+        if (!/^[0-9]$/.test(puzzle.glyph)) errors.push("Zahl nachspuren: eine Ziffer 0–9 wählen.");
+      } else if (puzzle.kind === "sound_picture") {
+        if (!SOUNDS.some((sound) => sound.id === puzzle.animal)) errors.push("Geräusch zu Bild: Tierstimme wählen.");
+        if (task.choices.filter((choice) => choice.label).length < 2) errors.push("Geräusch zu Bild: mindestens zwei Tierbilder.");
+        if (!task.choices.some((choice) => choice.correct && choice.label)) errors.push("Geräusch zu Bild: richtiges Tier fehlt.");
+      }
+      if (task.answer === "" || task.answer === "null" || task.answer === "undefined") {
+        errors.push("Puzzle-Lösung konnte nicht berechnet werden.");
+      }
+    }
+    if (task.formType === "place_parts") {
+      const parts = task.parts;
+      if (!parts) {
+        errors.push("Bildpuzzle-Daten fehlen.");
+      } else {
+        if (!parts.pieces) errors.push("Teile: gültiges JSON-Array eintragen.");
+        else if (parts.pieces.length < 2 || parts.pieces.length > 8) errors.push("Teile: 2 bis 8 Teile eintragen.");
+        if (!parts.slots) errors.push("Felder: gültiges JSON-Array eintragen.");
+        else if (parts.slots.length < 2 || parts.slots.length > 8) errors.push("Felder: 2 bis 8 Felder eintragen.");
+        if (parts.pieces && parts.slots) {
+          const pieceValues = parts.pieces.map((piece) => String(piece.value || piece.id || ""));
+          if (new Set(pieceValues).size !== pieceValues.length) errors.push("Teile: IDs/Werte müssen eindeutig sein.");
+          const used = [];
+          parts.slots.forEach((slot) => {
+            if (!slot || typeof slot.id !== "string" || !slot.id) errors.push("Felder: jedes Feld braucht eine id.");
+            if (!slot || !pieceValues.includes(String(slot.piece || ""))) errors.push(`Feld ${slot && slot.id ? slot.id : "?"}: piece verweist auf kein Teil.`);
+            else used.push(String(slot.piece));
+            if (!slot || !validRect(slot.rect)) errors.push(`Feld ${slot && slot.id ? slot.id : "?"}: rect muss [x, y, Breite, Höhe] von 0 bis 1 sein.`);
+          });
+          if (used.slice().sort().join("|") !== pieceValues.slice().sort().join("|")) {
+            errors.push("Bildpuzzle: Anzahl der Teile und Felder pro Wert muss übereinstimmen.");
+          }
+        }
+        if (!task.answer) errors.push("Bildpuzzle-Lösung konnte nicht berechnet werden.");
+      }
     }
     return errors;
   }
@@ -904,6 +1272,28 @@
     $("hint").value = task.hint || "";
     $("promptImage").value = task.promptImage || "";
     $("animalSound").value = task.animal || "";
+    if (task.formType === "puzzle" && task.puzzle) {
+      const puzzle = task.puzzle;
+      $("puzzleKind").value = puzzle.kind || "number_house";
+      $("puzzleRoof").value = puzzle.roof ?? 10;
+      $("puzzleLeft").value = puzzle.left ?? 4;
+      $("puzzleRight").value = puzzle.right ?? 6;
+      $("puzzleMissing").value = puzzle.missing || "right";
+      $("puzzleEquation").value = puzzle.equation || "4 + ? = 10";
+      $("puzzleHour").value = puzzle.hour ?? 3;
+      $("puzzleMinute").value = puzzle.minute ?? 30;
+      $("puzzleGlyph").value = puzzle.glyph || "3";
+      if (puzzle.animal) $("puzzleAnimal").value = puzzle.animal;
+    }
+    if (task.formType === "place_parts" && task.parts) {
+      const parts = task.parts;
+      $("partsBoardImage").value = parts.boardImage || "";
+      $("partsPieces").value = JSON.stringify(parts.pieces || [], null, 2);
+      $("partsSlots").value = JSON.stringify(parts.slots || [], null, 2);
+      $("partsPrefilled").value = (parts.prefilled || []).join(", ");
+      $("partsExplanation").value = parts.explanation || "";
+      updatePartsBoardButton();
+    }
     updatePromptImageButton();
     $("answer").value = task.answer || "";
     updateFormVisibility();
@@ -986,6 +1376,42 @@
           ${choice.image ? `<img src="${escapeHtml(assetSrc(choice.image))}" alt="" onerror="this.style.display='none'">` : ""}
           ${escapeHtml(choice.label)}
         </div>`).join("");
+    } else if (type === "puzzle") {
+      const puzzle = draft.puzzle || {};
+      if (puzzle.kind === "number_house") {
+        const left = puzzle.missing === "left" ? "?" : puzzle.left;
+        const right = puzzle.missing === "right" ? "?" : puzzle.right;
+        body = `<div class="preview-house">
+          <div class="roof">${escapeHtml(puzzle.roof)}</div>
+          <div class="body"><div class="window">${escapeHtml(left)}</div><div class="window">${escapeHtml(right)}</div></div>
+        </div>`;
+      } else if (puzzle.kind === "missing_number") {
+        const tokens = String(puzzle.equation || "").trim().split(/\s+/).filter(Boolean);
+        body = `<div class="preview-equation">${tokens.map((token) => token === "?"
+          ? `<span class="blank">?</span>`
+          : `<span>${escapeHtml(token)}</span>`).join("")}</div>`;
+      } else if (puzzle.kind === "clock_read") {
+        body = `<div class="preview-clock">🕐 ${escapeHtml(formatClock(puzzle.hour, puzzle.minute))}</div>` +
+          (draft.choices || []).map((choice) => `<div class="preview-choice">${escapeHtml(choice)}</div>`).join("");
+      } else if (puzzle.kind === "number_trace") {
+        body = `<div class="preview-trace">${escapeHtml(puzzle.glyph)}</div><div class="preview-note">Mit dem Finger nachspuren</div>`;
+      } else if (puzzle.kind === "sound_picture") {
+        body = `<div class="preview-input">🔊 Tierstimme …</div>` + draft.choices.filter((choice) => choice.label).map((choice) => `
+          <div class="preview-choice">
+            ${choice.image ? `<img src="${escapeHtml(assetSrc(choice.image))}" alt="" onerror="this.style.display='none'">` : ""}
+            ${escapeHtml(choice.label)}
+          </div>`).join("");
+      }
+    } else if (type === "place_parts") {
+      const parts = draft.parts || {};
+      const pieces = Array.isArray(parts.pieces) ? parts.pieces : [];
+      const slots = Array.isArray(parts.slots) ? parts.slots : [];
+      body = `${parts.boardImage ? `<img class="preview-image" src="${escapeHtml(assetSrc(parts.boardImage))}" alt="" onerror="this.style.display='none'">` : ""}
+        <div class="preview-note">${pieces.length} Teile · ${slots.length} Felder</div>
+        <div class="preview-choices">${pieces.map((piece) => `<div class="preview-choice">
+          ${piece.image ? `<img src="${escapeHtml(assetSrc(piece.image))}" alt="" onerror="this.style.display='none'">` : ""}
+          ${escapeHtml(piece.label || piece.id || "")}
+        </div>`).join("")}</div>`;
     } else if (type === "dictation") {
       body = `<div class="preview-input">🔊 Wort hören …</div>`;
     } else if (type === "numpad") {
@@ -1043,6 +1469,48 @@
           return obj;
         });
         base.answer = (task.choices.find((choice) => choice.correct) || {}).label || "";
+      } else if (task.formType === "puzzle") {
+        const puzzle = task.puzzle || {};
+        base.type = "puzzle";
+        base.puzzle_kind = puzzle.kind;
+        if (puzzle.kind === "number_house") {
+          base.roof = puzzle.roof;
+          base.left = puzzle.left;
+          base.right = puzzle.right;
+          base.missing = puzzle.missing;
+          base.answer = task.answer;
+        } else if (puzzle.kind === "missing_number") {
+          base.equation = String(puzzle.equation || "").trim().split(/\s+/).filter(Boolean);
+          base.answer = task.answer;
+        } else if (puzzle.kind === "clock_read") {
+          base.clock_hour = puzzle.hour;
+          base.clock_minute = puzzle.minute;
+          base.choices = task.choices.slice();
+          base.answer = task.answer;
+        } else if (puzzle.kind === "number_trace") {
+          base.glyph = puzzle.glyph;
+          base.waypoints = DIGIT_WAYPOINTS[puzzle.glyph] || [];
+          base.min_coverage = 0.4;
+          base.trace_tolerance = 0.22;
+          base.answer = task.answer;
+        } else if (puzzle.kind === "sound_picture") {
+          base.animal = puzzle.animal;
+          base.choices = task.choices.filter((choice) => choice.label).map((choice) => {
+            const obj = { value: choice.label, label: choice.label };
+            if (choice.image) obj.image = choice.image;
+            return obj;
+          });
+          base.answer = task.answer;
+        }
+      } else if (task.formType === "place_parts") {
+        const parts = task.parts || {};
+        base.type = "place_parts";
+        if (parts.boardImage) base.board_image = parts.boardImage;
+        base.pieces = parts.pieces || [];
+        base.slots = parts.slots || [];
+        if (parts.prefilled && parts.prefilled.length) base.prefilled = parts.prefilled;
+        if (parts.explanation) base.explanation = parts.explanation;
+        base.answer = task.answer;
       } else {
         base.answer = task.answer;
       }
@@ -1107,6 +1575,67 @@
         if (!task.answer) errors.push(`Aufgabe ${task.id}: richtige Antwort fehlt.`);
         if (Array.isArray(task.choices) && !task.choices.some((choice) => (typeof choice === "string" ? choice : choice.value) === task.answer)) {
           errors.push(`Aufgabe ${task.id}: Antwort kommt in den Auswahlmöglichkeiten nicht vor.`);
+        }
+      }
+      if (task.type === "puzzle") {
+        const kind = task.puzzle_kind;
+        if (kind === "number_house") {
+          const roof = Number(task.roof);
+          const left = Number(task.left);
+          const right = Number(task.right);
+          if (!Number.isInteger(roof) || roof < 2 || left < 0 || right < 0 || left + right !== roof) {
+            errors.push(`Aufgabe ${task.id}: Dachzahl muss links + rechts ergeben.`);
+          }
+          if (task.missing !== "left" && task.missing !== "right") {
+            errors.push(`Aufgabe ${task.id}: fehlende Seite fehlt.`);
+          } else if (String(task.answer) !== String(task.missing === "left" ? left : right)) {
+            errors.push(`Aufgabe ${task.id}: Zahlenhaus-Lösung passt nicht.`);
+          }
+        } else if (kind === "missing_number") {
+          const value = parseEquation((task.equation || []).join(" "));
+          if (value === null) errors.push(`Aufgabe ${task.id}: Rechnung mit genau einem ? angeben.`);
+          else if (String(task.answer) !== String(value)) errors.push(`Aufgabe ${task.id}: Lösung der Rechnung passt nicht.`);
+        } else if (kind === "clock_read") {
+          if (!/^[0-9]{2}:[0-9]{2}$/.test(String(task.answer))) errors.push(`Aufgabe ${task.id}: Uhrzeit fehlt.`);
+          if (!Array.isArray(task.choices) || task.choices.length < 3 || !task.choices.includes(task.answer)) {
+            errors.push(`Aufgabe ${task.id}: vier Zeitangaben inklusive Lösung nötig.`);
+          }
+          if (String(task.answer) !== formatClock(task.clock_hour, task.clock_minute)) {
+            errors.push(`Aufgabe ${task.id}: Uhrzeit passt nicht zu Stunde/Minute.`);
+          }
+        } else if (kind === "number_trace") {
+          if (!/^[0-9]$/.test(String(task.glyph))) errors.push(`Aufgabe ${task.id}: Ziffer 0–9 fehlt.`);
+          if (!Array.isArray(task.waypoints) || task.waypoints.length < 3) errors.push(`Aufgabe ${task.id}: Nachspurpunkte fehlen.`);
+          if (String(task.answer) !== String(task.glyph)) errors.push(`Aufgabe ${task.id}: Nachspur-Lösung passt nicht.`);
+        } else if (kind === "sound_picture") {
+          if (!SOUNDS.some((sound) => sound.id === task.animal)) errors.push(`Aufgabe ${task.id}: Tierstimme fehlt.`);
+          if (!Array.isArray(task.choices) || task.choices.length < 2) errors.push(`Aufgabe ${task.id}: mindestens zwei Tierbilder.`);
+          if (!task.answer) errors.push(`Aufgabe ${task.id}: richtige Antwort fehlt.`);
+          if (Array.isArray(task.choices) && !task.choices.some((choice) => (typeof choice === "string" ? choice : choice.value) === task.answer)) {
+            errors.push(`Aufgabe ${task.id}: Antwort kommt in den Auswahlmöglichkeiten nicht vor.`);
+          }
+        } else {
+          errors.push(`Aufgabe ${task.id}: unbekannte Puzzle-Art.`);
+        }
+      }
+      if (task.type === "place_parts") {
+        if (!Array.isArray(task.pieces) || task.pieces.length < 2 || task.pieces.length > 8) {
+          errors.push(`Aufgabe ${task.id}: 2 bis 8 Teile eintragen.`);
+        }
+        if (!Array.isArray(task.slots) || task.slots.length < 2 || task.slots.length > 8) {
+          errors.push(`Aufgabe ${task.id}: 2 bis 8 Felder eintragen.`);
+        }
+        if (Array.isArray(task.pieces) && Array.isArray(task.slots)) {
+          const pieceValues = task.pieces.map((piece) => String(piece.value || piece.id || ""));
+          const used = task.slots.map((slot) => String(slot.piece || ""));
+          if (used.slice().sort().join("|") !== pieceValues.slice().sort().join("|")) {
+            errors.push(`Aufgabe ${task.id}: Teile und Felder pro Wert müssen übereinstimmen.`);
+          }
+          const expected = [...task.slots]
+            .sort((a, b) => String(a.id).localeCompare(String(b.id)))
+            .map((slot) => `${slot.id}:${slot.piece}`)
+            .join("|");
+          if (task.answer !== expected) errors.push(`Aufgabe ${task.id}: Bildpuzzle-Lösung passt nicht.`);
         }
       }
     });
@@ -1291,6 +1820,7 @@
   restoreDraft();
   buildImagePicker();
   updatePromptImageButton();
+  updatePartsBoardButton();
   updateFormVisibility();
   renderChoiceRowsFrom([makeChoice("", "", true), makeChoice("", "", false)]);
   updateTaskList();

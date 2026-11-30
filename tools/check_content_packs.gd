@@ -138,6 +138,48 @@ func _run() -> void:
 				errors.append("Exportierter Abschnitt erscheint nicht.")
 			cp.remove_pack(pack_id)
 
+	# Neuer Aufgabentyp puzzle: direktes Paket und Generator-Export.
+	var puzzle_payload := _make_puzzle_pack()
+	var puzzle_validation: Dictionary = cp.validate_payload(puzzle_payload)
+	if not bool(puzzle_validation.get("ok", false)):
+		errors.append("Puzzle-Paket wurde abgelehnt: %s" % str(puzzle_validation.get("message", "")))
+	else:
+		var puzzle_install: Dictionary = cp.install_from_text(JSON.stringify(puzzle_payload))
+		if not bool(puzzle_install.get("ok", false)):
+			errors.append("Puzzle-Paket ließ sich nicht installieren: %s" % str(puzzle_install.get("message", "")))
+		elif cp.get_sections("fill_math", 1).size() != 1:
+			errors.append("Puzzle-Paketabschnitt wird nicht geliefert.")
+		cp.remove_pack("puzzle_pack")
+	var puzzle_section := {
+		"id": "",
+		"title": "Puzzle-Export",
+		"type": "mixed",
+		"tasks": [{
+			"id": "puzzle_export_t01",
+			"type": "puzzle",
+			"puzzle_kind": "number_house",
+			"prompt": "Zahlenhaus: Oben 10, links 4. Welche Zahl fehlt rechts?",
+			"answer": "6",
+			"roof": 10,
+			"left": 4,
+			"right": 6,
+			"missing": "right"
+		}]
+	}
+	var puzzle_export: Dictionary = cp.build_pack_from_section(
+		"fill_math", 1, puzzle_section, "Puzzle-Export", "Test")
+	if puzzle_export.is_empty():
+		errors.append("Puzzle-Exportpaket konnte nicht gebaut werden.")
+	else:
+		var puzzle_export_check: Dictionary = cp.validate_payload(puzzle_export)
+		if not bool(puzzle_export_check.get("ok", false)):
+			errors.append("Puzzle-Export wurde abgelehnt: %s" % str(puzzle_export_check.get("message", "")))
+		else:
+			var puzzle_export_install: Dictionary = cp.install_from_text(JSON.stringify(puzzle_export))
+			if not bool(puzzle_export_install.get("ok", false)):
+				errors.append("Puzzle-Export ließ sich nicht installieren: %s" % str(puzzle_export_install.get("message", "")))
+			cp.remove_pack(str(puzzle_export.get("pack_id", "")))
+
 	# Paket-Editor im Elternbereich: Aufgabe bearbeiten und neue hinzufügen.
 	var editor_pack := _make_pack("1.2", "Editor-Test")
 	var install_editor: Dictionary = cp.install_from_text(JSON.stringify(editor_pack))
@@ -267,4 +309,37 @@ func _make_pack(version: String, title: String) -> Dictionary:
 				}
 			}
 		]
+	}
+
+
+func _make_puzzle_pack() -> Dictionary:
+	return {
+		"format": "fill.contentpack",
+		"format_version": 1,
+		"pack_id": "puzzle_pack",
+		"title": "Puzzle-Test",
+		"version": "1.0",
+		"author": "Test",
+		"language": "de",
+		"min_app_version": "1.0.0",
+		"sections": [{
+			"subject": "fill_math",
+			"grade": 1,
+			"section": {
+				"id": "puzzle_pack_s01",
+				"title": "Zahlenhäuser",
+				"type": "puzzle",
+				"tasks": [{
+					"id": "puzzle_pack_t01",
+					"type": "puzzle",
+					"puzzle_kind": "number_house",
+					"prompt": "Zahlenhaus: Oben 10, links 4. Welche Zahl fehlt rechts?",
+					"answer": "6",
+					"roof": 10,
+					"left": 4,
+					"right": 6,
+					"missing": "right"
+				}]
+			}
+		}]
 	}

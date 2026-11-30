@@ -59,6 +59,7 @@ KNOWN_TASK_TYPES = {
     "source_check",
     "learn_quiz",
     "place_parts",
+    "puzzle",
 }
 KNOWN_SECTION_TYPES = KNOWN_TASK_TYPES | {"mixed"}
 DICTATION_ALLOWED = set("abcdefghijklmnopqrstuvwxyzäöüß .,?-")
@@ -371,6 +372,8 @@ def validate_file(path: Path) -> None:
                 validate_learn_quiz(task, location)
             elif task_type == "place_parts":
                 validate_place_parts(task, location)
+            elif task_type == "puzzle":
+                validate_puzzle(task, location)
             elif task_type == "drag_count":
                 validate_drag_count(task, location)
             elif task_type == "teach_fill":
@@ -829,6 +832,69 @@ def validate_drag_count(task: dict[str, Any], location: str) -> None:
     answer = task.get("answer")
     if not isinstance(answer, str) or not answer.isdigit():
         fail(location, "drag_count answer must be a number")
+
+
+def validate_puzzle(task: dict[str, Any], location: str) -> None:
+    kind = str(task.get("puzzle_kind", "")).strip().lower()
+    answer = str(task.get("answer", "")).strip()
+    if kind == "number_house":
+        roof = as_int(task.get("roof"))
+        left = as_int(task.get("left"))
+        right = as_int(task.get("right"))
+        if roof is None or left is None or right is None:
+            fail(location, "number_house needs roof, left and right")
+            return
+        if roof < 2 or left < 0 or right < 0 or left + right != roof:
+            fail(location, "number_house needs roof = left + right (roof >= 2)")
+            return
+        missing = str(task.get("missing", "right")).strip().lower()
+        if missing not in {"left", "right"}:
+            fail(location, "number_house missing must be 'left' or 'right'")
+            return
+        expected = str(left if missing == "left" else right)
+        if answer != expected:
+            fail(location, f"number_house answer must be '{expected}'")
+    elif kind == "missing_number":
+        equation = task.get("equation")
+        if not isinstance(equation, list) or not 3 <= len(equation) <= 7:
+            fail(location, "missing_number needs an equation with 3-7 tokens")
+            return
+        if "?" not in [str(token) for token in equation]:
+            fail(location, "missing_number equation needs exactly one '?'")
+        if not re.fullmatch(r"[0-9]{1,4}", answer):
+            fail(location, "missing_number answer must be a number")
+    elif kind == "clock_read":
+        hour = as_int(task.get("clock_hour"))
+        minute = as_int(task.get("clock_minute"))
+        if hour is None or not 1 <= hour <= 12:
+            fail(location, "clock_read hour must be 1-12")
+            return
+        if minute is None or not 0 <= minute <= 59 or minute % 5 != 0:
+            fail(location, "clock_read minute must be a multiple of 5 (0-55)")
+            return
+        expected = f"{hour:02d}:{minute:02d}"
+        if answer != expected:
+            fail(location, f"clock_read answer must be '{expected}'")
+        validate_choices(task, location, "drag")
+    elif kind == "number_trace":
+        glyph = task.get("glyph")
+        if not isinstance(glyph, str) or not re.fullmatch(r"[0-9]", glyph):
+            fail(location, "number_trace glyph must be a single digit")
+            return
+        points = task.get("waypoints")
+        if not isinstance(points, list) or not 3 <= len(points) <= 40:
+            fail(location, "number_trace waypoints must have 3-40 points")
+        if answer != glyph:
+            fail(location, "number_trace answer must equal glyph")
+    elif kind == "sound_picture":
+        if validate_choices(task, location, "drag"):
+            animal = task.get("animal")
+            if not isinstance(animal, str) or not re.fullmatch(r"[a-z0-9_]+", animal):
+                fail(location, "sound_picture needs a valid animal id")
+            elif not (ROOT / "assets" / "audio" / "animals" / f"{animal}.ogg").exists():
+                fail(location, f"sound_picture animal sound '{animal}' is unknown")
+    else:
+        fail(location, "puzzle needs puzzle_kind (number_house, missing_number, clock_read, number_trace, sound_picture)")
 
 
 def validate_place_parts(task: dict[str, Any], location: str) -> None:

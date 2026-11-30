@@ -27,6 +27,12 @@ kein Build, keine Netzwerkverbindung. Alles läuft im Browser.
    Antwort ein eigenes Bild-Kästchen.
    **Tierstimme:** Typ „Tierstimme (Hören → Bild)“ wählen, Tier aus der Liste
    suchen, „🔊 Anhören“ testen und „4 Tierbilder einsetzen“ klicken.
+   **Puzzle:** Typ „Puzzle“ wählen und die Art festlegen: Zahlenhaus,
+   fehlende Zahl, Uhrzeit lesen, Zahl nachspuren oder Geräusch zu Bild.
+   Die Lösung wird aus den Feldern berechnet; bei Uhr und Tierstimme werden
+   die Antwortmöglichkeiten automatisch erzeugt.
+   **An die richtige Stelle:** Typ „An die richtige Stelle“ wählen, Teile und
+   Felder als JSON eintragen; die Lösung wird automatisch berechnet.
 2. **Vorschau prüfen** (Mitte): so sieht es auf dem Kinder-Display aus.
 3. **Paket exportieren** (rechts): Paketname, ID, Version, Autor prüfen,
    „Paket prüfen“, dann „JSON herunterladen“.
@@ -64,7 +70,10 @@ ohne erneuten Creator-Export).
 
 - Ein Paket enthält **einen Abschnitt** mit bis zu 50 Aufgaben.
 - Typen: Text-Auswahl, Bild → Wort, Bild-Auswahl, Tierstimme (Hören → Bild),
-  Diktat, Zahleneingabe.
+  Diktat, Zahleneingabe, Puzzle (Zahlenhaus, fehlende Zahl, Uhrzeit lesen,
+  Zahl nachspuren, Geräusch zu Bild) und An die richtige Stelle (`place_parts`).
+  Bei `place_parts` werden Teile und Felder als JSON eingetragen; die App und
+  der Aufgaben-Generator unterstützen den Typ vollständig.
 - Bilder werden nur **referenziert** (`res://assets/...`); es werden keine
   neuen Bilddateien hochgeladen.
 - **Tierstimmen** werden ebenfalls nur referenziert. Bei „Tierstimme“ wählst
@@ -79,11 +88,11 @@ ohne erneuten Creator-Export).
 - **Neue Bilddateien brauchen ein App-Update.** Ein Content-Paket enthält nur
   Pfade, keine Bilder. Wenn ein Paket neue Bilder verwendet, im Export
   „Mindest-App-Version“ auf die App-Version setzen, die die Bilder enthält.
-- Für mehrere Abschnitte, Drag-and-Drop, Memory, Sortieren, `place_parts`
-  (An die richtige Stelle) usw. den Aufgaben-Generator in der Haupt-App oder
-  den Builder (`tools/build_content_pack.py`) nutzen. `place_parts` wird im
-  Creator noch nicht als eigenes Formular angeboten; die App und der
-  Aufgaben-Generator unterstützen den Typ vollständig.
+- Für mehrere Abschnitte, Drag-and-Drop, Memory, Sortieren usw. den
+  Aufgaben-Generator in der Haupt-App oder den Builder
+  (`tools/build_content_pack.py`) nutzen. `puzzle` und `place_parts` sind im
+  Creator als eigene Formulare verfügbar; für sehr große Bildpuzzles bleibt der
+  Aufgaben-Generator in der Haupt-App komfortabler.
 - Die App prüft Pakete beim Import. Es wird nichts automatisch hochgeladen.
 
 ## Update-Benachrichtigung

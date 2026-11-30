@@ -1,6 +1,6 @@
 # Store-Texte (Play Store, F-Droid, itch.io)
 
-Stand: 29.11.2026 · Version 1.0.4
+Stand: 30.11.2026 · Version 1.0.5
 
 ## Google Play
 
@@ -26,6 +26,10 @@ Lernen für Vorschule bis Klasse 4 – offline, werbefrei, ohne Tracking.
 > Bei „Hör zu: Welches Tier macht dieses Geräusch?“ erklingen echte
 > Tierstimmen – vom Hund über die Kuh bis zum Löwen. Dazu gibt es Bilder,
 > Vorlesen und kindgerechtes Feedback.
+>
+> **Neue Puzzle-Aufgaben**
+> Zahlenhäuser, fehlende Zahlen, Uhrzeit lesen, Zahlen nachspuren und
+> Tierstimmen zuordnen – zum Antippen oder Ziehen.
 >
 > **Minigames**
 > Fill Flight, Lemon Jump und Fill Catcher lockern das Lernen auf – mit
@@ -108,10 +112,18 @@ Englisch, Programmieren, Kinder, offline, werbefrei
 
 **Tags:** education, kids, learning, offline, godot, german, elementary-school
 
-**Upload:** `fill-1.0.4-itch-web.zip` (HTML5, 1280×720, Fullscreen).
-Optional zusätzlich `fill-1.0.4-release.apk` als Download.
+**Upload:** `fill-1.0.5-itch-web.zip` (HTML5, 1280×720, Fullscreen).
+Optional zusätzlich `fill-1.0.5-release.apk` als Download.
 
 ## Textbausteine für Release-Notes
+
+**1.0.5:**
+
+> Neue Puzzle-Aufgaben: Zahlenhäuser, fehlende Zahlen, Uhrzeit lesen, Zahlen
+> nachspuren und Tierstimmen zuordnen – zum Antippen oder Ziehen. Dazu acht
+> neue Mathe-Abschnitte, ein Deutsch-Abschnitt „Tierstimmen ziehen“,
+> Live-Vorschau im Aufgaben-Generator und ein Layout-Fix für die Aufgabenkarte.
+> Keine Änderungen an Berechtigungen, Netzwerk oder Lizenzen.
 
 **1.0.4:**
 

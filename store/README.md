@@ -14,6 +14,10 @@ Teil der App-Auslieferung.
 Fertige Aufnahmen aus der App (1280×720, 16:9) liegen in
 `store/screenshots/`:
 
+> `docs/screenshots/` enthält dieselben Dateien für die GitHub-Pages-Seite und
+> muss bei jedem neuen Screenshot mitgezogen werden. `tools/check_repo_hygiene.py`
+> meldet abweichende Kopien.
+
 | Datei | Motiv |
 |---|---|
 | `01-hauptmenue.png` | Hauptmenü mit Fächerkacheln, Münzen und Stickern |

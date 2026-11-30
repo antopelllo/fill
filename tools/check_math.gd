@@ -66,6 +66,47 @@ func _init() -> void:
 						var bar_choices: Variant = task.get("choices", [])
 						if not (bar_choices is Array) or not (bar_choices as Array).has(answer):
 							errors.append("K%d %s: bar_model Antwort fehlt in Choices: %s" % [grade, section_id, prompt])
+					elif task_type == "puzzle":
+						var puzzle_kind := str(task.get("puzzle_kind", ""))
+						match puzzle_kind:
+							"number_house":
+								if not answer.is_valid_int():
+									errors.append("K%d %s: number_house ohne Zahl: %s" % [grade, section_id, prompt])
+								var roof := int(task.get("roof", 0))
+								var left := int(task.get("left", 0))
+								var right := int(task.get("right", 0))
+								if roof < 2 or left + right != roof:
+									errors.append("K%d %s: number_house Dach ungleich Summe: %s" % [grade, section_id, prompt])
+								var missing := str(task.get("missing", "right"))
+								var expected_house := left if missing == "left" else right
+								if int(answer) != expected_house:
+									errors.append("K%d %s: number_house Antwort falsch: %s" % [grade, section_id, prompt])
+							"missing_number":
+								if not answer.is_valid_int():
+									errors.append("K%d %s: missing_number ohne Zahl: %s" % [grade, section_id, prompt])
+								var equation: Variant = task.get("equation", [])
+								if not (equation is Array) or (equation as Array).count("?") != 1:
+									errors.append("K%d %s: missing_number braucht genau ein ?: %s" % [grade, section_id, prompt])
+							"clock_read":
+								var clock_re := RegEx.create_from_string("^[0-9]{2}:[0-9]{2}$")
+								if clock_re.search(answer) == null:
+									errors.append("K%d %s: clock_read ungültig: %s" % [grade, section_id, answer])
+								var clock_choices: Variant = task.get("choices", [])
+								if not (clock_choices is Array) or (clock_choices as Array).size() < 3 or not (clock_choices as Array).has(answer):
+									errors.append("K%d %s: clock_read Choices unvollständig: %s" % [grade, section_id, prompt])
+								var clock_expected := "%02d:%02d" % [int(task.get("clock_hour", 0)), int(task.get("clock_minute", 0))]
+								if answer != clock_expected:
+									errors.append("K%d %s: clock_read Zeit falsch: %s" % [grade, section_id, answer])
+							"number_trace":
+								if not answer.is_valid_int() or answer.length() != 1:
+									errors.append("K%d %s: number_trace ohne Ziffer: %s" % [grade, section_id, prompt])
+								var points: Variant = task.get("waypoints", [])
+								if not (points is Array) or (points as Array).size() < 3:
+									errors.append("K%d %s: number_trace ohne Wegpunkte: %s" % [grade, section_id, prompt])
+								if str(task.get("glyph", "")) != answer:
+									errors.append("K%d %s: number_trace glyph ungleich Antwort: %s" % [grade, section_id, prompt])
+							_:
+								errors.append("K%d %s: unbekannte Puzzle-Art %s: %s" % [grade, section_id, puzzle_kind, prompt])
 					elif task_type == "choice" or task_type == "visual_choice":
 						var choices_value: Variant = task.get("choices", [])
 						if not (choices_value is Array):

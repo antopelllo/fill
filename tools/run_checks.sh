@@ -60,5 +60,7 @@ FILL_SAVE_DIR="$CHECK_TMP/audio" timeout 120 "$GODOT_BIN" --headless --path . \
   --script res://tools/check_audio.gd
 FILL_SAVE_DIR="$CHECK_TMP/placement" timeout 120 "$GODOT_BIN" --headless --path . \
   --script res://tools/check_placement.gd
+FILL_SAVE_DIR="$CHECK_TMP/puzzle" timeout 120 "$GODOT_BIN" --headless --path . \
+  --script res://tools/check_puzzle.gd
 
 echo "Alle Prüfungen bestanden."
