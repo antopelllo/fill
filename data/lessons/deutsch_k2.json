@@ -1746,31 +1746,37 @@
             {
               "value": "Apfel",
               "label": "Apfel",
+              "image": "res://assets/ui/pictures/essen/apfel.png",
               "bin": "obst"
             },
             {
               "value": "Karotte",
               "label": "Karotte",
+              "image": "res://assets/ui/pictures/essen/karotte.png",
               "bin": "gemuese"
             },
             {
               "value": "Banane",
               "label": "Banane",
+              "image": "res://assets/ui/pictures/essen/banane.png",
               "bin": "obst"
             },
             {
               "value": "Tomate",
               "label": "Tomate",
+              "image": "res://assets/ui/pictures/essen/tomate.png",
               "bin": "gemuese"
             },
             {
               "value": "Birne",
               "label": "Birne",
+              "image": "res://assets/ui/pictures/essen/birne.png",
               "bin": "obst"
             },
             {
               "value": "Kartoffel",
               "label": "Kartoffel",
+              "image": "res://assets/ui/pictures/essen/kartoffel.png",
               "bin": "gemuese"
             }
           ],
@@ -2000,36 +2006,98 @@
             {
               "value": "Orange",
               "label": "Orange",
+              "image": "res://assets/ui/pictures/essen/orange.png",
               "bin": "obst"
             },
             {
               "value": "Kartoffel",
               "label": "Kartoffel",
+              "image": "res://assets/ui/pictures/essen/kartoffel.png",
               "bin": "gemuese"
             },
             {
               "value": "Traube",
               "label": "Traube",
+              "image": "res://assets/ui/pictures/essen/trauben.png",
               "bin": "obst"
             },
             {
               "value": "Karotte",
               "label": "Karotte",
+              "image": "res://assets/ui/pictures/essen/karotte.png",
               "bin": "gemuese"
             },
             {
               "value": "Erdbeere",
               "label": "Erdbeere",
+              "image": "res://assets/ui/pictures/essen/erdbeere.png",
               "bin": "obst"
             },
             {
               "value": "Tomate",
               "label": "Tomate",
+              "image": "res://assets/ui/pictures/essen/tomate.png",
               "bin": "gemuese"
             }
           ],
           "answer": "obst:Orange,Traube,Erdbeere|gemuese:Kartoffel,Karotte,Tomate",
           "id": "de_k2_s11_t12"
+        },
+        {
+          "type": "sort_bins",
+          "prompt": "Sortiere: Obst oder Gemüse?",
+          "language": "de",
+          "choice_language": "de",
+          "bins": [
+            {
+              "id": "obst",
+              "label": "Obst"
+            },
+            {
+              "id": "gemuese",
+              "label": "Gemüse"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Kirsche",
+              "label": "Kirsche",
+              "image": "res://assets/ui/pictures/essen/kirsche.png",
+              "bin": "obst"
+            },
+            {
+              "value": "Brokkoli",
+              "label": "Brokkoli",
+              "image": "res://assets/ui/pictures/essen/brokkoli.png",
+              "bin": "gemuese"
+            },
+            {
+              "value": "Pfirsich",
+              "label": "Pfirsich",
+              "image": "res://assets/ui/pictures/essen/pfirsich.png",
+              "bin": "obst"
+            },
+            {
+              "value": "Paprika",
+              "label": "Paprika",
+              "image": "res://assets/ui/pictures/essen/paprika.png",
+              "bin": "gemuese"
+            },
+            {
+              "value": "Ananas",
+              "label": "Ananas",
+              "image": "res://assets/ui/pictures/essen/ananas.png",
+              "bin": "obst"
+            },
+            {
+              "value": "Kürbis",
+              "label": "Kürbis",
+              "image": "res://assets/ui/pictures/essen/kuerbis.png",
+              "bin": "gemuese"
+            }
+          ],
+          "answer": "obst:Kirsche,Pfirsich,Ananas|gemuese:Brokkoli,Paprika,Kürbis",
+          "id": "de_k2_s11_t13"
         }
       ]
     }

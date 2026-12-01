@@ -23,6 +23,7 @@ fi
 echo "[1/9] Inhalte"
 python3 tools/validate_lessons.py
 python3 tools/check_animal_sounds.py
+python3 tools/check_docs_sync.py
 python3 tools/check_repo_hygiene.py
 
 echo "[2/9] Marken"

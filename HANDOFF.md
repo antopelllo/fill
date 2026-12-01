@@ -1,7 +1,8 @@
-# HANDOFF – Fill (Stand 30.11.2026)
+# HANDOFF – Fill (Stand 01.12.2026)
 
 Diese Datei ist der Einstieg für eine neue Sitzung. Für Details nur zusätzlich
 `ARCHITECTURE.md` lesen; nicht den gesamten Quellbaum scannen.
+Für Release/Aktualisierung/Uploads: `MAINTENANCE.md` (Abhakliste).
 
 ## Projektstatus
 
@@ -11,7 +12,7 @@ Die komplette MVP-App ist umgesetzt:
 - Hauptmenü 6 Fächer (breit 6×1, schmal 3×2), ComingSoon, GradeSelector, PIN-/Elternbereich
 - Lesson Runner: 10 Zitronen, Numpad, Voll-Tastatur, Choice, Bild-Choice,
   Drag-and-Drop (Text/Bild), Audio-Modus, 1-s-Feedback, 60 %-Regel, Münzbelohnung
-- Deutsch-Inhalte: **711 Aufgaben in 58 Abschnitten** (`data/lessons/deutsch_k0–k4.json`),
+- Deutsch-Inhalte: **712 Aufgaben in 58 Abschnitten** (`data/lessons/deutsch_k0–k4.json`),
   inkl. neuem `puzzle`-Abschnitt „Tierstimmen ziehen“ (Geräusch zu Bild)
 - Englisch-Inhalte: **483 Aufgaben in 40 Abschnitten** (Audio/Bild in K1–K2,
   Lesen/Schreiben ab K3, neuer Phonics/TPR/Story-Prototyp, Wochentage in K1);
@@ -20,8 +21,8 @@ Die komplette MVP-App ist umgesetzt:
   inkl. fünf `place_parts`-Abschnitte (Schneemann, Körperteile, Organe,
   Auto-Teile, Computer/Programmieren)
 - Medienkompetenz: **260 Aufgaben in 26 Abschnitten** (`medien_k0–k4`)
-- Gesamt: **2.079 JSON-Aufgaben in 181 Abschnitten**
-- Bildbibliothek: **143 Bilder** (127 Basis + 15 neue Medien-/Forschungs-Icons + 1 Pinguin; 21 Tiere in
+- Gesamt: **2.080 JSON-Aufgaben in 181 Abschnitten**
+- Bildbibliothek: **159 Bilder** (127 Basis + 15 neue Medien-/Forschungs-Icons + 1 Pinguin + 16 Obst/Gemüse; 21 Tiere in
   `assets/ui/animals/`, weitere in `assets/ui/pictures/<kategorie>/`) für
   Bild-Auswahl und Bild-Drag; Diktate besitzen `context`, den der Vorlese-Button
   zusammen mit dem Wort liest
@@ -43,7 +44,7 @@ Die komplette MVP-App ist umgesetzt:
 
 ## Builds
 
-- Web: `build/web/` – permissiver 1.0.5-Build **44 MB** (nur Browser-TTS).
+- Web: `build/web/` – permissiver 1.0.6-Build **44 MB** (nur Browser-TTS).
   Optional mit Piper-Paket **~306 MB** (WASM, ONNX Runtime, Thorsten + Cori);
   GPLv3-Quellenangebot `SOURCE-OFFER.md`, Lizenzen in `LICENSES/`.
   Im Desktop-Chromium getestet: Start, Profil, Elternbereich, Credits-Screen,
@@ -57,14 +58,19 @@ Die komplette MVP-App ist umgesetzt:
 - AAB/APK: Gradle-Buildvorlage installiert (`android/build/`, per `.gitignore`
   ausgeschlossen); Release-Keystore liegt unter
   `~/.config/fill/fill-release.keystore` (Alias `fill`, Passwort separat).
-  1.0.5 signiert gebaut und geprüft (`apksigner`/`jarsigner`), siehe
-  `dist/fill-1.0.5/` und `RELEASE.md`.
+  1.0.6 signiert gebaut und geprüft (`apksigner`/`jarsigner`), siehe
+  `dist/fill-1.0.6/` und `RELEASE.md`.
 - Export-Templates installiert unter `~/.local/share/godot/export_templates/4.7.2.stable`
 - Java-SDK in Godot: `/home/anto/android-studio/jbr`
 - Debug-Keystore: `~/.local/share/godot/keystores/debug.keystore`
 
 ## Letzte Änderungen
 
+- Release 1.0.6 (01.12.2026): versionCode 7; 16 neue Obst-/Gemüsebilder
+  (96×96, `.aseprite`-Quellen), Bildkacheln in den Obst/Gemüse-Sortieraufgaben
+  und eine neue Sortieraufgabe in Deutsch K2. Bildbibliothek 159 Bilder,
+  Gesamtstand 2.080 Aufgaben in 181 Abschnitten. Signierte APK/AAB, F-Droid-APK
+  und itch-Web-ZIP unter `dist/fill-1.0.6/`; alle Checks grün.
 - Release 1.0.5 (30.11.2026): versionCode 6; neuer Aufgabentyp `puzzle`
   (Zahlenhaus, fehlende Zahl, Uhrzeit, Nachspuren, Geräusch zu Bild),
   acht neue Mathe-Abschnitte, Deutsch „Tierstimmen ziehen“ und
@@ -116,6 +122,12 @@ Die komplette MVP-App ist umgesetzt:
   1-px-Versatz gespeichert (Godot-4.7-`unique_id`).
 - Pinguin in Inhalte eingebunden: Deutsch K0 „Tiere erkennen“/„Tiere ziehen“,
   Englisch K1 „Animals“ und Sachunterricht K1 „Tiere & Lebensräume“.
+- Assets (01.12.2026): 16 Obst-/Gemüsemotive (Kirsche, Pfirsich, Zitrone,
+  Paprika, Aubergine, Ananas, Kiwi, Mais, Gurke, Brokkoli, Zwiebel, Kürbis,
+  Radieschen, Himbeere, Heidelbeere, Pflaume) als 96×96-Pixelart mit
+  `.aseprite`-Quelle ergänzt (`tools/generate_essen_assets.py`,
+  Bildbibliothek jetzt 159 Bilder). Zwei Deutsch-K2-Sortieraufgaben zeigen
+  Bildkacheln, eine neue Aufgabe nutzt sechs der neuen Motive.
 - Doku-Zahlen abgeglichen: 2.019 Aufgaben in 175 Abschnitten
   (Deutsch 701, Englisch 483, Code 288, Sach 287, Medien 260); Abschnitts-
   zahlen in `ARCHITECTURE.md` und `FEATURES.md` korrigiert.
@@ -511,7 +523,7 @@ ANDROID_HOME=/home/anto/Android/Sdk JAVA_HOME=/home/anto/android-studio/jbr \
 1. **Web-Export-Hänger:** Am 24.11.2026 nicht reproduzierbar (2–3 s, Exit 0,
    auch bei laufendem Editor). `tools/build_web.sh` behandelt einen Timeout
    jetzt nur dann als Erfolg, wenn alle Export-Artefakte frisch sind.
-2. **Play-Upload:** Keystore, APK/AAB und Vorlage sind fertig (1.0.5 gebaut).
+2. **Play-Upload:** Keystore, APK/AAB und Vorlage sind fertig (1.0.6 gebaut).
    Offen sind der Android-Gerätetest (`RELEASE.md` §4) und der Upload in die
    Play Console. Details in `RELEASE.md`.
 3. **Web-Größe:** Mit Piper 305 MB, ohne Piper (`FILL_NO_PIPER=1`) 43 MB. Für
@@ -530,8 +542,8 @@ ANDROID_HOME=/home/anto/Android/Sdk JAVA_HOME=/home/anto/android-studio/jbr \
    `check_lesson_ui.gd`, `check_credits.gd` und `check_math.gd`
    (35.500 Aufgaben). CI:
    `.github/workflows/ci.yml`. Visuelle Abnahme bleibt ad hoc.
-8. **Remote/Release-Tags:** `origin` zeigt auf GitHub; `v1.0.0`–`v1.0.4` sind
-   veröffentlicht. `v1.0.5` wird mit diesem Stand gepusht; die
+8. **Remote/Release-Tags:** `origin` zeigt auf GitHub; `v1.0.0`–`v1.0.5` sind
+   veröffentlicht. `v1.0.6` wird mit diesem Stand gepusht; die
    Content-Workflows laufen bei `content-*`-Tags.
 9. **Asset-Quellen:** 23 PNGs (u. a. App-/Ziel-/Glühbirnen-Icon,
    Minigame-Karten, Medien/Forschen) haben noch keine `.aseprite`-Quelle;

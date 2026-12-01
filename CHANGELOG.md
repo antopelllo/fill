@@ -4,6 +4,28 @@ Alle wichtigen Änderungen an Fill. Das Format orientiert sich an
 [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), die Versionen an
 [Semantic Versioning](https://semver.org/lang/de/).
 
+## [1.0.6] – 2026-12-01
+
+### Neue Obst- und Gemüsebilder
+
+- 16 neue 96×96-Pixelmotive in `assets/ui/pictures/essen/`: Kirsche, Pfirsich,
+  Zitrone, Paprika, Aubergine, Ananas, Kiwi, Mais, Gurke, Brokkoli, Zwiebel,
+  Kürbis, Radieschen, Himbeere, Heidelbeere und Pflaume.
+- Jedes Motiv liegt als PNG und als `.aseprite`-Quelle mit eigener Palette vor;
+  die Bilder sind mit `tools/generate_essen_assets.py` reproduzierbar und
+  nutzen die gemeinsame Fill-Palette und Outline-Farbe der bestehenden Bilder.
+- `data/picture_index.json` und der Content Creator enthalten die neuen Bilder
+  (159 Bilder insgesamt). Die beiden Obst/Gemüse-Sortieraufgaben in Deutsch K2
+  zeigen jetzt Bildkacheln; eine neue Aufgabe nutzt sechs der neuen Motive.
+  Bildkacheln im Sortierspiel sind dafür 104×104 px groß.
+- Gesamtstand: 2.080 JSON-Aufgaben in 181 Abschnitten.
+
+### Release
+
+- versionCode 7, versionName 1.0.6 (Android APK/AAB, F-Droid, itch.io-Web-ZIP).
+- Gesamtstand 2.080 Aufgaben in 181 Abschnitten, 71 generative
+  Mathe-Abschnitte.
+
 ## [1.0.5] – 2026-11-30
 
 ### Neuer Aufgabentyp „Puzzle“

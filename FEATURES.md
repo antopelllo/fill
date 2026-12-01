@@ -76,7 +76,7 @@ und Analytics-Tabs entstehen automatisch aus der Registry.
 ### FillDeutsch (`fill_deutsch`) – aktiv, Klassen 0–4
 
 - 5 Lehrpfade (`deutsch_k0.json` … `deutsch_k4.json`), insgesamt **58 Abschnitte
-  mit 711 Aufgaben**; das Spiel zieht 10 Aufgaben pro Runde. Neu: Memory
+  mit 712 Aufgaben**; das Spiel zieht 10 Aufgaben pro Runde. Neu: Memory
   Bild↔Wort, Silben klopfen, Geschichten ordnen, Wörter sortieren, Fehler
   finden, „Erklär es Fill“ und der Puzzle-Abschnitt „Tierstimmen ziehen“
   (Geräusch hören, passendes Tierbild in den Rahmen ziehen).

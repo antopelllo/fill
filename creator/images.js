@@ -386,11 +386,25 @@ window.FILL_IMAGES = {
       "id": "uhr"
     },
     {
+      "path": "res://assets/ui/pictures/essen/ananas.png",
+      "label": "Ananas",
+      "category": "essen",
+      "en": "pineapple",
+      "id": "ananas"
+    },
+    {
       "path": "res://assets/ui/pictures/essen/apfel.png",
       "label": "Apfel",
       "category": "essen",
       "en": "apple",
       "id": "apfel"
+    },
+    {
+      "path": "res://assets/ui/pictures/essen/aubergine.png",
+      "label": "Aubergine",
+      "category": "essen",
+      "en": "eggplant",
+      "id": "aubergine"
     },
     {
       "path": "res://assets/ui/pictures/essen/banane.png",
@@ -405,6 +419,13 @@ window.FILL_IMAGES = {
       "category": "essen",
       "en": "pear",
       "id": "birne"
+    },
+    {
+      "path": "res://assets/ui/pictures/essen/brokkoli.png",
+      "label": "Brokkoli",
+      "category": "essen",
+      "en": "broccoli",
+      "id": "brokkoli"
     },
     {
       "path": "res://assets/ui/pictures/essen/brot.png",
@@ -435,6 +456,27 @@ window.FILL_IMAGES = {
       "id": "erdbeere"
     },
     {
+      "path": "res://assets/ui/pictures/essen/gurke.png",
+      "label": "Gurke",
+      "category": "essen",
+      "en": "cucumber",
+      "id": "gurke"
+    },
+    {
+      "path": "res://assets/ui/pictures/essen/heidelbeere.png",
+      "label": "Heidelbeere",
+      "category": "essen",
+      "en": "blueberry",
+      "id": "heidelbeere"
+    },
+    {
+      "path": "res://assets/ui/pictures/essen/himbeere.png",
+      "label": "Himbeere",
+      "category": "essen",
+      "en": "raspberry",
+      "id": "himbeere"
+    },
+    {
       "path": "res://assets/ui/pictures/essen/karotte.png",
       "label": "Karotte",
       "category": "essen",
@@ -449,6 +491,20 @@ window.FILL_IMAGES = {
       "id": "kartoffel"
     },
     {
+      "path": "res://assets/ui/pictures/essen/kirsche.png",
+      "label": "Kirsche",
+      "category": "essen",
+      "en": "cherry",
+      "id": "kirsche"
+    },
+    {
+      "path": "res://assets/ui/pictures/essen/kiwi.png",
+      "label": "Kiwi",
+      "category": "essen",
+      "en": "kiwi",
+      "id": "kiwi"
+    },
+    {
       "path": "res://assets/ui/pictures/essen/kuchen.png",
       "label": "Kuchen",
       "category": "essen",
@@ -461,6 +517,20 @@ window.FILL_IMAGES = {
       "category": "essen",
       "en": "cheese",
       "id": "kaese"
+    },
+    {
+      "path": "res://assets/ui/pictures/essen/kuerbis.png",
+      "label": "Kürbis",
+      "category": "essen",
+      "en": "pumpkin",
+      "id": "kuerbis"
+    },
+    {
+      "path": "res://assets/ui/pictures/essen/mais.png",
+      "label": "Mais",
+      "category": "essen",
+      "en": "corn",
+      "id": "mais"
     },
     {
       "path": "res://assets/ui/pictures/essen/melone.png",
@@ -482,6 +552,34 @@ window.FILL_IMAGES = {
       "category": "essen",
       "en": "orange",
       "id": "orange"
+    },
+    {
+      "path": "res://assets/ui/pictures/essen/paprika.png",
+      "label": "Paprika",
+      "category": "essen",
+      "en": "bell pepper",
+      "id": "paprika"
+    },
+    {
+      "path": "res://assets/ui/pictures/essen/pfirsich.png",
+      "label": "Pfirsich",
+      "category": "essen",
+      "en": "peach",
+      "id": "pfirsich"
+    },
+    {
+      "path": "res://assets/ui/pictures/essen/pflaume.png",
+      "label": "Pflaume",
+      "category": "essen",
+      "en": "plum",
+      "id": "pflaume"
+    },
+    {
+      "path": "res://assets/ui/pictures/essen/radieschen.png",
+      "label": "Radieschen",
+      "category": "essen",
+      "en": "radish",
+      "id": "radieschen"
     },
     {
       "path": "res://assets/ui/pictures/essen/saft.png",
@@ -517,6 +615,20 @@ window.FILL_IMAGES = {
       "category": "essen",
       "en": "water",
       "id": "wasser"
+    },
+    {
+      "path": "res://assets/ui/pictures/essen/zitrone.png",
+      "label": "Zitrone",
+      "category": "essen",
+      "en": "lemon",
+      "id": "zitrone"
+    },
+    {
+      "path": "res://assets/ui/pictures/essen/zwiebel.png",
+      "label": "Zwiebel",
+      "category": "essen",
+      "en": "onion",
+      "id": "zwiebel"
     },
     {
       "path": "res://assets/ui/pictures/formen/dreieck.png",

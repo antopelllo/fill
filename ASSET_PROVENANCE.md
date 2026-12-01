@@ -4,7 +4,7 @@ Dieses Dokument bestätigt, dass alle in Fill enthaltenen Grafiken, Texte und
 Klänge eigenständig erstellt wurden oder aus Quellen mit eindeutig freier Lizenz
 stammen. Es ergänzt `LICENSE` und `LICENSE_AUDIT.md`.
 
-**Stand:** 29.11.2026
+**Stand:** 01.12.2026
 
 ## 1. Übersicht
 
@@ -40,6 +40,16 @@ stammen. Es ergänzt `LICENSE` und `LICENSE_AUDIT.md`.
 > geometrischen Formen erzeugte Illustrationen. Es wurden keine externen
 > Bilder, Vorlagen oder KI-Bildgeneratoren verwendet. Das Skript ist die
 > reproduzierbare Quelle; die PNGs werden bei Bedarf neu erzeugt.
+>
+> **Hinweis Essen-Bibliothek (01.12.2026):** 16 neue Obst- und Gemüsemotive
+> unter `assets/ui/pictures/essen/` – Kirsche, Pfirsich, Zitrone, Paprika,
+> Aubergine, Ananas, Kiwi, Mais, Gurke, Brokkoli, Zwiebel, Kürbis,
+> Radieschen, Himbeere, Heidelbeere und Pflaume. Alle Motive sind eigene,
+> mit `tools/generate_essen_assets.py` deterministisch aus geometrischen
+> Formen und der gemeinsamen Fill-Palette gezeichnete Pixelart (96×96 px,
+> transparenter Hintergrund). Zu jedem PNG liegt eine `.aseprite`-Quelle mit
+> eigener Palette. Es wurden keine externen Bilder, Vorlagen oder
+> KI-Bildgeneratoren verwendet.
 
 ## 2. Erklärung
 

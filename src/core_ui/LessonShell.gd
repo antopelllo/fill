@@ -1828,8 +1828,13 @@ func _build_sort_bins() -> void:
 	if bins.is_empty() or tiles.is_empty():
 		return
 	var box := _new_box(760.0)
+	var has_images := false
+	for tile_data in tiles:
+		if tile_data is Dictionary and not str(tile_data.get("image", "")).is_empty():
+			has_images = true
+			break
 	var hint := Label.new()
-	hint.text = "Tippe ein Wort und dann den passenden Korb."
+	hint.text = "Tippe ein Bild und dann den passenden Korb." if has_images else "Tippe ein Wort und dann den passenden Korb."
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	FillTheme.style_label(hint, 14, FillTheme.MUTED, true)
 	box.add_child(hint)
@@ -1884,7 +1889,8 @@ func _build_sort_bins() -> void:
 		var value := str(tile_data.get("value", ""))
 		var label := str(tile_data.get("label", value))
 		var texture := _choice_image(tile_data)
-		var button := _make_tile_button(value, label, texture, Vector2(116, 48))
+		var tile_size := Vector2(104, 104) if texture != null else Vector2(116, 48)
+		var button := _make_tile_button(value, label, texture, tile_size)
 		button.add_theme_font_size_override("font_size", 17)
 		button.pressed.connect(_on_sort_tile_pressed.bind(_sort_tiles.size()))
 		_action_buttons.append(button)

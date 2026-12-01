@@ -746,7 +746,7 @@ ein `fill.contentpack`-JSON (v1) mit Prüfsumme umwandeln; der Export nutzt
 
 `data/picture_index.json` ist eine Autoren-/Validator-Hilfe (nicht zur Laufzeit):
 eine Liste mit `id`, `path`, `category`, `de`, `article`, `plural`, `syllables`,
-`anlaut` und `en` für alle 143 Bilder. Der Validator prüft die `res://`-Pfade;
+`anlaut` und `en` für alle 159 Bilder. Der Validator prüft die `res://`-Pfade;
 die Laufzeit liest den Index nicht.
 
 Sachunterricht (337 Aufgaben in 33 Abschnitten): Natur, Technik, Körper,
@@ -755,9 +755,9 @@ fünf `place_parts`-Abschnitte (Schneemann K0, Körperteile K1, Organe K2,
 Auto-Teile K3, Computer/Programmieren K4).
 Medienkompetenz (260 Aufgaben in 26 Abschnitten): Medienarten, Werbung,
 Privatsphäre, Passwörter, Quellen, Fake News, Netiquette, KI.
-Gesamt: **2.079 Aufgaben in 181 Abschnitten** (Deutsch 711, Englisch 483,
+Gesamt: **2.080 Aufgaben in 181 Abschnitten** (Deutsch 712, Englisch 483,
 Code 288, Sach 337, Medien 260).
-Deutsch-Inhalte (711 Aufgaben in 58 Abschnitten, didaktisch geprüft): phonologische Bewusstheit
+Deutsch-Inhalte (712 Aufgaben in 58 Abschnitten, didaktisch geprüft): phonologische Bewusstheit
 (Anlaute, Silben, Reime), Bild-Wort-Zuordnung, Hörverstehen, Diktate im
 Kontextsatz, Drag-and-Drop-Satzbausteine, Wortarten/Wortfamilien,
 Rechtschreibung, Satzzeichen, ABC, Zeitformen, vier Fälle, wörtliche Rede,

@@ -1,6 +1,6 @@
 # Store-Texte (Play Store, F-Droid, itch.io)
 
-Stand: 30.11.2026 · Version 1.0.5
+Stand: 01.12.2026 · Version 1.0.6
 
 ## Google Play
 
@@ -112,10 +112,17 @@ Englisch, Programmieren, Kinder, offline, werbefrei
 
 **Tags:** education, kids, learning, offline, godot, german, elementary-school
 
-**Upload:** `fill-1.0.5-itch-web.zip` (HTML5, 1280×720, Fullscreen).
-Optional zusätzlich `fill-1.0.5-release.apk` als Download.
+**Upload:** `fill-1.0.6-itch-web.zip` (HTML5, 1280×720, Fullscreen).
+Optional zusätzlich `fill-1.0.6-release.apk` als Download.
 
 ## Textbausteine für Release-Notes
+
+**1.0.6:**
+
+> 16 neue Obst- und Gemüsebilder – von Kirsche und Pfirsich bis Brokkoli und
+> Kürbis. Die Obst/Gemüse-Sortieraufgaben in Deutsch Klasse 2 zeigen jetzt
+> Bildkacheln, dazu kommt eine neue Sortieraufgabe mit sechs Motiven.
+> Keine Änderungen an Berechtigungen, Netzwerk oder Lizenzen.
 
 **1.0.5:**
 

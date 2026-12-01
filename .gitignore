@@ -35,6 +35,10 @@ export_presets.local.cfg
 Thumbs.db
 *.swp
 
+# Python
+__pycache__/
+*.pyc
+
 # Optionales Piper-Stimmenpaket (GPLv3-Binaries + große Modelle)
 # Installation: tools/fetch_piper.sh [--user-dir] [--web]
 assets/tts/piper/linux-x86_64/
