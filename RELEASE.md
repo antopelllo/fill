@@ -6,7 +6,7 @@ Diese Datei ist die Abhakliste für die Veröffentlichung. Stand: 01.12.2026.
 
 | Punkt | Status | Nachweis / nächster Schritt |
 |---|---|---|
-| Git-Repository | **erledigt** | `origin` = GitHub; 1.0.5 veröffentlicht, 1.0.6 mit diesem Stand |
+| Git-Repository | **erledigt** | `origin` = GitHub; 1.0.6 veröffentlicht (Tag `v1.0.6`) |
 | Web-Export-Hänger | **erledigt** | Export nach `/tmp` und `build/web/` je 2–3 s, Exit 0; Bauskript prüft jetzt zusätzlich die Artefakte |
 | Web-Build mit Piper | **im Browser geprüft** | Desktop-Chromium: DE 63.532 Bytes, EN 83.500 Bytes, keine Konsolenfehler |
 | Web-Build ohne Piper | **im Browser geprüft** | 43 MB, Profil-Dialog und Hauptmenü laden, keine Konsolenfehler |

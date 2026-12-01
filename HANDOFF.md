@@ -70,7 +70,11 @@ Die komplette MVP-App ist umgesetzt:
   (96×96, `.aseprite`-Quellen), Bildkacheln in den Obst/Gemüse-Sortieraufgaben
   und eine neue Sortieraufgabe in Deutsch K2. Bildbibliothek 159 Bilder,
   Gesamtstand 2.080 Aufgaben in 181 Abschnitten. Signierte APK/AAB, F-Droid-APK
-  und itch-Web-ZIP unter `dist/fill-1.0.6/`; alle Checks grün.
+  und itch-Web-ZIP unter `dist/fill-1.0.6/`; GitHub-Release `v1.0.6` und
+  itch.io aktualisiert; alle Checks grün.
+- Neu: `MAINTENANCE.md` als Abhakliste für Aktualisierung, Release und Uploads;
+  `tools/check_docs_sync.py` prüft Version, Zähler und Screenshot-Kopien
+  (in `tools/run_checks.sh` und CI).
 - Release 1.0.5 (30.11.2026): versionCode 6; neuer Aufgabentyp `puzzle`
   (Zahlenhaus, fehlende Zahl, Uhrzeit, Nachspuren, Geräusch zu Bild),
   acht neue Mathe-Abschnitte, Deutsch „Tierstimmen ziehen“ und
@@ -542,9 +546,8 @@ ANDROID_HOME=/home/anto/Android/Sdk JAVA_HOME=/home/anto/android-studio/jbr \
    `check_lesson_ui.gd`, `check_credits.gd` und `check_math.gd`
    (35.500 Aufgaben). CI:
    `.github/workflows/ci.yml`. Visuelle Abnahme bleibt ad hoc.
-8. **Remote/Release-Tags:** `origin` zeigt auf GitHub; `v1.0.0`–`v1.0.5` sind
-   veröffentlicht. `v1.0.6` wird mit diesem Stand gepusht; die
-   Content-Workflows laufen bei `content-*`-Tags.
+8. **Remote/Release-Tags:** `origin` zeigt auf GitHub; `v1.0.0`–`v1.0.6` sind
+   veröffentlicht. Die Content-Workflows laufen bei `content-*`-Tags.
 9. **Asset-Quellen:** 23 PNGs (u. a. App-/Ziel-/Glühbirnen-Icon,
    Minigame-Karten, Medien/Forschen) haben noch keine `.aseprite`-Quelle;
    siehe `ASSET_PROVENANCE.md` §3.
