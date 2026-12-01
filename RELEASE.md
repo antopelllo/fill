@@ -17,7 +17,7 @@ Diese Datei ist die Abhakliste für die Veröffentlichung. Stand: 01.12.2026.
 | Android-Gradle-Vorlage | **erledigt** | `tools/install_android_template.sh` (entpackt `android_source.zip`, setzt `android/.build_version`) |
 | Release-Keystore | **erledigt (lokal)** | `~/.config/fill/fill-release.keystore`, Alias `fill`, Passwort separat; **sichern** |
 | Release-APK | **erledigt** | `dist/fill-1.0.6/fill-1.0.6-release.apk` (29 MB), `apksigner` gültig |
-| Play-AAB | **erledigt** | `dist/fill-1.0.6/fill-1.0.6-play.aab` (29 MB), `jarsigner` gültig |
+| Play-AAB | **gebaut, wartet auf Closed Test** | `dist/fill-1.0.6/fill-1.0.6-play.aab` (29 MB), `jarsigner` gültig; Upload/Update erst zum offiziellen Release |
 | F-Droid-APK | **erledigt** | `dist/fill-1.0.6/fill-1.0.6-fdroid-unsigned.apk` (29 MB) |
 | itch.io-Web-ZIP | **erledigt** | `dist/fill-1.0.6/fill-1.0.6-itch-web.zip` (13 MB, `index.html` im Root) |
 | itch.io-Seite | **veröffentlicht** | https://fill-a-gab-games.itch.io/fill-lernabenteuer |

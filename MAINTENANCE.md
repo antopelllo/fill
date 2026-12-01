@@ -16,7 +16,7 @@ daneben gültig:
 
 | Du sagst | Ich mache | Du machst danach |
 |---|---|---|
-| **„Aktualisiere alles“** | Patch-Release (z. B. 1.0.6 / Code 7): Doku, Zähler, Screenshots prüfen, alle Checks, Builds paketieren, Git committen/taggen/pushen, GitHub-Release, itch.io. Play- und F-Droid-Unterlagen vorbereiten. | Play-AAB hochladen und Gerätetest; F-Droid-MR/RFP abschicken (Login nötig). |
+| **„Aktualisiere alles“** | Patch-Release (z. B. 1.0.6 / Code 7): Doku, Zähler, Screenshots prüfen, alle Checks, Builds paketieren, Git committen/taggen/pushen, GitHub-Release, itch.io. Play- und F-Droid-Unterlagen vorbereiten. | Play: geschlossenen Test abschließen; Upload erst zum offiziellen Release. F-Droid-MR/RFP abschicken (Login nötig). |
 | **„Aktualisiere alles auf 1.1.0“** | dasselbe mit der genannten Version (versionCode automatisch +1) | wie oben |
 | **„Nur Doku“** | Version/Zähler/Screenshots abgleichen, `check_docs_sync.py`, Git committen und pushen. Kein Build. | – |
 | **„Nur Inhalte“** | Content-Paket bauen/prüfen, `content-<pack>@<version>` taggen, GitHub-Release über die CI. | Link an Eltern/Schulen weitergeben. |
@@ -184,6 +184,10 @@ Nach dem ersten Push einmalig im Dashboard „Play in browser“ setzen.
 
 ### 3.8 Google Play (du)
 
+**Aktueller Stand:** Der geschlossene Test läuft. Das AAB wird erst zum
+offiziellen Release in Play hochgeladen bzw. aktualisiert; bis dahin ist die
+GitHub-APK der direkte Download.
+
 1. Play Console → Interner Test → Neue Version → `fill-1.0.6-play.aab`.
 2. Release-Notes aus `CHANGELOG.md` einfügen, Track veröffentlichen.
 3. Auf Gerät testen (`RELEASE.md` §4), dann geschlossen/Produktion.
@@ -218,7 +222,7 @@ gh release view v1.0.6 --json assets,tagName,url
 | GitHub-Tag/Release | APK, AAB, F-Droid-APK, itch-ZIP, SHA256 | `git push origin vX` + `gh release create` | ich | Releases-Seite |
 | GitHub Pages | `docs/index.html`, `privacy.html`, Screenshots | Push auf `main` (Pages-Quelle `/docs`) | ich | https://antopelllo.github.io/fill/ |
 | itch.io | Web-Build + optional APK | `tools/publish_itch.sh --with-apk` | ich (butler-Login vorhanden) | https://fill-a-gab-games.itch.io/fill-lernabenteuer |
-| Google Play | `fill-X-play.aab`, Store-Texte, Screenshots | Play Console | **du** | Play Console |
+| Google Play | `fill-X-play.aab`, Store-Texte, Screenshots | Play Console | **du** (erst zum offiziellen Release) | Play Console |
 | F-Droid | `org.fill.learning.yml`, Tag, RFP/MR | GitLab `fdroid/rfp` bzw. `fdroiddata` | **du** (Login) | https://gitlab.com/fdroid |
 | Codeberg (optional) | Spiegel von `main` + Tags | Remote `codeberg` anlegen, `git push codeberg main --tags` | du/ich | noch nicht eingerichtet |
 
@@ -303,7 +307,7 @@ gh release view v1.0.6 --json assets,tagName,url
 - [ ] Commit, Tag und Push auf GitHub.
 - [ ] GitHub-Release mit allen Upload-Dateien.
 - [ ] itch.io aktualisiert (Web + optional APK).
-- [ ] Play-AAB hochgeladen und auf Gerät getestet (du).
+- [ ] Play-AAB bereit; Upload/Update erst nach geschlossenem Test zum offiziellen Release (du).
 - [ ] F-Droid-MR/RFP mit neuem Tag (du).
 - [ ] `HANDOFF.md` nennt Release und nächste offene Punkte.
 

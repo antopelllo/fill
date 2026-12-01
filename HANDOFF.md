@@ -528,8 +528,8 @@ ANDROID_HOME=/home/anto/Android/Sdk JAVA_HOME=/home/anto/android-studio/jbr \
    auch bei laufendem Editor). `tools/build_web.sh` behandelt einen Timeout
    jetzt nur dann als Erfolg, wenn alle Export-Artefakte frisch sind.
 2. **Play-Upload:** Keystore, APK/AAB und Vorlage sind fertig (1.0.6 gebaut).
-   Offen sind der Android-Gerätetest (`RELEASE.md` §4) und der Upload in die
-   Play Console. Details in `RELEASE.md`.
+   Der geschlossene Test läuft; Upload/Update in der Play Console erst zum
+   offiziellen Release. Details in `RELEASE.md`.
 3. **Web-Größe:** Mit Piper 305 MB, ohne Piper (`FILL_NO_PIPER=1`) 43 MB. Für
    kleinere Pakete `de_DE-thorsten-medium/low` wählen; Pfade:
    `TTSManager.PIPER_VOICE_FILES`, `assets/tts/web/fill_tts.js`,
