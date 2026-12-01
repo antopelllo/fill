@@ -21,7 +21,7 @@ Diese Datei ist die Abhakliste für die Veröffentlichung. Stand: 01.12.2026.
 | F-Droid-APK | **erledigt** | `dist/fill-1.0.6/fill-1.0.6-fdroid-unsigned.apk` (29 MB) |
 | itch.io-Web-ZIP | **erledigt** | `dist/fill-1.0.6/fill-1.0.6-itch-web.zip` (13 MB, `index.html` im Root) |
 | itch.io-Seite | **veröffentlicht** | https://fill-a-gab-games.itch.io/fill-lernabenteuer |
-| Store-Metadaten | **teilweise** | Texte in `docs/STORE_LISTING.md`, Icon/Feature-Grafik in `store/`; Datenschutz-URL gesetzt; `01-hauptmenue.png` für 1.0.3 neu aufgenommen, `02–04` aus 1.0.2 weiterverwendbar |
+| Store-Metadaten | **teilweise** | Texte in `docs/STORE_LISTING.md`, Icon/Feature-Grafik in `store/`; Datenschutz-URL gesetzt; Screenshots aus 1.0.4/1.0.5 in `store/screenshots/` für 1.0.6 weiterverwendbar |
 | F-Droid-Metadaten | **Vorlage fertig** | `fdroid/org.fill.learning.yml`, Platzhalter per `tools/set_repo_url.sh` ersetzen |
 | Markenrecherche „Fill“ | **offen** | Recherche links unten, vor kommerzieller Veröffentlichung |
 | Content-Updates | **erledigt** | Offline-Pakete, Import im Elternbereich; `CONTENT_UPDATES.md` |
