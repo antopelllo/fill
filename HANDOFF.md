@@ -551,12 +551,12 @@ ANDROID_HOME=/home/anto/Android/Sdk JAVA_HOME=/home/anto/android-studio/jbr \
    WP25 (predict/Vorschule) und WP27 (Lernpfad-Ansicht/Sticker/Eltern-Details).
 7. **Automatisierte Tests:** `tools/run_checks.sh` bündelt Validator (0/0),
    Marken-Check, Import, `check_save.gd`, `check_scenes.gd` (25 Szenen),
-   `check_lesson_ui.gd`, `check_credits.gd` und `check_math.gd`
-   (35.500 Aufgaben). CI:
+   `check_lesson_ui.gd`, `check_credits.gd`, `check_math.gd`
+   (35.500 Aufgaben), `check_size_tap.gd`, `check_code_tap.gd`,
+   `check_code_grades.gd` und `check_code_specials.gd`. CI:
    `.github/workflows/ci.yml`. Visuelle Abnahme bleibt ad hoc.
-8. **Remote/Release-Tags:** `origin` zeigt auf GitHub; `v1.0.0`–`v1.0.6` sind
-   veröffentlicht. `v1.1.0` wird mit diesem Stand gepusht; die
-   Content-Workflows laufen bei `content-*`-Tags.
+8. **Remote/Release-Tags:** `origin` zeigt auf GitHub; `v1.0.0`–`v1.1.0` sind
+   veröffentlicht. Die Content-Workflows laufen bei `content-*`-Tags.
 9. **Asset-Quellen:** 23 PNGs (u. a. App-/Ziel-/Glühbirnen-Icon,
    Minigame-Karten, Medien/Forschen) haben noch keine `.aseprite`-Quelle;
    siehe `ASSET_PROVENANCE.md` §3.
@@ -564,6 +564,11 @@ ANDROID_HOME=/home/anto/Android/Sdk JAVA_HOME=/home/anto/android-studio/jbr \
     `LessonShell.gd` (3.322) und `MathGenerator.gd` (1.901) in kleinere
     Services/Controls aufteilen; 409 `Color(...)`-Stellen in
     `FillTheme`-Tokens überführen; TaskGenerator/PackEditor funktional testen.
+11. **itch.io 1.1.0:** Der butler-Upload scheiterte am 03.12.2026 mit
+    `api.itch.io: HTTP 403 – not available in your location`. Web-Build und
+    APK liegen in `dist/fill-1.1.0/`; auf einem Rechner mit itch-Zugang
+    `tools/publish_itch.sh --with-apk` ausführen oder das ZIP im Dashboard
+    hochladen. Die Seite steht noch auf 1.0.6.
 
 ## Token-Regel für die nächste Sitzung
 
