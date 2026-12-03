@@ -41,6 +41,7 @@ var _repeat_pending := 1
 var _grid_cells: Array[PanelContainer] = []
 var _grid_labels: Array[Label] = []
 var _grid_buttons: Array[Button] = []
+var _grid_cell_size := 64.0
 var _parsons_root: Control
 var _parsons_tray: HFlowContainer
 var _parsons_chips: Array[Dictionary] = []
@@ -53,6 +54,26 @@ var _last_outcome := ""
 var _trace_path: Array[Vector2i] = []
 var _trace_index := 0
 var _trace_trail: Dictionary = {}
+var _water: Dictionary = {}
+var _ice: Dictionary = {}
+var _jump_tiles: Dictionary = {}
+var _initial_water: Dictionary = {}
+var _initial_ice: Dictionary = {}
+var _initial_jump_tiles: Dictionary = {}
+var _initial_collectibles: Dictionary = {}
+var _inventory := {"jump": 0, "ice": 0}
+var _initial_inventory := {"jump": 0, "ice": 0}
+var _selected_stone := ""
+var _special_panel: VBoxContainer
+var _special_header: Label
+var _special_row: GridContainer
+var _special_legend: Label
+var _special_buttons: Dictionary = {}
+var _special_counts: Dictionary = {}
+var _special_icons: Dictionary = {}
+var _special_titles: Dictionary = {}
+var _special_descs: Dictionary = {}
+var _reset_button: Button
 
 @onready var back_button: Button = $RootMargin/VBox/TopBar/BackButton
 @onready var subject_label: Label = $RootMargin/VBox/TopBar/TitleBox/SubjectLabel
@@ -93,8 +114,15 @@ var _trace_trail: Dictionary = {}
 func _ready() -> void:
 	theme = FillTheme.get_theme()
 	_subject = SubjectRegistry.get_subject(SUBJECT_ID)
+	var selected_grade := SaveManager.get_selected_grade()
+	if selected_grade == 0:
+		_grid_cell_size = 76.0
+		DisplayServer.window_set_title("Fill – Programmieren (Vorschule)")
+	else:
+		DisplayServer.window_set_title("Fill – Programmieren (Klasse %d)" % selected_grade)
 	_style_ui()
 	_build_grid()
+	_build_specials_ui()
 	back_button.pressed.connect(_on_back_pressed)
 	forward_button.pressed.connect(_on_add_forward)
 	left_button.pressed.connect(_on_add_left)
@@ -164,18 +192,277 @@ func _build_grid() -> void:
 	_grid_buttons.clear()
 	for index in GRID_SIZE * GRID_SIZE:
 		var cell := PanelContainer.new()
-		cell.custom_minimum_size = Vector2(64, 64)
+		cell.custom_minimum_size = Vector2(_grid_cell_size, _grid_cell_size)
 		cell.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var content := Control.new()
+		content.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		content.clip_contents = false
+		cell.add_child(content)
 		var label := Label.new()
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		label.add_theme_font_override("font", FillTheme.bold_font())
-		label.add_theme_font_size_override("font_size", 30)
-		cell.add_child(label)
+		label.add_theme_font_size_override("font_size", maxi(30, int(_grid_cell_size * 0.45)))
+		content.add_child(label)
+		label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		var button := Button.new()
+		button.text = ""
+		button.focus_mode = Control.FOCUS_ALL
+		button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		button.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		button.disabled = true
+		button.set_meta("cell_index", index)
+		button.add_theme_stylebox_override("normal", StyleBoxEmpty.new())
+		button.add_theme_stylebox_override("disabled", StyleBoxEmpty.new())
+		var hover := FillTheme.rounded_style(Color(0.05, 0.55, 0.60, 0.10), 14, 0, 0)
+		hover.border_color = Color(0.05, 0.55, 0.60, 0.30)
+		hover.border_width_left = 2
+		hover.border_width_right = 2
+		hover.border_width_top = 2
+		hover.border_width_bottom = 2
+		button.add_theme_stylebox_override("hover", hover)
+		button.add_theme_stylebox_override("pressed", hover)
+		button.add_theme_stylebox_override("focus", FillTheme.focus_style(14))
+		button.pressed.connect(_on_grid_cell_pressed.bind(index))
+		cell.add_child(button)
 		grid_container.add_child(cell)
 		_grid_cells.append(cell)
 		_grid_labels.append(label)
+		_grid_buttons.append(button)
+
+
+func _build_specials_ui() -> void:
+	_special_panel = VBoxContainer.new()
+	_special_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_special_panel.add_theme_constant_override("separation", 4)
+	_special_panel.visible = false
+	_special_header = Label.new()
+	_special_header.text = "Spezialsteine"
+	FillTheme.style_label(_special_header, 13, FillTheme.MUTED, true)
+	_special_panel.add_child(_special_header)
+	_special_row = GridContainer.new()
+	_special_row.columns = 2
+	_special_row.add_theme_constant_override("h_separation", 8)
+	_special_row.add_theme_constant_override("v_separation", 6)
+	_special_row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_special_panel.add_child(_special_row)
+	_special_row.add_child(_make_special_card("jump", "⇧", "Sprungstein", "Springt über 1 Feld.", FillTheme.YELLOW))
+	_special_row.add_child(_make_special_card("ice", "❄", "Eisstein", "Friert Wasser zu Eis.", Color("#BDEAF2")))
+	_special_legend = Label.new()
+	_special_legend.text = "Wasser blockiert. Eis lässt Fill rutschen."
+	FillTheme.style_label(_special_legend, 11, FillTheme.MUTED, false)
+	_special_panel.add_child(_special_legend)
+	_reset_button = Button.new()
+	_reset_button.text = "↺ Neu starten"
+	_reset_button.tooltip_text = "Setzt diese Aufgabe und die Steine zurück."
+	_reset_button.custom_minimum_size = Vector2(0, 44)
+	_reset_button.focus_mode = Control.FOCUS_ALL
+	_reset_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	FillTheme.apply_button_skin(_reset_button, FillTheme.WHITE, FillTheme.TEAL_DEEP, 14)
+	FillTheme.style_button_text(_reset_button, 14, FillTheme.TEAL_DEEP)
+	_reset_button.pressed.connect(_on_reset_pressed)
+	_special_panel.add_child(_reset_button)
+	var side_column := fill_image.get_parent() as VBoxContainer
+	if side_column != null:
+		side_column.add_child(_special_panel)
+		side_column.move_child(_special_panel, 3)
+	var scroll := queue_card.get_node_or_null("VBox/Scroll") as ScrollContainer
+	if scroll != null:
+		scroll.custom_minimum_size = Vector2(0, 46)
+
+
+func _make_special_card(kind: String, icon: String, title: String, description: String, color: Color) -> Button:
+	var button := Button.new()
+	button.custom_minimum_size = Vector2(0, 68)
+	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	button.focus_mode = Control.FOCUS_ALL
+	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	button.tooltip_text = description
+	var row := HBoxContainer.new()
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	row.offset_left = 10.0
+	row.offset_top = 6.0
+	row.offset_right = -10.0
+	row.offset_bottom = -6.0
+	row.add_theme_constant_override("separation", 8)
+	button.add_child(row)
+	var icon_label := Label.new()
+	icon_label.text = icon
+	icon_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	icon_label.add_theme_font_override("font", FillTheme.bold_font())
+	icon_label.add_theme_font_size_override("font_size", 26)
+	icon_label.add_theme_color_override("font_color", FillTheme.INK)
+	row.add_child(icon_label)
+	var text_box := VBoxContainer.new()
+	text_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	text_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	text_box.add_theme_constant_override("separation", 0)
+	row.add_child(text_box)
+	var title_label := Label.new()
+	title_label.text = title
+	title_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	FillTheme.style_label(title_label, 14, FillTheme.INK, true)
+	text_box.add_child(title_label)
+	var desc_label := Label.new()
+	desc_label.text = description
+	desc_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	desc_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	FillTheme.style_label(desc_label, 10, FillTheme.MUTED, false)
+	text_box.add_child(desc_label)
+	var count_label := Label.new()
+	count_label.text = "0×"
+	count_label.custom_minimum_size = Vector2(30, 0)
+	count_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	count_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	count_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	FillTheme.style_label(count_label, 14, FillTheme.INK, true)
+	row.add_child(count_label)
+	button.pressed.connect(_on_special_pressed.bind(kind))
+	_special_buttons[kind] = button
+	_special_counts[kind] = count_label
+	_special_icons[kind] = icon_label
+	_special_titles[kind] = title_label
+	_special_descs[kind] = desc_label
+	_style_special_card(kind, false)
+	return button
+
+
+func _style_special_card(kind: String, selected: bool) -> void:
+	var button := _special_buttons.get(kind) as Button
+	if button == null:
+		return
+	var base := FillTheme.YELLOW if kind == "jump" else Color("#BDEAF2")
+	if selected:
+		base = Color("#FFF3B0") if kind == "jump" else Color("#DFF7FF")
+	var normal := FillTheme.rounded_style(base, 16, 12, 8)
+	normal.border_color = FillTheme.TEAL_DEEP
+	var border := 3 if selected else 0
+	normal.border_width_left = border
+	normal.border_width_right = border
+	normal.border_width_top = border
+	normal.border_width_bottom = border
+	var hover := FillTheme.rounded_style(base.lightened(0.06), 16, 12, 8)
+	hover.border_color = FillTheme.TEAL_STRONG
+	hover.border_width_left = 2
+	hover.border_width_right = 2
+	hover.border_width_top = 2
+	hover.border_width_bottom = 2
+	button.add_theme_stylebox_override("normal", normal)
+	button.add_theme_stylebox_override("hover", hover)
+	button.add_theme_stylebox_override("pressed", hover)
+	button.add_theme_stylebox_override("focus", FillTheme.focus_style(16))
+
+
+func _task_has_specials() -> bool:
+	if not _water.is_empty() or not _ice.is_empty() or not _jump_tiles.is_empty():
+		return true
+	if not _initial_water.is_empty() or not _initial_ice.is_empty() or not _initial_jump_tiles.is_empty():
+		return true
+	return int(_inventory.get("jump", 0)) > 0 or int(_inventory.get("ice", 0)) > 0
+
+
+func _has_special_actions() -> bool:
+	return int(_inventory.get("jump", 0)) > 0 or int(_inventory.get("ice", 0)) > 0
+
+
+func _reserved_count(kind: String) -> int:
+	var reserved := 0
+	for command in _commands:
+		if str(command.get("kind", "")) == "place_" + kind:
+			reserved += 1
+	return reserved
+
+
+func _special_remaining(kind: String) -> int:
+	var available := int(_inventory.get(kind, 0))
+	if str(_task.get("mode", "move")) == "tap_path":
+		return available
+	return maxi(0, available - _reserved_count(kind))
+
+
+func _update_special_ui() -> void:
+	if _special_row == null:
+		return
+	var has_specials := _task_has_specials()
+	var tap_mode := str(_task.get("mode", "move")) == "tap_path"
+	var has_actions := _has_special_actions()
+	var action_kinds := 0
+	for kind in ["jump", "ice"]:
+		if int(_initial_inventory.get(kind, 0)) > 0:
+			action_kinds += 1
+	_special_panel.visible = has_specials and (has_actions or tap_mode)
+	_special_row.visible = has_actions
+	_special_row.columns = 1 if (tap_mode or action_kinds <= 1) else 2
+	_special_header.visible = has_specials and tap_mode
+	_special_legend.visible = has_specials and tap_mode
+	_reset_button.visible = has_specials and tap_mode
+	for kind in _special_buttons:
+		var button := _special_buttons[kind] as Button
+		var count_label := _special_counts[kind] as Label
+		var icon_label := _special_icons[kind] as Label
+		var title_label := _special_titles[kind] as Label
+		var desc_label := _special_descs[kind] as Label
+		var remaining := _special_remaining(kind)
+		count_label.text = "%d×" % remaining
+		button.visible = int(_initial_inventory.get(kind, 0)) > 0
+		button.custom_minimum_size = Vector2(0, 64 if tap_mode else 48)
+		icon_label.add_theme_font_size_override("font_size", 26 if tap_mode else 18)
+		title_label.add_theme_font_size_override("font_size", 14 if tap_mode else 12)
+		count_label.add_theme_font_size_override("font_size", 14 if tap_mode else 12)
+		desc_label.visible = tap_mode
+		_style_special_card(kind, tap_mode and _selected_stone == kind)
+
+
+func _on_special_pressed(kind: String) -> void:
+	if _input_locked or not _session_active:
+		return
+	if str(_task.get("mode", "move")) == "tap_path":
+		if _special_remaining(kind) <= 0:
+			return
+		_selected_stone = "" if _selected_stone == kind else kind
+		SFXManager.play_click()
+		_update_special_ui()
+		_refresh_special_buttons(true)
+		_paint_grid()
+		if _selected_stone == "ice":
+			hint_label.text = "Tippe auf ein Wasserfeld direkt neben Fill."
+		elif _selected_stone == "jump":
+			hint_label.text = "Tippe auf ein freies Feld direkt neben Fill."
+		else:
+			hint_label.text = _hint_text()
+		return
+	_add_special_command(kind)
+
+
+func _add_special_command(kind: String) -> void:
+	if _input_locked or not _session_active:
+		return
+	if _special_remaining(kind) <= 0:
+		SFXManager.play_error()
+		queue_hint.text = "Kein %s mehr übrig." % ("Sprungstein" if kind == "jump" else "Eisstein")
+		return
+	var limit := int(_task.get("max_commands", 8))
+	if _commands.size() >= mini(limit, MAX_PROGRAM_COMMANDS):
+		SFXManager.play_error()
+		queue_hint.text = "Mehr Befehle passen nicht in die Leiste."
+		return
+	_commands.append({"kind": "place_" + kind, "repeat": 1})
+	_repeat_pending = 1
+	_update_loop_button()
+	SFXManager.play_click()
+	_rebuild_command_chips()
+	_update_special_ui()
+	_refresh_special_buttons(true)
+	queue_hint.text = "Sprungstein hinzugefügt." if kind == "jump" else "Eisstein hinzugefügt."
+
+
+func _on_reset_pressed() -> void:
+	if _input_locked or not _session_active:
+		return
+	SFXManager.play_click()
+	_load_task(_index)
 
 
 func _start_section() -> void:
@@ -229,6 +516,35 @@ func _load_task(task_index: int) -> void:
 			if collectible is Vector2i and collectible != _start_cell and collectible != _goal and not _walls.has(collectible):
 				_collectibles[collectible] = true
 				_remaining_collectibles[collectible] = true
+	_water.clear()
+	_ice.clear()
+	_jump_tiles.clear()
+	var water_value: Variant = _task.get("water", [])
+	if water_value is Array:
+		for cell in water_value:
+			if cell is Vector2i and not _walls.has(cell) and cell != _start_cell and cell != _goal:
+				_water[cell] = true
+	var ice_value: Variant = _task.get("ice", [])
+	if ice_value is Array:
+		for cell in ice_value:
+			if cell is Vector2i and not _walls.has(cell) and cell != _start_cell and cell != _goal and not _water.has(cell):
+				_ice[cell] = true
+	var jump_value: Variant = _task.get("jump", [])
+	if jump_value is Array:
+		for cell in jump_value:
+			if cell is Vector2i and not _walls.has(cell) and cell != _start_cell and cell != _goal and not _water.has(cell) and not _ice.has(cell):
+				_jump_tiles[cell] = true
+	_inventory = {"jump": 0, "ice": 0}
+	var inventory_value: Variant = _task.get("inventory", {})
+	if inventory_value is Dictionary:
+		_inventory["jump"] = int((inventory_value as Dictionary).get("jump", 0))
+		_inventory["ice"] = int((inventory_value as Dictionary).get("ice", 0))
+	_initial_water = _water.duplicate()
+	_initial_ice = _ice.duplicate()
+	_initial_jump_tiles = _jump_tiles.duplicate()
+	_initial_collectibles = _collectibles.duplicate()
+	_initial_inventory = _inventory.duplicate()
+	_selected_stone = ""
 	_commands.clear()
 	_clear_mode_ui()
 	_prediction = ""
@@ -249,12 +565,18 @@ func _load_task(task_index: int) -> void:
 			for cell in path_value:
 				if cell is Vector2i:
 					_trace_path.append(cell)
+	var tap_mode := task_mode == "tap_path"
 	var queue_title := queue_card.get_node_or_null("VBox/QueueTitle") as Label
 	var queue_scroll := queue_card.get_node_or_null("VBox/Scroll") as ScrollContainer
 	if queue_title != null:
 		queue_title.text = "Weg" if task_mode == "trace_path" else ("Was passiert?" if task_mode == "predict" else ("Baue das Programm" if task_mode == "parsons" else "Dein Programm"))
 	if queue_scroll != null:
-		queue_scroll.visible = task_mode != "trace_path"
+		queue_scroll.visible = not tap_mode and task_mode != "trace_path"
+	queue_hint.visible = not tap_mode
+	queue_card.visible = not tap_mode
+	for action_button in [forward_button, left_button, right_button, loop_button, undo_button, clear_button, run_button]:
+		(action_button as Button).visible = not tap_mode
+	_update_special_ui()
 	if task_mode == "debug" or task_mode == "predict":
 		var initial_value: Variant = _task.get("initial_commands", [])
 		if initial_value is Array:
@@ -283,6 +605,9 @@ func _load_task(task_index: int) -> void:
 	_update_loop_button()
 	_set_commands_enabled(true)
 	queue_hint.text = _initial_queue_hint()
+	# Nach dem Layout erneut zeichnen: Erst dann kennt das Pfeil-Label seine
+	# tatsächliche Größe und dreht sich exakt um die Feldmitte.
+	call_deferred("_paint_grid")
 
 
 func _rebuild_mode_chips() -> void:
@@ -464,9 +789,15 @@ func _on_prediction_selected(value: String) -> void:
 
 
 func _on_grid_cell_pressed(index: int) -> void:
-	if _input_locked or str(_task.get("mode", "move")) != "trace_path":
+	if _input_locked:
 		return
-	if index < 0 or index < 0:
+	var mode := str(_task.get("mode", "move"))
+	if mode == "tap_path":
+		_on_tap_path_cell(index)
+		return
+	if mode != "trace_path":
+		return
+	if index < 0 or index >= GRID_SIZE * GRID_SIZE:
 		return
 	var cell := Vector2i(index % GRID_SIZE, int(index / GRID_SIZE))
 	if _trace_index >= _trace_path.size() or cell != _trace_path[_trace_index]:
@@ -474,8 +805,15 @@ func _on_grid_cell_pressed(index: int) -> void:
 		queue_hint.text = "Das ist nicht das nächste Feld."
 		_finish_attempt(false)
 		return
+	var previous := _player_cell
 	_trace_index += 1
 	_trace_trail[cell] = true
+	if cell != previous:
+		_update_facing_for_delta(cell - previous)
+		_player_cell = cell
+	if _remaining_collectibles.has(cell):
+		_remaining_collectibles.erase(cell)
+		SFXManager.play("point", -4.0)
 	SFXManager.play_click()
 	_paint_grid()
 	if _trace_index >= _trace_path.size():
@@ -484,43 +822,198 @@ func _on_grid_cell_pressed(index: int) -> void:
 		queue_hint.text = "Weiter zum nächsten Feld."
 
 
+func _on_tap_path_cell(index: int) -> void:
+	if _input_locked or index < 0 or index >= GRID_SIZE * GRID_SIZE:
+		return
+	var cell := Vector2i(index % GRID_SIZE, int(index / GRID_SIZE))
+	if _selected_stone != "":
+		_try_place_stone(cell)
+		return
+	if cell == _player_cell:
+		return
+	var delta := cell - _player_cell
+	if absi(delta.x) + absi(delta.y) != 1:
+		SFXManager.play_error()
+		hint_label.text = "Tippe ein Feld direkt neben Fill an."
+		_pulse_hint_label()
+		return
+	var direction := Vector2i.ZERO
+	if delta.x > 0:
+		direction = Vector2i(1, 0)
+	elif delta.x < 0:
+		direction = Vector2i(-1, 0)
+	elif delta.y > 0:
+		direction = Vector2i(0, 1)
+	else:
+		direction = Vector2i(0, -1)
+	var result := _compute_move(_player_cell, direction)
+	if not bool(result.get("ok", false)):
+		_show_blocked_hint(str(result.get("reason", "")))
+		return
+	_update_facing_for_delta(direction)
+	var path: Array[Vector2i] = []
+	var path_value: Variant = result.get("path", [])
+	if path_value is Array:
+		for step in (path_value as Array):
+			if step is Vector2i:
+				path.append(step)
+	await _animate_tap_path(path, str(result.get("kind", "walk")))
+
+
+func _try_place_stone(cell: Vector2i) -> void:
+	if not _is_adjacent(cell, _player_cell):
+		SFXManager.play_error()
+		hint_label.text = "Tippe ein Feld direkt neben Fill an."
+		_pulse_hint_label()
+		return
+	if _selected_stone == "ice":
+		if not _water.has(cell) or _ice.has(cell):
+			SFXManager.play_error()
+			hint_label.text = "Der Eisstein braucht ein Wasserfeld."
+			_pulse_hint_label()
+			return
+		if int(_inventory.get("ice", 0)) <= 0:
+			return
+		_water.erase(cell)
+		_ice[cell] = true
+		_inventory["ice"] = int(_inventory.get("ice", 0)) - 1
+		_selected_stone = ""
+		SFXManager.play("click", -6.0)
+		_paint_grid()
+		_update_special_ui()
+		_refresh_special_buttons(true)
+		hint_label.text = "Das Wasser ist jetzt Eis. Tippe darauf, um zu rutschen."
+		return
+	if _selected_stone == "jump":
+		if not _is_placeable_jump(cell):
+			SFXManager.play_error()
+			hint_label.text = "Dort kann der Sprungstein nicht liegen."
+			_pulse_hint_label()
+			return
+		if int(_inventory.get("jump", 0)) <= 0:
+			return
+		_jump_tiles[cell] = true
+		_inventory["jump"] = int(_inventory.get("jump", 0)) - 1
+		_selected_stone = ""
+		SFXManager.play("click", -6.0)
+		_paint_grid()
+		_update_special_ui()
+		_refresh_special_buttons(true)
+		hint_label.text = "Der Sprungstein liegt. Tippe ihn an, um zu springen."
+
+
+func _update_facing_for_delta(delta: Vector2i) -> void:
+	if delta == Vector2i(1, 0):
+		_player_facing = 0
+	elif delta == Vector2i(0, 1):
+		_player_facing = 1
+	elif delta == Vector2i(-1, 0):
+		_player_facing = 2
+	elif delta == Vector2i(0, -1):
+		_player_facing = 3
+
+
+func _shortest_distance(from_cell: Vector2i, to_cell: Vector2i) -> int:
+	var queue: Array[Vector2i] = [from_cell]
+	var distances := {from_cell: 0}
+	var head := 0
+	while head < queue.size():
+		var current := queue[head]
+		head += 1
+		if current == to_cell:
+			return int(distances[current])
+		for direction in FACING_VECTORS:
+			var next: Vector2i = current + direction
+			if not _is_walkable(next) or distances.has(next):
+				continue
+			distances[next] = int(distances[current]) + 1
+			queue.append(next)
+	return -1
+
+
 func _paint_grid() -> void:
+	var mode := str(_task.get("mode", "move"))
+	var tap_mode := mode == "tap_path"
+	var selected := _selected_stone
 	for index in _grid_cells.size():
 		var cell_pos := Vector2i(index % GRID_SIZE, int(index / GRID_SIZE))
 		var style: StyleBoxFlat
 		var text := ""
 		var font_color := FillTheme.TEAL_DEEP
-		if _walls.has(cell_pos):
+		var rotation := 0.0
+		var border_color := FillTheme.TEAL_DEEP
+		var border_width := 2
+		var is_player := cell_pos == _player_cell
+		var is_ice := _ice.has(cell_pos)
+		var is_water := _water.has(cell_pos) and not is_ice
+		var is_jump := _jump_tiles.has(cell_pos)
+		if is_water:
+			style = FillTheme.rounded_style(Color("#8FD3F4"), 14, 4, 4)
+			text = "≈"
+			font_color = Color("#0B5A75")
+			border_color = Color("#2E9BC4")
+		elif is_ice:
+			style = FillTheme.rounded_style(Color("#C9F0FF"), 14, 4, 4)
+			text = "❄"
+			font_color = Color("#1B7FA8")
+			border_color = Color("#58B9E0")
+		elif is_jump:
+			style = FillTheme.rounded_style(FillTheme.YELLOW, 14, 4, 4)
+			text = "⇧"
+			font_color = Color("#7A5200")
+			border_color = FillTheme.ORANGE
+		elif _walls.has(cell_pos):
 			style = FillTheme.rounded_style(FillTheme.TEAL_DEEP, 14, 4, 4)
 			text = "×"
 			font_color = FillTheme.WHITE
 		elif cell_pos == _goal:
 			style = FillTheme.rounded_style(Color("#C8F5C9"), 14, 4, 4)
-			text = "✓"
+			text = "★" if tap_mode else "✓"
 			font_color = Color("#2E7D32")
+			border_color = Color("#2E7D32")
 		elif _collectibles.has(cell_pos):
 			style = FillTheme.rounded_style(Color("#FFF4C2"), 14, 4, 4)
 			if _remaining_collectibles.has(cell_pos):
 				text = "★"
 				font_color = Color("#C99A00")
 		else:
-			style = FillTheme.rounded_style(FillTheme.WHITE, 14, 4, 4)
+			style = FillTheme.rounded_style(Color("#F3F7F8") if tap_mode else FillTheme.WHITE, 14, 4, 4)
+		if tap_mode and not is_player and not is_water and not is_ice and not is_jump and not _walls.has(cell_pos) and cell_pos != _goal and _is_adjacent(cell_pos, _player_cell) and _is_walkable(cell_pos):
+			style = FillTheme.rounded_style(Color("#E6F8F8"), 14, 4, 4)
+		if tap_mode and not is_player:
+			if selected == "ice" and is_water and _is_adjacent(cell_pos, _player_cell):
+				style = FillTheme.rounded_style(Color("#D6F2FF"), 14, 4, 4)
+				text = "❄"
+				font_color = Color("#1B7FA8")
+				border_color = Color("#2E9BC4")
+				border_width = 4
+			elif selected == "jump" and _is_adjacent(cell_pos, _player_cell) and _is_placeable_jump(cell_pos):
+				style = FillTheme.rounded_style(Color("#FFF3B0"), 14, 4, 4)
+				if text.is_empty():
+					text = "⇧"
+				font_color = Color("#7A5200")
+				border_color = FillTheme.ORANGE
+				border_width = 4
 		if _trace_trail.has(cell_pos):
 			style = FillTheme.rounded_style(Color("#B2EBF2"), 14, 4, 4)
-		if cell_pos == _player_cell:
+		if is_player:
 			style = FillTheme.rounded_style(FillTheme.YELLOW, 14, 4, 4)
-			text = str(FACING_GLYPHS[_player_facing])
+			text = "→"
 			font_color = FillTheme.TEAL_DEEP
-		style.border_color = FillTheme.TEAL_DEEP
-		style.border_width_left = 2
-		style.border_width_right = 2
-		style.border_width_top = 2
-		style.border_width_bottom = 2
+			border_color = FillTheme.TEAL_DEEP
+			rotation = [0.0, PI * 0.5, PI, -PI * 0.5][_player_facing]
+		style.border_color = border_color
+		style.border_width_left = border_width
+		style.border_width_right = border_width
+		style.border_width_top = border_width
+		style.border_width_bottom = border_width
 		var panel := _grid_cells[index]
 		var label := _grid_labels[index]
 		panel.add_theme_stylebox_override("panel", style)
 		label.text = text
 		label.add_theme_color_override("font_color", font_color)
+		label.pivot_offset = label.size * 0.5 if label.size.x > 1.0 else Vector2(_grid_cell_size * 0.5 - 4.0, _grid_cell_size * 0.5 - 4.0)
+		label.rotation = rotation
 
 
 func _rebuild_command_chips() -> void:
@@ -541,6 +1034,10 @@ func _rebuild_command_chips() -> void:
 		var background := Color("#E6F8F8")
 		if kind == "forward":
 			background = Color("#D8F0FF")
+		elif kind == "place_jump":
+			background = FillTheme.YELLOW
+		elif kind == "place_ice":
+			background = Color("#D6F2FF")
 		elif repeat > 1:
 			background = FillTheme.YELLOW
 		chip.add_theme_stylebox_override("panel", FillTheme.rounded_style(background, 12, 10, 5))
@@ -558,6 +1055,10 @@ func _command_label(kind: String, repeat: int) -> String:
 		base = "↺ Links"
 	elif kind == "right":
 		base = "↻ Rechts"
+	elif kind == "place_jump":
+		base = "⇧ Sprungstein"
+	elif kind == "place_ice":
+		base = "❄ Eisstein"
 	if repeat > 1:
 		return "%s ×%d" % [base, repeat]
 	return base
@@ -634,6 +1135,8 @@ func _on_undo_pressed() -> void:
 	SFXManager.play_click()
 	_commands.pop_back()
 	_rebuild_command_chips()
+	_update_special_ui()
+	_refresh_special_buttons(true)
 	queue_hint.text = "Letzter Befehl gelöscht."
 
 
@@ -648,6 +1151,8 @@ func _on_clear_pressed() -> void:
 	SFXManager.play_click()
 	_commands.clear()
 	_rebuild_command_chips()
+	_update_special_ui()
+	_refresh_special_buttons(true)
 	queue_hint.text = "Programm geleert."
 
 
@@ -672,9 +1177,18 @@ func _run_program() -> void:
 	back_button.disabled = true
 	_set_commands_enabled(false)
 	SFXManager.play_click()
+	_water = _initial_water.duplicate()
+	_ice = _initial_ice.duplicate()
+	_jump_tiles = _initial_jump_tiles.duplicate()
+	_remaining_collectibles = _initial_collectibles.duplicate()
+	var run_inventory := _initial_inventory.duplicate()
 	var cell := _start_cell
 	var facing := _start_facing
+	_player_cell = cell
+	_player_facing = facing
+	_paint_grid()
 	var crashed := false
+	var fail_message := ""
 	for command in _commands:
 		if not _session_active or not is_inside_tree():
 			return
@@ -682,30 +1196,74 @@ func _run_program() -> void:
 		var repeat := clampi(int(command.get("repeat", 1)), 1, 4)
 		for _step in repeat:
 			match kind:
-				"forward":
-					var direction: Vector2i = FACING_VECTORS[facing]
-					var next := cell + direction
-					if not _is_walkable(next):
+				"place_jump":
+					var jump_target: Vector2i = cell + FACING_VECTORS[facing]
+					if int(run_inventory.get("jump", 0)) <= 0:
 						crashed = true
+						fail_message = "Kein Sprungstein mehr übrig."
 						break
-					cell = next
+					if not _is_placeable_jump(jump_target):
+						crashed = true
+						fail_message = "Vor Fill kann kein Sprungstein liegen."
+						break
+					_jump_tiles[jump_target] = true
+					run_inventory["jump"] = int(run_inventory.get("jump", 0)) - 1
+					_paint_grid()
+					SFXManager.play("click", -8.0)
+					await get_tree().create_timer(0.22).timeout
+				"place_ice":
+					var ice_target: Vector2i = cell + FACING_VECTORS[facing]
+					if int(run_inventory.get("ice", 0)) <= 0:
+						crashed = true
+						fail_message = "Kein Eisstein mehr übrig."
+						break
+					if not _water.has(ice_target) or _ice.has(ice_target):
+						crashed = true
+						fail_message = "Vor Fill ist kein Wasser zum Einfrieren."
+						break
+					_water.erase(ice_target)
+					_ice[ice_target] = true
+					run_inventory["ice"] = int(run_inventory.get("ice", 0)) - 1
+					_paint_grid()
+					SFXManager.play("click", -8.0)
+					await get_tree().create_timer(0.22).timeout
+				"forward":
+					var result := _compute_move(cell, FACING_VECTORS[facing])
+					if not bool(result.get("ok", false)):
+						crashed = true
+						var reason := str(result.get("reason", ""))
+						if reason == "wasser":
+							fail_message = "Wasser! Lege zuerst einen Eisstein ab."
+						elif reason == "kein_landeplatz":
+							fail_message = "Der Sprung braucht ein freies Landefeld."
+						elif reason == "mauer":
+							fail_message = "Fill ist gegen eine Mauer gestoßen."
+						else:
+							fail_message = "Da geht es nicht weiter."
+						break
+					var path_value: Variant = result.get("path", [])
+					if path_value is Array:
+						for path_cell in (path_value as Array):
+							if path_cell is Vector2i:
+								cell = path_cell
+								_player_cell = cell
+								_collect_at(cell)
+								_paint_grid()
+								SFXManager.play("click", -14.0)
+								await get_tree().create_timer(0.16).timeout
+								if not _session_active or not is_inside_tree():
+									return
 				"left":
 					facing = posmod(facing - 1, 4)
 				"right":
 					facing = posmod(facing + 1, 4)
-			_player_cell = cell
+			if crashed:
+				break
 			_player_facing = facing
-			if kind == "forward" and _remaining_collectibles.has(cell):
-				_remaining_collectibles.erase(cell)
-				SFXManager.play("point", -4.0)
-				if _remaining_collectibles.is_empty():
-					queue_hint.text = "Alle Sterne gesammelt! Jetzt zum Ziel."
-				else:
-					var remaining_stars := _remaining_collectibles.size()
-					queue_hint.text = "Noch einen Stern sammeln." if remaining_stars == 1 else "Noch %d Sterne sammeln." % remaining_stars
-			_paint_grid()
-			SFXManager.play("click", -14.0)
-			await get_tree().create_timer(0.2).timeout
+			if kind == "left" or kind == "right":
+				_paint_grid()
+				SFXManager.play("click", -16.0)
+				await get_tree().create_timer(0.10).timeout
 			if not _session_active or not is_inside_tree():
 				return
 		if crashed:
@@ -714,7 +1272,7 @@ func _run_program() -> void:
 	var outcome := "Nicht am Ziel"
 	if crashed:
 		outcome = "Wand"
-		queue_hint.text = "Fill ist gegen eine Wand gestoßen."
+		queue_hint.text = fail_message
 	elif cell == _goal and _remaining_collectibles.is_empty():
 		outcome = "Ziel"
 		queue_hint.text = "Super! Fill ist am Ziel."
@@ -818,7 +1376,17 @@ func _show_unavailable() -> void:
 	result_overlay.modulate.a = 1.0
 
 
+func _refresh_special_buttons(enabled: bool) -> void:
+	for kind in _special_buttons:
+		var button := _special_buttons[kind] as Button
+		if button != null:
+			button.disabled = not enabled or _special_remaining(kind) <= 0
+	if _reset_button != null:
+		_reset_button.disabled = not enabled
+
+
 func _set_commands_enabled(enabled: bool) -> void:
+	_refresh_special_buttons(enabled)
 	for button in [forward_button, left_button, right_button, loop_button, undo_button, clear_button, run_button]:
 		(button as Button).disabled = not enabled
 	for button in _parsons_buttons:
@@ -827,12 +1395,18 @@ func _set_commands_enabled(enabled: bool) -> void:
 	for button in _prediction_buttons:
 		if is_instance_valid(button):
 			button.disabled = not enabled
+	var mode := str(_task.get("mode", "move"))
+	var grid_mode := mode == "trace_path" or mode == "tap_path"
 	for button in _grid_buttons:
 		if is_instance_valid(button):
-			button.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			button.disabled = not (enabled and grid_mode)
+			button.mouse_filter = Control.MOUSE_FILTER_STOP if (enabled and grid_mode) else Control.MOUSE_FILTER_IGNORE
 	if not enabled:
 		return
-	var mode := str(_task.get("mode", "move"))
+	if mode == "tap_path":
+		for button in [forward_button, left_button, right_button, loop_button, undo_button, clear_button, run_button]:
+			(button as Button).disabled = true
+		return
 	if mode == "parsons":
 		for button in [forward_button, left_button, right_button, loop_button]:
 			(button as Button).disabled = true
@@ -851,10 +1425,125 @@ func _set_commands_enabled(enabled: bool) -> void:
 				button.mouse_filter = Control.MOUSE_FILTER_STOP
 
 
+func _in_bounds(cell: Vector2i) -> bool:
+	return cell.x >= 0 and cell.y >= 0 and cell.x < GRID_SIZE and cell.y < GRID_SIZE
+
+
+func _is_water_blocked(cell: Vector2i) -> bool:
+	return _water.has(cell) and not _ice.has(cell)
+
+
 func _is_walkable(cell: Vector2i) -> bool:
-	if cell.x < 0 or cell.y < 0 or cell.x >= GRID_SIZE or cell.y >= GRID_SIZE:
+	if not _in_bounds(cell):
 		return false
-	return not _walls.has(cell)
+	return not _walls.has(cell) and not _is_water_blocked(cell)
+
+
+func _is_placeable_jump(cell: Vector2i) -> bool:
+	if not _is_walkable(cell) or cell == _player_cell or cell == _goal:
+		return false
+	if _ice.has(cell) or _jump_tiles.has(cell) or _collectibles.has(cell):
+		return false
+	return true
+
+
+func _is_adjacent(first: Vector2i, second: Vector2i) -> bool:
+	return absi(first.x - second.x) + absi(first.y - second.y) == 1
+
+
+func _compute_move(from_cell: Vector2i, direction: Vector2i) -> Dictionary:
+	var next_cell := from_cell + direction
+	if not _in_bounds(next_cell):
+		return {"ok": false, "reason": "rand", "path": [], "kind": "walk"}
+	if _walls.has(next_cell):
+		return {"ok": false, "reason": "mauer", "path": [], "kind": "walk"}
+	if _is_water_blocked(next_cell):
+		return {"ok": false, "reason": "wasser", "path": [], "kind": "walk"}
+	if _jump_tiles.has(next_cell):
+		var landing := next_cell + direction + direction
+		if not _is_walkable(landing):
+			return {"ok": false, "reason": "kein_landeplatz", "path": [], "kind": "jump"}
+		return {"ok": true, "reason": "", "path": [next_cell, landing], "kind": "jump"}
+	if _ice.has(next_cell):
+		var path: Array[Vector2i] = [next_cell]
+		var current := next_cell
+		var guard := 0
+		while _ice.has(current) and guard < 64:
+			var further := current + direction
+			if not _is_walkable(further):
+				break
+			current = further
+			path.append(current)
+			if current == _goal or not _ice.has(current):
+				break
+			guard += 1
+		return {"ok": true, "reason": "", "path": path, "kind": "slide"}
+	return {"ok": true, "reason": "", "path": [next_cell], "kind": "walk"}
+
+
+func _collect_at(cell: Vector2i) -> void:
+	if not _remaining_collectibles.has(cell):
+		return
+	_remaining_collectibles.erase(cell)
+	SFXManager.play("point", -4.0)
+	if _remaining_collectibles.is_empty():
+		queue_hint.text = "Alle Sterne gesammelt! Jetzt zum Ziel."
+	else:
+		var remaining := _remaining_collectibles.size()
+		queue_hint.text = "Noch einen Stern sammeln." if remaining == 1 else "Noch %d Sterne sammeln." % remaining
+
+
+func _show_blocked_hint(reason: String) -> void:
+	if reason == "wasser":
+		if int(_inventory.get("ice", 0)) > 0:
+			hint_label.text = "Wasser! Wähle den Eisstein und friere das Wasser ein."
+		else:
+			hint_label.text = "Wasser! Hier fehlt ein Eisstein."
+	elif reason == "mauer":
+		hint_label.text = "Da ist eine Mauer. Tippe ein anderes Feld an."
+	elif reason == "kein_landeplatz":
+		hint_label.text = "Der Sprung braucht ein freies Landefeld."
+	else:
+		hint_label.text = "Da geht es nicht weiter."
+	SFXManager.play_error()
+	_pulse_hint_label()
+
+
+func _animate_tap_path(path: Array[Vector2i], kind: String) -> void:
+	if path.is_empty():
+		return
+	_input_locked = true
+	_set_commands_enabled(false)
+	for cell in path:
+		_player_cell = cell
+		_collect_at(cell)
+		_paint_grid()
+		SFXManager.play("click", -14.0)
+		var delay := 0.12
+		if kind == "jump":
+			delay = 0.17
+		elif kind == "slide":
+			delay = 0.11
+		await get_tree().create_timer(delay).timeout
+		if not _session_active or not is_inside_tree():
+			return
+	_input_locked = false
+	_set_commands_enabled(true)
+	if _player_cell == _goal and _remaining_collectibles.is_empty():
+		hint_label.text = "Super! Fill ist am Ziel."
+		await get_tree().create_timer(0.18).timeout
+		if _session_active and is_inside_tree():
+			_finish_attempt(true)
+	elif _task_has_specials():
+		hint_label.text = "Tippe das nächste Feld an."
+	else:
+		var distance := _shortest_distance(_player_cell, _goal)
+		if distance == 1:
+			hint_label.text = "Noch 1 Schritt bis zum Ziel."
+		elif distance > 1:
+			hint_label.text = "Noch %d Schritte bis zum Ziel." % distance
+		else:
+			hint_label.text = "Tippe ein Feld direkt neben Fill an."
 
 
 func _facing_index(facing_name: String) -> int:
@@ -866,6 +1555,10 @@ func _hint_text() -> String:
 	var hint := str(_task.get("hint", "")).strip_edges()
 	if not hint.is_empty():
 		return hint
+	if _task_has_specials():
+		if str(_task.get("mode", "move")) == "tap_path":
+			return "Laufe zur Flussbank. Wähle unten den passenden Stein und tippe auf das Feld."
+		return "Laufe zur Bank, lege den Stein ab und gehe dann vorwärts."
 	match str(_task.get("mode", "move")):
 		"collect":
 			return "Sammle erst alle Sterne und gehe dann zum Ziel."
@@ -879,11 +1572,17 @@ func _hint_text() -> String:
 			return "Lies das Programm und wähle, was passieren wird."
 		"trace_path":
 			return "Tippe den Weg Feld für Feld an."
+		"tap_path":
+			return "Tippe ein Feld direkt neben Fill an. Fill springt einen Stein weiter und dreht sich in die Richtung."
 		_:
 			return "Drehe Fill in die richtige Richtung und gehe Schritt für Schritt."
 
 
 func _initial_queue_hint() -> String:
+	if _task_has_specials():
+		if str(_task.get("mode", "move")) == "tap_path":
+			return "Wähle unten einen Stein und tippe auf ein Feld direkt neben Fill."
+		return "Lege zuerst den passenden Stein ab und starte dann das Programm."
 	match str(_task.get("mode", "move")):
 		"collect":
 			return "Sammle %d Sterne und erreiche das Ziel." % _remaining_collectibles.size()
@@ -900,6 +1599,8 @@ func _initial_queue_hint() -> String:
 			return "Programm: %s. Was passiert?" % ", ".join(parts)
 		"trace_path":
 			return "Tippe den Weg vom Start bis zum Ziel."
+		"tap_path":
+			return "Tippe die Steine an, bis Fill am Ziel ist."
 		_:
 			return "Baue dein Programm und drücke auf Start."
 

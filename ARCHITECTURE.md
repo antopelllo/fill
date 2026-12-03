@@ -303,7 +303,7 @@ CoinManager.spend_coins(amount) -> bool   # speichert sofort
 ### SubjectRegistry
 
 Default-Fächer: `fill_math` (aktiv, Numpad), `fill_deutsch` (aktiv, Tastatur),
-`fill_english` (aktiv, Choice, Klassen 1–4), `fill_code` (aktiv, Code, Klassen 1–4).
+`fill_english` (aktiv, Choice, Klassen 1–4), `fill_code` (aktiv, Code, Klassen 0–4).
 
 ```gdscript
 SubjectRegistry.register_subject(config: Dictionary) -> bool
@@ -749,14 +749,14 @@ eine Liste mit `id`, `path`, `category`, `de`, `article`, `plural`, `syllables`,
 `anlaut` und `en` für alle 159 Bilder. Der Validator prüft die `res://`-Pfade;
 die Laufzeit liest den Index nicht.
 
-Sachunterricht (337 Aufgaben in 33 Abschnitten): Natur, Technik, Körper,
+Sachunterricht (349 Aufgaben in 34 Abschnitten): Natur, Technik, Körper,
 Lebensräume, Wetter, Karten, Berufe; Lernkarten-Quiz mit Merksatz-Popup und
 fünf `place_parts`-Abschnitte (Schneemann K0, Körperteile K1, Organe K2,
 Auto-Teile K3, Computer/Programmieren K4).
 Medienkompetenz (260 Aufgaben in 26 Abschnitten): Medienarten, Werbung,
 Privatsphäre, Passwörter, Quellen, Fake News, Netiquette, KI.
-Gesamt: **2.080 Aufgaben in 181 Abschnitten** (Deutsch 712, Englisch 483,
-Code 288, Sach 337, Medien 260).
+Gesamt: **2.142 Aufgaben in 187 Abschnitten** (Deutsch 712, Englisch 483,
+Code 338, Sach 349, Medien 260).
 Deutsch-Inhalte (712 Aufgaben in 58 Abschnitten, didaktisch geprüft): phonologische Bewusstheit
 (Anlaute, Silben, Reime), Bild-Wort-Zuordnung, Hörverstehen, Diktate im
 Kontextsatz, Drag-and-Drop-Satzbausteine, Wortarten/Wortfamilien,
@@ -768,7 +768,7 @@ Bildungsbibel/Fluxlernen) – siehe Web-Recherche vom 14.11.2026.
 Englisch-Inhalte (483 Aufgaben in 40 Abschnitten): K1/K2 Hören mit englischer
 TTS und Bildern/Farbfeldern, ab K3 Lesen, Order, Questions, Reading, Spelling,
 Phonics/TPR/Memory/Story-Prototyp.
-Code-Inhalte (288 Aufgaben in 24 Abschnitten): Labyrinth, Sammeln mit
+Code-Inhalte (338 Aufgaben in 29 Abschnitten): Labyrinth, Sammeln mit
 Schleifen, Fehlersuche, Sparprogramm sowie Programm-Puzzle (Parsons,
 Vorhersage, Weg-Tippen). Math ist mit 71 generativen
 Themenabschnitten im `CURRICULUM` strukturiert; `tools/check_math.gd` prüft

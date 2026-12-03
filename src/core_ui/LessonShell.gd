@@ -314,6 +314,8 @@ func set_task(task: Dictionary, index: int, total: int) -> void:
 			_build_match_pairs()
 		"sort_bins":
 			_build_sort_bins()
+		"size_tap":
+			_build_size_tap()
 		"scene_tap":
 			_build_scene_tap()
 		"story":
@@ -1995,6 +1997,80 @@ func _update_sort_answer() -> void:
 		_confirm_button.disabled = false
 
 
+func _build_size_tap() -> void:
+	var raw_items: Variant = _task.get("items", [])
+	if not (raw_items is Array) or (raw_items as Array).is_empty():
+		_build_choice(_get_choices(), false)
+		return
+	var shape := str(_task.get("shape", "dot")).to_lower()
+	var board := SizeTapBoard.new()
+	board.name = "SizeTapBoard"
+	board.shape = shape
+	board.color_name = str(_task.get("color", "teal")).to_lower()
+	board.image_path = str(_task.get("image", "")).strip_edges()
+	board.custom_minimum_size = Vector2(620, 360)
+	board.size = Vector2(620, 360)
+	for raw_item in (raw_items as Array):
+		if not (raw_item is Dictionary):
+			continue
+		var item := raw_item as Dictionary
+		var item_id := str(item.get("id", "")).strip_edges()
+		if item_id.is_empty():
+			continue
+		board.items.append(item)
+		var hit := _size_tap_hit_rect(item, shape)
+		var button := Button.new()
+		button.text = ""
+		button.focus_mode = Control.FOCUS_ALL
+		button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		button.accessibility_name = "Form"
+		button.set_meta("item_id", item_id)
+		button.position = hit.position
+		button.size = hit.size
+		button.custom_minimum_size = hit.size
+		button.add_theme_stylebox_override("normal", StyleBoxEmpty.new())
+		var hover := FillTheme.rounded_style(Color(0.05, 0.55, 0.60, 0.10), 18, 0, 0)
+		hover.border_color = Color(0.05, 0.55, 0.60, 0.32)
+		hover.border_width_left = 2
+		hover.border_width_right = 2
+		hover.border_width_top = 2
+		hover.border_width_bottom = 2
+		button.add_theme_stylebox_override("hover", hover)
+		button.add_theme_stylebox_override("pressed", hover)
+		button.add_theme_stylebox_override("focus", FillTheme.focus_style(16))
+		button.pressed.connect(_on_size_tap_item.bind(item_id))
+		board.add_child(button)
+		_action_buttons.append(button)
+	_add_centered(board)
+
+
+func _size_tap_hit_rect(item: Dictionary, shape: String) -> Rect2:
+	var center := Vector2(float(item.get("x", 0.0)), float(item.get("y", 0.0)))
+	match shape:
+		"bar":
+			var bar_width := maxf(float(item.get("w", 200.0)), 24.0)
+			var bar_height := maxf(float(item.get("h", 10.0)), 52.0)
+			return Rect2(center - Vector2(bar_width * 0.5, bar_height * 0.5), Vector2(bar_width, bar_height))
+		"ring":
+			var ring_radius := float(item.get("r", 32.0))
+			var ring_thickness := float(item.get("t", 8.0))
+			var ring_side := (ring_radius + ring_thickness * 0.5) * 2.0 + 16.0
+			return Rect2(center - Vector2(ring_side * 0.5, ring_side * 0.5), Vector2(ring_side, ring_side))
+		"image":
+			var image_side := maxf(float(item.get("size", 48.0)), 56.0) + 12.0
+			return Rect2(center - Vector2(image_side * 0.5, image_side * 0.5), Vector2(image_side, image_side))
+		_:
+			var dot_radius := maxf(float(item.get("size", 12.0)), 28.0) + 6.0
+			return Rect2(center - Vector2(dot_radius, dot_radius), Vector2(dot_radius * 2.0, dot_radius * 2.0))
+
+
+func _on_size_tap_item(item_id: String) -> void:
+	if _input_locked:
+		return
+	SFXManager.play_click()
+	_submit_answer(item_id)
+
+
 func _build_scene_tap() -> void:
 	var items: Array = _task.get("items", [])
 	if not items.is_empty():
@@ -3363,7 +3439,7 @@ func _encouragement(task_type: String) -> String:
 			return "Hör genau hin!"
 		"learn_quiz":
 			return "Lies erst die Merksätze."
-		"choice", "visual_choice", "drag", "drag_count", "order", "memory", "match_pairs", "sort_bins":
+		"choice", "visual_choice", "drag", "drag_count", "order", "memory", "match_pairs", "sort_bins", "size_tap":
 			return "Schau genau hin!"
 		"story":
 			return "Bring die Bilder in Ordnung."
@@ -3589,6 +3665,17 @@ func _generated_hint() -> String:
 			if labels.is_empty():
 				return "Tippe ein Wort an. Überlege, was es bedeutet, und wähle dann den passenden Korb."
 			return "Tippe ein Wort an und überlege, ob es eher zu „%s“ gehört." % "“ oder „".join(labels)
+		"size_tap":
+			match str(_task.get("target", "")).to_lower():
+				"smallest":
+					return "Vergleiche die Formen. Die kleinste Form hat den kleinsten Umriss."
+				"largest":
+					return "Vergleiche die Formen. Die größte Form nimmt am meisten Platz ein."
+				"thinnest":
+					return "Achte nur auf die Dicke, nicht auf die Länge. Die dünnste Form ist am schmalsten."
+				"thickest":
+					return "Achte nur auf die Dicke, nicht auf die Länge. Die dickste Form ist am breitesten."
+			return "Vergleiche die Formen ganz genau."
 		"story":
 			return "Überlege, welches Bild zuerst passiert. Achte auf kleine Hinweise in den Bildern."
 		"spot_error":

@@ -26,7 +26,7 @@ const SUPPORTED_SUBJECTS := [
 const SUPPORTED_TASK_TYPES := [
 	"mixed", "numpad", "visual_numpad", "drag_count", "choice", "drag", "audio",
 	"dictation", "keyboard", "order", "match_pairs", "memory", "sort_bins",
-	"scene_tap", "story", "spot_error", "number_line", "balance",
+	"size_tap", "scene_tap", "story", "spot_error", "number_line", "balance",
 	"bar_model", "clock_set", "money_pay", "trace", "tap_rhythm",
 	"teach_fill", "experiment", "scenario", "source_check", "learn_quiz",
 	"place_parts", "puzzle", "code", "parsons", "predict", "trace_path"
@@ -297,7 +297,7 @@ func validate_payload(payload: Dictionary) -> Dictionary:
 		var grade := int(entry.get("grade", -1))
 		if grade < 0 or grade > 4:
 			return {"ok": false, "message": "Ungültige Klassenstufe."}
-		if (subject_id == "fill_english" or subject_id == "fill_code") and grade < 1:
+		if subject_id == "fill_english" and grade < 1:
 			return {"ok": false, "message": "%s beginnt in Klasse 1." % subject_id}
 		var section_value: Variant = entry.get("section", null)
 		if not (section_value is Dictionary):

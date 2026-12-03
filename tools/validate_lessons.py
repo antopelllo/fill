@@ -16,6 +16,9 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from generate_code_specials import simulate_tap as special_tap_solution
+from generate_code_specials import simulate_code as special_code_solution
 LESSONS_DIR = ROOT / "data" / "lessons"
 PICTURE_INDEX = ROOT / "data" / "picture_index.json"
 
@@ -43,6 +46,7 @@ KNOWN_TASK_TYPES = {
     "match_pairs",
     "memory",
     "sort_bins",
+    "size_tap",
     "scene_tap",
     "story",
     "spot_error",
@@ -66,7 +70,7 @@ DICTATION_ALLOWED = set("abcdefghijklmnopqrstuvwxyzäöüß .,?-")
 GRID_SIZE = 5
 DIRECTIONS = [(1, 0), (0, 1), (-1, 0), (0, -1)]
 FACINGS = {"east": 0, "south": 1, "west": 2, "north": 3}
-CODE_MODES = {"move", "collect", "debug", "loop", "parsons", "predict", "trace_path", "modify"}
+CODE_MODES = {"move", "collect", "debug", "loop", "parsons", "predict", "trace_path", "tap_path", "modify"}
 COLOR_RE = re.compile(r"^#[0-9a-fA-F]{6}$")
 NUMERIC_RE = re.compile(r"^[0-9]{1,6}$")
 
@@ -75,7 +79,7 @@ warnings: list[str] = []
 id_locations: dict[str, str] = {}
 duplicate_keys: dict[tuple[str, str], str] = {}
 choice_position_warnings: list[str] = []
-stats = {"files": 0, "sections": 0, "tasks": 0, "code": 0, "choice": 0, "dictation": 0, "order": 0, "numpad": 0}
+stats = {"files": 0, "sections": 0, "tasks": 0, "code": 0, "choice": 0, "dictation": 0, "order": 0, "numpad": 0, "size_tap": 0}
 
 
 def fail(location: str, message: str) -> None:
@@ -303,6 +307,8 @@ def validate_file(path: Path) -> None:
                 stats["numpad"] += 1
             elif task_type in {"choice", "drag", "audio", "visual_choice"}:
                 stats["choice"] += 1
+            elif task_type == "size_tap":
+                stats["size_tap"] += 1
             prompt = task.get("prompt")
             if not isinstance(prompt, str) or not prompt.strip():
                 fail(location, "task without prompt")
@@ -342,6 +348,8 @@ def validate_file(path: Path) -> None:
                 validate_match_pairs(task, location, task_type)
             elif task_type == "sort_bins":
                 validate_sort_bins(task, location)
+            elif task_type == "size_tap":
+                validate_size_tap(task, location)
             elif task_type == "scene_tap":
                 validate_scene_tap(task, location)
             elif task_type == "story":
@@ -608,6 +616,154 @@ def _norm_rect(value: Any, label: str, location: str) -> bool:
         fail(location, f"{label} values must be normalized 0..1")
         return False
     return True
+
+
+def validate_size_tap(task: dict[str, Any], location: str) -> None:
+    """Prüft das Vorschul-Spiel „Groß, klein, dick, dünn“.
+
+    Die Aufgaben zeichnen Formen in einem 620×360-Feld. Damit die Aufgabe
+    eindeutig bleibt, muss die Zielform die einzige mit der Extremgröße sein
+    und die Trefferflächen dürfen sich nicht überlappen.
+    """
+    shape = str(task.get("shape", "dot")).strip().lower()
+    if shape not in {"dot", "bar", "ring", "image"}:
+        fail(location, f"size_tap shape '{shape}' is not dot/bar/ring/image")
+        return
+    target = str(task.get("target", "")).strip().lower()
+    if target not in {"smallest", "largest", "thinnest", "thickest"}:
+        fail(location, "size_tap target must be smallest/largest/thinnest/thickest")
+        return
+    if shape in {"dot", "image"} and target not in {"smallest", "largest"}:
+        fail(location, f"size_tap {shape} only supports smallest/largest")
+    if shape in {"bar", "ring"} and target not in {"thinnest", "thickest"}:
+        fail(location, f"size_tap {shape} only supports thinnest/thickest")
+    color = str(task.get("color", "teal")).strip().lower()
+    if color not in {"teal", "orange", "purple", "blue", "red", "green"}:
+        fail(location, f"size_tap color '{color}' is unknown")
+
+    items = task.get("items")
+    if not isinstance(items, list) or not 4 <= len(items) <= 12:
+        fail(location, "size_tap needs 4-12 items")
+        return
+    ids: set[str] = set()
+    values: list[float] = []
+    rects: list[tuple[float, float, float, float]] = []
+
+    def number(value: Any) -> float | None:
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            return None
+        return float(value)
+
+    for index, item in enumerate(items):
+        label = f"size_tap item {index + 1}"
+        if not isinstance(item, dict):
+            fail(location, f"{label} must be an object")
+            continue
+        item_id = str(item.get("id", "")).strip()
+        if not item_id:
+            fail(location, f"{label} needs an id")
+            continue
+        if item_id in ids:
+            fail(location, f"duplicate size_tap item id '{item_id}'")
+        ids.add(item_id)
+        x = number(item.get("x"))
+        y = number(item.get("y"))
+        if x is None or y is None:
+            fail(location, f"{label} needs numeric x/y")
+            continue
+        if shape == "dot":
+            size = number(item.get("size"))
+            if size is None or not 6 <= size <= 48:
+                fail(location, f"{label} size must be 6-48")
+                continue
+            if x - size < 8 or x + size > 612 or y - size < 8 or y + size > 352:
+                fail(location, f"{label} dot leaves the canvas")
+            values.append(size)
+        elif shape == "bar":
+            width = number(item.get("w"))
+            height = number(item.get("h"))
+            if width is None or not 40 <= width <= 560:
+                fail(location, f"{label} w must be 40-560")
+                continue
+            if height is None or not 3 <= height <= 40:
+                fail(location, f"{label} h must be 3-40")
+                continue
+            if x - width / 2 < 8 or x + width / 2 > 612 or y - height / 2 < 8 or y + height / 2 > 352:
+                fail(location, f"{label} bar leaves the canvas")
+            values.append(height)
+        elif shape == "ring":
+            radius = number(item.get("r"))
+            thickness = number(item.get("t"))
+            if radius is None or not 10 <= radius <= 55:
+                fail(location, f"{label} r must be 10-55")
+                continue
+            if thickness is None or not 2 <= thickness <= 30:
+                fail(location, f"{label} t must be 2-30")
+                continue
+            outer = radius + thickness / 2
+            if x - outer < 8 or x + outer > 612 or y - outer < 8 or y + outer > 352:
+                fail(location, f"{label} ring leaves the canvas")
+            values.append(thickness)
+        else:
+            size = number(item.get("size"))
+            if size is None or not 20 <= size <= 130:
+                fail(location, f"{label} size must be 20-130")
+                continue
+            image_path = item.get("image", task.get("image"))
+            resolve_res_path(image_path, location, f"{label} image")
+            if x - size / 2 < 8 or x + size / 2 > 612 or y - size / 2 < 8 or y + size / 2 > 352:
+                fail(location, f"{label} image leaves the canvas")
+            values.append(size)
+
+        rect = _size_tap_hit_rect(item, shape)
+        if rect[0] < 0 or rect[1] < 0 or rect[2] > 620 or rect[3] > 360:
+            fail(location, f"{label} hit area leaves the board")
+        rects.append(rect)
+
+    answer = str(task.get("answer", "")).strip()
+    if answer not in ids:
+        fail(location, f"size_tap answer '{answer}' is not an item id")
+        return
+    if not values or len(values) != len(items):
+        return
+    extreme = min(values) if target in {"smallest", "thinnest"} else max(values)
+    if values.count(extreme) != 1:
+        fail(location, "size_tap target value is not unique")
+        return
+    answer_index = [str(item.get("id", "")).strip() for item in items].index(answer)
+    if values[answer_index] != extreme:
+        fail(location, "size_tap answer is not the smallest/largest/thinnest/thickest item")
+    ordered = sorted(values)
+    if len(ordered) > 1:
+        if target in {"smallest", "thinnest"} and ordered[1] < ordered[0] * 1.15:
+            fail(location, "size_tap target is too close to the next shape")
+        if target in {"largest", "thickest"} and ordered[-2] > ordered[-1] / 1.15:
+            fail(location, "size_tap target is too close to the next shape")
+    for i in range(len(rects)):
+        for j in range(i + 1, len(rects)):
+            a, b = rects[i], rects[j]
+            if a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]:
+                fail(location, f"size_tap hit areas {i + 1} and {j + 1} overlap")
+    command = task.get("spoken", task.get("prompt"))
+    if not isinstance(command, str) or not command.strip():
+        fail(location, "size_tap needs spoken/prompt text")
+
+
+def _size_tap_hit_rect(item: dict[str, Any], shape: str) -> tuple[float, float, float, float]:
+    x = float(item.get("x", 0.0))
+    y = float(item.get("y", 0.0))
+    if shape == "bar":
+        width = max(float(item.get("w", 200.0)), 24.0)
+        height = max(float(item.get("h", 10.0)), 52.0)
+        return (x - width / 2, y - height / 2, x + width / 2, y + height / 2)
+    if shape == "ring":
+        side = (float(item.get("r", 32.0)) + float(item.get("t", 8.0)) / 2) * 2 + 16
+        return (x - side / 2, y - side / 2, x + side / 2, y + side / 2)
+    if shape == "image":
+        side = max(float(item.get("size", 48.0)), 56.0) + 12
+        return (x - side / 2, y - side / 2, x + side / 2, y + side / 2)
+    radius = max(float(item.get("size", 12.0)), 28.0) + 6
+    return (x - radius, y - radius, x + radius, y + radius)
 
 
 def validate_scene_tap(task: dict[str, Any], location: str) -> None:
@@ -1251,6 +1407,24 @@ def solve_code(
     return None
 
 
+def code_reachable(start: tuple[int, int], goal: tuple[int, int], walls: set[tuple[int, int]]) -> bool:
+    queue: deque[tuple[int, int]] = deque([start])
+    seen: set[tuple[int, int]] = {start}
+    while queue:
+        x, y = queue.popleft()
+        if (x, y) == goal:
+            return True
+        for dx, dy in DIRECTIONS:
+            next_cell = (x + dx, y + dy)
+            if not (0 <= next_cell[0] < GRID_SIZE and 0 <= next_cell[1] < GRID_SIZE):
+                continue
+            if next_cell in walls or next_cell in seen:
+                continue
+            seen.add(next_cell)
+            queue.append(next_cell)
+    return False
+
+
 def validate_code(task: dict[str, Any], section: dict[str, Any], location: str) -> None:
     start = parse_cell(task.get("start"), location, "start")
     goal = parse_cell(task.get("goal"), location, "goal")
@@ -1311,6 +1485,107 @@ def validate_code(task: dict[str, Any], section: dict[str, Any], location: str) 
     if max_commands > 20:
         warn(location, f"max_commands is {max_commands}; CodeRunner caps at 20")
         limit = 20
+
+    def parse_special(raw_value: Any, label: str) -> set[tuple[int, int]]:
+        result: set[tuple[int, int]] = set()
+        if raw_value is None:
+            return result
+        if not isinstance(raw_value, list):
+            fail(location, f"{label} must be an array")
+            return result
+        for special_index, raw_cell in enumerate(raw_value):
+            special_cell = parse_cell(raw_cell, f"{location}:{label}{special_index + 1}", label)
+            if special_cell is None:
+                continue
+            if special_cell in {start, goal}:
+                fail(location, f"{label} on start or goal: {special_cell}")
+            if special_cell in walls:
+                fail(location, f"{label} on a wall: {special_cell}")
+            if special_cell in collectibles:
+                fail(location, f"{label} on a collectible: {special_cell}")
+            if special_cell in result:
+                fail(location, f"duplicate {label}: {special_cell}")
+            result.add(special_cell)
+        return result
+
+    water = parse_special(task.get("water", []), "water")
+    ice = parse_special(task.get("ice", []), "ice")
+    jump_tiles = parse_special(task.get("jump", []), "jump")
+    if water & ice:
+        fail(location, f"water and ice overlap: {sorted(water & ice)}")
+    if water & jump_tiles:
+        fail(location, f"water and jump overlap: {sorted(water & jump_tiles)}")
+    if ice & jump_tiles:
+        fail(location, f"ice and jump overlap: {sorted(ice & jump_tiles)}")
+    inventory_value = task.get("inventory", {})
+    inventory: dict[str, int] = {"jump": 0, "ice": 0}
+    if inventory_value is not None:
+        if not isinstance(inventory_value, dict):
+            fail(location, "inventory must be an object")
+        else:
+            for key in ("jump", "ice"):
+                count = as_int(inventory_value.get(key, 0))
+                if count is None or not 0 <= count <= 9:
+                    fail(location, f"inventory.{key} must be 0-9")
+                    count = 0
+                inventory[key] = count
+    has_specials = bool(water or ice or jump_tiles or inventory["jump"] or inventory["ice"])
+    if has_specials:
+        if mode not in {"move", "tap_path"}:
+            fail(location, f"specials are only supported in move/tap_path, not {mode}")
+        solution = task.get("solution")
+        if not isinstance(solution, list) or not solution:
+            fail(location, "special task needs a non-empty solution")
+        else:
+            if mode == "tap_path":
+                actions: list[dict[str, Any]] = []
+                for action_index, raw_action in enumerate(solution):
+                    action_location = f"{location}:solution{action_index + 1}"
+                    if not isinstance(raw_action, dict):
+                        fail(action_location, "solution action must be an object")
+                        continue
+                    action_kind = str(raw_action.get("action", "")).lower()
+                    if action_kind == "move":
+                        target = parse_cell(raw_action.get("to"), action_location, "move target")
+                        if target is not None:
+                            actions.append({"action": "move", "to": target})
+                    elif action_kind in {"place_ice", "place_jump"}:
+                        target = parse_cell(raw_action.get("at"), action_location, "place target")
+                        if target is not None:
+                            actions.append({"action": action_kind, "at": target})
+                    else:
+                        fail(action_location, f"unknown special action '{action_kind}'")
+                ok_solution, reason = special_tap_solution(
+                    start, goal, str(task.get("facing", "east")).lower(),
+                    walls, water, ice, jump_tiles, inventory, set(collectibles), actions,
+                )
+                if not ok_solution:
+                    fail(location, f"special solution does not reach the goal: {reason}")
+            else:
+                special_commands: list[dict[str, Any]] = []
+                for command_index, raw_command in enumerate(solution):
+                    command_location = f"{location}:solution{command_index + 1}"
+                    if not isinstance(raw_command, dict):
+                        fail(command_location, "solution command must be an object")
+                        continue
+                    kind = str(raw_command.get("kind", "")).lower()
+                    repeat = as_int(raw_command.get("repeat", 1))
+                    if kind not in {"forward", "left", "right", "place_jump", "place_ice"}:
+                        fail(command_location, f"invalid special command kind '{kind}'")
+                        continue
+                    if repeat is None or not 1 <= repeat <= 4:
+                        fail(command_location, "special command repeat must be 1-4")
+                        repeat = 1
+                    special_commands.append({"kind": kind, "repeat": repeat})
+                if len(special_commands) > limit:
+                    fail(location, f"special solution has {len(special_commands)} commands, limit is {limit}")
+                ok_solution, reason = special_code_solution(
+                    start, goal, str(task.get("facing", "east")).lower(),
+                    walls, water, ice, jump_tiles, inventory, set(collectibles), special_commands, limit,
+                )
+                if not ok_solution:
+                    fail(location, f"special solution does not reach the goal: {reason}")
+
     initial_commands: list[dict[str, Any]] = []
     raw_initial = task.get("initial_commands", [])
     if not isinstance(raw_initial, list):
@@ -1412,15 +1687,18 @@ def validate_code(task: dict[str, Any], section: dict[str, Any], location: str) 
                     fail(location, "trace_path crosses a wall")
             if not set(collectibles).issubset(set(cells)):
                 fail(location, "trace_path must visit every collectible")
+    elif mode == "tap_path":
+        if not code_reachable(start, goal, walls):
+            fail(location, "tap_path goal is not reachable from start")
     elif initial_commands:
         warn(location, "initial_commands outside debug/predict mode are ignored by CodeRunner")
-    if mode not in {"predict", "trace_path", "parsons"}:
+    if not has_specials and mode not in {"predict", "trace_path", "parsons", "tap_path"}:
         minimum = solve_code(start, facing, goal, walls, collectibles, limit, True)
         if minimum is None:
             fail(location, f"not solvable within {limit} commands")
         elif minimum > limit:
             fail(location, f"minimum solution needs {minimum} commands, limit is {limit}")
-    if mode == "loop":
+    if not has_specials and mode == "loop":
         no_loop = solve_code(start, facing, goal, walls, collectibles, limit, False)
         if no_loop is not None and no_loop <= limit:
             warn(location, f"loop task is solvable without loops ({no_loop} <= {limit})")
@@ -1506,7 +1784,7 @@ def main() -> int:
         print(f"WARN  {message}")
     print(f"Checked {stats['files']} files, {stats['sections']} sections, {stats['tasks']} tasks "
           f"({stats['code']} code, {stats['choice']} choice/drag/audio, {stats['dictation']} dictation, "
-          f"{stats['numpad']} numpad/visual, {stats['order']} order).")
+          f"{stats['numpad']} numpad/visual, {stats['order']} order, {stats['size_tap']} size_tap).")
     print(f"{len(errors)} errors, {len(warnings)} warnings")
     return 1 if errors else 0
 

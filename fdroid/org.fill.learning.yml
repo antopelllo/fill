@@ -4,7 +4,7 @@
 # Platzhalter vor der Einreichung ersetzen:
 #   tools/set_repo_url.sh https://github.com/antopelllo/fill
 #
-# F-Droid baut aus dem in "Builds" genannten Tag (aktuell v1.0.6). Die
+# F-Droid baut aus dem in "Builds" genannten Tag (aktuell v1.1.0). Die
 # Android-APK enthält kein Piper/espeak-ng
 # (System-TTS); der Web-Build mit Piper ist nicht Teil der APK.
 
@@ -47,9 +47,9 @@ RepoType: git
 Repo: https://github.com/antopelllo/fill.git
 
 Builds:
-  - versionName: "1.0.6"
-    versionCode: 7
-    commit: v1.0.6
+  - versionName: "1.1.0"
+    versionCode: 8
+    commit: v1.1.0
     subdir: .
     prebuild: ./fdroid/prebuild.sh
     build: ./fdroid/build.sh
@@ -57,8 +57,8 @@ Builds:
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
-CurrentVersion: "1.0.6"
-CurrentVersionCode: 7
+CurrentVersion: "1.1.0"
+CurrentVersionCode: 8
 
 AntiFeatures: []
 

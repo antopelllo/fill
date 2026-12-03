@@ -1,4 +1,4 @@
-# HANDOFF – Fill (Stand 01.12.2026)
+# HANDOFF – Fill (Stand 03.12.2026)
 
 Diese Datei ist der Einstieg für eine neue Sitzung. Für Details nur zusätzlich
 `ARCHITECTURE.md` lesen; nicht den gesamten Quellbaum scannen.
@@ -11,17 +11,19 @@ Die komplette MVP-App ist umgesetzt:
 - Godot 4.7.2, GDScript, Landscape 1280×720, GL Compatibility
 - Hauptmenü 6 Fächer (breit 6×1, schmal 3×2), ComingSoon, GradeSelector, PIN-/Elternbereich
 - Lesson Runner: 10 Zitronen, Numpad, Voll-Tastatur, Choice, Bild-Choice,
-  Drag-and-Drop (Text/Bild), Audio-Modus, 1-s-Feedback, 60 %-Regel, Münzbelohnung
+  Drag-and-Drop (Text/Bild), Audio-Modus, Größen-Tipp (`size_tap`),
+  1-s-Feedback, 60 %-Regel, Münzbelohnung
 - Deutsch-Inhalte: **712 Aufgaben in 58 Abschnitten** (`data/lessons/deutsch_k0–k4.json`),
   inkl. neuem `puzzle`-Abschnitt „Tierstimmen ziehen“ (Geräusch zu Bild)
 - Englisch-Inhalte: **483 Aufgaben in 40 Abschnitten** (Audio/Bild in K1–K2,
   Lesen/Schreiben ab K3, neuer Phonics/TPR/Story-Prototyp, Wochentage in K1);
-  Code: **288 Aufgaben in 24 Abschnitten**
-- Sachunterricht: **337 Aufgaben in 33 Abschnitten** (`sachunterricht_k0–k4`),
+  Code: **338 Aufgaben in 29 Abschnitten** (inkl. Vorschule „Tippe den Weg“
+  sowie Fluss/Spezialsteine)
+- Sachunterricht: **349 Aufgaben in 34 Abschnitten** (`sachunterricht_k0–k4`),
   inkl. fünf `place_parts`-Abschnitte (Schneemann, Körperteile, Organe,
   Auto-Teile, Computer/Programmieren)
 - Medienkompetenz: **260 Aufgaben in 26 Abschnitten** (`medien_k0–k4`)
-- Gesamt: **2.080 JSON-Aufgaben in 181 Abschnitten**
+- Gesamt: **2.142 JSON-Aufgaben in 187 Abschnitten**
 - Bildbibliothek: **159 Bilder** (127 Basis + 15 neue Medien-/Forschungs-Icons + 1 Pinguin + 16 Obst/Gemüse; 21 Tiere in
   `assets/ui/animals/`, weitere in `assets/ui/pictures/<kategorie>/`) für
   Bild-Auswahl und Bild-Drag; Diktate besitzen `context`, den der Vorlese-Button
@@ -44,7 +46,7 @@ Die komplette MVP-App ist umgesetzt:
 
 ## Builds
 
-- Web: `build/web/` – permissiver 1.0.6-Build **44 MB** (nur Browser-TTS).
+- Web: `build/web/` – permissiver 1.1.0-Build **44 MB** (nur Browser-TTS).
   Optional mit Piper-Paket **~306 MB** (WASM, ONNX Runtime, Thorsten + Cori);
   GPLv3-Quellenangebot `SOURCE-OFFER.md`, Lizenzen in `LICENSES/`.
   Im Desktop-Chromium getestet: Start, Profil, Elternbereich, Credits-Screen,
@@ -58,14 +60,20 @@ Die komplette MVP-App ist umgesetzt:
 - AAB/APK: Gradle-Buildvorlage installiert (`android/build/`, per `.gitignore`
   ausgeschlossen); Release-Keystore liegt unter
   `~/.config/fill/fill-release.keystore` (Alias `fill`, Passwort separat).
-  1.0.6 signiert gebaut und geprüft (`apksigner`/`jarsigner`), siehe
-  `dist/fill-1.0.6/` und `RELEASE.md`.
+  1.1.0 signiert gebaut und geprüft (`apksigner`/`jarsigner`), siehe
+  `dist/fill-1.1.0/` und `RELEASE.md`.
 - Export-Templates installiert unter `~/.local/share/godot/export_templates/4.7.2.stable`
 - Java-SDK in Godot: `/home/anto/android-studio/jbr`
 - Debug-Keystore: `~/.local/share/godot/keystores/debug.keystore`
 
 ## Letzte Änderungen
 
+- Release 1.1.0 (03.12.2026): versionCode 8; neuer Aufgabentyp `size_tap`
+  („Groß, klein, dick, dünn“), Programmieren ab Klasse 0 mit „Tippe den Weg“
+  (`tap_path`), Wasser/Eis/Sprungstein als Felder und vier neue
+  Vorschul-Abschnitte plus „Der Fluss“ in Klasse 1. Gesamtstand 2.142
+  Aufgaben in 187 Abschnitten (Code 338/29, Sach 349/34). Signierte APK/AAB,
+  F-Droid-APK und itch-Web-ZIP unter `dist/fill-1.1.0/`; alle Checks grün.
 - Release 1.0.6 (01.12.2026): versionCode 7; 16 neue Obst-/Gemüsebilder
   (96×96, `.aseprite`-Quellen), Bildkacheln in den Obst/Gemüse-Sortieraufgaben
   und eine neue Sortieraufgabe in Deutsch K2. Bildbibliothek 159 Bilder,
@@ -527,7 +535,7 @@ ANDROID_HOME=/home/anto/Android/Sdk JAVA_HOME=/home/anto/android-studio/jbr \
 1. **Web-Export-Hänger:** Am 24.11.2026 nicht reproduzierbar (2–3 s, Exit 0,
    auch bei laufendem Editor). `tools/build_web.sh` behandelt einen Timeout
    jetzt nur dann als Erfolg, wenn alle Export-Artefakte frisch sind.
-2. **Play-Upload:** Keystore, APK/AAB und Vorlage sind fertig (1.0.6 gebaut).
+2. **Play-Upload:** Keystore, APK/AAB und Vorlage sind fertig (1.1.0 gebaut).
    Der geschlossene Test läuft; Upload/Update in der Play Console erst zum
    offiziellen Release. Details in `RELEASE.md`.
 3. **Web-Größe:** Mit Piper 305 MB, ohne Piper (`FILL_NO_PIPER=1`) 43 MB. Für
@@ -547,7 +555,8 @@ ANDROID_HOME=/home/anto/Android/Sdk JAVA_HOME=/home/anto/android-studio/jbr \
    (35.500 Aufgaben). CI:
    `.github/workflows/ci.yml`. Visuelle Abnahme bleibt ad hoc.
 8. **Remote/Release-Tags:** `origin` zeigt auf GitHub; `v1.0.0`–`v1.0.6` sind
-   veröffentlicht. Die Content-Workflows laufen bei `content-*`-Tags.
+   veröffentlicht. `v1.1.0` wird mit diesem Stand gepusht; die
+   Content-Workflows laufen bei `content-*`-Tags.
 9. **Asset-Quellen:** 23 PNGs (u. a. App-/Ziel-/Glühbirnen-Icon,
    Minigame-Karten, Medien/Forschen) haben noch keine `.aseprite`-Quelle;
    siehe `ASSET_PROVENANCE.md` §3.

@@ -31,6 +31,7 @@ python3 tools/check_brands.py
 
 echo "[3/9] Import/Parse"
 python3 tools/generate_creator_images.py --check
+python3 tools/generate_code_specials.py --check
 timeout 180 "$GODOT_BIN" --headless --path . --editor --quit >/dev/null
 
 echo "[4/9] SaveManager"
@@ -63,5 +64,13 @@ FILL_SAVE_DIR="$CHECK_TMP/placement" timeout 120 "$GODOT_BIN" --headless --path 
   --script res://tools/check_placement.gd
 FILL_SAVE_DIR="$CHECK_TMP/puzzle" timeout 120 "$GODOT_BIN" --headless --path . \
   --script res://tools/check_puzzle.gd
+FILL_SAVE_DIR="$CHECK_TMP/size-tap" timeout 120 "$GODOT_BIN" --headless --path . \
+  --script res://tools/check_size_tap.gd
+FILL_SAVE_DIR="$CHECK_TMP/code-tap" timeout 120 "$GODOT_BIN" --headless --path . \
+  --script res://tools/check_code_tap.gd
+FILL_SAVE_DIR="$CHECK_TMP/code-grades" timeout 120 "$GODOT_BIN" --headless --path . \
+  --script res://tools/check_code_grades.gd
+FILL_SAVE_DIR="$CHECK_TMP/code-specials" timeout 180 "$GODOT_BIN" --headless --path . \
+  --script res://tools/check_code_specials.gd
 
 echo "Alle Prüfungen bestanden."

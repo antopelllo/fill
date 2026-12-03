@@ -233,7 +233,9 @@ def check_math_count() -> None:
     for rel in ("README.md", "ARCHITECTURE.md", "RELEASE.md", "docs/index.html", "FEATURES.md"):
         text = read(rel)
         for match in re.finditer(
-            r"(\d{1,3}\.\d{3})\s+(?:generierte\s+)?(?:Mathe-)?Aufgaben", text
+            r"(\d{1,3}\.\d{3})\s+(?:generierte\s+)?(?:Mathe-)?Aufgaben"
+            r"(?!\s+in\s+\d+\s+Abschnitten)",
+            text,
         ):
             values.setdefault(match.group(1), set()).add(rel)
     numbers = {value for value in values if value not in {"2.000", "2.080"}}

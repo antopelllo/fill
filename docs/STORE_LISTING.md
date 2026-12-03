@@ -1,6 +1,6 @@
 # Store-Texte (Play Store, F-Droid, itch.io)
 
-Stand: 01.12.2026 · Version 1.0.6
+Stand: 03.12.2026 · Version 1.1.0
 
 ## Google Play
 
@@ -112,10 +112,18 @@ Englisch, Programmieren, Kinder, offline, werbefrei
 
 **Tags:** education, kids, learning, offline, godot, german, elementary-school
 
-**Upload:** `fill-1.0.6-itch-web.zip` (HTML5, 1280×720, Fullscreen).
-Optional zusätzlich `fill-1.0.6-release.apk` als Download.
+**Upload:** `fill-1.1.0-itch-web.zip` (HTML5, 1280×720, Fullscreen).
+Optional zusätzlich `fill-1.1.0-release.apk` als Download.
 
 ## Textbausteine für Release-Notes
+
+**1.1.0:**
+
+> Neue Vorschulübungen: „Groß, klein, dick, dünn“ mit Punkten, Balken und
+> Bildmotiven. Programmieren ab Klasse 0 mit „Tippe den Weg“ – einfach das
+> nächste Feld antippen. Dazu Wasser, Eis und Sprungstein als neue Felder,
+> vier Vorschul-Abschnitte und ein neuer Klasse-1-Abschnitt „Der Fluss“.
+> Keine Änderungen an Berechtigungen, Netzwerk oder Lizenzen.
 
 **1.0.6:**
 

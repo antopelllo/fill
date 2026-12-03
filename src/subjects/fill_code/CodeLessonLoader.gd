@@ -3,21 +3,21 @@ extends RefCounted
 
 const GRID_SIZE := 5
 const FACINGS := ["east", "south", "west", "north"]
-const MODES := ["move", "collect", "debug", "loop", "parsons", "predict", "trace_path", "modify"]
+const MODES := ["move", "collect", "debug", "loop", "parsons", "predict", "trace_path", "tap_path", "modify"]
 const MAX_INITIAL_COMMANDS := 20
 const TASKS_PER_SESSION := 10
 
 
 static func get_lesson_path(grade: int) -> String:
-	return "res://data/lessons/code_k%d.json" % clampi(grade, 1, 4)
+	return "res://data/lessons/code_k%d.json" % clampi(grade, 0, 4)
 
 
 static func get_section_count(grade: int) -> int:
-	return _load_sections(clampi(grade, 1, 4)).size()
+	return _load_sections(clampi(grade, 0, 4)).size()
 
 
 static func load_tasks(grade: int, preferred_section: int = 0) -> Array[Dictionary]:
-	var sections := _load_sections(clampi(grade, 1, 4))
+	var sections := _load_sections(clampi(grade, 0, 4))
 	if sections.is_empty():
 		return []
 	var section_index := posmod(preferred_section, sections.size())
@@ -55,7 +55,7 @@ static func _select_tasks(tasks: Array[Dictionary], ordered: bool) -> Array[Dict
 static func _load_sections(grade: int) -> Array[Dictionary]:
 	var sections: Array[Dictionary] = []
 	var resolved_grade := grade
-	while resolved_grade >= 1:
+	while resolved_grade >= 0:
 		var path := get_lesson_path(resolved_grade)
 		if FileAccess.file_exists(path):
 			var file := FileAccess.open(path, FileAccess.READ)
@@ -75,9 +75,9 @@ static func _load_sections(grade: int) -> Array[Dictionary]:
 			break
 		resolved_grade -= 1
 	if TaskLibrary.is_enabled():
-		sections.append_array(TaskLibrary.get_sections("fill_code", clampi(grade, 1, 4)))
+		sections.append_array(TaskLibrary.get_sections("fill_code", clampi(grade, 0, 4)))
 	if is_instance_valid(ContentPacks):
-		sections = ContentPacks.merge_sections(sections, "fill_code", clampi(grade, 1, 4))
+		sections = ContentPacks.merge_sections(sections, "fill_code", clampi(grade, 0, 4))
 	return sections
 
 
@@ -120,6 +120,25 @@ static func _normalize_task(raw: Dictionary, section: Dictionary) -> Dictionary:
 			collectibles.append(collectible)
 	if mode == "collect" and collectibles.is_empty():
 		mode = "move"
+	var special_used := {}
+	for cell in walls:
+		special_used[cell] = true
+	special_used[start] = true
+	special_used[goal] = true
+	for cell in collectibles:
+		special_used[cell] = true
+	var water := _parse_special_cells(raw.get("water", []), special_used)
+	var ice := _parse_special_cells(raw.get("ice", []), special_used)
+	var jump_tiles := _parse_special_cells(raw.get("jump", []), special_used)
+	var inventory_value: Variant = raw.get("inventory", {})
+	var inventory := {"jump": 0, "ice": 0}
+	if inventory_value is Dictionary:
+		inventory["jump"] = clampi(int((inventory_value as Dictionary).get("jump", 0)), 0, 9)
+		inventory["ice"] = clampi(int((inventory_value as Dictionary).get("ice", 0)), 0, 9)
+	var solution: Array = []
+	var raw_solution: Variant = raw.get("solution", [])
+	if raw_solution is Array:
+		solution = (raw_solution as Array).duplicate(true)
 	var initial_commands: Array[Dictionary] = []
 	var raw_initial: Variant = raw.get("initial_commands", [])
 	if raw_initial is Array:
@@ -190,6 +209,11 @@ static func _normalize_task(raw: Dictionary, section: Dictionary) -> Dictionary:
 		"goal": goal,
 		"facing": facing,
 		"walls": walls,
+		"water": water,
+		"ice": ice,
+		"jump": jump_tiles,
+		"inventory": inventory,
+		"solution": solution,
 		"collectibles": collectibles,
 		"initial_commands": initial_commands,
 		"max_commands": maxi(1, int(raw.get("max_commands", 8))),
@@ -202,6 +226,21 @@ static func _normalize_task(raw: Dictionary, section: Dictionary) -> Dictionary:
 		"section_title": str(section.get("title", ""))
 	}
 	return task
+
+
+static func _parse_special_cells(raw_value: Variant, used: Dictionary) -> Array[Vector2i]:
+	var cells: Array[Vector2i] = []
+	if not (raw_value is Array):
+		return cells
+	for raw_cell in (raw_value as Array):
+		var cell := _parse_cell(raw_cell)
+		if cell.x < 0 or cell.x >= GRID_SIZE or cell.y < 0 or cell.y >= GRID_SIZE:
+			continue
+		if used.has(cell) or cells.has(cell):
+			continue
+		cells.append(cell)
+		used[cell] = true
+	return cells
 
 
 static func _parse_cell(value: Variant) -> Vector2i:

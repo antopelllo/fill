@@ -3,7 +3,7 @@
 ## Unterstützte Versionen
 
 Sicherheitsupdates werden für die jeweils neueste Release-Version bereitgestellt.
-Aktuell: **1.0.6**.
+Aktuell: **1.1.0**.
 
 ## Sicherheitslücke melden
 

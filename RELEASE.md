@@ -1,28 +1,28 @@
 # Release-Vorbereitung (P0)
 
-Diese Datei ist die Abhakliste für die Veröffentlichung. Stand: 01.12.2026.
+Diese Datei ist die Abhakliste für die Veröffentlichung. Stand: 03.12.2026.
 
 ## Status
 
 | Punkt | Status | Nachweis / nächster Schritt |
 |---|---|---|
-| Git-Repository | **erledigt** | `origin` = GitHub; 1.0.6 veröffentlicht (Tag `v1.0.6`) |
+| Git-Repository | **erledigt** | `origin` = GitHub; 1.1.0 veröffentlicht (Tag `v1.1.0`) |
 | Web-Export-Hänger | **erledigt** | Export nach `/tmp` und `build/web/` je 2–3 s, Exit 0; Bauskript prüft jetzt zusätzlich die Artefakte |
 | Web-Build mit Piper | **im Browser geprüft** | Desktop-Chromium: DE 63.532 Bytes, EN 83.500 Bytes, keine Konsolenfehler |
 | Web-Build ohne Piper | **im Browser geprüft** | 43 MB, Profil-Dialog und Hauptmenü laden, keine Konsolenfehler |
 | Lizenz-/Credits-Bildschirm | **erledigt** | Elternbereich → „Über Fill & Lizenzen“, `tools/check_credits.gd` grün |
-| Versionsnummer | **erledigt** | `application/config/version="1.0.6"`, im Credits-Screen sichtbar |
+| Versionsnummer | **erledigt** | `application/config/version="1.1.0"`, im Credits-Screen sichtbar |
 | Eigenproduktions-Nachweis | **Vorlage fertig** | `ASSET_PROVENANCE.md` ausfüllen und unterschreiben |
 | Android-Gerätetest | **offen** | Checkliste unten, Gerät per `adb` anschließen |
 | Android-Gradle-Vorlage | **erledigt** | `tools/install_android_template.sh` (entpackt `android_source.zip`, setzt `android/.build_version`) |
 | Release-Keystore | **erledigt (lokal)** | `~/.config/fill/fill-release.keystore`, Alias `fill`, Passwort separat; **sichern** |
-| Release-APK | **erledigt** | `dist/fill-1.0.6/fill-1.0.6-release.apk` (29 MB), `apksigner` gültig |
-| Play-AAB | **gebaut, wartet auf Closed Test** | `dist/fill-1.0.6/fill-1.0.6-play.aab` (29 MB), `jarsigner` gültig; Upload/Update erst zum offiziellen Release |
-| F-Droid-APK | **erledigt** | `dist/fill-1.0.6/fill-1.0.6-fdroid-unsigned.apk` (29 MB) |
-| itch.io-Web-ZIP | **erledigt** | `dist/fill-1.0.6/fill-1.0.6-itch-web.zip` (13 MB, `index.html` im Root) |
+| Release-APK | **erledigt** | `dist/fill-1.1.0/fill-1.1.0-release.apk` (29 MB), `apksigner` gültig |
+| Play-AAB | **gebaut, wartet auf Closed Test** | `dist/fill-1.1.0/fill-1.1.0-play.aab` (29 MB), `jarsigner` gültig; Upload/Update erst zum offiziellen Release |
+| F-Droid-APK | **erledigt** | `dist/fill-1.1.0/fill-1.1.0-fdroid-unsigned.apk` (29 MB) |
+| itch.io-Web-ZIP | **erledigt** | `dist/fill-1.1.0/fill-1.1.0-itch-web.zip` (13 MB, `index.html` im Root) |
 | itch.io-Seite | **veröffentlicht** | https://fill-a-gab-games.itch.io/fill-lernabenteuer |
-| Store-Metadaten | **teilweise** | Texte in `docs/STORE_LISTING.md`, Icon/Feature-Grafik in `store/`; Datenschutz-URL gesetzt; Screenshots aus 1.0.4/1.0.5 in `store/screenshots/` für 1.0.6 weiterverwendbar |
-| F-Droid-Metadaten | **Vorlage fertig** | `fdroid/org.fill.learning.yml`, Platzhalter per `tools/set_repo_url.sh` ersetzen |
+| Store-Metadaten | **teilweise** | Texte in `docs/STORE_LISTING.md`, Icon/Feature-Grafik in `store/`; Datenschutz-URL gesetzt; Screenshots aus 1.0.4/1.0.5 in `store/screenshots/` für 1.1.0 weiterverwendbar |
+| F-Droid-Metadaten | **aktualisiert, Einreichung offen** | `fdroid/org.fill.learning.yml` auf 1.1.0/`v1.1.0`; RFP #4891 aktualisiert; Text in `docs/FDROID_SUBMISSION.md` |
 | Markenrecherche „Fill“ | **offen** | Recherche links unten, vor kommerzieller Veröffentlichung |
 | Content-Updates | **erledigt** | Offline-Pakete, Import im Elternbereich; `CONTENT_UPDATES.md` |
 
@@ -65,7 +65,7 @@ tools/build_android_release.sh
 
 # Alle Upload-Dateien auf einmal:
 GODOT_BIN=/pfad/zu/godot tools/package_releases.sh
-# → dist/fill-1.0.6/ (APK, AAB, F-Droid-APK, itch-ZIP, SHA256)
+# → dist/fill-1.1.0/ (APK, AAB, F-Droid-APK, itch-ZIP, SHA256)
 ```
 
 Das Skript übergibt die Zugangsdaten nur über die von Godot unterstützten
@@ -89,12 +89,12 @@ jarsigner -verify -verbose build/android/fill-release.aab | head
 keytool -printcert -jarfile build/android/fill-release.aab
 ```
 
-### Getestet am 01.12.2026
+### Getestet am 03.12.2026
 
 - Vorlage installiert, `android/.build_version` = `4.7.2.stable`.
 - Signiertes AAB mit Release-Keystore gebaut (`fill-release.aab`, 29 MB).
 - `jarsigner -verify`: gültig; `apksigner verify` für die Release-APK: gültig.
-- Package `org.fill.learning`, versionCode 7, versionName 1.0.6,
+- Package `org.fill.learning`, versionCode 8, versionName 1.1.0,
   minSdk 24, targetSdk 36.
 
 ## 3. Google-Play-Pflichten

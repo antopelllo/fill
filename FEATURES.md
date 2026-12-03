@@ -105,7 +105,7 @@ und Analytics-Tabs entstehen automatisch aus der Registry.
 
 ### FillSach (`fill_sachunterricht`) – aktiv, Klassen 0–4
 
-- 33 Abschnitte/337 Aufgaben: Sinne, Wetter, Tiere/Pflanzen, Körper, Wasser/Luft,
+- 34 Abschnitte/349 Aufgaben: Sinne, Wetter, Tiere/Pflanzen, Körper, Wasser/Luft,
   Lebensräume, Magnete/Strom, Schwimmen/Sinken, Verkehr, Wasserkreislauf,
   Kräfte, Karten, Berufe, Recycling, Ernährung, Ökosysteme und Technik.
 - **An die richtige Stelle (`place_parts`):** Fünf eigene Bildpuzzle-Boards mit
@@ -131,11 +131,20 @@ und Analytics-Tabs entstehen automatisch aus der Registry.
   Tipp-, Szenario- oder Quellen-Check-Aufgaben mit zwei Antworten am Stück. Keine echten Konten/URLs
   oder personenbezogenen Daten.
 
-### FillCode (`fill_code`) – aktiv, Klassen 1–4
+### FillCode (`fill_code`) – aktiv, Klassen 0–4
 
-- Vier Lehrpfade `code_k1.json` … `code_k4.json`: **24 Abschnitte mit 288
-  Programmieraufgaben** (K1–K4 je 5, K2 zusätzlich „Programm-Puzzle“) mit
-  aufsteigender **Stufe 1–5**.
+- Fünf Lehrpfade `code_k0.json` … `code_k4.json`: **29 Abschnitte mit 338
+  Programmieraufgaben** (K0: 4, K1–K4 je 6–7, K2 zusätzlich „Programm-Puzzle“)
+  mit aufsteigender **Stufe 1–5**.
+- **Spezialsteine:** Wasser, Eis und Sprungstein als neue Felder. Der Eisstein
+  friert Wasser ein, Fill rutscht über Eis; der Sprungstein trägt über ein Feld.
+  Die Leiste zeigt Anzahl und Beschreibung; im Programmaufbau lassen sich
+  Eisstein/Sprungstein als eigene Befehle einbauen.
+- **Klasse 0 (Vorschule):** „Tippe den Weg“ (`tap_path`). Das Kind tippt ein
+  Feld direkt neben Fill an; Fill springt genau einen Stein weiter und dreht
+  sich automatisch in die Laufrichtung. Mauern blockieren den Weg, die
+  nächsten gültigen Felder sind hervorgehoben. Keine Befehlseingabe, keine
+  Wiederholungen – nur tippen bis zum Ziel.
 - **Klasse 1:** Schritt für Schritt (Sequenz), Dreh dich (Links/Rechts), Um die
   Ecke, Wiederholen (erste Schleife), Erster Fehler (Debug).
 - **Klasse 2:** Wege mit Hindernissen, Sterne sammeln, Schleifen, Fehlersuche,

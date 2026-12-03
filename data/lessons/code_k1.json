@@ -2086,6 +2086,726 @@
           ]
         }
       ]
+    },
+    {
+      "id": "code_k1_s07",
+      "title": "Der Fluss",
+      "type": "code",
+      "level": 3,
+      "ordered": true,
+      "tasks": [
+        {
+          "id": "code_k1_s07_t01",
+          "type": "code",
+          "mode": "move",
+          "level": 3,
+          "prompt": "Bringe Fill über den Fluss zum Ziel.",
+          "spoken": "Bringe Fill über den Fluss zum Ziel.",
+          "hint": "Laufe zur Bank, lege den Eisstein ab und gehe dann über das Eis.",
+          "start": [
+            0,
+            0
+          ],
+          "goal": [
+            4,
+            0
+          ],
+          "facing": "east",
+          "walls": [],
+          "water": [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ]
+          ],
+          "ice": [],
+          "jump": [],
+          "inventory": {
+            "ice": 1,
+            "jump": 0
+          },
+          "max_commands": 8,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "place_ice"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ]
+        },
+        {
+          "id": "code_k1_s07_t02",
+          "type": "code",
+          "mode": "move",
+          "level": 3,
+          "prompt": "Bringe Fill über den Fluss zum Ziel.",
+          "spoken": "Bringe Fill über den Fluss zum Ziel.",
+          "hint": "Laufe zur Bank, lege den Eisstein ab und gehe dann über das Eis.",
+          "start": [
+            0,
+            1
+          ],
+          "goal": [
+            4,
+            1
+          ],
+          "facing": "east",
+          "walls": [],
+          "water": [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ]
+          ],
+          "ice": [],
+          "jump": [],
+          "inventory": {
+            "ice": 1,
+            "jump": 0
+          },
+          "max_commands": 8,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "place_ice"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ]
+        },
+        {
+          "id": "code_k1_s07_t03",
+          "type": "code",
+          "mode": "move",
+          "level": 3,
+          "prompt": "Bringe Fill über den Fluss zum Ziel.",
+          "spoken": "Bringe Fill über den Fluss zum Ziel.",
+          "hint": "Laufe zur Bank, lege den Eisstein ab und gehe dann über das Eis.",
+          "start": [
+            0,
+            3
+          ],
+          "goal": [
+            4,
+            3
+          ],
+          "facing": "east",
+          "walls": [],
+          "water": [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ]
+          ],
+          "ice": [],
+          "jump": [],
+          "inventory": {
+            "ice": 1,
+            "jump": 0
+          },
+          "max_commands": 8,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "place_ice"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ]
+        },
+        {
+          "id": "code_k1_s07_t04",
+          "type": "code",
+          "mode": "move",
+          "level": 3,
+          "prompt": "Bringe Fill über den Fluss zum Ziel.",
+          "spoken": "Bringe Fill über den Fluss zum Ziel.",
+          "hint": "Laufe zur Bank, lege den Eisstein ab und gehe dann über das Eis.",
+          "start": [
+            0,
+            4
+          ],
+          "goal": [
+            4,
+            4
+          ],
+          "facing": "east",
+          "walls": [],
+          "water": [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ]
+          ],
+          "ice": [],
+          "jump": [],
+          "inventory": {
+            "ice": 1,
+            "jump": 0
+          },
+          "max_commands": 8,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "place_ice"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ]
+        },
+        {
+          "id": "code_k1_s07_t05",
+          "type": "code",
+          "mode": "move",
+          "level": 3,
+          "prompt": "Bringe Fill über den Fluss zum Ziel.",
+          "spoken": "Bringe Fill über den Fluss zum Ziel.",
+          "hint": "Laufe zur Bank, lege den Eisstein ab und gehe dann über das Eis.",
+          "start": [
+            0,
+            1
+          ],
+          "goal": [
+            4,
+            1
+          ],
+          "facing": "east",
+          "walls": [],
+          "water": [
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "ice": [],
+          "jump": [],
+          "inventory": {
+            "ice": 1,
+            "jump": 0
+          },
+          "max_commands": 8,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "place_ice"
+            },
+            {
+              "kind": "forward"
+            }
+          ]
+        },
+        {
+          "id": "code_k1_s07_t06",
+          "type": "code",
+          "mode": "move",
+          "level": 3,
+          "prompt": "Bringe Fill über den Fluss zum Ziel.",
+          "spoken": "Bringe Fill über den Fluss zum Ziel.",
+          "hint": "Laufe zur Bank, lege den Eisstein ab und gehe dann über das Eis.",
+          "start": [
+            0,
+            3
+          ],
+          "goal": [
+            4,
+            3
+          ],
+          "facing": "east",
+          "walls": [],
+          "water": [
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "ice": [],
+          "jump": [],
+          "inventory": {
+            "ice": 1,
+            "jump": 0
+          },
+          "max_commands": 8,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "place_ice"
+            },
+            {
+              "kind": "forward"
+            }
+          ]
+        },
+        {
+          "id": "code_k1_s07_t07",
+          "type": "code",
+          "mode": "move",
+          "level": 3,
+          "prompt": "Bringe Fill über den Fluss zum Ziel.",
+          "spoken": "Bringe Fill über den Fluss zum Ziel.",
+          "hint": "Laufe zur Bank, lege den Eisstein ab und gehe dann über das Eis.",
+          "start": [
+            0,
+            2
+          ],
+          "goal": [
+            4,
+            4
+          ],
+          "facing": "east",
+          "walls": [],
+          "water": [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ]
+          ],
+          "ice": [],
+          "jump": [],
+          "inventory": {
+            "ice": 1,
+            "jump": 0
+          },
+          "max_commands": 10,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "place_ice"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            }
+          ]
+        },
+        {
+          "id": "code_k1_s07_t08",
+          "type": "code",
+          "mode": "move",
+          "level": 3,
+          "prompt": "Bringe Fill über den Fluss zum Ziel.",
+          "spoken": "Bringe Fill über den Fluss zum Ziel.",
+          "hint": "Laufe zur Bank, lege den Eisstein ab und gehe dann über das Eis.",
+          "start": [
+            0,
+            4
+          ],
+          "goal": [
+            4,
+            0
+          ],
+          "facing": "east",
+          "walls": [],
+          "water": [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ]
+          ],
+          "ice": [],
+          "jump": [],
+          "inventory": {
+            "ice": 1,
+            "jump": 0
+          },
+          "max_commands": 12,
+          "solution": [
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "place_ice"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ]
+        },
+        {
+          "id": "code_k1_s07_t09",
+          "type": "code",
+          "mode": "move",
+          "level": 3,
+          "prompt": "Bringe Fill über den Fluss zum Ziel.",
+          "spoken": "Bringe Fill über den Fluss zum Ziel.",
+          "hint": "Laufe zur Bank, lege den Eisstein ab und gehe dann über das Eis.",
+          "start": [
+            0,
+            2
+          ],
+          "goal": [
+            4,
+            2
+          ],
+          "facing": "east",
+          "walls": [],
+          "water": [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "ice": [],
+          "jump": [],
+          "inventory": {
+            "ice": 2,
+            "jump": 0
+          },
+          "max_commands": 10,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "place_ice"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "place_ice"
+            },
+            {
+              "kind": "forward"
+            }
+          ]
+        },
+        {
+          "id": "code_k1_s07_t10",
+          "type": "code",
+          "mode": "move",
+          "level": 3,
+          "prompt": "Bringe Fill über den Fluss zum Ziel.",
+          "spoken": "Bringe Fill über den Fluss zum Ziel.",
+          "hint": "Laufe zur Bank, lege den Eisstein ab und gehe dann über das Eis.",
+          "start": [
+            0,
+            0
+          ],
+          "goal": [
+            4,
+            4
+          ],
+          "facing": "east",
+          "walls": [],
+          "water": [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "ice": [],
+          "jump": [],
+          "inventory": {
+            "ice": 2,
+            "jump": 0
+          },
+          "max_commands": 12,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "place_ice"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "place_ice"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

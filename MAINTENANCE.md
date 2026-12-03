@@ -4,7 +4,7 @@ Stand: 01.12.2026
 
 Diese Datei ist die Abhakliste für alles, was nach einer Änderung aktuell
 werden muss. Wenn du **„Aktualisiere alles“** sagst, arbeite ich sie von oben
-nach unten ab. Die Beispiele nennen 1.0.6 / Code 7 als nächste Version; beim
+nach unten ab. Die Beispiele verwenden 1.0.6 / Code 7 nur zur Illustration; beim
 Abarbeiten durch die tatsächliche Version ersetzen. Detailanleitungen bleiben
 daneben gültig:
 

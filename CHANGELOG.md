@@ -4,6 +4,66 @@ Alle wichtigen Änderungen an Fill. Das Format orientiert sich an
 [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), die Versionen an
 [Semantic Versioning](https://semver.org/lang/de/).
 
+## [1.1.0] – 2026-12-03
+
+### Vorschulspiel „Groß, klein, dick, dünn“
+
+- Neuer Aufgabentyp `size_tap`: Punkte, Balken, Ringe und Bildmotive werden in
+  verschiedenen Größen bzw. Dicken gezeichnet. Das Kind tippt die kleinste,
+  größte, dickste oder dünnste Form an.
+- Neuer Sachunterricht-K0-Abschnitt `su_k0_s06` mit 12 Aufgaben: sechs
+  Punktfelder (bis 12 Punkte), vier Balken-/Ringaufgaben und zwei
+  Apfel-/Kirschenaufgaben.
+- Eigene Zeichenfläche `src/core_ui/SizeTapBoard.gd`; Trefferflächen sind
+  mindestens 44×44 px groß, überlappen nicht und die Zielform ist eindeutig.
+- Demo-Szene `tools/SizeTapDemo.tscn`, Prüfung `tools/check_size_tap.gd`;
+  der Inhalt ist über `tools/generate_size_tap_section.py` reproduzierbar.
+- 159 Bilder insgesamt (unverändert gegenüber 1.0.6).
+
+### Programmieren für die Vorschule
+
+- `fill_code` ist jetzt auch für Klasse 0 freigeschaltet (`CodeRunner`,
+  `SubjectRegistry`, `ContentPacks`).
+- Neuer Abschnitt `code_k0_s01` „Tippe den Weg“ mit 10 Aufgaben im Modus
+  `tap_path`: Das Kind tippt ein Nachbarfeld an, Fill springt genau einen Stein
+  weiter und dreht sich automatisch in die Laufrichtung.
+- Mauern blockieren den Weg; nicht benachbarte Felder werden sanft abgelehnt.
+  Die nächsten gültigen Felder sind dezent hervorgehoben, der kürzeste Weg zum
+  Ziel wird als Hinweis eingeblendet.
+- Der Pfeil zeigt zuverlässig nach oben, unten, links oder rechts. Die Drehung
+  liegt in einer eigenen Ebene, damit das Raster-Layout sie nicht zurücksetzt.
+- Der Befehlsspeicher und die Vorwärts-/Dreh-/Start-Knöpfe sind im Tipp-Modus
+  ausgeblendet; es gibt keine Eingabe von Wiederholungen oder Programmen.
+- Eigene Prüfung `tools/check_code_tap.gd`, Demo `tools/CodeTapDemo.tscn`,
+  Validator prüft `tap_path` und die Erreichbarkeit des Ziels.
+
+### Wasser, Eis und Sprungstein
+
+- Neue Feldtypen `water`, `ice` und `jump`: Wasser blockiert, Eis lässt Fill
+  in Laufrichtung rutschen, ein Sprungstein trägt über ein Feld hinweg.
+- Drei neue Vorschul-Abschnitte in `code_k0`: „Der Fluss“ (`s02`), „Der breite
+  Fluss“ (`s03`) und „Sprung über den Fluss“ (`s04`) mit je 10 Aufgaben.
+- Neuer Klasse-1-Abschnitt `code_k1_s07` „Der Fluss“ mit dem Befehl
+  **Eisstein** im Programmaufbau: zur Bank laufen, Eisstein setzen, über das
+  Eis zum Ziel.
+- Neue Spezialstein-Leiste: im Tipp-Modus rechts mit Beschreibung, Anzahl und
+  „Neu starten“; im Programmmodus kompakt oberhalb der Bewegungsknöpfe. Sie
+  bleibt zusätzlich zur Vorlese- und Tipp-Funktion sichtbar.
+- Validator und `tools/check_code_specials.gd` simulieren alle 40 neuen
+  Lösungen in Python und in der echten CodeRunner-Engine.
+- Startpfeil-Fix: Das Raster zeichnet nach dem Layout erneut, damit die
+  Drehung exakt um die Feldmitte erfolgt. Auch bei Blickrichtung West sitzt
+  der Pfeil jetzt zentriert im Startfeld (Regressionstest in
+  `tools/check_code_grades.gd`).
+- Gesamtstand: 2.142 JSON-Aufgaben in 187 Abschnitten
+  (Code 338/29, Sach 349/34).
+
+### Release
+
+- versionCode 8, versionName 1.1.0 (Android APK/AAB, F-Droid, itch.io-Web-ZIP).
+- Gesamtstand 2.142 Aufgaben in 187 Abschnitten, 71 generative
+  Mathe-Abschnitte.
+
 ## [1.0.6] – 2026-12-01
 
 ### Neue Obst- und Gemüsebilder

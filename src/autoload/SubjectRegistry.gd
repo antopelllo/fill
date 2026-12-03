@@ -51,7 +51,7 @@ const DEFAULT_SUBJECTS := [
 		"scene": "res://src/subjects/fill_code/CodeRunner.tscn",
 		"active": true,
 		"order": 4,
-		"grades": [1, 2, 3, 4],
+		"grades": [0, 1, 2, 3, 4],
 		"input_mode": "code"
 	},
 	{

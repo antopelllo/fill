@@ -28,7 +28,7 @@ Der aktuelle Arbeitsstand, Builds und nächste Schritte stehen in
 
 ## Screenshots
 
-Echte Aufnahmen aus Fill 1.0.6 (1280 × 720):
+Echte Aufnahmen aus Fill 1.1.0 (1280 × 720):
 
 <img src="store/screenshots/05-an-die-richtige-stelle.png" alt="Aufgabentyp „An die richtige Stelle“: Ein Schneemann wird aus Teilen zusammengesetzt." width="100%">
 
@@ -131,7 +131,7 @@ res://
 ├── project.godot          Autoloads, Landscape, Renderer, App-Icon, Version
 ├── main.tscn              Einstiegsszene
 ├── assets/                audio, fonts, mascot, ui, tts
-├── data/lessons/          JSON-Lehrpfade (deutsch_k0–k4, english_k1–k4, code_k1–k4)
+├── data/lessons/          JSON-Lehrpfade (deutsch_k0–k4, english_k1–k4, code_k0–k4)
 ├── data/content_packs/    Beispiel-Spec für Content-Pakete
 └── src/
     ├── autoload/          SaveManager, CoinManager, TaskLibrary, ContentPacks,
@@ -324,7 +324,7 @@ Checkliste:
 > FILL_KEYSTORE="$HOME/.config/fill/fill-release.keystore" \
 > FILL_KEYSTORE_PASSWORD="$(cat "$HOME/.config/fill/keystore-password.txt")" \
 > GODOT_BIN=/pfad/zu/godot tools/package_releases.sh
-> # → dist/fill-1.0.6/ (GitHub-APK, Play-AAB, F-Droid-APK, itch-ZIP, SHA256)
+> # → dist/fill-1.1.0/ (GitHub-APK, Play-AAB, F-Droid-APK, itch-ZIP, SHA256)
 > ```
 >
 > Der Web-Build enthält das Piper-Paket **standardmäßig**: Piper-WASM, ONNX
@@ -447,7 +447,7 @@ In den Presets für Release zusätzlich setzen:
 1. Kostenlosen itch.io-Account erstellen → **Dashboard → Create new project**.
 2. Titel, Beschreibung, Screenshots und Cover hochladen.
 3. **Kind of project:** HTML (für den Web-Build) oder Download (APK).
-4. Web-Build: `fill-1.0.6-itch-web.zip` aus `dist/` im Dashboard hochladen
+4. Web-Build: `fill-1.1.0-itch-web.zip` aus `dist/` im Dashboard hochladen
    („This file will be played in the browser“, Viewport 1280×720) – oder direkt
    per butler: `tools/install_butler.sh`, einmalig `butler login`, dann
    `tools/publish_itch.sh --build --with-apk`. Beim ersten Push die Channels
@@ -498,7 +498,7 @@ abhängige Binärblobs (z. B. Audio) nur mit freier Lizenz aufnehmen.
    - Keine Werbung, keine In-App-Käufe
    - Datensicherheit: „Es werden keine Daten erhoben/übertragen“
    - Inhaltsbewertung: Fragebogen ausfüllen
-5. **Signierung:** AAB aus `dist/fill-1.0.6/fill-1.0.6-play.aab` (oder
+5. **Signierung:** AAB aus `dist/fill-1.1.0/fill-1.1.0-play.aab` (oder
    `tools/package_releases.sh`) in der Play Console unter **App-Bundle**
    hochladen. Der Keystore liegt außerhalb des Repos; Backup nicht vergessen.
 6. **Test:** Interner Testtrack → Tester einladen → Feedback abwarten.

@@ -8,7 +8,7 @@ const SUPPORTED_TYPES := {
 	"choice": true, "drag": true, "audio": true, "dictation": true,
 	"keyboard": true, "numpad": true, "visual_numpad": true,
 	"visual_choice": true, "order": true, "drag_count": true,
-	"match_pairs": true, "memory": true, "sort_bins": true, "scene_tap": true,
+	"match_pairs": true, "memory": true, "sort_bins": true, "size_tap": true, "scene_tap": true,
 	"story": true, "spot_error": true, "teach_fill": true,
 	"number_line": true, "balance": true, "bar_model": true,
 	"clock_set": true, "money_pay": true, "trace": true, "tap_rhythm": true,
