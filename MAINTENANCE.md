@@ -181,6 +181,8 @@ tools/publish_itch.sh --with-apk
 
 Ziel: `fill-a-gab-games/fill-lernabenteuer:html5` (APK-Channel `android`).
 Nach dem ersten Push einmalig im Dashboard „Play in browser“ setzen.
+Bei `api.itch.io: HTTP 403 – not available in your location` den Upload von
+einem Rechner mit itch-Zugang ausführen oder das ZIP im Dashboard hochladen.
 
 ### 3.8 Google Play (du)
 

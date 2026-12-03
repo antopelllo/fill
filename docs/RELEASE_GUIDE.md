@@ -232,6 +232,10 @@ Das Ziel ist standardmäßig `fill-a-gab-games/fill-lernabenteuer:html5`
 (überschreibbar mit `ITCH_TARGET`/`ITCH_CHANNEL`). `--dry-run` zeigt den
 Upload vorher an, `--force` lädt auch bei unverändertem Build.
 
+> Meldet butler `api.itch.io: HTTP 403 – not available in your location`, den
+> Upload von einem Rechner mit itch-Zugang ausführen oder das ZIP
+> (`fill-<version>-itch-web.zip`) im itch.io-Dashboard hochladen.
+
 Beim **ersten** Push legt butler den Channel `html5` an. Danach einmalig im
 Dashboard unter *Edit game → Uploads* die neue Datei mit „This file will be
 played in the browser“ markieren und speichern. Weitere Pushes auf denselben
