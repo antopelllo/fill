@@ -18,7 +18,8 @@ Lernen für Vorschule bis Klasse 4 – offline, werbefrei, ohne Tracking.
 > - **FillMath:** Zahlen, Rechnen, Formen, Uhrzeit und Geld
 > - **FillDeutsch:** Buchstaben, Silben, Lesen, Schreiben und Grammatik
 > - **FillEnglish:** Hören, Sprechen, Wörter und erste Sätze
-> - **FillCode:** Programmieren mit Sequenzen, Schleifen und Fehlersuche
+> - **FillCode:** Programmieren ab Klasse 0 – Wege tippen, Sequenzen,
+>   Schleifen und Fehlersuche
 > - **FillSach:** Natur, Tiere, Wetter, Körper und Medienkompetenz
 > - **FillMedien:** sicher und kreativ mit digitalen Medien umgehen
 >
