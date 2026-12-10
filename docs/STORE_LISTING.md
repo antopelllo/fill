@@ -140,6 +140,34 @@ Die Dateien 01–06 liegen in `store/screenshots/` (1280 × 720).
 **Upload:** `fill-1.2.0-itch-web.zip` (HTML5, 1280×720, Fullscreen).
 Optional zusätzlich `fill-1.2.0-release.apk` als Download.
 
+**Hinweis:** butler aktualisiert nur die Builds. Beschreibung und Screenshots
+müssen im itch.io-Dashboard unter *Edit game* gepflegt werden.
+
+**Seitentext (Copy-and-paste):**
+
+```html
+<p>Offline-Lern-App für Vorschule bis Klasse 4: Mathe, Deutsch, Englisch,
+Code, Sachunterricht und Medien – mit echten Tierstimmen, drei Minigames und
+Vorlesefunktion.</p>
+<ul>
+  <li><strong>Neu:</strong> Fills Limonaden-Garten als Startbildschirm</li>
+  <li><strong>Neu:</strong> Medien- und Code-Führerschein mit fünf Stufen,
+      Prüfung und Zertifikat zum Speichern</li>
+  <li>Sechs Fächer, über 2.000 Aufgaben</li>
+  <li>Echte Tierstimmen: Hund, Katze, Kuh, Löwe und mehr</li>
+  <li>Fill Flight, Lemon Jump und Fill Catcher</li>
+  <li>PIN-geschützter Elternbereich mit Fortschritt und
+      Bildschirmzeit-Erinnerung</li>
+  <li>Eigene Aufgaben und Offline-Content-Pakete</li>
+  <li>Werbefrei, kein Tracking, keine Internet-Berechtigung auf Android</li>
+  <li>Quellcode MIT; Kunst-Assets unter Fill Art License 1.0
+      (Nutzung/Weitergabe erlaubt, kein KI-Training)</li>
+</ul>
+<p>Android-APK als zusätzlicher Download. Datenschutz:
+<a href="https://antopelllo.github.io/fill/privacy.html">antopelllo.github.io/fill/privacy.html</a><br>
+Quellcode: <a href="https://github.com/antopelllo/fill">github.com/antopelllo/fill</a></p>
+```
+
 ## Textbausteine für Release-Notes
 
 **1.2.0:**
