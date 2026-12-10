@@ -112,7 +112,7 @@ Die komplette MVP-App ist umgesetzt:
   Wasserfarben-Reihe. Lizenzteilung: Code MIT, Recraft-Kunst unter Fill Art
   License 1.0 (Dateiliste `LICENSES/ART-ASSETS.md`). Neue Store-Screenshots
   01–06; `dist/fill-1.2.0/` enthält APK, AAB, F-Droid-APK, itch-ZIP und
-  SHA256. GitHub-Tag/Release `v1.2.0`; itch.io per butler aktualisiert.
+  SHA256. GitHub-Tag/Release `v1.2.0` und itch.io (html5 + android) per butler aktualisiert.
   F-Droid-Metadaten stehen auf `v1.2.0`; die Einreichung im GitLab
   (RFP #4891/MR) braucht weiterhin den Nutzer-Login.
 - **Führerschein-MVP + Limonaden-Garten (05.12.2026):** Startbildschirm von

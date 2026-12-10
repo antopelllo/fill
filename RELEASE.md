@@ -7,12 +7,13 @@ Diese Datei ist die Abhakliste für die Veröffentlichung. Stand: 10.12.2026.
 | Punkt | Status | Nachweis / nächster Schritt |
 |---|---|---|
 | Git-Repository | **erledigt** | `origin` = GitHub; 1.2.0 veröffentlicht (Tag `v1.2.0`) |
+| GitHub-Release | **erledigt** | <https://github.com/antopelllo/fill/releases/tag/v1.2.0> mit APK, AAB, F-Droid-APK, itch-ZIP und SHA256 |
 | Web-Export-Hänger | **erledigt** | Export nach `/tmp` und `build/web/` je 2–3 s, Exit 0; Bauskript prüft jetzt zusätzlich die Artefakte |
 | Web-Build mit Piper | **im Browser geprüft** | Desktop-Chromium: DE 63.532 Bytes, EN 83.500 Bytes, keine Konsolenfehler |
-| Web-Build ohne Piper | **im Browser geprüft** | 43 MB, Profil-Dialog und Hauptmenü laden, keine Konsolenfehler |
+| Web-Build ohne Piper | **im Browser geprüft** | 64 MB (1.2.0), Profil-Dialog und Limonaden-Garten laden, keine Konsolenfehler |
 | Lizenz-/Credits-Bildschirm | **erledigt** | Elternbereich → „Über Fill & Lizenzen“, `tools/check_credits.gd` grün |
 | Versionsnummer | **erledigt** | `application/config/version="1.2.0"`, im Credits-Screen sichtbar |
-| Herkunfts-/Lizenznachweis | **Vorlage fertig** | `ASSET_PROVENANCE.md` ausfüllen, Client-Freigabe für die gelieferten Aquarelle einholen; `LICENSES/ART-ASSETS.md` prüfen |
+| Herkunfts-/Lizenznachweis | **aktualisiert** | `ASSET_PROVENANCE.md` und `LICENSES/ART-ASSETS.md` auf FAL 1.0; separate Client-Freigabe für die gelieferten Aquarelle weiterhin einholen |
 | Android-Gerätetest | **offen** | Checkliste unten, Gerät per `adb` anschließen |
 | Android-Gradle-Vorlage | **erledigt** | `tools/install_android_template.sh` (entpackt `android_source.zip`, setzt `android/.build_version`) |
 | Release-Keystore | **erledigt (lokal)** | `~/.config/fill/fill-release.keystore`, Alias `fill`, Passwort separat; **sichern** |
@@ -21,9 +22,9 @@ Diese Datei ist die Abhakliste für die Veröffentlichung. Stand: 10.12.2026.
 | F-Droid-APK | **erledigt** | `dist/fill-1.2.0/fill-1.2.0-fdroid-unsigned.apk` (49 MB) |
 | itch.io-Web-ZIP | **erledigt** | `dist/fill-1.2.0/fill-1.2.0-itch-web.zip` (33 MB, `index.html` im Root) |
 | itch.io-Seite | **veröffentlicht** | https://fill-a-gab-games.itch.io/fill-lernabenteuer |
-| itch.io 1.2.0 | **wird hochgeladen** | `tools/publish_itch.sh --with-apk`; bei HTTP 403 („not available in your location“) ZIP im Dashboard hochladen |
+| itch.io 1.2.0 | **erledigt** | butler: `html5` und `android` auf 1.2.0 (Builds #2663113/#2663115) |
 | Store-Metadaten | **aktualisiert** | Texte in `docs/STORE_LISTING.md`, Icon/Feature-Grafik in `store/`; Datenschutz-URL gesetzt; sechs neue Screenshots (Garten, Führerschein, Zertifikat) in `store/screenshots/` für 1.2.0 |
-| F-Droid-Metadaten | **aktualisiert, Einreichung offen** | `fdroid/org.fill.learning.yml` auf 1.2.0/`v1.2.0`; RFP #4891 aktualisiert; Text in `docs/FDROID_SUBMISSION.md` |
+| F-Droid-Metadaten | **aktualisiert, Einreichung offen** | `fdroid/org.fill.learning.yml` auf 1.2.0/`v1.2.0`; RFP #4891 muss noch kommentiert bzw. der fdroiddata-MR gestellt werden (GitLab-Login); Text in `docs/FDROID_SUBMISSION.md` |
 | Markenrecherche „Fill“ | **offen** | Recherche links unten, vor kommerzieller Veröffentlichung |
 | Content-Updates | **erledigt** | Offline-Pakete, Import im Elternbereich; `CONTENT_UPDATES.md` |
 
