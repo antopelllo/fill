@@ -2280,7 +2280,10 @@ func _build_story() -> void:
 		badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		FillTheme.style_title(badge, 20, FillTheme.TEAL_DEEP)
 		button.add_child(badge)
-		button.pressed.connect(_on_story_card_pressed.bind(card_index))
+		# _story_cards is filled in shuffled display order. Press handlers and
+		# the order list must use that same index, not the original card index.
+		var story_index := _story_cards.size()
+		button.pressed.connect(_on_story_card_pressed.bind(story_index))
 		_action_buttons.append(button)
 		grid.add_child(button)
 		_story_cards.append({"value": value, "label": label, "button": button, "badge": badge})

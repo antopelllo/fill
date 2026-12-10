@@ -152,6 +152,53 @@ func _run() -> void:
 				errors.append("Order-Kacheln liegen untereinander statt nebeneinander.")
 				break
 
+	var story_task := {
+		"type": "story",
+		"prompt": "Ordne von oben nach unten.",
+		"cards": [
+			{"value": "Hut", "label": "Hut", "image": "res://assets/ui/pictures/dinge/hut.png"},
+			{"value": "Jacke", "label": "Jacke", "image": "res://assets/ui/pictures/dinge/jacke.png"},
+			{"value": "Hose", "label": "Hose", "image": "res://assets/ui/pictures/dinge/hose.png"},
+		],
+		"answer": "Hut>Jacke>Hose|"
+	}
+	var story_cards: Array = []
+	for attempt in 8:
+		shell.call("set_task", story_task, 0, 10)
+		await process_frame
+		await process_frame
+		story_cards = shell.get("_story_cards")
+		if story_cards.size() != 3:
+			errors.append("Story-Aufgabe baut %d statt 3 Karten auf." % story_cards.size())
+			break
+		var input_values: Array[String] = []
+		for card in story_task["cards"]:
+			input_values.append(str(card.get("value", "")))
+		var shuffled := false
+		for index in story_cards.size():
+			if str(story_cards[index].get("value", "")) != input_values[index]:
+				shuffled = true
+				break
+		if shuffled:
+			break
+	if story_cards.size() == 3:
+		for index in story_cards.size():
+			var story_card: Dictionary = story_cards[index]
+			var story_button := story_card.get("button") as Button
+			var story_badge := story_card.get("badge") as Label
+			if story_button == null or story_badge == null:
+				errors.append("Story-Karte %d hat keinen Button oder kein Badge." % index)
+				continue
+			story_button.emit_signal("pressed")
+			await process_frame
+			var story_order: Array = shell.get("_story_order")
+			if story_order.is_empty() or int(story_order.back()) != index:
+				errors.append("Story-Karte %d wurde einem falschen Index zugeordnet." % index)
+			if story_badge.text != str(index + 1):
+				errors.append("Story-Karte %d zeigt Nummer „%s“ statt %d." % [
+					index, story_badge.text, index + 1
+				])
+
 	shell.set("_subject", {"id": "fill_math"})
 	var count_task := {
 		"type": "visual_numpad",
