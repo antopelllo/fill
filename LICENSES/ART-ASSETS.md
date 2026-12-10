@@ -120,19 +120,23 @@ Herkunft: Recraft `recraftv4_1_raster`, `image_edit` (`nano_banana_pro`),
 `crisp_upscale`, `remove_background`, `erase_region`. Die Knotenbasen und die
 grauen Embleme sind Pillow-Ableitungen aus den Recraft-Assets.
 
-### 2.5 Screenshots und Vorschauen
+### 2.5 Screenshots, Vorschauen und Store-Grafiken
 
 - `assets/ui/minigames/fill_catcher.png`
 - `assets/ui/minigames/fill_flight.png`
 - `assets/ui/minigames/lemon_jump.png`
 - `docs/*preview.jpg`
-- `store/screenshots/*`, `docs/screenshots/*` (Kopien),
-  `store/feature-graphic-*.png` und `store/itch-cover-*.png`, soweit sie die
-  oben genannten Assets zeigen.
+- `store/screenshots/*`, `docs/screenshots/*` (Kopien)
+- `store/source/feature_bg_watercolor.webp`
+- `store/source/itch_cover_bg_watercolor.webp`
+- `store/feature-graphic-1024x500.png`
+- `store/itch-cover-630x500.png`
 
-Herkunft: eigene Screenshots/Kompositionen, die FAL-Assets enthalten. Für die
-enthaltenen Kunst-Assets gilt die FAL; die Screenshot-Komposition selbst ist
-eine eigene Leistung.
+Herkunft: eigene Screenshots/Kompositionen, die FAL-Assets enthalten. Die
+beiden Store-Bühnen wurden mit Recraft `recraftv3_raster` im Stil
+`Fill Wasserfarben Storybook` erzeugt; Schrift und Fill-Posen wurden mit
+`tools/generate_store_graphics.py` lokal komponiert. Für die enthaltenen
+Kunst-Assets gilt die FAL; die Komposition selbst ist eine eigene Leistung.
 
 ## 3. Vom Auftraggeber gelieferte Aquarelle
 

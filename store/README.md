@@ -8,6 +8,12 @@ Teil der App-Auslieferung.
 | `icon-512.png` | 512×512 PNG, 32 Bit | Play-Store-Icon (Pflicht), F-Droid-Fallback |
 | `feature-graphic-1024x500.png` | 1024×500 PNG, RGB | Play-Store-Feature-Grafik (Pflicht) |
 | `itch-cover-630x500.png` | 630×500 PNG, RGB | itch.io-Cover |
+| `source/feature_bg_watercolor.webp` | 2048×1024 WebP | Recraft-Bühne für die Feature-Grafik |
+| `source/itch_cover_bg_watercolor.webp` | 1280×1024 WebP | Recraft-Bühne für das itch-Cover |
+
+Die beiden Store-Grafiken werden mit
+`python3 tools/generate_store_graphics.py` aus den Bühnen, den
+Wasserfarben-Fill-Posen und Noto Sans reproduzierbar neu gebaut.
 
 ## Screenshots
 

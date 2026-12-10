@@ -33,6 +33,7 @@ und Klänge und ordnet sie den jeweiligen Lizenzen zu. Es ergänzt `LICENSE`,
 | Garten-/Führerschein-Platzhalter | `assets/ui/home/garden_bg.png`, `garden_foreground.png`, `location_*.png`, `assets/ui/fuehrerschein/stamp_done.png`, `certificate_bg.png` | eigene Illustrationen | `tools/generate_home_assets.py` (deterministisch, ohne Fremdmaterial) |
 | Führerschein-Reise: Hintergründe, Embleme, Knoten, CTA, Zertifikatspapier | `assets/ui/fuehrerschein/bg_journey_*.webp`, `emblem_*.png`, `node_*.png`, `cta_button.png`, `certificate_bg_*.webp`, `certificate_seal.png`, `decor/flag_finish.png` | Pflanzen-Bühnen mit Recraft `recraftv4_1_raster`; breiter, warm gelber Weg per Recraft `image_edit` (`nano_banana_pro`) direkt in die Bühne gemalt; Embleme/Knoten/Siegel/Flagge freigestellt | Details unten; CTA aktuell nicht aktiv |
 | Führerschein-Icons, Badges und Deko | `assets/ui/fuehrerschein/icons/`, `badges/`, `decor/leaf_sprig.png`, `decor/node_glow.png` | eigene, mit Python/Pillow deterministisch gezeichnete Icons | `tools/generate_fuehrerschein_icons.py` |
+| Store-Grafiken Wasserfarben | `store/source/feature_bg_watercolor.webp`, `store/source/itch_cover_bg_watercolor.webp`, `store/feature-graphic-1024x500.png`, `store/itch-cover-630x500.png` | Bühnen mit Recraft `recraftv3_raster` im eigenen Stil `Fill Wasserfarben Storybook`; Schrift und Fill-Posen lokal komponiert | `tools/generate_store_graphics.py`; 8 Credits inkl. verworfener Varianten; FAL |
 | Fächer-Kacheln | `assets/ui/subjects/` | eigene Pixelart | `.aseprite`-Quelldateien |
 | App-Icon | `assets/ui/icon_app.aseprite` | eigene Pixelart | `.aseprite`-Quelle, PNG-Export |
 | Schriften | `assets/fonts/` | Noto-Projekt | SIL OFL 1.1, `LICENSES/OFL-1.1.txt` |
@@ -137,6 +138,15 @@ bleibt MIT.
 > Mockups, damit Anzahl und Position stimmen; die finale Fassung müsste noch
 > einmal malerisch in die Bühne eingebettet werden. Auch diese Variante ist
 > **nicht** in `HomeView` eingebunden.
+>
+> **Hinweis Store-Grafiken (10.12.2026):** Die beiden neuen Marketing-Bühnen
+> `store/source/feature_bg_watercolor.webp` (2:1, 2048×1024) und
+> `store/source/itch_cover_bg_watercolor.webp` (5:4, 1280×1024) wurden mit
+> Recraft `recraftv3_raster` im eigenen Stil `Fill Wasserfarben Storybook`
+> erzeugt (8 Credits inkl. verworfener Varianten). Die Marken-Schrift und die
+> vorhandenen Wasserfarben-Fill-Posen wurden mit
+> `tools/generate_store_graphics.py` lokal auf exakt 1024×500 bzw. 630×500
+> komponiert; das Skript ist ohne Netzwerk reproduzierbar.
 >
 > **Hinweis Home-Weltbuttons (05.12.2026):** Die sechs Fächer-Requisiten und
 > der CTA-Rahmen wurden mit dem Stil `Fill Watercolor Storybook`
