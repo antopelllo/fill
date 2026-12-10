@@ -14,6 +14,8 @@ Android (APK/AAB), Web (HTML5/itch.io) und F-Droid gedacht.
 - Keine Werbung, keine In-App-Käufe, keine Netzwerk-/Tracking-Dienste
 - Sprache der Oberfläche: Deutsch
 
+<img src="store/feature-graphic-1024x500.png" alt="Fill 1.2.0 – Fills Limonaden-Garten und Medien-Führerschein im Wasserfarben-Stil." width="100%">
+
 Die verbindliche Modul- und Pfadübersicht steht in [`ARCHITECTURE.md`](ARCHITECTURE.md).
 Der aktuelle Arbeitsstand, Builds und nächste Schritte stehen in
 [`HANDOFF.md`](HANDOFF.md). Die Produkt-Spezifikation liegt unter
