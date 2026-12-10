@@ -1,6 +1,7 @@
 # F-Droid-Einreichung: Copy-and-paste
 
-Vorher `tools/set_repo_url.sh` ausführen und den Tag `v1.1.0` pushen.
+Vorher `tools/set_repo_url.sh` ausführen und den Tag `v1.2.0` pushen.
+Das RFP-Issue #4891 ist angelegt; dort den neuen Tag/Kommentar ergänzen.
 
 ## RFP-Issue (Text)
 
@@ -15,12 +16,12 @@ Vorher `tools/set_repo_url.sh` ausführen und den Tag `v1.1.0` pushen.
 
 - **Name:** Fill
 - **Package:** org.fill.learning
-- **License:** MIT
+- **License:** MIT (Code); Fill Art License 1.0 (Kunst-Assets)
 - **Category:** Education
 - **Source:** https://github.com/antopelllo/fill
 - **Mirror:** (optional) https://codeberg.org/DEINNAME/fill
-- **Tag:** v1.1.0
-- **Version:** 1.1.0 (versionCode 8)
+- **Tag:** v1.2.0
+- **Version:** 1.2.0 (versionCode 9)
 
 ### Beschreibung
 
@@ -40,15 +41,46 @@ verwendet; Piper/espeak-ng ist nicht in der APK.
 
 ### Lizenzen
 
-- Code und eigene Grafiken: MIT (`LICENSE`)
+- Quellcode und eigene Pixelart: MIT (`LICENSE`)
+- Mit Recraft erstellte Kunst-Assets: Fill Art License 1.0
+  (`LICENSES/FILL-ART-LICENSE-1.0.txt`); Nutzung, Bearbeitung, Weitergabe und
+  kommerzielle Nutzung erlaubt, kein Training von KI-Modellen mit den Assets.
+  Dateiliste: `LICENSES/ART-ASSETS.md`
+- Vom Auftraggeber gelieferte Aquarelle: separate schriftliche Freigabe
+  (`ASSET_PROVENANCE.md`); nicht automatisch Teil der FAL
 - Schriften: Noto, OFL 1.1 (`LICENSES/OFL-1.1.txt`)
 - Tierstimmen: 14× CC0, 1× Public Domain, 2× CC BY
   (`LICENSES/ANIMAL-SOUNDS.md`)
 - Keine Google Play Services, keine Werbe- oder Tracking-SDKs.
 
+Die FAL ist keine OSI-Lizenz. F-Droid erlaubt für Artwork „less restrictive“
+Lizenzen, solange die Weitergabe möglich ist; die FAL erlaubt das. Ob die
+No-AI-Trainings-Bedingung als zusätzliche Einschränkung gewertet wird, ist
+eine Einzelfallentscheidung. Der Quellcode bleibt MIT.
+
 ### Anti-Features
 
-Keine.
+Keine Tracking-/Werbefeatures. Der Code ist MIT; die Kunst-Assets stehen unter
+der Fill Art License 1.0. Falls F-Droid die FAL als „Non-Free Asset“ einstuft,
+ist das die einzige Einschränkung.
+```
+
+## Kommentar zum RFP-Issue #4891 (1.2.0)
+
+```markdown
+Update: Fill 1.2.0 ist veröffentlicht.
+
+- Tag: v1.2.0
+- Version: 1.2.0 (versionCode 9)
+- Änderungen: Limonaden-Garten als Startbildschirm, Medien-/Code-Führerschein
+  mit Zertifikat, neue Wasserfarben-Illustrationen.
+- Lizenzen: Quellcode MIT; die mit Recraft erstellten Kunst-Assets stehen
+  unter der Fill Art License 1.0 (Weitergabe und kommerzielle Nutzung erlaubt,
+  kein KI-Training). Dateiliste: LICENSES/ART-ASSETS.md.
+- Android weiterhin ohne Internet-Berechtigung, ohne Tracking, System-TTS.
+
+Die aktualisierten Metadaten liegen im Repo unter
+`fdroid/org.fill.learning.yml` (Build für v1.2.0/versionCode 9).
 ```
 
 ## Merge Request im fdroiddata-Repo
@@ -75,6 +107,13 @@ Keine.
 - **Sind die Tierstimmen frei?**
   Ja: 14× CC0, 1× Public Domain, 2× CC BY mit Namensnennung; Details in
   `LICENSES/ANIMAL-SOUNDS.md`.
+- **Warum ist die App nicht komplett MIT?**
+  Der Quellcode ist MIT. Die mit Recraft erstellten Kunst-Assets (Fill-Posen,
+  Home-Bühnen, Führerschein, Zertifikat) stehen unter der Fill Art License 1.0.
+  Diese erlaubt Nutzung, Bearbeitung, Weitergabe und kommerzielle Nutzung,
+  untersagt aber das Training von KI-Modellen mit den Assets. Die Bedingung
+  kommt aus der Recraft-AGB und wird transparent weitergegeben. Details:
+  `LICENSES/ART-ASSETS.md`.
 - **Warum keine Internet-Berechtigung?**
   Die App ist vollständig offline; Content-Pakete werden lokal importiert.
 - **Reproduzierbarer Build?**

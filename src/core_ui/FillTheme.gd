@@ -1,7 +1,8 @@
 class_name FillTheme
 extends RefCounted
 
-const YELLOW := Color("#FFE14D")
+const YELLOW := Color("#FFD93D")
+const LEMON := Color("#FFD93D")
 const LEMON_DARK := Color("#D99A00")
 const TEAL_DEEP := Color("#0F4A54")
 const HEADER_TEAL := Color("#0E6E78")
@@ -10,22 +11,34 @@ const TEAL := Color("#0E8C99")
 const AQUA := Color("#3BE0DC")
 const INK := Color("#24323A")
 const MUTED := Color("#53656E")
-const OFF_WHITE := Color("#F6F8FA")
-const PAPER := Color("#FBFDFE")
+const OFF_WHITE := Color("#FFF8E7")
+const CREAM := Color("#FFF8E7")
+const PAPER := Color("#FFFDF6")
 const WHITE := Color("#FFFFFF")
+const LEAF := Color("#3E8E5A")
+const LEAF_DARK := Color("#26703F")
+const SKY := Color("#8ED8E8")
+const CORAL := Color("#FF8A65")
+const BERRY := Color("#C94F6D")
 const SUCCESS := Color("#2E7D32")
 const ERROR := Color("#C62828")
 const BLUE := Color("#1769E0")
 const ORANGE := Color("#B85C00")
 const RED := Color("#C62828")
 const PURPLE := Color("#6B2FBF")
+const MEDIA_PURPLE := Color("#6C5CE7")
+const CODE_INDIGO := Color("#5B5BD6")
+const MATH_TEAL := Color("#0E8C99")
+const DEUTSCH_AMBER := Color("#B85C00")
+const ENGLISH_BLUE := Color("#2457C5")
+const SACH_GREEN := Color("#26703F")
 
 const SUBJECT_STYLES := {
 	"fill_math": {
 		"name": "Mathe",
 		"subtitle": "Rechnen mit Fill",
 		"bg": Color("#DDF4F7"),
-		"accent": Color("#0B6E7A"),
+		"accent": Color("#0E8C99"),
 		"soft": Color("#BDEAF2"),
 		"illustration": "res://assets/ui/subjects/subject_math.png"
 	},
@@ -33,7 +46,7 @@ const SUBJECT_STYLES := {
 		"name": "Deutsch",
 		"subtitle": "Lesen und Schreiben",
 		"bg": Color("#FFF3D6"),
-		"accent": Color("#A34F00"),
+		"accent": Color("#B85C00"),
 		"soft": Color("#FFE7B0"),
 		"illustration": "res://assets/ui/subjects/subject_deutsch.png"
 	},
@@ -48,9 +61,9 @@ const SUBJECT_STYLES := {
 	"fill_code": {
 		"name": "Programmieren",
 		"subtitle": "Logik und kleine Rätsel",
-		"bg": Color("#DDF4F7"),
-		"accent": Color("#0B6E7A"),
-		"soft": Color("#BDEAF2"),
+		"bg": Color("#E8E8FF"),
+		"accent": Color("#5B5BD6"),
+		"soft": Color("#CFCFFF"),
 		"illustration": "res://assets/ui/subjects/subject_code.png"
 	},
 	"fill_sachunterricht": {
@@ -65,7 +78,7 @@ const SUBJECT_STYLES := {
 		"name": "Medien",
 		"subtitle": "Digital und sicher",
 		"bg": Color("#F0E4FF"),
-		"accent": Color("#6B2FBF"),
+		"accent": Color("#6C5CE7"),
 		"soft": Color("#DFC8FF"),
 		"illustration": "res://assets/ui/subjects/subject_medien.png"
 	}
@@ -77,9 +90,14 @@ const AVATARS := {
 	"neutral": "res://assets/ui/profile/avatar_neutral.png"
 }
 
+# Austauschpunkt für die Art-Bible-Displayschrift (Fredoka, OFL).
+# Fehlt die Datei, bleibt Noto Sans Bold der ruhige Fallback.
+const DISPLAY_FONT_PATH := "res://assets/fonts/Fredoka-SemiBold.ttf"
+
 static var _theme: Theme
 static var _font_regular: Font
 static var _font_bold: Font
+static var _font_display: Font
 static var _fallback_fonts: Array[Font] = []
 
 
@@ -114,6 +132,19 @@ static func bold_font() -> Font:
 	return _font_bold
 
 
+static func display_font() -> Font:
+	if _font_display == null:
+		if ResourceLoader.exists(DISPLAY_FONT_PATH):
+			var font := load(DISPLAY_FONT_PATH) as FontFile
+			if font != null:
+				font.fallbacks = _get_fallback_fonts()
+				font.allow_system_fallback = false
+				_font_display = font
+		if _font_display == null:
+			_font_display = bold_font()
+	return _font_display
+
+
 static func get_theme() -> Theme:
 	if _theme != null:
 		return _theme
@@ -121,7 +152,7 @@ static func get_theme() -> Theme:
 	theme.default_font = regular_font()
 	theme.default_font_size = 22
 	theme.set_color("font_color", "Label", INK)
-	theme.set_font("font", "Button", bold_font())
+	theme.set_font("font", "Button", display_font())
 	theme.set_font_size("font_size", "Button", 23)
 	theme.set_color("font_color", "Button", INK)
 	theme.set_color("font_hover_color", "Button", INK)
@@ -202,7 +233,7 @@ static func apply_button_skin(button: Button, base_color: Color, text_color: Col
 
 
 static func style_button_text(button: Button, size: int, color: Color = INK) -> void:
-	button.add_theme_font_override("font", bold_font())
+	button.add_theme_font_override("font", display_font())
 	button.add_theme_font_size_override("font_size", size)
 	button.add_theme_color_override("font_color", color)
 	button.add_theme_color_override("font_hover_color", color)
@@ -246,7 +277,7 @@ static func style_label(label: Label, size: int, color: Color = INK, bold: bool 
 	label.add_theme_font_size_override("font_size", size)
 	label.add_theme_color_override("font_color", color)
 	if bold:
-		label.add_theme_font_override("font", bold_font())
+		label.add_theme_font_override("font", display_font())
 
 
 static func style_title(label: Label, size: int, color: Color = INK) -> void:

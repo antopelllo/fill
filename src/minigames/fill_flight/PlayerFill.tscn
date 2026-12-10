@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" path="res://assets/mascot/fill_wave.png" id="2_fill"]
 
 [node name="PlayerFill" type="Sprite2D"]
+texture_filter = 4
 texture = ExtResource("2_fill")
-scale = Vector2(0.8, 0.8)
+scale = Vector2(0.3, 0.3)
 script = ExtResource("1_player")

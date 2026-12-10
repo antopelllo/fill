@@ -50,6 +50,26 @@ static func get_section_count(subject_id: String, grade: int) -> int:
 	return (sections_value as Array).size()
 
 
+static func get_section_index_by_id(subject_id: String, grade: int, section_id: String) -> int:
+	var data := load_subject(subject_id, grade)
+	var sections_value: Variant = data.get("sections", [])
+	if not (sections_value is Array):
+		return -1
+	var sections: Array = sections_value as Array
+	for index in sections.size():
+		var entry: Variant = sections[index]
+		if entry is Dictionary and str((entry as Dictionary).get("id", "")) == section_id:
+			return index
+	return -1
+
+
+static func load_tasks_by_id(subject_id: String, grade: int, section_id: String) -> Array[Dictionary]:
+	var index := get_section_index_by_id(subject_id, grade, section_id)
+	if index < 0:
+		return []
+	return load_tasks(subject_id, grade, index)
+
+
 static func load_tasks(subject_id: String, grade: int, preferred_section: int = 0) -> Array[Dictionary]:
 	var data := load_subject(subject_id, grade)
 	var lesson_language := str(data.get("language", "de"))

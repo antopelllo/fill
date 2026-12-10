@@ -321,7 +321,8 @@ GODOT_BIN=/pfad/zu/godot tools/run_checks.sh
 
 - `tools/check_content_packs.gd`: gültiges/ungültiges Paket, Installation,
   Ersetzen, Override, Loader-Einbindung, Entfernen.
-- `tools/check_scenes.gd`: 25 Szenen inkl. `ContentPacksView` und `PackEditorView`.
+- `tools/check_scenes.gd`: 28 Szenen inkl. `HomeView`, `FuehrerscheinView`,
+  `CertificateView`, `ContentPacksView` und `PackEditorView`.
 - `tools/check_save.gd`, `check_credits.gd`, `check_math.gd`.
 
 Die CI (`.github/workflows/ci.yml`) führt denselben Lauf aus.

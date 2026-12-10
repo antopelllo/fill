@@ -17,6 +17,9 @@ var _content_packs_overlay: Control
 var _reduced_button: Button
 var _autoplay_button: Button
 var _break_select: OptionButton
+var _fs_card: PanelContainer
+var _fs_hint: Label
+var _fs_status_labels: Dictionary = {}
 
 @onready var back_button: Button = $RootMargin/VBox/Header/BackButton
 @onready var title_label: Label = $RootMargin/VBox/Header/TitleBox/TitleLabel
@@ -121,10 +124,12 @@ func _ready() -> void:
 	RewardManager.rewards_changed.connect(_refresh)
 	AnalyticsManager.analytics_updated.connect(_on_analytics_updated)
 	TaskLibrary.changed.connect(_refresh)
+	FuehrerscheinManager.changed.connect(_refresh)
 	reset_overlay.visible = false
 	_build_profile_button()
 	_build_content_header_button()
 	_build_accessibility_card()
+	_build_fuehrerschein_card()
 	_build_content_packs_button()
 	_build_about_button()
 	_build_recommendation()
@@ -231,6 +236,85 @@ func _add_break_row(parent: VBoxContainer) -> void:
 	_break_select.select(selected)
 	_break_select.item_selected.connect(_on_break_selected)
 	row.add_child(_break_select)
+
+
+func _build_fuehrerschein_card() -> void:
+	var schemes := FuehrerscheinManager.get_scheme_ids()
+	if schemes.is_empty():
+		return
+	var side := get_node_or_null("RootMargin/VBox/Main/SideScroll/Side") as VBoxContainer
+	if side == null:
+		return
+	_fs_card = PanelContainer.new()
+	_fs_card.add_theme_stylebox_override("panel", FillTheme.rounded_style(FillTheme.WHITE, 20, 16, 12))
+	side.add_child(_fs_card)
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 7)
+	_fs_card.add_child(box)
+	var title := Label.new()
+	title.text = "Führerscheine"
+	FillTheme.style_title(title, 18, FillTheme.TEAL_DEEP)
+	box.add_child(title)
+	_fs_hint = Label.new()
+	_fs_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	FillTheme.style_label(_fs_hint, 13, FillTheme.MUTED, false)
+	box.add_child(_fs_hint)
+	for scheme_id in schemes:
+		var scheme := FuehrerscheinManager.get_scheme(scheme_id)
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 8)
+		box.add_child(row)
+		var text_box := VBoxContainer.new()
+		text_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		text_box.add_theme_constant_override("separation", 0)
+		row.add_child(text_box)
+		var name_label := Label.new()
+		name_label.text = str(scheme.get("short_title", scheme_id))
+		FillTheme.style_title(name_label, 15, Color.from_string(str(scheme.get("color", "#6C5CE7")), FillTheme.MEDIA_PURPLE))
+		text_box.add_child(name_label)
+		var status := Label.new()
+		status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		FillTheme.style_label(status, 12, FillTheme.MUTED, false)
+		text_box.add_child(status)
+		_fs_status_labels[scheme_id] = status
+		var open := Button.new()
+		open.text = "Pfad"
+		open.custom_minimum_size = Vector2(66, 40)
+		open.focus_mode = Control.FOCUS_ALL
+		open.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		FillTheme.apply_button_skin(open, FillTheme.WHITE, FillTheme.TEAL_DEEP, 14)
+		FillTheme.style_button_text(open, 13, FillTheme.TEAL_DEEP)
+		open.pressed.connect(_open_fuehrerschein.bind(scheme_id))
+		row.add_child(open)
+
+
+func _refresh_fuehrerschein_card() -> void:
+	if _fs_card == null or _fs_hint == null:
+		return
+	var grade := SaveManager.get_selected_grade()
+	_fs_hint.text = "%s · Fortschritt aus den vorhandenen Aufgaben." % FuehrerscheinManager.get_grade_label(grade)
+	for scheme_id in _fs_status_labels.keys():
+		var scheme := FuehrerscheinManager.get_scheme(str(scheme_id))
+		if scheme.is_empty():
+			continue
+		var level_grade := FuehrerscheinManager.get_level_grade(str(scheme_id), grade)
+		var progress := FuehrerscheinManager.get_level_progress(str(scheme_id), level_grade)
+		var parts: Array[String] = ["%d/%d Module" % [int(progress.get("completed", 0)), int(progress.get("total", 0))]]
+		if bool(progress.get("exam_passed", false)):
+			parts.append("Prüfung bestanden")
+		if bool(progress.get("certificate_issued", false)):
+			parts.append("Zertifikat bereit")
+		elif bool(progress.get("exam_passed", false)):
+			parts.append("Zertifikat offen")
+		var label := _fs_status_labels[scheme_id] as Label
+		if label != null:
+			label.text = " · ".join(parts)
+
+
+func _open_fuehrerschein(scheme_id: String) -> void:
+	SFXManager.play_click()
+	FuehrerscheinManager.active_scheme_id = scheme_id
+	get_tree().change_scene_to_file(FuehrerscheinManager.get_view_scene_path())
 
 
 func _on_break_selected(index: int) -> void:
@@ -479,6 +563,7 @@ func _refresh() -> void:
 	if not generator_enabled:
 		_close_generator()
 	_refresh_neural_row()
+	_refresh_fuehrerschein_card()
 
 
 func _refresh_audio() -> void:

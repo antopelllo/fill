@@ -11,19 +11,74 @@ erweiterten Mathe-Generatoren sind integriert. Neu: der Bildpuzzle-Typ
 `place_parts` („An die richtige Stelle“) mit fünf Sach-Abschnitten sowie der
 Aufgabentyp `puzzle` mit Zahlenhäusern, fehlenden Zahlen, Uhrzeit lesen,
 Zahlen nachspuren und Geräusch-zu-Bild-Ziehen.
-**UI/UX-Stand:** Hauptmenü mit Profil (Name, Avatar, Klasse), „Weiterlernen“-Hero,
-Tagesziel-Ring, Sticker-Vorschau und sechs Fächerkarten mit Icons und Fortschritt.
-Bei breiten Screens stehen die sechs Fächer in einer Reihe; Untertitel wandern in
-den Tooltip, damit die Kacheln aufgeräumt bleiben. Der Tagesziel-Ring zeigt
-„x/y“ und „Aufgaben geschafft“ zweizeilig innerhalb des Kreises; die Sidebar
-beschränkt sich auf Heute, Wiederholen und die Sticker-Vorschau.
-Onboarding-Profil beim ersten Start, Profilbearbeitung im Hauptmenü und
-Elternbereich, kindgerechte Fächernamen, neue Lektionskopfzeile mit Zähler,
-Tipp-/Vorlese-Status, Exit-Bestätigung und farbenblind-sichere Fortschrittsicons.
+**UI/UX-Stand:** Startbildschirm **Fills Limonaden-Garten**: eine gebackene
+Aquarell-Bühne mit dem gelieferten Limonadenstand, der neuen Wasserfarben-Fill-
+Pose und sechs leeren, in das Bild gemalten Schildern für Deutsch, Mathe,
+Englisch, Programmieren, Sachunterricht und Medien plus leerem
+Weiter-Schild. Text, Icons, Fokus-Glow und Klickflächen kommen aus Code. Eine
+durchgängige HUD-Leiste enthält Profil, Tagesziel mit 10
+Zitronen-Segmenten, Münzen, Führerschein, Sticker, Spielplatz, das
+Wiederholen-Icon für fällige Aufgaben und Eltern. Der
+große „Weiter“-Button ist die Hauptaktion; auf eine Sprechblase wird bewusst
+verzichtet. Das klassische Fächer-Grid bleibt als `MainMenu` für Tests
+erhalten. Onboarding-Profil beim ersten Start,
+Profilbearbeitung im Garten und Elternbereich, neue Lektionskopfzeile mit
+Zähler, Tipp-/Vorlese-Status, Exit-Bestätigung und farbenblind-sichere
+Fortschrittsicons.
+**Führerschein:** Medien- und Code-Führerschein mit je fünf Stufen. Jede Stufe
+bündelt die vorhandenen Abschnitte zu einer ruhigen Wasserfarben-Reise mit
+Modul-Knoten und Prüfungs-Flagge. Bestandene Prüfungen und alle Module
+ergeben ein lokales Papier-Zertifikat mit Fill-Signatur; kein Cloud-Zwang,
+keine harten Locks.
 Mini-Games mit „So geht's“-Tutorial, animierter Touch-Geste, Vorlesen-Button,
 Safe-Area, Android-Zurück, Auto-Pause, Medaillen, Herzen, Zeitbalken und
 eigenen Vektor-Illustrationen.
 **Engine:** Godot 4.7 (GDScript), Landscape 1280×720, `canvas_items`-Stretch.
+
+### Startbildschirm „Fill's Limonaden-Garten“
+
+- **Eine Szene, eine Hauptaktion:** Der große „Weiter“-Button startet die
+  nächste Station des zuletzt genutzten Fachs.
+- **Sechs Fächer-Schilder:** Deutsch, Mathe, Englisch, Programmieren,
+  Sachunterricht und Medien sind leere, in die Bühne gemalte Schilder. Jedes
+  Schild bekommt in Godot Fächer-Icon, Namen, Fokus-Glow und Klickfläche;
+  die Fortschrittsbalken sind derzeit visuell deaktiviert, die Werte bleiben
+  im Tooltip und in der Accessibility-Ausgabe. Medien und Programmieren
+  öffnen direkt ihren Führerschein-Pfad.
+- **Aquarell-Bühne:** Ruhiger Garten mit Stand, neuer Wasserfarben-Fill-Pose
+  links daneben und leerem Weiter-Schild in einem gebackenen Bild. Keine
+  schwebenden Hotspot-Pillen und keine Sprechblase.
+- **Tagesziel:** 10 Segmente, gefüllt durch richtige Antworten; kein Streak-
+  oder Verlustdruck.
+- **Schnellzugriff:** Sticker-Album, Mini-Spiele und Elternbereich (PIN) sind
+  direkt erreichbar.
+
+### Medien- und Code-Führerschein
+
+- **5 Stufen pro Programm:** K0–K4, jeweils ein eigener Zertifikatstitel
+  (Medien-Entdecker bis Medien-Profi, Code-Entdecker bis Code-Meister).
+- **Module = bestehende Abschnitte:** `medien.json`/`code.json` referenzieren
+  die vorhandenen 260 Medien- und 338 Code-Aufgaben; es werden keine Aufgaben
+  dupliziert.
+- **Wasserfarben-Reise:** breiter, warm gelber gemalter Weg mit weißen
+  Strichen und Papier-Schatten, gelben erledigten Modulen (Haken), violettem
+  aktuellem Modul (Nummer) und gesperrten Papierknoten (Schloss). Die Bühne
+  zeigt nur Pflanzen in den Ecken, keine Requisiten. Kein Zahnrad, keine separate Titelzeile, kein Scheme-Tab und
+  kein Modul-starten-Button; das aktuelle Modul startet direkt über den
+  Kreis, zukünftige sind gesperrt. Wiederholen erledigter Module ist
+  jederzeit möglich.
+- **Prüfungs-Flagge:** am Wegende, wird erst nach allen Modulen aktiv und
+  startet die Prüfung. Nach Bestehen wird sie gold mit Haken.
+- **Zertifikat-Emblem oben:** grau mit Schloss, bis das Zertifikat ausgestellt
+  ist; danach bunt und klickbar. Die vollständige Modulliste steht im
+  Zertifikat, nicht auf der Reise.
+- **Prüfung:** 10 gemischte Aufgaben aus allen Modulen der Stufe, 60 % zum
+  Bestehen. Die Prüfung ist wiederholbar; „Durchgefallen“ gibt es nicht.
+- **Zertifikat:** lokal unter `user://zertifikate/` als Bild speicherbar,
+  mit Name, Stufe, Datum, Modulliste, Siegel und Fill-Signatur. Klar
+  gekennzeichnet als Fill-Spaß-Zertifikat, kein offizieller Abschluss.
+- **Elternbereich:** kompakte Statuskarte pro Programm mit Modulzahl,
+  Prüfungsstatus und direktem Pfad.
 
 ## 1. Aktive Fächer & Generatoren
 
@@ -236,6 +291,9 @@ Zahlen numerisch (führende Nullen erlaubt).
   Lösung zu nennen (z. B. Stellenwerte, Rechenweg, Silben, Ausschlussverfahren).
   Fehlt in einer Aufgabe ein hinterlegter Hinweis, wird automatisch ein
   passender Tipp aus Aufgabentyp und Fach erzeugt.
+- **Zählhilfe:** In Bild-Zählaufgaben lassen sich die Dinge antippen und
+  abstreichen; der Mathe-Tipp verweist nur dann darauf, wenn diese Bilder
+  tatsächlich sichtbar sind.
 - Untere Leiste: **„Dein Übungsziel: x von 3 Aufgaben“** mit Fortschrittspunkten
   aus der Tagesstatistik.
 - Feedback: Fortschrittssegment wird grün/rot, Fill jubelt bzw. schaut traurig,

@@ -17,7 +17,8 @@ const MOVE_ACCEL := 2400.0
 const CAMERA_LEAD := 200.0
 const PLATFORM_WIDTH := 168.0
 const PLATFORM_HEIGHT := 24.0
-const BASE_SPRITE_SCALE := Vector2(0.7, 0.7)
+# 256-px-Textur; 0.2625 ergibt dieselbe sichtbare Größe wie zuvor 96 px × 0.7.
+const BASE_SPRITE_SCALE := Vector2(0.2625, 0.2625)
 
 const FILL_WAVE := preload("res://assets/mascot/fill_wave.png")
 const FILL_CHEER := preload("res://assets/mascot/fill_cheer.png")

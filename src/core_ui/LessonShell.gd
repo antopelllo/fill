@@ -658,6 +658,19 @@ func show_result(correct_count: int, total: int, success: bool) -> void:
 	result_overlay.modulate.a = 1.0
 
 
+func set_result_copy(title: String, message: String) -> void:
+	result_title.text = title
+	result_message.text = message
+
+
+func set_result_menu_label(text: String) -> void:
+	menu_button.text = text
+
+
+func set_result_restart_label(text: String) -> void:
+	restart_button.text = text
+
+
 func show_unavailable(message: String) -> void:
 	_input_locked = true
 	back_button.disabled = true
@@ -1244,16 +1257,45 @@ func _make_icon_group(texture: Texture2D, count: int, dimmed: bool) -> HBoxConta
 	var group := HBoxContainer.new()
 	group.alignment = BoxContainer.ALIGNMENT_CENTER
 	group.add_theme_constant_override("separation", 6)
+	var base_alpha := 0.4 if dimmed else 1.0
 	for _index in count:
+		var mark := Button.new()
+		mark.flat = true
+		mark.focus_mode = Control.FOCUS_NONE
+		mark.toggle_mode = true
+		mark.custom_minimum_size = Vector2(56, 56)
+		mark.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		mark.tooltip_text = "Antippen, um das Bild abzustreichen"
+		mark.accessibility_name = "Bild abstreichen"
 		var icon := TextureRect.new()
 		icon.texture = texture
-		icon.custom_minimum_size = Vector2(56, 56)
+		icon.anchor_right = 1.0
+		icon.anchor_bottom = 1.0
+		icon.offset_left = 4.0
+		icon.offset_top = 4.0
+		icon.offset_right = -4.0
+		icon.offset_bottom = -4.0
 		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		if dimmed:
-			icon.modulate = Color(1, 1, 1, 0.4)
-		group.add_child(icon)
+		icon.modulate = Color(1, 1, 1, base_alpha)
+		mark.add_child(icon)
+		var strike := Line2D.new()
+		strike.points = PackedVector2Array([Vector2(7, 49), Vector2(49, 7)])
+		strike.width = 5.0
+		strike.default_color = FillTheme.CORAL
+		strike.antialiased = true
+		strike.begin_cap_mode = Line2D.LINE_CAP_ROUND
+		strike.end_cap_mode = Line2D.LINE_CAP_ROUND
+		strike.visible = false
+		mark.add_child(strike)
+		mark.toggled.connect(func(pressed: bool) -> void:
+			strike.visible = pressed
+			icon.modulate = Color(1, 1, 1, 0.3 if pressed else base_alpha)
+			SFXManager.play_click()
+		)
+		group.add_child(mark)
+		_action_buttons.append(mark)
 	return group
 
 
@@ -3760,8 +3802,15 @@ func _math_hint(prompt: String) -> String:
 	if prompt.contains("plus") or prompt.contains("+"):
 		return "Zerlege die Zahlen in leichte Teile. Rechne zuerst bis zur nächsten Zehnerzahl und dann weiter."
 	if prompt.contains("zähle") or prompt.contains("wie viele"):
-		return "Zähle langsam und in kleinen Gruppen. Du kannst die Dinge auch abstreichen."
+		if _task_shows_count_marks():
+			return "Zähle langsam und in kleinen Gruppen. Tippe die Dinge an und streiche sie ab."
+		return "Zähle langsam und in kleinen Gruppen."
 	return "Rechne Schritt für Schritt. Zerlege die Aufgabe in kleine Teile, wenn es hilft."
+
+
+func _task_shows_count_marks() -> bool:
+	var task_type := str(_task.get("type", "")).to_lower()
+	return (task_type == "visual_numpad" or task_type == "visual_choice") and int(_task.get("left", 0)) > 0
 
 
 func _grade_label(grade: int) -> String:

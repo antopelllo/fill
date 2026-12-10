@@ -20,11 +20,12 @@ Fertige Aufnahmen aus der App (1280×720, 16:9) liegen in
 
 | Datei | Motiv |
 |---|---|
-| `01-hauptmenue.png` | Hauptmenü mit Fächerkacheln, Münzen und Stickern |
+| `01-hauptmenue.png` | Fills Limonaden-Garten: Startbildschirm mit sechs Fächer-Schildern |
 | `02-mathe.png` | Mathe-Aufgabe mit Zahlenblock |
 | `03-tierstimme.png` | Tierstimmen-Aufgabe (Hören → Bild wählen) |
 | `04-minigames.png` | Minigame-Auswahl (Fill Flight, Lemon Jump, Fill Catcher) |
-| `05-an-die-richtige-stelle.png` | „An die richtige Stelle“: Schneemann-Puzzle (neu in 1.0.4) |
+| `05-fuehrerschein.png` | Medien-Führerschein: Wasserfarben-Reise mit Modulen und Prüfungsflagge |
+| `06-zertifikat.png` | Ausgestelltes Zertifikat mit Modulen und Stempel |
 
 Play Store verlangt mindestens **2 Querformat-Screenshots**, empfohlen 16:9,
 mindestens 320 px, maximal 3840 px pro Seite. Die Dateien können direkt
@@ -41,5 +42,6 @@ Keine Gemini-Mockups oder Referenzbilder aus `beispiel bilder/` verwenden.
 ## Gestaltung
 
 - Hintergrund: Tiefes Teal `#0E4A55`, Akzent Gelb `#F6C453`, Creme `#FFFAEC`.
-- Schrift: Noto Sans (OFL), Mascot: eigene Pixelart aus `assets/mascot/hd/`.
+- Schrift: Noto Sans (OFL), Mascot und Illustrationen: Recraft-Wasserfarben unter der Fill Art License 1.0
+  (`assets/mascot/hd/`, `LICENSES/ART-ASSETS.md`).
 - Keine Marken Dritter, keine Logos, keine irreführenden Bewertungen.

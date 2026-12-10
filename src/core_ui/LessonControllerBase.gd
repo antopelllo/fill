@@ -16,6 +16,7 @@ var _mistakes := 0
 var _accepting := false
 var _session_active := false
 var _retry_active := false
+var _launch: Dictionary = {}
 
 
 func _ready() -> void:
@@ -51,6 +52,8 @@ func _start_session() -> void:
 	_grade = SaveManager.get_selected_grade()
 	if not SubjectRegistry.is_grade_supported(_subject_id, _grade):
 		_grade = SubjectRegistry.nearest_supported_grade(_subject_id, _grade)
+	if _launch.is_empty():
+		_launch = FuehrerscheinManager.consume_launch(_subject_id, _grade)
 	shell.setup(_subject)
 	_tasks = _build_tasks(_grade)
 	if _tasks.is_empty():
@@ -120,17 +123,53 @@ func _finish_session() -> void:
 	_session_active = false
 	_accepting = false
 	AnalyticsManager.end_session(_subject_id)
-	var threshold := int(ceil(float(_tasks.size()) * SUCCESS_RATIO))
+	var is_exam := FuehrerscheinManager.is_exam_launch(_launch)
+	var is_module := FuehrerscheinManager.is_module_launch(_launch)
+	var threshold_ratio := SUCCESS_RATIO
+	if is_exam:
+		threshold_ratio = _exam_pass_ratio()
+	var threshold := int(ceil(float(_tasks.size()) * threshold_ratio))
 	var success := _correct >= threshold
+	var exam_passed := false
 	if success:
-		AnalyticsManager.record_section_completed(_subject_id)
-		if not _tasks.is_empty():
-			RewardManager.record_section_completed(_subject_id, str(_tasks[0].get("section_id", "")), str(_tasks[0].get("section_title", "")))
-		SaveManager.advance_section(_subject_id, _grade)
-		CoinManager.add_coins(1)
+		if is_exam:
+			exam_passed = FuehrerscheinManager.finish_launch(_launch, _correct, _tasks.size())
+			if exam_passed:
+				CoinManager.add_coins(1)
+		else:
+			AnalyticsManager.record_section_completed(_subject_id)
+			if not _tasks.is_empty():
+				RewardManager.record_section_completed(_subject_id, str(_tasks[0].get("section_id", "")), str(_tasks[0].get("section_title", "")))
+			var should_advance := true
+			if is_module:
+				var launch_index := int(_launch.get("section_index", -1))
+				should_advance = launch_index < 0 or launch_index == SaveManager.get_section_index(_subject_id, _grade)
+			if should_advance:
+				SaveManager.advance_section(_subject_id, _grade)
+			CoinManager.add_coins(1)
 	shell.show_result(_correct, _tasks.size(), success)
+	if is_exam:
+		var scheme_id := str(_launch.get("scheme_id", ""))
+		var certificate := FuehrerscheinManager.has_certificate(scheme_id, _grade)
+		if success:
+			shell.set_result_copy("Prüfung bestanden!", "Dein Stempel ist verdient." if not certificate else "Dein Zertifikat ist bereit!")
+		else:
+			shell.set_result_copy("Fast geschafft!", "Schau dir die Module noch einmal an und probier es erneut.")
+		shell.set_result_menu_label("Zum Pfad")
+		shell.set_result_restart_label("Prüfung wiederholen" if success else "Nochmal prüfen")
+	elif is_module:
+		shell.set_result_menu_label("Zum Pfad")
 	if success:
 		shell.play_reward_animation()
+
+
+func _exam_pass_ratio() -> float:
+	var scheme_id := str(_launch.get("scheme_id", ""))
+	var level := FuehrerscheinManager.get_level(scheme_id, int(_launch.get("grade", _grade)))
+	var exam_value: Variant = level.get("exam", {})
+	if exam_value is Dictionary:
+		return clampf(float((exam_value as Dictionary).get("pass_ratio", SUCCESS_RATIO)), 0.1, 1.0)
+	return SUCCESS_RATIO
 
 
 func _is_answer_correct(given: String, task: Dictionary) -> bool:
@@ -194,4 +233,8 @@ func _leave_lesson() -> void:
 		AnalyticsManager.end_session(_subject_id)
 		_session_active = false
 	TTSManager.stop()
+	if not _launch.is_empty():
+		FuehrerscheinManager.active_scheme_id = str(_launch.get("scheme_id", "medien"))
+		get_tree().change_scene_to_file(FuehrerscheinManager.get_view_scene_path())
+		return
 	get_tree().change_scene_to_file(MAIN_SCENE)

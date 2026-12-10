@@ -1,4 +1,4 @@
-# HANDOFF – Fill (Stand 03.12.2026)
+# HANDOFF – Fill (Stand 10.12.2026)
 
 Diese Datei ist der Einstieg für eine neue Sitzung. Für Details nur zusätzlich
 `ARCHITECTURE.md` lesen; nicht den gesamten Quellbaum scannen.
@@ -9,7 +9,44 @@ Für Release/Aktualisierung/Uploads: `MAINTENANCE.md` (Abhakliste).
 Die komplette MVP-App ist umgesetzt:
 
 - Godot 4.7.2, GDScript, Landscape 1280×720, GL Compatibility
-- Hauptmenü 6 Fächer (breit 6×1, schmal 3×2), ComingSoon, GradeSelector, PIN-/Elternbereich
+- Startbildschirm **Fills Limonaden-Garten** (`HomeView`): Die aktive
+  Hauptmenü-Bühne ist **ein einziges gebackenes Bild**
+  (`assets/ui/home/home_bg_garden_mainmenu_baked.webp`, 2752×1536) auf Basis
+  des ausgewählten Gartenbilds (`home_bg_garden_mainmenu.webp`) mit
+  Limonadenstand, Fill links daneben und leerem Weiter-Schild unten mittig.
+  Die sechs leeren
+  Fächer-Schilder: Mathe am runden Kranz, Deutsch hängend über der Baumtür,
+  Sachunterricht am Stumpf-Schild, Code am kleineren oberen Wandbrett,
+  Englisch am größeren unteren Wandbrett, Medien am Blumenschild. Text, Icons,
+  Fortschritt, Fokus-Glow und Klickflächen kommen aus `HomeSignOverlay`; die
+  dunkle Tinte sitzt mittig im jeweiligen Schriftfeld. Die Fortschrittsbalken
+  sind vorerst visuell deaktiviert; Tooltip/Accessibility bleiben. Stand und Fill sind im
+  Bild statisch, Fill hat eine unsichtbare Klickfläche für die Vorlese-Funktion.
+  Die Hauptmenü-Bühne ist über `tools/generate_home_mainmenu_stage.py`
+  reproduzierbar. Separate 512×512-Fächer-Icons bleiben wiederverwendbar. Eine
+  Aufmerksamkeits-Schleife pulsiert die sechs Schriften im Uhrzeigersinn
+  (Deutsch → Code → Englisch → Medien → Sachunterricht → Mathe) nacheinander
+  um 20 %, pausiert bei Interaktion und respektiert `reduced_motion`.
+  Durchgängige HUD-Leiste mit Profil, Tagesziel (10 Segmente), Münzen,
+  Führerschein, Sticker, Spielplatz, Wiederholen-Icon für fällige Aufgaben
+  und Eltern; der große „Weiter“-Button ist
+  Teil der gebackenen Bühne. Keine Sprechblase. Das klassische Fächer-Grid
+  (`MainMenu`) bleibt testbar, ist aber nicht mehr der Einstieg.
+- **Wasserfarben-Fill-Serie:** Sieben Posen (idle, wave, cheer, thinking,
+  sad, sign, point) unter `assets/mascot/` (256 px) und `hd/` (512 px),
+  erzeugt mit Recraft aus der gelieferten Referenz, freigestellt und mit
+  Mipmaps/linearem Filter eingebunden. Die Home-Cheer-Pose wurde neu
+  gebacken, die Mini-Spiel-Thumbnails aktualisiert. Details:
+  `assets/mascot/README.md`, Credits in `ASSET_PROVENANCE.md`.
+- **Medien- und Code-Führerschein** (`FuehrerscheinManager`,
+  `FuehrerscheinView`, `CertificateView`): jetzt eine ruhige
+  Wasserfarben-Reise mit geschwungenem Pfad, sequenziellen Modul-Knoten,
+  Prüfungs-Flagge und grau/buntem Zertifikat-Emblem. Kein Scheme-Tab und kein
+  Modul-starten-Button; erledigte und aktuelles Modul klickbar, zukünftige
+  gesperrt. Klassenwechsel K0–K4 bleibt. 5 Stufen pro Programm, Module
+  referenzieren die bestehenden 598 Medien-/Code-Aufgaben, Prüfungen mit 10
+  gemischten Aufgaben, lokale Stempel und Zertifikate. Kein neuer Content,
+  keine neue Engine.
 - Lesson Runner: 10 Zitronen, Numpad, Voll-Tastatur, Choice, Bild-Choice,
   Drag-and-Drop (Text/Bild), Audio-Modus, Größen-Tipp (`size_tap`),
   1-s-Feedback, 60 %-Regel, Münzbelohnung
@@ -46,28 +83,91 @@ Die komplette MVP-App ist umgesetzt:
 
 ## Builds
 
-- Web: `build/web/` – permissiver 1.1.0-Build **44 MB** (nur Browser-TTS).
+- Web: `build/web/` – permissiver 1.2.0-Build **64 MB** (nur Browser-TTS);
+  itch-ZIP **33 MB**.
   Optional mit Piper-Paket **~306 MB** (WASM, ONNX Runtime, Thorsten + Cori);
   GPLv3-Quellenangebot `SOURCE-OFFER.md`, Lizenzen in `LICENSES/`.
   Im Desktop-Chromium getestet: Start, Profil, Elternbereich, Credits-Screen,
   Piper-Synthese DE/EN (63.532/83.500 Bytes).
-- Android Debug: `build/android/fill-debug.apk` – **30 MB** (ohne TTS-Paket,
+- Android Debug: `build/android/fill-debug.apk` – **30 MB** (Stand 1.1.0; ohne TTS-Paket,
   mit `LICENSES/`, Credits-Screen), Debug-signiert, arm64, System-TTS,
   Package `org.fill.learning`, targetSdk 36, keine Internet-Berechtigung.
-- F-Droid: `build/android/fill-unsigned.apk` – **29 MB**, unsigniert (F-Droid
+- F-Droid: `build/android/fill-unsigned.apk` – **49 MB**, unsigniert (F-Droid
   signiert), keine GPL-Binaries, System-TTS; Preset `Android F-Droid`,
   Metadaten/Build-Skripte unter `fdroid/`.
 - AAB/APK: Gradle-Buildvorlage installiert (`android/build/`, per `.gitignore`
   ausgeschlossen); Release-Keystore liegt unter
   `~/.config/fill/fill-release.keystore` (Alias `fill`, Passwort separat).
-  1.1.0 signiert gebaut und geprüft (`apksigner`/`jarsigner`), siehe
-  `dist/fill-1.1.0/` und `RELEASE.md`.
+  1.2.0 signiert gebaut und geprüft (`apksigner`/`jarsigner`), siehe
+  `dist/fill-1.2.0/` und `RELEASE.md`; APK/AAB je 49 MB.
 - Export-Templates installiert unter `~/.local/share/godot/export_templates/4.7.2.stable`
 - Java-SDK in Godot: `/home/anto/android-studio/jbr`
 - Debug-Keystore: `~/.local/share/godot/keystores/debug.keystore`
 
 ## Letzte Änderungen
 
+- **Release 1.2.0 (10.12.2026):** versionCode 9. Der Limonaden-Garten ist der
+  Startbildschirm, Medien- und Code-Führerschein sind als Wasserfarben-Reise
+  mit Prüfungen und Zertifikat fertig, Fill erscheint in der neuen
+  Wasserfarben-Reihe. Lizenzteilung: Code MIT, Recraft-Kunst unter Fill Art
+  License 1.0 (Dateiliste `LICENSES/ART-ASSETS.md`). Neue Store-Screenshots
+  01–06; `dist/fill-1.2.0/` enthält APK, AAB, F-Droid-APK, itch-ZIP und
+  SHA256. GitHub-Tag/Release `v1.2.0`; itch.io per butler aktualisiert.
+  F-Droid-Metadaten stehen auf `v1.2.0`; die Einreichung im GitLab
+  (RFP #4891/MR) braucht weiterhin den Nutzer-Login.
+- **Führerschein-MVP + Limonaden-Garten (05.12.2026):** Startbildschirm von
+  Fächer-Grid auf die Garten-Szene umgestellt; den gelieferten
+  Aquarell-Limonadenstand als `assets/ui/home/limonadenstand.png` eingebunden
+  (Pixelart-Fassung bleibt unter `pixelart/limonadenstand/`). Der Screen wurde
+  nach Feedback auf eine ruhige Aquarell-Bühne
+  (`assets/ui/home/home_bg_garden.webp`, 4+1 Credits) und eine durchgängige
+  HUD-Leiste umgebaut. Die schwebenden Holzschilder wurden anschließend durch
+  eine **einzige Hauptmenü-Bühne**
+  (`assets/ui/home/home_bg_garden_mainmenu_baked.webp`) auf Basis des
+  ausgewählten Gartenbilds ersetzt; darin sind die sechs leeren Schilder, der
+  Stand, Fill und das leere Weiter-Schild. Die sechs Schriften pulsieren im
+  Uhrzeigersinn (Deutsch → Code → Englisch → Medien → Sachunterricht → Mathe).
+  Text, Icons, Fortschritt und Klickflächen legt `HomeSignOverlay` in Godot
+  über die leeren Flächen. Die Bühne ist über
+  `tools/generate_home_mainmenu_stage.py` reproduzierbar. Der alte Rahmen
+  (`sign_frame_wood.png`, 4+1 Credits) bleibt für andere Screens. Die
+  Sprechblase ist entfernt; Fill steht geerdet mit Kontaktschatten, ist aber
+  in der Bühne statisch und hat nur eine unsichtbare Klickfläche. Die
+  Cheer-Pose wurde per `remove_background` freigestellt (1 Credit). Die ältere
+  belebte Karte
+  (`garden_bg_watercolor.webp`, 40 Credits) und Variante B bleiben als
+  Alternativen. Medien- und Code-Führerschein
+  mit fünf Stufen, Modulpfad, Prüfungs-Runner, Stempeln und lokalem
+  Papier-Zertifikat ergänzt. Module starten gezielt ihren Abschnitt; der
+  lineare Fortschritt wird dabei nicht übersprungen. Neuer Test
+  `tools/check_fuehrerschein.gd`, `check_scenes` prüft 28 Szenen. Tagesziel
+  steht jetzt auf 10 Aufgaben (10 Zitronen-Segmente im Garten). Asset-Plan und
+  Formatentscheidung (Wasserfarben = Raster 2×/3×, SVG nur für flache
+  UI/Logo-Teile) stehen in `docs/ASSET_PRODUCTION_PLAN.md`. Die aktiven
+  Zertifikatspapiere liegen unter
+  `assets/ui/fuehrerschein/certificate_bg_medien.webp` und
+  `certificate_bg_code.webp`; der ältere Testrahmen
+  `certificate_bg_recraft.png` bleibt nur Fallback.
+- **Führerschein-Reise (07.12.2026):** Der Führerschein ist jetzt eine
+  ruhige Wasserfarben-Reise statt einer Karten-Ansicht. Der breite, warm
+  gelbe Weg mit weißen Strichen und Papier-Schatten ist von Recraft direkt in
+  die Bühne gemalt; die Hintergründe zeigen nur noch Pflanzen in den Ecken,
+  keine Requisiten. Gelbe erledigte Module mit Haken, violette aktuelle
+  Module mit Nummer, gesperrte Papierknoten mit Schloss und eine
+  Prüfungs-Flagge. Oben sitzt das Zertifikat-Emblem: grau mit Schloss, bis
+  alle Module und die Prüfung geschafft sind; danach bunt und klickbar.
+  Zahnrad, separate Titelzeile, Scheme-Tab und Modul-starten-Button sind
+  entfernt; das aktuelle Modul startet direkt über den Kreis. Die Notiz
+  unten bleibt bewusst klein. Der Klassenwechsel K0–K4 bleibt erhalten.
+  Neue Assets: Pflanzen-Bühnen `bg_journey_medien/code.webp` mit von Recraft
+  gemaltem Weg, farbige/graue Embleme, gelbe Knotenbasis mit abgeleiteten
+  Varianten, Blattwerk und Flagge. Modul-Icons, Haken/Schloss und Deko kommen
+  aus `tools/generate_fuehrerschein_icons.py`; die Knotenkurve wird mit
+  `tools/extract_fuehrerschein_paths.py` aus den weißen Strichen gelesen. Die
+  Zertifikatspapiere
+  `certificate_bg_medien.webp` und `certificate_bg_code.webp` ersetzen den
+  Recraft-Testrahmen, der nur noch Fallback ist. Neue Checks prüfen
+  Klassenwechsel, Sperren, Prüfungs-Flagge und Emblem-Klick.
 - Release 1.1.0 (03.12.2026): versionCode 8; neuer Aufgabentyp `size_tap`
   („Groß, klein, dick, dünn“), Programmieren ab Klasse 0 mit „Tippe den Weg“
   (`tap_path`), Wasser/Eis/Sprungstein als Felder und vier neue
@@ -202,8 +302,9 @@ Die komplette MVP-App ist umgesetzt:
   Zusätzlich „Kontakt & Rechtliches“ mit GitHub-Issues, Datenschutz-URL und
   Quellcode (Buttons öffnen den Browser; nur im Elternbereich).
   Rauchtest: `godot --headless --path . --script res://tools/check_credits.gd`.
-- Exportfilter um `LICENSE` erweitert (Web/APK/AAB/F-Droid), damit der
-  Credits-Screen die MIT-Lizenz auch in Builds lesen kann.
+- Exportfilter um `LICENSE`, `NOTICE` und `LICENSES/*` erweitert
+  (Web/APK/AAB/F-Droid), damit der Credits-Screen die MIT-Lizenz, die Fill Art
+  License 1.0 und die Kunst-Asset-Herkunft auch in Builds lesen kann.
 - `tools/build_web.sh`: Timeout ist kein Fehler mehr, wenn `index.html`,
   `index.js`, `index.pck` und `index.wasm` frisch geschrieben wurden.
 - Web-Export-Hänger nicht reproduzierbar (2–3 s, Exit 0, auch bei laufendem
@@ -511,11 +612,17 @@ ANDROID_HOME=/home/anto/Android/Sdk JAVA_HOME=/home/anto/android-studio/jbr \
 
 ## Vor einer Veröffentlichung (Lizenz)
 
+- **Lizenzteilung:** Quellcode und eigene Pixelart MIT; mit Recraft erstellte
+  Kunst-Assets Fill Art License 1.0 (`LICENSES/FILL-ART-LICENSE-1.0.txt`,
+  Dateiliste `LICENSES/ART-ASSETS.md`); gelieferte Aquarelle nur mit separater
+  Client-Freigabe. Kurzübersicht `NOTICE`. Keine pauschale „alles MIT“-Aussage.
 - `.gitignore` prüfen: `assets/tts/piper/linux-x86_64/`, `assets/tts/piper/voices/*.onnx*`,
   `assets/tts/web/{ort,piper_phonemize.*}`, `beispiel bilder/`, `bug screenshots/`
   bleiben aus dem Git-Repo; der Web-Build holt sie über `tools/fetch_piper.sh`.
 - **Web-Release:** enthält GPLv3 (espeak-ng); `SOURCE-OFFER.md` +
   `LICENSES/GPL-3.0.txt` müssen mit veröffentlicht werden. Keine MIT-only-Aussage.
+  `NOTICE`, `LICENSES/FILL-ART-LICENSE-1.0.txt` und
+  `LICENSES/ART-ASSETS.md` müssen im Build liegen.
 - **Android/F-Droid:** keine GPL-Dateien; System-TTS; `fdroid/` nutzen.
 - `FILL_NO_PIPER=1 tools/build_web.sh` erzeugt den permissiven Web-Build.
 - Marken-Check vor Release: `python3 tools/check_brands.py` (0 Treffer).

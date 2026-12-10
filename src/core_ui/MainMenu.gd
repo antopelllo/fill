@@ -281,6 +281,7 @@ func _build_hero() -> void:
 	_fill_button.custom_minimum_size = Vector2(140, 140)
 	_fill_button.texture_normal = FILL_HD
 	_fill_button.ignore_texture_size = true
+	_fill_button.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	_fill_button.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
 	_fill_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	_fill_button.tooltip_text = "Fill vorlesen lassen"

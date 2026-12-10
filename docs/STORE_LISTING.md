@@ -1,6 +1,6 @@
 # Store-Texte (Play Store, F-Droid, itch.io)
 
-Stand: 03.12.2026 · Version 1.1.0
+Stand: 10.12.2026 · Version 1.2.0
 
 ## Google Play
 
@@ -13,6 +13,16 @@ Lernen für Vorschule bis Klasse 4 – offline, werbefrei, ohne Tracking.
 
 > Fill begleitet Kinder von der Vorschule bis zur 4. Klasse – mit einer
 > freundlichen Zitrone, klaren Aufgaben und viel Lob.
+>
+> **Fills Limonaden-Garten**
+> Der Startbildschirm ist eine warme Wasserfarben-Welt: Fill steht am
+> Limonadenstand, sechs Holzschilder führen zu den Fächern, oben warten
+> Tagesziel, Münzen und der Elternbereich.
+>
+> **Medien- und Code-Führerschein**
+> Auf einer Reise mit fünf Stufen sammeln Kinder Module, legen Prüfungen ab
+> und erhalten ein Zertifikat zum Speichern – für Medienkompetenz und erste
+> Programmierkonzepte.
 >
 > **Die Fächer**
 > - **FillMath:** Zahlen, Rechnen, Formen, Uhrzeit und Geld
@@ -52,7 +62,13 @@ Lernen für Vorschule bis Klasse 4 – offline, werbefrei, ohne Tracking.
 > Vorschule, Grundschule, Förderunterricht, Homeschooling und ruhige
 > Beschäftigung zu Hause. Querformat, große Schaltflächen, Vorlesefunktion.
 >
-> Fill ist freie Software unter der MIT-Lizenz. Quellcode und Mitmachen:
+> **Lizenz und KI-Transparenz**
+> Der Quellcode ist freie Software unter der MIT-Lizenz. Ein Teil der
+> Illustrationen (Fill-Posen, Home-Bühnen, Führerschein, Zertifikat) wurde mit
+> KI-Unterstützung (Recraft) erstellt und steht unter der Fill Art License 1.0:
+> Nutzung, Bearbeitung, Weitergabe und kommerzielle Nutzung sind erlaubt;
+> untersagt ist das Training von KI-Modellen mit den Assets. Details:
+> `LICENSES/ART-ASSETS.md`. Quellcode und Mitmachen:
 > `<https://github.com/antopelllo/fill>`
 
 **Kategorie:** Bildung
@@ -62,12 +78,15 @@ Englisch, Programmieren, Kinder, offline, werbefrei
 
 **Screenshots (Empfehlung):**
 
-1. Hauptmenü mit Fächerkacheln und Fill
+1. Limonaden-Garten (Startbildschirm mit sechs Fächer-Schildern)
 2. Mathe-Aufgabe mit Zahlenblock
 3. Tierstimmen-Aufgabe (Hör zu → Bild wählen)
-4. „An die richtige Stelle“ (Bildpuzzle, neu in 1.0.4)
-5. Fill Flight oder Lemon Jump
-6. Elternbereich mit Fortschritt und Lautstärke
+4. Medien-Führerschein: Wasserfarben-Reise mit Modulen und Prüfungsflagge
+5. Ausgestelltes Zertifikat
+6. Fill Flight, Lemon Jump oder Fill Catcher
+7. Elternbereich mit Fortschritt und Lautstärke (bei Bedarf ergänzen)
+
+Die Dateien 01–06 liegen in `store/screenshots/` (1280 × 720).
 
 **Feature-Grafik:** `store/feature-graphic-1024x500.png`
 **Icon:** `store/icon-512.png`
@@ -85,19 +104,23 @@ Englisch, Programmieren, Kinder, offline, werbefrei
 >
 > Dazu kommen echte Tierstimmen (Hund, Katze, Kuh, Löwe und mehr), drei
 > Minigames sowie ein PIN-geschützter Elternbereich mit Fortschritt und
-> Bildschirmzeit-Erinnerung.
+> Bildschirmzeit-Erinnerung. Der Limonaden-Garten ist der Startbildschirm;
+> im Medien- und Code-Führerschein sammeln Kinder Stufen, Prüfungsstempel
+> und ein Zertifikat.
 >
 > Die App ist vollständig offline nutzbar, zeigt keine Werbung, sammelt keine
 > Daten und hat keine Internet-Berechtigung. Auf Android wird die
 > System-Sprachausgabe verwendet; das optionale Piper-Stimmenpaket ist nicht
 > Teil der APK.
 >
-> Fill ist freie Software unter der MIT-Lizenz. Der Quellcode ist im
-> Repository verfügbar.
+> Der Quellcode ist freie Software unter der MIT-Lizenz. Ein Teil der
+> Illustrationen wurde mit KI-Unterstützung (Recraft) erstellt und steht unter
+> der Fill Art License 1.0 (Nutzung/Weitergabe erlaubt, kein KI-Training).
+> Der Quellcode ist im Repository verfügbar.
 
 **Kategorie:** Education
-**Lizenz:** MIT
-**Anti-Features:** keine
+**Lizenz:** Quellcode MIT; Recraft-Kunst-Assets Fill Art License 1.0; gelieferte Aquarelle mit separater Freigabe
+**Anti-Features:** keine Tracking-/Werbefeatures; die FAL ist eine eigene Kunst-Lizenz (kein KI-Training)
 
 ## itch.io
 
@@ -109,14 +132,25 @@ Englisch, Programmieren, Kinder, offline, werbefrei
 
 > Offline-Lern-App für Vorschule bis Klasse 4: Mathe, Deutsch, Englisch, Code,
 > Sachunterricht und Medien – mit Tierstimmen, Minigames und Vorlesen.
-> Werbefrei, ohne Tracking, unter MIT-Lizenz.
+> Werbefrei, ohne Tracking, MIT-Quellcode; Kunst-Assets unter Fill Art
+> License 1.0 (kein KI-Training).
 
 **Tags:** education, kids, learning, offline, godot, german, elementary-school
 
-**Upload:** `fill-1.1.0-itch-web.zip` (HTML5, 1280×720, Fullscreen).
-Optional zusätzlich `fill-1.1.0-release.apk` als Download.
+**Upload:** `fill-1.2.0-itch-web.zip` (HTML5, 1280×720, Fullscreen).
+Optional zusätzlich `fill-1.2.0-release.apk` als Download.
 
 ## Textbausteine für Release-Notes
+
+**1.2.0:**
+
+> Der neue Startbildschirm „Fills Limonaden-Garten“ führt mit sechs
+> Fächer-Schildern durch die App. Dazu kommen der Medien- und
+> Code-Führerschein mit fünf Stufen, Prüfungen, Stempeln und einem
+> Zertifikat zum Speichern. Fill erscheint durchgehend in einer neuen
+> Wasserfarben-Reihe, und die Lizenzen sind jetzt transparent getrennt:
+> Quellcode MIT, KI-gestützte Kunst-Assets unter der Fill Art License 1.0.
+> Keine Änderungen an Berechtigungen, Netzwerk oder Tracking.
 
 **1.1.0:**
 
@@ -166,10 +200,11 @@ Optional zusätzlich `fill-1.1.0-release.apk` als Download.
 
 > Elternbereich: neue Sektion „Kontakt & Rechtliches“ mit GitHub-Issues,
 > Datenschutz und Quellcode. Fill ist ein privates, nicht-kommerzielles
-> Open-Source-Projekt unter der MIT-Lizenz. versionCode 2.
+> Open-Source-Projekt; der Code steht unter MIT, die Kunst-Assets unter der
+> Fill Art License 1.0. versionCode 2.
 
 **1.0.0:**
 
 > Erste öffentliche Version: sechs Fächer, über 2.000 Aufgaben, drei
 > Minigames, echte Tierstimmen, Elternbereich mit Fortschritt und
-> Offline-Aufgaben-Pakete. Werbefrei, ohne Tracking, MIT-lizenziert.
+> Offline-Aufgaben-Pakete. Werbefrei, ohne Tracking, MIT-Quellcode.

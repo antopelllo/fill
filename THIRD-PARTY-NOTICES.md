@@ -1,9 +1,20 @@
 # Third-Party Notices – Fill
 
-Fill steht unter der **MIT-Lizenz** (siehe `LICENSE`). Das gilt für den
-Quellcode und die eigenen Grafiken (`.aseprite`/PNG aus dem Projekt), sofern
-nicht anders angegeben. Die folgenden Bestandteile gehören Dritten und stehen
-unter eigenen Lizenzen.
+Der **Quellcode, die eigene Pixelart und die Texte** stehen unter der
+**MIT-Lizenz** (siehe `LICENSE`). Die mit Recraft erstellten Kunst-Assets
+(Fill-Posen, Home-Bühnen, Führerschein- und Zertifikatsbilder,
+Welt-Requisiten) stehen unter der **Fill Art License 1.0**
+(`LICENSES/FILL-ART-LICENSE-1.0.txt`). Diese Lizenz erlaubt Nutzung,
+Bearbeitung, Weitergabe und kommerzielle Nutzung, untersagt aber das Training
+von KI-Modellen mit den Assets. Die vollständige Dateiliste, Modelle und
+Generierungsdaten stehen in `LICENSES/ART-ASSETS.md`; eine Kurzübersicht in
+`NOTICE`.
+
+Vom Projektauftraggeber gelieferte Aquarelle (`assets/ui/home/limonadenstand.png`
+und die Wasserfarben-Referenz der Fill-Posen) sind **nicht automatisch** Teil
+der FAL; dafür gilt die separate Freigabe in `ASSET_PROVENANCE.md`.
+
+Die folgenden Bestandteile gehören Dritten und stehen unter eigenen Lizenzen.
 
 ## Im Repository enthalten
 
@@ -13,6 +24,23 @@ unter eigenen Lizenzen.
 | Noto Sans, Noto Sans Math, Noto Sans Symbols 2 | `assets/fonts/` | SIL OFL 1.1 | Copyright The Noto Project Authors; Volltext: `LICENSES/OFL-1.1.txt` |
 | fill_tts.js (gebündelte Browser-Brücke) | `assets/tts/web/` | MIT | ONNX Runtime Web, piper-tts-web, piper-wasm, Piper; Hinweise am Datei-Ende, `LICENSES/MIT-WebTTS.txt` |
 | Tierstimmen | `assets/audio/animals/` | CC0 1.0, Public Domain, CC BY 3.0, CC BY 4.0 | Quellen, Urheber und Lizenzen: `LICENSES/ANIMAL-SOUNDS.md`, maschinenlesbar: `data/animal_sounds.json` |
+| Recraft-basierte Kunst-Assets | `assets/mascot/`, `assets/ui/home/`, `assets/ui/fuehrerschein/`, `assets/ui/minigames/` | Fill Art License 1.0 | Dateiliste: `LICENSES/ART-ASSETS.md`; Nutzung/Weitergabe erlaubt, kein KI-Training |
+
+## Recraft-basierte Kunst-Assets
+
+Die Fill-Posen, Home-Bühnen, Führerschein- und Zertifikatsbilder sowie die
+Welt-Requisiten wurden im Dezember 2026 mit **Recraft** auf einem
+**Basic-/Paid-Plan** erstellt. Nach den Recraft-Bedingungen besitzt das
+Projekt die damit erzeugten Assets und darf sie kommerziell nutzen; die
+Assets dürfen aber **nicht zum Training von KI-Modellen** verwendet werden.
+Diese Bedingung wird mit der Fill Art License 1.0 weitergegeben.
+
+- Vollständiger Lizenztext: `LICENSES/FILL-ART-LICENSE-1.0.txt`
+- Dateiliste, Modelle, Generierungsdaten und KI-Transparenz:
+  `LICENSES/ART-ASSETS.md`
+- Herkunft und Credit-Nachweis: `ASSET_PROVENANCE.md`
+- Recraft ist eine Marke von Recraft, Inc.; die Nennung dient nur der
+  Attribution und impliziert keine Partnerschaft.
 
 ## Tierstimmen
 
@@ -20,8 +48,8 @@ unter eigenen Lizenzen.
 unter **Public Domain**, eine unter **CC BY 3.0** (Schwein, Urheber „erdie“)
 und eine unter **CC BY 4.0** (Affe, British Library). Die CC-BY-Aufnahmen
 werden mit Urheber und Lizenz-URL genannt; die Bearbeitung (Ausschnitt, mono,
-normiert, OGG Vorbis) ist dokumentiert. Die MIT-Lizenz des Projekts bleibt
-unberührt. Vollständige Tabelle: `LICENSES/ANIMAL-SOUNDS.md`; maschinenlesbar:
+normiert, OGG Vorbis) ist dokumentiert. Die MIT-Lizenz des Quellcodes bleibt
+unberührt; die Kunst-Assets stehen unter der Fill Art License 1.0. Vollständige Tabelle: `LICENSES/ANIMAL-SOUNDS.md`; maschinenlesbar:
 `data/animal_sounds.json`.
 
 ## Piper-Paket (Web-Release: enthalten; Android: nicht; Linux: optional)
@@ -77,9 +105,14 @@ durchgeführt und wird vor einer kommerziellen Veröffentlichung empfohlen.
 
 ## Herkunft der Medien
 
-- `assets/ui/`, `assets/mascot/`, `assets/ui/animals/`: Pixelart, im Projekt mit
-  Aseprite erstellt; die `.aseprite`-Quelldateien liegen jeweils daneben.
-  `assets/ui/icon_app_192.png` ist die 192-px-Exportversion von
+- `assets/ui/animals/`, `assets/ui/pictures/`, `assets/ui/place/`,
+  `assets/ui/subjects/`, `assets/ui/profile/`: eigene Pixelart, mit Aseprite
+  bzw. deterministischen Pillow-Skripten erstellt; die `.aseprite`-Quellen
+  liegen, soweit vorhanden, daneben.
+- `assets/mascot/**` (Wasserfarben-Serie inkl. `.aseprite`-Arbeitsquellen) und
+  die Recraft-basierten Home-/Führerschein-Assets: **Fill Art License 1.0**;
+  Dateiliste und Herkunft in `LICENSES/ART-ASSETS.md`.
+- `assets/ui/icon_app_192.png` ist die 192-px-Exportversion von
   `icon_app.aseprite` (Launcher-Icon).
 - `assets/ui/animals/pinguin.png`: in Aseprite neu gezeichnet (10-Farben-
   Palette, `.aseprite`-Quelle daneben). Ein PixelLab-Entwurf diente nur als

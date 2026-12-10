@@ -1,17 +1,21 @@
-# Lizenz-, Marken- und TTS-Audit (Stand 18.11.2026)
+# Lizenz-, Marken- und TTS-Audit (Stand 10.12.2026)
 
-Ziel: FOSS-Veröffentlichung (F-Droid, itch.io, Play Store) ohne GPL-Infektion,
-mit sauberen Medienlizenzen und einer hochwertigen, frei verwendbaren
-Sprachausgabe. Dies ist eine technische Prüfung, keine Rechtsberatung.
+Ziel: FOSS-Veröffentlichung des Codes (F-Droid, itch.io, Play Store) ohne
+GPL-Infektion, mit transparenten Medienlizenzen und einer hochwertigen, frei
+verwendbaren Sprachausgabe. Der Quellcode bleibt MIT; die mit Recraft
+erstellten Kunst-Assets stehen unter der separaten Fill Art License 1.0.
+Dies ist eine technische Prüfung, keine Rechtsberatung.
 
 ## 1. Ergebnis in Kurzform
 
 | Bereich | Status |
 |---|---|
-| Quellcode + eigene Grafiken | MIT (`LICENSE`) |
-| Standard-Builds (Web/Android) | keine GPL-Binaries, keine Fremdbilder |
+| Quellcode + eigene Pixelart | MIT (`LICENSE`) |
+| Recraft-Kunst-Assets | Fill Art License 1.0 (`LICENSES/FILL-ART-LICENSE-1.0.txt`); Dateiliste `LICENSES/ART-ASSETS.md` |
+| Gelieferte Aquarelle | separate Freigabe des Projektauftraggebers erforderlich (`ASSET_PROVENANCE.md`) |
+| Standard-Builds (Web/Android) | keine GPL-Binaries; dokumentierte Recraft-/Client-Assets (keine undokumentierten Fremdbilder) |
 | Schriften | Noto, SIL OFL 1.1, Lizenz + Copyright in `LICENSES/` und APK/Web |
-| Bilder | eigene Pixelart, `.aseprite`-Quellen vorhanden |
+| Bilder | eigene Pixelart (MIT), Recraft-Assets (FAL 1.0), gelieferte Aquarelle (Client-Freigabe erforderlich); Quellen in `ASSET_PROVENANCE.md` und `LICENSES/ART-ASSETS.md` |
 | Audio | Tierstimmen: 17 freie Aufnahmen (14× CC0, 1× PD, 2× CC BY); übrige SFX prozedural (`SFXManager.gd`) |
 | Mini-Game-Name | „Flappy Fill“ → **„Fill Flight“** (Code, UI, Pfade, Save-Key) |
 | Marken-Check | `tools/check_brands.py`: 0 Treffer |
@@ -27,7 +31,9 @@ Der Web-Release erfüllt die GPLv3-Pflichten mit `LICENSES/GPL-3.0.txt` und
 
 | Komponente | Lizenz | Im Repo? | Web-Build | Android-Build |
 |---|---|---|---|---|
-| Fill-Code, eigene Grafiken | MIT | ja | ja | ja |
+| Fill-Code, eigene Pixelart | MIT | ja | ja | ja |
+| Recraft-Kunst-Assets | Fill Art License 1.0 (kein KI-Training) | ja | ja | ja |
+| Gelieferte Aquarelle | separate Client-Freigabe erforderlich | ja | ja | ja |
 | Godot Engine | MIT | Build-Tool | ja (Lizenz) | ja (Lizenz) |
 | Noto-Schriften | OFL 1.1 | ja | ja (Lizenz) | ja (Lizenz) |
 | `fill_tts.js` (ONNX Web, piper-wasm, piper-tts-web) | MIT | ja | ja (MIT) | nein |
@@ -52,19 +58,41 @@ Prüfungen an den Artefakten:
 - `assets/fonts/`: Noto Sans, Noto Sans Math, Noto Sans Symbols 2 – OFL 1.1.
   Volltext `LICENSES/OFL-1.1.txt` (mit Noto-Copyright); zusätzlich
   `assets/fonts/LICENSE-NotoSans.txt`.
-- `assets/ui/`, `assets/mascot/`, `assets/ui/animals/`: 96/128/192/512-px-
-  Pixelart mit `.aseprite`-Quellen. Einzige Ausnahme: `icon_app_192.png` ist
-  die 192-px-Exportversion von `icon_app.aseprite`.
+- `assets/ui/`, `assets/ui/animals/`: 96/128/192/512-px-Pixelart mit
+  `.aseprite`-Quellen, soweit vorhanden (offene Quellen siehe Abschnitt 7),
+  MIT. `assets/mascot/` enthält die aktuelle
+  Wasserfarben-Fill-Serie (256/512 px) inklusive `.aseprite`-Arbeitsquellen;
+  diese sind aus den Recraft-Posen abgeleitet und stehen unter der Fill Art
+  License 1.0. Die früheren Pixelart-Posen sind nur noch in der Git-Historie.
+  `icon_app_192.png` ist die 192-px-Exportversion von `icon_app.aseprite`.
 - `assets/audio/`: Tierstimmen mit freien Lizenzen (`assets/audio/animals/`,
   17 Dateien; Quellen und Urheber in `LICENSES/ANIMAL-SOUNDS.md`). Alle
   übrigen Sounds werden prozedural erzeugt. Keine NC-/ND-/SA-Aufnahmen.
 - `beispiel bilder/` (Gemini-Mockups) und `bug screenshots/`: keine App-Assets;
   per `.gitignore` und Exportfilter ausgeschlossen.
+- **Aquarell- und Fill-Assets (10.12.2026):** Der Limonadenstand wurde vom
+  Projektauftraggeber geliefert; die sieben Fill-Posen wurden mit Recraft aus
+  der gelieferten Wasserfarben-Referenz erzeugt und per `remove_background`
+  freigestellt. Home-Bühne, Holzschild-Rahmen, Pflanzen-Bühnen der
+  Führerschein-Reise, Zertifikat-Embleme, Knotenbasen und Zertifikatspapiere
+  sind Recraft-Assets; der Reise-Weg wurde mit Recraft `image_edit` direkt in
+  die Bühnen gemalt. Die Knotenkurve wird mit Pillow aus den weißen Strichen
+  extrahiert.
+  Herkunft, Modelle und Credits stehen in `ASSET_PROVENANCE.md`; die
+  Dateiliste und Lizenz in `LICENSES/ART-ASSETS.md`.
+  Die Recraft-Assets stehen unter der **Fill Art License 1.0** (Nutzung,
+  Bearbeitung, Weitergabe und kommerzielle Nutzung erlaubt; kein
+  KI-Training). Die vom Auftraggeber gelieferten Aquarelle (Limonadenstand,
+  Wasserfarben-Referenz) sind davon ausgenommen, bis die separate
+  schriftliche Freigabe vorliegt.
 - Lehrtexte/Aufgaben: eigene Formulierungen. Marken-Scan siehe unten.
 
-Die Bestätigung der Eigenproduktion durch die Autorin/den Autor bleibt
-erforderlich; die `.aseprite`-Quellen dienen als Nachweis. Die Vorlage dafür
-steht in `ASSET_PROVENANCE.md`.
+Die Bestätigung der Eigenproduktion für die als MIT gekennzeichneten Inhalte
+bleibt erforderlich; die `.aseprite`-Quellen der Pixelart, die
+Aquarell-Referenzen und die dokumentierte Recraft-Herkunft dienen als
+Nachweis. Für die FAL-Assets sind die Basic-Rechnung und die
+Generierungsdaten in `ASSET_PROVENANCE.md` der Nachweis. Die Vorlage für die
+Erklärung steht in `ASSET_PROVENANCE.md`.
 
 ## 4. Marken und Namen
 
@@ -109,7 +137,8 @@ FILL_NO_PIPER=1 tools/build_web.sh    # permissiver Web-Build
 
 Geprüft: Save-Migration (`flappy_fill` → `fill_flight`), TTS-Erststart,
 TTS-Fallback (Hinweis sichtbar), Web-Build mit Piper + Quellenangebot,
-Android-/F-Droid-APK ohne GPL und ohne Referenzbilder.
+Android-/F-Droid-APK ohne GPL und ohne Referenzbilder. Der Credits-Screen
+listet MIT, Fill Art License 1.0 und die Kunst-Asset-Herkunft.
 
 ## 7. Offene Punkte
 
@@ -120,4 +149,10 @@ Android-/F-Droid-APK ohne GPL und ohne Referenzbilder.
    Piper auf Android bräuchte sherpa-onnx (Apache-2.0) oder einen Port.
 3. ~~Lizenz-/Credits-Bildschirm in der App~~ – umgesetzt: Elternbereich →
    „Über Fill & Lizenzen“, geprüft mit `tools/check_credits.gd`.
-4. `ASSET_PROVENANCE.md` ausfüllen und unterschreiben.
+4. `ASSET_PROVENANCE.md` ausfüllen und unterschreiben; die schriftliche
+   Freigabe des Auftraggebers für Limonadenstand und Wasserfarben-Referenz
+   einholen. Ohne Freigabe bleiben diese Assets von der FAL ausgenommen.
+5. F-Droid: Im RFP/MR die Trennung „Code MIT, Kunst-Assets FAL 1.0“ nennen.
+   Die FAL ist keine OSI-Lizenz; F-Droid erlaubt für Artwork less restrictive
+   Lizenzen, solange die Weitergabe möglich ist. Bei Ablehnung bleibt nur
+   Ersetzen oder ein Build ohne die KI-Assets.

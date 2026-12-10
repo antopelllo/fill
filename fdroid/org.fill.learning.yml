@@ -4,9 +4,13 @@
 # Platzhalter vor der Einreichung ersetzen:
 #   tools/set_repo_url.sh https://github.com/antopelllo/fill
 #
-# F-Droid baut aus dem in "Builds" genannten Tag (aktuell v1.1.0). Die
+# F-Droid baut aus dem in "Builds" genannten Tag (aktuell v1.2.0). Die
 # Android-APK enthält kein Piper/espeak-ng
 # (System-TTS); der Web-Build mit Piper ist nicht Teil der APK.
+#
+# Lizenz: Quellcode MIT. Die mit Recraft erstellten Kunst-Assets stehen unter
+# der Fill Art License 1.0 (Nutzung/Weitergabe erlaubt, kein KI-Training);
+# Dateiliste: LICENSES/ART-ASSETS.md. Die FAL ist keine OSI-Lizenz.
 
 Categories:
   - Education
@@ -32,14 +36,19 @@ Description: |
 
   Dazu kommen echte Tierstimmen (Hund, Katze, Kuh, Löwe und mehr), drei
   Minigames sowie ein PIN-geschützter Elternbereich mit Fortschritt und
-  Bildschirmzeit-Erinnerung.
+  Bildschirmzeit-Erinnerung. Der Limonaden-Garten ist der Startbildschirm;
+  im Medien- und Code-Führerschein sammeln Kinder Stufen, Prüfungsstempel
+  und ein Zertifikat.
 
   Die App ist vollständig offline nutzbar, zeigt keine Werbung, sammelt keine
   Daten und hat keine Internet-Berechtigung. Auf Android wird die
   System-Sprachausgabe verwendet; das optionale Piper-Stimmenpaket ist nicht
   Teil der APK.
 
-  Fill ist freie Software unter der MIT-Lizenz. Quellcode:
+  Der Quellcode ist freie Software unter der MIT-Lizenz. Ein Teil der
+  Illustrationen wurde mit KI-Unterstützung (Recraft) erstellt und steht
+  unter der Fill Art License 1.0 (Weitergabe und kommerzielle Nutzung
+  erlaubt, kein KI-Training); Details in LICENSES/ART-ASSETS.md. Quellcode:
   https://github.com/antopelllo/fill
 
 RepoType: git
@@ -47,6 +56,13 @@ RepoType: git
 Repo: https://github.com/antopelllo/fill.git
 
 Builds:
+  - versionName: "1.2.0"
+    versionCode: 9
+    commit: v1.2.0
+    subdir: .
+    prebuild: ./fdroid/prebuild.sh
+    build: ./fdroid/build.sh
+    output: build/android/fill-unsigned.apk
   - versionName: "1.1.0"
     versionCode: 8
     commit: v1.1.0
@@ -57,8 +73,8 @@ Builds:
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
-CurrentVersion: "1.1.0"
-CurrentVersionCode: 8
+CurrentVersion: "1.2.0"
+CurrentVersionCode: 9
 
 AntiFeatures: []
 

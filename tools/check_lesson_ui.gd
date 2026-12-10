@@ -152,6 +152,52 @@ func _run() -> void:
 				errors.append("Order-Kacheln liegen untereinander statt nebeneinander.")
 				break
 
+	shell.set("_subject", {"id": "fill_math"})
+	var count_task := {
+		"type": "visual_numpad",
+		"prompt": "Wie viele Zitronen sind es?",
+		"spoken": "Wie viele Zitronen sind es?",
+		"answer": "3",
+		"icon": "res://assets/ui/icon_lemon.png",
+		"left": 3,
+		"right": 0,
+		"operator": "",
+		"unit_singular": "Zitrone",
+		"unit_plural": "Zitronen"
+	}
+	shell.call("set_task", count_task, 0, 10)
+	await process_frame
+	var count_marks: Array = []
+	for action in shell.get("_action_buttons"):
+		if action is Button and (action as Button).toggle_mode:
+			count_marks.append(action)
+	if count_marks.size() != 3:
+		errors.append("Zählaufgabe baut %d statt 3 Abstreich-Marken auf." % count_marks.size())
+	else:
+		var first_mark := count_marks[0] as Button
+		if first_mark == null or not first_mark.toggle_mode:
+			errors.append("Abstreich-Marke ist kein umschaltbarer Button.")
+		elif first_mark.get_child_count() < 2 or not (first_mark.get_child(1) is Line2D):
+			errors.append("Abstreich-Marke hat keinen Streich-Strich.")
+		else:
+			first_mark.button_pressed = true
+			await process_frame
+			if not (first_mark.get_child(1) as Line2D).visible:
+				errors.append("Abstreich-Strich wird beim Antippen nicht sichtbar.")
+	var count_hint := str(shell.call("_hint_text"))
+	if not count_hint.contains("streiche sie ab"):
+		errors.append("Zählaufgabe nennt das Abstreichen nicht im Tipp.")
+	var word_task := {
+		"type": "numpad",
+		"prompt": "Mia hat 3 Äpfel. Wie viele Äpfel hat sie?",
+		"answer": "3"
+	}
+	shell.call("set_task", word_task, 0, 10)
+	await process_frame
+	var word_hint := str(shell.call("_hint_text"))
+	if word_hint.contains("abstreichen"):
+		errors.append("Textaufgabe ohne Bilder verweist aufs Abstreichen.")
+
 	shell.queue_free()
 	if errors.is_empty():
 		print("check_lesson_ui: OK")

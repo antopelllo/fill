@@ -30,10 +30,11 @@ res://
 ├── HANDOFF.md                          ✅ kompakte Übergabe für neue Sitzungen
 ├── CONTENT_PLAN.md / CONTENT_TASKS.txt  ✅ Inhaltsplan + Arbeitspakete
 ├── THIRD-PARTY-NOTICES.md              ✅ Fremdlizenzen (OFL, MIT, GPLv3 optional)
+├── NOTICE                              ✅ Lizenzübersicht: Code MIT, Kunst-Assets FAL 1.0
 ├── LICENSE_AUDIT.md                    ✅ Lizenz-, Marken- und TTS-Audit
-├── LICENSES/                           ✅ Volltexte (OFL, MIT, GPL-3.0) + SOURCE-OFFER.md
+├── LICENSES/                           ✅ Volltexte (OFL, MIT, GPL-3.0, Fill Art License), ART-ASSETS.md + SOURCE-OFFER.md
 ├── fdroid/                             ✅ F-Droid-Metadaten + Build-Skripte
-├── LICENSE                             ✅ MIT-Lizenz (Code + eigene Grafiken)
+├── LICENSE                             ✅ MIT-Lizenz (Code + eigene Pixelart)
 ├── export_presets.cfg                  ✅ Web, Android APK, Android AAB, Android F-Droid (unsigniert)
 ├── project.godot                       ✅ Autoloads, Landscape, Renderer, Icon
 ├── main.tscn                           ✅ Einstieg (MainMenu-Instanz)
@@ -41,16 +42,29 @@ res://
 ├── assets/
 │   ├── audio/                          ✅ Ordner (Custom-Sounds: <name>.ogg/.wav)
 │   ├── fonts/                          ✅ NotoSans + Symbol-/Mathe-Fallbacks (OFL)
-│   ├── mascot/                         ✅ fill_wave, fill_thinking, fill_cheer, fill_sad, fill_sign
+│   ├── mascot/                         ✅ Wasserfarben-Fill: idle, wave, cheer, thinking, sad, sign, point (256/512 px)
 │   ├── tts/piper/                      ◐ Linux: Piper + Stimmen (GPLv3/Modelle)
 │   ├── tts/web/                        ✅ Web-Build: Piper-WASM/Stimmen + fill_tts.js
 │   └── ui/                             ✅ Logo, App-Icon, Fächer-Icons, Check/Cross,
 │                                          Lemon, Speaker, 21 Tierbilder (animals/),
 │                                          Bildbibliothek Stufe A+B (pictures/<kategorie>/),
-│                                          place/<thema>/ (Boards + Puzzle-Teile)
+│                                          place/<thema>/ (Boards + Puzzle-Teile),
+│                                          home/ (ausgewähltes Hauptmenü-
+│                                          Bild + aktive Baked Stage mit
+│                                          Stand/Fill/Weiter-Schild,
+│                                          Fill-Posen, Limonadenstand,
+│                                          world/ + icons/ als Quellen,
+│                                          Blattornament; alter Schildrahmen),
+│                                          fuehrerschein/ (Pflanzen-Bühnen
+│                                          mit gemaltem Weg, source/,
+│                                          Embleme, Knoten, Icons, Deko,
+│                                          Zertifikatspapier)
 │
 ├── data/
 │   ├── picture_index.json              ✅ 143 Bild-Metadaten (Autor/Validator)
+│   ├── fuehrerscheine/
+│   │   ├── medien.json                 ✅ Medien-Führerschein: 5 Stufen, Module = bestehende Section-IDs
+│   │   └── code.json                   ✅ Code-Führerschein: 5 Stufen, Module = bestehende Section-IDs
 │   └── lessons/
 │       ├── deutsch_k0.json             ✅ 10 Abschnitte: Bild-Choice/-Drag, Anlaute, Silben, Reime, Farben, Buchstaben
 │       ├── deutsch_k1.json             ✅ 11 Abschnitte: A/M/E/O/I/U, Bild & Wort, Silben-Order, Nomen, Sätze, Bild-Diktat
@@ -77,6 +91,13 @@ res://
 │   ├── create_release_keystore.sh      ✅ Release-Keystore anlegen (PKCS12, 100 Jahre)
 │   ├── install_android_template.sh     ✅ Gradle-Buildvorlage aus den Export-Templates
 │   ├── generate_place_assets.py        ✅ Boards/Teile für place_parts zeichnen (Pillow)
+│   ├── generate_home_assets.py         ✅ Garten-/Führerschein-Platzhalter und alternative Welt-Platten zeichnen
+│   ├── generate_home_icons.py          ✅ sechs separate 512×512-Fächer-Icons zeichnen
+│   ├── generate_fuehrerschein_icons.py ✅ Modul-Icons, Badges, Blattwerk und Flagge zeichnen
+│   ├── extract_fuehrerschein_paths.py ✅ Wegmitte aus den fertigen Bühnen lesen (paths.json)
+│   ├── generate_home_world_layers.py   ✅ Mathe-Pfosten, Schatten, Nagel und Vordergrund-Layer aus Assets ableiten
+│   ├── generate_home_mainmenu_stage.py ✅ aktive Hauptmenü-Bühne aus ausgewähltem Bild, Stand, Fill und CTA komponieren
+│   ├── generate_home_baked_stage.py    ◐ vorherige Baked Stage, Altbestand
 │   ├── author_place_sections.py        ✅ place_parts-Abschnitte der Sach-JSONs pflegen
 │   ├── check_placement.gd              ✅ place_parts-Board, Drag-Nutzlast, Antworten, UI
 │   ├── check_puzzle.gd                 ✅ Puzzle-Arten, Numpad/Uhr/Trace/Drag, Generator
@@ -87,7 +108,8 @@ res://
 │   ├── build_content_pack.py           ✅ Content-Paket bauen/prüfen
 │   ├── release_content_pack.sh          ✅ Content-Release bauen/taggen
 │   ├── bump_app_version.sh              ✅ App-Version + Android-versionCode
-│   ├── check_scenes.gd                 ✅ 25 Szenen instanziieren
+│   ├── check_fuehrerschein.gd          ✅ Metadaten, Fortschritt, Prüfung, Zertifikat, Pfad-UI
+│   ├── check_scenes.gd                 ✅ 28 Szenen instanziieren
 │   ├── run_checks.sh                   ✅ alle Prüfungen in einem Lauf
 │   └── validate_lessons.py             ✅ Lesson-/Code-Inhaltsprüfung (JSON, IDs, Pfade, BFS)
 │
@@ -103,11 +125,20 @@ res://
     │   ├── AnimalSounds.gd             ✅ Tierstimmen-Liste, Labels, Wiedergabe
     │   ├── TTSManager.gd               ✅ Piper (Linux) / Piper-WASM (Web) / System-TTS
     │   ├── LayoutManager.gd            ✅ Fenster-Fit, adaptive Ränder, Safe Area
+    │   ├── FuehrerscheinManager.gd     ✅ lädt Stufen, Fortschritt, Prüfungen, Zertifikate
     │   └── BreakReminder.gd            ✅ Pausen-Erinnerung (Banner, Fokuszeit)
     │
     ├── core_ui/
     │   ├── FillTheme.gd                 ✅ Theme, Palette, Fonts, Button-Skins, Tabs
-    │   ├── MainMenu.tscn / .gd          ✅ 2x2-Fächer-Grid, Fill, Münzen, Eltern/Spiel
+    │   ├── HomeView.tscn / .gd          ✅ Hauptmenü-Bühne, sieben Sign-Overlays, HUD-Leiste, „Weiter“
+    │   ├── HomeSignOverlay.gd           ✅ Text/Icon/Fortschritt/Klickfläche über gebackenen Schildern
+    │   ├── HomeWorldButton.gd           ◐ älterer Weltbutton mit eigener Requisite; für andere Screens
+    │   ├── HomeSignButton.gd            ◐ älterer Holzschild-Button; für andere Screens weiter nutzbar
+    │   ├── GardenPaths.gd               ◐ optional: gepunktete Wege für eine spätere Vordergrund-Ebene
+    │   ├── GardenGrowth.gd              ◐ optional: sichtbares Wachstum für eine spätere Deko-Ebene
+    │   ├── FuehrerscheinView.tscn / .gd ✅ Wasserfarben-Reise: Modul-Knoten, Prüfungs-Flagge, Zertifikat-Emblem
+    │   ├── CertificateView.tscn / .gd   ✅ Papier-Zertifikat, Druck-/Bildansicht
+    │   ├── MainMenu.tscn / .gd          ✅ klassisches Fächer-Grid (weiterhin testbar, nicht mehr Einstieg)
     │   ├── MinigameHub.tscn / .gd       ✅ Auswahl der 3 Mini-Games, Highscores, Münz-Gate
     │   ├── SubjectTile.tscn / .gd       ✅ farbige Fächer-Kachel (dynamisch aus Registry)
     │   ├── ComingSoonView.tscn / .gd    ✅ Fill mit Holzschild, Zurück-Button
@@ -191,8 +222,40 @@ res://
     (`review_queue`), Intervall 1/3/7/14/30 Tage, tägliche Wiederholungsrunde.
 12. `RewardManager` – Sticker pro geschafftem Abschnitt, Wochenauftrag
     (3 Abschnitte → Bonus-Sticker + Münze), Wochenstatistik; `StickerAlbum`.
-13. `BreakReminder` – zählt fokussierte Nutzungszeit und zeigt nach der
+13. `FuehrerscheinManager` – lädt `data/fuehrerscheine/*.json`, berechnet den
+    Modulfortschritt aus `section_progress`/Stickern, startet Module oder
+    Prüfungen über einen einmaligen Launch und stellt Zertifikate lokal aus.
+14. `BreakReminder` – zählt fokussierte Nutzungszeit und zeigt nach der
     Elterneinstellung ein nicht-blockierendes Pausen-Banner; `reset_timer()`.
+
+### Führerschein-Schicht
+
+- Die JSONs referenzieren **nur bestehende Section-IDs** aus
+  `data/lessons/medien_k*.json` und `code_k*.json`; es gibt keine doppelten
+  Aufgaben und keine neue Engine.
+- Ein Modul gilt als geschafft, wenn sein Abschnitt einen Sticker besitzt oder
+  der lineare Abschnittsfortschritt ihn überschritten hat. Dadurch funktionieren
+  alte Spielstände weiter.
+- Eine Prüfung zieht 10 gemischte Aufgaben aus allen Modulen der Stufe; die
+  Bestehensgrenze steht in der JSON (`pass_ratio`, Standard 0,6).
+- Die Oberfläche ist eine ruhige Wasserfarben-Reise: Der breite, warm gelbe
+  Weg mit weißen Strichen und Papier-Schatten ist von Recraft direkt in die
+  Bühne gemalt; `tools/extract_fuehrerschein_paths.py` liest die Wegmitte aus
+  den weißen Strichen in `data/fuehrerschein_paths.json`, damit die Knoten
+  exakt darauf sitzen. Gelbe erledigte Module mit Haken, violette aktuelle
+  Module mit Nummer,
+  gesperrte Papierknoten mit Schloss und eine Prüfungs-Flagge. Die Bühnen
+  zeigen nur Pflanzen in den Ecken. Kein Zahnrad, keine Titelzeile, kein
+  Scheme-Tab und kein Modul-starten-Button; das aktuelle Modul startet direkt
+  über den Kreis. Erledigte und aktuelles Modul sind klickbar, zukünftige
+  gesperrt. Oben sitzt das Zertifikat-Emblem: grau mit Schloss, bis das
+  Zertifikat ausgestellt ist; danach bunt und klickbar.
+- Zertifikate liegen lokal unter `certificates`, Prüfungsergebnisse unter
+  `fuehrerscheine` im Save. Es gibt keine Cloud, keine Konten und keine
+  personenbezogenen Daten außer dem Profilnamen.
+- `LessonControllerBase` und `CodeRunner` konsumieren den Launch einmalig und
+  behalten ihn für „Nochmal“. Ein später gestartetes Modul überspringt den
+  linearen Pfad nicht; nur das tatsächlich nächste Modul zählt weiter.
 
 ### Skalierung / Auflösung
 
@@ -384,7 +447,8 @@ Automatisches Vorlesen ist optional über `settings.tts_autoplay` (Standard
 aus). Ist keine Stimme verfügbar (`speak_unavailable`), zeigen LessonShell
 und CodeRunner einen Hinweis („Vorlesen nicht verfügbar – lies den Text“), heben
 den Aufgabentext kurz hervor und spielen einen SFX; nichts stürzt ab.
-Lizenzübersicht: `THIRD-PARTY-NOTICES.md`, `LICENSES/`.
+Lizenzübersicht: `NOTICE`, `THIRD-PARTY-NOTICES.md`, `LICENSES/`
+(inkl. `ART-ASSETS.md` und Fill Art License 1.0).
 
 ### SFXManager
 
@@ -479,8 +543,11 @@ Hinweise:
 - Jede UI-Szene setzt in `_ready()` `theme = FillTheme.get_theme()`.
 - Schriften: `assets/fonts/NotoSans-Regular.ttf` (Standard) und
   `NotoSans-Bold.ttf` (Titel/Buttons).
-- Mascot & Icons sind PNGs aus den `.aseprite`-Quelldateien daneben; Nearest-Filter
-  ist global gesetzt. FillWave wird 3×, das Holzschild 3× dargestellt.
+- Die Fill-Posen sind eine Wasserfarben-Serie (256/512 px, Mipmaps). Ihre
+  Nodes nutzen `TEXTURE_FILTER_LINEAR_WITH_MIPMAPS`; der globale
+  Nearest-Filter bleibt für Pixelart-Icons erhalten. Die früheren
+  `.aseprite`-Posen sind Altbestand, die aktuellen PNGs werden mit Recraft
+  erzeugt (siehe `assets/mascot/README.md`).
 - `MainMenu._open_overlay(scene)` legt Vollbild-Overlays als letztes Kind mit
   `z_index = 100` ab. Overlays melden `back_requested`/`cancelled` und werden über
   `MainMenu._close_overlay()` per `queue_free()` entfernt.
@@ -811,6 +878,8 @@ Regular/Bold. Touch-Ziele mindestens 56×56 px; Hauptaktionen (Weiter/Prüfen)
   Backup-Fallback; `tools/check_content_packs.gd` validiert, installiert,
   ersetzt und entfernt Content-Pakete inkl. Loader-Einbindung;
   `tools/check_scenes.gd` instanziiert alle Hauptszenen;
+  `tools/check_fuehrerschein.gd` prüft Metadaten gegen die Lesson-JSONs,
+  Fortschritt, Prüfung, Zertifikat, Modul-/Prüfungs-Launches und die Pfad-UI;
   `tools/check_lesson_ui.gd` prüft die ausblendbare Kopfzeile und
   `accessibility_name` von Memory-Bildkarten; `tools/check_placement.gd`
   prüft alle 20 `place_parts`-Aufgaben (Felder, Vorbelegung, Drag-Nutzlast,

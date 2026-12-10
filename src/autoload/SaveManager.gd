@@ -8,7 +8,7 @@ const SAVE_PATH := "user://save_data.json"
 const TMP_PATH := "user://save_data.json.tmp"
 const BAK_PATH := "user://save_data.bak"
 const SAVE_VERSION := 1
-const DAILY_GOAL_TASKS := 3
+const DAILY_GOAL_TASKS := 10
 const PROFILE_AVATARS := ["girl", "boy", "neutral"]
 const PIN_HASH_VERSION := 2
 const PIN_ITERATIONS := 50000
@@ -176,6 +176,8 @@ func reset_progress() -> void:
 	_data["review_queue"] = {}
 	_data["review_history"] = {}
 	_data["stickers"] = {}
+	_data["certificates"] = {}
+	_data["fuehrerscheine"] = {}
 	_data["weekly_quest"] = {"week": 0, "sections": 0, "rewarded": false}
 	_data["weekly_stats"] = {"week": 0, "questions": 0, "correct": 0, "sections": 0, "time_seconds": 0}
 	_data["daily_stats"] = {"date": "", "questions": 0, "correct": 0, "sections": 0}
@@ -667,6 +669,8 @@ func _build_defaults() -> Dictionary:
 		"review_queue": {},
 		"review_history": {},
 		"stickers": {},
+		"certificates": {},
+		"fuehrerscheine": {},
 		"weekly_quest": {"week": 0, "sections": 0, "rewarded": false},
 		"weekly_stats": {"week": 0, "questions": 0, "correct": 0, "sections": 0, "time_seconds": 0},
 		"settings": {

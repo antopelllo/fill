@@ -60,6 +60,8 @@ Kindern erhoben oder weitergegeben.
 Es findet keine Weitergabe statt. Die App enthält keine Analyse-, Werbe- oder
 Crash-Reporting-SDKs. Eingebundene freie Komponenten (Godot, Noto-Schriften,
 Tierstimmen) sind in `THIRD-PARTY-NOTICES.md` und `LICENSES/` dokumentiert.
+Ein Teil der Illustrationen wurde mit KI-Unterstützung (Recraft) erstellt und
+steht unter der Fill Art License 1.0; Details in `LICENSES/ART-ASSETS.md`.
 
 ## 6. Änderungen
 

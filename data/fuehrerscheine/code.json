@@ -1,0 +1,261 @@
+{
+  "id": "code",
+  "title": "Code-Führerschein",
+  "short_title": "Code",
+  "subject_id": "fill_code",
+  "color": "#5B5BD6",
+  "icon": "res://assets/ui/subjects/subject_code.png",
+  "claim": "Schritt für Schritt programmieren, Fehler finden und Muster bauen.",
+  "certificate_note": "Fill-Spaß-Zertifikat – kein offizieller Abschluss.",
+  "levels": [
+    {
+      "grade": 0,
+      "title": "Code-Entdecker",
+      "subtitle": "Den ersten Weg tippen",
+      "modules": [
+        {
+          "section_id": "code_k0_s01",
+          "title": "Tippe den Weg",
+          "description": "Felder antippen und Fill zum Ziel führen.",
+          "icon": "path"
+        },
+        {
+          "section_id": "code_k0_s02",
+          "title": "Der Fluss",
+          "description": "Über den Fluss hüpfen und das Ziel erreichen.",
+          "icon": "river"
+        },
+        {
+          "section_id": "code_k0_s03",
+          "title": "Der breite Fluss",
+          "description": "Mehrere Sprünge zu einem sicheren Weg verbinden.",
+          "icon": "river"
+        },
+        {
+          "section_id": "code_k0_s04",
+          "title": "Sprung über den Fluss",
+          "description": "Den weitesten Sprung planen und ausführen.",
+          "icon": "spring"
+        }
+      ],
+      "exam": {
+        "title": "Prüfung: Code-Entdecker",
+        "description": "10 gemischte Wege aus allen vier Modulen.",
+        "question_count": 10,
+        "pass_ratio": 0.6
+      }
+    },
+    {
+      "grade": 1,
+      "title": "Code-Kenner",
+      "subtitle": "Schritte, Drehungen und Schleifen",
+      "modules": [
+        {
+          "section_id": "code_k1_s01",
+          "title": "Schritt für Schritt",
+          "description": "Ein Programm aus Vorwärts-Befehlen bauen.",
+          "icon": "path"
+        },
+        {
+          "section_id": "code_k1_s02",
+          "title": "Dreh dich",
+          "description": "Links und rechts drehen und die Richtung ändern.",
+          "icon": "loop"
+        },
+        {
+          "section_id": "code_k1_s03",
+          "title": "Um die Ecke",
+          "description": "Wege mit Ecken planen.",
+          "icon": "path"
+        },
+        {
+          "section_id": "code_k1_s04",
+          "title": "Wiederholen",
+          "description": "Mehrere gleiche Schritte mit einer Schleife sparen.",
+          "icon": "loop"
+        },
+        {
+          "section_id": "code_k1_s05",
+          "title": "Erster Fehler",
+          "description": "Ein falsches Programm Schritt für Schritt reparieren.",
+          "icon": "bug"
+        },
+        {
+          "section_id": "code_k1_s06",
+          "title": "Programm-Puzzle",
+          "description": "Befehle in die richtige Reihenfolge bringen.",
+          "icon": "puzzle"
+        },
+        {
+          "section_id": "code_k1_s07",
+          "title": "Der Fluss",
+          "description": "Spezialfelder in einen sicheren Weg einbauen.",
+          "icon": "river"
+        }
+      ],
+      "exam": {
+        "title": "Prüfung: Code-Kenner",
+        "description": "10 gemischte Aufgaben aus allen sieben Modulen.",
+        "question_count": 10,
+        "pass_ratio": 0.6
+      }
+    },
+    {
+      "grade": 2,
+      "title": "Code-Forscher",
+      "subtitle": "Sammeln, Schleifen und Fehlersuche",
+      "modules": [
+        {
+          "section_id": "code_k2_s01",
+          "title": "Wege mit Hindernissen",
+          "description": "Um Mauern herum planen.",
+          "icon": "wall"
+        },
+        {
+          "section_id": "code_k2_s02",
+          "title": "Sterne sammeln",
+          "description": "Alle Sterne einsammeln und zum Ziel laufen.",
+          "icon": "star"
+        },
+        {
+          "section_id": "code_k2_s03",
+          "title": "Schleifen",
+          "description": "Wiederholungen geschickt einsetzen.",
+          "icon": "loop"
+        },
+        {
+          "section_id": "code_k2_s04",
+          "title": "Fehlersuche",
+          "description": "Fehler im Programm finden und beheben.",
+          "icon": "bug"
+        },
+        {
+          "section_id": "code_k2_s05",
+          "title": "Sparprogramm",
+          "description": "Mit wenigen Befehlen ans Ziel kommen.",
+          "icon": "gear"
+        },
+        {
+          "section_id": "code_k2_s06",
+          "title": "Programm-Puzzle",
+          "description": "Ein Programm aus Bausteinen zusammensetzen.",
+          "icon": "puzzle"
+        }
+      ],
+      "exam": {
+        "title": "Prüfung: Code-Forscher",
+        "description": "10 gemischte Aufgaben aus allen sechs Modulen.",
+        "question_count": 10,
+        "pass_ratio": 0.6
+      }
+    },
+    {
+      "grade": 3,
+      "title": "Code-Profi",
+      "subtitle": "Längere Wege und zwei Fehler",
+      "modules": [
+        {
+          "section_id": "code_k3_s01",
+          "title": "Längere Wege",
+          "description": "Mehrere Ecken und Schleifen verbinden.",
+          "icon": "path"
+        },
+        {
+          "section_id": "code_k3_s02",
+          "title": "Sammeln & Drehen",
+          "description": "Sterne sammeln und dabei die Richtung wechseln.",
+          "icon": "star"
+        },
+        {
+          "section_id": "code_k3_s03",
+          "title": "Schleifen & Sammeln",
+          "description": "Wiederholungen und Sammeln kombinieren.",
+          "icon": "loop"
+        },
+        {
+          "section_id": "code_k3_s04",
+          "title": "Zwei Fehler",
+          "description": "Zwei Fehler in einem Programm finden.",
+          "icon": "bug"
+        },
+        {
+          "section_id": "code_k3_s05",
+          "title": "Muster",
+          "description": "Wiederkehrende Muster im Weg erkennen.",
+          "icon": "puzzle"
+        },
+        {
+          "section_id": "code_k3_s06",
+          "title": "Vorhersagen & Wege",
+          "description": "Vorhersagen, wohin ein Programm läuft.",
+          "icon": "target"
+        }
+      ],
+      "exam": {
+        "title": "Prüfung: Code-Profi",
+        "description": "10 gemischte Aufgaben aus allen sechs Modulen.",
+        "question_count": 10,
+        "pass_ratio": 0.6
+      }
+    },
+    {
+      "grade": 4,
+      "title": "Code-Meister",
+      "subtitle": "Labyrinth, Debugging und Meisterpfad",
+      "modules": [
+        {
+          "section_id": "code_k4_s01",
+          "title": "Labyrinth",
+          "description": "Den Weg durch ein Labyrinth planen.",
+          "icon": "path"
+        },
+        {
+          "section_id": "code_k4_s02",
+          "title": "Sammelpfad",
+          "description": "Alle Sammelobjekte auf einer langen Route einsammeln.",
+          "icon": "star"
+        },
+        {
+          "section_id": "code_k4_s03",
+          "title": "Debug-Profi",
+          "description": "Komplexe Programme sicher reparieren.",
+          "icon": "bug"
+        },
+        {
+          "section_id": "code_k4_s04",
+          "title": "Kurz und knapp",
+          "description": "Mit möglichst wenigen Befehlen ans Ziel kommen.",
+          "icon": "gear"
+        },
+        {
+          "section_id": "code_k4_s05",
+          "title": "Meisterpfad",
+          "description": "Alles kombinieren: Weg, Schleife und Spezialfeld.",
+          "icon": "flag"
+        },
+        {
+          "section_id": "code_k4_s06",
+          "title": "Meister-Puzzle",
+          "description": "Ein großes Programm-Puzzle lösen.",
+          "icon": "puzzle"
+        }
+      ],
+      "exam": {
+        "title": "Prüfung: Code-Meister",
+        "description": "10 gemischte Aufgaben aus allen sechs Modulen.",
+        "question_count": 10,
+        "pass_ratio": 0.6
+      }
+    }
+  ],
+  "theme": {
+    "background": "res://assets/ui/fuehrerschein/bg_journey_code.webp",
+    "emblem": "res://assets/ui/fuehrerschein/emblem_code.png",
+    "emblem_gray": "res://assets/ui/fuehrerschein/emblem_code_gray.png",
+    "fill": "res://assets/mascot/fill_point.png",
+    "accent_soft": "#E3E7FF",
+    "path_color": "#F2C94C",
+    "certificate_bg": "res://assets/ui/fuehrerschein/certificate_bg_code.webp",
+    "cta": "res://assets/ui/fuehrerschein/cta_button.png"
+  }
+}

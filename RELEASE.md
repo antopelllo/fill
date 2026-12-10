@@ -1,29 +1,29 @@
 # Release-Vorbereitung (P0)
 
-Diese Datei ist die Abhakliste für die Veröffentlichung. Stand: 03.12.2026.
+Diese Datei ist die Abhakliste für die Veröffentlichung. Stand: 10.12.2026.
 
 ## Status
 
 | Punkt | Status | Nachweis / nächster Schritt |
 |---|---|---|
-| Git-Repository | **erledigt** | `origin` = GitHub; 1.1.0 veröffentlicht (Tag `v1.1.0`) |
+| Git-Repository | **erledigt** | `origin` = GitHub; 1.2.0 veröffentlicht (Tag `v1.2.0`) |
 | Web-Export-Hänger | **erledigt** | Export nach `/tmp` und `build/web/` je 2–3 s, Exit 0; Bauskript prüft jetzt zusätzlich die Artefakte |
 | Web-Build mit Piper | **im Browser geprüft** | Desktop-Chromium: DE 63.532 Bytes, EN 83.500 Bytes, keine Konsolenfehler |
 | Web-Build ohne Piper | **im Browser geprüft** | 43 MB, Profil-Dialog und Hauptmenü laden, keine Konsolenfehler |
 | Lizenz-/Credits-Bildschirm | **erledigt** | Elternbereich → „Über Fill & Lizenzen“, `tools/check_credits.gd` grün |
-| Versionsnummer | **erledigt** | `application/config/version="1.1.0"`, im Credits-Screen sichtbar |
-| Eigenproduktions-Nachweis | **Vorlage fertig** | `ASSET_PROVENANCE.md` ausfüllen und unterschreiben |
+| Versionsnummer | **erledigt** | `application/config/version="1.2.0"`, im Credits-Screen sichtbar |
+| Herkunfts-/Lizenznachweis | **Vorlage fertig** | `ASSET_PROVENANCE.md` ausfüllen, Client-Freigabe für die gelieferten Aquarelle einholen; `LICENSES/ART-ASSETS.md` prüfen |
 | Android-Gerätetest | **offen** | Checkliste unten, Gerät per `adb` anschließen |
 | Android-Gradle-Vorlage | **erledigt** | `tools/install_android_template.sh` (entpackt `android_source.zip`, setzt `android/.build_version`) |
 | Release-Keystore | **erledigt (lokal)** | `~/.config/fill/fill-release.keystore`, Alias `fill`, Passwort separat; **sichern** |
-| Release-APK | **erledigt** | `dist/fill-1.1.0/fill-1.1.0-release.apk` (29 MB), `apksigner` gültig |
-| Play-AAB | **gebaut, wartet auf Closed Test** | `dist/fill-1.1.0/fill-1.1.0-play.aab` (29 MB), `jarsigner` gültig; Upload/Update erst zum offiziellen Release |
-| F-Droid-APK | **erledigt** | `dist/fill-1.1.0/fill-1.1.0-fdroid-unsigned.apk` (29 MB) |
-| itch.io-Web-ZIP | **erledigt** | `dist/fill-1.1.0/fill-1.1.0-itch-web.zip` (13 MB, `index.html` im Root) |
+| Release-APK | **erledigt** | `dist/fill-1.2.0/fill-1.2.0-release.apk` (49 MB), `apksigner` gültig |
+| Play-AAB | **gebaut, wartet auf Closed Test** | `dist/fill-1.2.0/fill-1.2.0-play.aab` (49 MB), `jarsigner` gültig; Upload/Update erst zum offiziellen Release |
+| F-Droid-APK | **erledigt** | `dist/fill-1.2.0/fill-1.2.0-fdroid-unsigned.apk` (49 MB) |
+| itch.io-Web-ZIP | **erledigt** | `dist/fill-1.2.0/fill-1.2.0-itch-web.zip` (33 MB, `index.html` im Root) |
 | itch.io-Seite | **veröffentlicht** | https://fill-a-gab-games.itch.io/fill-lernabenteuer |
-| itch.io 1.1.0 | **offen** | butler vom Server: `api.itch.io` HTTP 403 („not available in your location“); lokal `tools/publish_itch.sh --with-apk` ausführen |
-| Store-Metadaten | **teilweise** | Texte in `docs/STORE_LISTING.md`, Icon/Feature-Grafik in `store/`; Datenschutz-URL gesetzt; Screenshots aus 1.0.4/1.0.5 in `store/screenshots/` für 1.1.0 weiterverwendbar |
-| F-Droid-Metadaten | **aktualisiert, Einreichung offen** | `fdroid/org.fill.learning.yml` auf 1.1.0/`v1.1.0`; RFP #4891 aktualisiert; Text in `docs/FDROID_SUBMISSION.md` |
+| itch.io 1.2.0 | **wird hochgeladen** | `tools/publish_itch.sh --with-apk`; bei HTTP 403 („not available in your location“) ZIP im Dashboard hochladen |
+| Store-Metadaten | **aktualisiert** | Texte in `docs/STORE_LISTING.md`, Icon/Feature-Grafik in `store/`; Datenschutz-URL gesetzt; sechs neue Screenshots (Garten, Führerschein, Zertifikat) in `store/screenshots/` für 1.2.0 |
+| F-Droid-Metadaten | **aktualisiert, Einreichung offen** | `fdroid/org.fill.learning.yml` auf 1.2.0/`v1.2.0`; RFP #4891 aktualisiert; Text in `docs/FDROID_SUBMISSION.md` |
 | Markenrecherche „Fill“ | **offen** | Recherche links unten, vor kommerzieller Veröffentlichung |
 | Content-Updates | **erledigt** | Offline-Pakete, Import im Elternbereich; `CONTENT_UPDATES.md` |
 
@@ -66,7 +66,7 @@ tools/build_android_release.sh
 
 # Alle Upload-Dateien auf einmal:
 GODOT_BIN=/pfad/zu/godot tools/package_releases.sh
-# → dist/fill-1.1.0/ (APK, AAB, F-Droid-APK, itch-ZIP, SHA256)
+# → dist/fill-1.2.0/ (APK, AAB, F-Droid-APK, itch-ZIP, SHA256)
 ```
 
 Das Skript übergibt die Zugangsdaten nur über die von Godot unterstützten
@@ -95,13 +95,13 @@ keytool -printcert -jarfile build/android/fill-release.aab
 - Vorlage installiert, `android/.build_version` = `4.7.2.stable`.
 - Signiertes AAB mit Release-Keystore gebaut (`fill-release.aab`, 29 MB).
 - `jarsigner -verify`: gültig; `apksigner verify` für die Release-APK: gültig.
-- Package `org.fill.learning`, versionCode 8, versionName 1.1.0,
+- Package `org.fill.learning`, versionCode 9, versionName 1.2.0,
   minSdk 24, targetSdk 36.
 
 ## 3. Google-Play-Pflichten
 
 - [ ] `version/code` erhöht, `version/name` gesetzt
-      (`tools/bump_app_version.sh 1.1.0 2`).
+      (`tools/bump_app_version.sh 1.2.0 2`).
 - [ ] Content-Pakete für dieses Release geprüft (`CONTENT_UPDATES.md` §5).
 - [ ] Datenschutzerklärung: keine Datenerhebung, keine Netzwerkberechtigung,
       Daten bleiben lokal (`user://save_data.json`).
@@ -131,7 +131,7 @@ Auf dem Gerät prüfen:
 - [ ] Mini-Game startet, Münze wird abgezogen, Highscore bleibt nach Neustart.
 - [ ] Elternbereich: PIN setzen, Dashboard, „Über Fill & Lizenzen“, Lizenztexte lesbar.
 - [ ] Elternbereich → Zusatzinhalte: Paket aus „Downloads“ importieren, Liste und Entfernen prüfen.
-- [ ] Rotation/Split-Screen: App bleibt im Querformat, Layout bricht nicht.
+- [ ] Rotation/Split-Screen: App bleibt im Querformat, beide Landscape-Richtungen funktionieren, Layout bricht nicht.
 - [ ] App in den Hintergrund und zurück: Fortschritt und laufende Aufgabe bleiben erhalten.
 - [ ] Flugmodus: App startet und funktioniert vollständig offline.
 - [ ] Speicher voll / App beenden: Save wird wiederhergestellt (`save_data.bak`).

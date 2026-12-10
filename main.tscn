@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dmpghalboglv2"]
 
-[ext_resource type="PackedScene" path="res://src/core_ui/MainMenu.tscn" id="1_menu"]
+[ext_resource type="PackedScene" path="res://src/core_ui/HomeView.tscn" id="1_home"]
 
 [node name="Main" type="Control" unique_id=1531681758]
 layout_mode = 3
@@ -10,5 +10,5 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="MainMenu" parent="." unique_id=1709224753 instance=ExtResource("1_menu")]
+[node name="HomeView" parent="." unique_id=1709224753 instance=ExtResource("1_home")]
 layout_mode = 1

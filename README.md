@@ -28,15 +28,15 @@ Der aktuelle Arbeitsstand, Builds und nächste Schritte stehen in
 
 ## Screenshots
 
-Echte Aufnahmen aus Fill 1.1.0 (1280 × 720):
+Echte Aufnahmen aus Fill 1.2.0 (1280 × 720):
 
-<img src="store/screenshots/05-an-die-richtige-stelle.png" alt="Aufgabentyp „An die richtige Stelle“: Ein Schneemann wird aus Teilen zusammengesetzt." width="100%">
+<img src="store/screenshots/05-fuehrerschein.png" alt="Medien-Führerschein: Wasserfarben-Reise mit Modul-Knoten, Prüfungsflagge und Zertifikat-Emblem." width="100%">
 
-**Neu: „An die richtige Stelle“** – Bildpuzzle mit Drag-and-Drop oder Antippen, Schattenbildern und kindgerechten Erklärungen.
+**Neu: Medien- und Code-Führerschein** – fünf Stufen auf einer ruhigen Wasserfarben-Reise, Prüfungen mit Stempeln und ein Zertifikat zum Speichern.
 
 <table>
   <tr>
-    <td width="50%"><img src="store/screenshots/01-hauptmenue.png" alt="Hauptmenü mit sechs Fächerkacheln, Münzen und Stickern." width="100%"><br><sub>Hauptmenü mit sechs Fächern, Münzen und Stickern.</sub></td>
+    <td width="50%"><img src="store/screenshots/01-hauptmenue.png" alt="Fills Limonaden-Garten: Startbildschirm mit sechs Fächer-Schildern, Tagesziel und Elternbereich." width="100%"><br><sub>Fills Limonaden-Garten: der neue Startbildschirm mit sechs Fächer-Schildern.</sub></td>
     <td width="50%"><img src="store/screenshots/02-mathe.png" alt="Mathe-Aufgabe: Wie viel ist 7 plus 5?" width="100%"><br><sub>FillMath: Plus und Minus mit Übergang, Klasse 2.</sub></td>
   </tr>
   <tr>
@@ -44,6 +44,10 @@ Echte Aufnahmen aus Fill 1.1.0 (1280 × 720):
     <td width="50%"><img src="store/screenshots/04-minigames.png" alt="Minigames Fill Flight, Lemon Jump und Fill Catcher." width="100%"><br><sub>Fill Flight, Lemon Jump und Fill Catcher mit Medaillen und Combos.</sub></td>
   </tr>
 </table>
+
+<img src="store/screenshots/06-zertifikat.png" alt="Ausgestelltes Medien-Führerschein-Zertifikat mit Modulen und Stempel." width="100%">
+
+**Geschafft!** Das Zertifikat lässt sich direkt als Bild speichern – ohne Konto, ohne Cloud.
 
 Im Browser spielen: [fill-a-gab-games.itch.io/fill-lernabenteuer](https://fill-a-gab-games.itch.io/fill-lernabenteuer)
 
@@ -87,8 +91,9 @@ godot --path .
 res://
 ├── ARCHITECTURE.md        Datei-Map, APIs, Save-Schema, Fahrplan
 ├── README.md              diese Anleitung
-├── LICENSE                MIT-Lizenz (Code + eigene Grafiken)
-├── LICENSES/              Volltexte (OFL, MIT, GPL-3.0)
+├── LICENSE                MIT-Lizenz (Code + eigene Pixelart)
+├── NOTICE                 Lizenzübersicht: Code MIT, Kunst-Assets FAL
+├── LICENSES/              Volltexte (MIT, OFL, GPL-3.0, Fill Art License) + ART-ASSETS.md
 ├── THIRD-PARTY-NOTICES.md Fremdlizenzen und optionale Pakete
 ├── LICENSE_AUDIT.md       Lizenz-, Marken- und TTS-Audit
 ├── ASSET_PROVENANCE.md    Herkunftsnachweis für Grafiken, Texte und Töne
@@ -97,7 +102,8 @@ res://
 ├── CHANGELOG.md           Versionshistorie
 ├── PRIVACY.md             Datenschutzerklärung (Play/F-Droid/Web)
 ├── SECURITY.md            Keystore-/Secret-Regeln und Meldeweg
-├── docs/                  Release-Guide, Store-Texte, F-Droid/Play/itch-Anleitung
+├── docs/                  Release-Guide, Store-Texte, F-Droid/Play/itch-Anleitung,
+│                          Asset-Produktionsplan (Wasserfarben-Storybook)
 ├── store/                 Icon 512×512 und Feature-Grafik 1024×500
 ├── dist/                  lokale Release-Artefakte (nicht im Git)
 ├── CONTENT_UPDATES.md     Content-Pakete: Format, Workflow, Verteilung, Rollback
@@ -118,7 +124,7 @@ res://
 ├── tools/check_docs_sync.py Version, Zähler und Screenshot-Kopien abgleichen
 ├── tools/check_credits.gd Rauchtest für den Lizenz-/Credits-Bildschirm
 ├── tools/check_save.gd    PIN/Save-Tests (isoliertes Test-Verzeichnis)
-├── tools/check_scenes.gd  Szenen-Rauchtest (25 Szenen)
+├── tools/check_scenes.gd  Szenen-Rauchtest (28 Szenen)
 ├── tools/check_lesson_ui.gd Kopfzeile + Memory-Barrierefreiheit
 ├── tools/check_content_packs.gd Paket-Import/-Override/-Loader-Test
 ├── tools/build_content_pack.py  Content-Paket bauen und prüfen
@@ -279,7 +285,7 @@ GODOT_BIN=/pfad/zu/godot tools/run_checks.sh
 
 Das umfasst Lehrplan-Validator, Marken-Check, Import/Parse, SaveManager-Tests
 (PIN-Hash, Migration, Sperre, Backup-Fallback), Content-Paket-Tests,
-Szenen-Rauchtest (25 Szenen), Credits-Screen und 35.500 Mathe-Aufgaben. Die CI
+Szenen-Rauchtest (28 Szenen), Credits-Screen, Führerschein-Pfad und 35.500 Mathe-Aufgaben. Die CI
 führt dieselben Schritte aus (`.github/workflows/ci.yml`).
 
 Checkliste:
@@ -324,7 +330,7 @@ Checkliste:
 > FILL_KEYSTORE="$HOME/.config/fill/fill-release.keystore" \
 > FILL_KEYSTORE_PASSWORD="$(cat "$HOME/.config/fill/keystore-password.txt")" \
 > GODOT_BIN=/pfad/zu/godot tools/package_releases.sh
-> # → dist/fill-1.1.0/ (GitHub-APK, Play-AAB, F-Droid-APK, itch-ZIP, SHA256)
+> # → dist/fill-1.2.0/ (GitHub-APK, Play-AAB, F-Droid-APK, itch-ZIP, SHA256)
 > ```
 >
 > Der Web-Build enthält das Piper-Paket **standardmäßig**: Piper-WASM, ONNX
@@ -430,7 +436,7 @@ In den Presets für Release zusätzlich setzen:
 
 - **Package Name:** z. B. `org.fill.learning` (dauerhaft, nicht mehr ändern)
 - **Version Code / Version Name:** bei jedem Store-Update erhöhen
-- **Screen Orientation:** Landscape
+- **Screen Orientation:** Landscape (Sensor Landscape – beide Querformat-Richtungen)
 - **Minimum SDK:** 24+ (je nach Godot-Vorgabe)
 - **Target SDK:** 36 (bzw. die aktuell von Google Play geforderte Version)
 - **Permissions:** keine unnötigen Berechtigungen; Internet nur, falls später
@@ -447,7 +453,7 @@ In den Presets für Release zusätzlich setzen:
 1. Kostenlosen itch.io-Account erstellen → **Dashboard → Create new project**.
 2. Titel, Beschreibung, Screenshots und Cover hochladen.
 3. **Kind of project:** HTML (für den Web-Build) oder Download (APK).
-4. Web-Build: `fill-1.1.0-itch-web.zip` aus `dist/` im Dashboard hochladen
+4. Web-Build: `fill-1.2.0-itch-web.zip` aus `dist/` im Dashboard hochladen
    („This file will be played in the browser“, Viewport 1280×720) – oder direkt
    per butler: `tools/install_butler.sh`, einmalig `butler login`, dann
    `tools/publish_itch.sh --build --with-apk`. Beim ersten Push die Channels
@@ -458,9 +464,16 @@ In den Presets für Release zusätzlich setzen:
 
 ### 7.2 F-Droid
 
-F-Droid nimmt nur vollständig freie Software auf. Voraussetzungen:
+F-Droid verlangt freie Software; für Artwork sind „less restrictive“ Lizenzen
+möglich, solange die Weitergabe erlaubt ist. Voraussetzungen:
 
-1. **Freie Lizenz:** Das Projekt steht unter der MIT-Lizenz (`LICENSE`).
+1. **Lizenz:** Der Quellcode und die eigene Pixelart stehen unter der
+   MIT-Lizenz (`LICENSE`). Die mit Recraft erstellten Kunst-Assets stehen
+   unter der Fill Art License 1.0 (`LICENSES/FILL-ART-LICENSE-1.0.txt`):
+   Nutzung, Bearbeitung, Weitergabe und kommerzielle Nutzung sind erlaubt;
+   das Training von KI-Modellen mit den Assets ist untersagt. Dateiliste:
+   `LICENSES/ART-ASSETS.md`. Die FAL ist keine OSI-Lizenz; der Code bleibt
+   MIT. Die F-Droid-Einreichung muss diese Trennung nennen.
 2. Öffentliches Git-Repository mit Quellcode und reproduzierbarem Build.
 3. Keine proprietären Abhängigkeiten, keine Google Play Services, keine Werbe-SDKs.
 4. Build-Anleitung muss ohne proprietäre Tools funktionieren; Godot ist FOSS.
@@ -498,7 +511,7 @@ abhängige Binärblobs (z. B. Audio) nur mit freier Lizenz aufnehmen.
    - Keine Werbung, keine In-App-Käufe
    - Datensicherheit: „Es werden keine Daten erhoben/übertragen“
    - Inhaltsbewertung: Fragebogen ausfüllen
-5. **Signierung:** AAB aus `dist/fill-1.1.0/fill-1.1.0-play.aab` (oder
+5. **Signierung:** AAB aus `dist/fill-1.2.0/fill-1.2.0-play.aab` (oder
    `tools/package_releases.sh`) in der Play Console unter **App-Bundle**
    hochladen. Der Keystore liegt außerhalb des Repos; Backup nicht vergessen.
 6. **Test:** Interner Testtrack → Tester einladen → Feedback abwarten.
@@ -539,14 +552,33 @@ synthetisiert vollständig lokal. Ein Fortschritts-Reset ist im Elternbereich m�
 
 ## 9. Lizenz & Credits
 
-Der Quellcode und die mit Aseprite erstellten Grafiken stehen unter der
-**MIT-Lizenz** (siehe `LICENSE`), sofern nicht anders angegeben. Fremdteile
-sind vollständig gelistet in **`THIRD-PARTY-NOTICES.md`**; die Lizenztexte
-liegen unter `LICENSES/` und werden in die Builds kopiert. In der App sind sie
-unter **Elternbereich → Über Fill & Lizenzen** einsehbar; der Herkunftsnachweis
-für eigene Medien steht in `ASSET_PROVENANCE.md`.
+Der **Quellcode und die eigene Pixelart** stehen unter der **MIT-Lizenz**
+(siehe `LICENSE`), soweit in `LICENSES/ART-ASSETS.md` nicht anders angegeben.
+Die mit **Recraft** erstellten Kunst-Assets (Fill-Posen,
+Home-Bühnen, Führerschein- und Zertifikatsbilder, Welt-Requisiten) stehen
+unter der **Fill Art License 1.0** (`LICENSES/FILL-ART-LICENSE-1.0.txt`):
+Nutzung, Bearbeitung, Weitergabe und kommerzielle Nutzung sind erlaubt; das
+Training von KI-Modellen mit den Assets ist untersagt. Die vollständige
+Dateiliste steht in `LICENSES/ART-ASSETS.md`, eine Kurzübersicht in `NOTICE`.
+
+Vom Projektauftraggeber gelieferte Aquarelle (`assets/ui/home/limonadenstand.png`
+und die Wasserfarben-Referenz der Fill-Posen) sind nicht automatisch Teil der
+FAL; dafür ist die separate schriftliche Freigabe in `ASSET_PROVENANCE.md`
+erforderlich.
+
+Fremdteile sind vollständig gelistet in **`THIRD-PARTY-NOTICES.md`**; die
+Lizenztexte liegen unter `LICENSES/` und werden in die Builds kopiert. In der
+App sind sie unter **Elternbereich → Über Fill & Lizenzen** einsehbar; der
+Herkunftsnachweis für die Medien steht in `ASSET_PROVENANCE.md`.
+
+**Die App ist damit „MIT-Code + Fill Art License 1.0 für die KI-gestützten
+Illustrationen“ – nicht mehr komplett MIT.** Die FAL ist keine OSI-Lizenz;
+der Code bleibt OSI-konform MIT.
 
 **Enthalten:**
+- Fill Art License 1.0 für die Recraft-Kunst-Assets
+  (`LICENSES/FILL-ART-LICENSE-1.0.txt`) und die Dateiliste
+  `LICENSES/ART-ASSETS.md`.
 - Noto Sans / Noto Sans Math / Noto Sans Symbols 2 – **SIL OFL 1.1**
   (`LICENSES/OFL-1.1.txt`).
 - Godot Engine – **MIT** (`LICENSES/MIT-Godot.txt`).

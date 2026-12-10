@@ -1,0 +1,243 @@
+{
+  "id": "medien",
+  "title": "Medien-Führerschein",
+  "short_title": "Medien",
+  "subject_id": "fill_medienkompetenz",
+  "color": "#6C5CE7",
+  "icon": "res://assets/ui/subjects/subject_medien.png",
+  "claim": "Werbung erkennen, Quellen prüfen und sicher online sein.",
+  "certificate_note": "Fill-Spaß-Zertifikat – kein offizieller Abschluss.",
+  "levels": [
+    {
+      "grade": 0,
+      "title": "Medien-Entdecker",
+      "subtitle": "Was Medien sind und wie sie wirken",
+      "modules": [
+        {
+          "section_id": "me_k0_s01",
+          "title": "Medien erkennen",
+          "description": "Bild, Buch, Radio und Tablet als Medien entdecken.",
+          "icon": "media"
+        },
+        {
+          "section_id": "me_k0_s02",
+          "title": "Echt oder gezeichnet?",
+          "description": "Fotos, Zeichnungen und Trickbilder unterscheiden.",
+          "icon": "photo"
+        },
+        {
+          "section_id": "me_k0_s03",
+          "title": "Gefühle & Medien",
+          "description": "Merken, wie Bilder und Töne Gefühle auslösen.",
+          "icon": "heart"
+        },
+        {
+          "section_id": "me_k0_s04",
+          "title": "Gemeinsame Regeln",
+          "description": "Absprachen für Bildschirmzeit und Teilen finden.",
+          "icon": "shield"
+        }
+      ],
+      "exam": {
+        "title": "Prüfung: Medien-Entdecker",
+        "description": "10 gemischte Aufgaben aus allen vier Modulen.",
+        "question_count": 10,
+        "pass_ratio": 0.6
+      }
+    },
+    {
+      "grade": 1,
+      "title": "Medien-Kenner",
+      "subtitle": "Medienarten, Werbung und erste Regeln",
+      "modules": [
+        {
+          "section_id": "me_k1_s01",
+          "title": "Medienarten",
+          "description": "Fernsehen, Radio, Buch und Internet unterscheiden.",
+          "icon": "media"
+        },
+        {
+          "section_id": "me_k1_s02",
+          "title": "Werbung erkennen",
+          "description": "Wer will mir etwas verkaufen?",
+          "icon": "megaphone"
+        },
+        {
+          "section_id": "me_k1_s03",
+          "title": "Bildschirmzeit & Regeln",
+          "description": "Gute Regeln für Tablet, Fernsehen und Pausen.",
+          "icon": "clock"
+        },
+        {
+          "section_id": "me_k1_s04",
+          "title": "Private Informationen",
+          "description": "Was gehört mir und bleibt lieber geheim?",
+          "icon": "key"
+        },
+        {
+          "section_id": "me_k1_s05",
+          "title": "Höflich online",
+          "description": "Freundlich schreiben und andere respektieren.",
+          "icon": "chat"
+        }
+      ],
+      "exam": {
+        "title": "Prüfung: Medien-Kenner",
+        "description": "10 gemischte Aufgaben aus allen fünf Modulen.",
+        "question_count": 10,
+        "pass_ratio": 0.6
+      }
+    },
+    {
+      "grade": 2,
+      "title": "Medien-Sicher",
+      "subtitle": "Werbung, Passwörter und persönliche Daten",
+      "modules": [
+        {
+          "section_id": "me_k2_s01",
+          "title": "Werbung & In-App-Käufe",
+          "description": "Kaufanreize erkennen und Nein sagen.",
+          "icon": "megaphone"
+        },
+        {
+          "section_id": "me_k2_s02",
+          "title": "Passwörter & Geheimnisse",
+          "description": "Starke Passwörter und private Geheimnisse schützen.",
+          "icon": "key"
+        },
+        {
+          "section_id": "me_k2_s03",
+          "title": "Persönliche Daten",
+          "description": "Welche Angaben über mich dürfen ins Netz?",
+          "icon": "shield"
+        },
+        {
+          "section_id": "me_k2_s04",
+          "title": "Fotos & Einverständnis",
+          "description": "Fotos nur mit Erlaubnis teilen.",
+          "icon": "photo"
+        },
+        {
+          "section_id": "me_k2_s05",
+          "title": "Wahr oder erfunden?",
+          "description": "Erfundene Nachrichten und Werbetricks durchschauen.",
+          "icon": "magnifier"
+        }
+      ],
+      "exam": {
+        "title": "Prüfung: Medien-Sicher",
+        "description": "10 gemischte Aufgaben aus allen fünf Modulen.",
+        "question_count": 10,
+        "pass_ratio": 0.6
+      }
+    },
+    {
+      "grade": 3,
+      "title": "Medien-Forscher",
+      "subtitle": "Quellen, Netiquette und Urheberrecht",
+      "modules": [
+        {
+          "section_id": "me_k3_s01",
+          "title": "Quellen prüfen",
+          "description": "Woher kommt eine Information und ist sie glaubwürdig?",
+          "icon": "magnifier"
+        },
+        {
+          "section_id": "me_k3_s02",
+          "title": "Fake News erkennen",
+          "description": "Falsche Nachrichten an typischen Merkmalen erkennen.",
+          "icon": "magnifier"
+        },
+        {
+          "section_id": "me_k3_s03",
+          "title": "Netiquette & Cybermobbing",
+          "description": "Respektvoll schreiben und Hilfe holen.",
+          "icon": "chat"
+        },
+        {
+          "section_id": "me_k3_s04",
+          "title": "Urheberrecht & Bilder",
+          "description": "Bilder und Texte anderer achten und richtig nutzen.",
+          "icon": "copyright"
+        },
+        {
+          "section_id": "me_k3_s05",
+          "title": "Algorithmen & Empfehlungen",
+          "description": "Warum bekomme ich immer ähnliche Videos?",
+          "icon": "robot"
+        },
+        {
+          "section_id": "me_k3_s06",
+          "title": "Sicherheit & Hilfe",
+          "description": "Unangenehme Situationen erkennen und Erwachsene holen.",
+          "icon": "shield"
+        }
+      ],
+      "exam": {
+        "title": "Prüfung: Medien-Forscher",
+        "description": "10 gemischte Aufgaben aus allen sechs Modulen.",
+        "question_count": 10,
+        "pass_ratio": 0.6
+      }
+    },
+    {
+      "grade": 4,
+      "title": "Medien-Profi",
+      "subtitle": "Datenschutz, KI und Medienzeit",
+      "modules": [
+        {
+          "section_id": "me_k4_s01",
+          "title": "Datenschutz & Spuren",
+          "description": "Welche Spuren hinterlasse ich im Netz?",
+          "icon": "magnifier"
+        },
+        {
+          "section_id": "me_k4_s02",
+          "title": "Starke Passwörter & 2FA",
+          "description": "Konten mit starken Passwörtern und 2FA schützen.",
+          "icon": "key"
+        },
+        {
+          "section_id": "me_k4_s03",
+          "title": "KI & Deepfakes",
+          "description": "KI-Bilder und Deepfakes erkennen.",
+          "icon": "robot"
+        },
+        {
+          "section_id": "me_k4_s04",
+          "title": "Werbung & Manipulation",
+          "description": "Werbetricks und Beeinflussung durchschauen.",
+          "icon": "megaphone"
+        },
+        {
+          "section_id": "me_k4_s05",
+          "title": "Urheberrecht & Kreativität",
+          "description": "Eigene Werke schützen und faire Quellen nutzen.",
+          "icon": "copyright"
+        },
+        {
+          "section_id": "me_k4_s06",
+          "title": "Medienzeit & Wohlbefinden",
+          "description": "Ein gesundes Maß für Bildschirmzeit finden.",
+          "icon": "clock"
+        }
+      ],
+      "exam": {
+        "title": "Prüfung: Medien-Profi",
+        "description": "10 gemischte Aufgaben aus allen sechs Modulen.",
+        "question_count": 10,
+        "pass_ratio": 0.6
+      }
+    }
+  ],
+  "theme": {
+    "background": "res://assets/ui/fuehrerschein/bg_journey_medien.webp",
+    "emblem": "res://assets/ui/fuehrerschein/emblem_medien.png",
+    "emblem_gray": "res://assets/ui/fuehrerschein/emblem_medien_gray.png",
+    "fill": "res://assets/mascot/fill_point.png",
+    "accent_soft": "#EDE7FF",
+    "path_color": "#F2C94C",
+    "certificate_bg": "res://assets/ui/fuehrerschein/certificate_bg_medien.webp",
+    "cta": "res://assets/ui/fuehrerschein/cta_button.png"
+  }
+}

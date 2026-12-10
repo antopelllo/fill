@@ -9,7 +9,10 @@ extends SceneTree
 
 const SCENES := [
 	"res://main.tscn",
+	"res://src/core_ui/HomeView.tscn",
 	"res://src/core_ui/MainMenu.tscn",
+	"res://src/core_ui/FuehrerscheinView.tscn",
+	"res://src/core_ui/CertificateView.tscn",
 	"res://src/core_ui/GradeSelector.tscn",
 	"res://src/core_ui/ProfileSetup.tscn",
 	"res://src/core_ui/CreditsView.tscn",

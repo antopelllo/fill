@@ -28,6 +28,7 @@ var _mistakes := 0
 var _session_active := false
 var _input_locked := false
 var _running := false
+var _launch: Dictionary = {}
 var _start_cell := Vector2i.ZERO
 var _goal := Vector2i.ZERO
 var _player_cell := Vector2i.ZERO
@@ -474,11 +475,22 @@ func _start_section() -> void:
 	_grade = SaveManager.get_selected_grade()
 	if not SubjectRegistry.is_grade_supported(SUBJECT_ID, _grade):
 		_grade = SubjectRegistry.nearest_supported_grade(SUBJECT_ID, _grade)
-	var section_count := CodeLessonLoader.get_section_count(_grade)
-	var preferred_section := SaveManager.get_section_index(SUBJECT_ID, _grade)
-	if section_count > 0:
-		preferred_section = posmod(preferred_section, section_count)
-	_tasks = CodeLessonLoader.load_tasks(_grade, preferred_section)
+	if _launch.is_empty():
+		_launch = FuehrerscheinManager.consume_launch(SUBJECT_ID, _grade)
+	var launch_mode := str(_launch.get("mode", ""))
+	if launch_mode == "module":
+		_tasks = CodeLessonLoader.load_tasks_by_id(_grade, str(_launch.get("section_id", "")))
+	elif launch_mode == "exam":
+		var scheme_id := str(_launch.get("scheme_id", ""))
+		var section_ids := FuehrerscheinManager.get_level_module_ids(scheme_id, _grade)
+		var target := FuehrerscheinManager.get_exam_question_count(scheme_id, _grade)
+		_tasks = CodeLessonLoader.load_exam_tasks(_grade, section_ids, target)
+	else:
+		var section_count := CodeLessonLoader.get_section_count(_grade)
+		var preferred_section := SaveManager.get_section_index(SUBJECT_ID, _grade)
+		if section_count > 0:
+			preferred_section = posmod(preferred_section, section_count)
+		_tasks = CodeLessonLoader.load_tasks(_grade, preferred_section)
 	_index = 0
 	_correct = 0
 	_mistakes = 0
@@ -1334,19 +1346,47 @@ func _finish_section() -> void:
 	_set_commands_enabled(false)
 	back_button.disabled = false
 	AnalyticsManager.end_session(SUBJECT_ID)
-	var threshold := mini(SUCCESS_THRESHOLD, int(ceil(float(_tasks.size()) * SUCCESS_RATIO)))
+	var is_exam := FuehrerscheinManager.is_exam_launch(_launch)
+	var is_module := FuehrerscheinManager.is_module_launch(_launch)
+	var threshold_ratio := SUCCESS_RATIO
+	if is_exam:
+		threshold_ratio = _exam_pass_ratio()
+	var threshold := mini(SUCCESS_THRESHOLD, int(ceil(float(_tasks.size()) * threshold_ratio)))
+	if is_exam:
+		threshold = int(ceil(float(_tasks.size()) * threshold_ratio))
 	var success := _correct >= threshold
 	if success:
-		AnalyticsManager.record_section_completed(SUBJECT_ID)
-		RewardManager.record_section_completed(SUBJECT_ID, str(_task.get("section_id", "")), str(_task.get("section_title", "")))
-		SaveManager.advance_section(SUBJECT_ID, _grade)
-		CoinManager.add_coins(1)
+		if is_exam:
+			if FuehrerscheinManager.finish_launch(_launch, _correct, _tasks.size()):
+				CoinManager.add_coins(1)
+		else:
+			AnalyticsManager.record_section_completed(SUBJECT_ID)
+			RewardManager.record_section_completed(SUBJECT_ID, str(_task.get("section_id", "")), str(_task.get("section_title", "")))
+			var should_advance := true
+			if is_module:
+				var launch_index := int(_launch.get("section_index", -1))
+				should_advance = launch_index < 0 or launch_index == SaveManager.get_section_index(SUBJECT_ID, _grade)
+			if should_advance:
+				SaveManager.advance_section(SUBJECT_ID, _grade)
+			CoinManager.add_coins(1)
 	result_fill.texture = FILL_CHEER if success else FILL_SAD
 	result_title.text = "Super gemacht!" if success else "Das war knapp!"
 	result_stats.text = "%d von %d richtig" % [_correct, _tasks.size()]
-	result_message.text = "Du hast eine Münze verdient!" if success else "Nicht aufgeben – beim nächsten Mal klappt es!"
+	if is_exam:
+		var scheme_id := str(_launch.get("scheme_id", ""))
+		if success:
+			result_title.text = "Prüfung bestanden!"
+			result_message.text = "Dein Stempel ist verdient." if not FuehrerscheinManager.has_certificate(scheme_id, _grade) else "Dein Zertifikat ist bereit!"
+		else:
+			result_title.text = "Fast geschafft!"
+			result_message.text = "Schau dir die Module noch einmal an und probier es erneut."
+		menu_button.text = "Zum Pfad"
+	else:
+		result_message.text = "Du hast eine Münze verdient!" if success else "Nicht aufgeben – beim nächsten Mal klappt es!"
+		if is_module:
+			menu_button.text = "Zum Pfad"
 	restart_button.visible = true
-	restart_button.text = "Neue Aufgaben" if success else "Nochmal versuchen"
+	restart_button.text = "Neue Aufgaben" if success and not is_exam else ("Prüfung wiederholen" if success else ("Nochmal prüfen" if is_exam else "Nochmal versuchen"))
 	var accent := FillTheme.SUCCESS if success else FillTheme.YELLOW
 	var text_color := FillTheme.WHITE if success else FillTheme.TEAL_DEEP
 	FillTheme.apply_button_skin(restart_button, accent, text_color, 22)
@@ -1705,7 +1745,20 @@ func _leave_lesson() -> void:
 		AnalyticsManager.end_session(SUBJECT_ID)
 		_session_active = false
 	TTSManager.stop()
+	if not _launch.is_empty():
+		FuehrerscheinManager.active_scheme_id = str(_launch.get("scheme_id", "code"))
+		get_tree().change_scene_to_file(FuehrerscheinManager.get_view_scene_path())
+		return
 	get_tree().change_scene_to_file(MAIN_SCENE)
+
+
+func _exam_pass_ratio() -> float:
+	var scheme_id := str(_launch.get("scheme_id", ""))
+	var level := FuehrerscheinManager.get_level(scheme_id, int(_launch.get("grade", _grade)))
+	var exam_value: Variant = level.get("exam", {})
+	if exam_value is Dictionary:
+		return clampf(float((exam_value as Dictionary).get("pass_ratio", SUCCESS_RATIO)), 0.1, 1.0)
+	return SUCCESS_RATIO
 
 
 func _on_coins_changed(coins: int) -> void:

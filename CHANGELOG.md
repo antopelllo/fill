@@ -4,6 +4,105 @@ Alle wichtigen Änderungen an Fill. Das Format orientiert sich an
 [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), die Versionen an
 [Semantic Versioning](https://semver.org/lang/de/).
 
+## [1.2.0] – 2026-12-10
+
+### Lizenztransparenz
+
+- Quellcode und eigene Pixelart bleiben **MIT**. Die mit Recraft erstellten
+  Kunst-Assets (Fill-Posen, Home-Bühnen, Führerschein- und Zertifikatsbilder,
+  Welt-Requisiten) stehen unter der neuen **Fill Art License 1.0**
+  (`LICENSES/FILL-ART-LICENSE-1.0.txt`): Nutzung, Bearbeitung, Weitergabe und
+  kommerzielle Nutzung erlaubt; kein Training von KI-Modellen mit den Assets.
+- Dateiliste, Herkunft, Modelle und KI-Transparenz in `LICENSES/ART-ASSETS.md`;
+  Kurzübersicht in `NOTICE`. Die App ist damit „MIT-Code + separate
+  Kunst-Lizenz“. Vom Auftraggeber gelieferte Aquarelle bleiben von der FAL
+  ausgenommen, bis die separate Freigabe vorliegt.
+- In-App-Credits nennen die KI-Unterstützung und die neue Lizenz; der
+  Exportfilter schließt `candidates/` und `source/` aus und nimmt `NOTICE` mit.
+- `README`, `THIRD-PARTY-NOTICES`, `LICENSE_AUDIT`, `ASSET_PROVENANCE`,
+  F-Droid- und Store-Texte auf die Lizenzteilung umgestellt.
+
+### Mathe-Zählhilfe
+
+- In Bild-Zählaufgaben lassen sich die abgebildeten Dinge antippen und mit
+  einem Strich abstreichen. Der Mathe-Tipp „Zähle langsam und in kleinen
+  Gruppen“ verweist nur dann aufs Abstreichen, wenn diese Bilder tatsächlich
+  sichtbar sind.
+
+### Limonaden-Garten & Führerschein-MVP
+
+- Neuer Startbildschirm `HomeView`: Die aktive Hauptmenü-Bühne ist jetzt
+  **ein einziges gebackenes Bild**
+  (`assets/ui/home/home_bg_garden_mainmenu_baked.webp`, 2752×1536) auf Basis
+  des vom Nutzer ausgewählten Gartenbilds
+  (`home_bg_garden_mainmenu.webp`). Darauf sind Limonadenstand, Fill und das
+  leere Weiter-Schild unten mittig komponiert. Die sechs leeren Fächer-Schilder
+  aus dem ausgewählten Bild sind: Mathe am runden Kranz, Deutsch hängend über
+  der Baumtür, Sachunterricht am Stumpf-Schild, Code am kleineren oberen
+  Wandbrett, Englisch am größeren unteren Wandbrett und Medien am Blumenschild.
+  Text, Icons, Fortschritt, Fokus-Glow und Klickflächen werden von
+  `HomeSignOverlay` in Godot über die leeren Flächen gelegt; die dunkle Tinte
+  sitzt mittig im jeweiligen Schriftfeld. Die Fortschrittsbalken unter den
+  Schildern sind vorerst visuell deaktiviert; die Werte bleiben in Tooltip
+  und Accessibility erhalten. Die Bühne ist über
+  `tools/generate_home_mainmenu_stage.py` reproduzierbar; es wurde keine neue
+  KI-Generierung verwendet. Sechs separate 512×512-Fächer-Icons
+  (`assets/ui/home/icons/`) bleiben wiederverwendbar. Eine
+  Aufmerksamkeits-Schleife pulsiert die sechs Schriften im Uhrzeigersinn
+  (Deutsch → Code → Englisch → Medien → Sachunterricht → Mathe) nacheinander
+  um 20 %, pausiert bei Interaktion und respektiert `reduced_motion`. Die
+  durchgängige HUD-Leiste enthält Profil, Tagesziel mit 10 Segmenten, Münzen,
+  Führerschein, Sticker, Spielplatz und Eltern. Keine Sprechblase mehr. Die
+  ältere belebte Home-Karte und Variante B bleiben als Alternativen. Icons,
+  Hauptmenü-Bühne, Welt-Layer, alternative Platten und alte Platzhalter
+  bleiben über die Generator-Skripte reproduzierbar. Fill steht jetzt links
+  neben dem Limonadenstand; Bühne und unsichtbare Klickfläche wurden
+  gemeinsam verschoben. Der Wiederholen-Button für falsche Aufgaben sitzt
+  jetzt als dezentes Icon in der rechten HUD-Aktionsgruppe statt als farbige
+  Fläche im Tagesziel.
+- **Neue Wasserfarben-Fill-Serie:** Sieben Posen (idle, wave, cheer,
+  thinking, sad, sign, point) mit Recraft aus der gelieferten Referenz
+  erzeugt, per `remove_background` freigestellt und als 256-/512-px-PNG mit
+  Mipmaps eingebunden. Sie ersetzen die Pixelart-Posen in Lektionen,
+  Elternbereich, Code, „Bald verfügbar“, Mini-Spielen und auf der
+  Home-Bühne; die Home-Cheer-Pose wurde neu gebacken und die
+  Mini-Spiel-Vorschaubilder wurden aktualisiert. Herkunft: 147 Credits,
+  Details in `ASSET_PROVENANCE.md` und `assets/mascot/README.md`.
+- Medien- und Code-Führerschein mit je fünf Stufen. Die Metadaten unter
+  `data/fuehrerscheine/` referenzieren nur bestehende Section-IDs; Module
+  starten gezielt ihren Abschnitt und überspringen den linearen Pfad nicht.
+- **Führerschein-Reise:** Der Führerschein ist jetzt eine ruhige
+  Wasserfarben-Reise mit gemaltem Weg, Modul-Knoten, Prüfungs-Flagge und
+  grau/buntem Zertifikat-Emblem. Kein Zahnrad, keine separate Titelzeile,
+  kein Scheme-Tab und kein Modul-starten-Button; das aktuelle Modul wird
+  direkt über den Kreis gestartet, zukünftige sind gesperrt. Erledigte und
+  aktuelles Modul bleiben anklickbar. Das Zertifikat-Emblem ist grau mit
+  Schloss, bis das Zertifikat ausgestellt ist; dann bunt und klickbar.
+  Klassenwechsel K0–K4 bleibt; die Notiz unten bleibt klein. Die Bühnen
+  zeigen nur Pflanzen in den Ecken, keine Requisiten. Der Weg wurde mit
+  Recraft `image_edit` als breites, warm gelbes Wasserfarben-Band mit weißen
+  Strichen, Papier-Schatten und teal-farbener Code-Kontur direkt in die
+  Bühnen gemalt. `tools/extract_fuehrerschein_paths.py` liest die Wegmitte
+  aus den weißen Strichen, damit die Knoten exakt darauf sitzen. Embleme, Knotenbasen, Blattwerk, Flagge und Zertifikatspapiere
+  sind neu; Modul-Icons, Badges und Deko kommen aus
+  `tools/generate_fuehrerschein_icons.py`.
+- Prüfungs-Runner mit 10 gemischten Aufgaben pro Stufe (60 % zum Bestehen),
+  lokalen Stempeln und Papier-Zertifikat (`CertificateView`) inklusive
+  „Als Bild speichern“.
+- Elternbereich zeigt den Führerschein-Status pro Programm.
+- Tagesziel von 3 auf 10 Aufgaben angehoben; Farbtrennung Mathe/Code und
+  Art-Bible-Palette in `FillTheme` nachgezogen.
+- Neuer Test `tools/check_fuehrerschein.gd`; `check_scenes` prüft jetzt
+  28 Szenen.
+
+### Gesamtstand
+
+- 2.142 Aufgaben in 187 Abschnitten, 159 Bilder, 71 generative
+  Mathe-Themenabschnitte.
+- Android: versionName 1.2.0, versionCode 9, minSdk 24, targetSdk 36.
+- Keine Änderung an den Berechtigungen: weiterhin keine
+  Internet-Berechtigung, keine Werbung, kein Tracking.
+
 ## [1.1.0] – 2026-12-03
 
 ### Vorschulspiel „Groß, klein, dick, dünn“

@@ -12,7 +12,7 @@ config_version=5
 
 config/name="Fill"
 config/description="Fill - spielerische Lernplattform fuer Kinder von der Vorschule bis zur 4. Klasse."
-config/version="1.1.0"
+config/version="1.2.0"
 run/main_scene="res://main.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 boot_splash/bg_color=Color(0.062745, 0.290196, 0.333333, 1)
@@ -33,6 +33,7 @@ TTSManager="*res://src/autoload/TTSManager.gd"
 LayoutManager="*res://src/autoload/LayoutManager.gd"
 ReviewManager="*res://src/autoload/ReviewManager.gd"
 RewardManager="*res://src/autoload/RewardManager.gd"
+FuehrerscheinManager="*res://src/autoload/FuehrerscheinManager.gd"
 BreakReminder="*res://src/autoload/BreakReminder.gd"
 
 [display]
@@ -43,6 +44,7 @@ window/size/window_width_override=1280
 window/size/window_height_override=720
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+window/handheld/orientation=4
 
 [gui]
 

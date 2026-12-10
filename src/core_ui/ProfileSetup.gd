@@ -57,6 +57,7 @@ func _build() -> void:
 	fill.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	fill.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	fill.texture = load("res://assets/mascot/hd/fill_wave.png") as Texture2D
+	fill.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	header.add_child(fill)
 	var title_box := VBoxContainer.new()

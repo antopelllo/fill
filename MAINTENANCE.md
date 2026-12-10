@@ -38,7 +38,7 @@ fertigen Dateien und Texte; hochladen/einreichen musst du diese beiden.
 | Screenshots | `store/screenshots/*.png` | `docs/screenshots/*.png` (byte-identisch), `README.md`, `docs/index.html` |
 | Store-Texte | `docs/STORE_LISTING.md` | Play Console, F-Droid, itch.io (manuell) |
 | Datenschutz | `PRIVACY.md` | `docs/privacy.html` |
-| Lizenzen | `LICENSES/`, `ASSET_PROVENANCE.md`, `THIRD-PARTY-NOTICES.md` | App-Paket, Credits-Screen, Website |
+| Lizenzen | `LICENSES/` (inkl. `ART-ASSETS.md`, `FILL-ART-LICENSE-1.0.txt`), `ASSET_PROVENANCE.md`, `THIRD-PARTY-NOTICES.md`, `NOTICE` | App-Paket, Credits-Screen, Website |
 | F-Droid | `fdroid/org.fill.learning.yml` | `fdroiddata`-MR (extern) |
 | Content-Pakete | `data/content_packs/<pack_id>.json` | GitHub-Release über `content-*`-Tag |
 
@@ -51,7 +51,7 @@ Kopien, Store-Grafiken). Das Skript läuft auch in `tools/run_checks.sh`.
 | Auslöser | Muss aktualisiert werden | Prüfung | Upload |
 |---|---|---|---|
 | **Neue/geänderte Aufgaben** | `data/lessons/*.json`; Zähler in `HANDOFF.md`, `ARCHITECTURE.md`, `FEATURES.md`, `CHANGELOG.md`, ggf. `docs/index.html`; Content-Paket-Spec | `validate_lessons.py`, `check_content_packs.gd`, `run_checks.sh` | Content-Tag → GitHub-Release (CI) oder App-Release |
-| **Neue Bilder/Grafiken/Töne** | `data/picture_index.json`, `creator/images.js` neu erzeugen, `ASSET_PROVENANCE.md`, `LICENSES/`, `THIRD-PARTY-NOTICES.md`; Bildanzahl in `HANDOFF.md`/`ARCHITECTURE.md` | `generate_creator_images.py --check`, `check_credits.gd`, `check_animal_sounds.py` | App-Release (Bilder sind nicht per Content-Paket nachlieferbar) |
+| **Neue Bilder/Grafiken/Töne** | `data/picture_index.json`, `creator/images.js` neu erzeugen, `ASSET_PROVENANCE.md`, `LICENSES/ART-ASSETS.md`, `LICENSES/`, `THIRD-PARTY-NOTICES.md`; Bildanzahl in `HANDOFF.md`/`ARCHITECTURE.md` | `generate_creator_images.py --check`, `check_credits.gd`, `check_animal_sounds.py` | App-Release (Bilder sind nicht per Content-Paket nachlieferbar) |
 | **UI, Code, Engine** | `CHANGELOG.md`, `HANDOFF.md` („Letzte Änderungen“, offene Punkte), ggf. `ARCHITECTURE.md`/`FEATURES.md`; Screenshots bei sichtbaren Änderungen | `run_checks.sh`, Gerätetest | Play-AAB, GitHub-APK, F-Droid, itch.io |
 | **Neues Release** | Version + `versionCode`, alle Stellen aus §1, `RELEASE.md`-Statustabelle | `check_docs_sync.py`, `run_checks.sh`, Prüfsummen/Signaturen | GitHub-Tag + Release, Play, F-Droid, itch |
 | **Screenshots** | `store/screenshots/`, identische Kopie in `docs/screenshots/`, Bildunterschriften in `README.md`/`docs/index.html` (inkl. Versionsangabe) | `check_docs_sync.py`, `check_repo_hygiene.py` | Play Console, itch.io, GitHub Pages |
@@ -100,10 +100,13 @@ Danach in dieser Reihenfolge:
 7. `PRIVACY.md`/`docs/privacy.html` nur bei inhaltlicher Änderung.
 8. Screenshots nur bei sichtbaren UI-Änderungen: neu aufnehmen, nach
    `store/screenshots/`, byte-identisch nach `docs/screenshots/` kopieren.
-   Einzelne Szenen lassen sich mit `tools/_shot_fold.gd` aufnehmen:
-   `FILL_SHOT_SIZE=1280x720 FILL_SHOT_SCENE=res://main.tscn
-   FILL_SHOT_PATH=/tmp/shot.png "$GODOT_BIN" --headless --path .
-   --script res://tools/_shot_fold.gd`.
+   Einzelne Szenen lassen sich mit `tools/_shot_store.gd` aufnehmen (Modi
+   `home`, `math`, `audio`, `minigames`, `certificate`); die Führerschein-Reise
+   mit `tools/_shot_fuehrerschein.gd`. Beispiel:
+   `FILL_SHOT_MODE=home FILL_SHOT_PATH=/tmp/01-hauptmenue.png DISPLAY=:0
+   "$GODOT_BIN" --path . --script res://tools/_shot_store.gd`.
+   Wichtig: Godot braucht für echte Bildinhalte ein Display (kein
+   `--headless`).
 
 ### 3.3 Prüfen
 
@@ -276,9 +279,9 @@ gh release view v1.0.6 --json assets,tagName,url
   bei Deprecation-Warnungen aktualisieren.
 - **butler:** `tools/install_butler.sh` aktualisiert die itch.io-CLI; Login
   (`~/.config/itch/butler_creds`) bei Fehlern erneuern.
-- **Lizenzen:** bei neuen Assets oder Bibliotheken `LICENSES/`,
-  `THIRD-PARTY-NOTICES.md`, `ASSET_PROVENANCE.md` und `LICENSE_AUDIT.md`
-  nachziehen.
+- **Lizenzen:** bei neuen Assets oder Bibliotheken `LICENSES/`, insbesondere
+  `LICENSES/ART-ASSETS.md` (MIT vs. FAL vs. Client), `THIRD-PARTY-NOTICES.md`,
+  `ASSET_PROVENANCE.md`, `NOTICE` und `LICENSE_AUDIT.md` nachziehen.
 
 ### 7.2 Laufende Pflege
 
@@ -287,8 +290,8 @@ gh release view v1.0.6 --json assets,tagName,url
 - **Nach UI-Änderungen:** Screenshots neu, Store- und Docs-Kopie angleichen,
   Versionsangabe in den Bildunterschriften.
 - **Nach neuen Assets:** `data/picture_index.json`, `creator/images.js`,
-  `ASSET_PROVENANCE.md`, `LICENSES/`, `THIRD-PARTY-NOTICES.md`,
-  `check_credits.gd`.
+  `ASSET_PROVENANCE.md`, `LICENSES/ART-ASSETS.md`, `LICENSES/`,
+  `THIRD-PARTY-NOTICES.md`, `NOTICE`, `check_credits.gd`.
 - **Vor jedem Store-Update:** `docs/STORE_LISTING.md`, Icon, Feature-Grafik,
   Screenshots, Data-Safety, Datenschutz-URL erreichbar.
 - **F-Droid:** `CurrentVersion*` und Tag in `fdroid/org.fill.learning.yml`

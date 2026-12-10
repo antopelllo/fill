@@ -21,7 +21,54 @@ static func load_tasks(grade: int, preferred_section: int = 0) -> Array[Dictiona
 	if sections.is_empty():
 		return []
 	var section_index := posmod(preferred_section, sections.size())
-	var section: Dictionary = sections[section_index] as Dictionary
+	return _tasks_from_section(sections[section_index] as Dictionary)
+
+
+static func get_section_index_by_id(grade: int, section_id: String) -> int:
+	var sections := _load_sections(clampi(grade, 0, 4))
+	for index in sections.size():
+		if str((sections[index] as Dictionary).get("id", "")) == section_id:
+			return index
+	return -1
+
+
+static func load_tasks_by_id(grade: int, section_id: String) -> Array[Dictionary]:
+	var sections := _load_sections(clampi(grade, 0, 4))
+	for section in sections:
+		if str(section.get("id", "")) == section_id:
+			return _tasks_from_section(section)
+	return []
+
+
+static func load_exam_tasks(grade: int, section_ids: Array[String], count: int) -> Array[Dictionary]:
+	var sections := _load_sections(clampi(grade, 0, 4))
+	var by_id: Dictionary = {}
+	for section in sections:
+		by_id[str(section.get("id", ""))] = section
+	var pools: Array = []
+	for section_id in section_ids:
+		if not by_id.has(section_id):
+			continue
+		var tasks := _tasks_from_section(by_id[section_id] as Dictionary)
+		if not tasks.is_empty():
+			tasks.shuffle()
+			pools.append(tasks)
+	var selected: Array[Dictionary] = []
+	var leftovers: Array[Dictionary] = []
+	for pool_value in pools:
+		var pool: Array = pool_value as Array
+		if selected.size() < count and not pool.is_empty():
+			selected.append(pool.pop_front() as Dictionary)
+		for task_value in pool:
+			leftovers.append(task_value as Dictionary)
+	leftovers.shuffle()
+	while selected.size() < count and not leftovers.is_empty():
+		selected.append(leftovers.pop_front())
+	selected.shuffle()
+	return selected
+
+
+static func _tasks_from_section(section: Dictionary) -> Array[Dictionary]:
 	var tasks: Array[Dictionary] = []
 	var raw_tasks: Variant = section.get("tasks", [])
 	if not (raw_tasks is Array):

@@ -1,0 +1,115 @@
+# Führerschein-Reise
+
+Der Führerschein ist eine ruhige Wasserfarben-Reise: ein geschwungener,
+warm gelber Weg mit weißen Strichen (Code mit teal-farbener Kontur),
+Modul-Knoten, Prüfungs-Flagge und ein Zertifikat-Emblem oben. Die Seite ist
+bewusst **wenig UI**: Home + Klassenwechsel oben links, Emblem oben mittig,
+Weg in der Mitte, kleine Notiz unten links. Kein Zahnrad, keine separate
+Titelzeile, kein Scheme-Umschalter, kein „Modul starten“-Button, keine großen
+weißen Flächen.
+
+Vorschau: `docs/fuehrerschein_journey_preview.jpg` und
+`docs/fuehrerschein_certificate_preview.jpg`.
+
+## Aktive Reise-Assets
+
+| Datei | Größe | Verwendung |
+|---|---|---|
+| `bg_journey_medien.webp` | 2560×1440 | Medien-Bühne: nur Pflanzen in den Ecken + gemalter Weg |
+| `bg_journey_code.webp` | 2560×1440 | Code-Bühne: nur Pflanzen in den Ecken + gemalter Weg |
+| `source/bg_journey_*_plants.webp` | 2560×1440 | Pflanzen-Quellen ohne Weg; Basis für den Recraft-Image-Edit |
+| `emblem_medien.png` | 512×512, transparent | farbiges Zertifikat-Emblem Medien |
+| `emblem_code.png` | 512×512, transparent | farbiges Zertifikat-Emblem Code |
+| `emblem_medien_gray.png`, `emblem_code_gray.png` | 512×512 | graue, gesperrte Variante |
+| `node_paper.png` | 256×256, transparent | zukünftige, gesperrte Module |
+| `node_current.png` | 256×256, transparent | erledigte Module (gelb + Haken) |
+| `node_exam.png` | 256×256, transparent | aktuelles Modul (sattes Violett + Goldring) |
+| `decor/leaf_sprig.png` | 128×96 | grünes Blattwerk unter aktuellen/erledigten Knoten |
+| `decor/node_glow.png` | 256×256, transparent | lila Highlight hinter der aktuellen Station |
+| `decor/flag_finish.png` | 150×150 | Recraft-Prüfungsflagge am Wegende |
+| `icons/*.png` | 256×256, transparent | Modul-Icons in den Kreisen |
+| `badges/check.png`, `badges/lock.png` | 64×64 | Haken und Schloss |
+
+## Zertifikat
+
+| Datei | Größe | Verwendung |
+|---|---|---|
+| `certificate_bg_medien.webp` | 1280×832 | aktives Zertifikatspapier Medien |
+| `certificate_bg_code.webp` | 1280×832 | aktives Zertifikatspapier Code |
+| `certificate_seal.png` | 160×160 | Recraft-Aquarell-Siegel mit Zitrone, unten rechts |
+| `stamp_done.png` | 64×64 | kleiner Stempel (Altbestand) |
+| `certificate_bg_recraft.png` | 1280×832 | älterer Testrahmen, nur Fallback |
+| `certificate_bg.png` | 960×600 | alter Platzhalter |
+
+Das Papier wird auf 920×598 angezeigt; Text, Name, Module und Datum kommen
+aus `CertificateView.gd`. Die Innenabstände bleiben wie bisher (168 px
+seitlich, 142 px oben). Die dekorativen Bänder oben wurden am 09.12.2026 auf
+etwa 78 % verkleinert, damit sie die Titelzeile nicht bedrängen. Das
+Zertifikat ist bewusst ein **Fill-Spaß-Zertifikat**, kein offizieller
+Abschluss.
+
+## Nicht mehr aktiv
+
+- `background_medien.webp`, `background_code.webp`: ältere, unruhigere Bühnen
+- `cta_button.png`, `play.png`: aus der ersten Iteration; aktuell kein
+  Start-Button mehr
+- `node_done.png` (grüner Kreis): nicht nötig, weil erledigte Knoten gelb sind
+
+## Reproduktion
+
+Die Icons, Badges und Deko-Assets (inkl. `node_glow.png`) sind deterministische Pillow-Zeichnungen:
+
+```bash
+python3 tools/generate_fuehrerschein_icons.py
+python3 tools/extract_fuehrerschein_paths.py
+```
+
+Die Pflanzen-Bühnen, Embleme, Knotenbasen und Zertifikatspapiere stammen aus
+Recraft. Der Weg wurde mit Recraft `image_edit` (`nano_banana_pro`, je
+20 Credits) direkt in die Bühnen gemalt; die gelbe Guide-Linie diente nur als
+Positionsvorlage. `tools/extract_fuehrerschein_paths.py` liest die weißen
+Striche aus den fertigen Bühnen und schreibt
+`data/fuehrerschein_paths.json`, damit die Knoten exakt auf dem gemalten Weg
+sitzen. Herkunft und Credits
+stehen in `ASSET_PROVENANCE.md`. Alle neuen Assets verwenden Mipmaps und
+linearen Filter.
+
+**Lizenz:** Die Recraft-basierten Bühnen, Embleme, Knoten, Flagge und
+Zertifikatspapiere stehen unter der Fill Art License 1.0
+(`../../../LICENSES/FILL-ART-LICENSE-1.0.txt`); eigene Icons, Badges und Deko
+unter MIT. Dateiliste: `../../../LICENSES/ART-ASSETS.md`.
+
+Screenshots für alle Zustände lassen sich mit dem internen Werkzeug aufnehmen:
+
+```bash
+FILL_SAVE_DIR=/tmp/fs-shot FILL_SCHEME=medien FILL_GRADE=2 FILL_DONE=1 \
+FILL_SHOT_PATH=/tmp/fuehrerschein.png DISPLAY=:0 \
+godot --path . --script res://tools/_shot_fuehrerschein.gd
+```
+
+`FILL_EXAM=1` und `FILL_CERT=1` simulieren Prüfung/Zertifikat;
+`FILL_OPEN_CERT=1` öffnet die Zertifikatsansicht direkt.
+
+## Regeln
+
+- **Kein Text, keine Buttons, keine Requisiten, kein Fill im Hintergrund.**
+  Die Bühne enthält nur Pflanzen in den Ecken und den gemalten Weg.
+  Kreise und Flagge bleiben separate UI-Assets.
+- Der Weg ist Teil der Recraft-Illustration. Die Knotenkurve wird aus den
+  weißen Strichen extrahiert (`data/fuehrerschein_paths.json`); bei einer
+  neuen Bühne muss `extract_fuehrerschein_paths.py` erneut laufen.
+- Die Stationen werden kompakt um die Bildmitte gruppiert (max. 200 px
+  Abstand, min. 135 px), damit auch Stufen mit wenigen Modulen nicht über die
+  ganze Breite auseinandergezogen wirken. Der Weg läuft an beiden Enden weich
+  aus.
+- Die Reise liegt auf einer festen 1280×720-Bühne, die als Ganzes in den
+  sicheren Bildbereich skaliert wird. Nur so bleiben Knoten und gemalter Weg
+  bei jeder Fenstergröße deckungsgleich.
+- Icons und Icon-Scheibe sitzen mittig im 104-px-Knoten. Nur die aktuelle
+  Station trägt den lila `decor/node_glow.png`-Hof.
+- Das Programm wird im Hauptmenü gewählt; auf der Reise gibt es keinen
+  Medien/Code-Umschalter.
+- Erledigte und aktuelles Modul sind klickbar, zukünftige sind gesperrt.
+- Das Zertifikat-Emblem ist grau mit Schloss, bis das Zertifikat ausgestellt
+  ist; danach bunt und klickbar.
+- Die vollständige Modulliste steht im Zertifikat, nicht auf der Reise.

@@ -87,6 +87,9 @@ fi
 if [ -f THIRD-PARTY-NOTICES.md ]; then
   cp THIRD-PARTY-NOTICES.md build/web/
 fi
+if [ -f NOTICE ]; then
+  cp NOTICE build/web/
+fi
 
 if [ "$PIPER_INCLUDED" = 1 ]; then
   echo "Web-Build MIT Piper-Paket (espeak-ng, GPLv3+)."

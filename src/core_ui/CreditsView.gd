@@ -8,7 +8,9 @@ const ISSUES_URL := "https://github.com/antopelllo/fill/issues"
 const PRIVACY_URL := "https://antopelllo.github.io/fill/privacy.html"
 
 const LICENSE_ENTRIES := [
-	{"label": "Fill – MIT-Lizenz", "path": "res://LICENSE"},
+	{"label": "Fill – MIT-Lizenz (Code + eigene Pixelart)", "path": "res://LICENSE"},
+	{"label": "Fill Art License 1.0 (Recraft-Kunst-Assets)", "path": "res://LICENSES/FILL-ART-LICENSE-1.0.txt"},
+	{"label": "Kunst-Assets – Herkunft und Dateiliste", "path": "res://LICENSES/ART-ASSETS.md"},
 	{"label": "Godot Engine – MIT", "path": "res://LICENSES/MIT-Godot.txt"},
 	{"label": "Noto-Schriften – OFL 1.1", "path": "res://LICENSES/OFL-1.1.txt"},
 	{"label": "Piper – MIT", "path": "res://LICENSES/MIT-Piper.txt"},
@@ -75,6 +77,7 @@ func _build() -> void:
 	fill.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	fill.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	fill.texture = load("res://assets/mascot/hd/fill_wave.png") as Texture2D
+	fill.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	header.add_child(fill)
 
@@ -90,7 +93,7 @@ func _build() -> void:
 	title_box.add_child(title)
 
 	var subtitle := Label.new()
-	subtitle.text = "Version %s · MIT-Lizenz · werbefrei · kein Tracking" % _version_string()
+	subtitle.text = "Version %s · Code MIT · Kunst-Assets FAL 1.0 · werbefrei · kein Tracking" % _version_string()
 	FillTheme.style_label(subtitle, 14, FillTheme.MUTED, false)
 	subtitle.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	title_box.add_child(subtitle)
@@ -154,7 +157,10 @@ func _build() -> void:
 	content.add_child(right_column)
 
 	_add_section(left_column, "Fill", "Werbefreie Lern-App für Vorschule bis Klasse 4. "
-		+ "Quellcode und eigene Grafiken unter der MIT-Lizenz. "
+		+ "Der Quellcode und die eigene Pixelart stehen unter der MIT-Lizenz. "
+		+ "Ein Teil der Illustrationen (Fill-Posen, Home-Bühne, Führerschein, "
+		+ "Zertifikat) wurde mit KI-Unterstützung (Recraft) erstellt und steht "
+		+ "unter der Fill Art License 1.0. "
 		+ "Copyright (c) 2026 Fill contributors.")
 	_add_section(left_column, "Godot Engine", "Godot Engine 4.7.2 (MIT-Lizenz), "
 		+ "Copyright (c) Godot Engine contributors.")
@@ -162,6 +168,9 @@ func _build() -> void:
 		+ "SIL Open Font License 1.1.")
 	_add_section(right_column, "Sprachausgabe", _tts_text())
 	_add_section(right_column, "Bilder und Ton", "Eigene Pixelart mit .aseprite-Quellen. "
+		+ "Ein Teil der Illustrationen wurde mit KI-Unterstützung (Recraft) "
+		+ "erstellt; diese Assets stehen unter der Fill Art License 1.0, der "
+		+ "Code unter MIT. Details unter „Lizenztexte“ → „Kunst-Assets“. "
 		+ "Soundeffekte werden zur Laufzeit erzeugt. Tierstimmen: 17 freie Aufnahmen "
 		+ "(CC0, Public Domain, CC BY 3.0/4.0) – Urheber und Lizenzen unter "
 		+ "„Lizenztexte“ → „Tierstimmen“.")
@@ -256,7 +265,9 @@ func _add_section(parent: VBoxContainer, heading: String, body: String) -> void:
 
 func _add_contact_section(parent: VBoxContainer) -> void:
 	_add_section(parent, "Kontakt & Rechtliches",
-		"Fill ist ein privates, nicht-kommerzielles Open-Source-Projekt unter der MIT-Lizenz. "
+		"Fill ist ein privates, nicht-kommerzielles Open-Source-Projekt. Der "
+		+ "Quellcode steht unter der MIT-Lizenz; die mit Recraft erstellten "
+		+ "Kunst-Assets stehen unter der Fill Art License 1.0. "
 		+ "Kontakt, Fehlerberichte und Wünsche bitte über die GitHub-Issues. "
 		+ "Es gibt keine Werbung, keine In-App-Käufe und kein Tracking. "
 		+ "Die Datenschutzerklärung gilt auch für die Store- und Web-Version.")
