@@ -115,30 +115,36 @@ Die komplette MVP-App ist umgesetzt:
 
 ## Builds
 
-- Web: `build/web/` – itch.io-Build 1.2.0 **247 MB** mit Piper-Medium
+- Web: `build/web/` – itch.io-Build 1.3.0 **259 MB** mit Piper-Medium
   (WASM, ONNX Runtime, Thorsten + Cori); GPLv3-Quellenangebot
-  `SOURCE-OFFER.md`, Lizenzen in `LICENSES/`. Permissiver Build **64 MB**
+  `SOURCE-OFFER.md`, Lizenzen in `LICENSES/`. Permissiver Build **92 MB**
   über `FILL_NO_PIPER=1` (nur Browser-TTS).
-  Im Desktop-Chromium und auf itch.io getestet: Start, Profil,
-  Elternbereich, Credits-Screen, Piper-Synthese DE/EN
-  (74.284/65.068 Bytes), Lade-/Fehlerzustand.
+  Browser-Smoke-Test am 13.12.2026: Avatar-Editor, Garten und Sticker-Album
+  laden, keine Konsolenfehler. Der Piper-Build wurde mit 1.2.0 im
+  Desktop-Chromium getestet (DE/EN-Synthese).
 - Android Debug: `build/android/fill-debug.apk` – **30 MB** (Stand 1.1.0; ohne TTS-Paket,
   mit `LICENSES/`, Credits-Screen), Debug-signiert, arm64, System-TTS,
   Package `org.fill.learning`, targetSdk 36, keine Internet-Berechtigung.
-- F-Droid: `build/android/fill-unsigned.apk` – **49 MB**, unsigniert (F-Droid
+- F-Droid: `build/android/fill-unsigned.apk` – **77 MB**, unsigniert (F-Droid
   signiert), keine GPL-Binaries, System-TTS; Preset `Android F-Droid`,
   Metadaten/Build-Skripte unter `fdroid/`.
 - AAB/APK: Gradle-Buildvorlage installiert (`android/build/`, per `.gitignore`
   ausgeschlossen); Release-Keystore liegt unter
   `~/.config/fill/fill-release.keystore` (Alias `fill`, Passwort separat).
-  1.2.0 signiert gebaut und geprüft (`apksigner`/`jarsigner`), siehe
-  `dist/fill-1.2.0/` und `RELEASE.md`; APK/AAB je 49 MB.
+  1.3.0 signiert gebaut und geprüft (`apksigner`/`jarsigner`), siehe
+  `dist/fill-1.3.0/` und `RELEASE.md`; APK/AAB je 77 MB.
 - Export-Templates installiert unter `~/.local/share/godot/export_templates/4.7.2.stable`
 - Java-SDK in Godot: `/home/anto/android-studio/jbr`
 - Debug-Keystore: `~/.local/share/godot/keystores/debug.keystore`
 
 ## Letzte Änderungen
 
+- **Release 1.3.0 (13.12.2026):** versionCode 10. Avatar-Editor mit 379
+  Bausteinen, 40 Sammel-Sticker, Lernmusik und TV-Modus für die Minigames.
+  GitHub-Tag/Release `v1.3.0`; itch.io `html5` und `android` per butler auf
+  1.3.0 (Builds #2698905/#2698908). Web 259 MB mit Piper, permissiv 92 MB;
+  APK/AAB/F-Droid je 77 MB, itch-ZIP 61 MB. Neue Store-Aufnahme der
+  Minigames mit den drei Covern; F-Droid-Metadaten auf `v1.3.0` vorbereitet.
 - **Lern-Musik (13.12.2026):** Neuer ruhiger Hintergrund-Loop
   **„Fill's Lernzeit“** (72 s, 80 BPM, C-Dur, nahtlos) als
   `assets/audio/music/fill_study_loop.ogg`. Vollständig synthetisch erzeugt

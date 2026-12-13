@@ -1,30 +1,30 @@
 # Release-Vorbereitung (P0)
 
-Diese Datei ist die Abhakliste für die Veröffentlichung. Stand: 10.12.2026.
+Diese Datei ist die Abhakliste für die Veröffentlichung. Stand: 13.12.2026.
 
 ## Status
 
 | Punkt | Status | Nachweis / nächster Schritt |
 |---|---|---|
-| Git-Repository | **erledigt** | `origin` = GitHub; 1.2.0 veröffentlicht (Tag `v1.2.0`) |
-| GitHub-Release | **erledigt** | <https://github.com/antopelllo/fill/releases/tag/v1.2.0> mit APK, AAB, F-Droid-APK, itch-ZIP und SHA256 |
+| Git-Repository | **erledigt** | `origin` = GitHub; 1.3.0 veröffentlicht (Tag `v1.3.0`) |
+| GitHub-Release | **erledigt** | <https://github.com/antopelllo/fill/releases/tag/v1.3.0> mit APK, AAB, itch-ZIP und SHA256 |
 | Web-Export-Hänger | **erledigt** | Export nach `/tmp` und `build/web/` je 2–3 s, Exit 0; Bauskript prüft jetzt zusätzlich die Artefakte |
-| Web-Build mit Piper | **im Browser geprüft** | Desktop-Chromium: DE 63.532 Bytes, EN 83.500 Bytes, keine Konsolenfehler |
-| Web-Build ohne Piper | **im Browser geprüft** | 64 MB (1.2.0), Profil-Dialog und Limonaden-Garten laden, keine Konsolenfehler |
+| Web-Build mit Piper | **gebaut** | 259 MB (1.3.0), Piper-Medium DE/EN, Quellenangebot liegt bei |
+| Web-Build ohne Piper | **im Browser geprüft** | 92 MB (1.3.0), Avatar-Editor, Garten und Sticker-Album laden, keine Konsolenfehler |
 | Lizenz-/Credits-Bildschirm | **erledigt** | Elternbereich → „Über Fill & Lizenzen“, `tools/check_credits.gd` grün |
-| Versionsnummer | **erledigt** | `application/config/version="1.2.0"`, im Credits-Screen sichtbar |
+| Versionsnummer | **erledigt** | `application/config/version="1.3.0"`, versionCode 10, im Credits-Screen sichtbar |
 | Herkunfts-/Lizenznachweis | **aktualisiert** | `ASSET_PROVENANCE.md` und `LICENSES/ART-ASSETS.md` auf FAL 1.0; separate Client-Freigabe für die gelieferten Aquarelle weiterhin einholen |
 | Android-Gerätetest | **offen** | Checkliste unten, Gerät per `adb` anschließen |
 | Android-Gradle-Vorlage | **erledigt** | `tools/install_android_template.sh` (entpackt `android_source.zip`, setzt `android/.build_version`) |
 | Release-Keystore | **erledigt (lokal)** | `~/.config/fill/fill-release.keystore`, Alias `fill`, Passwort separat; **sichern** |
-| Release-APK | **erledigt** | `dist/fill-1.2.0/fill-1.2.0-release.apk` (49 MB), `apksigner` gültig |
-| Play-AAB | **gebaut, wartet auf Closed Test** | `dist/fill-1.2.0/fill-1.2.0-play.aab` (49 MB), `jarsigner` gültig; Upload/Update erst zum offiziellen Release |
-| F-Droid-APK | **erledigt** | `dist/fill-1.2.0/fill-1.2.0-fdroid-unsigned.apk` (49 MB) |
-| itch.io-Web-ZIP | **erledigt** | `dist/fill-1.2.0/fill-1.2.0-itch-web.zip` (33 MB, `index.html` im Root) |
+| Release-APK | **erledigt** | `dist/fill-1.3.0/fill-1.3.0-release.apk` (77 MB), `apksigner` gültig |
+| Play-AAB | **gebaut, wartet auf Upload** | `dist/fill-1.3.0/fill-1.3.0-play.aab` (77 MB), `jarsigner` gültig; Upload im Play-Login |
+| F-Droid-APK | **erledigt** | `dist/fill-1.3.0/fill-1.3.0-fdroid-unsigned.apk` (77 MB) |
+| itch.io-Web-ZIP | **erledigt** | `dist/fill-1.3.0/fill-1.3.0-itch-web.zip` (61 MB, `index.html` im Root) |
 | itch.io-Seite | **veröffentlicht** | https://fill-a-gab-games.itch.io/fill-lernabenteuer |
-| itch.io 1.2.0 | **erledigt** | butler: `html5` und `android` auf 1.2.0 (Builds #2663113/#2663115) |
-| Store-Metadaten | **aktualisiert** | Texte in `docs/STORE_LISTING.md`, Icon/Feature-Grafik in `store/`; Datenschutz-URL gesetzt; sechs neue Screenshots (Garten, Führerschein, Zertifikat) in `store/screenshots/` für 1.2.0 |
-| F-Droid-Metadaten | **aktualisiert, Einreichung offen** | `fdroid/org.fill.learning.yml` auf 1.2.0/`v1.2.0`; RFP #4891 muss noch kommentiert bzw. der fdroiddata-MR gestellt werden (GitLab-Login); Text in `docs/FDROID_SUBMISSION.md` |
+| itch.io 1.3.0 | **erledigt** | butler: `html5` und `android` auf 1.3.0 (Builds #2698905/#2698908) |
+| Store-Metadaten | **aktualisiert** | Texte in `docs/STORE_LISTING.md`, Icon/Feature-Grafik in `store/`; Minigames-Screenshot 04 mit den drei neuen Covern; Versionsangaben auf 1.3.0 |
+| F-Droid-Metadaten | **aktualisiert, Einreichung offen** | `fdroid/org.fill.learning.yml` auf 1.3.0/`v1.3.0`; RFP #4891 kommentieren bzw. fdroiddata-MR stellen (GitLab-Login); Text in `docs/FDROID_SUBMISSION.md` |
 | Markenrecherche „Fill“ | **offen** | Recherche links unten, vor kommerzieller Veröffentlichung |
 | Content-Updates | **erledigt** | Offline-Pakete, Import im Elternbereich; `CONTENT_UPDATES.md` |
 
@@ -67,7 +67,7 @@ tools/build_android_release.sh
 
 # Alle Upload-Dateien auf einmal:
 GODOT_BIN=/pfad/zu/godot tools/package_releases.sh
-# → dist/fill-1.2.0/ (APK, AAB, F-Droid-APK, itch-ZIP, SHA256)
+# → dist/fill-1.3.0/ (APK, AAB, F-Droid-APK, itch-ZIP, SHA256)
 ```
 
 Das Skript übergibt die Zugangsdaten nur über die von Godot unterstützten
@@ -91,18 +91,18 @@ jarsigner -verify -verbose build/android/fill-release.aab | head
 keytool -printcert -jarfile build/android/fill-release.aab
 ```
 
-### Getestet am 03.12.2026
+### Getestet am 13.12.2026
 
 - Vorlage installiert, `android/.build_version` = `4.7.2.stable`.
 - Signiertes AAB mit Release-Keystore gebaut (`fill-release.aab`, 29 MB).
 - `jarsigner -verify`: gültig; `apksigner verify` für die Release-APK: gültig.
-- Package `org.fill.learning`, versionCode 9, versionName 1.2.0,
+- Package `org.fill.learning`, versionCode 10, versionName 1.3.0,
   minSdk 24, targetSdk 36.
 
 ## 3. Google-Play-Pflichten
 
 - [ ] `version/code` erhöht, `version/name` gesetzt
-      (`tools/bump_app_version.sh 1.2.0 2`).
+      (`tools/bump_app_version.sh 1.3.0 10`).
 - [ ] Content-Pakete für dieses Release geprüft (`CONTENT_UPDATES.md` §5).
 - [ ] Datenschutzerklärung: keine Datenerhebung, keine Netzwerkberechtigung,
       Daten bleiben lokal (`user://save_data.json`).
@@ -166,9 +166,9 @@ GODOT_BIN="$HOME/Schreibtisch/Godot_v4.7.2-stable_linux.x86_64" tools/build_web.
 FILL_NO_PIPER=1 GODOT_BIN=… tools/build_web.sh
 ```
 
-- Standardbau: 306 MB inkl. Piper (GPLv3+ wegen espeak-ng) mit
+- Standardbau: 259 MB inkl. Piper (GPLv3+ wegen espeak-ng) mit
   `SOURCE-OFFER.md` und `LICENSES/`.
-- Permissiver Bau: ca. 43 MB, nur Browser-TTS.
+- Permissiver Bau: 92 MB, nur Browser-TTS.
 - Vor dem Upload `build/web/` über HTTPS ausliefern (kein `file://`).
 - itch.io: Querformat, Vollbild, `index.html` als Einstieg.
 - Direkt-Upload: `tools/install_butler.sh`, einmalig `butler login`, dann
