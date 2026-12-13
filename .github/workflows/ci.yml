@@ -40,5 +40,10 @@ jobs:
           unzip -q godot.zip
           chmod +x "Godot_v${GODOT_VERSION}_linux.x86_64"
           echo "GODOT_BIN=$PWD/Godot_v${GODOT_VERSION}_linux.x86_64" >> "$GITHUB_ENV"
+      - name: Python-Abhängigkeiten
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet pillow
+          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
       - name: Import und alle Prüfungen
         run: tools/run_checks.sh
