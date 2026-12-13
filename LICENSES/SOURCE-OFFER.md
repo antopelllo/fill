@@ -32,10 +32,13 @@ Auslieferung des jeweiligen Releases). Kontakt: siehe Repository/Impressum.
 
 ## Nicht-GPL-Komponenten
 
-- Stimmen `de_DE-thorsten-high` (Datensatz CC0) und `en_GB-cori-high`
-  (LibriVox, public domain); Modell-Dateien aus dem MIT-lizenzierten
-  `rhasspy/piper-voices`-Repository. Model Cards liegen unter
-  `assets/tts/piper/`.
+- Web-Stimmen `de_DE-thorsten-medium` (Thorsten-Voice, Datensatz CC0) und
+  `en_GB-cori-medium` (Cori Samuel, Hi-Fi TTS, CC BY 4.0, NVIDIA Corporation;
+  Namensnennung siehe `LICENSES/TTS-VOICES.md`). Die optionalen
+  Linux-High-Stimmen `de_DE-thorsten-high` (CC0) und `en_GB-cori-high`
+  (LibriVox, public domain) sind nicht Teil des Web-Builds. Modell-Dateien aus
+  dem MIT-lizenzierten `rhasspy/piper-voices`-Repository. Model Cards liegen
+  unter `assets/tts/piper/`.
 - ONNX Runtime, Piper, piper-phonemize, piper-wasm: MIT (siehe
   `LICENSES/MIT-*.txt`).
 - Noto-Schriften: SIL OFL 1.1 (`LICENSES/OFL-1.1.txt`).

@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://src/core_ui/GradeSelector.gd" id="1_selector"]
 [ext_resource type="Texture2D" path="res://assets/mascot/fill_wave.png" id="2_fill"]
@@ -9,6 +9,16 @@ corner_radius_top_left = 170
 corner_radius_top_right = 170
 corner_radius_bottom_right = 170
 corner_radius_bottom_left = 170
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_icon_shadow"]
+bg_color = Color(1, 0.996, 0.984, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+shadow_color = Color(0.04, 0.15, 0.18, 0.18)
+shadow_size = 7
+shadow_offset = Vector2(0, 4)
 
 [node name="GradeSelector" type="Control"]
 layout_mode = 3
@@ -71,10 +81,15 @@ focus_mode = 2
 mouse_default_cursor_shape = 2
 text = "←"
 
-[node name="SubjectIcon" type="TextureRect" parent="RootMargin/VBox/Header"]
+[node name="SubjectIconFrame" type="PanelContainer" parent="RootMargin/VBox/Header"]
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
 size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_icon_shadow")
+
+[node name="SubjectIcon" type="TextureRect" parent="RootMargin/VBox/Header/SubjectIconFrame"]
+layout_mode = 2
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5

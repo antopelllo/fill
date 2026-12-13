@@ -127,16 +127,43 @@ static func load_tasks_from_section(section: Dictionary, lesson_language: String
 
 
 static func _select_tasks(tasks: Array[Dictionary], ordered: bool) -> Array[Dictionary]:
-	if tasks.size() > TASKS_PER_SESSION:
+	if tasks.size() <= TASKS_PER_SESSION:
 		if not ordered:
 			tasks.shuffle()
-		var selected: Array[Dictionary] = []
+		return tasks
+	if ordered:
+		var ordered_selection: Array[Dictionary] = []
 		for index in TASKS_PER_SESSION:
-			selected.append(tasks[index])
-		return selected
-	if not ordered:
-		tasks.shuffle()
-	return tasks
+			ordered_selection.append(tasks[index])
+		return ordered_selection
+	# Typbewusste Auswahl: kein Typ soll eine 10er-Runde dominieren,
+	# solange der Aufgabenpool genug Abwechslung bietet.
+	var indices: Array[int] = []
+	for index in tasks.size():
+		indices.append(index)
+	indices.shuffle()
+	var selected_indices: Array[int] = []
+	var type_counts: Dictionary = {}
+	for index in indices:
+		var type := str(tasks[index].get("type", "choice"))
+		if int(type_counts.get(type, 0)) >= 5:
+			continue
+		selected_indices.append(index)
+		type_counts[type] = int(type_counts.get(type, 0)) + 1
+		if selected_indices.size() == TASKS_PER_SESSION:
+			break
+	if selected_indices.size() < TASKS_PER_SESSION:
+		for index in indices:
+			if selected_indices.has(index):
+				continue
+			selected_indices.append(index)
+			if selected_indices.size() == TASKS_PER_SESSION:
+				break
+	var selected: Array[Dictionary] = []
+	for index in selected_indices:
+		selected.append(tasks[index])
+	selected.shuffle()
+	return selected
 
 
 static func _shuffle_choices(task: Dictionary) -> void:

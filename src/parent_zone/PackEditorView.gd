@@ -10,7 +10,7 @@ const FORM_TYPES := [
 	{"id": "choice", "label": "Text-Auswahl"},
 	{"id": "image_prompt", "label": "Bild → Wort"},
 	{"id": "image_choice", "label": "Bild-Auswahl"},
-	{"id": "animal_sound", "label": "Tierstimme (Hören → Bild)"},
+	{"id": "animal_sound", "label": "Geräusch (Hören → Bild)"},
 	{"id": "dictation", "label": "Diktat"},
 	{"id": "numpad", "label": "Zahleneingabe"},
 	{"id": "other", "label": "Anderer Typ (nur Text)"}
@@ -275,7 +275,7 @@ func _build() -> void:
 	_sound_row.add_theme_constant_override("separation", 10)
 	form.add_child(_sound_row)
 	var sound_label := Label.new()
-	sound_label.text = "Tierstimme"
+	sound_label.text = "Geräusch"
 	sound_label.custom_minimum_size = Vector2(60, 0)
 	FillTheme.style_label(sound_label, 13, FillTheme.MUTED, true)
 	_sound_row.add_child(sound_label)
@@ -287,12 +287,12 @@ func _build() -> void:
 	_sound_row.add_child(_sound_select)
 	_sound_animals = AnimalSounds.all()
 	if _sound_animals.is_empty():
-		_sound_select.add_item("Keine Tierstimmen gefunden")
+		_sound_select.add_item("Keine Geräusche gefunden")
 		_sound_select.disabled = true
 	else:
 		for animal in _sound_animals:
 			var index := _sound_select.item_count
-			_sound_select.add_item(str(animal.get("de", animal.get("id", ""))))
+			_sound_select.add_item(AnimalSounds.menu_label(str(animal.get("id", "")), "de"))
 			_sound_select.set_item_metadata(index, str(animal.get("id", "")))
 		_sound_select.select(0)
 	_sound_select.item_selected.connect(_on_sound_selected)
@@ -535,7 +535,7 @@ func _type_label(type_id: String) -> String:
 		"numpad": return "Zahleneingabe"
 		"choice": return "Auswahl"
 		"audio": return "Hören"
-		"animal_sound": return "Tierstimme"
+		"animal_sound": return "Geräusch"
 		"code": return "Code"
 		"drag": return "Drag"
 		"order": return "Reihenfolge"
@@ -570,8 +570,8 @@ func _update_form_visibility() -> void:
 		_sound_row.visible = form_type == "animal_sound"
 	_type_note.text = ""
 	if form_type == "animal_sound":
-		_type_note.text = ("Das Kind hört die Tierstimme und wählt das passende Bild. "
-			+ "Die vier Antworten werden aus den Tierbildern gefüllt; das gewählte Tier ist die Lösung.")
+		_type_note.text = ("Das Kind hört das Geräusch und wählt das passende Bild. "
+			+ "Die vier Antworten werden aus der Bildbibliothek gefüllt; das gewählte Geräusch ist die Lösung.")
 	elif form_type == "other":
 		var task: Dictionary = _tasks[_editing_index] if _editing_index >= 0 and _editing_index < _tasks.size() else {}
 		var original := str(task.get("type", "other"))
@@ -629,7 +629,7 @@ func _autofill_animal_choices() -> void:
 		})
 	_rebuild_choices(choices)
 	_answer_edit.text = AnimalSounds.label(animal_id)
-	_set_status("Tierstimme gewählt: %s. Antworten kannst du unten anpassen." % AnimalSounds.label(animal_id), false)
+	_set_status("Geräusch gewählt: %s. Antworten kannst du unten anpassen." % AnimalSounds.label(animal_id), false)
 
 
 func _task_choices(task: Dictionary, form_type: String) -> Array[Dictionary]:
@@ -889,7 +889,7 @@ func _read_form() -> Dictionary:
 		"animal_sound":
 			var animal_id := _selected_animal_id()
 			if animal_id.is_empty() or not AnimalSounds.has_sound(animal_id):
-				_set_status("Bitte eine Tierstimme wählen.", true)
+				_set_status("Bitte ein Geräusch wählen.", true)
 				return {}
 			var wanted := AnimalSounds.label(animal_id)
 			task["type"] = "audio"
@@ -910,10 +910,10 @@ func _read_form() -> Dictionary:
 				if choice_label == wanted:
 					found = true
 			if entries.size() < 2:
-				_set_status("Mindestens zwei Tierbilder als Antworten eintragen.", true)
+				_set_status("Mindestens zwei Bilder als Antworten eintragen.", true)
 				return {}
 			if not found:
-				_set_status("Das gewählte Tier muss unter den Antworten sein.", true)
+				_set_status("Das gewählte Geräusch muss unter den Antworten sein.", true)
 				return {}
 			task["choices"] = entries
 			task["answer"] = wanted

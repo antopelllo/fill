@@ -21,19 +21,27 @@ kein Build, keine Netzwerkverbindung. Alles läuft im Browser.
 
 1. **Aufgabe bauen** (links): Fach, Klasse, Typ, Frage, Bild, Antworten.
    Die richtige Antwort links ankreuzen. „Aufgabe übernehmen“ sammelt sie ein.
+   Der Typ-Dropdown kommt aus `task_types.js` und enthält **alle**
+   Lesson-Typen. Häufige Typen haben eigene Formulare; bei komplexen Typen
+   erscheinen die Spezialfelder als JSON-Editor mit einer Vorlage, die du
+   direkt bearbeiten kannst.
    **Bild:** Auf „Bild wählen“ klicken, im Fenster suchen (z. B. „Apfel“)
    oder eine Kategorie wählen und das Vorschaubild anklicken. Der Pfad wird
    automatisch gesetzt; tippen ist nicht nötig. Bei „Bild-Auswahl“ hat jede
    Antwort ein eigenes Bild-Kästchen.
-   **Tierstimme:** Typ „Tierstimme (Hören → Bild)“ wählen, Tier aus der Liste
-   suchen, „🔊 Anhören“ testen und „4 Tierbilder einsetzen“ klicken.
+   **Geräusch:** Typ „Geräusch (Hören → Bild)“ wählen, Tier oder Geräusch aus
+   der nach Kategorien sortierten Liste suchen, „🔊 Anhören“ testen und
+   „4 Bilder einsetzen“ klicken.
    **Puzzle:** Typ „Puzzle“ wählen und die Art festlegen: Zahlenhaus,
    fehlende Zahl, Uhrzeit lesen, Zahl nachspuren oder Geräusch zu Bild.
-   Die Lösung wird aus den Feldern berechnet; bei Uhr und Tierstimme werden
+   Die Lösung wird aus den Feldern berechnet; bei Uhr und Geräusch werden
    die Antwortmöglichkeiten automatisch erzeugt.
    **An die richtige Stelle:** Typ „An die richtige Stelle“ wählen, Teile und
    Felder als JSON eintragen; die Lösung wird automatisch berechnet.
 2. **Vorschau prüfen** (Mitte): so sieht es auf dem Kinder-Display aus.
+   Mit **„Testen“** öffnet sich die aktuelle Aufgabe in einer interaktiven
+   Testansicht; „Zurück zum Bearbeiten“ bringt dich ohne Datenverlust in das
+   Formular zurück.
 3. **Paket exportieren** (rechts): Paketname, ID, Version, Autor prüfen,
    „Paket prüfen“, dann „JSON herunterladen“.
 
@@ -66,23 +74,30 @@ ohne erneuten Creator-Export).
 4. Der Workflow hängt die Datei an das GitHub-Release. Der Link kann an
    Eltern/Schulen weitergegeben werden.
 
-## Grenzen (bewusst einfach)
+## Grenzen
 
 - Ein Paket enthält **einen Abschnitt** mit bis zu 50 Aufgaben.
-- Typen: Text-Auswahl, Bild → Wort, Bild-Auswahl, Tierstimme (Hören → Bild),
-  Diktat, Zahleneingabe, Puzzle (Zahlenhaus, fehlende Zahl, Uhrzeit lesen,
-  Zahl nachspuren, Geräusch zu Bild) und An die richtige Stelle (`place_parts`).
-  Bei `place_parts` werden Teile und Felder als JSON eingetragen; die App und
-  der Aufgaben-Generator unterstützen den Typ vollständig.
+- Der Creator rendert alle Typen aus `data/task_types.json`. Für sehr
+  verschachtelte Felder (`pairs`, `sort_bins`, `story_questions`,
+  `scenario_steps`, `criteria`, `code`-Sonderfelder) nutzt er einen
+  JSON-Editor mit Vorlage; der Eltern-Generator bleibt für diese Fälle der
+  komfortablere Editor.
+- `puzzle`, `place_parts` und `size_tap` haben eigene Formulare und berechnen
+  die Lösung automatisch. Bei `place_parts` werden Teile und Felder als JSON
+  eingetragen.
+- Nach Änderungen an der Typdefinition:
+  `godot --headless --path . --script res://tools/export_task_types.gd` und
+  `python3 tools/generate_creator_task_types.py`.
 - Bilder werden nur **referenziert** (`res://assets/...`); es werden keine
   neuen Bilddateien hochgeladen.
-- **Tierstimmen** werden ebenfalls nur referenziert. Bei „Tierstimme“ wählst
-  du ein Tier, hörst die Aufnahme an und setzt mit einem Klick vier Tierbilder
-  als Antworten ein. Exportiert wird eine `audio`-Aufgabe mit `animal`.
+- **Tierstimmen und Geräusche** werden ebenfalls nur referenziert. Bei
+  „Geräusch“ wählst du einen Eintrag, hörst die Aufnahme an und setzt mit einem
+  Klick vier Bilder als Antworten ein. Exportiert wird eine `audio`-Aufgabe mit
+  `animal`.
 - Die Bildliste liegt in `creator/images.js`. Der Generator liest
   `data/picture_index.json`, `data/animal_sounds.json` **und** scannt
   `assets/ui/pictures/` sowie `assets/ui/animals/`. Nach neuen Bildern oder
-  Tierstimmen: `python3 tools/generate_creator_images.py`.
+  Tierstimmen/Geräusche: `python3 tools/generate_creator_images.py`.
   Einträge in `data/picture_index.json` sind optional, geben aber schönere
   Namen/Artikel/Englisch ab.
 - **Neue Bilddateien brauchen ein App-Update.** Ein Content-Paket enthält nur

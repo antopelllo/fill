@@ -15,12 +15,20 @@ const MAX_FALL_SPEED := 1150.0
 const MOVE_SPEED := 540.0
 const MOVE_ACCEL := 2400.0
 const CAMERA_LEAD := 200.0
+# Android-Neigung: gravity.x ist durch Godots Sensor-Remapping immer die
+# Bildschirm-X-Achse, egal ob das Gerät links oder rechts im Querformat liegt.
+const TILT_DEADZONE := 0.045
+const TILT_MAX := 0.42
+const TILT_SMOOTHING := 14.0
+const TILT_CALIBRATION_TIME := 0.35
+const TILT_SENSOR_TIMEOUT := 1.2
 const PLATFORM_WIDTH := 168.0
 const PLATFORM_HEIGHT := 24.0
 # 256-px-Textur; 0.2625 ergibt dieselbe sichtbare Größe wie zuvor 96 px × 0.7.
-const BASE_SPRITE_SCALE := Vector2(0.2625, 0.2625)
+const BASE_SPRITE_SCALE := Vector2(0.29, 0.29)
 
-const FILL_WAVE := preload("res://assets/mascot/fill_wave.png")
+const FILL_RUN := preload("res://assets/mascot/fill_run_side.png")
+const FILL_JUMP := preload("res://assets/mascot/fill_jump_side.png")
 const FILL_CHEER := preload("res://assets/mascot/fill_cheer.png")
 const FILL_SAD := preload("res://assets/mascot/fill_sad.png")
 
@@ -35,7 +43,6 @@ var _touch_axis := 0.0
 var _is_touching_left := false
 var _is_touching_right := false
 var _platform_list: Array[JumpPlatform] = []
-var _cloud_list: Array[CloudPuff] = []
 var _rng := RandomNumberGenerator.new()
 var _squash_tween: Tween
 var _bonus_points := 0
@@ -45,6 +52,14 @@ var _pause_layer: Control
 var _new_best := false
 var _last_camera_y := 360.0
 var _view_width := VIEW_WIDTH
+var _tilt_supported := false
+var _tilt_active := false
+var _tilt_zero := 0.0
+var _tilt_axis := 0.0
+var _tilt_calibration_left := 0.0
+var _tilt_calibration_sum := 0.0
+var _tilt_calibration_count := 0
+var _tilt_missing_time := 0.0
 
 @onready var clouds: Control = $Background/Clouds
 @onready var platforms: Node2D = $Platforms
@@ -71,6 +86,8 @@ var _view_width := VIEW_WIDTH
 func _ready() -> void:
 	_rng.randomize()
 	_view_width = get_viewport_rect().size.x
+	_tilt_supported = OS.get_name() == "Android"
+	_tilt_active = _tilt_supported
 	hud_root.theme = FillTheme.get_theme()
 	_style_ui()
 	back_button.pressed.connect(_on_back_pressed)
@@ -85,11 +102,10 @@ func _ready() -> void:
 	overlay.z_index = 100
 	_pause_layer = GameFx.build_pause_overlay(hud_root, _resume_game, _on_menu_pressed)
 	var pause_button := GameFx.build_pause_button(hud_root, _pause_game)
-	_create_sun()
-	_create_clouds()
-	_create_garden()
+	_create_player_shadow()
 	_reset_world()
 	_apply_safe_area(pause_button)
+	_refresh_control_visibility()
 	overlay_fill.texture = FILL_CHEER
 	if not SaveManager.is_minigames_enabled():
 		_show_overlay("disabled")
@@ -116,7 +132,7 @@ func _style_ui() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	_update_clouds(delta)
+	_update_tilt(delta)
 	if _state != State.PLAYING:
 		return
 	var axis := Input.get_axis("ui_left", "ui_right")
@@ -124,7 +140,7 @@ func _physics_process(delta: float) -> void:
 		axis = -1.0
 	if Input.is_physical_key_pressed(KEY_D):
 		axis = 1.0
-	axis += _touch_axis
+	axis += _touch_axis + _tilt_axis
 	axis = clampf(axis, -1.0, 1.0)
 	player.velocity.x = move_toward(player.velocity.x, axis * MOVE_SPEED, MOVE_ACCEL * delta)
 	player.velocity.y = minf(player.velocity.y + GRAVITY * delta, MAX_FALL_SPEED)
@@ -136,10 +152,19 @@ func _physics_process(delta: float) -> void:
 		player.position.x = _view_width + 50.0
 	elif player.position.x > _view_width + 50.0:
 		player.position.x = -50.0
-	sprite.rotation = clampf(player.velocity.x / MOVE_SPEED, -1.0, 1.0) * 0.16
+	var run_weight := 0.0
+	if player.is_on_floor():
+		run_weight = clampf(absf(player.velocity.x) / MOVE_SPEED, 0.0, 1.0)
+	if absf(player.velocity.x) > 8.0:
+		sprite.flip_h = player.velocity.x < 0.0
+	var wanted_texture := FILL_RUN if player.is_on_floor() else FILL_JUMP
+	if sprite.texture != wanted_texture:
+		sprite.texture = wanted_texture
+	var air_tilt := clampf(player.velocity.y / MAX_FALL_SPEED, -1.0, 1.0) * 0.10
+	sprite.rotation = clampf(player.velocity.x / MOVE_SPEED, -1.0, 1.0) * 0.16 + air_tilt
+	sprite.position.y = sin(Time.get_ticks_msec() * 0.018) * 2.2 * run_weight if run_weight > 0.02 else 0.0
 	if player.position.y < camera.position.y - CAMERA_LEAD:
 		camera.position.y = player.position.y + CAMERA_LEAD
-	_update_cloud_parallax()
 	_height_points = maxi(_height_points, int(maxf(0.0, _start_y - player.position.y) / 8.0))
 	_set_score(_height_points + _bonus_points)
 	_update_stars()
@@ -162,7 +187,9 @@ func _reset_world() -> void:
 	player.velocity = Vector2.ZERO
 	sprite.scale = BASE_SPRITE_SCALE
 	sprite.rotation = 0.0
-	sprite.texture = FILL_WAVE
+	sprite.position = Vector2.ZERO
+	sprite.flip_h = false
+	sprite.texture = FILL_RUN
 	camera.position = Vector2(_view_width * 0.5, 360.0)
 	_last_camera_y = camera.position.y
 	get_tree().paused = false
@@ -181,6 +208,7 @@ func _reset_world() -> void:
 	_touch_axis = 0.0
 	_is_touching_left = false
 	_is_touching_right = false
+	_tilt_axis = 0.0
 	_create_platform(Vector2(_view_width * 0.5, START_Y), "static")
 	for _index in 6:
 		_spawn_next_platform()
@@ -204,8 +232,12 @@ func _begin_play() -> void:
 	if _state != State.COUNTDOWN:
 		return
 	_state = State.PLAYING
+	_start_tilt_calibration()
 	SFXManager.play("pop")
-	GameKit.show_touch_hint(hud_root, "Halte links oder rechts!", "hold", 136.0)
+	if _tilt_active:
+		GameKit.show_touch_hint(hud_root, "Neige dein Gerät!", "tilt", 136.0)
+	else:
+		GameKit.show_touch_hint(hud_root, "Halte links oder rechts!", "hold", 136.0)
 
 
 func _die() -> void:
@@ -232,6 +264,7 @@ func _bounce() -> void:
 	if platform != null:
 		perfect = absf(player.position.x - platform.position.x) < PLATFORM_WIDTH * 0.18
 		platform.on_player_landed()
+	GameFx.burst(self, player.position + Vector2(0, 26), Color("#E7D6B4"), 8, 120.0, 2.6)
 	if spring:
 		SFXManager.play("spring")
 		GameFx.burst(self, player.position + Vector2(0, 18), Color("#FF8A65"), 14, 230.0, 4.0)
@@ -263,6 +296,18 @@ func _landed_platform() -> JumpPlatform:
 		if collider is JumpPlatform:
 			return collider as JumpPlatform
 	return null
+
+
+func _create_player_shadow() -> void:
+	var shadow := Sprite2D.new()
+	shadow.name = "DropShadow"
+	shadow.texture = FILL_RUN
+	shadow.centered = true
+	shadow.position = Vector2(8, 10)
+	shadow.modulate = Color(0.10, 0.05, 0.02, 0.20)
+	shadow.z_index = -1
+	shadow.show_behind_parent = true
+	sprite.add_child(shadow)
 
 
 func _create_platform(at_position: Vector2, type_name: String) -> void:
@@ -375,21 +420,34 @@ func _configure_overlay_content(mode: String) -> void:
 			primary_button.visible = false
 		_:
 			overlay_title.text = "Lemon Jump"
+			var use_tilt := _tilt_supported and _tilt_active
 			if coins > 0:
-				overlay_message.text = "Fill springt automatisch. Halte links oder rechts und sammle Sterne. Eine Münze pro Versuch."
+				if use_tilt:
+					overlay_message.text = "Fill springt automatisch. Neige dein Gerät nach links oder rechts und sammle Sterne. Eine Münze pro Versuch."
+				else:
+					overlay_message.text = "Fill springt automatisch. Halte links oder rechts und sammle Sterne. Eine Münze pro Versuch."
 				primary_button.text = "Spielen (eine Münze)"
 			else:
 				overlay_message.text = "Du brauchst eine Münze für einen Versuch. Verdiene sie in einer Lektion."
 				primary_button.text = "Eine Münze nötig"
 				primary_button.disabled = true
 			if coins > 0:
-				GameKit.add_tutorial(
-					vbox,
-					"hold",
-					["Pfeile halten", "Automatisch springen", "Sterne sammeln"],
-					"Fill springt automatisch. Halte links oder rechts, um zu steuern. Sammle Sterne und lande in der Mitte der Plattform. Eine Münze pro Versuch.",
-					overlay_highscore
-				)
+				if use_tilt:
+					GameKit.add_tutorial(
+						vbox,
+						"tilt",
+						["Gerät neigen", "Automatisch springen", "Sterne sammeln"],
+						"Fill springt automatisch. Neige dein Gerät nach links oder rechts, um zu steuern. Sammle Sterne und lande in der Mitte der Plattform. Eine Münze pro Versuch.",
+						overlay_highscore
+					)
+				else:
+					GameKit.add_tutorial(
+						vbox,
+						"hold",
+						["Pfeile halten", "Automatisch springen", "Sterne sammeln"],
+						"Fill springt automatisch. Halte links oder rechts, um zu steuern. Sammle Sterne und lande in der Mitte der Plattform. Eine Münze pro Versuch.",
+						overlay_highscore
+					)
 	_fill_primary_style(coins)
 	FillTheme.apply_button_skin(menu_button, Color("#E4E9EC"), FillTheme.INK, 22)
 	FillTheme.style_button_text(menu_button, 20, FillTheme.INK)
@@ -424,14 +482,14 @@ func _on_menu_pressed() -> void:
 	SFXManager.play_click()
 	GameKit.stop_voice()
 	get_tree().paused = false
-	get_tree().change_scene_to_file(MAIN_SCENE)
+	SceneTransition.change_scene(MAIN_SCENE)
 
 
 func _on_back_pressed() -> void:
 	SFXManager.play_click()
 	GameKit.stop_voice()
 	get_tree().paused = false
-	get_tree().change_scene_to_file(HUB_SCENE)
+	SceneTransition.change_scene(HUB_SCENE)
 
 
 func _pause_game() -> void:
@@ -445,6 +503,7 @@ func _resume_game() -> void:
 	get_tree().paused = false
 	if _pause_layer != null:
 		_pause_layer.visible = false
+	_start_tilt_calibration()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -513,6 +572,79 @@ func _refresh_touch_axis() -> void:
 		_touch_axis += 1.0
 
 
+## Wandelt den Schwerkraftvektor in eine horizontale Steuerachse um.
+## Godot remappt die Android-Sensorachsen bereits auf den Bildschirm, daher
+## ist gravity.x im Querformat immer die Links-rechts-Achse.
+static func tilt_axis_from_gravity(gravity: Vector3, zero_roll: float = 0.0) -> float:
+	if gravity.length_squared() < 0.0001:
+		return 0.0
+	var roll := gravity.x / gravity.length()
+	var delta := roll - zero_roll
+	var magnitude := absf(delta)
+	if magnitude <= TILT_DEADZONE:
+		return 0.0
+	var strength := clampf(
+		(magnitude - TILT_DEADZONE) / maxf(TILT_MAX - TILT_DEADZONE, 0.0001),
+		0.0,
+		1.0
+	)
+	return strength if delta > 0.0 else -strength
+
+
+func _update_tilt(delta: float) -> void:
+	if not _tilt_supported:
+		return
+	var gravity := Input.get_gravity()
+	if gravity.length_squared() < 0.01:
+		_tilt_missing_time += delta
+		if _tilt_missing_time >= TILT_SENSOR_TIMEOUT:
+			_set_tilt_active(false)
+		_tilt_axis = move_toward(_tilt_axis, 0.0, TILT_SMOOTHING * delta)
+		return
+	_tilt_missing_time = 0.0
+	_set_tilt_active(true)
+	if _state != State.PLAYING:
+		_tilt_axis = move_toward(_tilt_axis, 0.0, TILT_SMOOTHING * delta)
+		return
+	if _tilt_calibration_left > 0.0:
+		_tilt_calibration_left -= delta
+		_tilt_calibration_sum += gravity.x / gravity.length()
+		_tilt_calibration_count += 1
+		if _tilt_calibration_left <= 0.0:
+			_tilt_zero = _tilt_calibration_sum / float(maxi(1, _tilt_calibration_count))
+		_tilt_axis = 0.0
+		return
+	var target := tilt_axis_from_gravity(gravity, _tilt_zero)
+	_tilt_axis = move_toward(_tilt_axis, target, TILT_SMOOTHING * delta)
+
+
+func _start_tilt_calibration() -> void:
+	_tilt_calibration_left = TILT_CALIBRATION_TIME
+	_tilt_calibration_sum = 0.0
+	_tilt_calibration_count = 0
+	_tilt_axis = 0.0
+	var gravity := Input.get_gravity()
+	if gravity.length_squared() > 0.01:
+		_tilt_zero = gravity.x / gravity.length()
+
+
+func _set_tilt_active(active: bool) -> void:
+	if _tilt_active == active:
+		return
+	_tilt_active = active
+	_refresh_control_visibility()
+	if is_instance_valid(overlay) and overlay.visible:
+		_configure_overlay_content(_overlay_mode)
+
+
+func _refresh_control_visibility() -> void:
+	var show_buttons := not (_tilt_supported and _tilt_active)
+	if is_instance_valid(left_button):
+		left_button.visible = show_buttons
+	if is_instance_valid(right_button):
+		right_button.visible = show_buttons
+
+
 func _on_coins_changed(coins: int) -> void:
 	coin_label.text = str(coins)
 	if overlay.visible:
@@ -523,27 +655,6 @@ func _on_coins_changed(coins: int) -> void:
 	var tween := create_tween()
 	tween.tween_property(coin_pill, "scale", Vector2(1.07, 1.07), 0.09)
 	tween.tween_property(coin_pill, "scale", Vector2.ONE, 0.16)
-
-
-func _create_clouds() -> void:
-	for _index in 6:
-		var cloud := CloudPuff.new()
-		cloud.tint = Color(1, 1, 1, 0.7)
-		var height := _rng.randf_range(42.0, 70.0)
-		cloud.custom_minimum_size = Vector2(_rng.randf_range(120.0, 220.0), height)
-		cloud.size = cloud.custom_minimum_size
-		cloud.position = Vector2(_rng.randf_range(-100.0, _view_width), _rng.randf_range(60.0, 440.0))
-		clouds.add_child(cloud)
-		_cloud_list.append(cloud)
-
-
-func _update_clouds(delta: float) -> void:
-	for index in _cloud_list.size():
-		var cloud := _cloud_list[index]
-		cloud.position.x -= (9.0 + float(index) * 1.7) * delta
-		if cloud.position.x + cloud.size.x < 0.0:
-			cloud.position.x = _view_width + _rng.randf_range(40.0, 200.0)
-			cloud.position.y = _rng.randf_range(60.0, 440.0)
 
 
 func _set_score(value: int) -> void:
@@ -578,32 +689,3 @@ func _check_milestones() -> void:
 	GameFx.burst(self, player.position, FillTheme.YELLOW, 14, 200.0, 4.0)
 	GameFx.floating_text(self, player.position + Vector2(0, -64), "Super!", FillTheme.YELLOW, 24)
 	GameFx.pulse(score_label, Vector2(1.12, 1.12), 0.14)
-
-
-func _create_sun() -> void:
-	var sun := GameSun.new()
-	sun.size = Vector2(150, 150)
-	sun.position = Vector2(_view_width - 330.0, 42.0)
-	sun.modulate = Color(1, 1, 1, 0.9)
-	$Background.add_child(sun)
-	$Background.move_child(sun, 1)
-
-
-func _create_garden() -> void:
-	var garden := GardenDecor.new()
-	garden.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	$Background.add_child(garden)
-
-
-func _update_cloud_parallax() -> void:
-	var delta_y := camera.position.y - _last_camera_y
-	_last_camera_y = camera.position.y
-	if absf(delta_y) < 0.01:
-		return
-	for cloud in _cloud_list:
-		cloud.position.y -= delta_y * 0.35
-		if cloud.position.y < -160.0:
-			cloud.position.y = 900.0 + _rng.randf_range(0.0, 300.0)
-			cloud.position.x = _rng.randf_range(-100.0, _view_width)
-		elif cloud.position.y > 1000.0:
-			cloud.position.y = -120.0

@@ -222,12 +222,22 @@ func clear_selection() -> void:
 	selection_changed.emit("")
 
 
+func begin_drag(piece_id: String) -> void:
+	if not _enabled or not _interactive:
+		return
+	if not _pieces.has(piece_id) or is_piece_used(piece_id):
+		return
+	_selected_piece = piece_id
+	_update_slot_selection()
+	selection_changed.emit(_selected_piece)
+
+
 func set_enabled_state(enabled: bool) -> void:
 	_enabled = enabled and _interactive
 	_selected_piece = ""
-	_update_slot_selection()
 	for slot in _slots:
 		slot.set_enabled_state(_enabled)
+	_update_slot_selection()
 	selection_changed.emit("")
 
 
@@ -306,8 +316,17 @@ func _on_slot_dropped(slot_id: String, piece_id: String) -> void:
 
 
 func _update_slot_selection() -> void:
+	var selected_value := ""
+	if not _selected_piece.is_empty():
+		selected_value = get_piece_value(_selected_piece)
+	var has_selection := not selected_value.is_empty()
 	for slot in _slots:
+		var slot_id := slot.slot_id
+		var matches := has_selection \
+			and str(_slot_expected.get(slot_id, "")) == selected_value \
+			and not slot.is_occupied()
 		slot.set_selected_piece(_selected_piece)
+		slot.set_target_state(has_selection, matches)
 
 
 func get_available_piece_id_for_slot(slot_id: String) -> String:

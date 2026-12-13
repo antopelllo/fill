@@ -1,5 +1,7 @@
 extends Node
 
+const MAX_COINS := 9999
+
 signal coins_changed(coins: int)
 signal coins_added(amount: int, coins: int)
 signal coins_spent(amount: int, coins: int)
@@ -13,7 +15,7 @@ func _ready() -> void:
 
 
 func get_coins() -> int:
-	return maxi(0, int(SaveManager.get_root("coins", 0)))
+	return clampi(int(SaveManager.get_root("coins", 0)), 0, MAX_COINS)
 
 
 func can_afford(amount: int) -> bool:
@@ -24,10 +26,13 @@ func add_coins(amount: int) -> int:
 	var current := get_coins()
 	if amount <= 0:
 		return current
-	var new_total := current + amount
+	var new_total := mini(current + amount, MAX_COINS)
+	var added := new_total - current
+	if added <= 0:
+		return current
 	SaveManager.set_root("coins", new_total, true)
 	coins_changed.emit(new_total)
-	coins_added.emit(amount, new_total)
+	coins_added.emit(added, new_total)
 	return new_total
 
 

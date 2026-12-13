@@ -532,7 +532,7 @@ func _refresh_profile() -> void:
 	var profile := SaveManager.get_profile()
 	_profile_name.text = SaveManager.get_profile_name()
 	_profile_grade.text = _grade_label(SaveManager.get_selected_grade())
-	_profile_avatar.texture = FillTheme.avatar_texture(str(profile.get("avatar", "girl")))
+	_profile_avatar.texture = AvatarComposer.texture_for_profile(profile)
 
 
 func _refresh_coins() -> void:
@@ -611,14 +611,21 @@ func _refresh_review() -> void:
 func _refresh_stickers() -> void:
 	for child in _sticker_row.get_children():
 		child.queue_free()
-	var stickers := RewardManager.get_stickers()
-	var count := stickers.size()
-	_sticker_count_label.text = str(count)
+	var stickers := RewardManager.get_recent_stickers(3)
+	var count := RewardManager.get_sticker_count()
+	var total := RewardManager.get_total_sticker_count()
+	var new_count := RewardManager.get_new_sticker_count()
+	_sticker_count_label.text = "%d/%d" % [count, total]
+	_sticker_count_label.tooltip_text = "%d neue Sticker" % new_count if new_count > 0 else ""
+	_sticker_count_label.add_theme_color_override(
+		"font_color",
+		FillTheme.LEMON_DARK if new_count > 0 else FillTheme.TEAL_DEEP
+	)
 	for index in 3:
 		var slot := PanelContainer.new()
 		slot.custom_minimum_size = Vector2(68, 68)
 		slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var filled := index < count
+		var filled := index < stickers.size()
 		var style := FillTheme.rounded_style(Color("#F4F8F9") if filled else Color("#F8FAFB"), 18, 0, 0)
 		style.border_color = Color("#D7E2E7") if not filled else Color(1, 1, 1, 0)
 		style.border_width_left = 2 if not filled else 0
@@ -628,7 +635,7 @@ func _refresh_stickers() -> void:
 		slot.add_theme_stylebox_override("panel", style)
 		_sticker_row.add_child(slot)
 		var icon := TextureRect.new()
-		icon.custom_minimum_size = Vector2(42, 42)
+		icon.custom_minimum_size = Vector2(58, 58)
 		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -641,6 +648,9 @@ func _refresh_stickers() -> void:
 
 
 func _sticker_icon(sticker: Dictionary) -> Texture2D:
+	var art := str(sticker.get("art", ""))
+	if not art.is_empty() and ResourceLoader.exists(art):
+		return load(art) as Texture2D
 	if str(sticker.get("kind", "")) == "quest":
 		return ICON_TROPHY
 	var subject_id := str(sticker.get("subject", ""))
@@ -738,6 +748,10 @@ func _on_subject_selected(subject_id: String) -> void:
 	if not SubjectRegistry.is_active(subject_id):
 		_show_coming_soon(_subject_name(subject_id))
 		return
+	SceneTransition.run_wipe(_open_grade_selector.bind(subject))
+
+
+func _open_grade_selector(subject: Dictionary) -> void:
 	var selector := _open_overlay(GRADE_SELECTOR_SCENE) as GradeSelector
 	if selector == null:
 		return
@@ -761,7 +775,7 @@ func _start_subject(subject_id: String, grade: int) -> void:
 	SaveManager.set_selected_grade(grade)
 	var scene_path := SubjectRegistry.get_scene_path(subject_id)
 	if not scene_path.is_empty() and ResourceLoader.exists(scene_path):
-		get_tree().change_scene_to_file(scene_path)
+		SceneTransition.change_scene(scene_path)
 		return
 	_show_coming_soon(_subject_name(subject_id), "Die Aufgaben für dieses Fach werden gerade vorbereitet.")
 
@@ -804,7 +818,8 @@ func _on_minigame_selected(_game_id: String, scene_path: String) -> void:
 	if scene_path.is_empty() or not ResourceLoader.exists(scene_path):
 		_show_toast("Dieses Mini-Spiel wird gerade vorbereitet.")
 		return
-	get_tree().change_scene_to_file(scene_path)
+	MinigameCabinet.pending_game_path = scene_path
+	SceneTransition.change_scene("res://src/core_ui/MinigameCabinet.tscn")
 
 
 func _on_parent_pressed() -> void:

@@ -24,13 +24,16 @@ Die folgenden Bestandteile gehören Dritten und stehen unter eigenen Lizenzen.
 | Noto Sans, Noto Sans Math, Noto Sans Symbols 2 | `assets/fonts/` | SIL OFL 1.1 | Copyright The Noto Project Authors; Volltext: `LICENSES/OFL-1.1.txt` |
 | fill_tts.js (gebündelte Browser-Brücke) | `assets/tts/web/` | MIT | ONNX Runtime Web, piper-tts-web, piper-wasm, Piper; Hinweise am Datei-Ende, `LICENSES/MIT-WebTTS.txt` |
 | Tierstimmen | `assets/audio/animals/` | CC0 1.0, Public Domain, CC BY 3.0, CC BY 4.0 | Quellen, Urheber und Lizenzen: `LICENSES/ANIMAL-SOUNDS.md`, maschinenlesbar: `data/animal_sounds.json` |
+| Geräusche | `assets/audio/sounds/` | CC0 1.0 | Quellen und Lizenzen: `LICENSES/SOUNDS.md`, maschinenlesbar: `data/animal_sounds.json` |
 | Recraft-basierte Kunst-Assets | `assets/mascot/`, `assets/ui/home/`, `assets/ui/fuehrerschein/`, `assets/ui/minigames/` | Fill Art License 1.0 | Dateiliste: `LICENSES/ART-ASSETS.md`; Nutzung/Weitergabe erlaubt, kein KI-Training |
 
 ## Recraft-basierte Kunst-Assets
 
-Die Fill-Posen, Home-Bühnen, Führerschein- und Zertifikatsbilder sowie die
-Welt-Requisiten wurden im Dezember 2026 mit **Recraft** auf einem
-**Basic-/Paid-Plan** erstellt. Nach den Recraft-Bedingungen besitzt das
+Die Fill-Posen, Home-Bühnen, Führerschein- und Zertifikatsbilder, die
+Welt-Requisiten sowie die drei Mini-Game-Hintergründe wurden im Dezember 2026
+mit **Recraft** auf einem **Basic-/Paid-Plan** erstellt. Die zusätzlichen
+Fill-Posen für Fill Flight und Lemon Jump sind Recraft-`image_edit`-Ableitungen
+der bestehenden Fill-Serie. Nach den Recraft-Bedingungen besitzt das
 Projekt die damit erzeugten Assets und darf sie kommerziell nutzen; die
 Assets dürfen aber **nicht zum Training von KI-Modellen** verwendet werden.
 Diese Bedingung wird mit der Fill Art License 1.0 weitergegeben.
@@ -52,13 +55,23 @@ normiert, OGG Vorbis) ist dokumentiert. Die MIT-Lizenz des Quellcodes bleibt
 unberührt; die Kunst-Assets stehen unter der Fill Art License 1.0. Vollständige Tabelle: `LICENSES/ANIMAL-SOUNDS.md`; maschinenlesbar:
 `data/animal_sounds.json`.
 
+## Geräusche
+
+18 weitere Aufnahmen liegen in `assets/audio/sounds/` (Fahrzeuge, Berufe,
+Natur und Alltag: u. a. Auto, Fahrrad, Schiff, Feuerwehr-Sirene, Traktor,
+Flugzeug, Gewitter, Regen, Wind, Handy, Uhr, Schlüssel, Kanne, Ball, Radio,
+Haus-Klingel, Computer-Tastatur und Herzschlag). Alle stehen unter
+**CC0 1.0**; Urheber müssen nicht genannt werden. Quellen, Titel und
+Bearbeitung: `LICENSES/SOUNDS.md`; maschinenlesbar:
+`data/animal_sounds.json`.
+
 ## Piper-Paket (Web-Release: enthalten; Android: nicht; Linux: optional)
 
-Der **Web-Release** enthält die neuronalen Stimmen, Piper-WASM und ONNX Runtime
-fest. Die Android-APK (inkl. F-Droid) enthält das Paket **nicht** und nutzt die
-System-TTS. Für Linux liegt es optional unter `assets/tts/piper/` bzw. wird mit
-`tools/fetch_piper.sh` installiert. Wegen **espeak-ng (GPLv3+)** gilt für den
-Web-Release:
+Der **Web-Release** enthält die neuronalen Medium-Stimmen, Piper-WASM und ONNX
+Runtime fest. Die Android-APK (inkl. F-Droid) enthält das Paket **nicht** und
+nutzt die System-TTS. Für Linux liegt es optional unter `assets/tts/piper/` bzw.
+wird mit `tools/fetch_piper.sh` installiert. Wegen **espeak-ng (GPLv3+)** gilt
+für den Web-Release:
 
 - GPLv3-Text: `LICENSES/GPL-3.0.txt`
 - Quellenangebot: `LICENSES/SOURCE-OFFER.md` (wird als `SOURCE-OFFER.md` in den
@@ -76,9 +89,13 @@ Im Paket enthalten:
 - **libtashkeel_model.ort** (nur Arabisch) wird von Fill nicht genutzt; beim
   Installieren entfernen oder Lizenz separat prüfen.
 
-- **Stimmen:** `de_DE-thorsten-high` (Thorsten-Voice, Datensatz CC0) und
-  `en_GB-cori-high` (LibriVox, public domain); Stimmen-Repository MIT.
-  Model Cards unter `assets/tts/piper/`.
+- **Stimmen im Web-Build:** `de_DE-thorsten-medium` (Thorsten-Voice, Datensatz
+  CC0) und `en_GB-cori-medium` (Cori Samuel, Hi-Fi TTS, **CC BY 4.0**, NVIDIA
+  Corporation; Namensnennung siehe `LICENSES/TTS-VOICES.md`).
+  Stimmen-Repository MIT; Model Cards unter `assets/tts/piper/`.
+  Die optionalen Linux-High-Stimmen `de_DE-thorsten-high` (CC0) und
+  `en_GB-cori-high` (LibriVox, public domain) sind **nicht** Teil des
+  Web-Builds.
 
 Der Fill-Quellcode bleibt MIT; der Web-Release ist als Kombination
 „MIT + GPLv3 (espeak-ng)“ gekennzeichnet. `FILL_NO_PIPER=1 tools/build_web.sh`
@@ -120,7 +137,8 @@ durchgeführt und wird vor einer kommerziellen Veröffentlichung empfohlen.
 - `assets/ui/subjects/*.png`: Fächer-Kacheln (Buch, Chip, Abakus, Sprechblasen,
   Globus, Kopfhörer), in Aseprite neu gezeichnet (140×140 px, 70×70-Quellen).
 - `assets/audio/`: Tierstimmen (17 Dateien, Herkunft und Lizenzen siehe
-  `LICENSES/ANIMAL-SOUNDS.md`); alle übrigen Soundeffekte werden prozedural in
+  `LICENSES/ANIMAL-SOUNDS.md`) und Geräusche (18 Dateien, siehe
+  `LICENSES/SOUNDS.md`); alle übrigen Soundeffekte werden prozedural in
   `SFXManager.gd` erzeugt (keine weiteren Fremd-Samples).
 - Schriften: Noto Sans/Math/Symbols, OFL 1.1 (siehe oben).
 - `beispiel bilder/`, `bug screenshots/`: keine App-Assets; per `.gitignore`

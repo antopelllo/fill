@@ -10,7 +10,7 @@ from __future__ import annotations
 import json
 import re
 import sys
-from collections import deque
+from collections import Counter, defaultdict, deque
 from itertools import permutations
 from pathlib import Path
 from typing import Any
@@ -21,6 +21,28 @@ from generate_code_specials import simulate_tap as special_tap_solution
 from generate_code_specials import simulate_code as special_code_solution
 LESSONS_DIR = ROOT / "data" / "lessons"
 PICTURE_INDEX = ROOT / "data" / "picture_index.json"
+SOUND_MANIFEST = ROOT / "data" / "animal_sounds.json"
+
+
+def load_sound_files() -> dict[str, Path]:
+    """ID -> Audiodatei aus dem gemeinsamen Tierstimmen-/Geräusche-Manifest."""
+    result: dict[str, Path] = {}
+    try:
+        manifest = json.loads(SOUND_MANIFEST.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return result
+    for entry in manifest.get("sounds", []):
+        if not isinstance(entry, dict):
+            continue
+        sound_id = str(entry.get("id", "")).strip()
+        if not sound_id:
+            continue
+        rel = str(entry.get("file", "")).removeprefix("res://")
+        result[sound_id] = ROOT / rel
+    return result
+
+
+SOUND_FILES = load_sound_files()
 
 FILE_META = {
     "deutsch": {"subject": "fill_deutsch", "prefix": "de_", "language": "de"},
@@ -79,7 +101,11 @@ warnings: list[str] = []
 id_locations: dict[str, str] = {}
 duplicate_keys: dict[tuple[str, str], str] = {}
 choice_position_warnings: list[str] = []
-stats = {"files": 0, "sections": 0, "tasks": 0, "code": 0, "choice": 0, "dictation": 0, "order": 0, "numpad": 0, "size_tap": 0}
+stats = {"files": 0, "sections": 0, "tasks": 0, "code": 0, "choice": 0, "dictation": 0, "order": 0, "numpad": 0, "size_tap": 0, "duplicate_signatures": 0}
+type_counts: Counter[str] = Counter()
+type_by_subject: defaultdict[str, Counter[str]] = defaultdict(Counter)
+type_by_grade: defaultdict[int, Counter[str]] = defaultdict(Counter)
+section_diversity: list[tuple[str, str, int, Counter[str]]] = []
 
 
 def fail(location: str, message: str) -> None:
@@ -166,6 +192,89 @@ load_picture_grammar()
 ARTICLE_NOUN_RE = re.compile(
     r"\b(der|die|das|den|dem|des|ein|eine|einen|einem|einer|eines)\s+([A-ZÄÖÜ][A-Za-zÄÖÜäöüß-]*)"
 )
+
+
+GENERIC_PROMPTS = {
+    "ziehe das richtige wort in das feld.",
+    "ziehe die richtige antwort in das feld.",
+    "drag the correct answer.",
+    "drag the correct picture.",
+    "choose the correct answer.",
+    "wähle die richtige antwort.",
+}
+GENERIC_TEACH_PROMPTS = {"welches wort passt?", "was passt?", "welches bild passt?"}
+LISTENING_PROMPT_RE = re.compile(
+    r"(welches wort hörst du|welches geräusch hörst du|hör zu|höre zu|\blisten\b|\bhear\b|\bsound\b)"
+)
+SPOKEN_INSTRUCTION_RE = re.compile(
+    r"^(hör|hoer|listen|choose|drag|wähle|waehle|tippe|drücke|druecke|which|welche)"
+)
+
+
+def validate_question_quality(
+    task: dict[str, Any], location: str, task_type: str
+) -> None:
+    """Catch tasks that do not tell the child what to do (or what to hear)."""
+    prompt = str(task.get("prompt", "")).strip()
+    prompt_lower = prompt.lower()
+    spoken = str(task.get("spoken", "")).strip()
+    choices_value = task.get("choices", [])
+    choices = choices_value if isinstance(choices_value, list) else []
+    has_audio = bool(task.get("animal") or task.get("audio_path") or task.get("audio"))
+    has_context = any(
+        str(task.get(key, "")).strip()
+        for key in ("passage", "context", "info", "explanation", "command")
+    )
+
+    if prompt_lower in GENERIC_PROMPTS:
+        fail(location, f"prompt is only a generic instruction, no question: {prompt!r}")
+    if prompt_lower in GENERIC_TEACH_PROMPTS and not has_context:
+        fail(location, f"prompt has no question and no context: {prompt!r}")
+
+    if "ziehe" in prompt_lower and task_type not in {
+        "drag", "place_parts", "drag_count", "puzzle", "code"
+    }:
+        fail(location, f"prompt says 'Ziehe', but task type is {task_type!r}")
+    if prompt_lower.startswith("schreibe") and task_type not in {
+        "keyboard", "dictation", "code", "trace", "numpad"
+    }:
+        fail(location, f"prompt says 'Schreibe', but task type is {task_type!r}")
+    if (
+        task_type == "keyboard"
+        and choices
+        and re.match(r"^(drücke|druecke|tippe|wähle|waehle)\b", prompt_lower)
+    ):
+        fail(location, "keyboard task shows choices and asks to tap; use choice or drag")
+
+    answers: list[str] = []
+    answer = str(task.get("answer", "")).strip()
+    if answer:
+        answers.append(answer)
+    extra = task.get("answers", [])
+    if isinstance(extra, list):
+        answers.extend(str(item).strip() for item in extra)
+    spoken_is_answer = any(
+        part.strip().lower() == spoken.lower()
+        for candidate in answers
+        for part in candidate.split("|")
+    )
+
+    listening = bool(LISTENING_PROMPT_RE.search(prompt_lower))
+    instruction_spoken = bool(SPOKEN_INSTRUCTION_RE.match(spoken.lower()))
+    if listening and task_type in {"choice", "drag", "visual_choice"}:
+        if not spoken and not has_audio:
+            fail(location, "listening task has no spoken/audio target")
+        elif spoken and not has_audio:
+            if spoken.lower() == prompt_lower or (instruction_spoken and not spoken_is_answer):
+                fail(location, "listening task speaks its instruction, not the target")
+            elif answers and not spoken_is_answer:
+                warn(location, "spoken target is not one of the answers")
+
+    if task_type == "audio" and not has_audio:
+        if not spoken:
+            fail(location, "audio task has no audio, animal or spoken target")
+        elif spoken.lower() == prompt_lower or instruction_spoken:
+            fail(location, "audio task speaks its instruction, not the target")
 
 
 def validate_german_grammar(task: dict[str, Any], location: str) -> None:
@@ -275,6 +384,7 @@ def validate_file(path: Path) -> None:
         task_re = re.compile(rf"^{re.escape(section_id)}_t([0-9]{{2}})$")
         choice_total = 0
         choice_first = 0
+        section_counter: Counter[str] = Counter()
         stats["tasks"] += len(tasks)
         for task_index, task in enumerate(tasks):
             if not isinstance(task, dict):
@@ -297,6 +407,10 @@ def validate_file(path: Path) -> None:
             if task_type not in KNOWN_TASK_TYPES:
                 fail(location, f"unknown or missing task type '{task_type_raw}'")
                 continue
+            type_counts[task_type] += 1
+            type_by_subject[str(meta["subject"])][task_type] += 1
+            type_by_grade[grade][task_type] += 1
+            section_counter[task_type] += 1
             if task_type == "code":
                 stats["code"] += 1
             elif task_type == "dictation":
@@ -315,6 +429,8 @@ def validate_file(path: Path) -> None:
                 prompt = ""
             elif len(prompt) > 100:
                 warn(location, f"prompt is {len(prompt)} characters (limit 100)")
+            if prompt.lower().startswith("welches wort hörst du") and task_type not in {"audio", "drag"}:
+                fail(location, "Hör-Aufgabe 'Welches Wort hörst du?' muss type audio oder drag sein")
             spoken = task.get("spoken")
             if spoken is not None and not isinstance(spoken, str):
                 fail(location, "spoken must be a string")
@@ -327,6 +443,30 @@ def validate_file(path: Path) -> None:
             prompt_image = task.get("prompt_image")
             if prompt_image is not None:
                 resolve_res_path(prompt_image, location, "prompt_image")
+            picture_prompt = (
+                re.search(
+                    r"(zum Bild|Welches Bild|Finde das Bild|auf das (?:passende |richtige )?Bild|Bild zu|Bild und Wort)",
+                    prompt,
+                    re.IGNORECASE,
+                )
+                if isinstance(prompt, str)
+                else None
+            )
+            if picture_prompt is not None:
+                picture_types = {"choice", "drag", "audio", "visual_choice", "dictation", "keyboard", "puzzle"}
+                if task_type in picture_types:
+                    choices_value = task.get("choices")
+                    has_image_choice = (
+                        isinstance(choices_value, list)
+                        and any(
+                            isinstance(option, dict) and str(option.get("image", "")).strip()
+                            for option in choices_value
+                        )
+                    )
+                    has_prompt_image = isinstance(prompt_image, str) and bool(prompt_image.strip())
+                    if not has_image_choice and not has_prompt_image:
+                        fail(location, "Bild-Aufgabe ohne prompt_image oder Bild-Antworten")
+            validate_question_quality(task, location, task_type)
             if task_type == "dictation":
                 validate_dictation(task, location)
             elif task_type in {"choice", "drag", "audio", "visual_choice"}:
@@ -391,6 +531,7 @@ def validate_file(path: Path) -> None:
                     fail(location, "keyboard task needs an answer")
             if prefix in {"deutsch", "sachunterricht", "medien"}:
                 validate_german_grammar(task, location)
+        section_diversity.append((str(meta["subject"]), str(section_id), len(tasks), section_counter))
         if choice_total >= 3 and choice_first / choice_total > 0.6:
             message = f"{choice_first}/{choice_total} choice answers at position 1"
             choice_position_warnings.append(f"{section_location}: {message}")
@@ -494,13 +635,13 @@ def validate_choices(task: dict[str, Any], location: str, task_type: str) -> boo
         has_animal = False
         if animal is not None:
             if not isinstance(animal, str) or not re.fullmatch(r"[a-z0-9_]+", animal):
-                fail(location, f"invalid animal id {animal!r}")
-            elif not (ROOT / "assets" / "audio" / "animals" / f"{animal}.ogg").exists():
-                fail(location, f"unknown animal sound '{animal}'")
+                fail(location, f"invalid sound id {animal!r}")
+            elif not SOUND_FILES.get(animal, Path("/nonexistent")).exists():
+                fail(location, f"unknown animal or sound id '{animal}'")
             else:
                 has_animal = True
         if (not isinstance(task.get("spoken"), str) or not str(task.get("spoken")).strip()) and audio_path is None and not has_animal:
-            fail(location, "audio task needs spoken, an audio file or an animal sound")
+            fail(location, "audio task needs spoken, an audio file or a catalog sound")
     if task_type == "visual_choice":
         left = as_int(task.get("left"))
         right = as_int(task.get("right"))
@@ -1046,9 +1187,9 @@ def validate_puzzle(task: dict[str, Any], location: str) -> None:
         if validate_choices(task, location, "drag"):
             animal = task.get("animal")
             if not isinstance(animal, str) or not re.fullmatch(r"[a-z0-9_]+", animal):
-                fail(location, "sound_picture needs a valid animal id")
-            elif not (ROOT / "assets" / "audio" / "animals" / f"{animal}.ogg").exists():
-                fail(location, f"sound_picture animal sound '{animal}' is unknown")
+                fail(location, "sound_picture needs a valid sound id")
+            elif not SOUND_FILES.get(animal, Path("/nonexistent")).exists():
+                fail(location, f"sound_picture sound '{animal}' is unknown")
     else:
         fail(location, "puzzle needs puzzle_kind (number_house, missing_number, clock_read, number_trace, sound_picture)")
 
@@ -1740,6 +1881,7 @@ def validate_picture_index() -> None:
 
 
 def validate_duplicates() -> None:
+    signature_seen: dict[tuple[str, str], str] = {}
     for path in sorted(LESSONS_DIR.glob("*.json")):
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
@@ -1754,6 +1896,17 @@ def validate_duplicates() -> None:
             for task in section.get("tasks", []):
                 if not isinstance(task, dict):
                     continue
+                if task.get("type") != "code":
+                    signature = json.dumps(
+                        {key: value for key, value in task.items() if key != "id"},
+                        sort_keys=True,
+                        ensure_ascii=False,
+                    )
+                    signature_key = (section_id, signature)
+                    if signature_key in signature_seen:
+                        stats["duplicate_signatures"] += 1
+                    else:
+                        signature_seen[signature_key] = str(task.get("id", "?"))
                 answer = task.get("answer")
                 prompt = task.get("prompt")
                 if not isinstance(answer, str) or not isinstance(prompt, str):
@@ -1766,6 +1919,38 @@ def validate_duplicates() -> None:
                     warn(location, f"duplicate prompt+answer (also {duplicate_keys[key]})")
                 else:
                     duplicate_keys[key] = location
+
+
+def effective_type_count(counter: Counter[str]) -> float:
+    total = sum(counter.values())
+    if total <= 0:
+        return 0.0
+    return 1.0 / sum((value / total) ** 2 for value in counter.values())
+
+
+def print_type_report() -> None:
+    total = sum(type_counts.values())
+    print("\n=== Aufgabentyp-Report ===")
+    for task_type, count in type_counts.most_common():
+        print(f"{task_type:16s}{count:5d}  {count / total * 100:5.1f}%")
+    unused = sorted(task_type for task_type in KNOWN_TASK_TYPES if type_counts[task_type] == 0)
+    print("Statisch ungenutzt: " + (", ".join(unused) if unused else "keine"))
+    print("Hinweis: FillMath erzeugt visual_numpad, visual_choice, drag_count, number_line,")
+    print("         balance, bar_model, clock_set und money_pay zur Laufzeit.")
+    print(f"Doppelte Task-Signaturen (ohne id): {stats['duplicate_signatures']}")
+    print()
+    for subject_id in sorted(type_by_subject):
+        counter = type_by_subject[subject_id]
+        subject_total = sum(counter.values())
+        top3 = sum(value for _, value in counter.most_common(3))
+        sections = [entry for entry in section_diversity if entry[0] == subject_id]
+        mono = sum(1 for entry in sections if len(entry[3]) == 1)
+        print(
+            f"{subject_id:18s} Aufgaben={subject_total:4d}  Typen={len(counter):2d}  "
+            f"effektiv={effective_type_count(counter):4.1f}  "
+            f"Top3={top3 / subject_total * 100:5.1f}%  "
+            f"mono={mono}/{len(sections)}"
+        )
 
 
 def main() -> int:
@@ -1786,6 +1971,8 @@ def main() -> int:
           f"({stats['code']} code, {stats['choice']} choice/drag/audio, {stats['dictation']} dictation, "
           f"{stats['numpad']} numpad/visual, {stats['order']} order, {stats['size_tap']} size_tap).")
     print(f"{len(errors)} errors, {len(warnings)} warnings")
+    if "--report" in sys.argv[1:]:
+        print_type_report()
     return 1 if errors else 0
 
 

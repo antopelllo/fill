@@ -17,6 +17,7 @@ const FILL_CHEER := preload("res://assets/mascot/fill_cheer.png")
 const FILL_SAD := preload("res://assets/mascot/fill_sad.png")
 const CHECK_ICON := preload("res://assets/ui/icon_check.png")
 const CROSS_ICON := preload("res://assets/ui/icon_cross.png")
+const STICKER_UNLOCK_SCENE := preload("res://src/core_ui/StickerUnlockView.tscn")
 
 var _subject: Dictionary = {}
 var _grade := 0
@@ -28,6 +29,8 @@ var _mistakes := 0
 var _session_active := false
 var _input_locked := false
 var _running := false
+var _session_stickers: Array[Dictionary] = []
+var _sticker_unlock_view: Control
 var _launch: Dictionary = {}
 var _start_cell := Vector2i.ZERO
 var _goal := Vector2i.ZERO
@@ -138,6 +141,7 @@ func _ready() -> void:
 	restart_button.pressed.connect(_on_restart_pressed)
 	menu_button.pressed.connect(_on_menu_pressed)
 	CoinManager.coins_changed.connect(_on_coins_changed)
+	RewardManager.sticker_unlocked.connect(_on_sticker_unlocked)
 	_on_coins_changed(CoinManager.get_coins())
 	_start_section()
 
@@ -469,6 +473,8 @@ func _on_reset_pressed() -> void:
 func _start_section() -> void:
 	if _session_active:
 		AnalyticsManager.end_session(SUBJECT_ID)
+	_session_stickers.clear()
+	_clear_sticker_unlock()
 	_session_active = false
 	_running = false
 	_input_locked = false
@@ -476,9 +482,13 @@ func _start_section() -> void:
 	if not SubjectRegistry.is_grade_supported(SUBJECT_ID, _grade):
 		_grade = SubjectRegistry.nearest_supported_grade(SUBJECT_ID, _grade)
 	if _launch.is_empty():
-		_launch = FuehrerscheinManager.consume_launch(SUBJECT_ID, _grade)
+		_launch = LessonLaunchManager.consume_launch(SUBJECT_ID, _grade)
+		if _launch.is_empty():
+			_launch = FuehrerscheinManager.consume_launch(SUBJECT_ID, _grade)
 	var launch_mode := str(_launch.get("mode", ""))
-	if launch_mode == "module":
+	if LessonLaunchManager.is_custom_launch(_launch):
+		_tasks = LessonLaunchManager.load_tasks(_launch)
+	elif launch_mode == "module":
 		_tasks = CodeLessonLoader.load_tasks_by_id(_grade, str(_launch.get("section_id", "")))
 	elif launch_mode == "exam":
 		var scheme_id := str(_launch.get("scheme_id", ""))
@@ -500,6 +510,20 @@ func _start_section() -> void:
 		return
 	progress_tracker.setup(_tasks.size())
 	_session_active = true
+	var lesson_mode := "regular"
+	if LessonLaunchManager.is_custom_launch(_launch):
+		lesson_mode = "custom"
+	elif launch_mode == "module" or launch_mode == "exam":
+		lesson_mode = "fuehrerschein"
+	if lesson_mode == "regular":
+		var first_task: Dictionary = _tasks[0]
+		SaveManager.set_last_lesson(
+			SUBJECT_ID,
+			_grade,
+			str(first_task.get("section_id", "")),
+			str(first_task.get("section_title", "")),
+			lesson_mode
+		)
 	AnalyticsManager.start_session(SUBJECT_ID)
 	AnalyticsManager.record_section_started(SUBJECT_ID)
 	_load_task(0)
@@ -1348,6 +1372,7 @@ func _finish_section() -> void:
 	AnalyticsManager.end_session(SUBJECT_ID)
 	var is_exam := FuehrerscheinManager.is_exam_launch(_launch)
 	var is_module := FuehrerscheinManager.is_module_launch(_launch)
+	var is_custom := LessonLaunchManager.is_custom_launch(_launch)
 	var threshold_ratio := SUCCESS_RATIO
 	if is_exam:
 		threshold_ratio = _exam_pass_ratio()
@@ -1361,13 +1386,14 @@ func _finish_section() -> void:
 				CoinManager.add_coins(1)
 		else:
 			AnalyticsManager.record_section_completed(SUBJECT_ID)
-			RewardManager.record_section_completed(SUBJECT_ID, str(_task.get("section_id", "")), str(_task.get("section_title", "")))
-			var should_advance := true
-			if is_module:
-				var launch_index := int(_launch.get("section_index", -1))
-				should_advance = launch_index < 0 or launch_index == SaveManager.get_section_index(SUBJECT_ID, _grade)
-			if should_advance:
-				SaveManager.advance_section(SUBJECT_ID, _grade)
+			RewardManager.record_section_completed(SUBJECT_ID, str(_task.get("section_id", "")), str(_task.get("section_title", "")), _grade)
+			if not is_custom:
+				var should_advance := true
+				if is_module:
+					var launch_index := int(_launch.get("section_index", -1))
+					should_advance = launch_index < 0 or launch_index == SaveManager.get_section_index(SUBJECT_ID, _grade)
+				if should_advance:
+					SaveManager.advance_section(SUBJECT_ID, _grade)
 			CoinManager.add_coins(1)
 	result_fill.texture = FILL_CHEER if success else FILL_SAD
 	result_title.text = "Super gemacht!" if success else "Das war knapp!"
@@ -1381,6 +1407,10 @@ func _finish_section() -> void:
 			result_title.text = "Fast geschafft!"
 			result_message.text = "Schau dir die Module noch einmal an und probier es erneut."
 		menu_button.text = "Zum Pfad"
+	elif is_custom:
+		result_title.text = "Eigene Lektion geschafft!" if success else "Das war knapp!"
+		result_message.text = "Von Eltern oder aus dem Creator." if success else "Schau noch einmal genau hin und probier es erneut."
+		menu_button.text = "Zu meinen Lektionen"
 	else:
 		result_message.text = "Du hast eine Münze verdient!" if success else "Nicht aufgeben – beim nächsten Mal klappt es!"
 		if is_module:
@@ -1398,6 +1428,49 @@ func _finish_section() -> void:
 	result_overlay.modulate.a = 0.0
 	var tween := create_tween()
 	tween.tween_property(result_overlay, "modulate:a", 1.0, 0.18)
+	_present_sticker_unlock.call_deferred()
+
+
+func _on_sticker_unlocked(sticker: Dictionary) -> void:
+	_session_stickers.append(sticker.duplicate(true))
+
+
+func _present_sticker_unlock() -> void:
+	if _session_stickers.is_empty() or is_instance_valid(_sticker_unlock_view):
+		return
+	await get_tree().create_timer(0.35).timeout
+	if not is_inside_tree() or _session_stickers.is_empty() or is_instance_valid(_sticker_unlock_view):
+		return
+	var view: Control = STICKER_UNLOCK_SCENE.instantiate() as Control
+	if view == null:
+		return
+	add_child(view)
+	view.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	view.z_index = 160
+	_sticker_unlock_view = view
+	var coins_total := 0
+	for sticker in _session_stickers:
+		coins_total += int(sticker.get("coins", 0))
+	view.call("setup", _session_stickers, coins_total)
+	view.connect("continue_requested", Callable(self, "_on_sticker_unlock_continue"))
+	view.connect("menu_requested", Callable(self, "_on_sticker_unlock_menu"))
+
+
+func _clear_sticker_unlock() -> void:
+	if is_instance_valid(_sticker_unlock_view):
+		_sticker_unlock_view.queue_free()
+	_sticker_unlock_view = null
+
+
+func _on_sticker_unlock_continue() -> void:
+	_clear_sticker_unlock()
+	_on_restart_pressed()
+
+
+func _on_sticker_unlock_menu() -> void:
+	_clear_sticker_unlock()
+	TTSManager.stop()
+	SceneTransition.change_scene(MAIN_SCENE)
 
 
 func _show_unavailable() -> void:
@@ -1745,11 +1818,14 @@ func _leave_lesson() -> void:
 		AnalyticsManager.end_session(SUBJECT_ID)
 		_session_active = false
 	TTSManager.stop()
+	if LessonLaunchManager.is_custom_launch(_launch):
+		SceneTransition.change_scene(MAIN_SCENE)
+		return
 	if not _launch.is_empty():
 		FuehrerscheinManager.active_scheme_id = str(_launch.get("scheme_id", "code"))
-		get_tree().change_scene_to_file(FuehrerscheinManager.get_view_scene_path())
+		SceneTransition.change_scene(FuehrerscheinManager.get_view_scene_path())
 		return
-	get_tree().change_scene_to_file(MAIN_SCENE)
+	SceneTransition.change_scene(MAIN_SCENE)
 
 
 func _exam_pass_ratio() -> float:

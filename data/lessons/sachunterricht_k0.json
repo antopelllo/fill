@@ -114,11 +114,61 @@
         },
         {
           "id": "su_k0_s01_t05",
-          "type": "learn_quiz",
+          "type": "sort_bins",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
+          "language": "de",
+          "choice_language": "de",
+          "passage": "Mit den Augen kann man sehen. Mit den Ohren kann man hören. Mit der Nase kann man riechen.",
+          "bins": [
+            {
+              "id": "stimmt",
+              "label": "stimmt"
+            },
+            {
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Mit den Augen kann man sehen.",
+              "label": "Mit den Augen kann man sehen.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Mit den Ohren kann man hören.",
+              "label": "Mit den Ohren kann man hören.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Mit der Nase kann man riechen.",
+              "label": "Mit der Nase kann man riechen.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Mit den Ohren kann man Farben sehen.",
+              "label": "Mit den Ohren kann man Farben sehen.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Mit den Augen kann man Geräusche hören.",
+              "label": "Mit den Augen kann man Geräusche hören.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Mit den Füßen kann man riechen.",
+              "label": "Mit den Füßen kann man riechen.",
+              "bin": "stimmt_nicht"
+            }
+          ],
+          "answer": "stimmt:Mit den Augen kann man sehen.,Mit den Ohren kann man hören.,Mit der Nase kann man riechen.|stimmt_nicht:Mit den Ohren kann man Farben sehen.,Mit den Augen kann man Geräusche hören.,Mit den Füßen kann man riechen."
+        },
+        {
+          "id": "su_k0_s01_t06",
+          "type": "teach_fill",
           "prompt": "Was stimmt über Sinne & Beobachten?",
           "spoken": "Was stimmt über Sinne & Beobachten?",
-          "info_title": "Forscherwissen",
-          "info": "Mit den Augen kann man sehen. Mit den Ohren kann man hören. Mit der Nase kann man riechen. Mit der Zunge kann man schmecken.",
           "language": "de",
           "choice_language": "de",
           "choices": [
@@ -126,57 +176,21 @@
             "Mit den Ohren kann man Farben sehen.",
             "Mit den Augen kann man Geräusche hören."
           ],
-          "answer": "Mit den Augen kann man sehen.",
-          "info_items": [
-            "Mit den Augen kann man sehen.",
-            "Mit den Ohren kann man hören.",
-            "Mit der Nase kann man riechen.",
-            "Mit der Zunge kann man schmecken."
-          ]
-        },
-        {
-          "id": "su_k0_s01_t06",
-          "type": "learn_quiz",
-          "prompt": "Was hast du dir gemerkt?",
-          "spoken": "Was hast du dir gemerkt?",
-          "info_title": "Forscherwissen",
-          "info": "Mit den Augen kann man sehen. Mit den Ohren kann man hören. Mit der Nase kann man riechen. Mit der Zunge kann man schmecken.",
-          "language": "de",
-          "choice_language": "de",
-          "choices": [
-            "Mit den Ohren kann man hören.",
-            "Mit den Augen kann man Geräusche hören.",
-            "Mit den Füßen kann man riechen."
-          ],
-          "answer": "Mit den Ohren kann man hören.",
-          "info_items": [
-            "Mit den Augen kann man sehen.",
-            "Mit den Ohren kann man hören.",
-            "Mit der Nase kann man riechen.",
-            "Mit der Zunge kann man schmecken."
-          ]
+          "answer": "Mit den Augen kann man sehen."
         },
         {
           "id": "su_k0_s01_t07",
-          "type": "learn_quiz",
-          "prompt": "Welche Aussage passt zu Sinne & Beobachten?",
-          "spoken": "Welche Aussage passt zu Sinne & Beobachten?",
-          "info_title": "Forscherwissen",
-          "info": "Mit den Augen kann man sehen. Mit den Ohren kann man hören. Mit der Nase kann man riechen. Mit der Zunge kann man schmecken.",
+          "type": "choice",
+          "prompt": "Was stimmt über Sinne & Beobachten?",
+          "spoken": "Was stimmt über Sinne & Beobachten?",
           "language": "de",
           "choice_language": "de",
           "choices": [
-            "Mit der Nase kann man riechen.",
-            "Mit den Füßen kann man riechen.",
-            "Mit den Ohren kann man Farben sehen."
-          ],
-          "answer": "Mit der Nase kann man riechen.",
-          "info_items": [
-            "Mit den Augen kann man sehen.",
             "Mit den Ohren kann man hören.",
-            "Mit der Nase kann man riechen.",
-            "Mit der Zunge kann man schmecken."
-          ]
+            "Mit den Ohren kann man Farben sehen.",
+            "Mit den Augen kann man Geräusche hören."
+          ],
+          "answer": "Mit den Ohren kann man hören."
         },
         {
           "id": "su_k0_s01_t08",
@@ -357,11 +371,61 @@
         },
         {
           "id": "su_k0_s02_t05",
-          "type": "learn_quiz",
+          "type": "sort_bins",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
+          "language": "de",
+          "choice_language": "de",
+          "passage": "Die Sonne scheint am Tag. Aus Wolken fällt Regen. Schnee fällt bei Kälte. Ein Regenbogen entsteht nach Regen.",
+          "bins": [
+            {
+              "id": "stimmt",
+              "label": "stimmt"
+            },
+            {
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Die Sonne scheint am Tag.",
+              "label": "Die Sonne scheint am Tag.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Aus Wolken fällt Regen.",
+              "label": "Aus Wolken fällt Regen.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Schnee fällt bei Kälte.",
+              "label": "Schnee fällt bei Kälte.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Die Sonne macht nachts hell.",
+              "label": "Die Sonne macht nachts hell.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Schnee fällt nur bei Hitze.",
+              "label": "Schnee fällt nur bei Hitze.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Wolken bestehen aus Sand.",
+              "label": "Wolken bestehen aus Sand.",
+              "bin": "stimmt_nicht"
+            }
+          ],
+          "answer": "stimmt:Die Sonne scheint am Tag.,Aus Wolken fällt Regen.,Schnee fällt bei Kälte.|stimmt_nicht:Die Sonne macht nachts hell.,Schnee fällt nur bei Hitze.,Wolken bestehen aus Sand."
+        },
+        {
+          "id": "su_k0_s02_t06",
+          "type": "teach_fill",
           "prompt": "Was stimmt über Wetter & Jahreszeiten?",
           "spoken": "Was stimmt über Wetter & Jahreszeiten?",
-          "info_title": "Forscherwissen",
-          "info": "Die Sonne scheint am Tag. Aus Wolken fällt Regen. Schnee fällt bei Kälte. Ein Regenbogen entsteht nach Regen.",
           "language": "de",
           "choice_language": "de",
           "choices": [
@@ -369,57 +433,21 @@
             "Die Sonne macht nachts hell.",
             "Schnee fällt nur bei Hitze."
           ],
-          "answer": "Die Sonne scheint am Tag.",
-          "info_items": [
-            "Die Sonne scheint am Tag.",
-            "Aus Wolken fällt Regen.",
-            "Schnee fällt bei Kälte.",
-            "Ein Regenbogen entsteht nach Regen."
-          ]
-        },
-        {
-          "id": "su_k0_s02_t06",
-          "type": "learn_quiz",
-          "prompt": "Was hast du dir gemerkt?",
-          "spoken": "Was hast du dir gemerkt?",
-          "info_title": "Forscherwissen",
-          "info": "Die Sonne scheint am Tag. Aus Wolken fällt Regen. Schnee fällt bei Kälte. Ein Regenbogen entsteht nach Regen.",
-          "language": "de",
-          "choice_language": "de",
-          "choices": [
-            "Aus Wolken fällt Regen.",
-            "Schnee fällt nur bei Hitze.",
-            "Wolken bestehen aus Sand."
-          ],
-          "answer": "Aus Wolken fällt Regen.",
-          "info_items": [
-            "Die Sonne scheint am Tag.",
-            "Aus Wolken fällt Regen.",
-            "Schnee fällt bei Kälte.",
-            "Ein Regenbogen entsteht nach Regen."
-          ]
+          "answer": "Die Sonne scheint am Tag."
         },
         {
           "id": "su_k0_s02_t07",
-          "type": "learn_quiz",
-          "prompt": "Welche Aussage passt zu Wetter & Jahreszeiten?",
-          "spoken": "Welche Aussage passt zu Wetter & Jahreszeiten?",
-          "info_title": "Forscherwissen",
-          "info": "Die Sonne scheint am Tag. Aus Wolken fällt Regen. Schnee fällt bei Kälte. Ein Regenbogen entsteht nach Regen.",
+          "type": "choice",
+          "prompt": "Was stimmt über Wetter & Jahreszeiten?",
+          "spoken": "Was stimmt über Wetter & Jahreszeiten?",
           "language": "de",
           "choice_language": "de",
           "choices": [
-            "Schnee fällt bei Kälte.",
-            "Wolken bestehen aus Sand.",
-            "Die Sonne macht nachts hell."
-          ],
-          "answer": "Schnee fällt bei Kälte.",
-          "info_items": [
-            "Die Sonne scheint am Tag.",
             "Aus Wolken fällt Regen.",
-            "Schnee fällt bei Kälte.",
-            "Ein Regenbogen entsteht nach Regen."
-          ]
+            "Die Sonne macht nachts hell.",
+            "Schnee fällt nur bei Hitze."
+          ],
+          "answer": "Aus Wolken fällt Regen."
         },
         {
           "id": "su_k0_s02_t08",
@@ -600,11 +628,61 @@
         },
         {
           "id": "su_k0_s03_t05",
-          "type": "learn_quiz",
+          "type": "sort_bins",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
+          "language": "de",
+          "choice_language": "de",
+          "passage": "Tiere atmen und bewegen sich. Pflanzen wachsen aus Samen. Ein Hund bellt. Eine Rose ist eine Blume.",
+          "bins": [
+            {
+              "id": "stimmt",
+              "label": "stimmt"
+            },
+            {
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Tiere atmen und bewegen sich.",
+              "label": "Tiere atmen und bewegen sich.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Pflanzen wachsen aus Samen.",
+              "label": "Pflanzen wachsen aus Samen.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Ein Hund bellt.",
+              "label": "Ein Hund bellt.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Pflanzen laufen durch den Wald.",
+              "label": "Pflanzen laufen durch den Wald.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Hunde fliegen wie Vögel.",
+              "label": "Hunde fliegen wie Vögel.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Katzen wiehern wie Pferde.",
+              "label": "Katzen wiehern wie Pferde.",
+              "bin": "stimmt_nicht"
+            }
+          ],
+          "answer": "stimmt:Tiere atmen und bewegen sich.,Pflanzen wachsen aus Samen.,Ein Hund bellt.|stimmt_nicht:Pflanzen laufen durch den Wald.,Hunde fliegen wie Vögel.,Katzen wiehern wie Pferde."
+        },
+        {
+          "id": "su_k0_s03_t06",
+          "type": "teach_fill",
           "prompt": "Was stimmt über Tiere & Pflanzen?",
           "spoken": "Was stimmt über Tiere & Pflanzen?",
-          "info_title": "Forscherwissen",
-          "info": "Tiere atmen und bewegen sich. Pflanzen wachsen aus Samen. Ein Hund bellt. Eine Rose ist eine Blume.",
           "language": "de",
           "choice_language": "de",
           "choices": [
@@ -612,57 +690,21 @@
             "Pflanzen laufen durch den Wald.",
             "Hunde fliegen wie Vögel."
           ],
-          "answer": "Tiere atmen und bewegen sich.",
-          "info_items": [
-            "Tiere atmen und bewegen sich.",
-            "Pflanzen wachsen aus Samen.",
-            "Ein Hund bellt.",
-            "Eine Rose ist eine Blume."
-          ]
-        },
-        {
-          "id": "su_k0_s03_t06",
-          "type": "learn_quiz",
-          "prompt": "Was hast du dir gemerkt?",
-          "spoken": "Was hast du dir gemerkt?",
-          "info_title": "Forscherwissen",
-          "info": "Tiere atmen und bewegen sich. Pflanzen wachsen aus Samen. Ein Hund bellt. Eine Rose ist eine Blume.",
-          "language": "de",
-          "choice_language": "de",
-          "choices": [
-            "Pflanzen wachsen aus Samen.",
-            "Hunde fliegen wie Vögel.",
-            "Katzen wiehern wie Pferde."
-          ],
-          "answer": "Pflanzen wachsen aus Samen.",
-          "info_items": [
-            "Tiere atmen und bewegen sich.",
-            "Pflanzen wachsen aus Samen.",
-            "Ein Hund bellt.",
-            "Eine Rose ist eine Blume."
-          ]
+          "answer": "Tiere atmen und bewegen sich."
         },
         {
           "id": "su_k0_s03_t07",
-          "type": "learn_quiz",
-          "prompt": "Welche Aussage passt zu Tiere & Pflanzen?",
-          "spoken": "Welche Aussage passt zu Tiere & Pflanzen?",
-          "info_title": "Forscherwissen",
-          "info": "Tiere atmen und bewegen sich. Pflanzen wachsen aus Samen. Ein Hund bellt. Eine Rose ist eine Blume.",
+          "type": "choice",
+          "prompt": "Was stimmt über Tiere & Pflanzen?",
+          "spoken": "Was stimmt über Tiere & Pflanzen?",
           "language": "de",
           "choice_language": "de",
           "choices": [
-            "Ein Hund bellt.",
-            "Katzen wiehern wie Pferde.",
-            "Pflanzen laufen durch den Wald."
+            "Pflanzen laufen durch den Wald.",
+            "Hunde fliegen wie Vögel.",
+            "Pflanzen wachsen aus Samen."
           ],
-          "answer": "Ein Hund bellt.",
-          "info_items": [
-            "Tiere atmen und bewegen sich.",
-            "Pflanzen wachsen aus Samen.",
-            "Ein Hund bellt.",
-            "Eine Rose ist eine Blume."
-          ]
+          "answer": "Pflanzen wachsen aus Samen."
         },
         {
           "id": "su_k0_s03_t08",
@@ -933,11 +975,61 @@
         },
         {
           "id": "su_k0_s04_t05",
-          "type": "learn_quiz",
+          "type": "sort_bins",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
+          "language": "de",
+          "choice_language": "de",
+          "passage": "Der Kopf ist oben am Körper. Mit den Händen kann man greifen. Mit den Füßen kann man gehen.",
+          "bins": [
+            {
+              "id": "stimmt",
+              "label": "stimmt"
+            },
+            {
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Der Kopf ist oben am Körper.",
+              "label": "Der Kopf ist oben am Körper.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Mit den Händen kann man greifen.",
+              "label": "Mit den Händen kann man greifen.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Mit den Füßen kann man gehen.",
+              "label": "Mit den Füßen kann man gehen.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Mit den Füßen kann man hören.",
+              "label": "Mit den Füßen kann man hören.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Die Zähne helfen beim Sehen.",
+              "label": "Die Zähne helfen beim Sehen.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Die Hände sind zum Riechen da.",
+              "label": "Die Hände sind zum Riechen da.",
+              "bin": "stimmt_nicht"
+            }
+          ],
+          "answer": "stimmt:Der Kopf ist oben am Körper.,Mit den Händen kann man greifen.,Mit den Füßen kann man gehen.|stimmt_nicht:Mit den Füßen kann man hören.,Die Zähne helfen beim Sehen.,Die Hände sind zum Riechen da."
+        },
+        {
+          "id": "su_k0_s04_t06",
+          "type": "teach_fill",
           "prompt": "Was stimmt über Körper & Gesundheit?",
           "spoken": "Was stimmt über Körper & Gesundheit?",
-          "info_title": "Forscherwissen",
-          "info": "Der Kopf ist oben am Körper. Mit den Händen kann man greifen. Mit den Füßen kann man gehen. Zähne helfen beim Kauen.",
           "language": "de",
           "choice_language": "de",
           "choices": [
@@ -945,57 +1037,21 @@
             "Mit den Füßen kann man hören.",
             "Die Zähne helfen beim Sehen."
           ],
-          "answer": "Der Kopf ist oben am Körper.",
-          "info_items": [
-            "Der Kopf ist oben am Körper.",
-            "Mit den Händen kann man greifen.",
-            "Mit den Füßen kann man gehen.",
-            "Zähne helfen beim Kauen."
-          ]
-        },
-        {
-          "id": "su_k0_s04_t06",
-          "type": "learn_quiz",
-          "prompt": "Was hast du dir gemerkt?",
-          "spoken": "Was hast du dir gemerkt?",
-          "info_title": "Forscherwissen",
-          "info": "Der Kopf ist oben am Körper. Mit den Händen kann man greifen. Mit den Füßen kann man gehen. Zähne helfen beim Kauen.",
-          "language": "de",
-          "choice_language": "de",
-          "choices": [
-            "Mit den Händen kann man greifen.",
-            "Die Zähne helfen beim Sehen.",
-            "Die Hände sind zum Riechen da."
-          ],
-          "answer": "Mit den Händen kann man greifen.",
-          "info_items": [
-            "Der Kopf ist oben am Körper.",
-            "Mit den Händen kann man greifen.",
-            "Mit den Füßen kann man gehen.",
-            "Zähne helfen beim Kauen."
-          ]
+          "answer": "Der Kopf ist oben am Körper."
         },
         {
           "id": "su_k0_s04_t07",
-          "type": "learn_quiz",
-          "prompt": "Welche Aussage passt zu Körper & Gesundheit?",
-          "spoken": "Welche Aussage passt zu Körper & Gesundheit?",
-          "info_title": "Forscherwissen",
-          "info": "Der Kopf ist oben am Körper. Mit den Händen kann man greifen. Mit den Füßen kann man gehen. Zähne helfen beim Kauen.",
+          "type": "choice",
+          "prompt": "Was stimmt über Körper & Gesundheit?",
+          "spoken": "Was stimmt über Körper & Gesundheit?",
           "language": "de",
           "choice_language": "de",
           "choices": [
-            "Mit den Füßen kann man gehen.",
-            "Die Hände sind zum Riechen da.",
-            "Mit den Füßen kann man hören."
+            "Mit den Füßen kann man hören.",
+            "Die Zähne helfen beim Sehen.",
+            "Mit den Händen kann man greifen."
           ],
-          "answer": "Mit den Füßen kann man gehen.",
-          "info_items": [
-            "Der Kopf ist oben am Körper.",
-            "Mit den Händen kann man greifen.",
-            "Mit den Füßen kann man gehen.",
-            "Zähne helfen beim Kauen."
-          ]
+          "answer": "Mit den Händen kann man greifen."
         },
         {
           "id": "su_k0_s04_t08",
@@ -1592,17 +1648,40 @@
         },
         {
           "id": "su_k0_s05_t10",
-          "type": "learn_quiz",
-          "prompt": "Was stimmt über Schnee?",
-          "spoken": "Was stimmt über Schnee?",
-          "answer": "Schnee besteht aus kleinen Eiskristallen.",
-          "choices": [
-            "Schnee ist immer warm.",
-            "Schnee ist flüssiges Wasser.",
-            "Schnee besteht aus kleinen Eiskristallen."
+          "type": "sort_bins",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
+          "language": "de",
+          "choice_language": "de",
+          "passage": "Schnee besteht aus vielen kleinen Eiskristallen. In der Sonne schmilzt er zu Wasser.",
+          "bins": [
+            {
+              "id": "stimmt",
+              "label": "stimmt"
+            },
+            {
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
+            }
           ],
-          "info_title": "Forscherwissen",
-          "info": "Schnee besteht aus vielen kleinen Eiskristallen. In der Sonne schmilzt er zu Wasser."
+          "tiles": [
+            {
+              "value": "Schnee besteht aus kleinen Eiskristallen.",
+              "label": "Schnee besteht aus kleinen Eiskristallen.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Schnee ist immer warm.",
+              "label": "Schnee ist immer warm.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Schnee ist flüssiges Wasser.",
+              "label": "Schnee ist flüssiges Wasser.",
+              "bin": "stimmt_nicht"
+            }
+          ],
+          "answer": "stimmt:Schnee besteht aus kleinen Eiskristallen.|stimmt_nicht:Schnee ist immer warm.,Schnee ist flüssiges Wasser."
         }
       ]
     },

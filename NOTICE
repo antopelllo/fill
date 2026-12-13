@@ -1,6 +1,6 @@
 # Fill – Lizenzübersicht
 
-**Stand:** 10.12.2026
+**Stand:** 13.12.2026
 
 Fill ist **kein Ein-Lizenz-Projekt**. Der Quellcode und die eigene Pixelart
 stehen unter MIT; die mit Recraft erstellten Kunst-Assets stehen unter einer
@@ -10,12 +10,14 @@ Bedingung wird mit der Fill Art License 1.0 transparent weitergegeben.
 
 | Bestandteil | Lizenz | Datei |
 |---|---|---|
-| Quellcode, eigene Pixelart, Texte | **MIT** | `LICENSE` |
+| Quellcode, eigene Pixelart, Texte, eigene Musik | **MIT** | `LICENSE` |
 | Mit Recraft erstellte Kunst-Assets | **Fill Art License 1.0** | `LICENSES/FILL-ART-LICENSE-1.0.txt` |
 | Vom Auftraggeber gelieferte Aquarelle | separate schriftliche Freigabe | `ASSET_PROVENANCE.md` |
 | Noto-Schriften | SIL OFL 1.1 | `LICENSES/OFL-1.1.txt` |
 | Tierstimmen | CC0 / Public Domain / CC BY | `LICENSES/ANIMAL-SOUNDS.md` |
+| Geräusche | CC0 1.0 | `LICENSES/SOUNDS.md` |
 | Piper / espeak-ng (nur Web-Build) | MIT / GPLv3+ | `THIRD-PARTY-NOTICES.md` |
+| Web-Stimmen (Piper medium) | CC0 / CC BY 4.0 | `LICENSES/TTS-VOICES.md` |
 
 Die vollständige Dateiliste der Kunst-Assets, inklusive Herkunft, Modellen und
 KI-Transparenzhinweisen, steht in `LICENSES/ART-ASSETS.md`.

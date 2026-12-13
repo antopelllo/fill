@@ -3,6 +3,8 @@ extends Button
 
 signal piece_pressed(piece_id: String)
 signal preview_requested(label_text: String)
+signal drag_started(piece_id: String)
+signal drag_finished(piece_id: String)
 
 var piece_id := ""
 var piece_label := ""
@@ -12,6 +14,7 @@ var piece_texture: Texture2D
 var _used := false
 var _enabled := true
 var _selected := false
+var _dragging := false
 var _image: TextureRect
 
 
@@ -66,6 +69,7 @@ func setup(data: Dictionary) -> void:
 
 	pressed.connect(_on_pressed)
 	button_down.connect(_on_button_down)
+	button_up.connect(_on_button_up)
 
 
 func get_drag_payload() -> Dictionary:
@@ -83,6 +87,8 @@ func _get_drag_data(_at_position: Vector2) -> Variant:
 	var payload := get_drag_payload()
 	if payload.is_empty():
 		return null
+	_dragging = true
+	drag_started.emit(piece_id)
 	var preview := PanelContainer.new()
 	preview.custom_minimum_size = Vector2(92, 92)
 	preview.add_theme_stylebox_override("panel", FillTheme.rounded_style(FillTheme.YELLOW, 16, 8, 8))
@@ -130,6 +136,23 @@ func _on_button_down() -> void:
 	if not _enabled or _used:
 		return
 	preview_requested.emit(piece_label)
+
+
+func _on_button_up() -> void:
+	if _dragging:
+		call_deferred("_finish_drag")
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_DRAG_END:
+		_finish_drag()
+
+
+func _finish_drag() -> void:
+	if not _dragging:
+		return
+	_dragging = false
+	drag_finished.emit(piece_id)
 
 
 func _refresh_style() -> void:

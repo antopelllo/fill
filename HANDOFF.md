@@ -1,4 +1,4 @@
-# HANDOFF – Fill (Stand 10.12.2026)
+# HANDOFF – Fill (Stand 13.12.2026)
 
 Diese Datei ist der Einstieg für eine neue Sitzung. Für Details nur zusätzlich
 `ARCHITECTURE.md` lesen; nicht den gesamten Quellbaum scannen.
@@ -17,21 +17,48 @@ Die komplette MVP-App ist umgesetzt:
   Die sechs leeren
   Fächer-Schilder: Mathe am runden Kranz, Deutsch hängend über der Baumtür,
   Sachunterricht am Stumpf-Schild, Code am kleineren oberen Wandbrett,
-  Englisch am größeren unteren Wandbrett, Medien am Blumenschild. Text, Icons,
-  Fortschritt, Fokus-Glow und Klickflächen kommen aus `HomeSignOverlay`; die
-  dunkle Tinte sitzt mittig im jeweiligen Schriftfeld. Die Fortschrittsbalken
-  sind vorerst visuell deaktiviert; Tooltip/Accessibility bleiben. Stand und Fill sind im
-  Bild statisch, Fill hat eine unsichtbare Klickfläche für die Vorlese-Funktion.
+  Englisch am größeren unteren Wandbrett, Medien am Blumenschild. Jedes
+  Schild trägt jetzt ein **großes, eigenes Wasserfarben-Icon** (Buch, Abakus,
+  Globus, Lupe, Laptop, Kamera) ohne Titel; Tooltip, Vorlesen und
+  Accessibility nennen weiterhin das Fach. `HomeSignOverlay` legt Icon,
+  Fokus-Glow, Klickfläche und eine fachspezifische Showcase-Animation über
+  die Bühne. Die Titel lassen sich mit `show_label: true` und dem dann
+  automatisch genutzten `icon_rect_with_label` schnell wieder einblenden.
+  Die Fortschrittsbalken sind vorerst visuell deaktiviert; Tooltip/
+  Accessibility bleiben. Stand und Fill sind im Bild statisch, Fill hat eine
+  unsichtbare Klickfläche für die Vorlese-Funktion.
   Die Hauptmenü-Bühne ist über `tools/generate_home_mainmenu_stage.py`
-  reproduzierbar. Separate 512×512-Fächer-Icons bleiben wiederverwendbar. Eine
-  Aufmerksamkeits-Schleife pulsiert die sechs Schriften im Uhrzeigersinn
-  (Deutsch → Code → Englisch → Medien → Sachunterricht → Mathe) nacheinander
-  um 20 %, pausiert bei Interaktion und respektiert `reduced_motion`.
+  reproduzierbar. Die aktiven Icons liegen unter
+  `assets/ui/home/icons/animated/` (Recraft, Quelle + Freisteller unter
+  `source/`; Herkunft in `ASSET_PROVENANCE.md`). Der frühere Satz flacher
+  Icons unter `icons/*.png` bleibt als Alternative.
+  Eine Aufmerksamkeits-Schleife spielt die sechs Icon-Animationen **einzeln
+  nacheinander** ab (Deutsch → Code → Englisch → Medien → Sachunterricht →
+  Mathe), pausiert bei Interaktion und respektiert `reduced_motion`.
   Durchgängige HUD-Leiste mit Profil, Tagesziel (10 Segmente), Münzen,
-  Führerschein, Sticker, Spielplatz, Wiederholen-Icon für fällige Aufgaben
-  und Eltern; der große „Weiter“-Button ist
-  Teil der gebackenen Bühne. Keine Sprechblase. Das klassische Fächer-Grid
-  (`MainMenu`) bleibt testbar, ist aber nicht mehr der Einstieg.
+  Sticker, Spielplatz, Wiederholen-Icon für fällige Aufgaben und Eltern; der
+  große „Weiter“-Button ist Teil der gebackenen Bühne. Keine Sprechblase. Das
+  klassische Fächer-Grid (`MainMenu`) bleibt testbar, ist aber nicht mehr der
+  Einstieg.
+- **Meine Lektionen:** Das kleine Schild unter dem Medien-Blumenschild öffnet
+  `MyLessonsView` mit allen aktiven Eltern-Sammlungen und Creator-Paketen als
+  Wasserfarben-Karten. Der neue Autoload `LessonLaunchManager` vereinigt
+  `TaskLibrary` und `ContentPacks`, markiert die neueste Eltern-Lektion
+  (`certificate_shine.gdshader` + „Neu“) und startet Lektionen direkt über
+  ihre `section_id`, ohne den normalen Lehrpfad zu verschieben. Zugänge auch
+  im Elternbereich und als „Starten“ im Aufgaben-Generator. Hintergrund:
+  `assets/ui/lessons/lesson_room.webp` (Recraft), Kartenpapier
+  `lesson_card.png` (Pillow).
+- **Gemeinsame Aufgaben-Typdefinition:** `data/task_types.json` wird aus
+  `TaskGenerator.TASK_TYPES` erzeugt; `creator/task_types.js` ist die
+  Offline-Kopie für den HTML-Creator. Der Creator bietet jetzt alle Typen,
+  `size_tap` ist auch im Eltern-Generator verfügbar. Checks:
+  `tools/export_task_types.gd -- --check`,
+  `tools/generate_creator_task_types.py --check`, `check_my_lessons.gd`,
+  `check_lesson_launch.gd`. Beide Editoren haben einen **„Testen“**-Knopf:
+  im Eltern-Generator über `TaskPreviewOverlay` in der echten `LessonShell`,
+  im HTML-Creator als interaktive Testansicht; danach geht es zurück ins
+  Bearbeiten-Fenster. Test: `check_task_preview.gd`.
 - **Wasserfarben-Fill-Serie:** Sieben Posen (idle, wave, cheer, thinking,
   sad, sign, point) unter `assets/mascot/` (256 px) und `hd/` (512 px),
   erzeugt mit Recraft aus der gelieferten Referenz, freigestellt und mit
@@ -43,10 +70,11 @@ Die komplette MVP-App ist umgesetzt:
   Wasserfarben-Reise mit geschwungenem Pfad, sequenziellen Modul-Knoten,
   Prüfungs-Flagge und grau/buntem Zertifikat-Emblem. Kein Scheme-Tab und kein
   Modul-starten-Button; erledigte und aktuelles Modul klickbar, zukünftige
-  gesperrt. Klassenwechsel K0–K4 bleibt. 5 Stufen pro Programm, Module
-  referenzieren die bestehenden 598 Medien-/Code-Aufgaben, Prüfungen mit 10
-  gemischten Aufgaben, lokale Stempel und Zertifikate. Kein neuer Content,
-  keine neue Engine.
+  gesperrt. Oben rechts benennt eine Papier-Pille das Programm („Medien“ bzw.
+  „Code“) mit Wasserfarben-Icon und dem Zusatz „Führerschein“. Klassenwechsel
+  K0–K4 bleibt. 5 Stufen pro Programm, Module referenzieren die bestehenden
+  598 Medien-/Code-Aufgaben, Prüfungen mit 10 gemischten Aufgaben, lokale
+  Stempel und Zertifikate. Kein neuer Content, keine neue Engine.
 - Lesson Runner: 10 Zitronen, Numpad, Voll-Tastatur, Choice, Bild-Choice,
   Drag-and-Drop (Text/Bild), Audio-Modus, Größen-Tipp (`size_tap`),
   1-s-Feedback, 60 %-Regel, Münzbelohnung
@@ -71,9 +99,13 @@ Die komplette MVP-App ist umgesetzt:
   Fortschritt pro Klasse über `section_progress`
 - Mini-Games **Fill Flight, Lemon Jump, Fill Catcher** mit Münzabzug,
   Highscore, Eltern-Toggle, Medaillen, „So geht's“-Tutorial, Touch-Gesten,
-  Vorlesen-Button, Safe-Area, Auto-Pause und Rückweg zum Mini-Spiele-Hub
-- TTS: **Web-Release** enthält Piper (Thorsten de, Cori en) fest (GPLv3+ wegen
-  espeak-ng; `SOURCE-OFFER.md`); Linux Piper optional/auto
+  Vorlesen-Button, Safe-Area, Auto-Pause und Rückweg zum Mini-Spiele-Hub;
+  Lemon Jump und Fill Catcher nutzen auf Android den Neigungssensor
+  (Gravitation); Lemon Jump blendet die Touch-Pfeile bei verfügbarem Sensor
+  aus, Fill Catcher behält sie als Alternative
+- TTS: **itch.io-Web-Release** enthält Piper mit den Medium-Stimmen
+  (Thorsten de, CC0; Cori en, CC BY 4.0; GPLv3+ wegen espeak-ng,
+  `SOURCE-OFFER.md`); Linux Piper optional/auto mit High-Stimmen
   (`tools/fetch_piper.sh`); Android/F-Droid nutzt System-TTS (kein GPL).
   Toggle im Elternbereich (`settings.neural_voice_enabled`).
 - Speichern: atomar mit `.tmp` + `.bak`, Save-Schema in `ARCHITECTURE.md`
@@ -83,12 +115,13 @@ Die komplette MVP-App ist umgesetzt:
 
 ## Builds
 
-- Web: `build/web/` – permissiver 1.2.0-Build **64 MB** (nur Browser-TTS);
-  itch-ZIP **33 MB**.
-  Optional mit Piper-Paket **~306 MB** (WASM, ONNX Runtime, Thorsten + Cori);
-  GPLv3-Quellenangebot `SOURCE-OFFER.md`, Lizenzen in `LICENSES/`.
-  Im Desktop-Chromium getestet: Start, Profil, Elternbereich, Credits-Screen,
-  Piper-Synthese DE/EN (63.532/83.500 Bytes).
+- Web: `build/web/` – itch.io-Build 1.2.0 **247 MB** mit Piper-Medium
+  (WASM, ONNX Runtime, Thorsten + Cori); GPLv3-Quellenangebot
+  `SOURCE-OFFER.md`, Lizenzen in `LICENSES/`. Permissiver Build **64 MB**
+  über `FILL_NO_PIPER=1` (nur Browser-TTS).
+  Im Desktop-Chromium und auf itch.io getestet: Start, Profil,
+  Elternbereich, Credits-Screen, Piper-Synthese DE/EN
+  (74.284/65.068 Bytes), Lade-/Fehlerzustand.
 - Android Debug: `build/android/fill-debug.apk` – **30 MB** (Stand 1.1.0; ohne TTS-Paket,
   mit `LICENSES/`, Credits-Screen), Debug-signiert, arm64, System-TTS,
   Package `org.fill.learning`, targetSdk 36, keine Internet-Berechtigung.
@@ -106,13 +139,67 @@ Die komplette MVP-App ist umgesetzt:
 
 ## Letzte Änderungen
 
+- **Lern-Musik (13.12.2026):** Neuer ruhiger Hintergrund-Loop
+  **„Fill's Lernzeit“** (72 s, 80 BPM, C-Dur, nahtlos) als
+  `assets/audio/music/fill_study_loop.ogg`. Vollständig synthetisch erzeugt
+  mit `tools/generate_study_music.py` (Rhodes, Bass, Marimba, Fläche, leise
+  Drums, Vinyl-Textur; keine Samples); MIT. Bearbeitbare MIDI-Quelle unter
+  `music_source/fill_study_loop.mid` für Ardour. Neuer Autoload
+  `MusicManager` mit Loop-Player, 2,5 s Fade-in und etwa 9 dB Abstand zu den
+  Effekten. Elternbereich **Ton** hat jetzt den Regler **Musik**
+  (`settings.music_volume`). `tools/check_audio.gd` prüft Datei, Loop-Flag,
+  Länge und Regler.
+- **HUD-Touchziele (12.12.2026):** Die obere Hauptmenü-Leiste ist wieder
+  78 px hoch; der Führerschein-Button ist aus der HUD entfernt (erreichbar
+  über Medien/Code). Sticker, Spielplatz, Wiederholen und Eltern haben
+  64×64-Ziele mit weißen Kreisflächen und 12 px Abstand. Die Münzen-Pille
+  wächst dynamisch (ab 84 px) und ist bei **9999** gedeckelt
+  (`CoinManager.MAX_COINS`). Test: `check_home_hud.gd`.
+- **Fachliche Tipps & Sprechblase (11.12.2026):** Grammatikbegriffe
+  (Adjektiv, Nomen, Verb, Artikel, Fälle, Zeitformen, Satzglieder usw.)
+  werden im Tipp erklärt, statt nur „Lies alle Antworten durch“ zu zeigen.
+  Die Sprechblase bleibt kompakt und scrollt lange Tipps intern; der
+  vollständige Text wird weiter vorgelesen. Test: `check_grammar_hints.gd`.
+- **Hauptmenü-Weiter-Schild (11.12.2026):** Das „Weiter“-Schild zeigt jetzt
+  Fach, Klasse und Abschnittstitel der zuletzt gestarteten regulären Lektion.
+  Die Lektion wird in `SaveManager` gespeichert; das Schild aktualisiert sich bei
+  jedem Wechsel ins Hauptmenü, beim App-Fokus und nach Overlays. Der
+  verzögerte `HomeSignOverlay`-Aufbau überschreibt den berechneten Text nicht
+  mehr. Test: `tools/check_home_next.gd`.
+- **Lesson-Flow & Medien-Fix (11.12.2026):** Mehrschritt-Situationen
+  (`scenario`, u. a. die beiden Medien-Fragen) bestätigen jeden Schritt mit
+  **„Weiter“**; die erste Antwort wird nur markiert, der zweite Schritt
+  erscheint erst nach der Bestätigung. Sortieraufgaben zeigen und lesen ihren
+  Beitext (`passage`) vor; der Hinweis erklärt das Einsortieren und
+  Bestätigen. Die Füllkachel „Das stimmt nicht.“ ist entfernt. Faktenbasierte
+  `teach_fill`-Aufgaben tragen kein „Grund:“-Präfix mehr, sondern fragen
+  „Was stimmt über …?“ oder behalten ihre ursprüngliche Frage. Sortieraufgaben
+  sind kompakter (kürzerer Beitext, kleinere Körbe/Kacheln) und passen ohne
+  Scrollen in die Aufgabenkarte; `check_sort_bins_layout.gd` und
+  `check_task_layout.gd` sichern das ab. Die Voll-Tastatur skaliert mit der
+  Bildschirmgröße; der Prüfen-Button sitzt rechts neben der Tastatur und
+  überdeckt die Leertaste nicht. Sie passt bei 1280×720, 1024×600, 960×540
+  und 800×480 ohne Scrollen und ohne Abschneiden
+  (`check_keyboard_layout.gd`, echte SubViewports). Das Radio-Icon wurde als klar erkennbare
+  96×96-Pixelart in Aseprite neu gezeichnet (`tools/radio_asset.lua`).
+- **Aufgaben-Vielfalt (11.12.2026):** Die 24 Lesson-Dateien mischen jetzt
+  24 statische Aufgabentypen statt 21; `experiment`, `scenario` und
+  `source_check` sind erstmals mit Inhalten gefüllt. Medien-Duplikate wurden
+  entfernt, Sachunterricht von 70 % `learn_quiz` auf rund 30 % gebracht,
+  Deutsch/Englisch um `keyboard`, `drag`, `order`, `match_pairs`, `story`,
+  `spot_error`, `trace` und `tap_rhythm` ergänzt. `LessonLoader` wählt
+  typbewusst; `python3 tools/validate_lessons.py --report` zeigt die
+  Verteilung. FillMath-Mix enthält zusätzlich Zahlenstrahl, Waage, Uhr, Geld
+  und Streifenmodell.
 - **Release 1.2.0 (10.12.2026):** versionCode 9. Der Limonaden-Garten ist der
   Startbildschirm, Medien- und Code-Führerschein sind als Wasserfarben-Reise
   mit Prüfungen und Zertifikat fertig, Fill erscheint in der neuen
   Wasserfarben-Reihe. Lizenzteilung: Code MIT, Recraft-Kunst unter Fill Art
   License 1.0 (Dateiliste `LICENSES/ART-ASSETS.md`). Neue Store-Screenshots
   01–06; `dist/fill-1.2.0/` enthält APK, AAB, F-Droid-APK, itch-ZIP und
-  SHA256. GitHub-Tag/Release `v1.2.0` und itch.io (html5 + android) per butler aktualisiert.
+  SHA256. GitHub-Tag/Release `v1.2.0` und itch.io (html5 + android) per butler
+  aktualisiert; der html5-Channel wurde am 11.12.2026 auf den Piper-Medium-Build
+  (Build #2676935) gehoben.
   F-Droid-Metadaten stehen auf `v1.2.0`; die Einreichung im GitLab
   (RFP #4891/MR) braucht weiterhin den Nutzer-Login.
 - **Führerschein-MVP + Limonaden-Garten (05.12.2026):** Startbildschirm von
@@ -140,7 +227,7 @@ Die komplette MVP-App ist umgesetzt:
   mit fünf Stufen, Modulpfad, Prüfungs-Runner, Stempeln und lokalem
   Papier-Zertifikat ergänzt. Module starten gezielt ihren Abschnitt; der
   lineare Fortschritt wird dabei nicht übersprungen. Neuer Test
-  `tools/check_fuehrerschein.gd`, `check_scenes` prüft 28 Szenen. Tagesziel
+  `tools/check_fuehrerschein.gd`, `check_scenes` prüft 30 Szenen. Tagesziel
   steht jetzt auf 10 Aufgaben (10 Zitronen-Segmente im Garten). Asset-Plan und
   Formatentscheidung (Wasserfarben = Raster 2×/3×, SVG nur für flache
   UI/Logo-Teile) stehen in `docs/ASSET_PRODUCTION_PLAN.md`. Die aktiven
@@ -208,10 +295,14 @@ Die komplette MVP-App ist umgesetzt:
   Neue Controls `PlacementBoard`, `PlacementSlot`, `PlacementPiece`; Einbau in
   `LessonShell`, Validator, ContentPacks und Aufgaben-Generator (JSON-Felder).
   Fünf neue Sach-Abschnitte: Schneemann (K0), Körperteile (K1), Organe (K2),
-  Auto-Teile (K3), Computer/Programmieren (K4); 20 Aufgaben insgesamt.
+  Auto-Teile (K3), Computer/Programmieren (K4); 21 Aufgaben insgesamt.
   Eigene Boards/Teile unter `assets/ui/place/` (reproduzierbar über
   `tools/generate_place_assets.py`), Inhalte über
   `tools/author_place_sections.py`, Test `tools/check_placement.gd`.
+  **Zielfeld-Fokus:** Bei ausgewähltem/gezogenem Teil bleiben nur passende,
+  freie Felder aktiv; alle anderen werden gedimmt und ignorieren Eingaben.
+  Das macht den Schneemann-Kopf trotz benachbarter Hut-/Nasen-Trefferflächen
+  erreichbar und gilt für alle Boards.
   Austauschbare Teile: `place_parts` unterstützt `value`-Gruppen (z. B. beide
   Arme = „Arm“, beide Beine = „Bein“); gleiche Werte dürfen beliebig in den
   passenden Feldern getauscht werden.
@@ -500,14 +591,22 @@ Die komplette MVP-App ist umgesetzt:
   Button „Tierstimme anhören“), enthalten in `de_k0_s01`, `en_k1_s01`,
   `su_k0_s03`, `su_k1_s02`; auswählbar im Aufgaben-Generator (Elternbereich),
   im Paket-Editor und im Web-Creator („Tierstimme“, 4 Bilder per Klick).
+- Geräusche (10.12.2026): 18 weitere CC0-Aufnahmen in `assets/audio/sounds/`
+  (BigSoundBank: Auto, Fahrrad, Schiff, Feuerwehr-Sirene, Traktor, Flugzeug,
+  Herzschlag, Gewitter, Regen, Wind, Handy, Uhr, Schlüssel, Kanne, Ball,
+  Radio, Haustür-Klingel, Computer-Tastatur). Manifest und `AnimalSounds`
+  führen Kategorien und Bildpfade; bei Nicht-Tieren heißt der Button
+  „Geräusch anhören“. Lizenz: `LICENSES/SOUNDS.md`. Der Creator gruppiert
+  beide Auswahlen (Tierstimme und Puzzle „Geräusch zu Bild“) nach Tieren,
+  Fahrzeugen, Berufen, Natur und Alltag.
 - Audio-Einstellungen: Elternbereich hat jetzt getrennte Lautstärkeregler für
   Systemtöne (`settings.sfx_volume`) und Sprache (`settings.tts_volume`), inkl.
   Prozentanzeige sowie SFX-/Sprach-Probe beim Loslassen. TTS-Lautstärke wirkt auf
   Piper/Web-Wrapper, Browser-Speech und den System-TTS-Parameter (`spd-say -i`,
-  Android-Volume); `music_volume` bleibt im Save-Schema, der unfertige
-  Musik-Regler wurde zugunsten einer klaren Tonkarte entfernt. Die dekorative
-  SideMascot-Leiste im Elternbereich entfiel zugunsten der Tonkarte; Fill bleibt
-  im Header.
+  Android-Volume). Damals wurde der unfertige Musik-Regler zugunsten einer
+  klaren Tonkarte entfernt; seit dem 13.12.2026 gibt es den fertigen
+  Lern-Loop und den Regler **Musik** wieder. Die dekorative SideMascot-Leiste
+  im Elternbereich entfiel zugunsten der Tonkarte; Fill bleibt im Header.
 - Inhalts-/UI-Audit: K0-Bildaufgaben nutzen jetzt den Akkusativ
   („Drücke auf den Elefanten/Löwen/Hasen/Affen“, „Ziehe den …“), K2-Mehrzahl
   „eine Maus/Hand/Blume“, eindeutige K4-Fall-/Kommaaufgaben, großgeschriebene
@@ -544,11 +643,12 @@ Die komplette MVP-App ist umgesetzt:
   Großschreibung der Zahlwörter als Nomen werden angepasst; K4-Großzahlen
   bleiben aus Lesbarkeitsgründen Ziffern. Prompt-Schrift skaliert (30/24/20 px),
   check_math-Limit 180 Zeichen; check_math 0 Fehler, Validator 0/0.
-- Piper fest im Web-Release: `tools/build_web.sh` kopiert standardmäßig Piper-WASM,
-  ONNX Runtime und beide Stimmen; `SOURCE-OFFER.md` + GPL-Text liegen im Build.
-  Web 305 MB (permissiv 42 MB über `FILL_NO_PIPER=1`). Android/F-Droid bleibt
-  ohne GPL (System-TTS); unsigniertes Preset `Android F-Droid` + `fdroid/`
-  (Metadaten, prebuild/build) angelegt. Web-TTS auf Web standardmäßig aktiv.
+- Piper fest im itch.io-Web-Release: `tools/build_web.sh` kopiert mit
+  `FILL_WEB_VOICE=medium` Piper-WASM, ONNX Runtime und beide Medium-Stimmen;
+  `SOURCE-OFFER.md` + GPL-Text liegen im Build. Web 247 MB (permissiv 42 MB
+  über `FILL_NO_PIPER=1`). Android/F-Droid bleibt ohne GPL (System-TTS);
+  unsigniertes Preset `Android F-Droid` + `fdroid/` (Metadaten,
+  prebuild/build) angelegt. Web-TTS auf Web standardmäßig aktiv.
 - Marken-/TTS-Nacharbeit: Mini-Game → **Fill Flight** (Ordner, Szene, IDs,
   `highscores.fill_flight`, Save-Migration); Piper aktiviert sich beim ersten
   Start automatisch, wenn das Paket vorhanden ist (Toggle bleibt); Fallback
@@ -645,8 +745,9 @@ ANDROID_HOME=/home/anto/Android/Sdk JAVA_HOME=/home/anto/android-studio/jbr \
 2. **Play-Upload:** Keystore, APK/AAB und Vorlage sind fertig (1.1.0 gebaut).
    Der geschlossene Test läuft; Upload/Update in der Play Console erst zum
    offiziellen Release. Details in `RELEASE.md`.
-3. **Web-Größe:** Mit Piper 305 MB, ohne Piper (`FILL_NO_PIPER=1`) 43 MB. Für
-   kleinere Pakete `de_DE-thorsten-medium/low` wählen; Pfade:
+3. **Web-Größe:** Mit Piper-Medium 247 MB, ohne Piper (`FILL_NO_PIPER=1`)
+   43 MB. Die High-Stimmen bleiben dem optionalen Linux-Paket vorbehalten;
+   der Web-Build nutzt bereits die kleinere Medium-Stufe. Pfade:
    `TTSManager.PIPER_VOICE_FILES`, `assets/tts/web/fill_tts.js`,
    `tools/build_web.sh`. Android bleibt bei System-TTS (kein Piper-Binary).
 4. **PIN-Erststart:** Aktuell beim ersten Öffnen des Elternbereichs, nicht beim

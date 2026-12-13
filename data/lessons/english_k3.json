@@ -9,7 +9,7 @@
       "type": "choice",
       "tasks": [
         {
-          "type": "choice",
+          "type": "drag",
           "prompt": "Welches englische Wort bedeutet „Apfel“?",
           "spoken": "Welches englische Wort bedeutet „Apfel“?",
           "answer": "apple",
@@ -33,7 +33,7 @@
           "id": "en_k3_s01_t01"
         },
         {
-          "type": "choice",
+          "type": "drag",
           "prompt": "Welches englische Wort bedeutet „Brot“?",
           "spoken": "Welches englische Wort bedeutet „Brot“?",
           "answer": "bread",
@@ -57,7 +57,7 @@
           "id": "en_k3_s01_t02"
         },
         {
-          "type": "choice",
+          "type": "drag",
           "prompt": "Welches englische Wort bedeutet „Milch“?",
           "spoken": "Welches englische Wort bedeutet „Milch“?",
           "answer": "milk",
@@ -81,76 +81,76 @@
           "id": "en_k3_s01_t03"
         },
         {
-          "type": "choice",
-          "prompt": "Welches englische Wort bedeutet „Wasser“?",
+          "type": "scene_tap",
+          "prompt": "Listen and tap the correct picture.",
           "spoken": "Welches englische Wort bedeutet „Wasser“?",
           "answer": "water",
-          "choices": [
+          "id": "en_k3_s01_t04",
+          "items": [
             {
-              "value": "water",
+              "id": "water",
               "label": "water",
               "image": "res://assets/ui/pictures/essen/wasser.png"
             },
             {
-              "value": "apple",
+              "id": "apple",
               "label": "apple",
               "image": "res://assets/ui/pictures/essen/apfel.png"
             },
             {
-              "value": "bread",
+              "id": "bread",
               "label": "bread",
               "image": "res://assets/ui/pictures/essen/brot.png"
             }
-          ],
-          "id": "en_k3_s01_t04"
+          ]
         },
         {
-          "type": "choice",
-          "prompt": "Welches englische Wort bedeutet „Käse“?",
+          "type": "scene_tap",
+          "prompt": "Listen and tap the correct picture.",
           "spoken": "Welches englische Wort bedeutet „Käse“?",
           "answer": "cheese",
-          "choices": [
+          "id": "en_k3_s01_t05",
+          "items": [
             {
-              "value": "apple",
+              "id": "apple",
               "label": "apple",
               "image": "res://assets/ui/pictures/essen/apfel.png"
             },
             {
-              "value": "cheese",
+              "id": "cheese",
               "label": "cheese",
               "image": "res://assets/ui/pictures/essen/kaese.png"
             },
             {
-              "value": "bread",
+              "id": "bread",
               "label": "bread",
               "image": "res://assets/ui/pictures/essen/brot.png"
             }
-          ],
-          "id": "en_k3_s01_t05"
+          ]
         },
         {
-          "type": "choice",
-          "prompt": "Welches englische Wort bedeutet „Ei“?",
+          "type": "scene_tap",
+          "prompt": "Listen and tap the correct picture.",
           "spoken": "Welches englische Wort bedeutet „Ei“?",
           "answer": "egg",
-          "choices": [
+          "id": "en_k3_s01_t06",
+          "items": [
             {
-              "value": "apple",
+              "id": "apple",
               "label": "apple",
               "image": "res://assets/ui/pictures/essen/apfel.png"
             },
             {
-              "value": "bread",
+              "id": "bread",
               "label": "bread",
               "image": "res://assets/ui/pictures/essen/brot.png"
             },
             {
-              "value": "egg",
+              "id": "egg",
               "label": "egg",
               "image": "res://assets/ui/pictures/essen/ei.png"
             }
-          ],
-          "id": "en_k3_s01_t06"
+          ]
         },
         {
           "type": "choice",
@@ -296,7 +296,7 @@
       "type": "choice",
       "tasks": [
         {
-          "type": "choice",
+          "type": "drag",
           "prompt": "Welches englische Wort bedeutet „Kopf“?",
           "spoken": "Welches englische Wort bedeutet „Kopf“?",
           "answer": "head",
@@ -320,7 +320,7 @@
           "id": "en_k3_s02_t01"
         },
         {
-          "type": "choice",
+          "type": "drag",
           "prompt": "Welches englische Wort bedeutet „Hand“?",
           "spoken": "Welches englische Wort bedeutet „Hand“?",
           "answer": "hand",
@@ -344,7 +344,7 @@
           "id": "en_k3_s02_t02"
         },
         {
-          "type": "choice",
+          "type": "drag",
           "prompt": "Welches englische Wort bedeutet „Fuß“?",
           "spoken": "Welches englische Wort bedeutet „Fuß“?",
           "answer": "foot",
@@ -368,76 +368,76 @@
           "id": "en_k3_s02_t03"
         },
         {
-          "type": "choice",
-          "prompt": "Welches englische Wort bedeutet „Auge“?",
+          "type": "scene_tap",
+          "prompt": "Listen and tap the correct picture.",
           "spoken": "Welches englische Wort bedeutet „Auge“?",
           "answer": "eye",
-          "choices": [
+          "id": "en_k3_s02_t04",
+          "items": [
             {
-              "value": "eye",
+              "id": "eye",
               "label": "eye",
               "image": "res://assets/ui/pictures/koerper/auge.png"
             },
             {
-              "value": "head",
+              "id": "head",
               "label": "head",
               "image": "res://assets/ui/pictures/koerper/kopf.png"
             },
             {
-              "value": "hand",
+              "id": "hand",
               "label": "hand",
               "image": "res://assets/ui/pictures/koerper/hand.png"
             }
-          ],
-          "id": "en_k3_s02_t04"
+          ]
         },
         {
-          "type": "choice",
-          "prompt": "Welches englische Wort bedeutet „Ohr“?",
+          "type": "scene_tap",
+          "prompt": "Listen and tap the correct picture.",
           "spoken": "Welches englische Wort bedeutet „Ohr“?",
           "answer": "ear",
-          "choices": [
+          "id": "en_k3_s02_t05",
+          "items": [
             {
-              "value": "head",
+              "id": "head",
               "label": "head",
               "image": "res://assets/ui/pictures/koerper/kopf.png"
             },
             {
-              "value": "ear",
+              "id": "ear",
               "label": "ear",
               "image": "res://assets/ui/pictures/koerper/ohr.png"
             },
             {
-              "value": "hand",
+              "id": "hand",
               "label": "hand",
               "image": "res://assets/ui/pictures/koerper/hand.png"
             }
-          ],
-          "id": "en_k3_s02_t05"
+          ]
         },
         {
-          "type": "choice",
-          "prompt": "Welches englische Wort bedeutet „Nase“?",
+          "type": "scene_tap",
+          "prompt": "Listen and tap the correct picture.",
           "spoken": "Welches englische Wort bedeutet „Nase“?",
           "answer": "nose",
-          "choices": [
+          "id": "en_k3_s02_t06",
+          "items": [
             {
-              "value": "head",
+              "id": "head",
               "label": "head",
               "image": "res://assets/ui/pictures/koerper/kopf.png"
             },
             {
-              "value": "hand",
+              "id": "hand",
               "label": "hand",
               "image": "res://assets/ui/pictures/koerper/hand.png"
             },
             {
-              "value": "nose",
+              "id": "nose",
               "label": "nose",
               "image": "res://assets/ui/pictures/koerper/nase.png"
             }
-          ],
-          "id": "en_k3_s02_t06"
+          ]
         },
         {
           "type": "choice",
@@ -583,7 +583,7 @@
       "type": "choice",
       "tasks": [
         {
-          "type": "choice",
+          "type": "drag",
           "prompt": "Welches englische Wort bedeutet „Sonne“?",
           "spoken": "Welches englische Wort bedeutet „Sonne“?",
           "answer": "sun",
@@ -607,7 +607,7 @@
           "id": "en_k3_s03_t01"
         },
         {
-          "type": "choice",
+          "type": "drag",
           "prompt": "Welches englische Wort bedeutet „Regen“?",
           "spoken": "Welches englische Wort bedeutet „Regen“?",
           "answer": "rain",
@@ -631,7 +631,7 @@
           "id": "en_k3_s03_t02"
         },
         {
-          "type": "choice",
+          "type": "drag",
           "prompt": "Welches englische Wort bedeutet „Schnee“?",
           "spoken": "Welches englische Wort bedeutet „Schnee“?",
           "answer": "snow",
@@ -655,72 +655,75 @@
           "id": "en_k3_s03_t03"
         },
         {
-          "type": "choice",
-          "prompt": "Welches englische Wort bedeutet „Wind“?",
+          "type": "scene_tap",
+          "prompt": "Listen and tap the correct picture.",
           "spoken": "Welches englische Wort bedeutet „Wind“?",
           "answer": "wind",
-          "choices": [
+          "id": "en_k3_s03_t04",
+          "items": [
             {
-              "value": "wind",
+              "id": "wind",
               "label": "wind",
               "image": "res://assets/ui/pictures/wetter/wind.png"
             },
             {
-              "value": "sun",
+              "id": "sun",
               "label": "sun",
               "image": "res://assets/ui/pictures/dinge/sonne.png"
             },
             {
-              "value": "rain",
+              "id": "rain",
               "label": "rain",
               "image": "res://assets/ui/pictures/wetter/regen.png"
             }
-          ],
-          "id": "en_k3_s03_t04"
+          ]
         },
         {
-          "type": "choice",
-          "prompt": "Welches englische Wort bedeutet „Wolke“?",
+          "type": "scene_tap",
+          "prompt": "Listen and tap the correct picture.",
           "spoken": "Welches englische Wort bedeutet „Wolke“?",
           "answer": "cloud",
-          "choices": [
+          "id": "en_k3_s03_t05",
+          "items": [
             {
-              "value": "sun",
+              "id": "sun",
               "label": "sun",
               "image": "res://assets/ui/pictures/dinge/sonne.png"
             },
             {
-              "value": "cloud",
+              "id": "cloud",
               "label": "cloud",
               "image": "res://assets/ui/pictures/wetter/wolke.png"
             },
             {
-              "value": "rain",
+              "id": "rain",
               "label": "rain",
               "image": "res://assets/ui/pictures/wetter/regen.png"
             }
-          ],
-          "id": "en_k3_s03_t05"
+          ]
         },
         {
-          "type": "choice",
-          "prompt": "Welches englische Wort bedeutet „Sturm“?",
+          "type": "scene_tap",
+          "prompt": "Listen and tap the correct picture.",
           "spoken": "Welches englische Wort bedeutet „Sturm“?",
           "answer": "storm",
-          "choices": [
+          "id": "en_k3_s03_t06",
+          "items": [
             {
-              "value": "sun",
+              "id": "sun",
               "label": "sun",
               "image": "res://assets/ui/pictures/dinge/sonne.png"
             },
             {
-              "value": "rain",
+              "id": "rain",
               "label": "rain",
               "image": "res://assets/ui/pictures/wetter/regen.png"
             },
-            "storm"
-          ],
-          "id": "en_k3_s03_t06"
+            {
+              "id": "storm",
+              "label": "storm"
+            }
+          ]
         },
         {
           "type": "choice",
@@ -850,7 +853,7 @@
       "type": "mixed",
       "tasks": [
         {
-          "type": "choice",
+          "type": "keyboard",
           "prompt": "Which day comes after Monday?",
           "spoken": "Which day comes after Monday?",
           "answer": "Tuesday",
@@ -859,10 +862,12 @@
             "Monday",
             "Wednesday"
           ],
-          "id": "en_k3_s04_t01"
+          "id": "en_k3_s04_t01",
+          "keyboard_layout": "en",
+          "max_length": 40
         },
         {
-          "type": "choice",
+          "type": "drag",
           "prompt": "Which day comes after Tuesday?",
           "spoken": "Which day comes after Tuesday?",
           "answer": "Wednesday",
@@ -874,7 +879,7 @@
           "id": "en_k3_s04_t02"
         },
         {
-          "type": "choice",
+          "type": "drag",
           "prompt": "Which day comes after Wednesday?",
           "spoken": "Which day comes after Wednesday?",
           "answer": "Thursday",
@@ -886,7 +891,7 @@
           "id": "en_k3_s04_t03"
         },
         {
-          "type": "choice",
+          "type": "drag",
           "prompt": "Which day comes after Thursday?",
           "spoken": "Which day comes after Thursday?",
           "answer": "Friday",
@@ -1011,7 +1016,7 @@
       "type": "choice",
       "tasks": [
         {
-          "type": "choice",
+          "type": "keyboard",
           "prompt": "Which month comes after January?",
           "spoken": "Which month comes after January?",
           "answer": "February",
@@ -1020,10 +1025,12 @@
             "January",
             "March"
           ],
-          "id": "en_k3_s05_t01"
+          "id": "en_k3_s05_t01",
+          "keyboard_layout": "en",
+          "max_length": 40
         },
         {
-          "type": "choice",
+          "type": "drag",
           "prompt": "Which month comes after February?",
           "spoken": "Which month comes after February?",
           "answer": "March",
@@ -1035,7 +1042,7 @@
           "id": "en_k3_s05_t02"
         },
         {
-          "type": "choice",
+          "type": "drag",
           "prompt": "Which month comes after March?",
           "spoken": "Which month comes after March?",
           "answer": "April",
@@ -1047,7 +1054,7 @@
           "id": "en_k3_s05_t03"
         },
         {
-          "type": "choice",
+          "type": "drag",
           "prompt": "Which month comes after April?",
           "spoken": "Which month comes after April?",
           "answer": "May",
@@ -1059,38 +1066,38 @@
           "id": "en_k3_s05_t04"
         },
         {
-          "type": "choice",
-          "prompt": "Which month comes after May?",
-          "spoken": "Which month comes after May?",
+          "type": "teach_fill",
+          "prompt": "What is correct about Months & seasons?",
+          "spoken": "What is correct about Months & seasons?",
           "answer": "June",
           "choices": [
-            "January",
             "June",
-            "February"
+            "February",
+            "January"
           ],
           "id": "en_k3_s05_t05"
         },
         {
-          "type": "choice",
-          "prompt": "Which month comes after June?",
-          "spoken": "Which month comes after June?",
+          "type": "teach_fill",
+          "prompt": "What is correct about Months & seasons?",
+          "spoken": "What is correct about Months & seasons?",
           "answer": "July",
           "choices": [
-            "January",
             "February",
-            "July"
+            "July",
+            "January"
           ],
           "id": "en_k3_s05_t06"
         },
         {
-          "type": "choice",
-          "prompt": "Which season comes after spring?",
-          "spoken": "Which season comes after spring?",
+          "type": "teach_fill",
+          "prompt": "What is correct about Months & seasons?",
+          "spoken": "What is correct about Months & seasons?",
           "answer": "summer",
           "choices": [
-            "summer",
             "autumn",
-            "winter"
+            "winter",
+            "summer"
           ],
           "id": "en_k3_s05_t07"
         },
@@ -1162,7 +1169,7 @@
       "type": "choice",
       "tasks": [
         {
-          "type": "choice",
+          "type": "keyboard",
           "prompt": "Welches englische Wort bedeutet „Küche“?",
           "spoken": "Welches englische Wort bedeutet „Küche“?",
           "answer": "kitchen",
@@ -1171,10 +1178,12 @@
             "bathroom",
             "bedroom"
           ],
-          "id": "en_k3_s06_t01"
+          "id": "en_k3_s06_t01",
+          "keyboard_layout": "en",
+          "max_length": 40
         },
         {
-          "type": "choice",
+          "type": "drag",
           "prompt": "Welches englische Wort bedeutet „Badezimmer“?",
           "spoken": "Welches englische Wort bedeutet „Badezimmer“?",
           "answer": "bathroom",
@@ -1186,7 +1195,7 @@
           "id": "en_k3_s06_t02"
         },
         {
-          "type": "choice",
+          "type": "drag",
           "prompt": "Welches englische Wort bedeutet „Schlafzimmer“?",
           "spoken": "Welches englische Wort bedeutet „Schlafzimmer“?",
           "answer": "bedroom",
@@ -1198,7 +1207,7 @@
           "id": "en_k3_s06_t03"
         },
         {
-          "type": "choice",
+          "type": "drag",
           "prompt": "Welches englische Wort bedeutet „Wohnzimmer“?",
           "spoken": "Welches englische Wort bedeutet „Wohnzimmer“?",
           "answer": "living room",
@@ -1333,58 +1342,76 @@
       "type": "dictation",
       "tasks": [
         {
-          "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
-          "spoken": "cat",
-          "spoken_language": "en",
-          "answer": "cat",
           "id": "en_k3_s07_t01",
-          "context": "The cat is sleeping on the sofa."
+          "type": "keyboard",
+          "prompt": "Write the number word for 7.",
+          "spoken": "Write the number word for 7.",
+          "language": "de",
+          "answer": "seven",
+          "keyboard_layout": "en",
+          "max_length": 40
         },
         {
-          "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
-          "spoken": "dog",
-          "spoken_language": "en",
-          "answer": "dog",
           "id": "en_k3_s07_t02",
-          "context": "The dog runs in the garden."
+          "type": "keyboard",
+          "prompt": "Write the colour of grass.",
+          "spoken": "Write the colour of grass.",
+          "language": "de",
+          "answer": "green",
+          "keyboard_layout": "en",
+          "max_length": 40
         },
         {
-          "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
-          "spoken": "red",
-          "spoken_language": "en",
-          "answer": "red",
           "id": "en_k3_s07_t03",
-          "context": "The apple is red."
+          "type": "keyboard",
+          "prompt": "Write the plural of „box“.",
+          "spoken": "Write the plural of „box“.",
+          "language": "de",
+          "answer": "boxes",
+          "keyboard_layout": "en",
+          "max_length": 40
         },
         {
-          "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
-          "spoken": "sun",
-          "spoken_language": "en",
-          "answer": "sun",
           "id": "en_k3_s07_t04",
-          "context": "The sun is shining today."
+          "type": "choice",
+          "prompt": "Which word do you hear?",
+          "spoken": "sun",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "green",
+            "sun",
+            "seven"
+          ],
+          "answer": "sun"
         },
         {
-          "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
-          "spoken": "ten",
-          "spoken_language": "en",
-          "answer": "ten",
           "id": "en_k3_s07_t05",
-          "context": "I have ten fingers."
+          "type": "choice",
+          "prompt": "Which word do you hear?",
+          "spoken": "ten",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "green",
+            "ten",
+            "seven"
+          ],
+          "answer": "ten"
         },
         {
-          "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
-          "spoken": "pen",
-          "spoken_language": "en",
-          "answer": "pen",
           "id": "en_k3_s07_t06",
-          "context": "This is my blue pen."
+          "type": "choice",
+          "prompt": "Which word do you hear?",
+          "spoken": "pen",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "green",
+            "pen",
+            "seven"
+          ],
+          "answer": "pen"
         },
         {
           "type": "dictation",
@@ -1646,36 +1673,61 @@
           "id": "en_k3_s08_t06"
         },
         {
-          "type": "choice",
-          "prompt": "When does Mia get up?",
-          "spoken": "When does Mia get up?",
-          "language": "en",
-          "choice_language": "en",
-          "answer": "At seven.",
-          "choices": [
-            "At seven.",
-            "At eight.",
-            "At nine."
-          ],
-          "passage": "Mia gets up at seven. She eats breakfast and goes to school.",
           "id": "en_k3_s08_t07",
-          "prompt_language": "en"
+          "type": "story",
+          "prompt": "Put the story in the right order.",
+          "spoken": "Put the story in the right order.",
+          "language": "de",
+          "choice_language": "de",
+          "cards": [
+            {
+              "value": "Ben finds a key.",
+              "label": "Ben finds a key."
+            },
+            {
+              "value": "Ben asks his mother.",
+              "label": "Ben asks his mother."
+            },
+            {
+              "value": "They open the door together.",
+              "label": "They open the door together."
+            }
+          ],
+          "questions": [
+            {
+              "prompt": "Who does Ben ask?",
+              "choices": [
+                "His mother.",
+                "His dog."
+              ],
+              "answer": "His mother."
+            }
+          ],
+          "answer": "Ben finds a key.>Ben asks his mother.>They open the door together.|His mother."
         },
         {
-          "type": "choice",
-          "prompt": "What is the dog's name?",
-          "spoken": "What is the dog's name?",
-          "language": "en",
-          "choice_language": "en",
-          "answer": "Max.",
-          "choices": [
-            "Ben.",
-            "Max.",
-            "Mia."
-          ],
-          "passage": "Ben has a dog called Max. Max likes to play in the garden.",
           "id": "en_k3_s08_t08",
-          "prompt_language": "en"
+          "type": "spot_error",
+          "prompt": "Find the mistake.",
+          "spoken": "He go to school every day .",
+          "language": "de",
+          "choice_language": "de",
+          "tokens": [
+            "He",
+            "go",
+            "to",
+            "school",
+            "every",
+            "day",
+            "."
+          ],
+          "wrong_index": 1,
+          "fix_choices": [
+            "goes",
+            "going",
+            "went"
+          ],
+          "answer": "1:goes"
         },
         {
           "type": "choice",
@@ -1749,54 +1801,58 @@
       "type": "mixed",
       "tasks": [
         {
-          "type": "sort_bins",
-          "prompt": "Sortiere: a oder an?",
-          "language": "en",
-          "choice_language": "en",
-          "bins": [
+          "id": "en_k3_s09_t01",
+          "type": "match_pairs",
+          "prompt": "Find the pairs.",
+          "spoken": "Find the pairs.",
+          "language": "de",
+          "pairs": [
             {
-              "id": "a",
-              "label": "a"
+              "left": {
+                "value": "apple",
+                "label": "apple",
+                "image": "res://assets/ui/pictures/essen/apfel.png"
+              },
+              "right": {
+                "value": "Apfel",
+                "label": "Apfel"
+              }
             },
             {
-              "id": "an",
-              "label": "an"
+              "left": {
+                "value": "banana",
+                "label": "banana",
+                "image": "res://assets/ui/pictures/essen/banane.png"
+              },
+              "right": {
+                "value": "Banane",
+                "label": "Banane"
+              }
+            },
+            {
+              "left": {
+                "value": "carrot",
+                "label": "carrot",
+                "image": "res://assets/ui/pictures/essen/karotte.png"
+              },
+              "right": {
+                "value": "Karotte",
+                "label": "Karotte"
+              }
+            },
+            {
+              "left": {
+                "value": "bread",
+                "label": "bread",
+                "image": "res://assets/ui/pictures/essen/brot.png"
+              },
+              "right": {
+                "value": "Brot",
+                "label": "Brot"
+              }
             }
           ],
-          "tiles": [
-            {
-              "value": "cat",
-              "label": "cat",
-              "bin": "a"
-            },
-            {
-              "value": "apple",
-              "label": "apple",
-              "bin": "an"
-            },
-            {
-              "value": "dog",
-              "label": "dog",
-              "bin": "a"
-            },
-            {
-              "value": "egg",
-              "label": "egg",
-              "bin": "an"
-            },
-            {
-              "value": "book",
-              "label": "book",
-              "bin": "a"
-            },
-            {
-              "value": "orange",
-              "label": "orange",
-              "bin": "an"
-            }
-          ],
-          "answer": "a:cat,dog,book|an:apple,egg,orange",
-          "id": "en_k3_s09_t01"
+          "answer": "apple:Apfel|banana:Banane|bread:Brot|carrot:Karotte"
         },
         {
           "type": "sort_bins",

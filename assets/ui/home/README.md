@@ -9,37 +9,76 @@ Klickflächen werden in Godot darübergelegt.
 
 | Datei | Größe | Verwendung |
 |---|---|---|
-| `home_bg_garden_mainmenu_baked.webp` | 2752×1536 | **aktive Hauptmenü-Bühne**: ausgewähltes Gartenbild mit sechs leeren Schildern + Stand/Fill/leerem Weiter-Schild – ohne Schrift/Icons/UI |
+| `home_bg_garden_mainmenu_bleed.webp` | 3456×1944 | **aktiver Bildschirmhintergrund**: 2560×1440-Sicherheitsbereich + weicher Rand für 16:10, 4:3 und 20:9 |
+| `home_bg_garden_mainmenu_baked.webp` | 2752×1536 | 16:9-Sicherheitsbereich der Hauptmenü-Bühne: ausgewähltes Gartenbild mit sechs leeren Schildern + Stand/Fill/leerem Weiter-Schild – ohne Schrift/Icons/UI |
 | `home_bg_garden_mainmenu.webp` | 2752×1536 | ausgewähltes Quellbild mit den sechs leeren Schildern (ohne Stand/Fill/CTA) |
 | `home_bg_garden_baked.webp` | 2560×1440 | vorherige Baked Stage, nur noch Altbestand |
 | `home_bg_garden.webp` | 2560×1440 | saubere Quell-Bühne ohne Stand/Fill/Schilder/UI |
 | `limonadenstand.png` | 1024×1024, transparent | Quell-Asset für den Stand |
 | `fill_cheer_watercolor.png` | 513×640, transparent | eng zugeschnittene Cheer-Pose der neuen Wasserfarben-Fill-Serie |
 | `world/cta_weiter.png` | 1421×742, transparent | Quell-Asset für das leere Weiter-Schild |
-| `world/brush_dab.png` | 128×128 | Wasserfarben-Kreis für die Icon-Medaillons in Code |
-| `icons/*.png` | 512×512, transparent | sechs separate, wiederverwendbare Fächer-Icons für die Code-Overlays |
+| `world/brush_dab.png` | 128×128 | Wasserfarben-Kreis für optionale Icon-Medaillons |
+| `icons/*.png` | 512×512, transparent | ältere, flache Fächer-Icons (weiterhin als Alternativen im Repo) |
+| `icons/animated/*.png` | 481×512 – 512×355, transparent | **aktive** sechs Wasserfarben-Fächer-Icons, tight zugeschnitten und leicht nachgeschärft |
+| `icons/animated/source/` | 1024×1024 | Recraft-Rohbilder und Freisteller (nicht im Build, `.gdignore`) |
 | `world/glow_soft.png` | 512×512 | Fokus-/Hover-Glow der Code-Overlays |
-| `generate_home_mainmenu_stage.py` | – | reproduzierbare Komposition der aktiven Hauptmenü-Bühne |
+| `tools/generate_home_mainmenu_stage.py` | – | reproduzierbare Komposition der aktiven Hauptmenü-Bühne |
+| `tools/generate_screen_bleed.py` | – | erzeugt den übergroßen Bildschirmhintergrund mit gespiegeltem, weichem Rand |
+
+### Icon-Animationen
+
+- Die sechs Schilder tragen standardmäßig **nur ihr Fächer-Icon**, keinen
+  Titel. Die Namen bleiben in `HomeView._world_button_configs()` als
+  `label`/`spoken_label` für Tooltip, Vorlesen und Barrierefreiheit erhalten.
+- Wiedereinblenden: in der jeweiligen Schild-Konfiguration
+  `"show_label": true` setzen. Die Label-Rechtecke und Schriftgrößen bleiben
+  dafür unverändert im Code; zusätzlich greift automatisch
+  `icon_rect_with_label`, damit das kleinere Icon nicht mit dem Titel kollidiert.
+- Jedes Icon hat eine eigene Showcase-Animation:
+  - Deutsch: Buch kippt und glitzert
+  - Englisch: Globus ploppt auf, Sprechblasen-Punkte steigen
+  - Mathe: Abakus hüpft, `+` und `−` schweben auf
+  - Code: Laptop wackelt, `<` und `>` fliegen
+  - Sachunterricht: Lupe schwenkt, Blätter segeln
+  - Medien: Kamera zoomt mit Lichtblitz
+- Die Animationen laufen **nacheinander**, nie gleichzeitig:
+  `HomeView._start_attention_loop()` ruft `HomeSignOverlay.play_showcase()`
+  im Takt von 1,35 s reihum auf (Deutsch → Code → Englisch → Medien →
+  Sachunterricht → Mathe), dazwischen liegen 4,2 s Ruhe. Hover/Fokus pausiert
+  die Runde und setzt sie nach 5 s fort.
+- `SaveManager.is_reduced_motion()` schaltet alle Showcase-Animationen aus.
+- Das mittlere Weiter-Schild und der schmale Lektionen-Button bleiben
+  bewusst text-only.
 
 ### Text und Interaktion in Code
 
-- `HomeView` lädt `home_bg_garden_mainmenu_baked.webp` als Bühne.
+- `HomeView` lädt `home_bg_garden_mainmenu_bleed.webp` als übergroßen
+  Bildschirmhintergrund. Der zentrale 1280×720-Bereich entspricht exakt der
+  gebackenen Bühne; der weiche Rand wird nur auf Nicht-16:9-Bildschirmen
+  sichtbar und verhindert doppelte Bildkanten.
 - `HomeSignOverlay` legt über jede gebackene Schildfläche:
-  - Fächer-Icon auf Wasserfarben-Kreis
-  - Titel in dunkler Tinte, mittig im Schriftfeld
+  - das große Fächer-Icon als eigenständige Wasserfarben-Grafik
+  - optional einen Titel (bei den Fächerschildern standardmäßig aus)
   - optionalen Fortschrittsbalken (aktuell **visuell deaktiviert**, `SHOW_SIGN_PROGRESS=false`)
-  - unsichtbare Klickfläche und Fokus-/Hover-Glow
+  - unsichtbare Klickfläche, Fokus-/Hover-Glow und eine kurze Showcase-Animation
 - Belegung der sechs Schilder im ausgewählten Bild:
   - rundes Kranzschild links: Mathe
   - hängendes Schild über der Baumtür: Deutsch
   - Stumpf-Schild unten links: Sachunterricht
   - kleines oberes Wandbrett am Cottage: Code
   - größeres unteres Wandbrett am Cottage: Englisch
-  - Blumenschild unten rechts: Medien (große Fläche; der kleine Namensplate darunter bleibt leer)
+  - Blumenschild unten rechts: Medien (große Fläche); der kleine Namensplate
+    darunter ist jetzt der Button **„Lektionen“** und öffnet `MyLessonsView`
+- Die Fächer-Beschriftungen sind vorerst ausgeblendet (`show_label: false`),
+  damit das Icon allein auf dem Schild wirkt. Die Bezeichnungen bleiben für
+  Tooltip/Vorlesen/Barrierefreiheit erhalten und können mit `show_label: true`
+  schnell wieder eingeblendet werden.
 - Das Weiter-Schild unten mittig ist zusätzlich in die Bühne komponiert.
 - Die sieben Schilder im Bild sind **leer**; es gibt keinen eingebrannten Text.
 - Die Positionen und Schriftflächen stehen in `HomeView.gd` unter
   `_world_button_configs()` und in der CTA-Konfiguration.
+- Der Lektionen-Button und das Weiter-Schild bleiben text-only; das
+  Lektionen-Schild ist zu schmal für ein Icon.
 - Die Fortschrittsbalken sind vorerst nur visuell ausgeschaltet; die
   Fortschrittswerte bleiben im Tooltip und in der Accessibility-Ausgabe
   erhalten und können über `SHOW_SIGN_PROGRESS` wieder eingeblendet werden.
@@ -47,6 +86,15 @@ Klickflächen werden in Godot darübergelegt.
   die HUD-Leiste bleibt dynamisch in Godot.
 - Der gebackene Stand/die gebackene Fill-Pose sind statisch; die frühere
   Fill-Idle-Animation entfällt in dieser Variante.
+
+## Bildschirmgrößen
+
+Die Bühne bleibt bewusst 1280×720 und wird als Ganzes in den sicheren
+Bildbereich skaliert. Der Hintergrund ist mit 1728×972 (Referenz) größer und
+wird bei `(-224, -126)` in die Bühne gelegt. Sein zentraler 1280×720-Bereich
+ist die bisherige Szene; der Rand besteht aus gespiegelten, weichgezeichneten
+Bildkanten. Dadurch füllt der Hintergrund 16:9, 16:10, 4:3 und 20:9, ohne dass
+die Szene doppelt erscheint oder HUD/Schalter beschnitten werden.
 
 ## Quell- und Alternativ-Assets
 
@@ -71,31 +119,42 @@ Klickflächen werden in Godot darübergelegt.
 
 - **Hauptmenü-Bühne:** `home_bg_garden_mainmenu_baked.webp` nur über
   `tools/generate_home_mainmenu_stage.py` neu bauen, damit Stand/Fill/CTA und
-  die sieben Schildpositionen zu den Code-Overlays passen.
+  die sieben Schildpositionen zu den Code-Overlays passen. Danach
+  `python3 tools/generate_screen_bleed.py` laufen lassen, damit
+  `home_bg_garden_mainmenu_bleed.webp` wieder zum Sicherheitsbereich passt.
 - **Text/Icon/Fortschritt:** Nie in die Bühne backen. Immer über
   `HomeSignOverlay` in Godot; so bleiben Lesbarkeit, Skalierung, Vorlesen und
-  der Puls im Uhrzeigersinn steuerbar.
+  der Showcase-Reigen steuerbar.
 - **Sieben Schilder:** exakt sechs Fächer (Deutsch, Mathe, Englisch,
-  Sachunterricht, Code, Medien) plus ein leeres Weiter-Schild. Keine
-  zusätzlichen Dekoschilder.
+  Sachunterricht, Code, Medien) plus ein leeres Weiter-Schild. Der kleine
+  Namensplate unter dem Medien-Blumenschild ist der zusätzliche
+  „Lektionen“-Button (`HomeView._build_lessons_sign`), kein neues Dekoschild.
 - **Sachunterricht:** Im ausgewählten Bild ist es der Stumpf-Schild; die
-  Beschriftung ist zweizeilig („Sach- / unterricht“), damit sie in die kleine
-  Fläche passt. Der Fallen-Log-Kandidat ist separat vorhanden, aber nicht
-  aktiv.
+  optionale Beschriftung ist zweizeilig („Sach- / unterricht“), damit sie in
+  die kleine Fläche passt. Der Fallen-Log-Kandidat ist separat vorhanden, aber
+  nicht aktiv.
 - **Englisch/Code:** Das größere untere Wandbrett trägt Englisch, das kleinere
-  obere Wandbrett Code; so bleiben beide Wörter lesbar. Der Puls läuft
-  entsprechend Deutsch → Code → Englisch → Medien → Sach → Mathe.
-- **Icons:** separat und 512×512; über `tools/generate_home_icons.py`
-  reproduzierbar.
+  obere Wandbrett Code. Beide zeigen aktuell nur ihr Icon; Code nutzt den
+  kleinen Laptop mit `<`/`>` auf dem Schirm, Englisch den Globus mit
+  Sprechblase.
+- **Icons:** Die aktiven Fächer-Icons liegen unter `icons/animated/` als
+  tight zugeschnittene Wasserfarben-PNGs. Die älteren flachen Icons unter
+  `icons/*.png` sind weiterhin als Alternativen vorhanden
+  (`tools/generate_home_icons.py`, MIT).
+- **Animationen:** `HomeSignOverlay.play_showcase()` spielt pro Schild eine
+  eigene kurze Bewegung; `HomeView._start_attention_loop()` taktet sie
+  nacheinander. Reduced Motion schaltet sie ab.
 - **HUD:** dynamisch in Godot; nicht in die Bühne backen.
 - **Fill/Stand:** im gebackenen Bild; Fill hat eine unsichtbare Klickfläche.
 - Die Quell-Requisiten und die Bühne sind **Recraft-KI-Assets**; Herkunft und
-  Credits stehen in `ASSET_PROVENANCE.md`. Text, Icons und
-  Wasserfarben-Kreise sind eigene, deterministische Godot-/Pillow-Artefakte.
-- **Lizenz:** Die Recraft-basierten Bühnen, Requisiten und Fill-Posen stehen
-  unter der Fill Art License 1.0 (`../../../LICENSES/FILL-ART-LICENSE-1.0.txt`);
-  eigene Icons/Layer unter MIT. Der gelieferte Limonadenstand ist separat
-  freizugeben. Dateiliste: `../../../LICENSES/ART-ASSETS.md`.
+  Credits stehen in `ASSET_PROVENANCE.md`. Die neuen Fächer-Icons sind
+  ebenfalls Recraft-Assets (FAL); die älteren flachen Icons und
+  Wasserfarben-Kreise sind eigene, deterministische Pillow-Artefakte (MIT).
+- **Lizenz:** Die Recraft-basierten Bühnen, Requisiten, Icons und Fill-Posen
+  stehen unter der Fill Art License 1.0
+  (`../../../LICENSES/FILL-ART-LICENSE-1.0.txt`); eigene Icons/Layer unter MIT.
+  Der gelieferte Limonadenstand ist separat freizugeben. Dateiliste:
+  `../../../LICENSES/ART-ASSETS.md`.
 
 Reproduktion:
 
@@ -107,6 +166,7 @@ python3 tools/generate_home_icons.py
 python3 tools/generate_home_world_layers.py
 ```
 
-Die Fill-Posen unter `assets/mascot/` und die eng zugeschnittene Home-Pose
-stammen aus derselben Wasserfarben-Serie; Herkunft und Neuerzeugung stehen in
-`assets/mascot/README.md` und `ASSET_PROVENANCE.md`.
+Die sechs aktiven Wasserfarben-Icons unter `icons/animated/` werden mit
+Recraft erzeugt (Rohbilder in `icons/animated/source/`) und anschließend
+zugeschnitten/nachgeschärft. Die genauen Prompts, Credits und Freisteller
+stehen in `ASSET_PROVENANCE.md`.

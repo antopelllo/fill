@@ -4,6 +4,317 @@ Alle wichtigen Änderungen an Fill. Das Format orientiert sich an
 [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), die Versionen an
 [Semantic Versioning](https://semver.org/lang/de/).
 
+## [Unreleased]
+
+## [1.3.0] – 2026-12-13
+
+### Lern-Musik
+
+- Neuer ruhiger Hintergrund-Loop **„Fill's Lernzeit“** für die App:
+  72 s, 80 BPM, C-Dur, nahtlos loopbar. Vollständig synthetisch erzeugt
+  (Rhodes, Bass, Marimba, Fläche, leise Drums, Vinyl-Textur) – keine fremden
+  Samples. Datei: `assets/audio/music/fill_study_loop.ogg`, Lizenz MIT.
+- Neuer Autoload `MusicManager`: eigener Loop-Player, 2,5 s Fade-in,
+  szenenübergreifend, etwa 9 dB unter den Effekten.
+- Elternbereich **Ton** hat jetzt einen Regler **Musik** für
+  `settings.music_volume`; der bisher ungenutzte Wert ist damit aktiv.
+- Bearbeitbare MIDI-Quelle für Ardour/andere DAWs:
+  `music_source/fill_study_loop.mid`. Reproduktion über
+  `tools/generate_study_music.py`; Details in
+  `assets/audio/music/README.md`.
+- `tools/check_audio.gd` prüft Musikdatei, Loop-Flag, Länge und Regler.
+
+### Sammel-Sticker
+
+- Das Sticker-System ist zu **40 festen Sammel-Stickern** zusammengefasst:
+  29 Fach-Sticker (Fach + Klasse), 5 Klassen-Medaillen und 6 Meister-Sticker.
+  Dazu kommen wiederholbare Wochen-Trophäen.
+- Jeder Sticker gibt eine einmalige Münzbelohnung (2–30 Münzen, je nach
+  Seltenheit). Bereits vorhandene Abschnitts-Sticker schalten die passenden
+  Sets bei der Migration frei, ohne rückwirkende Münzen.
+- Neue Sticker werden im Album mit einem Gold-Shader, goldenem Rahmen und
+  `NEU`-Badge markiert, bis sie angesehen wurden; das Hauptmenü zeigt die
+  Anzahl neuer Sticker.
+- Neuer Freischalt-Screen `StickerUnlockView`: zeigt neue Sticker groß mit
+  Gold-Shader, Konfetti und Sonnenkranz, Rarität und Münzwert; „Weiter üben“
+  startet eine neue Runde, „Zum Hauptmenü“ führt zurück ins Hauptmenü.
+  Unterstützt ein oder mehrere gleichzeitig freigeschaltete Sticker,
+  reduzierte Bewegung und 960×540/1280×720.
+- Die Sticker-Art und die Rahmen/Medaillen/Trophäe stammen aus Recraft;
+  Komposition und Katalog sind mit `tools/generate_sticker_assets.py`
+  reproduzierbar. Neuer Test: `tools/check_stickers.gd`.
+
+### Mini-Game-Art & TV-Modus
+
+- Drei neue Recraft-Wasserfarben-Bühnen für **Fill Flight**, **Lemon Jump**
+  und **Fill Catcher** (`assets/ui/minigames/backgrounds/`), ohne Figuren,
+  Text oder UI.
+- Fill bleibt Hauptcharakter und wird animiert:
+  - **Fill Flight:** neue Flugpose mit Jetpack; Flamme und Rauch werden bei
+    jedem Tipp zur Laufzeit verstärkt, dazu Neigung und Squash.
+  - **Lemon Jump:** neue Seitenlauf- und Sprungpose; eine Textur wird für
+    links/rechts gespiegelt, dazu Lauf-Bob, Neigung, Sprungstaub und
+    Lande-Squash.
+  - **Fill Catcher:** ruhiger Atem-Bob und weicher Bodenschatten auf der
+    neuen Stand-Bühne. Auf Android zusätzlich Gyro-/Neigungssteuerung mit
+    Kalibrierung, Deadzone und weiterhin verfügbaren Touch-Pfeilen.
+- **TV-Modus:** Auf Desktop/large screens laufen die Mini-Games in einem
+  echten 1280×720-SubViewport innerhalb eines prozedural gezeichneten
+  Retro-TV-Gehäuses mit Zimmer, Standfuß und Knöpfen. Auf Mobilgeräten
+  bleibt die volle Spielfläche erhalten.
+- Der Mini-Game-Hub startet die Spiele jetzt über
+  `MinigameCabinet.tscn`; Eingaben werden über den SubViewport korrekt
+  weitergegeben (getestet mit einem echten Button-Klick).
+- Neue Tests: `tools/test_minigame_cabinet.tscn` in
+  `tools/run_checks.sh`; Szenen-Rauchtest jetzt 31 Szenen.
+- Drei neue **textlose Recraft-Spiel-Cover** für den Hub (Fill Flight,
+  Lemon Jump, Fill Catcher), 600×338, je 7 Credits.
+- Lemon-Jump-Cover korrigiert: Der erste Entwurf hatte einen zweiten Mund;
+  nach zwei Korrekturversuchen und einer Gesichtsprüfung ist genau ein Mund
+  vorhanden.
+- Neue Recraft-Assets: 3 Hintergründe + 3 Fill-Posen + 3 Cover, zusammen
+  96 Credits inklusive Korrekturversuchen; Herkunft in
+  `ASSET_PROVENANCE.md` und `LICENSES/ART-ASSETS.md`.
+
+### Profil-Avatare
+
+- Die Profilauswahl ist jetzt ein **Avatar-Editor** statt einer festen
+  Auswahl: 2 Geschlechter, 8 Hauttöne, 12 Frisuren, 10 Haarfarben,
+  5 Augenfarben, 4 Gesichter, 8 Outfits, 10 Accessoires und 4 Hintergründe
+  lassen sich frei kombinieren.
+- Live-Vorschau, Kategorie-Tabs „Körper“, „Haare“, „Gesicht“ und
+  „Kleidung“, „Zufällig“ und „Zurücksetzen“. Hüte/Kopfhörer werden bei
+  Dutt, Space Buns, Afro und Pferdeschwanz automatisch deaktiviert.
+- Die Konfiguration wird als `avatar_config` im Profil gespeichert;
+  bestehende Preset-IDs (`avatar_###`) und die klassischen Avatare
+  (`girl`, `boy`, `neutral`) bleiben kompatibel.
+- **379 modulare Bausteine** unter `assets/ui/profile/avatars/parts/`
+  werden zur Laufzeit von `AvatarComposer` zusammengesetzt. Die 300
+  fertigen Avatare bleiben als Presets, Katalog und Aseprite-Quellen
+  erhalten.
+- Neue Prüfungen: `tools/check_avatars.py` (inkl. Baustein-Abdeckung),
+  `tools/generate_avatar_data.py --check` und
+  `tools/test_avatar_builder.tscn` in `tools/run_checks.sh`.
+
+### Web-TTS (itch.io)
+
+- Der itch.io-Web-Build enthält jetzt **Piper mit den Medium-Stimmen**
+  `de_DE-thorsten-medium` (CC0) und `en_GB-cori-medium` (CC BY 4.0,
+  Namensnennung in `LICENSES/TTS-VOICES.md`). Android/F-Droid bleibt ohne
+  Piper; Linux nutzt weiterhin die optionalen High-Stimmen.
+- Bei aktivierter neuronaler Stimme bevorzugt der Web-Build Piper und fällt
+  bei einem Ladefehler auf die Browser-Stimme zurück. Die LessonShell zeigt
+  während des ersten Modell-Ladens „Lädt …“ und meldet echte Fehler als
+  „Vorlesen nicht verfügbar“.
+- Neue Build-Optionen: `tools/fetch_piper.sh --web-medium`,
+  `FILL_WEB_VOICE=medium tools/build_web.sh` und
+  `tools/publish_itch.sh --build` (Medium-Standard). Der permissive Build
+  bleibt über `FILL_NO_PIPER=1` verfügbar.
+
+### Hauptmenü
+
+- **Neue animierte Wasserfarben-Fächer-Icons:** sechs eigene Recraft-Icons
+  (Buch, Abakus, Globus, Lupe, Laptop, Kamera) ersetzen die flachen
+  Platzhalter. Die Fächertitel sind vorerst ausgeblendet, damit das Icon
+  allein auf dem Schild wirkt; `show_label: true` + `icon_rect_with_label`
+  holen die Beschriftung jederzeit überlappungsfrei zurück.
+- **Showcase-Reigen:** Jedes Icon spielt im Hauptmenü eine eigene kurze
+  Animation, immer nur eines nach dem anderen (Deutsch → Code → Englisch →
+  Medien → Sachunterricht → Mathe). Hover/Fokus pausiert den Reigen,
+  Reduced Motion schaltet ihn ab. Neuer Test `check_home_icons.gd` prüft
+  Icons, Zentrierung, ausgeblendete Titel und „maximal ein Icon gleichzeitig“.
+- **Medien-/Code-Führerschein:** Oben rechts benennt eine Papier-Pille das
+  Programm samt Icon und „Führerschein“; die Store-/Doku-Screenshots 01 und
+  05 wurden auf den neuen Stand gebracht.
+- Die obere HUD-Leiste ist wieder **78 px** hoch. Der Führerschein-Button
+  ist aus der HUD entfernt; der Führerschein bleibt über die Fächer
+  (Medien/Code) erreichbar.
+- **64×64-Touchziele** für Sticker, Spielplatz, Wiederholen und Eltern,
+  **12 px Abstand** und sichtbare weiße Kreisflächen mit feiner Kontur.
+- Die **Münzen-Pille wächst dynamisch** mit der Zahl (ab 84 px) und zeigt
+  maximal **9999** Münzen; `CoinManager` begrenzt den Stand auf 9999.
+- Neuer Test `check_home_hud.gd` prüft Größen, Abstände, dynamisches
+  Wachstum und die 9999-Grenze.
+
+- Das **„Weiter“-Schild** zeigt jetzt die konkrete nächste Lektion
+  (Fach, Klasse und Abschnittstitel) statt nur das Fach. Es wird bei jedem
+  Wechsel ins Hauptmenü, beim App-Fokus und nach dem Schließen von Overlays
+  neu berechnet.
+- Die zuletzt gestartete **reguläre** Lektion wird in `SaveManager`
+  gespeichert; dadurch bleibt das Schild auch bei gleichen Zeitstempeln oder
+  nach einem Klassenwechsel zuverlässig. Eigene Lektionen und der
+  Führerschein behalten ihre eigenen Einstiege. Neuer Test:
+  `check_home_next.gd`.
+
+### Tipps & Sprechblase
+
+- Fachliche Tipps für Grammatikbegriffe: **Adjektiv, Nomen, Verb, Artikel,
+  Pronomen, Präposition, Konjunktion, Adverb, Subjekt, Prädikat, Objekt,
+  Fälle, Zeitformen, Einzahl/Mehrzahl, Silben, Vokale/Konsonanten, Anlaut,
+  Reim, wörtliche Rede, Satzzeichen, Groß-/Kleinschreibung, das/dass,
+  s/ss/ß, Komma, Steigern, zusammengesetzte Nomen, Wortfamilie, Wortarten,
+  Satzglieder und Satzbau** werden im Tipp erklärt.
+- Die **Sprechblase** bleibt kompakt: kurze Texte passen sich an, lange
+  Tipps werden auf ca. 140 px begrenzt und **innerhalb der Blase
+  scrollbar**. Der komplette Tipp wird weiter vorgelesen.
+- Neuer Test `check_grammar_hints.gd` prüft 16 Begriffstipps sowie
+  Scrollbar-/Größenverhalten der Sprechblase.
+
+### Lesson-Flow
+
+- Mehrschritt-Situationen (`scenario`, u. a. die beiden Medien-Fragen)
+  bestätigen jeden Schritt jetzt mit **„Weiter“**. Die erste Antwort wird
+  nur markiert; erst nach „Weiter“ erscheint der zweite Schritt. So kann
+  das Kind die Auswahl noch ändern und den Beitext hören.
+- Sortieraufgaben zeigen und lesen jetzt ihren **Beitext** (`passage`) vor;
+  der Hinweis erklärt, dass erst alle Karten einsortiert und dann mit
+  „Prüfen“ bestätigt wird.
+- Medien-Sortieraufgaben enthalten keine Füllkachel „Das stimmt nicht.“
+  mehr; die Distraktoren sind echte falsche Aussagen aus dem Thema.
+- Faktenbasierte `teach_fill`-Aufgaben tragen kein „Grund:“-Präfix mehr.
+  Sie fragen natürlich „Was stimmt über …?“ oder behalten die ursprüngliche
+  Frage (z. B. „Welches Wort ist richtig geschrieben?“).
+- Sortieraufgaben wurden kompakter: kürzerer Beitext, einzeiliger Hinweis,
+  kleinere Körbe und Kacheln. Alle 70 `sort_bins`-Aufgaben passen jetzt ohne
+  Scrollen in die Aufgabenkarte (1280×720). Neue Regressionstests:
+  `check_sort_bins_layout.gd` prüft alle Sortieraufgaben, `check_task_layout.gd`
+  den aufwändigsten Fall jedes Aufgabentyps.
+- Die **Voll-Tastatur** skaliert jetzt mit der Bildschirmgröße
+  (60/40/36/34/32-px-Tasten), der Prompt wird auf kleinen Screens kleiner
+  (28/23/20/18 px) und die Antwortanzeige flacher. Der **„Prüfen“-Button
+  sitzt rechts neben der Tastatur** und wird ebenfalls mitskaliert
+  (180×200 bis 130×100). Nichts wird abgeschnitten; Diktat- und
+  Tastaturaufgaben passen auf 1280×720, 1024×600, 960×540 und 800×480 ohne
+  Scrollen. Der Test `check_keyboard_layout.gd` rendert dafür echte
+  SubViewports und prüft Scrollen, seitliche Position und Abschneiden.
+- Das **Radio**-Icon wurde als klar erkennbare 96×96-Pixelart in Aseprite
+  neu gezeichnet (`tools/radio_asset.lua`, `radio.aseprite`/`radio.png`).
+
+### Aufgaben-Vielfalt
+
+- Die statischen Lesson-Inhalte nutzen jetzt **24 der 32 Aufgabentypen**
+  (vorher 21); die acht Mathe-Typen kommen weiterhin zur Laufzeit aus dem
+  Generator. `experiment`, `scenario` und `source_check` sind nicht mehr leer.
+- **Medien:** 84 doppelte Aufgaben ersetzt; die Abschnitte mischen jetzt
+  `scenario`, `source_check`, `spot_error`, `story`, `sort_bins`, `teach_fill`
+  und `learn_quiz` statt nur Quiz und Sortieren.
+- **Sachunterricht:** `experiment`, `sort_bins`, `story`, `spot_error`,
+  `numpad` und `place_parts` ergänzt; `learn_quiz` von 70 % auf rund 30 %
+  reduziert.
+- **Deutsch/Englisch:** `keyboard`, `drag`, `order`, `match_pairs`, `story`,
+  `spot_error`, `trace` und `tap_rhythm` in den mono­typen Abschnitten
+  ergänzt. Kein Abschnitt in Deutsch, Englisch oder Medien hat noch nur
+  einen Aufgabentyp.
+- `LessonLoader` wählt Aufgaben typbewusst (maximal fünf gleiche Typen pro
+  10er-Runde, wenn der Pool es zulässt).
+- `tools/validate_lessons.py --report` zeigt Typverteilung, effektive
+  Typenzahl, Top-3-Anteil und monotypische Abschnitte.
+- FillMath-Mix-Abschnitte enthalten zusätzlich `number_line`, `balance`,
+  `bar_model`, `clock_set` und `money_pay`.
+
+### Meine Lektionen
+
+- Neues Wasserfarben-Fenster **„Meine Lektionen“**: Das kleine Schild unter
+  Medien im Garten öffnet alle aktiven Eltern-Sammlungen und importierten
+  Creator-Pakete als anklickbare Papierkarten. Filter nach Quelle und Fach,
+  Direktstart über `section_id`, Rückkehr ins Lektionsmenü; der normale
+  Lehrpfad wird nicht verschoben.
+- Die neueste Eltern-Lektion bekommt ein goldenes „Neu“-Badge und den
+  vorhandenen `certificate_shine.gdshader` als langsamen Gold-Loop; bei
+  reduzierter Bewegung statisch.
+- Zugänge im Elternbereich (Button **Lektionen**) und im Aufgaben-Generator
+  (**Starten**).
+- Neuer Lernraum-Hintergrund `assets/ui/lessons/lesson_room.webp` (Recraft,
+  Stil „Fill Watercolor Storybook“) plus Bleed-Version und deterministisches
+  Kartenpapier (`lesson_card.png`).
+
+### Aufgaben-Erstellung
+
+- Gemeinsame Typdefinition `data/task_types.json`; `creator/task_types.js`
+  wird daraus erzeugt. Der HTML-Creator bietet jetzt **alle** Lesson-Typen:
+  häufige Typen als Formulare, komplexe Feldtypen als JSON-Editor mit Vorlage.
+- `size_tap` ist im Eltern-Generator und im Creator verfügbar (Form, Ziel,
+  Farbe, automatisch angeordnete Formen, Lösung und Validierung).
+- `ContentPacks` akzeptiert `visual_choice`; neue Typdefinitions-Checks in
+  `tools/run_checks.sh`.
+- **„Testen“-Knopf** im Aufgaben-Generator und im HTML-Creator: Die aktuelle
+  Aufgabe wird einmal geöffnet, danach geht es zurück ins Bearbeiten-Fenster.
+  Im Eltern-Generator läuft der Test in der echten `LessonShell`
+  (`TaskPreviewOverlay`); der Creator hat eine interaktive Testansicht für die
+  häufigen Typen und eine Lösungsansicht für komplexe Typen.
+- Neuer Test `check_my_lessons.gd` (Katalog, neueste Eltern-Lektion,
+  Creator-Pakete, Shine), `check_lesson_launch.gd` (Direktstart) und
+  `check_task_preview.gd` (Testmodus).
+
+### An-die-richtige-Stelle
+
+- **Zielfeld-Fokus:** Sobald ein Teil ausgewählt oder gezogen wird, sind nur
+  noch die passenden, freien Felder antippbar; alle anderen werden gedimmt und
+  ignorieren Eingaben. Das behebt insbesondere den Schneemann-Kopf, der
+  vorher von Hut- und Nasen-Trefferflächen verdeckt wurde, und gilt für alle
+  `place_parts`-Aufgaben (Körper, Organe, Auto, Computer) ohne Datenänderung.
+- Beim Drag-and-Drop wird das passende Teil automatisch vorausgewählt; nach
+  dem Loslassen wird der Fokus wieder aufgehoben.
+- `check_placement.gd` prüft zusätzlich die Schneemann-Kopf-Erreichbarkeit
+  und die Fokus-Umschaltung.
+
+### Lemon Jump auf Android
+
+- **Neigungssteuerung:** Auf Android steuert jetzt der Bewegungssensor Fill
+  nach links und rechts. `Input.get_gravity()` liefert dank Godots
+  Achsen-Remapping direkt die Bildschirm-X-Achse; 0,35 s Kalibrierung,
+  Deadzone, weiche Rückstellung und automatischer Rückfall auf die
+  Touch-Pfeile, wenn kein Sensor Daten liefert.
+- `project.godot` aktiviert dafür `input_devices/sensors/enable_gravity`;
+  neuer Test `tools/check_lemon_jump.gd` (Neigung, Deadzone, Kalibrierung,
+  Sensor-Fallback) läuft in `tools/run_checks.sh`.
+- „So geht's“-Karte und Touch-Illustration zeigen auf Android „Gerät neigen“.
+
+### Geräusche
+
+- 18 neue **CC0-Geräusche** in `assets/audio/sounds/` (BigSoundBank):
+  Auto, Fahrrad, Schiff, Feuerwehr-Sirene, Traktor, Flugzeug, Herzschlag,
+  Gewitter, Regen, Wind, Handy, Uhr, Schlüssel, Kanne, Ball, Radio,
+  Haustür-Klingel und Computer-Tastatur.
+- `data/animal_sounds.json` führt jetzt Tierstimmen und Geräusche mit
+  Kategorie, Bildpfad und Audio-Datei. `AnimalSounds` liefert Kategorien,
+  Menü-Labels und den passenden Wiedergabe-Button („Tierstimme“ bzw.
+  „Geräusch anhören“).
+- Das Hörspiel „Geräusch → Bild“ und der Aufgaben-Typ „Geräusch
+  (Hören → Bild)“ bieten alle 35 Aufnahmen an. Der Web-Creator gruppiert
+  die Auswahl in Tiere, Fahrzeuge, Berufe, Natur und Alltag.
+- Lizenzliste erweitert: `LICENSES/SOUNDS.md` (18× CC0), Credits-Eintrag,
+  `THIRD-PARTY-NOTICES.md`, `ASSET_PROVENANCE.md` und `LICENSE_AUDIT.md`
+  nachgezogen.
+
+### Bugfixes
+
+- Story-/Reihenfolge-Aufgaben ordnen Karten jetzt über den tatsächlichen
+  Anzeigeindex zu. Nach dem Mischen führte ein Klick auf eine Karte
+  (z. B. „Hut“) vorher zur Auswahl einer anderen Karte (z. B. „Jacke“).
+  Regressionstest in `tools/check_lesson_ui.gd`.
+
+### Aufgaben-Qualität
+
+- Alle 2.142 Aufgaben geprüft und korrigiert: generische Anweisungen ohne
+  Frage, „Ziehe“-Aufgaben mit falschem UI-Typ, Hör-Aufgaben ohne Zielwort,
+  unvollständige „Welches Wort passt?“-Aufgaben und Tier-Geräusche ohne
+  Tierzuordnung.
+- Hör-Aufgaben im Drag-/Auswahlmodus haben jetzt einen „Wort anhören“-Button;
+  das Vorlesen nennt das Zielwort. Drag-Tipps verweisen nicht mehr aufs
+  Sortieren.
+- `validate_lessons.py` prüft Prompt, Aufgabentyp und Hörziel; der
+  Eltern-Generator und der Content-Paket-Import lehnen generische Aufgaben ab.
+
+### Gesamtstand
+
+- Gesamtstand: 2.142 JSON-Aufgaben in 187 Abschnitten, 159 Bilder.
+- 300 Avatar-Presets, 379 modulare Avatar-Bausteine und 40 Sammel-Sticker.
+- 31 Szenen, davon drei Minigames mit TV-Modus auf großen Bildschirmen.
+- Android: versionName 1.3.0, versionCode 10, minSdk 24, targetSdk 36.
+- Keine Änderung an den Berechtigungen: keine Internet-Berechtigung, keine
+  Werbung, kein Tracking.
+
 ## [1.2.0] – 2026-12-10
 
 ### Lizenztransparenz
@@ -28,6 +339,31 @@ Alle wichtigen Änderungen an Fill. Das Format orientiert sich an
   einem Strich abstreichen. Der Mathe-Tipp „Zähle langsam und in kleinen
   Gruppen“ verweist nur dann aufs Abstreichen, wenn diese Bilder tatsächlich
   sichtbar sind.
+
+### Wasserfarben-Shader
+
+- Drei kleine Shader ergänzen die Optik ohne Screen-Textur und ohne
+  Fullscreen-Postprozess: dezentes Papierkorn auf Home- und
+  Führerschein-Hintergründen, ein goldener Lichtstreifen über dem Zertifikat
+  und ein weicher Wasserfarben-Reveal bei Szenenwechseln.
+- Der neue Autoload `SceneTransition` bündelt alle Szenenwechsel. Er blockiert
+  Eingaben während des Übergangs, schützt vor Doppelwechseln und respektiert
+  die reduzierte Bewegung (statischer Glanz, direkter Szenenwechsel ohne Wipe).
+  Auch die Klassenauswahl im Hauptmenü und der neue Bereich „Meine Lektionen“
+  öffnen sich über denselben Sand-Wipe.
+- `PaperEffects` erzeugt die kleinen Rauschtexturen und Materialien einmalig;
+  `tools/check_shaders.gd` prüft Shader, Materialparameter und den Übergang.
+
+### Deutsch-Hörwörter
+
+- „Welches Wort hörst du?“-Aufgaben in Deutsch K1–K4 sind jetzt echte
+  Audio-Aufgaben mit einem sichtbaren **Wort anhören**-Button. Die
+  Drag-Varianten („Ziehe es in das Feld“) erhalten denselben Button.
+- Der automatische Tipp für Audio-Aufgaben spricht nicht mehr pauschal von
+  einem Geräusch, sondern bei Wort-Aufgaben vom gehörten Wort.
+- `tools/check_lesson_ui.gd` prüft den Button für Choice- und Drag-Aufgaben;
+  `tools/validate_lessons.py` verhindert, dass neue Hör-Aufgaben wieder ohne
+  Audio-Typ angelegt werden.
 
 ### Limonaden-Garten & Führerschein-MVP
 

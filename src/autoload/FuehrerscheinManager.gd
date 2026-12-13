@@ -439,7 +439,7 @@ func start_module(scheme_id: String, grade: int, section_id: String) -> bool:
 		"section_id": section_id,
 		"section_index": get_module_index(scheme_id, safe_grade, section_id)
 	}
-	get_tree().change_scene_to_file(scene_path)
+	SceneTransition.change_scene(scene_path)
 	return true
 
 
@@ -462,7 +462,7 @@ func start_exam(scheme_id: String, grade: int) -> bool:
 		"section_id": "",
 		"section_index": -1
 	}
-	get_tree().change_scene_to_file(scene_path)
+	SceneTransition.change_scene(scene_path)
 	return true
 
 

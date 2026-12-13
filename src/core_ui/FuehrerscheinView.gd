@@ -5,6 +5,10 @@ const HOME_SCENE := "res://main.tscn"
 
 const ICON_HOME := preload("res://assets/ui/icon_home.png")
 const ICON_SPEAKER := preload("res://assets/ui/icon_speaker.png")
+const SCHEME_ICONS := {
+	"code": preload("res://assets/ui/home/icons/animated/code_small.png"),
+	"medien": preload("res://assets/ui/home/icons/animated/medien.png"),
+}
 
 var _scheme_id := "medien"
 var _grade := 0
@@ -15,7 +19,6 @@ var _accent := FillTheme.MEDIA_PURPLE
 var _refreshing := false
 
 var _stage: Control
-var _bleed: TextureRect
 var _background: TextureRect
 var _safe: MarginContainer
 var _safe_content: Control
@@ -35,6 +38,9 @@ var _note_title: Label
 var _note_text: Label
 var _note_progress: Label
 var _speaker_button: Button
+var _scheme_badge: PanelContainer
+var _scheme_badge_icon: TextureRect
+var _scheme_badge_label: Label
 var _overlay: Control
 
 
@@ -82,26 +88,25 @@ func _build_background() -> void:
 	base.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	base.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(base)
-	_bleed = TextureRect.new()
-	_bleed.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_bleed.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_bleed.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	_bleed.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-	_bleed.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(_bleed)
 	# Die Reise lebt von der festen 1280×720-Bühne: Nur so sitzen Knoten
 	# und gemalter Weg bei jeder Fenstergröße exakt übereinander.
 	_stage = Control.new()
 	_stage.name = "Stage"
 	_stage.custom_minimum_size = Vector2(1280, 720)
 	_stage.size = Vector2(1280, 720)
+	_stage.clip_contents = false
 	add_child(_stage)
+	# Der Hintergrund ist absichtlich größer als die Bühne (1728×972 statt
+	# 1280×720). Sein zentraler Bereich entspricht exakt der Bühne; der
+	# weiche Rand füllt 16:10-, 4:3- und 20:9-Bildschirme ohne Doppelung.
 	_background = TextureRect.new()
 	_background.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_background.stretch_mode = TextureRect.STRETCH_SCALE
-	_background.size = Vector2(1280, 720)
+	_background.position = Vector2(-224, -126)
+	_background.size = Vector2(1728, 972)
 	_background.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	_background.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_background.material = PaperEffects.make_grain_material(0.022, 7.0, 0.05)
 	_stage.add_child(_background)
 
 
@@ -158,6 +163,44 @@ func _build_top() -> void:
 	_speaker_button.pressed.connect(_speak)
 	_add_button_icon(_speaker_button, ICON_SPEAKER, 8.0)
 	_safe_content.add_child(_speaker_button)
+
+	_scheme_badge = PanelContainer.new()
+	_scheme_badge.name = "SchemeBadge"
+	_scheme_badge.custom_minimum_size = Vector2(196, 58)
+	_scheme_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var badge_style := FillTheme.rounded_style(Color(1, 1, 1, 0.94), 29, 12, 6)
+	badge_style.shadow_color = Color(0.04, 0.15, 0.18, 0.12)
+	badge_style.shadow_size = 5
+	badge_style.shadow_offset = Vector2(0, 3)
+	_scheme_badge.add_theme_stylebox_override("panel", badge_style)
+	_safe_content.add_child(_scheme_badge)
+	var badge_row := HBoxContainer.new()
+	badge_row.add_theme_constant_override("separation", 8)
+	badge_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	badge_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_scheme_badge.add_child(badge_row)
+	_scheme_badge_icon = TextureRect.new()
+	_scheme_badge_icon.custom_minimum_size = Vector2(36, 36)
+	_scheme_badge_icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_scheme_badge_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_scheme_badge_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_scheme_badge_icon.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	_scheme_badge_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	badge_row.add_child(_scheme_badge_icon)
+	var badge_text := VBoxContainer.new()
+	badge_text.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	badge_text.add_theme_constant_override("separation", 0)
+	badge_text.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	badge_row.add_child(badge_text)
+	_scheme_badge_label = Label.new()
+	FillTheme.style_title(_scheme_badge_label, 18, FillTheme.TEAL_DEEP)
+	_scheme_badge_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	badge_text.add_child(_scheme_badge_label)
+	var badge_caption := Label.new()
+	badge_caption.text = "Führerschein"
+	FillTheme.style_label(badge_caption, 10, FillTheme.MUTED, false)
+	badge_caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	badge_text.add_child(badge_caption)
 
 
 func _add_button_icon(button: Button, texture: Texture2D, inset: float) -> void:
@@ -277,15 +320,22 @@ func _refresh_all() -> void:
 func _apply_theme() -> void:
 	_theme = _scheme.get("theme", {}) if _scheme.get("theme", {}) is Dictionary else {}
 	_accent = Color.from_string(str(_scheme.get("color", "#6C5CE7")), FillTheme.MEDIA_PURPLE)
-	var background_path := str(_theme.get("background", "res://assets/ui/fuehrerschein/bg_journey_%s.webp" % _scheme_id))
-	var background_texture := _load_texture(background_path)
-	_background.texture = background_texture
-	_bleed.texture = background_texture
+	var background_path := str(_theme.get("background_bleed", ""))
+	if background_path.is_empty() or not ResourceLoader.exists(background_path):
+		background_path = str(_theme.get("background", "res://assets/ui/fuehrerschein/bg_journey_%s.webp" % _scheme_id))
+	_background.texture = _load_texture(background_path)
 	_fill.texture = _load_texture(str(_theme.get("fill", "res://assets/mascot/fill_point.png")))
 	_emblem.setup(
 		_load_texture(str(_theme.get("emblem", "res://assets/ui/fuehrerschein/emblem_%s.png" % _scheme_id))),
 		_load_texture(str(_theme.get("emblem_gray", "res://assets/ui/fuehrerschein/emblem_%s_gray.png" % _scheme_id)))
 	)
+	if _scheme_badge != null:
+		var badge_icon: Texture2D = SCHEME_ICONS.get(_scheme_id, null) as Texture2D
+		_scheme_badge_icon.texture = badge_icon
+		_scheme_badge_icon.visible = badge_icon != null
+		_scheme_badge_label.text = str(_scheme.get("short_title", _scheme_id.capitalize()))
+		_scheme_badge_label.add_theme_color_override("font_color", _accent)
+		_scheme_badge.tooltip_text = str(_scheme.get("title", "Führerschein"))
 
 
 func _load_texture(path: String) -> Texture2D:
@@ -464,7 +514,7 @@ func _speak() -> void:
 
 func _go_home() -> void:
 	TTSManager.stop()
-	get_tree().change_scene_to_file(HOME_SCENE)
+	SceneTransition.change_scene(HOME_SCENE)
 
 
 func _layout() -> void:
@@ -481,6 +531,8 @@ func _layout() -> void:
 	var view_size := _safe_content.size
 	_home_button.position = Vector2(18, 14)
 	_class_ribbon.position = Vector2(88, 14)
+	_scheme_badge.position = Vector2(view_size.x - 214, 14)
+	_scheme_badge.size = Vector2(196, 58)
 	_emblem_back.position = Vector2((view_size.x - 210.0) * 0.5, 34)
 	_emblem_back.size = Vector2(210, 210)
 	_emblem.position = Vector2((view_size.x - 220.0) * 0.5, 34)

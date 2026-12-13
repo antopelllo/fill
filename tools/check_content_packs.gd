@@ -229,6 +229,60 @@ func _run() -> void:
 			cp.remove_pack("test_pack")
 			await create_timer(0.4).timeout
 
+	# visual_choice und size_tap müssen als Pakettypen akzeptiert werden.
+	var visual_section := {
+		"id": "",
+		"title": "Bilder vergleichen",
+		"type": "mixed",
+		"tasks": [{
+			"id": "visual_choice_t01",
+			"type": "visual_choice",
+			"prompt": "Welche Seite zeigt mehr?",
+			"icon": "res://assets/ui/icon_lemon.png",
+			"left": 3,
+			"right": 2,
+			"operator": "?",
+			"choices": ["links", "rechts"],
+			"answer": "links"
+		}]
+	}
+	var visual_pack: Dictionary = cp.build_pack_from_section("fill_math", 1, visual_section, "Visual-Test", "Test")
+	if visual_pack.is_empty():
+		errors.append("visual_choice-Paket konnte nicht gebaut werden.")
+	else:
+		var visual_validation: Dictionary = cp.validate_payload(visual_pack)
+		if not bool(visual_validation.get("ok", false)):
+			errors.append("visual_choice-Paket wurde abgelehnt: %s" % str(visual_validation.get("message", "")))
+	var size_section := {
+		"id": "",
+		"title": "Größen",
+		"type": "mixed",
+		"tasks": [{
+			"id": "size_tap_t01",
+			"type": "size_tap",
+			"prompt": "Tippe die größte Form an.",
+			"shape": "dot",
+			"target": "largest",
+			"color": "teal",
+			"answer": "form_6",
+			"items": [
+				{"id": "form_1", "x": 110, "y": 92, "size": 18},
+				{"id": "form_2", "x": 310, "y": 86, "size": 22},
+				{"id": "form_3", "x": 510, "y": 98, "size": 26},
+				{"id": "form_4", "x": 124, "y": 262, "size": 28},
+				{"id": "form_5", "x": 320, "y": 256, "size": 32},
+				{"id": "form_6", "x": 508, "y": 250, "size": 40}
+			]
+		}]
+	}
+	var size_pack: Dictionary = cp.build_pack_from_section("fill_sachunterricht", 0, size_section, "Größen-Test", "Test")
+	if size_pack.is_empty():
+		errors.append("size_tap-Paket konnte nicht gebaut werden.")
+	else:
+		var size_validation: Dictionary = cp.validate_payload(size_pack)
+		if not bool(size_validation.get("ok", false)):
+			errors.append("size_tap-Paket wurde abgelehnt: %s" % str(size_validation.get("message", "")))
+
 	if errors.is_empty():
 		print("check_content_packs: OK (Basisabschnitte %d)" % base_count)
 		quit(0)

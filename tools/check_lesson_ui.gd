@@ -113,6 +113,71 @@ func _run() -> void:
 		if not cache.has("animal:hund"):
 			errors.append("Tierstimme wurde nicht über SFXManager geladen.")
 
+	var sound_task := {
+		"type": "audio",
+		"prompt": "Hör zu: Welches Bild passt zu diesem Geräusch?",
+		"animal": "auto",
+		"answer": "Auto",
+		"choices": [
+			{"value": "Auto", "label": "Auto", "image": "res://assets/ui/pictures/dinge/auto.png"},
+			{"value": "Fahrrad", "label": "Fahrrad", "image": "res://assets/ui/pictures/dinge/fahrrad.png"},
+			{"value": "Schiff", "label": "Schiff", "image": "res://assets/ui/pictures/dinge/schiff.png"},
+			{"value": "Ball", "label": "Ball", "image": "res://assets/ui/pictures/dinge/ball.png"}
+		]
+	}
+	shell.call("set_task", sound_task, 0, 10)
+	await process_frame
+	var sound_actions: Array = shell.get("_action_buttons")
+	if sound_actions.is_empty() or str((sound_actions[0] as Button).text) != "Geräusch anhören":
+		errors.append("Geräusch-Aufgabe hat keinen „Geräusch anhören“-Button.")
+	shell.call("_play_task_audio")
+	await process_frame
+	if sfx != null:
+		var cache_after: Dictionary = sfx.get("_cache")
+		if not cache_after.has("animal:auto"):
+			errors.append("Geräusch 'auto' wurde nicht über SFXManager geladen.")
+
+	var word_audio_task := {
+		"type": "audio",
+		"prompt": "Welches Wort hörst du?",
+		"spoken": "spielen",
+		"language": "de",
+		"choice_language": "de",
+		"choices": ["Stern", "spielen", "Schule"],
+		"answer": "spielen"
+	}
+	shell.call("set_task", word_audio_task, 0, 10)
+	await process_frame
+	var word_audio_found := false
+	for action in shell.get("_action_buttons"):
+		if action is Button and str((action as Button).text) == "Wort anhören":
+			word_audio_found = true
+			break
+	if not word_audio_found:
+		errors.append("Wort-Audio-Aufgabe hat keinen „Wort anhören“-Button.")
+	var word_choices: Array = shell.get("_choice_buttons")
+	if word_choices.size() != 3:
+		errors.append("Wort-Audio-Aufgabe baut %d statt 3 Antworten auf." % word_choices.size())
+
+	var word_drag_task := {
+		"type": "drag",
+		"prompt": "Welches Wort hörst du? Ziehe es in das Feld.",
+		"spoken": "Stern",
+		"language": "de",
+		"choice_language": "de",
+		"choices": ["Schule", "Stern", "spielen"],
+		"answer": "Stern"
+	}
+	shell.call("set_task", word_drag_task, 0, 10)
+	await process_frame
+	var word_drag_found := false
+	for action in shell.get("_action_buttons"):
+		if action is Button and str((action as Button).text) == "Wort anhören":
+			word_drag_found = true
+			break
+	if not word_drag_found:
+		errors.append("Wort-Drag-Aufgabe hat keinen „Wort anhören“-Button.")
+
 	var tip_task := {
 		"type": "choice",
 		"prompt": "Was ist richtig?",
@@ -199,6 +264,68 @@ func _run() -> void:
 					index, story_badge.text, index + 1
 				])
 
+	var listening_drag := {
+		"type": "drag",
+		"prompt": "Welches Wort hörst du? Ziehe es in das Feld.",
+		"spoken": "Stern",
+		"choice_language": "de",
+		"answer": "Stern",
+		"choices": ["Schule", "Stern", "spielen"]
+	}
+	shell.call("set_task", listening_drag, 0, 10)
+	await process_frame
+	if str(shell.call("_spoken_target")) != "Stern":
+		errors.append("Hör-Drag-Aufgabe erkennt das gesprochene Ziel nicht.")
+	var drag_audio := false
+	for action in shell.get("_action_buttons"):
+		if action is Button and str((action as Button).text) == "Wort anhören":
+			drag_audio = true
+			break
+	if not drag_audio:
+		errors.append("Hör-Drag-Aufgabe hat keinen „Wort anhören“-Button.")
+	var drag_speech := str(shell.call("_speech_text"))
+	if not drag_speech.contains("Stern"):
+		errors.append("Vorlesen der Hör-Drag-Aufgabe enthält das Zielwort nicht.")
+	var drag_hint := str(shell.call("_hint_text"))
+	if drag_hint.contains("Anfang gehört") or not drag_hint.contains("ziehe"):
+		errors.append("Drag-Tipp verweist aufs Sortieren statt aufs Ziehen.")
+
+	var listening_choice := {
+		"type": "choice",
+		"prompt": "Listen and choose the correct picture.",
+		"spoken": "cat",
+		"spoken_language": "en",
+		"choice_language": "en",
+		"answer": "cat",
+		"choices": [
+			{"value": "cat", "label": "cat", "image": "res://assets/ui/animals/katze.png"},
+			{"value": "dog", "label": "dog", "image": "res://assets/ui/animals/hund.png"},
+		]
+	}
+	shell.call("set_task", listening_choice, 0, 10)
+	await process_frame
+	var choice_audio := false
+	for action in shell.get("_action_buttons"):
+		if action is Button and str((action as Button).text) == "Listen":
+			choice_audio = true
+			break
+	if not choice_audio:
+		errors.append("Englische Hör-Auswahl hat keinen „Listen“-Button.")
+
+	var plain_drag := {
+		"type": "drag",
+		"prompt": "Ziehe das richtige Wort in die Lücke: Der Hund ___ laut.",
+		"spoken": "Ziehe das richtige Wort in die Lücke: Der Hund ___ laut.",
+		"choice_language": "de",
+		"answer": "bellt",
+		"choices": ["bellt", "schläft", "fliegt"]
+	}
+	shell.call("set_task", plain_drag, 0, 10)
+	await process_frame
+	var plain_hint := str(shell.call("_hint_text"))
+	if plain_hint.contains("Anfang gehört") or not plain_hint.contains("ziehe"):
+		errors.append("Normaler Drag-Tipp ist nicht aufgabenbezogen.")
+
 	shell.set("_subject", {"id": "fill_math"})
 	var count_task := {
 		"type": "visual_numpad",
@@ -244,6 +371,44 @@ func _run() -> void:
 	var word_hint := str(shell.call("_hint_text"))
 	if word_hint.contains("abstreichen"):
 		errors.append("Textaufgabe ohne Bilder verweist aufs Abstreichen.")
+
+	var sort_task := {
+		"type": "sort_bins",
+		"prompt": "Sortiere: stimmt oder stimmt nicht?",
+		"bins": [
+			{"id": "stimmt", "label": "stimmt"},
+			{"id": "stimmt_nicht", "label": "stimmt nicht"}
+		],
+		"tiles": [
+			{"value": "A", "label": "A", "bin": "stimmt"},
+			{"value": "B", "label": "B", "bin": "stimmt"},
+			{"value": "C", "label": "C", "bin": "stimmt"},
+			{"value": "D", "label": "D", "bin": "stimmt_nicht"},
+			{"value": "E", "label": "E", "bin": "stimmt_nicht"}
+		],
+		"answer": "stimmt:A,B,C|stimmt_nicht:D,E"
+	}
+	var sort_shuffled := false
+	for attempt in 8:
+		shell.call("set_task", sort_task, 0, 10)
+		await process_frame
+		await process_frame
+		var sort_tiles: Array = shell.get("_sort_tiles")
+		if sort_tiles.size() != 5:
+			errors.append("Sortier-Aufgabe baut %d statt 5 Kacheln auf." % sort_tiles.size())
+			break
+		var sort_values: Array[String] = []
+		for sort_tile in sort_tiles:
+			sort_values.append(str(sort_tile.get("value", "")))
+		if " ".join(sort_values) != "A B C D E":
+			sort_shuffled = true
+			break
+	if not sort_shuffled:
+		errors.append("Sortier-Kacheln werden nicht gemischt.")
+	if not LessonAnswerCheck.is_correct("stimmt:C,A,B|stimmt_nicht:E,D", sort_task):
+		errors.append("Sortier-Antwort ist von der Kachelreihenfolge abhängig.")
+	if LessonAnswerCheck.is_correct("stimmt:A,B,D|stimmt_nicht:C,E", sort_task):
+		errors.append("Falsch einsortierte Kachel wird als richtig gewertet.")
 
 	shell.queue_free()
 	if errors.is_empty():

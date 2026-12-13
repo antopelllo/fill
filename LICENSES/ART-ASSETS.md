@@ -1,6 +1,6 @@
 # Kunst-Assets und Lizenzen
 
-**Stand:** 10.12.2026
+**Stand:** 12.12.2026
 
 Diese Datei ist die vollständige Übersicht über die Kunst-Assets in Fill. Sie
 ergänzt `LICENSE`, `NOTICE`, `THIRD-PARTY-NOTICES.md` und
@@ -16,6 +16,7 @@ Kunst-Assets stehen unter der **Fill Art License 1.0** (FAL 1.0).
 | Vom Auftraggeber gelieferte Aquarelle | separate schriftliche Freigabe | `ASSET_PROVENANCE.md` |
 | Noto-Schriften | SIL OFL 1.1 | `LICENSES/OFL-1.1.txt` |
 | Tierstimmen | CC0 / Public Domain / CC BY | `LICENSES/ANIMAL-SOUNDS.md` |
+| Geräusche | CC0 1.0 | `LICENSES/SOUNDS.md` |
 | Piper / espeak-ng | MIT / GPLv3+ | `THIRD-PARTY-NOTICES.md` |
 
 **Wichtig:** Die Fill Art License 1.0 ist **keine OSI-/Open-Source-Lizenz**.
@@ -37,6 +38,9 @@ festgelegt).
 - `assets/mascot/**/*.json` (Pixel-/Metadaten der Wasserfarben-Serie)
 - `assets/ui/home/fill_cheer_watercolor.png`
 - `assets/ui/home/candidates/fill_point_watercolor.png`
+- `assets/mascot/fill_flight.png` (Flugpose mit Jetpack)
+- `assets/mascot/fill_run_side.png` (Seitenlaufpose)
+- `assets/mascot/fill_jump_side.png` (Sprungpose)
 
 Herkunft: Recraft `image_edit` (Modell `nano_banana_pro`) aus der vom
 Projektauftraggeber gelieferten Wasserfarben-Referenz, freigestellt mit
@@ -68,6 +72,20 @@ Herkunft: Recraft `recraftv4_1_raster` im Stil `Fill Watercolor Storybook`,
 (`tools/generate_home_baked_stage.py`,
 `tools/generate_home_mainmenu_stage.py`). Die Baked Stages enthalten
 zusätzlich den vom Auftraggeber gelieferten Limonadenstand (siehe Abschnitt 3).
+
+### 2.2.1 Animierte Home-Fächer-Icons
+
+- `assets/ui/home/icons/animated/*.png`
+- `assets/ui/home/icons/animated/source/*`
+
+Herkunft: Recraft `generate_image` (`recraftv4_1_raster`, eigener Stil
+`Fill Watercolor Storybook`), Freistellung mit `remove_background`, danach
+eigene Pillow-Nachbearbeitung (Zuschnitt, Farb-/Kontrastanhebung, Skalierung).
+9 Generierungen und 8 Freisteller (26 Credits) inklusive verworfener
+Roboterkopf-Variante und Code-Zahnrad-Alternative. Die aktiven Icons zeigen
+Buch, Abakus, Globus mit Sprechblase, Lupe mit Pflanze, Laptop mit `</>` und
+Kamera. Als Alternativen liegen zusätzlich ein Code-Zahnrad und ein
+Zahnrad-mit-Cursor im selben Ordner. Lizenz: FAL 1.0.
 
 ### 2.3 Welt-Requisiten und abgeleitete Layer
 
@@ -120,11 +138,44 @@ Herkunft: Recraft `recraftv4_1_raster`, `image_edit` (`nano_banana_pro`),
 `crisp_upscale`, `remove_background`, `erase_region`. Die Knotenbasen und die
 grauen Embleme sind Pillow-Ableitungen aus den Recraft-Assets.
 
-### 2.5 Screenshots, Vorschauen und Store-Grafiken
+### 2.5 Sammel-Sticker
 
-- `assets/ui/minigames/fill_catcher.png`
-- `assets/ui/minigames/fill_flight.png`
-- `assets/ui/minigames/lemon_jump.png`
+- `assets/ui/stickers/source/frame_common.png`
+- `assets/ui/stickers/source/frame_rare.png`
+- `assets/ui/stickers/source/frame_legendary.png`
+- `assets/ui/stickers/source/grade_medal.png`
+- `assets/ui/stickers/source/mastery_laurel.png`
+- `assets/ui/stickers/source/weekly_trophy.png`
+- `assets/ui/stickers/set_*.png`
+- `assets/ui/stickers/grade_k*.png`
+- `assets/ui/stickers/mastery_*.png`
+- `assets/ui/stickers/weekly_trophy.png`
+
+Herkunft: Rahmen, Medaille, Meisterkranz und Wochen-Trophäe mit Recraft
+`generate_image` im Stil `Fill Watercolor Storybook` (je vier Entwürfe,
+zusammen 48 Credits) und `remove_background` (6 Credits). Die 40 fertigen
+Sticker komponiert `tools/generate_sticker_assets.py` deterministisch aus
+diesen Recraft-Basen und den bestehenden Fach-Icons. Der Gold-Shader für
+neue Sticker ist eigenes MIT-Asset.
+
+### 2.6 Meine Lektionen
+
+- `assets/ui/lessons/lesson_room.webp`
+- `assets/ui/lessons/lesson_room_bleed.webp`
+- `assets/ui/lessons/source/lesson_room_recraft_a.webp`
+- `assets/ui/lessons/source/lesson_room_recraft_b.webp`
+
+Herkunft: Recraft `recraftv4_1_raster` im Stil `Fill Watercolor Storybook`
+(zwei Entwürfe, 4 Credits); der erste Entwurf wurde mit Pillow/Lanczos auf
+2560×1440 gebracht, der Bleed-Rand mit `tools/generate_screen_bleed.py`
+erzeugt. Kein Text, keine UI, keine Karten im Hintergrund. Details:
+`assets/ui/lessons/README.md`.
+
+### 2.7 Screenshots, Vorschauen und Store-Grafiken
+
+- `assets/ui/minigames/fill_catcher.png` (Recraft-Cover)
+- `assets/ui/minigames/fill_flight.png` (Recraft-Cover)
+- `assets/ui/minigames/lemon_jump.png` (Recraft-Cover)
 - `docs/*preview.jpg`
 - `store/screenshots/*`, `docs/screenshots/*` (Kopien)
 - `store/source/feature_bg_watercolor.webp`
@@ -132,11 +183,27 @@ grauen Embleme sind Pillow-Ableitungen aus den Recraft-Assets.
 - `store/feature-graphic-1024x500.png`
 - `store/itch-cover-630x500.png`
 
-Herkunft: eigene Screenshots/Kompositionen, die FAL-Assets enthalten. Die
-beiden Store-Bühnen wurden mit Recraft `recraftv3_raster` im Stil
+Herkunft: Die drei Hub-Cover wurden im Dezember 2026 mit Recraft
+`image_edit` (`nano_banana_2p1`) aus Fill-Pose + Bühne als textlose
+16:9-Cover erzeugt (je 7 Credits, zusammen 21 Credits), dann auf 600×338
+gebracht. Für Lemon Jump waren wegen eines doppelten Mundes im ersten
+Entwurf zwei Korrekturversuche nötig (14 + 1 + 14 = 29 Credits); das finale
+Cover wurde am Gesicht geprüft. Die übrigen Screenshots/Kompositionen sind eigene und enthalten
+FAL-Assets. Die beiden Store-Bühnen wurden mit Recraft `recraftv3_raster` im Stil
 `Fill Wasserfarben Storybook` erzeugt; Schrift und Fill-Posen wurden mit
 `tools/generate_store_graphics.py` lokal komponiert. Für die enthaltenen
 Kunst-Assets gilt die FAL; die Komposition selbst ist eine eigene Leistung.
+
+### 2.8 Mini-Game-Hintergründe
+
+- `assets/ui/minigames/backgrounds/flight.webp`
+- `assets/ui/minigames/backgrounds/jump.webp`
+- `assets/ui/minigames/backgrounds/catcher.webp`
+
+Herkunft: Recraft `recraftv4_1_raster` im Stil
+`Fill Watercolor Storybook`, 16:9, ohne Figuren/Text/UI. `catcher.webp`
+wurde nach einem ersten Entwurf mit zu vielen fliegenden Zitronen einmal
+neu erzeugt. Lizenz: Fill Art License 1.0.
 
 ## 3. Vom Auftraggeber gelieferte Aquarelle
 
@@ -169,7 +236,11 @@ Dateien sind eigene Arbeiten und stehen unter MIT:
 - `assets/ui/profile/**`
 - `assets/ui/icon_*.png`, `assets/ui/icon_app*.png`, `assets/ui/logo_fill.png`
 - `store/icon-512.png` (eigener App-Icon-Export)
-- `assets/ui/home/icons/**`
+- `assets/ui/home/icons/*.png` (ältere flache Fächer-Icons; die animierten
+  Wasserfarben-Icons unter `assets/ui/home/icons/animated/**` stehen unter
+  der FAL, siehe 2.2.1)
+- `assets/ui/stickers/unlock_rays.png`
+- `assets/shaders/sticker_new.gdshader`
 - `assets/ui/home/garden_bg.png`
 - `assets/ui/home/garden_foreground.png`
 - `assets/ui/home/location_*.png`
@@ -185,6 +256,8 @@ Dateien sind eigene Arbeiten und stehen unter MIT:
 - `assets/ui/fuehrerschein/decor/node_glow.png`
 - `assets/ui/fuehrerschein/stamp_done.png`
 - `assets/ui/fuehrerschein/certificate_bg.png`
+- `assets/ui/lessons/lesson_card.png` (eigene Pillow-Wasserfarben-Karte,
+  `tools/generate_lesson_card.py`)
 - `assets/ui/fuehrerschein/play.png` (einfaches eigenes Icon; keine
   Recraft-Herkunft erkennbar; nicht im Build)
 - `pixelart/**` (eigene Quellen/Alternativen, nicht im Build)
@@ -204,6 +277,13 @@ neu gezeichnet; der Entwurf ist nicht Bestandteil der Auslieferung.
 - `assets/audio/animals/`: 17 Tierstimmen – CC0 1.0, Public Domain, CC BY
   3.0/4.0. Quellen und Urheber: `LICENSES/ANIMAL-SOUNDS.md` und
   `data/animal_sounds.json`.
+- `assets/audio/sounds/`: 18 Geräusche – CC0 1.0. Quellen:
+  `LICENSES/SOUNDS.md` und `data/animal_sounds.json`.
+- `assets/audio/music/fill_study_loop.ogg`: eigener, vollständig
+  synthetischer Lern-Loop – **MIT**. Erzeugt mit
+  `tools/generate_study_music.py`; MIDI-Quelle unter
+  `music_source/fill_study_loop.mid`; keine Samples. Details:
+  `assets/audio/music/README.md`.
 - Soundeffekte: prozedural in `src/autoload/SFXManager.gd`, keine Samples.
 - TTS/Piper: siehe `THIRD-PARTY-NOTICES.md`.
 
@@ -212,6 +292,8 @@ neu gezeichnet; der Entwurf ist nicht Bestandteil der Auslieferung.
 - `beispiel bilder/` (Gemini-Mockups) und `bug screenshots/`: nur Referenz,
   per `.gitignore` und Exportfilter ausgeschlossen; keine Weitergabe.
 - `assets/ui/home/candidates/**`, `assets/ui/fuehrerschein/source/**`,
+  `assets/ui/lessons/source/**`, `assets/ui/minigames/source/**`,
+  `assets/ui/minigames/backgrounds/source/**`, `assets/mascot/source/**`,
   `assets/ui/home/home_bg_garden2.png` und
   `assets/ui/fuehrerschein/play.png`: Quell-/Referenzbilder; per Exportfilter
   aus dem Build ausgeschlossen. Die FAL gilt trotzdem für die Recraft-Dateien,
@@ -224,8 +306,13 @@ neu gezeichnet; der Entwurf ist nicht Bestandteil der Auslieferung.
 
 - Die Fill-Posen, Home-Bühnen, Führerschein- und Zertifikatsbilder wurden im
   Dezember 2026 mit Recraft auf einem **Basic-/Paid-Plan** erstellt. Modelle:
-  `recraftv4_1_raster`, `image_edit` mit `nano_banana_pro` (externes Modell
-  über Recraft), `crisp_upscale`, `remove_background`, `erase_region`.
+  `recraftv4_1_raster`, `image_edit` mit `nano_banana_pro` und
+  `nano_banana_2p1` (externe Modelle über Recraft), `crisp_upscale`,
+  `remove_background`, `erase_region`.
+- Die Mini-Game-Hintergründe und die drei zusätzlichen Fill-Posen
+  (`fill_flight`, `fill_run_side`, `fill_jump_side`) wurden im Dezember 2026
+  im selben Lauf erzeugt; Credits und Einzelheiten stehen in
+  `ASSET_PROVENANCE.md`.
 - Die Assets sind KI-unterstützt. Eine spätere handgemalte Fassung ist
   möglich, aber nicht Voraussetzung für die Veröffentlichung; bis dahin gilt
   die FAL.

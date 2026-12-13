@@ -9,13 +9,14 @@
       "type": "audio",
       "tasks": [
         {
-          "type": "audio",
+          "type": "scene_tap",
           "prompt": "Hör zu und tippe auf das Tier.",
           "spoken": "cat",
           "spoken_language": "en",
           "choice_language": "en",
           "answer": "cat",
-          "choices": [
+          "id": "en_k1_s01_t01",
+          "items": [
             {
               "value": "cat",
               "label": "cat",
@@ -36,17 +37,17 @@
               "label": "duck",
               "image": "res://assets/ui/animals/ente.png"
             }
-          ],
-          "id": "en_k1_s01_t01"
+          ]
         },
         {
-          "type": "audio",
+          "type": "scene_tap",
           "prompt": "Hör zu und tippe auf das Tier.",
           "spoken": "dog",
           "spoken_language": "en",
           "choice_language": "en",
           "answer": "dog",
-          "choices": [
+          "id": "en_k1_s01_t02",
+          "items": [
             {
               "value": "cat",
               "label": "cat",
@@ -67,17 +68,17 @@
               "label": "duck",
               "image": "res://assets/ui/animals/ente.png"
             }
-          ],
-          "id": "en_k1_s01_t02"
+          ]
         },
         {
-          "type": "audio",
+          "type": "scene_tap",
           "prompt": "Hör zu und tippe auf das Tier.",
           "spoken": "fish",
           "spoken_language": "en",
           "choice_language": "en",
           "answer": "fish",
-          "choices": [
+          "id": "en_k1_s01_t03",
+          "items": [
             {
               "value": "cat",
               "label": "cat",
@@ -98,17 +99,17 @@
               "label": "duck",
               "image": "res://assets/ui/animals/ente.png"
             }
-          ],
-          "id": "en_k1_s01_t03"
+          ]
         },
         {
-          "type": "audio",
+          "type": "scene_tap",
           "prompt": "Hör zu und tippe auf das Tier.",
           "spoken": "duck",
           "spoken_language": "en",
           "choice_language": "en",
           "answer": "duck",
-          "choices": [
+          "id": "en_k1_s01_t04",
+          "items": [
             {
               "value": "cat",
               "label": "cat",
@@ -129,12 +130,11 @@
               "label": "duck",
               "image": "res://assets/ui/animals/ente.png"
             }
-          ],
-          "id": "en_k1_s01_t04"
+          ]
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf das Tier.",
+          "type": "drag",
+          "prompt": "Listen and drag the correct picture.",
           "spoken": "mouse",
           "spoken_language": "en",
           "choice_language": "en",
@@ -164,8 +164,8 @@
           "id": "en_k1_s01_t05"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf das Tier.",
+          "type": "drag",
+          "prompt": "Listen and drag the correct picture.",
           "spoken": "lion",
           "spoken_language": "en",
           "choice_language": "en",
@@ -195,8 +195,8 @@
           "id": "en_k1_s01_t06"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf das Tier.",
+          "type": "drag",
+          "prompt": "Listen and drag the correct picture.",
           "spoken": "elephant",
           "spoken_language": "en",
           "choice_language": "en",
@@ -226,8 +226,8 @@
           "id": "en_k1_s01_t07"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf das Tier.",
+          "type": "drag",
+          "prompt": "Listen and drag the correct picture.",
           "spoken": "bird",
           "spoken_language": "en",
           "choice_language": "en",
@@ -257,8 +257,8 @@
           "id": "en_k1_s01_t08"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf das Tier.",
+          "type": "drag",
+          "prompt": "Listen and drag the correct picture.",
           "spoken": "horse",
           "spoken_language": "en",
           "choice_language": "en",
@@ -288,8 +288,8 @@
           "id": "en_k1_s01_t09"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf das Tier.",
+          "type": "drag",
+          "prompt": "Listen and drag the correct picture.",
           "spoken": "cow",
           "spoken_language": "en",
           "choice_language": "en",
@@ -319,8 +319,8 @@
           "id": "en_k1_s01_t10"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf das Tier.",
+          "type": "choice",
+          "prompt": "Listen and choose the correct picture.",
           "spoken": "pig",
           "spoken_language": "en",
           "choice_language": "en",
@@ -350,8 +350,8 @@
           "id": "en_k1_s01_t11"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf das Tier.",
+          "type": "choice",
+          "prompt": "Listen and choose the correct picture.",
           "spoken": "rabbit",
           "spoken_language": "en",
           "choice_language": "en",
@@ -381,9 +381,8 @@
           "id": "en_k1_s01_t12"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu: Welches Tier macht dieses Geräusch?",
-          "animal": "katze",
+          "type": "choice",
+          "prompt": "Listen and choose the correct picture.",
           "choice_language": "en",
           "answer": "cat",
           "choices": [
@@ -408,7 +407,9 @@
               "image": "res://assets/ui/animals/frosch.png"
             }
           ],
-          "id": "en_k1_s01_t13"
+          "id": "en_k1_s01_t13",
+          "spoken": "cat",
+          "spoken_language": "en"
         },
         {
           "type": "audio",
@@ -539,8 +540,8 @@
       "type": "audio",
       "tasks": [
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf die Farbe.",
+          "type": "drag",
+          "prompt": "Listen and drag the correct word.",
           "spoken": "red",
           "spoken_language": "en",
           "choice_language": "en",
@@ -568,8 +569,8 @@
           "id": "en_k1_s02_t01"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf die Farbe.",
+          "type": "drag",
+          "prompt": "Listen and drag the correct word.",
           "spoken": "blue",
           "spoken_language": "en",
           "choice_language": "en",
@@ -597,8 +598,8 @@
           "id": "en_k1_s02_t02"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf die Farbe.",
+          "type": "drag",
+          "prompt": "Listen and drag the correct word.",
           "spoken": "green",
           "spoken_language": "en",
           "choice_language": "en",
@@ -626,8 +627,8 @@
           "id": "en_k1_s02_t03"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf die Farbe.",
+          "type": "drag",
+          "prompt": "Listen and drag the correct word.",
           "spoken": "yellow",
           "spoken_language": "en",
           "choice_language": "en",
@@ -655,8 +656,8 @@
           "id": "en_k1_s02_t04"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf die Farbe.",
+          "type": "drag",
+          "prompt": "Listen and drag the correct word.",
           "spoken": "orange",
           "spoken_language": "en",
           "choice_language": "en",
@@ -684,8 +685,8 @@
           "id": "en_k1_s02_t05"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf die Farbe.",
+          "type": "choice",
+          "prompt": "Listen and choose the correct answer.",
           "spoken": "purple",
           "spoken_language": "en",
           "choice_language": "en",
@@ -713,8 +714,8 @@
           "id": "en_k1_s02_t06"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf die Farbe.",
+          "type": "choice",
+          "prompt": "Listen and choose the correct answer.",
           "spoken": "pink",
           "spoken_language": "en",
           "choice_language": "en",
@@ -742,8 +743,8 @@
           "id": "en_k1_s02_t07"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf die Farbe.",
+          "type": "choice",
+          "prompt": "Listen and choose the correct answer.",
           "spoken": "black",
           "spoken_language": "en",
           "choice_language": "en",
@@ -894,9 +895,9 @@
       "type": "audio",
       "tasks": [
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf die englische Wendung.",
-          "spoken": "Hör zu und tippe auf die englische Wendung.",
+          "type": "drag",
+          "prompt": "Listen and drag the correct word.",
+          "spoken": "hello",
           "spoken_language": "en",
           "choice_language": "en",
           "answer": "hello",
@@ -908,9 +909,9 @@
           "id": "en_k1_s03_t01"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf die englische Wendung.",
-          "spoken": "Hör zu und tippe auf die englische Wendung.",
+          "type": "drag",
+          "prompt": "Listen and drag the correct word.",
+          "spoken": "goodbye",
           "spoken_language": "en",
           "choice_language": "en",
           "answer": "goodbye",
@@ -922,9 +923,9 @@
           "id": "en_k1_s03_t02"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf die englische Wendung.",
-          "spoken": "Hör zu und tippe auf die englische Wendung.",
+          "type": "drag",
+          "prompt": "Listen and drag the correct word.",
+          "spoken": "good morning",
           "spoken_language": "en",
           "choice_language": "en",
           "answer": "good morning",
@@ -936,9 +937,9 @@
           "id": "en_k1_s03_t03"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf die englische Wendung.",
-          "spoken": "Hör zu und tippe auf die englische Wendung.",
+          "type": "drag",
+          "prompt": "Listen and drag the correct word.",
+          "spoken": "good night",
           "spoken_language": "en",
           "choice_language": "en",
           "answer": "good night",
@@ -950,9 +951,9 @@
           "id": "en_k1_s03_t04"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf die englische Wendung.",
-          "spoken": "Hör zu und tippe auf die englische Wendung.",
+          "type": "drag",
+          "prompt": "Listen and drag the correct word.",
+          "spoken": "thank you",
           "spoken_language": "en",
           "choice_language": "en",
           "answer": "thank you",
@@ -964,9 +965,9 @@
           "id": "en_k1_s03_t05"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf die englische Wendung.",
-          "spoken": "Hör zu und tippe auf die englische Wendung.",
+          "type": "choice",
+          "prompt": "Listen and choose the correct answer.",
+          "spoken": "please",
           "spoken_language": "en",
           "choice_language": "en",
           "answer": "please",
@@ -978,8 +979,8 @@
           "id": "en_k1_s03_t06"
         },
         {
-          "type": "audio",
-          "prompt": "Welche englische Wendung hörst du?",
+          "type": "choice",
+          "prompt": "Listen and choose the correct answer.",
           "spoken": "hello",
           "spoken_language": "en",
           "choice_language": "en",
@@ -992,8 +993,8 @@
           "id": "en_k1_s03_t07"
         },
         {
-          "type": "audio",
-          "prompt": "Welche englische Wendung hörst du?",
+          "type": "choice",
+          "prompt": "Listen and choose the correct answer.",
           "spoken": "goodbye",
           "spoken_language": "en",
           "choice_language": "en",
@@ -1069,8 +1070,8 @@
       "type": "audio",
       "tasks": [
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf die Zahl.",
+          "type": "drag",
+          "prompt": "Listen and drag the correct word.",
           "spoken": "one",
           "spoken_language": "en",
           "choice_language": "en",
@@ -1083,8 +1084,8 @@
           "id": "en_k1_s04_t01"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf die Zahl.",
+          "type": "drag",
+          "prompt": "Listen and drag the correct word.",
           "spoken": "two",
           "spoken_language": "en",
           "choice_language": "en",
@@ -1097,8 +1098,8 @@
           "id": "en_k1_s04_t02"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf die Zahl.",
+          "type": "drag",
+          "prompt": "Listen and drag the correct word.",
           "spoken": "three",
           "spoken_language": "en",
           "choice_language": "en",
@@ -1111,8 +1112,8 @@
           "id": "en_k1_s04_t03"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf die Zahl.",
+          "type": "drag",
+          "prompt": "Listen and drag the correct word.",
           "spoken": "four",
           "spoken_language": "en",
           "choice_language": "en",
@@ -1125,8 +1126,8 @@
           "id": "en_k1_s04_t04"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf die Zahl.",
+          "type": "drag",
+          "prompt": "Listen and drag the correct word.",
           "spoken": "five",
           "spoken_language": "en",
           "choice_language": "en",
@@ -1139,8 +1140,8 @@
           "id": "en_k1_s04_t05"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf die Zahl.",
+          "type": "choice",
+          "prompt": "Listen and choose the correct answer.",
           "spoken": "six",
           "spoken_language": "en",
           "choice_language": "en",
@@ -1153,8 +1154,8 @@
           "id": "en_k1_s04_t06"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf die Zahl.",
+          "type": "choice",
+          "prompt": "Listen and choose the correct answer.",
           "spoken": "seven",
           "spoken_language": "en",
           "choice_language": "en",
@@ -1167,8 +1168,8 @@
           "id": "en_k1_s04_t07"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf die Zahl.",
+          "type": "choice",
+          "prompt": "Listen and choose the correct answer.",
           "spoken": "eight",
           "spoken_language": "en",
           "choice_language": "en",
@@ -1244,13 +1245,14 @@
       "type": "audio",
       "tasks": [
         {
-          "type": "audio",
+          "type": "scene_tap",
           "prompt": "Hör zu und tippe auf das Bild.",
           "spoken": "ball",
           "spoken_language": "en",
           "choice_language": "en",
           "answer": "ball",
-          "choices": [
+          "id": "en_k1_s05_t01",
+          "items": [
             {
               "value": "ball",
               "label": "ball",
@@ -1271,17 +1273,17 @@
               "label": "book",
               "image": "res://assets/ui/pictures/schule/buch.png"
             }
-          ],
-          "id": "en_k1_s05_t01"
+          ]
         },
         {
-          "type": "audio",
+          "type": "scene_tap",
           "prompt": "Hör zu und tippe auf das Bild.",
           "spoken": "teddy",
           "spoken_language": "en",
           "choice_language": "en",
           "answer": "teddy",
-          "choices": [
+          "id": "en_k1_s05_t02",
+          "items": [
             {
               "value": "ball",
               "label": "ball",
@@ -1302,17 +1304,17 @@
               "label": "book",
               "image": "res://assets/ui/pictures/schule/buch.png"
             }
-          ],
-          "id": "en_k1_s05_t02"
+          ]
         },
         {
-          "type": "audio",
+          "type": "scene_tap",
           "prompt": "Hör zu und tippe auf das Bild.",
           "spoken": "car",
           "spoken_language": "en",
           "choice_language": "en",
           "answer": "car",
-          "choices": [
+          "id": "en_k1_s05_t03",
+          "items": [
             {
               "value": "ball",
               "label": "ball",
@@ -1333,12 +1335,11 @@
               "label": "book",
               "image": "res://assets/ui/pictures/schule/buch.png"
             }
-          ],
-          "id": "en_k1_s05_t03"
+          ]
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf das Bild.",
+          "type": "drag",
+          "prompt": "Listen and drag the correct picture.",
           "spoken": "book",
           "spoken_language": "en",
           "choice_language": "en",
@@ -1368,8 +1369,8 @@
           "id": "en_k1_s05_t04"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf das Bild.",
+          "type": "drag",
+          "prompt": "Listen and drag the correct picture.",
           "spoken": "house",
           "spoken_language": "en",
           "choice_language": "en",
@@ -1399,8 +1400,8 @@
           "id": "en_k1_s05_t05"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf das Bild.",
+          "type": "drag",
+          "prompt": "Listen and drag the correct picture.",
           "spoken": "tree",
           "spoken_language": "en",
           "choice_language": "en",
@@ -1430,8 +1431,8 @@
           "id": "en_k1_s05_t06"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf das Bild.",
+          "type": "drag",
+          "prompt": "Listen and drag the correct picture.",
           "spoken": "sun",
           "spoken_language": "en",
           "choice_language": "en",
@@ -1461,8 +1462,8 @@
           "id": "en_k1_s05_t07"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf das Bild.",
+          "type": "drag",
+          "prompt": "Listen and drag the correct picture.",
           "spoken": "moon",
           "spoken_language": "en",
           "choice_language": "en",
@@ -1492,8 +1493,8 @@
           "id": "en_k1_s05_t08"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf das Bild.",
+          "type": "choice",
+          "prompt": "Listen and choose the correct picture.",
           "spoken": "star",
           "spoken_language": "en",
           "choice_language": "en",
@@ -1523,8 +1524,8 @@
           "id": "en_k1_s05_t09"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf das Bild.",
+          "type": "choice",
+          "prompt": "Listen and choose the correct picture.",
           "spoken": "clock",
           "spoken_language": "en",
           "choice_language": "en",
@@ -1554,8 +1555,8 @@
           "id": "en_k1_s05_t10"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf das Bild.",
+          "type": "choice",
+          "prompt": "Listen and choose the correct picture.",
           "spoken": "mirror",
           "spoken_language": "en",
           "choice_language": "en",
@@ -1623,8 +1624,8 @@
       "type": "audio",
       "tasks": [
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf das Familienmitglied.",
+          "type": "drag",
+          "prompt": "Listen and drag the correct word.",
           "spoken": "mum",
           "spoken_language": "en",
           "choice_language": "en",
@@ -1637,8 +1638,8 @@
           "id": "en_k1_s06_t01"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf das Familienmitglied.",
+          "type": "drag",
+          "prompt": "Listen and drag the correct word.",
           "spoken": "dad",
           "spoken_language": "en",
           "choice_language": "en",
@@ -1651,8 +1652,8 @@
           "id": "en_k1_s06_t02"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf das Familienmitglied.",
+          "type": "drag",
+          "prompt": "Listen and drag the correct word.",
           "spoken": "sister",
           "spoken_language": "en",
           "choice_language": "en",
@@ -1665,8 +1666,8 @@
           "id": "en_k1_s06_t03"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf das Familienmitglied.",
+          "type": "drag",
+          "prompt": "Listen and drag the correct word.",
           "spoken": "brother",
           "spoken_language": "en",
           "choice_language": "en",
@@ -1679,8 +1680,8 @@
           "id": "en_k1_s06_t04"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf das Familienmitglied.",
+          "type": "drag",
+          "prompt": "Listen and drag the correct word.",
           "spoken": "grandma",
           "spoken_language": "en",
           "choice_language": "en",
@@ -1693,8 +1694,8 @@
           "id": "en_k1_s06_t05"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf das Familienmitglied.",
+          "type": "choice",
+          "prompt": "Listen and choose the correct answer.",
           "spoken": "grandpa",
           "spoken_language": "en",
           "choice_language": "en",
@@ -1707,8 +1708,8 @@
           "id": "en_k1_s06_t06"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf das Familienmitglied.",
+          "type": "choice",
+          "prompt": "Listen and choose the correct answer.",
           "spoken": "baby",
           "spoken_language": "en",
           "choice_language": "en",
@@ -1721,8 +1722,8 @@
           "id": "en_k1_s06_t07"
         },
         {
-          "type": "audio",
-          "prompt": "Welches Familienmitglied hörst du?",
+          "type": "choice",
+          "prompt": "Listen and choose the correct answer.",
           "spoken": "mum",
           "spoken_language": "en",
           "choice_language": "en",
@@ -2153,226 +2154,196 @@
       "type": "mixed",
       "tasks": [
         {
-          "type": "scene_tap",
-          "prompt": "Hör zu und tippe auf das richtige Bild.",
-          "spoken": "Touch the book.",
+          "type": "drag",
+          "prompt": "Listen and drag the correct picture.",
+          "spoken": "book",
           "prompt_language": "en",
           "spoken_language": "en",
           "choice_language": "en",
-          "items": [
-            {
-              "id": "book",
-              "label": "",
-              "image": "res://assets/ui/pictures/schule/buch.png"
-            },
-            {
-              "id": "pencil",
-              "label": "",
-              "image": "res://assets/ui/pictures/schule/stift.png"
-            },
-            {
-              "id": "table",
-              "label": "",
-              "image": "res://assets/ui/pictures/dinge/tisch.png"
-            },
-            {
-              "id": "chair",
-              "label": "",
-              "image": "res://assets/ui/pictures/dinge/stuhl.png"
-            },
-            {
-              "id": "bag",
-              "label": "",
-              "image": "res://assets/ui/pictures/schule/tasche.png"
-            }
-          ],
           "answer": "book",
-          "id": "en_k1_s08_t01"
-        },
-        {
-          "type": "scene_tap",
-          "prompt": "Hör zu und tippe auf das richtige Bild.",
-          "spoken": "Touch the pencil.",
-          "prompt_language": "en",
-          "spoken_language": "en",
-          "choice_language": "en",
-          "items": [
+          "id": "en_k1_s08_t01",
+          "choices": [
             {
-              "id": "book",
-              "label": "",
-              "image": "res://assets/ui/pictures/schule/buch.png"
-            },
-            {
-              "id": "pencil",
+              "value": "pencil",
               "label": "",
               "image": "res://assets/ui/pictures/schule/stift.png"
             },
             {
-              "id": "table",
+              "value": "table",
               "label": "",
               "image": "res://assets/ui/pictures/dinge/tisch.png"
             },
             {
-              "id": "chair",
+              "value": "chair",
               "label": "",
               "image": "res://assets/ui/pictures/dinge/stuhl.png"
             },
             {
-              "id": "bag",
+              "value": "book",
               "label": "",
-              "image": "res://assets/ui/pictures/schule/tasche.png"
+              "image": "res://assets/ui/pictures/schule/buch.png"
             }
-          ],
+          ]
+        },
+        {
+          "type": "drag",
+          "prompt": "Listen and drag the correct picture.",
+          "spoken": "pencil",
+          "prompt_language": "en",
+          "spoken_language": "en",
+          "choice_language": "en",
           "answer": "pencil",
-          "id": "en_k1_s08_t02"
-        },
-        {
-          "type": "scene_tap",
-          "prompt": "Hör zu und tippe auf das richtige Bild.",
-          "spoken": "Touch the table.",
-          "prompt_language": "en",
-          "spoken_language": "en",
-          "choice_language": "en",
-          "items": [
+          "id": "en_k1_s08_t02",
+          "choices": [
             {
-              "id": "book",
-              "label": "",
-              "image": "res://assets/ui/pictures/schule/buch.png"
-            },
-            {
-              "id": "pencil",
-              "label": "",
-              "image": "res://assets/ui/pictures/schule/stift.png"
-            },
-            {
-              "id": "table",
-              "label": "",
-              "image": "res://assets/ui/pictures/dinge/tisch.png"
-            },
-            {
-              "id": "chair",
+              "value": "chair",
               "label": "",
               "image": "res://assets/ui/pictures/dinge/stuhl.png"
             },
             {
-              "id": "bag",
+              "value": "pencil",
               "label": "",
-              "image": "res://assets/ui/pictures/schule/tasche.png"
+              "image": "res://assets/ui/pictures/schule/stift.png"
+            },
+            {
+              "value": "book",
+              "label": "",
+              "image": "res://assets/ui/pictures/schule/buch.png"
+            },
+            {
+              "value": "table",
+              "label": "",
+              "image": "res://assets/ui/pictures/dinge/tisch.png"
             }
-          ],
+          ]
+        },
+        {
+          "type": "drag",
+          "prompt": "Listen and drag the correct picture.",
+          "spoken": "table",
+          "prompt_language": "en",
+          "spoken_language": "en",
+          "choice_language": "en",
           "answer": "table",
-          "id": "en_k1_s08_t03"
-        },
-        {
-          "type": "scene_tap",
-          "prompt": "Hör zu und tippe auf das richtige Bild.",
-          "spoken": "Touch the chair.",
-          "prompt_language": "en",
-          "spoken_language": "en",
-          "choice_language": "en",
-          "items": [
+          "id": "en_k1_s08_t03",
+          "choices": [
             {
-              "id": "book",
-              "label": "",
-              "image": "res://assets/ui/pictures/schule/buch.png"
-            },
-            {
-              "id": "pencil",
+              "value": "pencil",
               "label": "",
               "image": "res://assets/ui/pictures/schule/stift.png"
             },
             {
-              "id": "table",
-              "label": "",
-              "image": "res://assets/ui/pictures/dinge/tisch.png"
-            },
-            {
-              "id": "chair",
+              "value": "chair",
               "label": "",
               "image": "res://assets/ui/pictures/dinge/stuhl.png"
             },
             {
-              "id": "bag",
+              "value": "table",
               "label": "",
-              "image": "res://assets/ui/pictures/schule/tasche.png"
+              "image": "res://assets/ui/pictures/dinge/tisch.png"
+            },
+            {
+              "value": "book",
+              "label": "",
+              "image": "res://assets/ui/pictures/schule/buch.png"
             }
-          ],
+          ]
+        },
+        {
+          "type": "choice",
+          "prompt": "Choose the correct picture.",
+          "spoken": "Choose the correct picture.",
+          "prompt_language": "en",
+          "spoken_language": "en",
+          "choice_language": "en",
           "answer": "chair",
-          "id": "en_k1_s08_t04"
-        },
-        {
-          "type": "scene_tap",
-          "prompt": "Hör zu und tippe auf das richtige Bild.",
-          "spoken": "Touch the bag.",
-          "prompt_language": "en",
-          "spoken_language": "en",
-          "choice_language": "en",
-          "items": [
+          "id": "en_k1_s08_t04",
+          "choices": [
             {
-              "id": "book",
-              "label": "",
-              "image": "res://assets/ui/pictures/schule/buch.png"
-            },
-            {
-              "id": "pencil",
+              "value": "pencil",
               "label": "",
               "image": "res://assets/ui/pictures/schule/stift.png"
             },
             {
-              "id": "table",
+              "value": "table",
               "label": "",
               "image": "res://assets/ui/pictures/dinge/tisch.png"
             },
             {
-              "id": "chair",
+              "value": "chair",
               "label": "",
               "image": "res://assets/ui/pictures/dinge/stuhl.png"
             },
             {
-              "id": "bag",
+              "value": "book",
               "label": "",
-              "image": "res://assets/ui/pictures/schule/tasche.png"
+              "image": "res://assets/ui/pictures/schule/buch.png"
             }
-          ],
-          "answer": "bag",
-          "id": "en_k1_s08_t05"
+          ]
         },
         {
-          "type": "scene_tap",
-          "prompt": "Hör zu und tippe auf das richtige Bild.",
-          "spoken": "Touch the board.",
+          "type": "choice",
+          "prompt": "Choose the correct picture.",
+          "spoken": "Choose the correct picture.",
           "prompt_language": "en",
           "spoken_language": "en",
           "choice_language": "en",
-          "items": [
+          "answer": "bag",
+          "id": "en_k1_s08_t05",
+          "choices": [
             {
-              "id": "board",
+              "value": "bag",
+              "label": "",
+              "image": "res://assets/ui/pictures/schule/tasche.png"
+            },
+            {
+              "value": "book",
+              "label": "",
+              "image": "res://assets/ui/pictures/schule/buch.png"
+            },
+            {
+              "value": "pencil",
+              "label": "",
+              "image": "res://assets/ui/pictures/schule/stift.png"
+            },
+            {
+              "value": "table",
+              "label": "",
+              "image": "res://assets/ui/pictures/dinge/tisch.png"
+            }
+          ]
+        },
+        {
+          "type": "choice",
+          "prompt": "Choose the correct picture.",
+          "spoken": "Choose the correct picture.",
+          "prompt_language": "en",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "board",
+          "id": "en_k1_s08_t06",
+          "choices": [
+            {
+              "value": "pencil",
+              "label": "",
+              "image": "res://assets/ui/pictures/schule/stift.png"
+            },
+            {
+              "value": "table",
+              "label": "",
+              "image": "res://assets/ui/pictures/dinge/tisch.png"
+            },
+            {
+              "value": "board",
               "label": "",
               "image": "res://assets/ui/pictures/schule/tafel.png"
             },
             {
-              "id": "book",
+              "value": "book",
               "label": "",
               "image": "res://assets/ui/pictures/schule/buch.png"
-            },
-            {
-              "id": "pencil",
-              "label": "",
-              "image": "res://assets/ui/pictures/schule/stift.png"
-            },
-            {
-              "id": "table",
-              "label": "",
-              "image": "res://assets/ui/pictures/dinge/tisch.png"
-            },
-            {
-              "id": "chair",
-              "label": "",
-              "image": "res://assets/ui/pictures/dinge/stuhl.png"
             }
-          ],
-          "answer": "board",
-          "id": "en_k1_s08_t06"
+          ]
         },
         {
           "type": "scene_tap",
@@ -2604,7 +2575,7 @@
       "type": "mixed",
       "tasks": [
         {
-          "type": "memory",
+          "type": "match_pairs",
           "prompt": "Memory: Finde die Paare.",
           "language": "en",
           "choice_language": "en",
@@ -2647,7 +2618,7 @@
           "id": "en_k1_s09_t01"
         },
         {
-          "type": "memory",
+          "type": "match_pairs",
           "prompt": "Memory: Finde die Paare.",
           "language": "en",
           "choice_language": "en",
@@ -2690,7 +2661,7 @@
           "id": "en_k1_s09_t02"
         },
         {
-          "type": "memory",
+          "type": "match_pairs",
           "prompt": "Memory: Finde die Paare.",
           "language": "en",
           "choice_language": "en",
@@ -2733,7 +2704,7 @@
           "id": "en_k1_s09_t03"
         },
         {
-          "type": "memory",
+          "type": "match_pairs",
           "prompt": "Memory: Finde die Paare.",
           "language": "en",
           "choice_language": "en",
@@ -2776,7 +2747,7 @@
           "id": "en_k1_s09_t04"
         },
         {
-          "type": "memory",
+          "type": "match_pairs",
           "prompt": "Memory: Finde die Paare.",
           "language": "en",
           "choice_language": "en",
@@ -2819,7 +2790,7 @@
           "id": "en_k1_s09_t05"
         },
         {
-          "type": "memory",
+          "type": "match_pairs",
           "prompt": "Memory: Finde die Paare.",
           "language": "en",
           "choice_language": "en",
@@ -3584,7 +3555,7 @@
       "type": "mixed",
       "tasks": [
         {
-          "type": "choice",
+          "type": "keyboard",
           "prompt": "Welcher Tag kommt nach Monday?",
           "spoken": "Which day comes after Monday?",
           "prompt_language": "de",
@@ -3596,10 +3567,12 @@
             "Wednesday",
             "Thursday"
           ],
-          "id": "en_k1_s11_t01"
+          "id": "en_k1_s11_t01",
+          "keyboard_layout": "en",
+          "max_length": 40
         },
         {
-          "type": "choice",
+          "type": "drag",
           "prompt": "Welcher Tag kommt nach Tuesday?",
           "spoken": "Which day comes after Tuesday?",
           "prompt_language": "de",
@@ -3614,7 +3587,7 @@
           "id": "en_k1_s11_t02"
         },
         {
-          "type": "choice",
+          "type": "drag",
           "prompt": "Welcher Tag kommt nach Wednesday?",
           "spoken": "Which day comes after Wednesday?",
           "prompt_language": "de",
@@ -3629,7 +3602,7 @@
           "id": "en_k1_s11_t03"
         },
         {
-          "type": "choice",
+          "type": "drag",
           "prompt": "Welcher Tag kommt nach Thursday?",
           "spoken": "Which day comes after Thursday?",
           "prompt_language": "de",
@@ -3689,34 +3662,32 @@
           "id": "en_k1_s11_t07"
         },
         {
-          "type": "order",
-          "prompt": "Ordne die Wochentage.",
-          "spoken": "Put the days in order.",
-          "prompt_language": "de",
-          "tiles": [
-            "Monday",
-            "Tuesday",
-            "Wednesday"
-          ],
-          "joiner": " ",
-          "answer": "Monday Tuesday Wednesday",
           "id": "en_k1_s11_t08",
-          "spoken_language": "en"
+          "type": "drag",
+          "prompt": "Drag the correct day.",
+          "spoken": "Drag the correct day: Monday.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Monday",
+            "Sunday",
+            "Friday"
+          ],
+          "answer": "Monday"
         },
         {
-          "type": "order",
-          "prompt": "Ordne die Wochentage.",
-          "spoken": "Put the days in order.",
-          "prompt_language": "de",
-          "tiles": [
-            "Thursday",
-            "Friday",
-            "Saturday"
-          ],
-          "joiner": " ",
-          "answer": "Thursday Friday Saturday",
           "id": "en_k1_s11_t09",
-          "spoken_language": "en"
+          "type": "choice",
+          "prompt": "Which day comes after Monday?",
+          "spoken": "Which day comes after Monday?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Tuesday",
+            "Sunday",
+            "Friday"
+          ],
+          "answer": "Tuesday"
         },
         {
           "type": "order",

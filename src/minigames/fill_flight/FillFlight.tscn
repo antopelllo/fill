@@ -5,6 +5,7 @@
 [ext_resource type="Script" path="res://src/minigames/fill_flight/ObstacleSpawner.gd" id="3_spawner"]
 [ext_resource type="Texture2D" path="res://assets/mascot/fill_wave.png" id="4_fill"]
 [ext_resource type="Texture2D" path="res://assets/ui/icon_coin.png" id="5_coin"]
+[ext_resource type="Texture2D" path="res://assets/ui/minigames/backgrounds/flight.webp" id="6_bg"]
 
 [sub_resource type="Gradient" id="Gradient_sky"]
 offsets = PackedFloat32Array(0, 1)
@@ -42,6 +43,7 @@ mouse_filter = 2
 script = ExtResource("1_game")
 
 [node name="Background" type="TextureRect" parent="."]
+texture_filter = 4
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -49,7 +51,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-texture = SubResource("GradientTexture2D_sky")
+texture = ExtResource("6_bg")
 expand_mode = 1
 stretch_mode = 0
 
@@ -64,31 +66,6 @@ mouse_filter = 2
 
 [node name="Pipes" type="Node2D" parent="."]
 script = ExtResource("3_spawner")
-
-[node name="Ground" type="ColorRect" parent="."]
-layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -74.0
-grow_horizontal = 2
-grow_vertical = 0
-mouse_filter = 2
-color = Color(0.85098, 0.709804, 0.415686, 1)
-
-[node name="Grass" type="ColorRect" parent="."]
-layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -74.0
-offset_bottom = -62.0
-grow_horizontal = 2
-grow_vertical = 0
-mouse_filter = 2
-color = Color(0.470588, 0.827451, 0.486275, 1)
 
 [node name="Player" parent="." instance=ExtResource("2_player")]
 position = Vector2(307, 324)

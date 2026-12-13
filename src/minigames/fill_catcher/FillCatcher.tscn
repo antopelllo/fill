@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://src/minigames/fill_catcher/FillCatcher.gd" id="1_game"]
 [ext_resource type="Texture2D" path="res://assets/mascot/fill_wave.png" id="2_fill"]
 [ext_resource type="Texture2D" path="res://assets/ui/icon_coin.png" id="3_coin"]
+[ext_resource type="Texture2D" path="res://assets/ui/minigames/backgrounds/catcher.webp" id="4_bg"]
 
 [sub_resource type="Gradient" id="Gradient_sky"]
 offsets = PackedFloat32Array(0, 1)
@@ -40,6 +41,7 @@ mouse_filter = 2
 script = ExtResource("1_game")
 
 [node name="Background" type="TextureRect" parent="."]
+texture_filter = 4
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -47,7 +49,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-texture = SubResource("GradientTexture2D_sky")
+texture = ExtResource("4_bg")
 expand_mode = 1
 stretch_mode = 0
 

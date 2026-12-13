@@ -102,41 +102,7 @@ func _finish() -> void:
 
 
 func _is_answer_correct(given: String, task: Dictionary) -> bool:
-	var accepted: Array = [str(task.get("answer", ""))]
-	var extra: Variant = task.get("answers", [])
-	if extra is Array:
-		accepted.append_array(extra as Array)
-	var case_sensitive := bool(task.get("case_sensitive", false))
-	if task.has("tolerance"):
-		var tolerance := absf(float(task.get("tolerance", 0.0)))
-		var given_number := given.strip_edges()
-		if given_number.is_valid_float():
-			for candidate in accepted:
-				var expected_number := str(candidate).strip_edges()
-				if expected_number.is_valid_float() and absf(given_number.to_float() - expected_number.to_float()) <= tolerance:
-					return true
-	for candidate in accepted:
-		if _answers_match(given, str(candidate), case_sensitive):
-			return true
-	return false
-
-
-func _answers_match(given: String, expected: String, case_sensitive: bool = false) -> bool:
-	var left := _normalize_answer(given, case_sensitive)
-	var right := _normalize_answer(expected, case_sensitive)
-	if left.is_valid_int() and right.is_valid_int():
-		return int(left) == int(right)
-	return left == right
-
-
-func _normalize_answer(value: String, case_sensitive: bool = false) -> String:
-	var text := value.strip_edges()
-	if not case_sensitive:
-		text = text.to_lower()
-	text = text.replace("ß", "ss").replace("ẞ", "SS")
-	while text.contains("  "):
-		text = text.replace("  ", " ")
-	return text
+	return LessonAnswerCheck.is_correct(given, task)
 
 
 func _leave() -> void:

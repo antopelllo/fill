@@ -7,6 +7,7 @@ const PROFILE_SCENE := preload("res://src/core_ui/ProfileSetup.tscn")
 const TASK_GENERATOR_SCENE := preload("res://src/parent_zone/TaskGenerator.tscn")
 const CREDITS_SCENE := preload("res://src/core_ui/CreditsView.tscn")
 const CONTENT_PACKS_SCENE := preload("res://src/parent_zone/ContentPacksView.tscn")
+const MY_LESSONS_SCENE := preload("res://src/core_ui/MyLessonsView.tscn")
 
 var _recommendation_label: Label
 var _profile_button: Button
@@ -14,6 +15,7 @@ var _profile_overlay: Control
 var _generator_overlay: Control
 var _credits_overlay: Control
 var _content_packs_overlay: Control
+var _lessons_overlay: Control
 var _reduced_button: Button
 var _autoplay_button: Button
 var _break_select: OptionButton
@@ -50,6 +52,8 @@ var _fs_status_labels: Dictionary = {}
 @onready var reset_overlay: Control = $ResetOverlay
 @onready var reset_cancel: Button = $ResetOverlay/Center/Card/VBox/Buttons/CancelButton
 @onready var reset_confirm: Button = $ResetOverlay/Center/Card/VBox/Buttons/ConfirmButton
+@onready var music_slider: HSlider = $RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox/MusicRow/MusicSlider
+@onready var music_value: Label = $RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox/MusicRow/MusicValue
 @onready var sfx_slider: HSlider = $RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox/SfxRow/SfxSlider
 @onready var sfx_value: Label = $RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox/SfxRow/SfxValue
 @onready var media_slider: HSlider = $RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox/MediaRow/MediaSlider
@@ -86,20 +90,25 @@ func _ready() -> void:
 	FillTheme.style_label($ResetOverlay/Center/Card/VBox/Message, 17, FillTheme.INK, false)
 	var sound_title: Label = $RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox/TitleRow/Title
 	var sound_hint: Label = $RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox/TitleRow/Hint
+	var music_label: Label = $RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox/MusicRow/MusicLabel
 	var sfx_label: Label = $RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox/SfxRow/SfxLabel
 	var media_label: Label = $RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox/MediaRow/MediaLabel
 	var speech_label: Label = $RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox/SpeechRow/SpeechLabel
 	FillTheme.style_title(sound_title, 18, FillTheme.TEAL_DEEP)
 	FillTheme.style_label(sound_hint, 13, FillTheme.MUTED, false)
+	FillTheme.style_label(music_label, 14, FillTheme.MUTED, false)
 	FillTheme.style_label(sfx_label, 14, FillTheme.MUTED, false)
 	FillTheme.style_label(media_label, 14, FillTheme.MUTED, false)
 	FillTheme.style_label(speech_label, 14, FillTheme.MUTED, false)
+	FillTheme.style_label(music_value, 14, FillTheme.TEAL_DEEP, true)
 	FillTheme.style_label(sfx_value, 14, FillTheme.TEAL_DEEP, true)
 	FillTheme.style_label(media_value, 14, FillTheme.TEAL_DEEP, true)
 	FillTheme.style_label(speech_value, 14, FillTheme.TEAL_DEEP, true)
+	FillTheme.style_slider(music_slider)
 	FillTheme.style_slider(sfx_slider)
 	FillTheme.style_slider(media_slider)
 	FillTheme.style_slider(speech_slider)
+	music_slider.value_changed.connect(_on_music_volume_changed)
 	sfx_slider.value_changed.connect(_on_sfx_volume_changed)
 	sfx_slider.drag_ended.connect(_on_sfx_drag_ended)
 	media_slider.value_changed.connect(_on_media_volume_changed)
@@ -128,6 +137,7 @@ func _ready() -> void:
 	reset_overlay.visible = false
 	_build_profile_button()
 	_build_content_header_button()
+	_build_lessons_header_button()
 	_build_accessibility_card()
 	_build_fuehrerschein_card()
 	_build_content_packs_button()
@@ -160,6 +170,7 @@ func _build_content_header_button() -> void:
 	if header == null:
 		return
 	var button := Button.new()
+	button.name = "InhalteButton"
 	button.text = "Inhalte"
 	button.tooltip_text = "Zusatzinhalte importieren oder entfernen"
 	button.custom_minimum_size = Vector2(120, 48)
@@ -171,6 +182,60 @@ func _build_content_header_button() -> void:
 	header.add_child(button)
 	if _profile_button != null:
 		header.move_child(button, _profile_button.get_index())
+
+
+func _build_lessons_header_button() -> void:
+	var header := get_node_or_null("RootMargin/VBox/Header") as HBoxContainer
+	if header == null:
+		return
+	var button := Button.new()
+	button.text = "Lektionen"
+	button.tooltip_text = "Selbst erstellte Lektionen ansehen und starten"
+	button.custom_minimum_size = Vector2(132, 48)
+	button.focus_mode = Control.FOCUS_ALL
+	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	FillTheme.apply_button_skin(button, FillTheme.WHITE, FillTheme.TEAL_DEEP, 18)
+	FillTheme.style_button_text(button, 15, FillTheme.TEAL_DEEP)
+	button.pressed.connect(_show_my_lessons)
+	header.add_child(button)
+	var content_button := header.get_node_or_null("InhalteButton")
+	if content_button != null:
+		header.move_child(button, content_button.get_index())
+	elif _profile_button != null:
+		header.move_child(button, _profile_button.get_index())
+
+
+func _show_my_lessons() -> void:
+	SFXManager.play_click()
+	if is_instance_valid(_lessons_overlay):
+		return
+	SceneTransition.run_wipe(_open_my_lessons_overlay)
+
+
+func _open_my_lessons_overlay() -> void:
+	if is_instance_valid(_lessons_overlay):
+		return
+	var view := MY_LESSONS_SCENE.instantiate() as MyLessonsView
+	if view == null:
+		return
+	add_child(view)
+	view.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	view.z_index = 150
+	view.setup({"include_disabled_parent": true, "parent_mode": true})
+	view.back_requested.connect(_close_my_lessons)
+	view.lesson_selected.connect(_on_my_lesson_selected)
+	_lessons_overlay = view
+
+
+func _close_my_lessons() -> void:
+	if is_instance_valid(_lessons_overlay):
+		_lessons_overlay.queue_free()
+	_lessons_overlay = null
+
+
+func _on_my_lesson_selected(entry: Dictionary) -> void:
+	if not LessonLaunchManager.start_lesson(entry):
+		_show_toast("Diese Lektion konnte nicht gestartet werden.")
 
 
 func _build_accessibility_card() -> void:
@@ -314,7 +379,7 @@ func _refresh_fuehrerschein_card() -> void:
 func _open_fuehrerschein(scheme_id: String) -> void:
 	SFXManager.play_click()
 	FuehrerscheinManager.active_scheme_id = scheme_id
-	get_tree().change_scene_to_file(FuehrerscheinManager.get_view_scene_path())
+	SceneTransition.change_scene(FuehrerscheinManager.get_view_scene_path())
 
 
 func _on_break_selected(index: int) -> void:
@@ -532,13 +597,14 @@ func _refresh() -> void:
 	review_value.text = str(ReviewManager.get_due_count())
 	var weekly := RewardManager.get_weekly_stats()
 	var quest := RewardManager.get_weekly_quest()
-	week_summary.text = "Diese Woche: %d Aufgaben · %d %% richtig · %d Abschnitte · Auftrag %d/%d · %d Sticker" % [
+	week_summary.text = "Diese Woche: %d Aufgaben · %d %% richtig · %d Abschnitte · Auftrag %d/%d · %d/%d Sticker" % [
 		int(weekly.get("questions", 0)),
 		int(round(float(weekly.get("accuracy", 0.0)) * 100.0)),
 		int(weekly.get("sections", 0)),
 		mini(int(quest.get("sections", 0)), RewardManager.QUEST_TARGET),
 		RewardManager.QUEST_TARGET,
-		RewardManager.get_sticker_count()
+		RewardManager.get_sticker_count(),
+		RewardManager.get_total_sticker_count()
 	]
 	pin_label.text = "PIN an" if SaveManager.is_pin_set() else "PIN aus"
 	if _profile_button != null:
@@ -567,9 +633,11 @@ func _refresh() -> void:
 
 
 func _refresh_audio() -> void:
+	music_slider.set_value_no_signal(SaveManager.get_music_volume())
 	sfx_slider.set_value_no_signal(SaveManager.get_sfx_volume())
 	media_slider.set_value_no_signal(SaveManager.get_media_volume())
 	speech_slider.set_value_no_signal(SaveManager.get_tts_volume())
+	music_value.text = _volume_text(music_slider.value)
 	sfx_value.text = _volume_text(sfx_slider.value)
 	media_value.text = _volume_text(media_slider.value)
 	speech_value.text = _volume_text(speech_slider.value)
@@ -577,6 +645,11 @@ func _refresh_audio() -> void:
 
 func _volume_text(value: float) -> String:
 	return "%d %%" % int(round(value * 100.0))
+
+
+func _on_music_volume_changed(value: float) -> void:
+	MusicManager.set_volume(value)
+	music_value.text = _volume_text(value)
 
 
 func _on_sfx_volume_changed(value: float) -> void:

@@ -9,241 +9,237 @@
       "type": "mixed",
       "tasks": [
         {
-          "type": "sort_bins",
-          "prompt": "Sortiere: glaubwürdig oder unklar?",
-          "language": "de",
-          "choice_language": "de",
-          "bins": [
-            {
-              "id": "glaub",
-              "label": "glaubwürdig"
-            },
-            {
-              "id": "unklar",
-              "label": "unklar"
-            }
-          ],
-          "tiles": [
-            {
-              "value": "Bekannte Zeitung",
-              "label": "Bekannte Zeitung",
-              "bin": "glaub"
-            },
-            {
-              "value": "Unbekannter Post",
-              "label": "Unbekannter Post",
-              "bin": "unklar"
-            },
-            {
-              "value": "Autor genannt",
-              "label": "Autor genannt",
-              "bin": "glaub"
-            },
-            {
-              "value": "Keine Quelle",
-              "label": "Keine Quelle",
-              "bin": "unklar"
-            },
-            {
-              "value": "Beweise vorhanden",
-              "label": "Beweise vorhanden",
-              "bin": "glaub"
-            },
-            {
-              "value": "Nur Gerüchte",
-              "label": "Nur Gerüchte",
-              "bin": "unklar"
-            }
-          ],
-          "answer": "glaub:Bekannte Zeitung,Autor genannt,Beweise vorhanden|unklar:Unbekannter Post,Keine Quelle,Nur Gerüchte",
-          "spoken": "Sortiere: glaubwürdig oder unklar?",
-          "id": "me_k3_s01_t01"
-        },
-        {
-          "type": "sort_bins",
-          "prompt": "Sortiere: höflich oder unhöflich?",
-          "language": "de",
-          "choice_language": "de",
-          "bins": [
-            {
-              "id": "hoeflich",
-              "label": "höflich"
-            },
-            {
-              "id": "unhoeflich",
-              "label": "unhöflich"
-            }
-          ],
-          "tiles": [
-            {
-              "value": "Danke sagen",
-              "label": "Danke sagen",
-              "bin": "hoeflich"
-            },
-            {
-              "value": "Beleidigen",
-              "label": "Beleidigen",
-              "bin": "unhoeflich"
-            },
-            {
-              "value": "Nachfragen",
-              "label": "Nachfragen",
-              "bin": "hoeflich"
-            },
-            {
-              "value": "Auslachen",
-              "label": "Auslachen",
-              "bin": "unhoeflich"
-            },
-            {
-              "value": "Helfen",
-              "label": "Helfen",
-              "bin": "hoeflich"
-            },
-            {
-              "value": "Drohen",
-              "label": "Drohen",
-              "bin": "unhoeflich"
-            }
-          ],
-          "answer": "hoeflich:Danke sagen,Nachfragen,Helfen|unhoeflich:Beleidigen,Auslachen,Drohen",
-          "spoken": "Sortiere: höflich oder unhöflich?",
-          "id": "me_k3_s01_t02"
-        },
-        {
-          "type": "sort_bins",
-          "prompt": "Sortiere: Werbung oder Inhalt?",
-          "language": "de",
-          "choice_language": "de",
-          "bins": [
-            {
-              "id": "werbung",
-              "label": "Werbung"
-            },
-            {
-              "id": "inhalt",
-              "label": "Inhalt"
-            }
-          ],
-          "tiles": [
-            {
-              "value": "Kaufe jetzt!",
-              "label": "Kaufe jetzt!",
-              "bin": "werbung"
-            },
-            {
-              "value": "Sponsor",
-              "label": "Sponsor",
-              "bin": "werbung"
-            },
-            {
-              "value": "Nachricht",
-              "label": "Nachricht",
-              "bin": "inhalt"
-            },
-            {
-              "value": "Bericht",
-              "label": "Bericht",
-              "bin": "inhalt"
-            },
-            {
-              "value": "Nur heute!",
-              "label": "Nur heute!",
-              "bin": "werbung"
-            },
-            {
-              "value": "Geschichte",
-              "label": "Geschichte",
-              "bin": "inhalt"
-            }
-          ],
-          "answer": "werbung:Kaufe jetzt!,Sponsor,Nur heute!|inhalt:Nachricht,Bericht,Geschichte",
-          "spoken": "Sortiere: Werbung oder Inhalt?",
-          "id": "me_k3_s01_t03"
-        },
-        {
-          "id": "me_k3_s01_t04",
-          "type": "learn_quiz",
+          "id": "me_k3_s01_t01",
+          "type": "teach_fill",
           "prompt": "Was stimmt über Quellen prüfen?",
           "spoken": "Was stimmt über Quellen prüfen?",
-          "info_title": "Medienwissen",
-          "info": "Eine gute Quelle nennt Autor und Beweise. Man prüft mehrere Quellen. Eine unbekannte Quelle ist oft unklar.",
           "language": "de",
           "choice_language": "de",
           "choices": [
             "Eine gute Quelle nennt Autor und Beweise.",
-            "Eine gute Quelle hat viele Ausrufezeichen.",
-            "Eine Quelle braucht keine Beweise."
-          ],
-          "answer": "Eine gute Quelle nennt Autor und Beweise.",
-          "info_items": [
-            "Eine gute Quelle nennt Autor und Beweise.",
-            "Man prüft mehrere Quellen.",
-            "Eine unbekannte Quelle ist oft unklar."
-          ]
-        },
-        {
-          "id": "me_k3_s01_t05",
-          "type": "learn_quiz",
-          "prompt": "Was hast du gelernt?",
-          "spoken": "Was hast du gelernt?",
-          "info_title": "Medienwissen",
-          "info": "Eine gute Quelle nennt Autor und Beweise. Man prüft mehrere Quellen. Eine unbekannte Quelle ist oft unklar.",
-          "language": "de",
-          "choice_language": "de",
-          "choices": [
-            "Man prüft mehrere Quellen.",
             "Eine Quelle braucht keine Beweise.",
             "Eine gute Quelle hat viele Ausrufezeichen."
           ],
-          "answer": "Man prüft mehrere Quellen.",
-          "info_items": [
-            "Eine gute Quelle nennt Autor und Beweise.",
-            "Man prüft mehrere Quellen.",
-            "Eine unbekannte Quelle ist oft unklar."
-          ]
+          "answer": "Eine gute Quelle nennt Autor und Beweise."
+        },
+        {
+          "id": "me_k3_s01_t02",
+          "type": "choice",
+          "prompt": "Was stimmt über Quellen prüfen? (2)",
+          "spoken": "Was gehört zu Quellen prüfen?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Eine Quelle braucht keine Beweise.",
+            "Eine gute Quelle hat viele Ausrufezeichen.",
+            "Eine gute Quelle nennt Autor und Beweise."
+          ],
+          "answer": "Eine gute Quelle nennt Autor und Beweise."
+        },
+        {
+          "id": "me_k3_s01_t03",
+          "type": "sort_bins",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
+          "language": "de",
+          "choice_language": "de",
+          "passage": "Eine gute Quelle nennt Autor und Beweise. Man prüft mehrere Quellen. Eine unbekannte Quelle ist oft unklar.",
+          "bins": [
+            {
+              "id": "stimmt",
+              "label": "stimmt"
+            },
+            {
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Eine gute Quelle nennt Autor und Beweise.",
+              "label": "Eine gute Quelle nennt Autor und Beweise.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Man prüft mehrere Quellen.",
+              "label": "Man prüft mehrere Quellen.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Eine unbekannte Quelle ist oft unklar.",
+              "label": "Eine unbekannte Quelle ist oft unklar.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Eine Quelle braucht keine Beweise.",
+              "label": "Eine Quelle braucht keine Beweise.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Eine gute Quelle hat viele Ausrufezeichen.",
+              "label": "Eine gute Quelle hat viele Ausrufezeichen.",
+              "bin": "stimmt_nicht"
+            }
+          ],
+          "answer": "stimmt:Eine gute Quelle nennt Autor und Beweise.,Man prüft mehrere Quellen.,Eine unbekannte Quelle ist oft unklar.|stimmt_nicht:Eine Quelle braucht keine Beweise.,Eine gute Quelle hat viele Ausrufezeichen."
+        },
+        {
+          "id": "me_k3_s01_t04",
+          "type": "scenario",
+          "prompt": "Du findest eine Seite über ein seltenes Tier.",
+          "spoken": "Du findest eine Seite über ein seltenes Tier. Was machst du?",
+          "language": "de",
+          "steps": [
+            {
+              "prompt": "Was prüfst du zuerst?",
+              "choices": [
+                "Wer die Seite geschrieben hat.",
+                "Die Farbe der Seite.",
+                "Wie viele Bilder es gibt."
+              ],
+              "answer": "Wer die Seite geschrieben hat."
+            },
+            {
+              "prompt": "Du findest keine Quelle. Was machst du?",
+              "choices": [
+                "Ich suche eine andere Seite.",
+                "Ich glaube alles.",
+                "Ich schicke es weiter."
+              ],
+              "answer": "Ich suche eine andere Seite."
+            },
+            {
+              "prompt": "Was ist eine gute Quelle?",
+              "choices": [
+                "Eine bekannte Zeitung mit Autor.",
+                "Ein anonymer Post.",
+                "Ein Bild ohne Text."
+              ],
+              "answer": "Eine bekannte Zeitung mit Autor."
+            }
+          ],
+          "answer": "Wer die Seite geschrieben hat.|Ich suche eine andere Seite.|Eine bekannte Zeitung mit Autor."
+        },
+        {
+          "id": "me_k3_s01_t05",
+          "type": "scenario",
+          "prompt": "Ein Video zeigt eine ungewöhnliche Pflanze.",
+          "spoken": "Ein Video zeigt eine ungewöhnliche Pflanze. Was machst du?",
+          "language": "de",
+          "steps": [
+            {
+              "prompt": "Was machst du?",
+              "choices": [
+                "Ich prüfe, wer das Video gemacht hat.",
+                "Ich glaube es sofort.",
+                "Ich kaufe die Pflanze."
+              ],
+              "answer": "Ich prüfe, wer das Video gemacht hat."
+            },
+            {
+              "prompt": "Wo suchst du weitere Informationen?",
+              "choices": [
+                "In einem Lexikon oder bei einer Fachseite.",
+                "In den Kommentaren.",
+                "In einem Spiel."
+              ],
+              "answer": "In einem Lexikon oder bei einer Fachseite."
+            },
+            {
+              "prompt": "Was machst du, wenn du unsicher bist?",
+              "choices": [
+                "Ich frage einen Erwachsenen.",
+                "Ich rate.",
+                "Ich schweige."
+              ],
+              "answer": "Ich frage einen Erwachsenen."
+            }
+          ],
+          "answer": "Ich prüfe, wer das Video gemacht hat.|In einem Lexikon oder bei einer Fachseite.|Ich frage einen Erwachsenen."
         },
         {
           "id": "me_k3_s01_t06",
-          "type": "learn_quiz",
-          "prompt": "Welche Aussage passt zu Quellen prüfen?",
-          "spoken": "Welche Aussage passt zu Quellen prüfen?",
-          "info_title": "Medienwissen",
-          "info": "Eine gute Quelle nennt Autor und Beweise. Man prüft mehrere Quellen. Eine unbekannte Quelle ist oft unklar.",
+          "type": "source_check",
+          "prompt": "Prüfe die Quelle.",
+          "spoken": "Prüfe die Quelle. Was muss man prüfen?",
           "language": "de",
-          "choice_language": "de",
-          "choices": [
-            "Eine unbekannte Quelle ist oft unklar.",
-            "Eine gute Quelle hat viele Ausrufezeichen.",
-            "Eine Quelle braucht keine Beweise."
+          "claim": "Eine Seite behauptet: „Diese Pflanze wächst in einer Nacht drei Meter.“",
+          "source": "Eine unbekannte Webseite ohne Autor und Datum.",
+          "criteria": [
+            {
+              "id": "autor",
+              "label": "Ist ein Autor oder Absender genannt?",
+              "correct": true
+            },
+            {
+              "id": "datum",
+              "label": "Ist ein Datum angegeben?",
+              "correct": true
+            },
+            {
+              "id": "beweis",
+              "label": "Gibt es Beweise oder Tests?",
+              "correct": true
+            },
+            {
+              "id": "quelle",
+              "label": "Ist eine Quelle genannt?",
+              "correct": true
+            },
+            {
+              "id": "ausrufe",
+              "label": "Stehen viele Ausrufezeichen im Text?",
+              "correct": false
+            },
+            {
+              "id": "farbe",
+              "label": "Ist die Seite bunt?",
+              "correct": false
+            }
           ],
-          "answer": "Eine unbekannte Quelle ist oft unklar.",
-          "info_items": [
-            "Eine gute Quelle nennt Autor und Beweise.",
-            "Man prüft mehrere Quellen.",
-            "Eine unbekannte Quelle ist oft unklar."
-          ]
+          "answer": "autor|beweis|datum|quelle"
         },
         {
           "id": "me_k3_s01_t07",
-          "type": "learn_quiz",
-          "prompt": "Was hast du dir gemerkt?",
-          "spoken": "Was hast du dir gemerkt?",
-          "info_title": "Medienwissen",
-          "info": "Eine gute Quelle nennt Autor und Beweise. Man prüft mehrere Quellen. Eine unbekannte Quelle ist oft unklar.",
+          "type": "source_check",
+          "prompt": "Prüfe die Quelle.",
+          "spoken": "Prüfe die Quelle. Was muss man prüfen?",
           "language": "de",
-          "choice_language": "de",
-          "choices": [
-            "Eine gute Quelle nennt Autor und Beweise.",
-            "Eine gute Quelle hat viele Ausrufezeichen.",
-            "Eine Quelle braucht keine Beweise."
+          "claim": "Ein Video sagt: „Dieses Tier lebt nur in einem einzigen See.“",
+          "source": "Ein Video ohne Absender, aber mit vielen Kommentaren.",
+          "criteria": [
+            {
+              "id": "autor",
+              "label": "Ist ein Autor oder Absender genannt?",
+              "correct": true
+            },
+            {
+              "id": "datum",
+              "label": "Ist ein Datum angegeben?",
+              "correct": true
+            },
+            {
+              "id": "beweis",
+              "label": "Gibt es Beweise oder Tests?",
+              "correct": true
+            },
+            {
+              "id": "quelle",
+              "label": "Ist eine Quelle genannt?",
+              "correct": true
+            },
+            {
+              "id": "ausrufe",
+              "label": "Stehen viele Ausrufezeichen im Text?",
+              "correct": false
+            },
+            {
+              "id": "farbe",
+              "label": "Ist die Seite bunt?",
+              "correct": false
+            }
           ],
-          "answer": "Eine gute Quelle nennt Autor und Beweise.",
-          "info_items": [
-            "Eine gute Quelle nennt Autor und Beweise.",
-            "Man prüft mehrere Quellen.",
-            "Eine unbekannte Quelle ist oft unklar."
-          ]
+          "answer": "autor|beweis|quelle"
         },
         {
           "id": "me_k3_s01_t08",
@@ -316,262 +312,274 @@
       "type": "mixed",
       "tasks": [
         {
-          "type": "sort_bins",
-          "prompt": "Sortiere: glaubwürdig oder unklar?",
+          "id": "me_k3_s02_t01",
+          "type": "teach_fill",
+          "prompt": "Was stimmt über Fake News erkennen?",
+          "spoken": "Was stimmt über Fake News erkennen?",
           "language": "de",
           "choice_language": "de",
-          "bins": [
-            {
-              "id": "glaub",
-              "label": "glaubwürdig"
-            },
-            {
-              "id": "unklar",
-              "label": "unklar"
-            }
+          "choices": [
+            "Fake News sind erfundene oder falsche Nachrichten.",
+            "Fake News sind immer wahr.",
+            "Man teilt Fake News sofort."
           ],
-          "tiles": [
-            {
-              "value": "Bekannte Zeitung",
-              "label": "Bekannte Zeitung",
-              "bin": "glaub"
-            },
-            {
-              "value": "Unbekannter Post",
-              "label": "Unbekannter Post",
-              "bin": "unklar"
-            },
-            {
-              "value": "Autor genannt",
-              "label": "Autor genannt",
-              "bin": "glaub"
-            },
-            {
-              "value": "Keine Quelle",
-              "label": "Keine Quelle",
-              "bin": "unklar"
-            },
-            {
-              "value": "Beweise vorhanden",
-              "label": "Beweise vorhanden",
-              "bin": "glaub"
-            },
-            {
-              "value": "Nur Gerüchte",
-              "label": "Nur Gerüchte",
-              "bin": "unklar"
-            }
-          ],
-          "answer": "glaub:Bekannte Zeitung,Autor genannt,Beweise vorhanden|unklar:Unbekannter Post,Keine Quelle,Nur Gerüchte",
-          "spoken": "Sortiere: glaubwürdig oder unklar?",
-          "id": "me_k3_s02_t01"
+          "answer": "Fake News sind erfundene oder falsche Nachrichten."
         },
         {
-          "type": "sort_bins",
-          "prompt": "Sortiere: höflich oder unhöflich?",
+          "id": "me_k3_s02_t02",
+          "type": "choice",
+          "prompt": "Was stimmt über Fake News erkennen? (2)",
+          "spoken": "Welche Aussage ist richtig?",
           "language": "de",
           "choice_language": "de",
-          "bins": [
-            {
-              "id": "hoeflich",
-              "label": "höflich"
-            },
-            {
-              "id": "unhoeflich",
-              "label": "unhöflich"
-            }
+          "choices": [
+            "Man teilt Fake News sofort.",
+            "Fake News sind erfundene oder falsche Nachrichten.",
+            "Fake News sind immer wahr."
           ],
-          "tiles": [
-            {
-              "value": "Danke sagen",
-              "label": "Danke sagen",
-              "bin": "hoeflich"
-            },
-            {
-              "value": "Beleidigen",
-              "label": "Beleidigen",
-              "bin": "unhoeflich"
-            },
-            {
-              "value": "Nachfragen",
-              "label": "Nachfragen",
-              "bin": "hoeflich"
-            },
-            {
-              "value": "Auslachen",
-              "label": "Auslachen",
-              "bin": "unhoeflich"
-            },
-            {
-              "value": "Helfen",
-              "label": "Helfen",
-              "bin": "hoeflich"
-            },
-            {
-              "value": "Drohen",
-              "label": "Drohen",
-              "bin": "unhoeflich"
-            }
-          ],
-          "answer": "hoeflich:Danke sagen,Nachfragen,Helfen|unhoeflich:Beleidigen,Auslachen,Drohen",
-          "spoken": "Sortiere: höflich oder unhöflich?",
-          "id": "me_k3_s02_t02"
+          "answer": "Fake News sind erfundene oder falsche Nachrichten."
         },
         {
+          "id": "me_k3_s02_t03",
           "type": "sort_bins",
-          "prompt": "Sortiere: Werbung oder Inhalt?",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
           "language": "de",
           "choice_language": "de",
+          "passage": "Fake News sind erfundene oder falsche Nachrichten. Man prüft Fake News, bevor man sie teilt.",
           "bins": [
             {
-              "id": "werbung",
-              "label": "Werbung"
+              "id": "stimmt",
+              "label": "stimmt"
             },
             {
-              "id": "inhalt",
-              "label": "Inhalt"
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
             }
           ],
           "tiles": [
             {
-              "value": "Kaufe jetzt!",
-              "label": "Kaufe jetzt!",
-              "bin": "werbung"
+              "value": "Fake News sind erfundene oder falsche Nachrichten.",
+              "label": "Fake News sind erfundene oder falsche Nachrichten.",
+              "bin": "stimmt"
             },
             {
-              "value": "Sponsor",
-              "label": "Sponsor",
-              "bin": "werbung"
+              "value": "Man prüft Fake News, bevor man sie teilt.",
+              "label": "Man prüft Fake News, bevor man sie teilt.",
+              "bin": "stimmt"
             },
             {
-              "value": "Nachricht",
-              "label": "Nachricht",
-              "bin": "inhalt"
+              "value": "Falsche Nachrichten können Angst machen.",
+              "label": "Falsche Nachrichten können Angst machen.",
+              "bin": "stimmt"
             },
             {
-              "value": "Bericht",
-              "label": "Bericht",
-              "bin": "inhalt"
+              "value": "Fake News sind immer wahr.",
+              "label": "Fake News sind immer wahr.",
+              "bin": "stimmt_nicht"
             },
             {
-              "value": "Nur heute!",
-              "label": "Nur heute!",
-              "bin": "werbung"
-            },
-            {
-              "value": "Geschichte",
-              "label": "Geschichte",
-              "bin": "inhalt"
+              "value": "Man teilt Fake News sofort.",
+              "label": "Man teilt Fake News sofort.",
+              "bin": "stimmt_nicht"
             }
           ],
-          "answer": "werbung:Kaufe jetzt!,Sponsor,Nur heute!|inhalt:Nachricht,Bericht,Geschichte",
-          "spoken": "Sortiere: Werbung oder Inhalt?",
-          "id": "me_k3_s02_t03"
+          "answer": "stimmt:Fake News sind erfundene oder falsche Nachrichten.,Man prüft Fake News, bevor man sie teilt.,Falsche Nachrichten können Angst machen.|stimmt_nicht:Fake News sind immer wahr.,Man teilt Fake News sofort."
         },
         {
           "id": "me_k3_s02_t04",
-          "type": "learn_quiz",
-          "prompt": "Was stimmt über Fake News erkennen?",
-          "spoken": "Was stimmt über Fake News erkennen?",
-          "info_title": "Medienwissen",
-          "info": "Fake News sind erfundene oder falsche Nachrichten. Man prüft Fake News, bevor man sie teilt. Falsche Nachrichten können Angst machen.",
+          "type": "scenario",
+          "prompt": "Eine Nachricht sagt: „Schokolade ist gesund!“",
+          "spoken": "Eine Nachricht sagt: Schokolade ist gesund. Was machst du?",
           "language": "de",
-          "choice_language": "de",
-          "choices": [
-            "Fake News sind erfundene oder falsche Nachrichten.",
-            "Fake News sind immer wahr.",
-            "Man teilt Fake News sofort."
+          "steps": [
+            {
+              "prompt": "Was prüfst du?",
+              "choices": [
+                "Die Quelle und den Autor.",
+                "Die Verpackung.",
+                "Den Preis."
+              ],
+              "answer": "Die Quelle und den Autor."
+            },
+            {
+              "prompt": "Du findest keine Beweise. Was machst du?",
+              "choices": [
+                "Ich teile die Nachricht nicht.",
+                "Ich glaube sie.",
+                "Ich schreibe sie ab."
+              ],
+              "answer": "Ich teile die Nachricht nicht."
+            },
+            {
+              "prompt": "Was ist Fake News?",
+              "choices": [
+                "Eine erfundene Nachricht.",
+                "Eine wahre Nachricht.",
+                "Ein Foto."
+              ],
+              "answer": "Eine erfundene Nachricht."
+            }
           ],
-          "answer": "Fake News sind erfundene oder falsche Nachrichten.",
-          "info_items": [
-            "Fake News sind erfundene oder falsche Nachrichten.",
-            "Man prüft Fake News, bevor man sie teilt.",
-            "Falsche Nachrichten können Angst machen."
-          ]
+          "answer": "Die Quelle und den Autor.|Ich teile die Nachricht nicht.|Eine erfundene Nachricht."
         },
         {
           "id": "me_k3_s02_t05",
-          "type": "learn_quiz",
-          "prompt": "Was hast du gelernt?",
-          "spoken": "Was hast du gelernt?",
-          "info_title": "Medienwissen",
-          "info": "Fake News sind erfundene oder falsche Nachrichten. Man prüft Fake News, bevor man sie teilt. Falsche Nachrichten können Angst machen.",
+          "type": "scenario",
+          "prompt": "Im Chat wird eine Schlagzeile geteilt.",
+          "spoken": "Im Chat wird eine Schlagzeile geteilt. Was machst du?",
           "language": "de",
-          "choice_language": "de",
-          "choices": [
-            "Man prüft Fake News, bevor man sie teilt.",
-            "Man teilt Fake News sofort.",
-            "Fake News sind immer wahr."
+          "steps": [
+            {
+              "prompt": "Was machst du zuerst?",
+              "choices": [
+                "Ich prüfe die Schlagzeile.",
+                "Ich teile sie sofort.",
+                "Ich lösche den Chat."
+              ],
+              "answer": "Ich prüfe die Schlagzeile."
+            },
+            {
+              "prompt": "Was ist ein Warnzeichen?",
+              "choices": [
+                "Viele Ausrufezeichen und keine Quelle.",
+                "Ein Autor und ein Datum.",
+                "Ein ruhiger Text."
+              ],
+              "answer": "Viele Ausrufezeichen und keine Quelle."
+            },
+            {
+              "prompt": "Was machst du bei Unsicherheit?",
+              "choices": [
+                "Ich frage einen Erwachsenen.",
+                "Ich rate.",
+                "Ich schweige."
+              ],
+              "answer": "Ich frage einen Erwachsenen."
+            }
           ],
-          "answer": "Man prüft Fake News, bevor man sie teilt.",
-          "info_items": [
-            "Fake News sind erfundene oder falsche Nachrichten.",
-            "Man prüft Fake News, bevor man sie teilt.",
-            "Falsche Nachrichten können Angst machen."
-          ]
+          "answer": "Ich prüfe die Schlagzeile.|Viele Ausrufezeichen und keine Quelle.|Ich frage einen Erwachsenen."
         },
         {
           "id": "me_k3_s02_t06",
-          "type": "learn_quiz",
-          "prompt": "Welche Aussage passt zu Fake News erkennen?",
-          "spoken": "Welche Aussage passt zu Fake News erkennen?",
-          "info_title": "Medienwissen",
-          "info": "Fake News sind erfundene oder falsche Nachrichten. Man prüft Fake News, bevor man sie teilt. Falsche Nachrichten können Angst machen.",
+          "type": "source_check",
+          "prompt": "Prüfe die Quelle.",
+          "spoken": "Prüfe die Quelle. Was muss man prüfen?",
           "language": "de",
-          "choice_language": "de",
-          "choices": [
-            "Falsche Nachrichten können Angst machen.",
-            "Fake News sind immer wahr.",
-            "Man teilt Fake News sofort."
+          "claim": "Eine Nachricht behauptet: „Schokolade ist gesund und macht schlau.“",
+          "source": "Ein anonymer Post in einem Klassenchat.",
+          "criteria": [
+            {
+              "id": "autor",
+              "label": "Ist ein Autor oder Absender genannt?",
+              "correct": true
+            },
+            {
+              "id": "datum",
+              "label": "Ist ein Datum angegeben?",
+              "correct": true
+            },
+            {
+              "id": "beweis",
+              "label": "Gibt es Beweise oder Tests?",
+              "correct": true
+            },
+            {
+              "id": "quelle",
+              "label": "Ist eine Quelle genannt?",
+              "correct": true
+            },
+            {
+              "id": "ausrufe",
+              "label": "Stehen viele Ausrufezeichen im Text?",
+              "correct": false
+            },
+            {
+              "id": "farbe",
+              "label": "Ist die Seite bunt?",
+              "correct": false
+            }
           ],
-          "answer": "Falsche Nachrichten können Angst machen.",
-          "info_items": [
-            "Fake News sind erfundene oder falsche Nachrichten.",
-            "Man prüft Fake News, bevor man sie teilt.",
-            "Falsche Nachrichten können Angst machen."
-          ]
+          "answer": "autor|beweis|datum|quelle"
         },
         {
           "id": "me_k3_s02_t07",
-          "type": "learn_quiz",
-          "prompt": "Was hast du dir gemerkt?",
-          "spoken": "Was hast du dir gemerkt?",
-          "info_title": "Medienwissen",
-          "info": "Fake News sind erfundene oder falsche Nachrichten. Man prüft Fake News, bevor man sie teilt. Falsche Nachrichten können Angst machen.",
+          "type": "source_check",
+          "prompt": "Prüfe die Quelle.",
+          "spoken": "Prüfe die Quelle. Was muss man prüfen?",
           "language": "de",
-          "choice_language": "de",
-          "choices": [
-            "Fake News sind erfundene oder falsche Nachrichten.",
-            "Fake News sind immer wahr.",
-            "Man teilt Fake News sofort."
+          "claim": "Eine Schlagzeile sagt: „Morgen gibt es keine Schule mehr.“",
+          "source": "Eine Bilddatei ohne Text und ohne Absender.",
+          "criteria": [
+            {
+              "id": "autor",
+              "label": "Ist ein Autor oder Absender genannt?",
+              "correct": true
+            },
+            {
+              "id": "datum",
+              "label": "Ist ein Datum angegeben?",
+              "correct": true
+            },
+            {
+              "id": "beweis",
+              "label": "Gibt es Beweise oder Tests?",
+              "correct": true
+            },
+            {
+              "id": "quelle",
+              "label": "Ist eine Quelle genannt?",
+              "correct": true
+            },
+            {
+              "id": "ausrufe",
+              "label": "Stehen viele Ausrufezeichen im Text?",
+              "correct": false
+            },
+            {
+              "id": "farbe",
+              "label": "Ist die Seite bunt?",
+              "correct": false
+            }
           ],
-          "answer": "Fake News sind erfundene oder falsche Nachrichten.",
-          "info_items": [
-            "Fake News sind erfundene oder falsche Nachrichten.",
-            "Man prüft Fake News, bevor man sie teilt.",
-            "Falsche Nachrichten können Angst machen."
-          ]
+          "answer": "autor|datum|quelle"
         },
         {
           "id": "me_k3_s02_t08",
-          "type": "learn_quiz",
-          "prompt": "Was gehört zu Fake News erkennen?",
-          "spoken": "Was gehört zu Fake News erkennen?",
-          "info_title": "Medienwissen",
-          "info": "Fake News sind erfundene oder falsche Nachrichten. Man prüft Fake News, bevor man sie teilt. Falsche Nachrichten können Angst machen.",
+          "type": "story",
+          "prompt": "Bringe die Fake-News-Prüfung in die richtige Reihenfolge.",
+          "spoken": "Bringe die Fake-News-Prüfung in die richtige Reihenfolge.",
           "language": "de",
           "choice_language": "de",
-          "choices": [
-            "Man prüft Fake News, bevor man sie teilt.",
-            "Man teilt Fake News sofort.",
-            "Fake News sind immer wahr."
+          "cards": [
+            {
+              "value": "Schlagzeile lesen",
+              "label": "Schlagzeile lesen"
+            },
+            {
+              "value": "Quelle suchen",
+              "label": "Quelle suchen"
+            },
+            {
+              "value": "Autor und Datum prüfen",
+              "label": "Autor und Datum prüfen"
+            },
+            {
+              "value": "Bei Unsicherheit nachfragen",
+              "label": "Bei Unsicherheit nachfragen"
+            }
           ],
-          "answer": "Man prüft Fake News, bevor man sie teilt.",
-          "info_items": [
-            "Fake News sind erfundene oder falsche Nachrichten.",
-            "Man prüft Fake News, bevor man sie teilt.",
-            "Falsche Nachrichten können Angst machen."
-          ]
+          "questions": [
+            {
+              "prompt": "Was prüft man zuerst?",
+              "choices": [
+                "Die Quelle.",
+                "Die Farbe."
+              ],
+              "answer": "Die Quelle."
+            }
+          ],
+          "answer": "Schlagzeile lesen>Quelle suchen>Autor und Datum prüfen>Bei Unsicherheit nachfragen|Die Quelle."
         },
         {
           "id": "me_k3_s02_t09",
@@ -623,262 +631,274 @@
       "type": "mixed",
       "tasks": [
         {
-          "type": "sort_bins",
-          "prompt": "Sortiere: glaubwürdig oder unklar?",
+          "id": "me_k3_s03_t01",
+          "type": "teach_fill",
+          "prompt": "Was stimmt über Netiquette & Cybermobbing?",
+          "spoken": "Was stimmt über Netiquette & Cybermobbing?",
           "language": "de",
           "choice_language": "de",
-          "bins": [
-            {
-              "id": "glaub",
-              "label": "glaubwürdig"
-            },
-            {
-              "id": "unklar",
-              "label": "unklar"
-            }
+          "choices": [
+            "Netiquette sind freundliche Regeln im Netz.",
+            "Beleidigungen sind Netiquette.",
+            "Cybermobbing ist harmlos."
           ],
-          "tiles": [
-            {
-              "value": "Bekannte Zeitung",
-              "label": "Bekannte Zeitung",
-              "bin": "glaub"
-            },
-            {
-              "value": "Unbekannter Post",
-              "label": "Unbekannter Post",
-              "bin": "unklar"
-            },
-            {
-              "value": "Autor genannt",
-              "label": "Autor genannt",
-              "bin": "glaub"
-            },
-            {
-              "value": "Keine Quelle",
-              "label": "Keine Quelle",
-              "bin": "unklar"
-            },
-            {
-              "value": "Beweise vorhanden",
-              "label": "Beweise vorhanden",
-              "bin": "glaub"
-            },
-            {
-              "value": "Nur Gerüchte",
-              "label": "Nur Gerüchte",
-              "bin": "unklar"
-            }
-          ],
-          "answer": "glaub:Bekannte Zeitung,Autor genannt,Beweise vorhanden|unklar:Unbekannter Post,Keine Quelle,Nur Gerüchte",
-          "spoken": "Sortiere: glaubwürdig oder unklar?",
-          "id": "me_k3_s03_t01"
+          "answer": "Netiquette sind freundliche Regeln im Netz."
         },
         {
-          "type": "sort_bins",
-          "prompt": "Sortiere: höflich oder unhöflich?",
+          "id": "me_k3_s03_t02",
+          "type": "choice",
+          "prompt": "Was stimmt über Netiquette & Cybermobbing? (2)",
+          "spoken": "Welche Aussage ist richtig?",
           "language": "de",
           "choice_language": "de",
-          "bins": [
-            {
-              "id": "hoeflich",
-              "label": "höflich"
-            },
-            {
-              "id": "unhoeflich",
-              "label": "unhöflich"
-            }
+          "choices": [
+            "Netiquette sind freundliche Regeln im Netz.",
+            "Beleidigungen sind Netiquette.",
+            "Cybermobbing ist harmlos."
           ],
-          "tiles": [
-            {
-              "value": "Danke sagen",
-              "label": "Danke sagen",
-              "bin": "hoeflich"
-            },
-            {
-              "value": "Beleidigen",
-              "label": "Beleidigen",
-              "bin": "unhoeflich"
-            },
-            {
-              "value": "Nachfragen",
-              "label": "Nachfragen",
-              "bin": "hoeflich"
-            },
-            {
-              "value": "Auslachen",
-              "label": "Auslachen",
-              "bin": "unhoeflich"
-            },
-            {
-              "value": "Helfen",
-              "label": "Helfen",
-              "bin": "hoeflich"
-            },
-            {
-              "value": "Drohen",
-              "label": "Drohen",
-              "bin": "unhoeflich"
-            }
-          ],
-          "answer": "hoeflich:Danke sagen,Nachfragen,Helfen|unhoeflich:Beleidigen,Auslachen,Drohen",
-          "spoken": "Sortiere: höflich oder unhöflich?",
-          "id": "me_k3_s03_t02"
+          "answer": "Netiquette sind freundliche Regeln im Netz."
         },
         {
+          "id": "me_k3_s03_t03",
           "type": "sort_bins",
-          "prompt": "Sortiere: Werbung oder Inhalt?",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
           "language": "de",
           "choice_language": "de",
+          "passage": "Netiquette sind freundliche Regeln im Netz. Beleidigungen sind unhöflich. Bei Cybermobbing holt man Hilfe.",
           "bins": [
             {
-              "id": "werbung",
-              "label": "Werbung"
+              "id": "stimmt",
+              "label": "stimmt"
             },
             {
-              "id": "inhalt",
-              "label": "Inhalt"
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
             }
           ],
           "tiles": [
             {
-              "value": "Kaufe jetzt!",
-              "label": "Kaufe jetzt!",
-              "bin": "werbung"
+              "value": "Netiquette sind freundliche Regeln im Netz.",
+              "label": "Netiquette sind freundliche Regeln im Netz.",
+              "bin": "stimmt"
             },
             {
-              "value": "Sponsor",
-              "label": "Sponsor",
-              "bin": "werbung"
+              "value": "Beleidigungen sind unhöflich.",
+              "label": "Beleidigungen sind unhöflich.",
+              "bin": "stimmt"
             },
             {
-              "value": "Nachricht",
-              "label": "Nachricht",
-              "bin": "inhalt"
+              "value": "Bei Cybermobbing holt man Hilfe.",
+              "label": "Bei Cybermobbing holt man Hilfe.",
+              "bin": "stimmt"
             },
             {
-              "value": "Bericht",
-              "label": "Bericht",
-              "bin": "inhalt"
+              "value": "Beleidigungen sind Netiquette.",
+              "label": "Beleidigungen sind Netiquette.",
+              "bin": "stimmt_nicht"
             },
             {
-              "value": "Nur heute!",
-              "label": "Nur heute!",
-              "bin": "werbung"
-            },
-            {
-              "value": "Geschichte",
-              "label": "Geschichte",
-              "bin": "inhalt"
+              "value": "Cybermobbing ist harmlos.",
+              "label": "Cybermobbing ist harmlos.",
+              "bin": "stimmt_nicht"
             }
           ],
-          "answer": "werbung:Kaufe jetzt!,Sponsor,Nur heute!|inhalt:Nachricht,Bericht,Geschichte",
-          "spoken": "Sortiere: Werbung oder Inhalt?",
-          "id": "me_k3_s03_t03"
+          "answer": "stimmt:Netiquette sind freundliche Regeln im Netz.,Beleidigungen sind unhöflich.,Bei Cybermobbing holt man Hilfe.|stimmt_nicht:Beleidigungen sind Netiquette.,Cybermobbing ist harmlos."
         },
         {
           "id": "me_k3_s03_t04",
-          "type": "learn_quiz",
-          "prompt": "Was stimmt über Netiquette & Cybermobbing?",
-          "spoken": "Was stimmt über Netiquette & Cybermobbing?",
-          "info_title": "Medienwissen",
-          "info": "Netiquette sind freundliche Regeln im Netz. Beleidigungen sind unhöflich. Bei Cybermobbing holt man Hilfe.",
+          "type": "scenario",
+          "prompt": "Im Klassenchat wird ein Foto von Lea geteilt. Alle lachen.",
+          "spoken": "Im Klassenchat wird ein Foto von Lea geteilt. Alle lachen. Was machst du?",
           "language": "de",
-          "choice_language": "de",
-          "choices": [
-            "Netiquette sind freundliche Regeln im Netz.",
-            "Beleidigungen sind Netiquette.",
-            "Cybermobbing ist harmlos."
+          "steps": [
+            {
+              "prompt": "Du siehst das Foto und die Sprüche. Was machst du zuerst?",
+              "choices": [
+                "Ich lache mit und schreibe einen Spruch.",
+                "Ich schreibe Lea privat und frage, wie es ihr geht.",
+                "Ich schicke das Foto an andere weiter."
+              ],
+              "answer": "Ich schreibe Lea privat und frage, wie es ihr geht."
+            },
+            {
+              "prompt": "Lea antwortet: „Bitte sag es der Lehrerin.“ Was machst du?",
+              "choices": [
+                "Ich sage es der Lehrerin und bleibe bei Lea.",
+                "Ich verspreche Lea, nichts zu sagen.",
+                "Ich schreibe in den Chat: „Hört auf!“"
+              ],
+              "answer": "Ich sage es der Lehrerin und bleibe bei Lea."
+            },
+            {
+              "prompt": "Am nächsten Tag geht es weiter. Was ist jetzt richtig?",
+              "choices": [
+                "Ich sammle Beweise und hole Hilfe.",
+                "Ich lösche den Chat und schweige.",
+                "Ich beschimpfe die anderen im Chat."
+              ],
+              "answer": "Ich sammle Beweise und hole Hilfe."
+            }
           ],
-          "answer": "Netiquette sind freundliche Regeln im Netz.",
-          "info_items": [
-            "Netiquette sind freundliche Regeln im Netz.",
-            "Beleidigungen sind unhöflich.",
-            "Bei Cybermobbing holt man Hilfe."
-          ]
+          "answer": "Ich schreibe Lea privat und frage, wie es ihr geht.|Ich sage es der Lehrerin und bleibe bei Lea.|Ich sammle Beweise und hole Hilfe."
         },
         {
           "id": "me_k3_s03_t05",
-          "type": "learn_quiz",
-          "prompt": "Was hast du gelernt?",
-          "spoken": "Was hast du gelernt?",
-          "info_title": "Medienwissen",
-          "info": "Netiquette sind freundliche Regeln im Netz. Beleidigungen sind unhöflich. Bei Cybermobbing holt man Hilfe.",
+          "type": "scenario",
+          "prompt": "Ein Kind wird im Chat beleidigt.",
+          "spoken": "Ein Kind wird im Chat beleidigt. Was machst du?",
           "language": "de",
-          "choice_language": "de",
-          "choices": [
-            "Beleidigungen sind unhöflich.",
-            "Cybermobbing ist harmlos.",
-            "Beleidigungen sind Netiquette."
+          "steps": [
+            {
+              "prompt": "Was machst du?",
+              "choices": [
+                "Ich schreibe mit und lache.",
+                "Ich hole Hilfe und sage es einem Erwachsenen.",
+                "Ich lösche den Chat."
+              ],
+              "answer": "Ich hole Hilfe und sage es einem Erwachsenen."
+            },
+            {
+              "prompt": "Was ist Netiquette?",
+              "choices": [
+                "Freundliche Regeln im Netz.",
+                "Eine App.",
+                "Ein Spiel."
+              ],
+              "answer": "Freundliche Regeln im Netz."
+            },
+            {
+              "prompt": "Was hilft dem Kind?",
+              "choices": [
+                "Zuhören und helfen.",
+                "Auslachen.",
+                "Weiterleiten."
+              ],
+              "answer": "Zuhören und helfen."
+            }
           ],
-          "answer": "Beleidigungen sind unhöflich.",
-          "info_items": [
-            "Netiquette sind freundliche Regeln im Netz.",
-            "Beleidigungen sind unhöflich.",
-            "Bei Cybermobbing holt man Hilfe."
-          ]
+          "answer": "Ich hole Hilfe und sage es einem Erwachsenen.|Freundliche Regeln im Netz.|Zuhören und helfen."
         },
         {
           "id": "me_k3_s03_t06",
-          "type": "learn_quiz",
-          "prompt": "Welche Aussage passt zu Netiquette & Cybermobbing?",
-          "spoken": "Welche Aussage passt zu Netiquette & Cybermobbing?",
-          "info_title": "Medienwissen",
-          "info": "Netiquette sind freundliche Regeln im Netz. Beleidigungen sind unhöflich. Bei Cybermobbing holt man Hilfe.",
+          "type": "source_check",
+          "prompt": "Prüfe die Quelle.",
+          "spoken": "Prüfe die Quelle. Was muss man prüfen?",
           "language": "de",
-          "choice_language": "de",
-          "choices": [
-            "Bei Cybermobbing holt man Hilfe.",
-            "Beleidigungen sind Netiquette.",
-            "Cybermobbing ist harmlos."
+          "claim": "Ein Post behauptet: „Alle in der Klasse finden Lea doof.“",
+          "source": "Ein anonymer Post ohne Datum.",
+          "criteria": [
+            {
+              "id": "autor",
+              "label": "Ist ein Autor oder Absender genannt?",
+              "correct": true
+            },
+            {
+              "id": "datum",
+              "label": "Ist ein Datum angegeben?",
+              "correct": true
+            },
+            {
+              "id": "beweis",
+              "label": "Gibt es Beweise oder Tests?",
+              "correct": true
+            },
+            {
+              "id": "quelle",
+              "label": "Ist eine Quelle genannt?",
+              "correct": true
+            },
+            {
+              "id": "ausrufe",
+              "label": "Stehen viele Ausrufezeichen im Text?",
+              "correct": false
+            },
+            {
+              "id": "farbe",
+              "label": "Ist die Seite bunt?",
+              "correct": false
+            }
           ],
-          "answer": "Bei Cybermobbing holt man Hilfe.",
-          "info_items": [
-            "Netiquette sind freundliche Regeln im Netz.",
-            "Beleidigungen sind unhöflich.",
-            "Bei Cybermobbing holt man Hilfe."
-          ]
+          "answer": "autor|datum|quelle"
         },
         {
           "id": "me_k3_s03_t07",
-          "type": "learn_quiz",
-          "prompt": "Was hast du dir gemerkt?",
-          "spoken": "Was hast du dir gemerkt?",
-          "info_title": "Medienwissen",
-          "info": "Netiquette sind freundliche Regeln im Netz. Beleidigungen sind unhöflich. Bei Cybermobbing holt man Hilfe.",
+          "type": "source_check",
+          "prompt": "Prüfe die Quelle.",
+          "spoken": "Prüfe die Quelle. Was muss man prüfen?",
           "language": "de",
-          "choice_language": "de",
-          "choices": [
-            "Netiquette sind freundliche Regeln im Netz.",
-            "Beleidigungen sind Netiquette.",
-            "Cybermobbing ist harmlos."
+          "claim": "Eine Nachricht sagt: „Schick das Foto weiter, dann bist du cool.“",
+          "source": "Eine Kettennachricht ohne Absender.",
+          "criteria": [
+            {
+              "id": "autor",
+              "label": "Ist ein Autor oder Absender genannt?",
+              "correct": true
+            },
+            {
+              "id": "datum",
+              "label": "Ist ein Datum angegeben?",
+              "correct": true
+            },
+            {
+              "id": "beweis",
+              "label": "Gibt es Beweise oder Tests?",
+              "correct": true
+            },
+            {
+              "id": "quelle",
+              "label": "Ist eine Quelle genannt?",
+              "correct": true
+            },
+            {
+              "id": "ausrufe",
+              "label": "Stehen viele Ausrufezeichen im Text?",
+              "correct": false
+            },
+            {
+              "id": "farbe",
+              "label": "Ist die Seite bunt?",
+              "correct": false
+            }
           ],
-          "answer": "Netiquette sind freundliche Regeln im Netz.",
-          "info_items": [
-            "Netiquette sind freundliche Regeln im Netz.",
-            "Beleidigungen sind unhöflich.",
-            "Bei Cybermobbing holt man Hilfe."
-          ]
+          "answer": "autor|quelle"
         },
         {
           "id": "me_k3_s03_t08",
-          "type": "learn_quiz",
-          "prompt": "Was gehört zu Netiquette & Cybermobbing?",
-          "spoken": "Was gehört zu Netiquette & Cybermobbing?",
-          "info_title": "Medienwissen",
-          "info": "Netiquette sind freundliche Regeln im Netz. Beleidigungen sind unhöflich. Bei Cybermobbing holt man Hilfe.",
+          "type": "story",
+          "prompt": "Bringe die Hilfe bei Cybermobbing in die richtige Reihenfolge.",
+          "spoken": "Bringe die Hilfe bei Cybermobbing in die richtige Reihenfolge.",
           "language": "de",
           "choice_language": "de",
-          "choices": [
-            "Beleidigungen sind unhöflich.",
-            "Cybermobbing ist harmlos.",
-            "Beleidigungen sind Netiquette."
+          "cards": [
+            {
+              "value": "Nachricht lesen",
+              "label": "Nachricht lesen"
+            },
+            {
+              "value": "Ruhig bleiben",
+              "label": "Ruhig bleiben"
+            },
+            {
+              "value": "Freundlich antworten",
+              "label": "Freundlich antworten"
+            },
+            {
+              "value": "Bei Mobbing Hilfe holen",
+              "label": "Bei Mobbing Hilfe holen"
+            }
           ],
-          "answer": "Beleidigungen sind unhöflich.",
-          "info_items": [
-            "Netiquette sind freundliche Regeln im Netz.",
-            "Beleidigungen sind unhöflich.",
-            "Bei Cybermobbing holt man Hilfe."
-          ]
+          "questions": [
+            {
+              "prompt": "Was ist bei Mobbing am wichtigsten?",
+              "choices": [
+                "Hilfe holen.",
+                "Mitlachen."
+              ],
+              "answer": "Hilfe holen."
+            }
+          ],
+          "answer": "Nachricht lesen>Ruhig bleiben>Freundlich antworten>Bei Mobbing Hilfe holen|Hilfe holen."
         },
         {
           "id": "me_k3_s03_t09",
@@ -930,241 +950,237 @@
       "type": "mixed",
       "tasks": [
         {
-          "type": "sort_bins",
-          "prompt": "Sortiere: glaubwürdig oder unklar?",
-          "language": "de",
-          "choice_language": "de",
-          "bins": [
-            {
-              "id": "glaub",
-              "label": "glaubwürdig"
-            },
-            {
-              "id": "unklar",
-              "label": "unklar"
-            }
-          ],
-          "tiles": [
-            {
-              "value": "Bekannte Zeitung",
-              "label": "Bekannte Zeitung",
-              "bin": "glaub"
-            },
-            {
-              "value": "Unbekannter Post",
-              "label": "Unbekannter Post",
-              "bin": "unklar"
-            },
-            {
-              "value": "Autor genannt",
-              "label": "Autor genannt",
-              "bin": "glaub"
-            },
-            {
-              "value": "Keine Quelle",
-              "label": "Keine Quelle",
-              "bin": "unklar"
-            },
-            {
-              "value": "Beweise vorhanden",
-              "label": "Beweise vorhanden",
-              "bin": "glaub"
-            },
-            {
-              "value": "Nur Gerüchte",
-              "label": "Nur Gerüchte",
-              "bin": "unklar"
-            }
-          ],
-          "answer": "glaub:Bekannte Zeitung,Autor genannt,Beweise vorhanden|unklar:Unbekannter Post,Keine Quelle,Nur Gerüchte",
-          "spoken": "Sortiere: glaubwürdig oder unklar?",
-          "id": "me_k3_s04_t01"
-        },
-        {
-          "type": "sort_bins",
-          "prompt": "Sortiere: höflich oder unhöflich?",
-          "language": "de",
-          "choice_language": "de",
-          "bins": [
-            {
-              "id": "hoeflich",
-              "label": "höflich"
-            },
-            {
-              "id": "unhoeflich",
-              "label": "unhöflich"
-            }
-          ],
-          "tiles": [
-            {
-              "value": "Danke sagen",
-              "label": "Danke sagen",
-              "bin": "hoeflich"
-            },
-            {
-              "value": "Beleidigen",
-              "label": "Beleidigen",
-              "bin": "unhoeflich"
-            },
-            {
-              "value": "Nachfragen",
-              "label": "Nachfragen",
-              "bin": "hoeflich"
-            },
-            {
-              "value": "Auslachen",
-              "label": "Auslachen",
-              "bin": "unhoeflich"
-            },
-            {
-              "value": "Helfen",
-              "label": "Helfen",
-              "bin": "hoeflich"
-            },
-            {
-              "value": "Drohen",
-              "label": "Drohen",
-              "bin": "unhoeflich"
-            }
-          ],
-          "answer": "hoeflich:Danke sagen,Nachfragen,Helfen|unhoeflich:Beleidigen,Auslachen,Drohen",
-          "spoken": "Sortiere: höflich oder unhöflich?",
-          "id": "me_k3_s04_t02"
-        },
-        {
-          "type": "sort_bins",
-          "prompt": "Sortiere: Werbung oder Inhalt?",
-          "language": "de",
-          "choice_language": "de",
-          "bins": [
-            {
-              "id": "werbung",
-              "label": "Werbung"
-            },
-            {
-              "id": "inhalt",
-              "label": "Inhalt"
-            }
-          ],
-          "tiles": [
-            {
-              "value": "Kaufe jetzt!",
-              "label": "Kaufe jetzt!",
-              "bin": "werbung"
-            },
-            {
-              "value": "Sponsor",
-              "label": "Sponsor",
-              "bin": "werbung"
-            },
-            {
-              "value": "Nachricht",
-              "label": "Nachricht",
-              "bin": "inhalt"
-            },
-            {
-              "value": "Bericht",
-              "label": "Bericht",
-              "bin": "inhalt"
-            },
-            {
-              "value": "Nur heute!",
-              "label": "Nur heute!",
-              "bin": "werbung"
-            },
-            {
-              "value": "Geschichte",
-              "label": "Geschichte",
-              "bin": "inhalt"
-            }
-          ],
-          "answer": "werbung:Kaufe jetzt!,Sponsor,Nur heute!|inhalt:Nachricht,Bericht,Geschichte",
-          "spoken": "Sortiere: Werbung oder Inhalt?",
-          "id": "me_k3_s04_t03"
-        },
-        {
-          "id": "me_k3_s04_t04",
-          "type": "learn_quiz",
+          "id": "me_k3_s04_t01",
+          "type": "teach_fill",
           "prompt": "Was stimmt über Urheberrecht & Bilder?",
           "spoken": "Was stimmt über Urheberrecht & Bilder?",
-          "info_title": "Medienwissen",
-          "info": "Bilder gehören meist einer Person. Man fragt vor der Nutzung fremder Bilder. Man nennt die Quelle eines Bildes.",
           "language": "de",
           "choice_language": "de",
           "choices": [
             "Bilder gehören meist einer Person.",
-            "Alle Bilder sind kostenlos.",
-            "Man darf jedes Bild ohne Fragen nutzen."
-          ],
-          "answer": "Bilder gehören meist einer Person.",
-          "info_items": [
-            "Bilder gehören meist einer Person.",
-            "Man fragt vor der Nutzung fremder Bilder.",
-            "Man nennt die Quelle eines Bildes."
-          ]
-        },
-        {
-          "id": "me_k3_s04_t05",
-          "type": "learn_quiz",
-          "prompt": "Was hast du gelernt?",
-          "spoken": "Was hast du gelernt?",
-          "info_title": "Medienwissen",
-          "info": "Bilder gehören meist einer Person. Man fragt vor der Nutzung fremder Bilder. Man nennt die Quelle eines Bildes.",
-          "language": "de",
-          "choice_language": "de",
-          "choices": [
-            "Man fragt vor der Nutzung fremder Bilder.",
             "Man darf jedes Bild ohne Fragen nutzen.",
             "Alle Bilder sind kostenlos."
           ],
-          "answer": "Man fragt vor der Nutzung fremder Bilder.",
-          "info_items": [
+          "answer": "Bilder gehören meist einer Person."
+        },
+        {
+          "id": "me_k3_s04_t02",
+          "type": "choice",
+          "prompt": "Was stimmt über Urheberrecht & Bilder? (2)",
+          "spoken": "Was gehört zu Urheberrecht & Bilder?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Alle Bilder sind kostenlos.",
             "Bilder gehören meist einer Person.",
-            "Man fragt vor der Nutzung fremder Bilder.",
-            "Man nennt die Quelle eines Bildes."
-          ]
+            "Man darf jedes Bild ohne Fragen nutzen."
+          ],
+          "answer": "Bilder gehören meist einer Person."
+        },
+        {
+          "id": "me_k3_s04_t03",
+          "type": "sort_bins",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
+          "language": "de",
+          "choice_language": "de",
+          "passage": "Bilder gehören meist einer Person. Man fragt vor der Nutzung fremder Bilder.",
+          "bins": [
+            {
+              "id": "stimmt",
+              "label": "stimmt"
+            },
+            {
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Bilder gehören meist einer Person.",
+              "label": "Bilder gehören meist einer Person.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Man fragt vor der Nutzung fremder Bilder.",
+              "label": "Man fragt vor der Nutzung fremder Bilder.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Man nennt die Quelle eines Bildes.",
+              "label": "Man nennt die Quelle eines Bildes.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Man darf jedes Bild ohne Fragen nutzen.",
+              "label": "Man darf jedes Bild ohne Fragen nutzen.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Alle Bilder sind kostenlos.",
+              "label": "Alle Bilder sind kostenlos.",
+              "bin": "stimmt_nicht"
+            }
+          ],
+          "answer": "stimmt:Bilder gehören meist einer Person.,Man fragt vor der Nutzung fremder Bilder.,Man nennt die Quelle eines Bildes.|stimmt_nicht:Man darf jedes Bild ohne Fragen nutzen.,Alle Bilder sind kostenlos."
+        },
+        {
+          "id": "me_k3_s04_t04",
+          "type": "scenario",
+          "prompt": "Du willst ein Bild aus dem Internet in deine Präsentation einfügen.",
+          "spoken": "Du willst ein Bild aus dem Internet in deine Präsentation einfügen. Was machst du?",
+          "language": "de",
+          "steps": [
+            {
+              "prompt": "Was prüfst du?",
+              "choices": [
+                "Ob du das Bild verwenden darfst.",
+                "Ob es hübsch ist.",
+                "Ob es groß ist."
+              ],
+              "answer": "Ob du das Bild verwenden darfst."
+            },
+            {
+              "prompt": "Du findest keine Erlaubnis. Was machst du?",
+              "choices": [
+                "Ich nehme ein eigenes Bild.",
+                "Ich nehme es trotzdem.",
+                "Ich verändere es."
+              ],
+              "answer": "Ich nehme ein eigenes Bild."
+            },
+            {
+              "prompt": "Was schreibst du dazu?",
+              "choices": [
+                "Woher das Bild kommt.",
+                "Nichts.",
+                "Einen falschen Namen."
+              ],
+              "answer": "Woher das Bild kommt."
+            }
+          ],
+          "answer": "Ob du das Bild verwenden darfst.|Ich nehme ein eigenes Bild.|Woher das Bild kommt."
+        },
+        {
+          "id": "me_k3_s04_t05",
+          "type": "scenario",
+          "prompt": "Ein Freund schickt dir ein Lied.",
+          "spoken": "Ein Freund schickt dir ein Lied. Was machst du?",
+          "language": "de",
+          "steps": [
+            {
+              "prompt": "Darfst du es in dein Video legen?",
+              "choices": [
+                "Nur wenn es erlaubt ist.",
+                "Immer.",
+                "Wenn es kurz ist."
+              ],
+              "answer": "Nur wenn es erlaubt ist."
+            },
+            {
+              "prompt": "Was ist eine gute Alternative?",
+              "choices": [
+                "Freie Musik mit Lizenz.",
+                "Ein lautes Lied.",
+                "Kein Ton."
+              ],
+              "answer": "Freie Musik mit Lizenz."
+            },
+            {
+              "prompt": "Was sagst du deinem Freund?",
+              "choices": [
+                "Danke, ich prüfe die Lizenz.",
+                "Ich nehme es einfach.",
+                "Ich lösche es sofort."
+              ],
+              "answer": "Danke, ich prüfe die Lizenz."
+            }
+          ],
+          "answer": "Nur wenn es erlaubt ist.|Freie Musik mit Lizenz.|Danke, ich prüfe die Lizenz."
         },
         {
           "id": "me_k3_s04_t06",
-          "type": "learn_quiz",
-          "prompt": "Welche Aussage passt zu Urheberrecht & Bilder?",
-          "spoken": "Welche Aussage passt zu Urheberrecht & Bilder?",
-          "info_title": "Medienwissen",
-          "info": "Bilder gehören meist einer Person. Man fragt vor der Nutzung fremder Bilder. Man nennt die Quelle eines Bildes.",
+          "type": "source_check",
+          "prompt": "Prüfe die Quelle.",
+          "spoken": "Prüfe die Quelle. Was muss man prüfen?",
           "language": "de",
-          "choice_language": "de",
-          "choices": [
-            "Man nennt die Quelle eines Bildes.",
-            "Alle Bilder sind kostenlos.",
-            "Man darf jedes Bild ohne Fragen nutzen."
+          "claim": "Eine Seite sagt: „Du darfst dieses Bild überall verwenden.“",
+          "source": "Eine Bilderseite ohne Lizenzangabe.",
+          "criteria": [
+            {
+              "id": "autor",
+              "label": "Ist ein Autor oder Absender genannt?",
+              "correct": true
+            },
+            {
+              "id": "datum",
+              "label": "Ist ein Datum angegeben?",
+              "correct": true
+            },
+            {
+              "id": "beweis",
+              "label": "Gibt es Beweise oder Tests?",
+              "correct": true
+            },
+            {
+              "id": "quelle",
+              "label": "Ist eine Quelle genannt?",
+              "correct": true
+            },
+            {
+              "id": "ausrufe",
+              "label": "Stehen viele Ausrufezeichen im Text?",
+              "correct": false
+            },
+            {
+              "id": "farbe",
+              "label": "Ist die Seite bunt?",
+              "correct": false
+            }
           ],
-          "answer": "Man nennt die Quelle eines Bildes.",
-          "info_items": [
-            "Bilder gehören meist einer Person.",
-            "Man fragt vor der Nutzung fremder Bilder.",
-            "Man nennt die Quelle eines Bildes."
-          ]
+          "answer": "autor|quelle"
         },
         {
           "id": "me_k3_s04_t07",
-          "type": "learn_quiz",
-          "prompt": "Was hast du dir gemerkt?",
-          "spoken": "Was hast du dir gemerkt?",
-          "info_title": "Medienwissen",
-          "info": "Bilder gehören meist einer Person. Man fragt vor der Nutzung fremder Bilder. Man nennt die Quelle eines Bildes.",
+          "type": "source_check",
+          "prompt": "Prüfe die Quelle.",
+          "spoken": "Prüfe die Quelle. Was muss man prüfen?",
           "language": "de",
-          "choice_language": "de",
-          "choices": [
-            "Bilder gehören meist einer Person.",
-            "Alle Bilder sind kostenlos.",
-            "Man darf jedes Bild ohne Fragen nutzen."
+          "claim": "Ein Video behauptet: „Dieses Lied ist kostenlos.“",
+          "source": "Ein Video ohne Beschreibung und ohne Quelle.",
+          "criteria": [
+            {
+              "id": "autor",
+              "label": "Ist ein Autor oder Absender genannt?",
+              "correct": true
+            },
+            {
+              "id": "datum",
+              "label": "Ist ein Datum angegeben?",
+              "correct": true
+            },
+            {
+              "id": "beweis",
+              "label": "Gibt es Beweise oder Tests?",
+              "correct": true
+            },
+            {
+              "id": "quelle",
+              "label": "Ist eine Quelle genannt?",
+              "correct": true
+            },
+            {
+              "id": "ausrufe",
+              "label": "Stehen viele Ausrufezeichen im Text?",
+              "correct": false
+            },
+            {
+              "id": "farbe",
+              "label": "Ist die Seite bunt?",
+              "correct": false
+            }
           ],
-          "answer": "Bilder gehören meist einer Person.",
-          "info_items": [
-            "Bilder gehören meist einer Person.",
-            "Man fragt vor der Nutzung fremder Bilder.",
-            "Man nennt die Quelle eines Bildes."
-          ]
+          "answer": "autor|beweis|quelle"
         },
         {
           "id": "me_k3_s04_t08",
@@ -1237,241 +1253,237 @@
       "type": "mixed",
       "tasks": [
         {
-          "type": "sort_bins",
-          "prompt": "Sortiere: glaubwürdig oder unklar?",
-          "language": "de",
-          "choice_language": "de",
-          "bins": [
-            {
-              "id": "glaub",
-              "label": "glaubwürdig"
-            },
-            {
-              "id": "unklar",
-              "label": "unklar"
-            }
-          ],
-          "tiles": [
-            {
-              "value": "Bekannte Zeitung",
-              "label": "Bekannte Zeitung",
-              "bin": "glaub"
-            },
-            {
-              "value": "Unbekannter Post",
-              "label": "Unbekannter Post",
-              "bin": "unklar"
-            },
-            {
-              "value": "Autor genannt",
-              "label": "Autor genannt",
-              "bin": "glaub"
-            },
-            {
-              "value": "Keine Quelle",
-              "label": "Keine Quelle",
-              "bin": "unklar"
-            },
-            {
-              "value": "Beweise vorhanden",
-              "label": "Beweise vorhanden",
-              "bin": "glaub"
-            },
-            {
-              "value": "Nur Gerüchte",
-              "label": "Nur Gerüchte",
-              "bin": "unklar"
-            }
-          ],
-          "answer": "glaub:Bekannte Zeitung,Autor genannt,Beweise vorhanden|unklar:Unbekannter Post,Keine Quelle,Nur Gerüchte",
-          "spoken": "Sortiere: glaubwürdig oder unklar?",
-          "id": "me_k3_s05_t01"
-        },
-        {
-          "type": "sort_bins",
-          "prompt": "Sortiere: höflich oder unhöflich?",
-          "language": "de",
-          "choice_language": "de",
-          "bins": [
-            {
-              "id": "hoeflich",
-              "label": "höflich"
-            },
-            {
-              "id": "unhoeflich",
-              "label": "unhöflich"
-            }
-          ],
-          "tiles": [
-            {
-              "value": "Danke sagen",
-              "label": "Danke sagen",
-              "bin": "hoeflich"
-            },
-            {
-              "value": "Beleidigen",
-              "label": "Beleidigen",
-              "bin": "unhoeflich"
-            },
-            {
-              "value": "Nachfragen",
-              "label": "Nachfragen",
-              "bin": "hoeflich"
-            },
-            {
-              "value": "Auslachen",
-              "label": "Auslachen",
-              "bin": "unhoeflich"
-            },
-            {
-              "value": "Helfen",
-              "label": "Helfen",
-              "bin": "hoeflich"
-            },
-            {
-              "value": "Drohen",
-              "label": "Drohen",
-              "bin": "unhoeflich"
-            }
-          ],
-          "answer": "hoeflich:Danke sagen,Nachfragen,Helfen|unhoeflich:Beleidigen,Auslachen,Drohen",
-          "spoken": "Sortiere: höflich oder unhöflich?",
-          "id": "me_k3_s05_t02"
-        },
-        {
-          "type": "sort_bins",
-          "prompt": "Sortiere: Werbung oder Inhalt?",
-          "language": "de",
-          "choice_language": "de",
-          "bins": [
-            {
-              "id": "werbung",
-              "label": "Werbung"
-            },
-            {
-              "id": "inhalt",
-              "label": "Inhalt"
-            }
-          ],
-          "tiles": [
-            {
-              "value": "Kaufe jetzt!",
-              "label": "Kaufe jetzt!",
-              "bin": "werbung"
-            },
-            {
-              "value": "Sponsor",
-              "label": "Sponsor",
-              "bin": "werbung"
-            },
-            {
-              "value": "Nachricht",
-              "label": "Nachricht",
-              "bin": "inhalt"
-            },
-            {
-              "value": "Bericht",
-              "label": "Bericht",
-              "bin": "inhalt"
-            },
-            {
-              "value": "Nur heute!",
-              "label": "Nur heute!",
-              "bin": "werbung"
-            },
-            {
-              "value": "Geschichte",
-              "label": "Geschichte",
-              "bin": "inhalt"
-            }
-          ],
-          "answer": "werbung:Kaufe jetzt!,Sponsor,Nur heute!|inhalt:Nachricht,Bericht,Geschichte",
-          "spoken": "Sortiere: Werbung oder Inhalt?",
-          "id": "me_k3_s05_t03"
-        },
-        {
-          "id": "me_k3_s05_t04",
-          "type": "learn_quiz",
+          "id": "me_k3_s05_t01",
+          "type": "teach_fill",
           "prompt": "Was stimmt über Algorithmen & Empfehlungen?",
           "spoken": "Was stimmt über Algorithmen & Empfehlungen?",
-          "info_title": "Medienwissen",
-          "info": "Algorithmen wählen Inhalte aus. Empfehlungen nutzen oft persönliche Daten. Man kann Empfehlungen hinterfragen.",
           "language": "de",
           "choice_language": "de",
           "choices": [
             "Algorithmen wählen Inhalte aus.",
-            "Algorithmen sind immer gerecht.",
-            "Empfehlungen sind immer wahr."
-          ],
-          "answer": "Algorithmen wählen Inhalte aus.",
-          "info_items": [
-            "Algorithmen wählen Inhalte aus.",
-            "Empfehlungen nutzen oft persönliche Daten.",
-            "Man kann Empfehlungen hinterfragen."
-          ]
-        },
-        {
-          "id": "me_k3_s05_t05",
-          "type": "learn_quiz",
-          "prompt": "Was hast du gelernt?",
-          "spoken": "Was hast du gelernt?",
-          "info_title": "Medienwissen",
-          "info": "Algorithmen wählen Inhalte aus. Empfehlungen nutzen oft persönliche Daten. Man kann Empfehlungen hinterfragen.",
-          "language": "de",
-          "choice_language": "de",
-          "choices": [
-            "Empfehlungen nutzen oft persönliche Daten.",
             "Empfehlungen sind immer wahr.",
             "Algorithmen sind immer gerecht."
           ],
-          "answer": "Empfehlungen nutzen oft persönliche Daten.",
-          "info_items": [
-            "Algorithmen wählen Inhalte aus.",
-            "Empfehlungen nutzen oft persönliche Daten.",
-            "Man kann Empfehlungen hinterfragen."
-          ]
+          "answer": "Algorithmen wählen Inhalte aus."
+        },
+        {
+          "id": "me_k3_s05_t02",
+          "type": "choice",
+          "prompt": "Was stimmt über Algorithmen & Empfehlungen? (2)",
+          "spoken": "Was gehört zu Algorithmen & Empfehlungen?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Empfehlungen sind immer wahr.",
+            "Algorithmen sind immer gerecht.",
+            "Algorithmen wählen Inhalte aus."
+          ],
+          "answer": "Algorithmen wählen Inhalte aus."
+        },
+        {
+          "id": "me_k3_s05_t03",
+          "type": "sort_bins",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
+          "language": "de",
+          "choice_language": "de",
+          "passage": "Algorithmen wählen Inhalte aus. Empfehlungen nutzen oft persönliche Daten. Man kann Empfehlungen hinterfragen.",
+          "bins": [
+            {
+              "id": "stimmt",
+              "label": "stimmt"
+            },
+            {
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Algorithmen wählen Inhalte aus.",
+              "label": "Algorithmen wählen Inhalte aus.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Empfehlungen nutzen oft persönliche Daten.",
+              "label": "Empfehlungen nutzen oft persönliche Daten.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Man kann Empfehlungen hinterfragen.",
+              "label": "Man kann Empfehlungen hinterfragen.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Empfehlungen sind immer wahr.",
+              "label": "Empfehlungen sind immer wahr.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Algorithmen sind immer gerecht.",
+              "label": "Algorithmen sind immer gerecht.",
+              "bin": "stimmt_nicht"
+            }
+          ],
+          "answer": "stimmt:Algorithmen wählen Inhalte aus.,Empfehlungen nutzen oft persönliche Daten.,Man kann Empfehlungen hinterfragen.|stimmt_nicht:Empfehlungen sind immer wahr.,Algorithmen sind immer gerecht."
+        },
+        {
+          "id": "me_k3_s05_t04",
+          "type": "scenario",
+          "prompt": "Du siehst immer mehr Videos über ein Thema.",
+          "spoken": "Du siehst immer mehr Videos über ein Thema. Was machst du?",
+          "language": "de",
+          "steps": [
+            {
+              "prompt": "Warum ist das so?",
+              "choices": [
+                "Die App empfiehlt Ähnliches.",
+                "Das ist Zufall.",
+                "Die Videos sind alle gleich."
+              ],
+              "answer": "Die App empfiehlt Ähnliches."
+            },
+            {
+              "prompt": "Was machst du?",
+              "choices": [
+                "Ich schaue weiter und weiter.",
+                "Ich mache eine Pause und suche etwas anderes.",
+                "Ich schaue heimlich."
+              ],
+              "answer": "Ich mache eine Pause und suche etwas anderes."
+            },
+            {
+              "prompt": "Was ist gut?",
+              "choices": [
+                "Vielfalt statt nur ein Thema.",
+                "Nur ein Thema.",
+                "Keine Pause."
+              ],
+              "answer": "Vielfalt statt nur ein Thema."
+            }
+          ],
+          "answer": "Die App empfiehlt Ähnliches.|Ich mache eine Pause und suche etwas anderes.|Vielfalt statt nur ein Thema."
+        },
+        {
+          "id": "me_k3_s05_t05",
+          "type": "scenario",
+          "prompt": "Eine App schlägt dir ein neues Video vor.",
+          "spoken": "Eine App schlägt dir ein neues Video vor. Was machst du?",
+          "language": "de",
+          "steps": [
+            {
+              "prompt": "Warum schlägt sie es vor?",
+              "choices": [
+                "Weil ich Ähnliches geschaut habe.",
+                "Weil es lustig ist.",
+                "Weil ich es gekauft habe."
+              ],
+              "answer": "Weil ich Ähnliches geschaut habe."
+            },
+            {
+              "prompt": "Was machst du?",
+              "choices": [
+                "Ich entscheide selbst, was ich schaue.",
+                "Ich schaue alles.",
+                "Ich klicke immer weiter."
+              ],
+              "answer": "Ich entscheide selbst, was ich schaue."
+            },
+            {
+              "prompt": "Was hilft dir?",
+              "choices": [
+                "Eine Zeitgrenze.",
+                "Mehr Bildschirmzeit.",
+                "Kein Licht."
+              ],
+              "answer": "Eine Zeitgrenze."
+            }
+          ],
+          "answer": "Weil ich Ähnliches geschaut habe.|Ich entscheide selbst, was ich schaue.|Eine Zeitgrenze."
         },
         {
           "id": "me_k3_s05_t06",
-          "type": "learn_quiz",
-          "prompt": "Welche Aussage passt zu Algorithmen & Empfehlungen?",
-          "spoken": "Welche Aussage passt zu Algorithmen & Empfehlungen?",
-          "info_title": "Medienwissen",
-          "info": "Algorithmen wählen Inhalte aus. Empfehlungen nutzen oft persönliche Daten. Man kann Empfehlungen hinterfragen.",
+          "type": "source_check",
+          "prompt": "Prüfe die Quelle.",
+          "spoken": "Prüfe die Quelle. Was muss man prüfen?",
           "language": "de",
-          "choice_language": "de",
-          "choices": [
-            "Man kann Empfehlungen hinterfragen.",
-            "Algorithmen sind immer gerecht.",
-            "Empfehlungen sind immer wahr."
+          "claim": "Eine App behauptet: „Alle Kinder schauen dieses Video.“",
+          "source": "Eine Empfehlung ohne Absender.",
+          "criteria": [
+            {
+              "id": "autor",
+              "label": "Ist ein Autor oder Absender genannt?",
+              "correct": true
+            },
+            {
+              "id": "datum",
+              "label": "Ist ein Datum angegeben?",
+              "correct": true
+            },
+            {
+              "id": "beweis",
+              "label": "Gibt es Beweise oder Tests?",
+              "correct": true
+            },
+            {
+              "id": "quelle",
+              "label": "Ist eine Quelle genannt?",
+              "correct": true
+            },
+            {
+              "id": "ausrufe",
+              "label": "Stehen viele Ausrufezeichen im Text?",
+              "correct": false
+            },
+            {
+              "id": "farbe",
+              "label": "Ist die Seite bunt?",
+              "correct": false
+            }
           ],
-          "answer": "Man kann Empfehlungen hinterfragen.",
-          "info_items": [
-            "Algorithmen wählen Inhalte aus.",
-            "Empfehlungen nutzen oft persönliche Daten.",
-            "Man kann Empfehlungen hinterfragen."
-          ]
+          "answer": "autor|beweis|quelle"
         },
         {
           "id": "me_k3_s05_t07",
-          "type": "learn_quiz",
-          "prompt": "Was hast du dir gemerkt?",
-          "spoken": "Was hast du dir gemerkt?",
-          "info_title": "Medienwissen",
-          "info": "Algorithmen wählen Inhalte aus. Empfehlungen nutzen oft persönliche Daten. Man kann Empfehlungen hinterfragen.",
+          "type": "source_check",
+          "prompt": "Prüfe die Quelle.",
+          "spoken": "Prüfe die Quelle. Was muss man prüfen?",
           "language": "de",
-          "choice_language": "de",
-          "choices": [
-            "Algorithmen wählen Inhalte aus.",
-            "Algorithmen sind immer gerecht.",
-            "Empfehlungen sind immer wahr."
+          "claim": "Ein Kanal sagt: „Diese Reihe ist die beste für alle.“",
+          "source": "Ein Kanal mit Werbung, aber ohne Datum.",
+          "criteria": [
+            {
+              "id": "autor",
+              "label": "Ist ein Autor oder Absender genannt?",
+              "correct": true
+            },
+            {
+              "id": "datum",
+              "label": "Ist ein Datum angegeben?",
+              "correct": true
+            },
+            {
+              "id": "beweis",
+              "label": "Gibt es Beweise oder Tests?",
+              "correct": true
+            },
+            {
+              "id": "quelle",
+              "label": "Ist eine Quelle genannt?",
+              "correct": true
+            },
+            {
+              "id": "ausrufe",
+              "label": "Stehen viele Ausrufezeichen im Text?",
+              "correct": false
+            },
+            {
+              "id": "farbe",
+              "label": "Ist die Seite bunt?",
+              "correct": false
+            }
           ],
-          "answer": "Algorithmen wählen Inhalte aus.",
-          "info_items": [
-            "Algorithmen wählen Inhalte aus.",
-            "Empfehlungen nutzen oft persönliche Daten.",
-            "Man kann Empfehlungen hinterfragen."
-          ]
+          "answer": "autor|datum|quelle"
         },
         {
           "id": "me_k3_s05_t08",
@@ -1544,241 +1556,237 @@
       "type": "mixed",
       "tasks": [
         {
-          "type": "sort_bins",
-          "prompt": "Sortiere: glaubwürdig oder unklar?",
-          "language": "de",
-          "choice_language": "de",
-          "bins": [
-            {
-              "id": "glaub",
-              "label": "glaubwürdig"
-            },
-            {
-              "id": "unklar",
-              "label": "unklar"
-            }
-          ],
-          "tiles": [
-            {
-              "value": "Bekannte Zeitung",
-              "label": "Bekannte Zeitung",
-              "bin": "glaub"
-            },
-            {
-              "value": "Unbekannter Post",
-              "label": "Unbekannter Post",
-              "bin": "unklar"
-            },
-            {
-              "value": "Autor genannt",
-              "label": "Autor genannt",
-              "bin": "glaub"
-            },
-            {
-              "value": "Keine Quelle",
-              "label": "Keine Quelle",
-              "bin": "unklar"
-            },
-            {
-              "value": "Beweise vorhanden",
-              "label": "Beweise vorhanden",
-              "bin": "glaub"
-            },
-            {
-              "value": "Nur Gerüchte",
-              "label": "Nur Gerüchte",
-              "bin": "unklar"
-            }
-          ],
-          "answer": "glaub:Bekannte Zeitung,Autor genannt,Beweise vorhanden|unklar:Unbekannter Post,Keine Quelle,Nur Gerüchte",
-          "spoken": "Sortiere: glaubwürdig oder unklar?",
-          "id": "me_k3_s06_t01"
-        },
-        {
-          "type": "sort_bins",
-          "prompt": "Sortiere: höflich oder unhöflich?",
-          "language": "de",
-          "choice_language": "de",
-          "bins": [
-            {
-              "id": "hoeflich",
-              "label": "höflich"
-            },
-            {
-              "id": "unhoeflich",
-              "label": "unhöflich"
-            }
-          ],
-          "tiles": [
-            {
-              "value": "Danke sagen",
-              "label": "Danke sagen",
-              "bin": "hoeflich"
-            },
-            {
-              "value": "Beleidigen",
-              "label": "Beleidigen",
-              "bin": "unhoeflich"
-            },
-            {
-              "value": "Nachfragen",
-              "label": "Nachfragen",
-              "bin": "hoeflich"
-            },
-            {
-              "value": "Auslachen",
-              "label": "Auslachen",
-              "bin": "unhoeflich"
-            },
-            {
-              "value": "Helfen",
-              "label": "Helfen",
-              "bin": "hoeflich"
-            },
-            {
-              "value": "Drohen",
-              "label": "Drohen",
-              "bin": "unhoeflich"
-            }
-          ],
-          "answer": "hoeflich:Danke sagen,Nachfragen,Helfen|unhoeflich:Beleidigen,Auslachen,Drohen",
-          "spoken": "Sortiere: höflich oder unhöflich?",
-          "id": "me_k3_s06_t02"
-        },
-        {
-          "type": "sort_bins",
-          "prompt": "Sortiere: Werbung oder Inhalt?",
-          "language": "de",
-          "choice_language": "de",
-          "bins": [
-            {
-              "id": "werbung",
-              "label": "Werbung"
-            },
-            {
-              "id": "inhalt",
-              "label": "Inhalt"
-            }
-          ],
-          "tiles": [
-            {
-              "value": "Kaufe jetzt!",
-              "label": "Kaufe jetzt!",
-              "bin": "werbung"
-            },
-            {
-              "value": "Sponsor",
-              "label": "Sponsor",
-              "bin": "werbung"
-            },
-            {
-              "value": "Nachricht",
-              "label": "Nachricht",
-              "bin": "inhalt"
-            },
-            {
-              "value": "Bericht",
-              "label": "Bericht",
-              "bin": "inhalt"
-            },
-            {
-              "value": "Nur heute!",
-              "label": "Nur heute!",
-              "bin": "werbung"
-            },
-            {
-              "value": "Geschichte",
-              "label": "Geschichte",
-              "bin": "inhalt"
-            }
-          ],
-          "answer": "werbung:Kaufe jetzt!,Sponsor,Nur heute!|inhalt:Nachricht,Bericht,Geschichte",
-          "spoken": "Sortiere: Werbung oder Inhalt?",
-          "id": "me_k3_s06_t03"
-        },
-        {
-          "id": "me_k3_s06_t04",
-          "type": "learn_quiz",
+          "id": "me_k3_s06_t01",
+          "type": "teach_fill",
           "prompt": "Was stimmt über Sicherheit & Hilfe?",
           "spoken": "Was stimmt über Sicherheit & Hilfe?",
-          "info_title": "Medienwissen",
-          "info": "Bei Problemen hilft ein Erwachsener. Man trifft sich nicht allein mit Unbekannten. Man meldet unangenehme Nachrichten.",
           "language": "de",
           "choice_language": "de",
           "choices": [
             "Bei Problemen hilft ein Erwachsener.",
-            "Man trifft sich immer allein mit Unbekannten.",
-            "Man schweigt bei Problemen."
-          ],
-          "answer": "Bei Problemen hilft ein Erwachsener.",
-          "info_items": [
-            "Bei Problemen hilft ein Erwachsener.",
-            "Man trifft sich nicht allein mit Unbekannten.",
-            "Man meldet unangenehme Nachrichten."
-          ]
-        },
-        {
-          "id": "me_k3_s06_t05",
-          "type": "learn_quiz",
-          "prompt": "Was hast du gelernt?",
-          "spoken": "Was hast du gelernt?",
-          "info_title": "Medienwissen",
-          "info": "Bei Problemen hilft ein Erwachsener. Man trifft sich nicht allein mit Unbekannten. Man meldet unangenehme Nachrichten.",
-          "language": "de",
-          "choice_language": "de",
-          "choices": [
-            "Man trifft sich nicht allein mit Unbekannten.",
             "Man schweigt bei Problemen.",
             "Man trifft sich immer allein mit Unbekannten."
           ],
-          "answer": "Man trifft sich nicht allein mit Unbekannten.",
-          "info_items": [
+          "answer": "Bei Problemen hilft ein Erwachsener."
+        },
+        {
+          "id": "me_k3_s06_t02",
+          "type": "choice",
+          "prompt": "Was stimmt über Sicherheit & Hilfe? (2)",
+          "spoken": "Was gehört zu Sicherheit & Hilfe?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Man trifft sich immer allein mit Unbekannten.",
             "Bei Problemen hilft ein Erwachsener.",
-            "Man trifft sich nicht allein mit Unbekannten.",
-            "Man meldet unangenehme Nachrichten."
-          ]
+            "Man schweigt bei Problemen."
+          ],
+          "answer": "Bei Problemen hilft ein Erwachsener."
+        },
+        {
+          "id": "me_k3_s06_t03",
+          "type": "sort_bins",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
+          "language": "de",
+          "choice_language": "de",
+          "passage": "Bei Problemen hilft ein Erwachsener. Man trifft sich nicht allein mit Unbekannten.",
+          "bins": [
+            {
+              "id": "stimmt",
+              "label": "stimmt"
+            },
+            {
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Bei Problemen hilft ein Erwachsener.",
+              "label": "Bei Problemen hilft ein Erwachsener.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Man trifft sich nicht allein mit Unbekannten.",
+              "label": "Man trifft sich nicht allein mit Unbekannten.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Man meldet unangenehme Nachrichten.",
+              "label": "Man meldet unangenehme Nachrichten.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Man schweigt bei Problemen.",
+              "label": "Man schweigt bei Problemen.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Man trifft sich immer allein mit Unbekannten.",
+              "label": "Man trifft sich immer allein mit Unbekannten.",
+              "bin": "stimmt_nicht"
+            }
+          ],
+          "answer": "stimmt:Bei Problemen hilft ein Erwachsener.,Man trifft sich nicht allein mit Unbekannten.,Man meldet unangenehme Nachrichten.|stimmt_nicht:Man schweigt bei Problemen.,Man trifft sich immer allein mit Unbekannten."
+        },
+        {
+          "id": "me_k3_s06_t04",
+          "type": "scenario",
+          "prompt": "Ein Unbekannter schreibt dir: „Schick mir ein Foto von dir.“",
+          "spoken": "Ein Unbekannter schreibt dir: Schick mir ein Foto von dir. Was machst du?",
+          "language": "de",
+          "steps": [
+            {
+              "prompt": "Was machst du?",
+              "choices": [
+                "Ich schicke ein Foto.",
+                "Ich schicke kein Foto und sage es einem Erwachsenen.",
+                "Ich schicke ein Bild von jemand anderem."
+              ],
+              "answer": "Ich schicke kein Foto und sage es einem Erwachsenen."
+            },
+            {
+              "prompt": "Was machst du danach?",
+              "choices": [
+                "Ich blockiere den Kontakt und melde ihn.",
+                "Ich antworte weiter.",
+                "Ich lösche alles."
+              ],
+              "answer": "Ich blockiere den Kontakt und melde ihn."
+            },
+            {
+              "prompt": "Wer kann helfen?",
+              "choices": [
+                "Eltern oder Lehrkräfte.",
+                "Ein fremdes Kind.",
+                "Niemand."
+              ],
+              "answer": "Eltern oder Lehrkräfte."
+            }
+          ],
+          "answer": "Ich schicke kein Foto und sage es einem Erwachsenen.|Ich blockiere den Kontakt und melde ihn.|Eltern oder Lehrkräfte."
+        },
+        {
+          "id": "me_k3_s06_t05",
+          "type": "scenario",
+          "prompt": "Du bekommst eine Drohnachricht.",
+          "spoken": "Du bekommst eine Drohnachricht. Was machst du?",
+          "language": "de",
+          "steps": [
+            {
+              "prompt": "Was machst du?",
+              "choices": [
+                "Ich antworte wütend.",
+                "Ich speichere die Nachricht und hole Hilfe.",
+                "Ich lösche sie und schweige."
+              ],
+              "answer": "Ich speichere die Nachricht und hole Hilfe."
+            },
+            {
+              "prompt": "Was ist wichtig?",
+              "choices": [
+                "Beweise sichern.",
+                "Alles löschen.",
+                "Zurückschreiben."
+              ],
+              "answer": "Beweise sichern."
+            },
+            {
+              "prompt": "Was machst du dann?",
+              "choices": [
+                "Ich sage es einem Erwachsenen.",
+                "Ich schicke sie weiter.",
+                "Ich ignoriere sie für immer."
+              ],
+              "answer": "Ich sage es einem Erwachsenen."
+            }
+          ],
+          "answer": "Ich speichere die Nachricht und hole Hilfe.|Beweise sichern.|Ich sage es einem Erwachsenen."
         },
         {
           "id": "me_k3_s06_t06",
-          "type": "learn_quiz",
-          "prompt": "Welche Aussage passt zu Sicherheit & Hilfe?",
-          "spoken": "Welche Aussage passt zu Sicherheit & Hilfe?",
-          "info_title": "Medienwissen",
-          "info": "Bei Problemen hilft ein Erwachsener. Man trifft sich nicht allein mit Unbekannten. Man meldet unangenehme Nachrichten.",
+          "type": "source_check",
+          "prompt": "Prüfe die Quelle.",
+          "spoken": "Prüfe die Quelle. Was muss man prüfen?",
           "language": "de",
-          "choice_language": "de",
-          "choices": [
-            "Man meldet unangenehme Nachrichten.",
-            "Man trifft sich immer allein mit Unbekannten.",
-            "Man schweigt bei Problemen."
+          "claim": "Eine Nachricht sagt: „Ich bin ein Freund und brauche dein Passwort.“",
+          "source": "Eine Nachricht von einem unbekannten Absender.",
+          "criteria": [
+            {
+              "id": "autor",
+              "label": "Ist ein Autor oder Absender genannt?",
+              "correct": true
+            },
+            {
+              "id": "datum",
+              "label": "Ist ein Datum angegeben?",
+              "correct": true
+            },
+            {
+              "id": "beweis",
+              "label": "Gibt es Beweise oder Tests?",
+              "correct": true
+            },
+            {
+              "id": "quelle",
+              "label": "Ist eine Quelle genannt?",
+              "correct": true
+            },
+            {
+              "id": "ausrufe",
+              "label": "Stehen viele Ausrufezeichen im Text?",
+              "correct": false
+            },
+            {
+              "id": "farbe",
+              "label": "Ist die Seite bunt?",
+              "correct": false
+            }
           ],
-          "answer": "Man meldet unangenehme Nachrichten.",
-          "info_items": [
-            "Bei Problemen hilft ein Erwachsener.",
-            "Man trifft sich nicht allein mit Unbekannten.",
-            "Man meldet unangenehme Nachrichten."
-          ]
+          "answer": "autor|quelle"
         },
         {
           "id": "me_k3_s06_t07",
-          "type": "learn_quiz",
-          "prompt": "Was hast du dir gemerkt?",
-          "spoken": "Was hast du dir gemerkt?",
-          "info_title": "Medienwissen",
-          "info": "Bei Problemen hilft ein Erwachsener. Man trifft sich nicht allein mit Unbekannten. Man meldet unangenehme Nachrichten.",
+          "type": "source_check",
+          "prompt": "Prüfe die Quelle.",
+          "spoken": "Prüfe die Quelle. Was muss man prüfen?",
           "language": "de",
-          "choice_language": "de",
-          "choices": [
-            "Bei Problemen hilft ein Erwachsener.",
-            "Man trifft sich immer allein mit Unbekannten.",
-            "Man schweigt bei Problemen."
+          "claim": "Ein Link behauptet: „Hier bekommst du ein Gratis-Spiel.“",
+          "source": "Ein Link ohne Absender und ohne Datum.",
+          "criteria": [
+            {
+              "id": "autor",
+              "label": "Ist ein Autor oder Absender genannt?",
+              "correct": true
+            },
+            {
+              "id": "datum",
+              "label": "Ist ein Datum angegeben?",
+              "correct": true
+            },
+            {
+              "id": "beweis",
+              "label": "Gibt es Beweise oder Tests?",
+              "correct": true
+            },
+            {
+              "id": "quelle",
+              "label": "Ist eine Quelle genannt?",
+              "correct": true
+            },
+            {
+              "id": "ausrufe",
+              "label": "Stehen viele Ausrufezeichen im Text?",
+              "correct": false
+            },
+            {
+              "id": "farbe",
+              "label": "Ist die Seite bunt?",
+              "correct": false
+            }
           ],
-          "answer": "Bei Problemen hilft ein Erwachsener.",
-          "info_items": [
-            "Bei Problemen hilft ein Erwachsener.",
-            "Man trifft sich nicht allein mit Unbekannten.",
-            "Man meldet unangenehme Nachrichten."
-          ]
+          "answer": "autor|datum|quelle"
         },
         {
           "id": "me_k3_s06_t08",

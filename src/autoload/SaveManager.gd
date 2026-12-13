@@ -9,7 +9,7 @@ const TMP_PATH := "user://save_data.json.tmp"
 const BAK_PATH := "user://save_data.bak"
 const SAVE_VERSION := 1
 const DAILY_GOAL_TASKS := 10
-const PROFILE_AVATARS := ["girl", "boy", "neutral"]
+const LEGACY_AVATARS := ["girl", "boy", "neutral"]
 const PIN_HASH_VERSION := 2
 const PIN_ITERATIONS := 50000
 const PIN_SALT_BYTES := 16
@@ -233,6 +233,25 @@ func set_selected_grade(grade: int) -> void:
 	request_save()
 
 
+func set_last_lesson(subject_id: String, grade: int, section_id: String, section_title: String, mode: String = "regular") -> void:
+	if subject_id.is_empty():
+		return
+	_data["last_lesson"] = {
+		"subject_id": subject_id,
+		"grade": clampi(grade, 0, 4),
+		"section_id": section_id,
+		"section_title": section_title,
+		"mode": mode,
+		"at": int(Time.get_unix_time_from_system())
+	}
+	request_save()
+
+
+func get_last_lesson() -> Dictionary:
+	var value: Variant = _data.get("last_lesson", {})
+	return (value as Dictionary).duplicate(true) if value is Dictionary else {}
+
+
 func get_profile() -> Dictionary:
 	var profile: Dictionary = get_section("profile")
 	return profile.duplicate(true)
@@ -249,15 +268,39 @@ func set_profile_name(name: String) -> void:
 	set_section_value("profile", "name", cleaned, false)
 
 
+func is_valid_avatar(avatar: String) -> bool:
+	if LEGACY_AVATARS.has(avatar) or avatar == "custom":
+		return true
+	if not avatar.begins_with("avatar_"):
+		return false
+	var number := avatar.substr(7)
+	return number.length() == 3 and number.is_valid_int() and int(number) >= 1 and int(number) <= 300
+
+
 func get_profile_avatar() -> String:
 	var profile := get_profile()
 	var avatar := str(profile.get("avatar", "girl"))
-	return avatar if PROFILE_AVATARS.has(avatar) else "girl"
+	return avatar if is_valid_avatar(avatar) else "girl"
 
 
 func set_profile_avatar(avatar: String) -> void:
-	var safe_avatar := avatar if PROFILE_AVATARS.has(avatar) else "girl"
+	var safe_avatar := avatar if is_valid_avatar(avatar) else "girl"
 	set_section_value("profile", "avatar", safe_avatar, false)
+	if safe_avatar != "custom":
+		var profile := get_section("profile")
+		if profile is Dictionary and profile.has("avatar_config"):
+			profile.erase("avatar_config")
+			set_section_value("profile", "avatar_config", null, false)
+
+
+func get_profile_avatar_config() -> Dictionary:
+	var profile := get_profile()
+	var value: Variant = profile.get("avatar_config", {})
+	return (value as Dictionary).duplicate(true) if value is Dictionary else {}
+
+
+func set_profile_avatar_config(config: Dictionary) -> void:
+	set_section_value("profile", "avatar_config", config.duplicate(true), false)
 
 
 func is_profile_onboarded() -> bool:
@@ -265,16 +308,22 @@ func is_profile_onboarded() -> bool:
 	return bool(profile.get("onboarded", false))
 
 
-func complete_profile_setup(name: String, avatar: String, grade: int) -> void:
+func complete_profile_setup(name: String, avatar: String, grade: int, avatar_config: Dictionary = {}) -> void:
 	var cleaned := name.strip_edges().substr(0, 18)
 	if cleaned.is_empty():
 		cleaned = "Freund"
-	var safe_avatar := avatar if PROFILE_AVATARS.has(avatar) else "girl"
-	_data["profile"] = {
+	var safe_avatar := avatar if is_valid_avatar(avatar) else "girl"
+	var profile_data := {
 		"name": cleaned,
 		"avatar": safe_avatar,
 		"onboarded": true
 	}
+	if not avatar_config.is_empty():
+		profile_data["avatar"] = "custom"
+		profile_data["avatar_config"] = avatar_config.duplicate(true)
+	elif safe_avatar == "custom":
+		profile_data["avatar"] = "girl"
+	_data["profile"] = profile_data
 	_data["selected_grade"] = clampi(grade, 0, 4)
 	save_data()
 
@@ -639,10 +688,11 @@ func _build_defaults() -> Dictionary:
 		"save_version": SAVE_VERSION,
 		"coins": 0,
 		"selected_grade": 0,
+		"last_lesson": {},
 		"completed_sections": 0,
 		"profile": {
 			"name": "",
-			"avatar": "girl",
+			"avatar": "avatar_001",
 			"onboarded": false
 		},
 		"daily_stats": {

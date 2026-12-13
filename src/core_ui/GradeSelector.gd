@@ -12,7 +12,7 @@ var _selected_grade := 0
 var _grade_buttons: Array[Button] = []
 
 @onready var back_button: Button = $RootMargin/VBox/Header/BackButton
-@onready var subject_icon: TextureRect = $RootMargin/VBox/Header/SubjectIcon
+@onready var subject_icon: TextureRect = $RootMargin/VBox/Header/SubjectIconFrame/SubjectIcon
 @onready var title_label: Label = $RootMargin/VBox/Header/TitleBox/TitleLabel
 @onready var subtitle_label: Label = $RootMargin/VBox/Header/TitleBox/SubtitleLabel
 @onready var prompt_label: Label = $RootMargin/VBox/Center/Card/VBox/TopRow/PromptBox/Prompt

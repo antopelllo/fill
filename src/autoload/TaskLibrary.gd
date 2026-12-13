@@ -10,6 +10,8 @@ signal changed
 const STORAGE_ROOT := "user://generated_lessons"
 const FORMAT_VERSION := 1
 
+var _root := STORAGE_ROOT
+
 const SUBJECT_PREFIXES := {
 	"fill_deutsch": "deutsch",
 	"fill_english": "english",
@@ -30,8 +32,18 @@ const SUPPORTED_SUBJECTS := [
 
 
 func _ready() -> void:
+	_apply_test_dir()
 	SaveManager.data_loaded.connect(_on_save_data_loaded)
 	_ensure_storage_root()
+
+
+func _apply_test_dir() -> void:
+	# Test-Seam für tools/check_my_lessons.gd.
+	var test_dir := OS.get_environment("FILL_LESSONS_DIR")
+	if test_dir.is_empty():
+		return
+	_root = test_dir
+	DirAccess.make_dir_recursive_absolute(_root)
 
 
 func _on_save_data_loaded() -> void:
@@ -61,11 +73,11 @@ func supported_subjects() -> Array[String]:
 
 
 func get_grade_dir(subject_id: String, grade: int) -> String:
-	return "%s/%s/k%d" % [STORAGE_ROOT, subject_id, clampi(grade, 0, 4)]
+	return "%s/%s/k%d" % [_root, subject_id, clampi(grade, 0, 4)]
 
 
 func get_storage_root() -> String:
-	return STORAGE_ROOT
+	return _root
 
 
 func get_sections(subject_id: String, grade: int) -> Array[Dictionary]:
@@ -165,6 +177,26 @@ func get_collections(subject_id: String, grade: int) -> Array[Dictionary]:
 		return title_a.to_lower() < title_b.to_lower()
 	)
 	return collections
+
+
+func get_all_collections() -> Array[Dictionary]:
+	var collections: Array[Dictionary] = []
+	for subject_id in SUPPORTED_SUBJECTS:
+		for grade in range(5):
+			collections.append_array(get_collections(str(subject_id), grade))
+	return collections
+
+
+func get_section_by_id(subject_id: String, grade: int, section_id: String) -> Dictionary:
+	var payload := get_collection(get_grade_dir(subject_id, grade).path_join("%s.json" % section_id))
+	if payload.is_empty():
+		return {}
+	var sections_value: Variant = payload.get("sections", [])
+	if sections_value is Array:
+		for raw_section in (sections_value as Array):
+			if raw_section is Dictionary and str((raw_section as Dictionary).get("id", "")) == section_id:
+				return (raw_section as Dictionary).duplicate(true)
+	return {}
 
 
 func make_section_id(subject_id: String, grade: int) -> String:
@@ -274,7 +306,7 @@ func delete_task(path: String, task_id: String) -> Dictionary:
 
 
 func is_generated_path(path: String) -> bool:
-	return path.begins_with(STORAGE_ROOT + "/")
+	return path.begins_with(_root + "/")
 
 
 func _clean_section(section: Dictionary) -> Dictionary:
@@ -330,13 +362,13 @@ func _section_id_exists(subject_id: String, grade: int, section_id: String) -> b
 
 
 func _ensure_storage_root() -> void:
-	if not DirAccess.dir_exists_absolute(STORAGE_ROOT):
-		DirAccess.make_dir_recursive_absolute(STORAGE_ROOT)
+	if not DirAccess.dir_exists_absolute(_root):
+		DirAccess.make_dir_recursive_absolute(_root)
 
 
 func _prune_empty_dirs(dir_path: String) -> void:
 	var current := dir_path
-	while current.begins_with(STORAGE_ROOT + "/") and DirAccess.dir_exists_absolute(current):
+	while current.begins_with(_root + "/") and DirAccess.dir_exists_absolute(current):
 		var entries := DirAccess.get_directories_at(current)
 		var files := DirAccess.get_files_at(current)
 		if not entries.is_empty() or not files.is_empty():

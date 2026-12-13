@@ -16,7 +16,7 @@ Dies ist eine technische Prüfung, keine Rechtsberatung.
 | Standard-Builds (Web/Android) | keine GPL-Binaries; dokumentierte Recraft-/Client-Assets (keine undokumentierten Fremdbilder) |
 | Schriften | Noto, SIL OFL 1.1, Lizenz + Copyright in `LICENSES/` und APK/Web |
 | Bilder | eigene Pixelart (MIT), Recraft-Assets (FAL 1.0), gelieferte Aquarelle (Client-Freigabe erforderlich); Quellen in `ASSET_PROVENANCE.md` und `LICENSES/ART-ASSETS.md` |
-| Audio | Tierstimmen: 17 freie Aufnahmen (14× CC0, 1× PD, 2× CC BY); übrige SFX prozedural (`SFXManager.gd`) |
+| Audio | Tierstimmen: 17 freie Aufnahmen (14× CC0, 1× PD, 2× CC BY); Geräusche: 18× CC0; übrige SFX prozedural (`SFXManager.gd`) |
 | Mini-Game-Name | „Flappy Fill“ → **„Fill Flight“** (Code, UI, Pfade, Save-Key) |
 | Marken-Check | `tools/check_brands.py`: 0 Treffer |
 | TTS | Web: Piper fest eingebaut (GPLv3 mit Quellenangebot); Android: System-TTS ohne GPL; Linux: Piper optional |
@@ -40,14 +40,16 @@ Der Web-Release erfüllt die GPLv3-Pflichten mit `LICENSES/GPL-3.0.txt` und
 | Piper-Engine | MIT | nein (Paket) | ja | nein |
 | espeak-ng (`libespeak-ng`, `espeak-ng-data`, `piper_phonemize.wasm`) | GPLv3+ | nein (Paket) | **ja** | nein |
 | ONNX Runtime | MIT | nein (Paket) | ja | nein |
-| Stimme Deutsch (`de_DE-thorsten-high`) | Datensatz CC0, Stimmen-Repo MIT | nein (Paket) | ja | nein |
-| Stimme Englisch (`en_GB-cori-high`) | LibriVox public domain, Stimmen-Repo MIT | nein (Paket) | ja | nein |
+| Stimme Deutsch Web (`de_DE-thorsten-medium`) | Datensatz CC0, Stimmen-Repo MIT | nein (Paket) | ja | nein |
+| Stimme Englisch Web (`en_GB-cori-medium`) | Hi-Fi TTS **CC BY 4.0** (NVIDIA), Cori Samuel; Stimmen-Repo MIT | nein (Paket) | ja | nein |
+| Stimmen Linux High (`de_DE-thorsten-high`, `en_GB-cori-high`) | CC0 / LibriVox public domain, Stimmen-Repo MIT | nein (Paket) | nein | nein |
 
 Prüfungen an den Artefakten:
 
 - Web: `tts-assets/` enthält `fill_tts.js`, Piper-WASM, ONNX Runtime und die
-  Stimmen; `SOURCE-OFFER.md` und `LICENSES/` liegen im Build. PCK ohne
-  `res://assets/tts` (die Linux-Binaries bleiben draußen).
+  beiden Medium-Stimmen; `SOURCE-OFFER.md`, `LICENSES/` und die
+  Cori-medium-Namensnennung (`LICENSES/TTS-VOICES.md`) liegen im Build. PCK
+  ohne `res://assets/tts` (die Linux-Binaries bleiben draußen).
 - Android/F-Droid: keine Piper-/ONNX-Dateien; `assets/LICENSES/*` + Notices
   enthalten; keine Referenzbilder; System-TTS.
 - Der Web-Release ist „MIT + GPLv3 (espeak-ng)“; `FILL_NO_PIPER=1` erzeugt
@@ -66,8 +68,10 @@ Prüfungen an den Artefakten:
   License 1.0. Die früheren Pixelart-Posen sind nur noch in der Git-Historie.
   `icon_app_192.png` ist die 192-px-Exportversion von `icon_app.aseprite`.
 - `assets/audio/`: Tierstimmen mit freien Lizenzen (`assets/audio/animals/`,
-  17 Dateien; Quellen und Urheber in `LICENSES/ANIMAL-SOUNDS.md`). Alle
-  übrigen Sounds werden prozedural erzeugt. Keine NC-/ND-/SA-Aufnahmen.
+  17 Dateien; Quellen und Urheber in `LICENSES/ANIMAL-SOUNDS.md`) und
+  Geräusche (`assets/audio/sounds/`, 18 Dateien, alle CC0; Quellen in
+  `LICENSES/SOUNDS.md`). Alle übrigen Sounds werden prozedural erzeugt.
+  Keine NC-/ND-/SA-Aufnahmen.
 - `beispiel bilder/` (Gemini-Mockups) und `bug screenshots/`: keine App-Assets;
   per `.gitignore` und Exportfilter ausgeschlossen.
 - **Aquarell- und Fill-Assets (10.12.2026):** Der Limonadenstand wurde vom
@@ -113,15 +117,15 @@ Erklärung steht in `ASSET_PROVENANCE.md`.
 | Plattform | Standard | Optional |
 |---|---|---|
 | Linux | `spd-say` | Piper (Thorsten de, Cori en) aus `user://piper` / `res://assets/tts/piper` |
-| Web | Web Speech API (`speechSynthesis`) | Piper-WASM (im Build; Browser-Stimme zuerst, sonst Piper) |
+| Web | Web Speech API (`speechSynthesis`) | Piper-WASM (im itch-Build; bei aktivierter neuronaler Stimme zuerst Piper Medium, Browser-Stimme als Fallback) |
 | Android | System-TTS (`DisplayServer.tts_*`) | – |
 | Ohne Stimme | Hinweis „Vorlesen nicht verfügbar – lies den Text“, Texthervorhebung + SFX | – |
 
 Piper wird beim ersten Start automatisch aktiviert, wenn das Paket vorhanden
 ist (`settings.neural_voice_initialized`); danach gilt der Schalter im
-Elternbereich (`settings.neural_voice_enabled`). Der Web-Build enthält das
-Paket standardmäßig (ca. 305 MB); `FILL_NO_PIPER=1` erzeugt die permissive
-Variante (ca. 42 MB).
+Elternbereich (`settings.neural_voice_enabled`). Der itch.io-Web-Build enthält
+das Paket mit den Medium-Stimmen (ca. 247 MB); `FILL_NO_PIPER=1` erzeugt die
+permissive Variante (ca. 42 MB).
 
 ## 6. Verifikation
 
@@ -131,8 +135,8 @@ python3 tools/check_brands.py         # 0 Treffer
 godot --headless --path . --script res://tools/check_credits.gd
 godot --headless --path . --script res://tools/check_math.gd
 godot --headless --path . --editor --quit
-tools/build_web.sh                    # Web mit Piper (GPLv3, Standard)
-FILL_NO_PIPER=1 tools/build_web.sh    # permissiver Web-Build
+FILL_WEB_VOICE=medium tools/build_web.sh  # itch-Web mit Piper Medium (GPLv3)
+FILL_NO_PIPER=1 tools/build_web.sh        # permissiver Web-Build
 ```
 
 Geprüft: Save-Migration (`flappy_fill` → `fill_flight`), TTS-Erststart,

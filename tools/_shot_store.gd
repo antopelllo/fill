@@ -52,8 +52,12 @@ class Shooter extends Node:
 			save_manager.submit_highscore("lemon_jump", 632)
 			save_manager.submit_highscore("fill_catcher", 234)
 
+		var size_text := OS.get_environment("FILL_SHOT_SIZE")
+		if size_text.is_empty():
+			size_text = "1280x720"
+		var size_parts := size_text.split("x")
 		var vp := SubViewport.new()
-		vp.size = Vector2i(1280, 720)
+		vp.size = Vector2i(int(size_parts[0]), int(size_parts[1]))
 		vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 		vp.disable_3d = true
 		get_tree().root.add_child(vp)

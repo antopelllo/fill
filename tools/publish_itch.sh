@@ -7,7 +7,7 @@
 #
 # Aufruf:
 #   tools/publish_itch.sh                 # vorhandenen build/web hochladen
-#   tools/publish_itch.sh --build         # vorher permissiven Web-Build erzeugen
+#   tools/publish_itch.sh --build         # Web-Build mit Medium-Piper-Stimmen erzeugen
 #   tools/publish_itch.sh --with-apk      # zusätzlich die Release-APK hochladen
 #   tools/publish_itch.sh --dry-run       # nur zeigen, was hochgeladen würde
 #
@@ -29,11 +29,13 @@ BUILD=0
 WITH_APK=0
 DRY_RUN=0
 IF_CHANGED=1
+NO_PIPER=0
 
 while [ $# -gt 0 ]; do
   case "$1" in
     --build) BUILD=1 ;;
     --with-apk) WITH_APK=1 ;;
+    --no-piper) NO_PIPER=1 ;;
     --dry-run) DRY_RUN=1 ;;
     --force) IF_CHANGED=0 ;;
     -h|--help) sed -n '2,19p' "$0"; exit 0 ;;
@@ -70,7 +72,11 @@ if [ -z "$VERSION" ]; then
 fi
 
 if [ "$BUILD" -eq 1 ]; then
-  FILL_NO_PIPER="${FILL_NO_PIPER:-1}" tools/build_web.sh
+  if [ "$NO_PIPER" -eq 1 ]; then
+    FILL_NO_PIPER=1 FILL_WEB_VOICE="${FILL_WEB_VOICE:-high}" tools/build_web.sh
+  else
+    FILL_NO_PIPER=0 FILL_WEB_VOICE="${FILL_WEB_VOICE:-medium}" tools/build_web.sh
+  fi
 fi
 
 SRC="$ROOT/build/web"

@@ -276,6 +276,41 @@
   .modal-foot { display: flex; align-items: center; gap: 12px; padding-top: 10px; border-top: 1px solid var(--line); margin-top: 6px; }
   .modal-foot .hint { margin: 0; flex: 1; }
   .btn.small { padding: 8px 12px; font-size: 13px; }
+  /* Testmodus */
+  .test-modal { width: min(920px, 100%); max-height: 92vh; }
+  .test-subtitle { color: var(--muted); font-size: 13px; margin: 2px 0 10px; }
+  .test-stage {
+    flex: 1; overflow: auto; background: linear-gradient(180deg, #3BE0DC 0%, #A8F2EE 100%);
+    border-radius: 18px; padding: 18px; min-height: 360px;
+  }
+  .test-actions { display: flex; gap: 10px; justify-content: flex-end; padding-top: 12px; flex-wrap: wrap; }
+  .test-feedback { margin-top: 10px; font-weight: 800; min-height: 24px; font-size: 16px; }
+  .test-feedback.ok { color: var(--success); }
+  .test-feedback.bad { color: var(--error); }
+  .test-choice { cursor: pointer; width: 100%; }
+  .test-choice:hover { border-color: var(--teal); background: #EAF6F7; }
+  .test-choice.correct { border-color: var(--success); background: #E8F5E9; }
+  .test-choice.wrong { border-color: var(--error); background: #FDECEA; }
+  .test-size-board {
+    position: relative; width: min(560px, 100%); height: 324px; margin: 12px auto 0;
+    background: #FFFDF6; border: 2px solid #DCE8EB; border-radius: 18px; overflow: hidden;
+  }
+  .test-size-item { position: absolute; border: 0; padding: 0; background: transparent; cursor: pointer; }
+  .test-size-item:hover { outline: 3px solid rgba(14,140,153,.35); border-radius: 50%; }
+  .test-word {
+    display: inline-block; margin: 4px; padding: 7px 11px; border-radius: 10px;
+    border: 2px solid #DDE8EB; background: #fff; cursor: pointer; font-weight: 700; color: var(--ink);
+  }
+  .test-word:hover, .test-word.selected { border-color: var(--teal); background: #EAF6F7; }
+  .test-slot {
+    display: inline-flex; align-items: center; justify-content: center; min-width: 120px;
+    min-height: 58px; margin: 5px; padding: 8px 12px; border: 2px dashed #C8D5DA;
+    border-radius: 12px; background: #fff; font-weight: 700; color: var(--muted); cursor: pointer;
+  }
+  .test-slot.filled { border-style: solid; border-color: var(--teal); color: var(--teal-deep); background: #F4FBFB; }
+  .test-input-row { display: flex; gap: 10px; align-items: center; justify-content: center; margin-top: 18px; }
+  .test-input-row input { max-width: 260px; margin: 0; font-size: 20px; text-align: center; }
+  .test-note { color: #083D45; text-align: center; font-weight: 700; margin: 14px 0; }
   /* Export */
   .summary {
     background: #F4F8F9;
@@ -338,6 +373,7 @@
           <option value="fill_sachunterricht">Sachunterricht</option>
           <option value="fill_medienkompetenz">Medien</option>
           <option value="fill_math">Mathe</option>
+          <option value="fill_code">Programmieren</option>
         </select>
       </div>
       <div>
@@ -356,7 +392,7 @@
           <option value="choice">Text-Auswahl</option>
           <option value="image_prompt">Bild → Wort</option>
           <option value="image_choice">Bild-Auswahl</option>
-          <option value="animal_sound">Tierstimme (Hören → Bild)</option>
+          <option value="animal_sound">Geräusch (Hören → Bild)</option>
           <option value="puzzle">Puzzle (5 Arten)</option>
           <option value="place_parts">An die richtige Stelle</option>
           <option value="dictation">Diktat</option>
@@ -379,13 +415,13 @@
     </div>
 
     <div id="soundBox" style="display:none">
-      <label class="field" for="animalSound">Tierstimme</label>
+      <label class="field" for="animalSound">Geräusch</label>
       <div class="sound-slot">
         <select id="animalSound"></select>
         <button class="btn soft small" id="playAnimalSound" type="button">🔊 Anhören</button>
-        <button class="btn soft small" id="fillAnimalChoices" type="button">4 Tierbilder einsetzen</button>
+        <button class="btn soft small" id="fillAnimalChoices" type="button">4 Bilder einsetzen</button>
       </div>
-      <div class="hint">Das Kind hört die Stimme und wählt das passende Tierbild. Die Antworten werden automatisch gefüllt.</div>
+      <div class="hint">Das Kind hört das Geräusch und wählt das passende Bild. Die Antworten werden automatisch gefüllt.</div>
     </div>
 
     <div id="puzzleBox" style="display:none">
@@ -453,12 +489,12 @@
       </div>
 
       <div class="puzzle-fields" id="puzzleSoundBox" style="display:none">
-        <label class="field" for="puzzleAnimal">Tierstimme</label>
+        <label class="field" for="puzzleAnimal">Geräusch</label>
         <div class="sound-slot">
           <select id="puzzleAnimal"></select>
           <button class="btn soft small" id="playPuzzleAnimal" type="button">🔊 Anhören</button>
         </div>
-        <div class="hint">Vier Tierbilder werden automatisch als Antworten erzeugt.</div>
+        <div class="hint">Vier Bilder werden automatisch als Antworten erzeugt.</div>
       </div>
     </div>
 
@@ -478,6 +514,14 @@
       <label class="field" for="partsExplanation">Erklärung (Warum?)</label>
       <input type="text" id="partsExplanation" placeholder="Der Hund gehört nach links, die Katze nach rechts.">
       <div class="hint">Die Antwort wird automatisch aus den Feldern berechnet. <code>rect</code> ist [x, y, Breite, Höhe] von 0 bis 1.</div>
+    </div>
+
+    <div id="dynamicBox" style="display:none">
+      <div class="section-title">Felder für diesen Aufgabentyp</div>
+      <div id="dynamicFields"></div>
+      <label class="field" for="extrasJson">Zusatzfelder (JSON, optional)</label>
+      <textarea id="extrasJson" rows="4">{}</textarea>
+      <div class="hint">Nur nötig für Sonderfälle. Die Vorlage wird beim Typwechsel automatisch gesetzt.</div>
     </div>
 
     <div id="spokenBox">
@@ -501,6 +545,7 @@
 
     <div class="actions">
       <button class="btn primary" id="applyTask">Aufgabe übernehmen</button>
+      <button class="btn soft" id="testTask" type="button">▶ Testen</button>
       <button class="btn soft" id="newTask">Neue Aufgabe</button>
     </div>
 
@@ -604,9 +649,27 @@
   </div>
 </div>
 
+<div class="modal-backdrop" id="testOverlay" hidden>
+  <div class="modal test-modal" role="dialog" aria-modal="true" aria-labelledby="testTitle">
+    <div class="modal-head">
+      <h2 id="testTitle">Testmodus</h2>
+      <button id="testClose" type="button" aria-label="Zurück zum Bearbeiten">×</button>
+    </div>
+    <div class="test-subtitle" id="testSubtitle"></div>
+    <div class="test-stage" id="testStage"></div>
+    <div class="test-feedback" id="testFeedback"></div>
+    <div class="test-actions">
+      <button class="btn soft" id="testRetry" type="button">Nochmal</button>
+      <button class="btn soft" id="testSolution" type="button">Lösung zeigen</button>
+      <button class="btn primary" id="testBack" type="button">Zurück zum Bearbeiten</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script src="images.js"></script>
+<script src="task_types.js"></script>
 <script>
 (() => {
   "use strict";
@@ -617,23 +680,38 @@
     fill_english: "Englisch",
     fill_sachunterricht: "Sachunterricht",
     fill_medienkompetenz: "Medien",
-    fill_math: "Mathe"
+    fill_math: "Mathe",
+    fill_code: "Programmieren"
   };
   const GRADES = ["Vorschule", "Klasse 1", "Klasse 2", "Klasse 3", "Klasse 4"];
   const TYPE_LABELS = {
     choice: "Text-Auswahl",
     image_prompt: "Bild → Wort",
     image_choice: "Bild-Auswahl",
-    animal_sound: "Tierstimme",
+    animal_sound: "Geräusch",
     puzzle: "Puzzle",
     place_parts: "An die richtige Stelle",
     dictation: "Diktat",
     numpad: "Zahleneingabe"
   };
+  const TASK_SCHEMA = window.FILL_TASK_TYPES || { types: {}, order: [] };
+  const TASK_TYPES = TASK_SCHEMA.types || {};
+  const TASK_ORDER = Array.isArray(TASK_SCHEMA.order) ? TASK_SCHEMA.order : Object.keys(TASK_TYPES);
+  const PSEUDO_TYPES = ["choice", "image_prompt", "image_choice", "animal_sound"];
+  const COMMON_FIELD_KEYS = new Set(["prompt", "spoken", "hint", "passage", "prompt_image", "answer", "case_sensitive", "shuffle", "id"]);
+  const CHOICE_TYPES = new Set(["choice", "image_prompt", "image_choice", "animal_sound", "audio", "drag", "teach_fill", "learn_quiz", "visual_choice", "bar_model"]);
 
   const IMAGE_DATA = window.FILL_IMAGES || { images: [], categories: [] };
   const IMAGES = Array.isArray(IMAGE_DATA.images) ? IMAGE_DATA.images : [];
   const SOUNDS = Array.isArray(IMAGE_DATA.sounds) ? IMAGE_DATA.sounds : [];
+  const SOUND_CATEGORY_ORDER = ["animal", "vehicle", "profession", "nature", "everyday"];
+  const SOUND_CATEGORY_LABELS = {
+    animal: "Tiere",
+    vehicle: "Fahrzeuge",
+    profession: "Berufe",
+    nature: "Natur",
+    everyday: "Alltag"
+  };
 
   const DIGIT_WAYPOINTS = {
     "0": [[0.5, 0.2], [0.7, 0.5], [0.5, 0.8], [0.3, 0.5], [0.5, 0.2]],
@@ -654,6 +732,7 @@
     packIdEdited: false,
     lastSha: ""
   };
+  let testState = null;
 
   function slugify(text) {
     return String(text || "")
@@ -699,8 +778,385 @@
   }
 
   function hasChoices(type = currentType()) {
-    return type === "choice" || type === "image_prompt" || type === "image_choice" || type === "animal_sound";
+    return CHOICE_TYPES.has(type);
   }
+
+  function typeMeta(type) {
+    return TASK_TYPES[type] || {};
+  }
+
+  function typeLabel(type) {
+    return TYPE_LABELS[type] || typeMeta(type).label || type;
+  }
+
+  function populateTypeOptions(selected = "") {
+    const subject = $("subject").value;
+    let ids;
+    if (subject === "fill_code") {
+      ids = ["code"];
+    } else {
+      ids = [...PSEUDO_TYPES];
+      TASK_ORDER.forEach((id) => {
+        if (id !== "code" && !ids.includes(id)) ids.push(id);
+      });
+    }
+    $("taskType").innerHTML = ids.map((id) =>
+      `<option value="${escapeHtml(id)}">${escapeHtml(typeLabel(id))}</option>`).join("");
+    if (selected && ids.includes(selected)) $("taskType").value = selected;
+    else if (ids.length) $("taskType").value = ids[0];
+  }
+
+  function syncTypeOptions() {
+    populateTypeOptions(currentType());
+    state.dynamicType = "";
+    updateFormVisibility();
+  }
+
+  function skipDynamicField(type, key) {
+    if (COMMON_FIELD_KEYS.has(key)) return true;
+    if (type === "puzzle" || type === "place_parts") return true;
+    if (hasChoices(type) && key === "choices") return true;
+    if ((type === "animal_sound" || type === "audio") && key === "animal") return true;
+    if (type === "size_tap" && key === "items") return true;
+    return false;
+  }
+
+  function dynamicFieldsFor(type) {
+    const fields = typeMeta(type).fields;
+    if (!Array.isArray(fields)) return [];
+    return fields.filter((field) => field && field.key && !skipDynamicField(type, field.key));
+  }
+
+  function formatEuro(cents) {
+    const value = Math.max(0, Number(cents) || 0);
+    return `${Math.floor(value / 100)},${String(value % 100).padStart(2, "0")}`;
+  }
+
+  function parseEuroCents(text) {
+    const cleaned = String(text || "").trim().replace("€", "").replace(/\s/g, "").replace(",", ".");
+    const value = Number(cleaned);
+    return Number.isFinite(value) ? Math.round(value * 100) : 0;
+  }
+
+  function fieldDefault(field) {
+    if (Object.prototype.hasOwnProperty.call(field, "default")) return field.default;
+    switch (field.kind) {
+      case "int": case "float": case "index1": case "euro": return 0;
+      case "bool": return false;
+      case "lines": case "csv": case "choices": case "pairs": case "json":
+      case "sort_bins": case "scene_items": case "story_cards": case "story_questions":
+      case "scenario_steps": case "criteria": case "points": case "coins": return [];
+      case "cell": return { x: 0, y: 0 };
+      default: return "";
+    }
+  }
+
+  function jsonValue(field) {
+    const value = fieldDefault(field);
+    try { return JSON.stringify(value, null, 2); }
+    catch (error) { return "[]"; }
+  }
+
+  function renderFieldControl(field) {
+    const key = escapeHtml(field.key);
+    const kind = String(field.kind || "text");
+    const value = fieldDefault(field);
+    const attrs = `data-field-key="${key}"`;
+    switch (kind) {
+      case "dropdown": {
+        const options = Array.isArray(field.options) ? field.options : [];
+        return `<select ${attrs}>${options.map((option) =>
+          `<option value="${escapeHtml(option.value)}" ${String(option.value) === String(value) ? "selected" : ""}>${escapeHtml(option.label)}</option>`).join("")}</select>`;
+      }
+      case "int": case "float": {
+        const step = kind === "float" ? "0.01" : "1";
+        const min = field.min !== undefined ? `min="${escapeHtml(field.min)}"` : "";
+        const max = field.max !== undefined ? `max="${escapeHtml(field.max)}"` : "";
+        return `<input type="number" step="${step}" ${min} ${max} ${attrs} value="${escapeHtml(value)}">`;
+      }
+      case "index1":
+        return `<input type="number" step="1" min="1" ${attrs} value="${escapeHtml(value)}">`;
+      case "bool":
+        return `<label class="inline-check"><input type="checkbox" ${attrs} ${value ? "checked" : ""}> Ja</label>`;
+      case "multiline":
+        return `<textarea rows="3" ${attrs}>${escapeHtml(value)}</textarea>`;
+      case "lines":
+        return `<textarea rows="4" ${attrs}>${escapeHtml((Array.isArray(value) ? value : []).join("\n"))}</textarea>`;
+      case "csv":
+        return `<input type="text" ${attrs} value="${escapeHtml((Array.isArray(value) ? value : []).join(", "))}">`;
+      case "euro":
+        return `<input type="text" ${attrs} value="${escapeHtml(formatEuro(value))}" placeholder="z. B. 3,50">`;
+      case "asset":
+        return `<div class="dynamic-asset-row">
+          <input type="hidden" class="dynamic-asset" ${attrs} value="${escapeHtml(value)}">
+          <button class="image-slot-btn dynamic-asset-btn" type="button">🖼️ Bild wählen</button>
+          <button class="btn soft small dynamic-asset-clear" type="button">Entfernen</button>
+        </div>`;
+      case "animal":
+        return `<select ${attrs}><option value="">Kein Geräusch</option>${soundOptionsHtml(String(value))}</select>`;
+      case "cell":
+        return `<div class="cell-row">
+          <label>x <input type="number" min="0" max="4" data-field-key="${key}" data-part="x" value="${escapeHtml((value && value.x) || 0)}"></label>
+          <label>y <input type="number" min="0" max="4" data-field-key="${key}" data-part="y" value="${escapeHtml((value && value.y) || 0)}"></label>
+        </div>`;
+      case "json": case "pairs": case "sort_bins": case "scene_items":
+      case "story_cards": case "story_questions": case "scenario_steps":
+      case "criteria": case "points": case "coins": case "spot_error":
+        return `<textarea rows="6" class="json-field" ${attrs}>${escapeHtml(jsonValue(field))}</textarea>`;
+      default:
+        return `<input type="text" ${attrs} value="${escapeHtml(value)}">`;
+    }
+  }
+
+  function renderDynamicFields(type, task = null) {
+    const fields = dynamicFieldsFor(type);
+    const host = $("dynamicFields");
+    const values = task && task.fields && typeof task.fields === "object" ? task.fields : {};
+    host.innerHTML = fields.map((field) => {
+      const hasValue = Object.prototype.hasOwnProperty.call(values, field.key);
+      let value = hasValue ? values[field.key] : fieldDefault(field);
+      if (field.kind === "index1" && hasValue) value = Number(value) + 1;
+      const control = renderFieldControl({ ...field, default: value });
+      return `<div class="dynamic-field">
+        <label class="field">${escapeHtml(field.label || field.key)}</label>
+        ${control}
+        ${field.hint ? `<div class="hint">${escapeHtml(field.hint)}</div>` : ""}
+      </div>`;
+    }).join("");
+    $("dynamicBox").style.display = fields.length ? "" : "none";
+    const extras = task && task.extras && typeof task.extras === "object"
+      ? task.extras
+      : (typeMeta(type).extras || {});
+    $("extrasJson").value = JSON.stringify(extras, null, 2);
+    host.querySelectorAll(".dynamic-asset-btn").forEach((button) => {
+      const input = button.closest(".dynamic-asset-row").querySelector(".dynamic-asset");
+      renderImageControl(button, input.value, false);
+      button.addEventListener("click", () => openImagePicker(input));
+    });
+    host.querySelectorAll(".dynamic-asset-clear").forEach((button) => {
+      const row = button.closest(".dynamic-asset-row");
+      button.addEventListener("click", () => {
+        row.querySelector(".dynamic-asset").value = "";
+        renderImageControl(row.querySelector(".dynamic-asset-btn"), "", false);
+        renderPreview();
+        persist();
+      });
+    });
+    host.querySelectorAll("input, textarea, select").forEach((input) => {
+      input.addEventListener("input", () => { renderPreview(); persist(); });
+      input.addEventListener("change", () => { renderPreview(); persist(); });
+    });
+    $("extrasJson").oninput = () => { renderPreview(); persist(); };
+    state.dynamicType = type;
+  }
+
+  function populateDynamicFields(type, task = null) {
+    renderDynamicFields(type, task);
+  }
+
+  function readDynamicValues(type) {
+    const values = {};
+    const errors = [];
+    dynamicFieldsFor(type).forEach((field) => {
+      const key = field.key;
+      const kind = String(field.kind || "text");
+      if (kind === "cell") {
+        const xInput = document.querySelector(`[data-field-key="${CSS.escape(key)}"][data-part="x"]`);
+        const yInput = document.querySelector(`[data-field-key="${CSS.escape(key)}"][data-part="y"]`);
+        values[key] = { x: Number(xInput ? xInput.value : 0) || 0, y: Number(yInput ? yInput.value : 0) || 0 };
+        return;
+      }
+      const input = document.querySelector(`[data-field-key="${CSS.escape(key)}"]`);
+      if (!input) {
+        values[key] = fieldDefault(field);
+        return;
+      }
+      switch (kind) {
+        case "int": values[key] = Number(input.value) || 0; break;
+        case "float": values[key] = Number(input.value) || 0; break;
+        case "index1": values[key] = Math.max(0, (Number(input.value) || 1) - 1); break;
+        case "bool": values[key] = Boolean(input.checked); break;
+        case "dropdown": values[key] = input.value; break;
+        case "animal": values[key] = input.value; break;
+        case "asset": values[key] = input.value.trim(); break;
+        case "lines": values[key] = input.value.split("\n").map((line) => line.trim()).filter(Boolean); break;
+        case "csv": {
+          const valueType = String(field.value_type || "string");
+          values[key] = input.value.split(",").map((part) => part.trim()).filter(Boolean).map((part) =>
+            valueType === "int" ? (Number.parseInt(part, 10) || 0) : (valueType === "float" ? (Number.parseFloat(part) || 0) : part));
+          break;
+        }
+        case "euro": values[key] = parseEuroCents(input.value); break;
+        case "json": case "pairs": case "sort_bins": case "scene_items":
+        case "story_cards": case "story_questions": case "scenario_steps":
+        case "criteria": case "points": case "coins": case "spot_error": {
+          const text = input.value.trim();
+          if (!text) { values[key] = fieldDefault(field); break; }
+          try { values[key] = JSON.parse(text); }
+          catch (error) { errors.push(`Feld „${field.label || key}“ enthält ungültiges JSON.`); }
+          break;
+        }
+        default: values[key] = input.value;
+      }
+    });
+    let extras = {};
+    const extrasText = $("extrasJson").value.trim();
+    if (extrasText) {
+      try {
+        const parsed = JSON.parse(extrasText);
+        if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) extras = parsed;
+        else errors.push("Zusatzfelder müssen ein JSON-Objekt sein.");
+      } catch (error) {
+        errors.push("Zusatzfelder enthalten ungültiges JSON.");
+      }
+    }
+    if (type === "size_tap") {
+      values.items = makeSizeTapItems(
+        String(values.shape || "dot"),
+        String(values.target || "largest"),
+        Number(values.count) || 6,
+        String(values.image || "")
+      );
+      values.answer = sizeTapAnswer(values);
+    }
+    return { values, extras, errors };
+  }
+
+  function makeSizeTapItems(shape, target, count, imagePath = "") {
+    let safeShape = String(shape || "dot").toLowerCase();
+    if (!["dot", "bar", "ring", "image"].includes(safeShape)) safeShape = "dot";
+    let safeTarget = String(target || "largest").toLowerCase();
+    if (safeShape === "bar" || safeShape === "ring") {
+      if (!["thinnest", "thickest"].includes(safeTarget)) safeTarget = "thickest";
+    } else if (!["smallest", "largest"].includes(safeTarget)) {
+      safeTarget = "largest";
+    }
+    const safeCount = Math.max(4, Math.min(6, Number(count) || 6));
+    let positions = [[110, 92], [310, 86], [510, 98], [124, 262], [320, 256], [508, 250]];
+    if (safeShape === "bar") {
+      positions = [[160, 70], [460, 75], [160, 180], [460, 185], [160, 290], [460, 295]];
+    }
+    const valuesByTarget = {
+      largest: [18, 22, 26, 28, 32, 40],
+      smallest: [30, 24, 20, 16, 12, 8],
+      thickest: [8, 10, 14, 16, 20, 26],
+      thinnest: [24, 20, 16, 12, 8, 6]
+    };
+    const imageValues = {
+      largest: [50, 62, 76, 58, 70, 110],
+      smallest: [100, 84, 72, 60, 48, 28]
+    };
+    const values = safeShape === "image"
+      ? (imageValues[safeTarget] || imageValues.largest)
+      : (valuesByTarget[safeTarget] || valuesByTarget.largest);
+    const widths = [140, 180, 220, 160, 200, 240];
+    const radii = [30, 40, 50, 35, 45, 55];
+    const items = [];
+    for (let index = 0; index < safeCount; index += 1) {
+      const item = { id: `form_${index + 1}`, x: positions[index][0], y: positions[index][1] };
+      const value = values[index];
+      if (safeShape === "bar") { item.w = widths[index]; item.h = value; }
+      else if (safeShape === "ring") { item.r = radii[index]; item.t = value; }
+      else if (safeShape === "image") {
+        item.size = value;
+        if (String(imagePath || "").trim()) item.image = String(imagePath).trim();
+      } else item.size = value;
+      items.push(item);
+    }
+    return items;
+  }
+
+  function sizeTapAnswer(task) {
+    const items = Array.isArray(task.items) ? task.items : [];
+    if (!items.length) return "";
+    const shape = String(task.shape || "dot").toLowerCase();
+    const target = String(task.target || "largest").toLowerCase();
+    const valueOf = (item) => {
+      if (shape === "bar") return Number(item.h) || 0;
+      if (shape === "ring") return Number(item.t) || 0;
+      return Number(item.size) || 0;
+    };
+    let index = 0;
+    for (let i = 1; i < items.length; i += 1) {
+      const better = ["smallest", "thinnest"].includes(target)
+        ? valueOf(items[i]) < valueOf(items[index])
+        : valueOf(items[i]) > valueOf(items[index]);
+      if (better) index = i;
+    }
+    return String(items[index].id || "");
+  }
+
+  function computeGenericAnswer(type, values, extras, choices) {
+    const array = (value) => Array.isArray(value) ? value : [];
+    switch (type) {
+      case "order":
+        return array(values.tiles).map((tile) => String(tile)).join(String(values.joiner || ""));
+      case "match_pairs": case "memory": {
+        const parts = array(values.pairs).map((pair) => {
+          const left = pair && pair.left ? (pair.left.value ?? pair.left.label ?? "") : "";
+          const right = pair && pair.right ? (pair.right.value ?? pair.right.label ?? "") : "";
+          return `${left}:${right}`;
+        }).sort();
+        return parts.join("|");
+      }
+      case "sort_bins": {
+        const bins = array(values.bins);
+        const tiles = array(extras.tiles);
+        return bins.map((bin) => {
+          const binId = String(bin.id || "");
+          const names = tiles.filter((tile) => String(tile.bin || "") === binId).map((tile) => String(tile.value ?? tile.label ?? ""));
+          return `${binId}:${names.join(",")}`;
+        }).join("|");
+      }
+      case "spot_error":
+        return `${Number(extras.wrong_index) || 0}:${String(extras.fix_answer || "")}`;
+      case "number_line": return String(values.target ?? "");
+      case "balance": return String(values.left ?? "");
+      case "bar_model": {
+        const parts = array(values.parts);
+        const index = Number(values.unknown) || 0;
+        return index >= 0 && index < parts.length ? String(parts[index]) : "";
+      }
+      case "clock_set":
+        return `${String(Number(values.hour) || 0).padStart(2, "0")}:${String(Number(values.minute) || 0).padStart(2, "0")}`;
+      case "money_pay": return String(values.price_cents ?? "");
+      case "trace": return String(values.glyph ?? "");
+      case "tap_rhythm": return String(values.taps ?? "");
+      case "visual_numpad": {
+        const left = Number(values.left) || 0;
+        const right = Number(values.right) || 0;
+        if (values.operator === "-") return String(Math.max(0, left - right));
+        if (!values.operator) return String(left);
+        return String(left + right);
+      }
+      case "story": {
+        const cards = array(values.cards).map((card) => String(card.value ?? card.label ?? ""));
+        const questions = array(values.questions).map((question) => String(question.answer || ""));
+        return `${cards.join(">")}|${questions.join(">")}`;
+      }
+      case "experiment":
+        return `${String(values.predict_answer || "")}|${String(values.explain_answer || "")}`;
+      case "scenario":
+        return array(values.steps).map((step) => String(step.answer || "")).join("|");
+      case "source_check":
+        return array(values.criteria).filter((criterion) => criterion && criterion.correct)
+          .map((criterion) => String(criterion.id || "")).sort().join("|");
+      case "visual_choice": {
+        const correct = (choices || []).find((choice) => choice.correct);
+        return correct ? correct.label : "";
+      }
+      default:
+        return "";
+    }
+  }
+
+  const HIDE_ANSWER_TYPES = new Set([
+    "choice", "image_prompt", "image_choice", "animal_sound", "audio", "drag",
+    "teach_fill", "learn_quiz", "visual_choice", "bar_model", "puzzle", "place_parts",
+    "size_tap", "order", "match_pairs", "memory", "sort_bins", "story", "spot_error",
+    "number_line", "balance", "clock_set", "money_pay", "trace", "tap_rhythm",
+    "visual_numpad", "experiment", "scenario", "source_check", "code"
+  ]);
 
   function updatePuzzleVisibility() {
     const kind = $("puzzleKind").value;
@@ -713,15 +1169,18 @@
 
   function updateFormVisibility() {
     const type = currentType();
+    if (state.dynamicType !== type) populateDynamicFields(type);
     const choiceMode = hasChoices(type);
     const isPuzzle = type === "puzzle";
     const isPlaceParts = type === "place_parts";
+    const hasDynamic = dynamicFieldsFor(type).length > 0;
     $("choicesBox").style.display = choiceMode ? "" : "none";
-    $("answerBox").style.display = (choiceMode || isPuzzle || isPlaceParts) ? "none" : "";
-    $("imagePromptBox").style.display = (type === "dictation" || type === "numpad" || type === "image_choice" || type === "animal_sound" || isPuzzle || isPlaceParts) ? "none" : "";
-    $("soundBox").style.display = type === "animal_sound" ? "" : "none";
+    $("answerBox").style.display = (!choiceMode && !HIDE_ANSWER_TYPES.has(type)) ? "" : "none";
+    $("imagePromptBox").style.display = (type === "dictation" || type === "numpad" || type === "image_choice" || type === "animal_sound" || isPuzzle || isPlaceParts || type === "code") ? "none" : "";
+    $("soundBox").style.display = (type === "animal_sound" || type === "audio") ? "" : "none";
     $("puzzleBox").style.display = isPuzzle ? "" : "none";
     $("placePartsBox").style.display = isPlaceParts ? "" : "none";
+    $("dynamicBox").style.display = hasDynamic ? "" : "none";
     $("spokenBox").style.display = (type === "numpad") ? "none" : "";
     $("spoken").placeholder = type === "dictation"
       ? "Das Wort, das vorgelesen wird (z. B. spielen)."
@@ -792,6 +1251,9 @@
       updatePromptImageButton();
     } else if (target.id === "partsBoardImage") {
       updatePartsBoardButton();
+    } else if (target.classList.contains("dynamic-asset")) {
+      const row = target.closest(".dynamic-asset-row");
+      if (row) renderImageControl(row.querySelector(".dynamic-asset-btn"), path, false);
     } else {
       const row = target.closest(".choice");
       if (row) renderImageControl(row.querySelector(".choice-image-btn"), path, true);
@@ -837,7 +1299,7 @@
 
   function renderChoiceRowsFrom(choices) {
     const type = currentType();
-    const withImage = type === "image_choice" || type === "animal_sound";
+    const withImage = type === "image_choice" || type === "animal_sound" || type === "audio";
     const host = $("choiceRows");
     host.innerHTML = choices.map((choice, index) => {
       const imageCell = withImage
@@ -889,9 +1351,7 @@
   }
 
   function buildSoundOptions() {
-    const options = SOUNDS
-      .map((sound) => `<option value="${escapeHtml(sound.id)}">${escapeHtml(sound.label)}</option>`)
-      .join("");
+    const options = soundOptionsHtml();
     $("animalSound").innerHTML = options;
     $("puzzleAnimal").innerHTML = options;
   }
@@ -899,6 +1359,22 @@
   function soundLabel(sound) {
     const language = $("packLanguage").value || "de";
     return language.startsWith("en") ? (sound.en || sound.label) : sound.label;
+  }
+
+  function soundOptionsHtml(selected = "") {
+    const groups = new Map();
+    SOUNDS.forEach((sound) => {
+      const category = SOUND_CATEGORY_ORDER.includes(sound.category) ? sound.category : "everyday";
+      if (!groups.has(category)) groups.set(category, []);
+      groups.get(category).push(sound);
+    });
+    const categories = [...SOUND_CATEGORY_ORDER, ...groups.keys()].filter((category, index, all) =>
+      groups.has(category) && all.indexOf(category) === index);
+    return categories.map((category) => {
+      const options = groups.get(category).map((sound) =>
+        `<option value="${escapeHtml(sound.id)}" ${sound.id === selected ? "selected" : ""}>${escapeHtml(soundLabel(sound))}</option>`).join("");
+      return `<optgroup label="${escapeHtml(SOUND_CATEGORY_LABELS[category] || category)}">${options}</optgroup>`;
+    }).join("");
   }
 
   function animalChoices(animalId) {
@@ -1056,7 +1532,7 @@
 
   function applyAnimalChoices() {
     const sound = selectedSound();
-    if (!sound) { toast("Keine Tierstimme ausgewählt."); return; }
+    if (!sound) { toast("Kein Geräusch ausgewählt."); return; }
     renderChoiceRowsFrom(animalChoices(sound.id));
     renderPreview();
   }
@@ -1100,6 +1576,7 @@
   $("subject").addEventListener("change", () => {
     const subject = $("subject").value;
     if ((subject === "fill_english") && Number($("grade").value) === 0) $("grade").value = "1";
+    syncTypeOptions();
     renderPreview();
   });
   $("grade").addEventListener("change", renderPreview);
@@ -1115,6 +1592,8 @@
     const correct = choices.find((choice) => choice.correct);
     const puzzle = type === "puzzle" ? readPuzzle() : null;
     const parts = type === "place_parts" ? readPlaceParts() : null;
+    const dynamic = readDynamicValues(type);
+    const values = dynamic.values;
     let answer = choiceMode ? (correct ? correct.label : "") : $("answer").value.trim();
     let taskChoices = choices;
     if (puzzle) {
@@ -1126,6 +1605,13 @@
       answer = placePartsAnswer(parts);
       taskChoices = [];
     }
+    if (type === "size_tap") {
+      answer = String(values.answer || "");
+    } else if (type === "bar_model") {
+      answer = computeGenericAnswer(type, values, dynamic.extras, taskChoices);
+    } else if (!answer) {
+      answer = computeGenericAnswer(type, values, dynamic.extras, taskChoices);
+    }
     const task = {
       type: type === "image_prompt" ? "choice" : (type === "image_choice" ? "choice" : (type === "animal_sound" ? "audio" : type)),
       formType: type,
@@ -1133,19 +1619,70 @@
       spoken: $("spoken").value.trim(),
       hint: $("hint").value.trim(),
       promptImage: $("promptImage").value.trim(),
-      animal: type === "animal_sound" ? $("animalSound").value : (puzzle && puzzle.kind === "sound_picture" ? puzzle.animal : ""),
+      animal: (type === "animal_sound" || type === "audio") ? $("animalSound").value : (puzzle && puzzle.kind === "sound_picture" ? puzzle.animal : ""),
       answer: answer,
       choices: taskChoices,
       hadImageChoice: type === "image_choice",
       puzzle: puzzle,
-      parts: parts
+      parts: parts,
+      fields: values,
+      extras: dynamic.extras,
+      items: type === "size_tap" ? values.items : undefined,
+      formErrors: dynamic.errors
     };
     return task;
   }
 
   function taskErrors(task) {
     const errors = [];
+    if (Array.isArray(task.formErrors)) errors.push(...task.formErrors);
     if (!task.prompt) errors.push("Die Frage fehlt.");
+    const fields = task.fields || {};
+    const extras = task.extras || {};
+    if (task.formType === "size_tap") {
+      const items = Array.isArray(task.items) ? task.items : [];
+      if (items.length < 4 || items.length > 6) errors.push("Größen tippen: 4 bis 6 Formen anlegen.");
+      const ids = items.map((item) => String(item.id || ""));
+      if (new Set(ids).size !== ids.length) errors.push("Größen tippen: IDs müssen eindeutig sein.");
+      if (!task.answer) errors.push("Größen tippen: Lösung fehlt.");
+      const shape = String(fields.shape || "dot");
+      const target = String(fields.target || "largest");
+      if (["dot", "image"].includes(shape) && !["smallest", "largest"].includes(target)) {
+        errors.push("Punkte/Bilder unterstützen nur größte oder kleinste.");
+      }
+      if (["bar", "ring"].includes(shape) && !["thinnest", "thickest"].includes(target)) {
+        errors.push("Balken/Ringe unterstützen nur dickste oder dünnste.");
+      }
+    }
+    if (task.formType === "code") {
+      const start = fields.start || {};
+      const goal = fields.goal || {};
+      const valid = (cell) => Number.isInteger(Number(cell.x)) && Number.isInteger(Number(cell.y))
+        && Number(cell.x) >= 0 && Number(cell.x) <= 4 && Number(cell.y) >= 0 && Number(cell.y) <= 4;
+      if (!valid(start) || !valid(goal)) errors.push("Programmieren: Start und Ziel müssen im 5×5-Feld liegen.");
+      else if (Number(start.x) === Number(goal.x) && Number(start.y) === Number(goal.y)) errors.push("Programmieren: Start und Ziel dürfen nicht gleich sein.");
+    }
+    if (task.formType === "order" && (!Array.isArray(fields.tiles) || fields.tiles.length < 2)) {
+      errors.push("Reihenfolge: mindestens zwei Kacheln anlegen.");
+    }
+    if (["match_pairs", "memory"].includes(task.formType) && (!Array.isArray(fields.pairs) || !fields.pairs.length)) {
+      errors.push("Paare: mindestens ein Paar anlegen.");
+    }
+    if (task.formType === "sort_bins" && (!Array.isArray(fields.bins) || !fields.bins.length)) {
+      errors.push("Sortieren: mindestens einen Korb anlegen.");
+    }
+    if (task.formType === "sort_bins" && (!Array.isArray(extras.tiles) || !extras.tiles.length)) {
+      errors.push("Sortieren: mindestens eine Karte in den Zusatzfeldern anlegen.");
+    }
+    if (task.formType === "scene_tap" && !task.answer) {
+      errors.push("Bild antippen: richtige Bild-ID als Lösung eintragen.");
+    }
+    if (task.formType === "drag_count" && !/^\d+$/.test(String(task.answer))) {
+      errors.push("Mengen ziehen: Lösung muss eine Zahl sein.");
+    }
+    if (task.formType === "code" && !String(fields.mode || "").trim()) {
+      errors.push("Programmieren: Aufgabenart fehlt.");
+    }
     if (task.formType === "choice" || task.formType === "image_prompt") {
       const filled = task.choices.filter((choice) => choice.label);
       if (filled.length < 2) errors.push("Mindestens zwei Antworten eintragen.");
@@ -1159,13 +1696,22 @@
     }
     if (task.formType === "animal_sound") {
       const sound = SOUNDS.find((item) => item.id === task.animal);
-      if (!sound) errors.push("Bitte eine Tierstimme wählen.");
+      if (!sound) errors.push("Bitte ein Geräusch wählen.");
       const filled = task.choices.filter((choice) => choice.label);
-      if (filled.length < 2) errors.push("Mindestens zwei Tierbilder als Antworten.");
+      if (filled.length < 2) errors.push("Mindestens zwei Bilder als Antworten.");
       if (!task.choices.some((choice) => choice.correct && choice.label)) errors.push("Richtige Antwort ankreuzen.");
       if (sound && !filled.some((choice) => choice.label === soundLabel(sound))) {
-        errors.push("Das gewählte Tier muss unter den Antworten sein.");
+        errors.push("Das gewählte Geräusch muss unter den Antworten sein.");
       }
+    }
+    if (hasChoices(task.formType) && !["choice", "image_prompt", "image_choice", "animal_sound"].includes(task.formType)) {
+      const filled = (task.choices || []).filter((choice) => choice.label);
+      if (filled.length < 2) errors.push("Mindestens zwei Antworten eintragen.");
+      if (task.formType !== "bar_model" && !(task.choices || []).some((choice) => choice.correct && choice.label)) {
+        errors.push("Richtige Antwort ankreuzen.");
+      }
+      const labels = (task.choices || []).map((choice) => choice.label).filter(Boolean);
+      if (new Set(labels).size !== labels.length) errors.push("Antworten müssen unterschiedlich sein.");
     }
     if (task.formType === "dictation") {
       if (!task.answer) errors.push("Die Lösung fehlt.");
@@ -1191,9 +1737,9 @@
       } else if (puzzle.kind === "number_trace") {
         if (!/^[0-9]$/.test(puzzle.glyph)) errors.push("Zahl nachspuren: eine Ziffer 0–9 wählen.");
       } else if (puzzle.kind === "sound_picture") {
-        if (!SOUNDS.some((sound) => sound.id === puzzle.animal)) errors.push("Geräusch zu Bild: Tierstimme wählen.");
-        if (task.choices.filter((choice) => choice.label).length < 2) errors.push("Geräusch zu Bild: mindestens zwei Tierbilder.");
-        if (!task.choices.some((choice) => choice.correct && choice.label)) errors.push("Geräusch zu Bild: richtiges Tier fehlt.");
+        if (!SOUNDS.some((sound) => sound.id === puzzle.animal)) errors.push("Geräusch zu Bild: Geräusch wählen.");
+        if (task.choices.filter((choice) => choice.label).length < 2) errors.push("Geräusch zu Bild: mindestens zwei Bilder.");
+        if (!task.choices.some((choice) => choice.correct && choice.label)) errors.push("Geräusch zu Bild: richtiges Bild fehlt.");
       }
       if (task.answer === "" || task.answer === "null" || task.answer === "undefined") {
         errors.push("Puzzle-Lösung konnte nicht berechnet werden.");
@@ -1228,6 +1774,388 @@
     return errors;
   }
 
+  // ---------- Testmodus ----------
+  function testNormalize(value) {
+    return String(value == null ? "" : value).trim().replace(/\s+/g, " ").toLocaleLowerCase("de-DE");
+  }
+
+  function testValuesMatch(given, expected) {
+    const left = testNormalize(given);
+    const right = testNormalize(expected);
+    if (!right) return false;
+    const numberPattern = /^[-+]?\d+(?:[.,]\d+)?$/;
+    if (numberPattern.test(left) && numberPattern.test(right)) {
+      return Math.abs(Number(left.replace(",", ".")) - Number(right.replace(",", "."))) < 1e-6;
+    }
+    return left === right;
+  }
+
+  function setTestFeedback(text, ok) {
+    const el = $("testFeedback");
+    el.textContent = text;
+    el.className = "test-feedback " + (ok ? "ok" : "bad");
+  }
+
+  function testChoiceButtons(choices) {
+    return (Array.isArray(choices) ? choices : []).map((choice) => {
+      const label = typeof choice === "string" ? choice : String(choice.label || choice.value || "");
+      const image = typeof choice === "object" && choice.image
+        ? `<img src="${escapeHtml(assetSrc(choice.image))}" alt="" onerror="this.style.display='none'">`
+        : "";
+      return `<button class="preview-choice test-choice" type="button" data-test-value="${escapeHtml(label)}">${image}${escapeHtml(label)}</button>`;
+    }).filter((html) => html.includes("data-test-value=\"\"") === false).join("");
+  }
+
+  function testInputRow(placeholder, type = "text") {
+    return `<div class="test-input-row">
+      <input id="testAnswerInput" type="${type}" placeholder="${escapeHtml(placeholder)}">
+      <button class="btn primary" id="testCheck" type="button">Prüfen</button>
+    </div>`;
+  }
+
+  function openTest() {
+    const task = readForm();
+    const errors = taskErrors(task);
+    if (errors.length) { toast(errors[0]); return; }
+    if (!task.answer && task.formType !== "code") {
+      toast("Bitte zuerst eine Lösung eintragen oder berechnen lassen.");
+      return;
+    }
+    testState = { task, order: [], assignments: {}, selected: "", wrongIndex: -1, fix: "", done: false };
+    $("testOverlay").hidden = false;
+    $("testRetry").style.display = "none";
+    $("testSolution").style.display = task.answer ? "" : "none";
+    setTestFeedback("", true);
+    renderTest();
+  }
+
+  function closeTest() {
+    $("testOverlay").hidden = true;
+    testState = null;
+    $("testFeedback").textContent = "";
+    $("testFeedback").className = "test-feedback";
+  }
+
+  function resetTest() {
+    if (!testState) return;
+    testState.order = [];
+    testState.assignments = {};
+    testState.selected = "";
+    testState.wrongIndex = -1;
+    testState.fix = "";
+    testState.done = false;
+    $("testRetry").style.display = "none";
+    $("testSolution").style.display = testState.task.answer ? "" : "none";
+    setTestFeedback("", true);
+    renderTest();
+  }
+
+  function renderTest() {
+    if (!testState) return;
+    const task = testState.task;
+    const type = task.formType;
+    const subject = SUBJECT_LABELS[$("subject").value] || $("subject").value;
+    const grade = GRADES[Number($("grade").value)] || "";
+    $("testSubtitle").textContent = `${typeLabel(type)} · ${subject} · ${grade}`;
+    const prompt = task.prompt || "(Frage fehlt)";
+    const image = task.promptImage
+      ? `<img class="preview-image" src="${escapeHtml(assetSrc(task.promptImage))}" alt="" onerror="this.style.display='none'">`
+      : "";
+    let body = "";
+    const fields = task.fields || {};
+    const extras = task.extras || {};
+    if (["choice", "image_prompt", "image_choice", "animal_sound", "audio", "drag", "teach_fill", "learn_quiz", "visual_choice", "bar_model"].includes(type)) {
+      body = testChoiceButtons(task.choices);
+    } else if (type === "dictation" || type === "keyboard") {
+      body = testInputRow("Antwort schreiben …");
+    } else if (type === "numpad" || type === "visual_numpad" || type === "drag_count") {
+      body = testInputRow("Zahl eingeben …", "number");
+    } else if (type === "puzzle") {
+      const puzzle = task.puzzle || {};
+      if (puzzle.kind === "clock_read" || puzzle.kind === "sound_picture") {
+        body = testChoiceButtons(task.choices);
+      } else if (puzzle.kind === "number_trace") {
+        body = `<div class="preview-trace">${escapeHtml(puzzle.glyph || "")}</div>
+          <div class="test-note">Fahre die Ziffer mit dem Finger nach und tippe dann auf „Fertig“.</div>
+          <div class="test-input-row"><button class="btn primary" id="testDone" type="button">Fertig</button></div>`;
+      } else {
+        body = testInputRow("Lösung eingeben …", puzzle.kind === "number_house" ? "number" : "text");
+      }
+    } else if (type === "size_tap") {
+      const items = Array.isArray(task.items) ? task.items : [];
+      const shape = String(fields.shape || "dot");
+      const palette = { teal: "#0E8C99", orange: "#F0A04B", purple: "#9670B0", blue: "#5C86C8", red: "#D63C3C", green: "#5CB85C" };
+      const accent = palette[String(fields.color || "teal")] || palette.teal;
+      const scale = 0.9;
+      const buttons = items.map((item) => {
+        const x = Number(item.x || 0) * scale;
+        const y = Number(item.y || 0) * scale;
+        if (shape === "bar") {
+          const w = Number(item.w || 100) * scale;
+          const h = Math.max(4, Number(item.h || 10) * scale);
+          return `<button class="test-size-item" type="button" data-test-value="${escapeHtml(item.id)}" style="left:${x - w / 2}px;top:${y - h / 2}px;width:${w}px;height:${h}px;border-radius:999px;background:${accent}"></button>`;
+        }
+        if (shape === "ring") {
+          const r = Number(item.r || 30) * scale;
+          const t = Math.max(2, Number(item.t || 8) * scale);
+          return `<button class="test-size-item" type="button" data-test-value="${escapeHtml(item.id)}" style="left:${x - r - t / 2}px;top:${y - r - t / 2}px;width:${(r + t / 2) * 2}px;height:${(r + t / 2) * 2}px;border:${t}px solid ${accent};border-radius:50%;box-sizing:border-box"></button>`;
+        }
+        const size = Math.max(10, Number(item.size || 20) * scale);
+        return `<button class="test-size-item" type="button" data-test-value="${escapeHtml(item.id)}" style="left:${x - size / 2}px;top:${y - size / 2}px;width:${size}px;height:${size}px;border-radius:${shape === "image" ? "12px" : "50%"};background:${accent}"></button>`;
+      }).join("");
+      body = `<div class="test-size-board">${buttons}</div>`;
+    } else if (type === "scene_tap") {
+      const items = Array.isArray(fields.items) ? fields.items : [];
+      body = `<div class="preview-choices">${items.map((item) => `
+        <button class="preview-choice test-choice" type="button" data-test-value="${escapeHtml(item.id)}">
+          ${item.image ? `<img src="${escapeHtml(assetSrc(item.image))}" alt="" onerror="this.style.display='none'">` : ""}
+          ${escapeHtml(item.label || item.id || "")}
+        </button>`).join("")}</div>`;
+    } else if (type === "order") {
+      const tiles = Array.isArray(fields.tiles) ? fields.tiles : [];
+      body = `<div class="test-note" id="testOrderList">Noch keine Kachel gewählt.</div>
+        <div class="preview-choices">${tiles.map((tile) => `
+          <button class="preview-choice test-choice" type="button" data-test-order="${escapeHtml(tile)}">${escapeHtml(tile)}</button>`).join("")}</div>
+        <div class="test-input-row"><button class="btn primary" id="testCheckOrder" type="button">Reihenfolge prüfen</button></div>`;
+    } else if (type === "story") {
+      const cards = Array.isArray(fields.cards) ? fields.cards : [];
+      body = `<div class="test-note" id="testOrderList">Noch keine Karte gewählt.</div>
+        <div class="preview-choices">${cards.map((card) => `
+          <button class="preview-choice test-choice" type="button" data-test-story="${escapeHtml(card.value || card.label || "")}">${escapeHtml(card.label || card.value || "")}</button>`).join("")}</div>
+        <div class="test-input-row"><button class="btn primary" id="testCheckStory" type="button">Geschichte prüfen</button></div>`;
+    } else if (type === "place_parts") {
+      const parts = task.parts || {};
+      const pieces = Array.isArray(parts.pieces) ? parts.pieces : [];
+      const slots = Array.isArray(parts.slots) ? parts.slots : [];
+      body = `<div class="preview-choices">${pieces.map((piece) => `
+        <button class="preview-choice test-choice" type="button" data-test-piece="${escapeHtml(piece.id)}">
+          ${piece.image ? `<img src="${escapeHtml(assetSrc(piece.image))}" alt="" onerror="this.style.display='none'">` : ""}
+          ${escapeHtml(piece.label || piece.id || "")}
+        </button>`).join("")}</div>
+        <div style="margin-top:12px">${slots.map((slot) => `
+          <button class="test-slot" type="button" data-test-slot="${escapeHtml(slot.id)}">${escapeHtml(slot.label || slot.id)}</button>`).join("")}</div>
+        <div class="test-input-row"><button class="btn primary" id="testCheckParts" type="button">Zuordnung prüfen</button></div>`;
+    } else if (type === "sort_bins") {
+      const bins = Array.isArray(fields.bins) ? fields.bins : [];
+      const tiles = Array.isArray(extras.tiles) ? extras.tiles : [];
+      body = `<div class="preview-choices">${tiles.map((tile) => `
+        <button class="preview-choice test-choice" type="button" data-test-tile="${escapeHtml(tile.value || tile.label || "")}">${escapeHtml(tile.label || tile.value || "")}</button>`).join("")}</div>
+        <div style="margin-top:12px">${bins.map((bin) => `
+          <button class="test-slot" type="button" data-test-bin="${escapeHtml(bin.id)}">${escapeHtml(bin.label || bin.id)}</button>`).join("")}</div>
+        <div class="test-input-row"><button class="btn primary" id="testCheckBins" type="button">Zuordnung prüfen</button></div>`;
+    } else if (type === "spot_error") {
+      const tokens = Array.isArray(fields.tokens) ? fields.tokens : [];
+      body = `<div class="test-note">Tippe das falsche Wort an.</div>
+        <div>${tokens.map((token, index) => `
+          <button class="test-word" type="button" data-test-token="${index}">${escapeHtml(token)}</button>`).join("")}</div>
+        <div id="testFixChoices" style="margin-top:12px"></div>`;
+    } else if (type === "experiment") {
+      const predictChoices = Array.isArray(fields.predict_choices) ? fields.predict_choices : [];
+      const explainChoices = Array.isArray(fields.explain_choices) ? fields.explain_choices : [];
+      body = `<label class="field">Vermutung</label>
+        <select id="testPredict">${predictChoices.map((choice) => `<option value="${escapeHtml(choice)}">${escapeHtml(choice)}</option>`).join("")}</select>
+        <label class="field">Erklärung</label>
+        <select id="testExplain">${explainChoices.map((choice) => `<option value="${escapeHtml(choice)}">${escapeHtml(choice)}</option>`).join("")}</select>
+        <div class="test-input-row"><button class="btn primary" id="testCheckExperiment" type="button">Prüfen</button></div>`;
+    } else if (type === "code") {
+      body = `<div class="test-note">Programmieraufgaben werden nach dem Speichern über „Starten“ im Eltern-Generator getestet.</div>`;
+    } else if (["number_line", "balance", "clock_set", "trace", "tap_rhythm", "money_pay"].includes(type)) {
+      const placeholders = {
+        number_line: "Zahl eingeben …",
+        balance: "Gewicht links …",
+        clock_set: "z. B. 03:30",
+        trace: "Zeichen / Form …",
+        tap_rhythm: "Anzahl Silben …",
+        money_pay: "z. B. 3,50"
+      };
+      body = testInputRow(placeholders[type] || "Antwort eingeben …", type === "balance" || type === "tap_rhythm" ? "number" : "text");
+    } else {
+      body = `<div class="test-note">Für diesen Aufgabentyp zeigt der Testmodus die Lösung. Die vollständige Interaktion bietet der Eltern-Generator.</div>`;
+    }
+    $("testStage").innerHTML = `
+      <div class="preview-card">
+        <img class="mascot" src="../assets/mascot/hd/fill_cheer.png" alt="" onerror="this.style.display='none'">
+        ${image}
+        <div class="preview-prompt">${escapeHtml(prompt)}</div>
+        ${body}
+      </div>`;
+    bindTestInteractions();
+  }
+
+  function markTestValues(expected, given) {
+    document.querySelectorAll("#testStage [data-test-value]").forEach((button) => {
+      button.classList.remove("correct", "wrong");
+      if (testValuesMatch(button.dataset.testValue, expected)) button.classList.add("correct");
+      else if (given && testValuesMatch(button.dataset.testValue, given)) button.classList.add("wrong");
+    });
+  }
+
+  function checkTestAnswer(given) {
+    if (!testState) return;
+    let value = String(given == null ? "" : given);
+    if (testState.task.formType === "money_pay") {
+      const cleaned = value.replace("€", "").trim().replace(",", ".");
+      if (/^\d+(\.\d{1,2})?$/.test(cleaned)) {
+        const parts = cleaned.split(".");
+        value = String(Number(parts[0]) * 100 + Number((parts[1] || "0").padEnd(2, "0").slice(0, 2)));
+      }
+    }
+    const expected = String(testState.task.answer || "");
+    const correct = testValuesMatch(value, expected);
+    markTestValues(expected, value);
+    if (correct) {
+      testState.done = true;
+      setTestFeedback("Richtig! Du bist fertig – zurück zum Bearbeiten.", true);
+      $("testRetry").style.display = "";
+      $("testSolution").style.display = "none";
+      playTestSuccessPulse();
+    } else {
+      setTestFeedback(`Fast! Richtig wäre: ${expected}`, false);
+      $("testRetry").style.display = "";
+    }
+  }
+
+  function playTestSuccessPulse() {
+    // Im Browser gibt es keinen Godot-SFXManager; ein kurzer visueller Impuls reicht.
+    const stage = $("testStage");
+    stage.animate(
+      [{ transform: "scale(1)" }, { transform: "scale(1.012)" }, { transform: "scale(1)" }],
+      { duration: 260, easing: "ease-out" }
+    );
+  }
+
+  function showTestSolution() {
+    if (!testState) return;
+    const expected = String(testState.task.answer || "–");
+    setTestFeedback("Lösung: " + expected, true);
+    markTestValues(expected, "");
+    $("testRetry").style.display = "";
+  }
+
+  function updateTestOrderList(text) {
+    const list = $("testOrderList");
+    if (list) list.textContent = text;
+  }
+
+  function bindTestInteractions() {
+    const stage = $("testStage");
+    if (!stage) return;
+    stage.querySelectorAll("[data-test-value]").forEach((button) => {
+      button.addEventListener("click", () => checkTestAnswer(button.dataset.testValue));
+    });
+    const check = $("testCheck");
+    if (check) {
+      check.addEventListener("click", () => checkTestAnswer($("testAnswerInput").value));
+    }
+    const done = $("testDone");
+    if (done) done.addEventListener("click", () => checkTestAnswer(testState.task.answer));
+    stage.querySelectorAll("[data-test-order]").forEach((button) => {
+      button.addEventListener("click", () => {
+        testState.order.push(button.dataset.testOrder);
+        button.classList.add("selected");
+        updateTestOrderList("Gewählt: " + testState.order.join(" → "));
+      });
+    });
+    const checkOrder = $("testCheckOrder");
+    if (checkOrder) {
+      checkOrder.addEventListener("click", () => {
+        const joiner = String((testState.task.fields || {}).joiner || "");
+        checkTestAnswer(testState.order.join(joiner));
+      });
+    }
+    stage.querySelectorAll("[data-test-story]").forEach((button) => {
+      button.addEventListener("click", () => {
+        testState.order.push(button.dataset.testStory);
+        button.classList.add("selected");
+        updateTestOrderList("Gewählt: " + testState.order.join(" → "));
+      });
+    });
+    const checkStory = $("testCheckStory");
+    if (checkStory) {
+      checkStory.addEventListener("click", () => {
+        const fields = testState.task.fields || {};
+        const cards = (fields.cards || []).map((card) => String(card.value ?? card.label ?? ""));
+        const questions = (fields.questions || []).map((question) => String(question.answer || ""));
+        checkTestAnswer(`${cards.join(">")}|${questions.join(">")}`);
+      });
+    }
+    stage.querySelectorAll("[data-test-piece]").forEach((button) => {
+      button.addEventListener("click", () => {
+        testState.selected = button.dataset.testPiece;
+        stage.querySelectorAll("[data-test-piece]").forEach((other) => other.classList.remove("selected"));
+        button.classList.add("selected");
+      });
+    });
+    stage.querySelectorAll("[data-test-slot]").forEach((button) => {
+      button.addEventListener("click", () => {
+        if (!testState.selected) { toast("Bitte zuerst ein Teil auswählen."); return; }
+        testState.assignments[button.dataset.testSlot] = testState.selected;
+        const piece = (testState.task.parts.pieces || []).find((entry) => entry.id === testState.selected);
+        button.textContent = piece ? (piece.label || piece.id) : testState.selected;
+        button.classList.add("filled");
+        testState.selected = "";
+        stage.querySelectorAll("[data-test-piece]").forEach((other) => other.classList.remove("selected"));
+      });
+    });
+    const checkParts = $("testCheckParts");
+    if (checkParts) {
+      checkParts.addEventListener("click", () => {
+        const slots = Object.entries(testState.assignments).map(([id, piece]) => ({ id, piece }));
+        checkTestAnswer(placePartsAnswer({ slots }));
+      });
+    }
+    stage.querySelectorAll("[data-test-tile]").forEach((button) => {
+      button.addEventListener("click", () => {
+        testState.selected = button.dataset.testTile;
+        stage.querySelectorAll("[data-test-tile]").forEach((other) => other.classList.remove("selected"));
+        button.classList.add("selected");
+      });
+    });
+    stage.querySelectorAll("[data-test-bin]").forEach((button) => {
+      button.addEventListener("click", () => {
+        if (!testState.selected) { toast("Bitte zuerst eine Karte auswählen."); return; }
+        testState.assignments[testState.selected] = button.dataset.testBin;
+        button.classList.add("filled");
+        testState.selected = "";
+        stage.querySelectorAll("[data-test-tile]").forEach((other) => other.classList.remove("selected"));
+      });
+    });
+    const checkBins = $("testCheckBins");
+    if (checkBins) {
+      checkBins.addEventListener("click", () => {
+        const fields = testState.task.fields || {};
+        const extras = testState.task.extras || {};
+        const bins = fields.bins || [];
+        const tiles = extras.tiles || [];
+        const answer = bins.map((bin) => {
+          const names = tiles.filter((tile) => testState.assignments[tile.value] === bin.id).map((tile) => String(tile.value ?? tile.label ?? ""));
+          return `${bin.id}:${names.join(",")}`;
+        }).join("|");
+        checkTestAnswer(answer);
+      });
+    }
+    stage.querySelectorAll("[data-test-token]").forEach((button) => {
+      button.addEventListener("click", () => {
+        testState.wrongIndex = Number(button.dataset.testToken);
+        stage.querySelectorAll("[data-test-token]").forEach((other) => other.classList.remove("selected"));
+        button.classList.add("selected");
+        const fixes = (testState.task.extras || {}).fix_choices || [];
+        const host = $("testFixChoices");
+        host.innerHTML = `<div class="test-note">Wähle die richtige Korrektur:</div>` + fixes.map((fix) =>
+          `<button class="test-word" type="button" data-test-fix="${escapeHtml(fix)}">${escapeHtml(fix)}</button>`).join("");
+        host.querySelectorAll("[data-test-fix]").forEach((fixButton) => {
+          fixButton.addEventListener("click", () => checkTestAnswer(`${testState.wrongIndex}:${fixButton.dataset.testFix}`));
+        });
+      });
+    });
+    const checkExperiment = $("testCheckExperiment");
+    if (checkExperiment) {
+      checkExperiment.addEventListener("click", () => {
+        checkTestAnswer(`${$("testPredict").value}|${$("testExplain").value}`);
+      });
+    }
+  }
+
   function updateTaskList() {
     const host = $("taskList");
     $("taskCount").textContent = `(${state.tasks.length})`;
@@ -1241,7 +2169,7 @@
         <div class="num">${index + 1}</div>
         <div class="text">
           <b>${escapeHtml(task.prompt || "(ohne Frage)")}</b>
-          <small>${escapeHtml(TYPE_LABELS[task.formType] || task.formType)}</small>
+          <small>${escapeHtml(typeLabel(task.formType))}</small>
         </div>
         <button class="delete" title="Aufgabe löschen">🗑</button>
       </div>`).join("");
@@ -1266,6 +2194,7 @@
     const task = state.tasks[index];
     if (!task) return;
     state.editingIndex = index;
+    populateTypeOptions(task.formType);
     $("taskType").value = task.formType;
     $("prompt").value = task.prompt;
     $("spoken").value = task.spoken || "";
@@ -1296,14 +2225,16 @@
     }
     updatePromptImageButton();
     $("answer").value = task.answer || "";
+    state.dynamicType = "";
+    populateDynamicFields(task.formType, task);
     updateFormVisibility();
     if (hasChoices(task.formType)) {
-      const rows = task.choices.map((choice) => ({
+      const rows = (Array.isArray(task.choices) ? task.choices : []).map((choice) => ({
         label: choice.label,
         image: choice.image || "",
         correct: choice.label === task.answer || choice.correct
       }));
-      renderChoiceRowsFrom(rows);
+      renderChoiceRowsFrom(rows.length ? rows : [makeChoice("", "", true), makeChoice("", "", false)]);
     }
     updateTaskList();
     renderPreview();
@@ -1336,7 +2267,9 @@
     $("promptImage").value = "";
     updatePromptImageButton();
     $("answer").value = "";
-    $("taskType").value = "choice";
+    populateTypeOptions("choice");
+    state.dynamicType = "";
+    populateDynamicFields(currentType());
     updateFormVisibility();
     renderChoiceRowsFrom([makeChoice("", "", true), makeChoice("", "", false)]);
     updateTaskList();
@@ -1371,7 +2304,14 @@
           ${escapeHtml(choice.label)}
         </div>`).join("");
     } else if (type === "animal_sound") {
-      body = `<div class="preview-input">🔊 Tierstimme …</div>` + draft.choices.filter((choice) => choice.label).map((choice) => `
+      body = `<div class="preview-input">🔊 Geräusch …</div>` + draft.choices.filter((choice) => choice.label).map((choice) => `
+        <div class="preview-choice">
+          ${choice.image ? `<img src="${escapeHtml(assetSrc(choice.image))}" alt="" onerror="this.style.display='none'">` : ""}
+          ${escapeHtml(choice.label)}
+        </div>`).join("");
+    } else if (hasChoices(type)) {
+      body = `<div class="preview-input">${type === "audio" ? "🔊 Hören … " : ""}Antwort wählen</div>` +
+        draft.choices.filter((choice) => choice.label).map((choice) => `
         <div class="preview-choice">
           ${choice.image ? `<img src="${escapeHtml(assetSrc(choice.image))}" alt="" onerror="this.style.display='none'">` : ""}
           ${escapeHtml(choice.label)}
@@ -1396,7 +2336,7 @@
       } else if (puzzle.kind === "number_trace") {
         body = `<div class="preview-trace">${escapeHtml(puzzle.glyph)}</div><div class="preview-note">Mit dem Finger nachspuren</div>`;
       } else if (puzzle.kind === "sound_picture") {
-        body = `<div class="preview-input">🔊 Tierstimme …</div>` + draft.choices.filter((choice) => choice.label).map((choice) => `
+        body = `<div class="preview-input">🔊 Geräusch …</div>` + draft.choices.filter((choice) => choice.label).map((choice) => `
           <div class="preview-choice">
             ${choice.image ? `<img src="${escapeHtml(assetSrc(choice.image))}" alt="" onerror="this.style.display='none'">` : ""}
             ${escapeHtml(choice.label)}
@@ -1416,6 +2356,53 @@
       body = `<div class="preview-input">🔊 Wort hören …</div>`;
     } else if (type === "numpad") {
       body = `<div class="preview-input">0 1 2 3 4 5 6 7 8 9 ✓</div>`;
+    } else if (type === "size_tap") {
+      const items = Array.isArray(draft.items) ? draft.items : [];
+      const shape = String((draft.fields || {}).shape || "dot");
+      const color = String((draft.fields || {}).color || "teal");
+      const palette = { teal: "#0E8C99", orange: "#F0A04B", purple: "#9670B0", blue: "#5C86C8", red: "#D63C3C", green: "#5CB85C" };
+      const accent = palette[color] || palette.teal;
+      const scale = 0.45;
+      const shapes = items.map((item) => {
+        const x = Number(item.x || 0) * scale;
+        const y = Number(item.y || 0) * scale;
+        if (shape === "bar") {
+          const w = Number(item.w || 100) * scale;
+          const h = Math.max(3, Number(item.h || 10) * scale);
+          return `<div style="position:absolute;left:${x - w / 2}px;top:${y - h / 2}px;width:${w}px;height:${h}px;border-radius:999px;background:${accent};box-shadow:0 2px 4px rgba(0,0,0,.15)"></div>`;
+        }
+        if (shape === "ring") {
+          const r = Number(item.r || 30) * scale;
+          const t = Math.max(2, Number(item.t || 8) * scale);
+          return `<div style="position:absolute;left:${x - r - t / 2}px;top:${y - r - t / 2}px;width:${(r + t / 2) * 2}px;height:${(r + t / 2) * 2}px;border-radius:50%;border:${t}px solid ${accent};box-sizing:border-box"></div>`;
+        }
+        const size = Math.max(8, Number(item.size || 20) * scale);
+        if (shape === "image") {
+          return `<div style="position:absolute;left:${x - size / 2}px;top:${y - size / 2}px;width:${size}px;height:${size}px;border-radius:10px;background:${accent};opacity:.85"></div>`;
+        }
+        return `<div style="position:absolute;left:${x - size / 2}px;top:${y - size / 2}px;width:${size}px;height:${size}px;border-radius:50%;background:${accent};box-shadow:0 2px 4px rgba(0,0,0,.15)"></div>`;
+      }).join("");
+      body = `<div style="position:relative;width:279px;height:162px;margin:0 auto;background:#FFFDF6;border:2px solid #DCE8EB;border-radius:16px;overflow:hidden">${shapes}</div>
+        <div class="preview-note">${items.length} Formen · Ziel: ${escapeHtml(String((draft.fields || {}).target || "largest"))}</div>`;
+    } else if (type === "order") {
+      const tiles = Array.isArray((draft.fields || {}).tiles) ? draft.fields.tiles : [];
+      body = `<div class="preview-note">Reihenfolge: ${escapeHtml(tiles.join(" → "))}</div>`;
+    } else if (type === "match_pairs" || type === "memory") {
+      const pairs = Array.isArray((draft.fields || {}).pairs) ? draft.fields.pairs : [];
+      body = `<div class="preview-note">${pairs.length} Paare</div>`;
+    } else if (type === "sort_bins") {
+      const bins = Array.isArray((draft.fields || {}).bins) ? draft.fields.bins : [];
+      body = `<div class="preview-note">${bins.length} Körbe</div>`;
+    } else if (type === "code") {
+      const fields = draft.fields || {};
+      body = `<div class="preview-note">5×5-Feld · Start (${escapeHtml(fields.start ? fields.start.x : 0)}, ${escapeHtml(fields.start ? fields.start.y : 0)}) · Ziel (${escapeHtml(fields.goal ? fields.goal.x : 4)}, ${escapeHtml(fields.goal ? fields.goal.y : 4)})</div>`;
+    } else {
+      const entries = Object.entries(draft.fields || {}).filter(([, value]) =>
+        value !== "" && value !== null && value !== undefined && !(Array.isArray(value) && !value.length));
+      body = entries.length
+        ? `<div class="preview-note">${entries.slice(0, 6).map(([key, value]) =>
+          `${escapeHtml(key)}: ${escapeHtml(Array.isArray(value) ? `${value.length} Einträge` : String(value))}`).join(" · ")}</div>`
+        : `<div class="preview-note">${escapeHtml(typeLabel(type))}</div>`;
     }
     $("previewHost").innerHTML = `
       <div class="preview-card">
@@ -1514,6 +2501,32 @@
       } else {
         base.answer = task.answer;
       }
+      if (task.fields && typeof task.fields === "object") {
+        Object.entries(task.fields).forEach(([key, value]) => {
+          if (key === "answer" || key === "items") return;
+          base[key] = value;
+        });
+      }
+      if (task.extras && typeof task.extras === "object") {
+        Object.entries(task.extras).forEach(([key, value]) => {
+          if (key === "answer" || key === "items") return;
+          base[key] = value;
+        });
+      }
+      if (task.formType === "size_tap") {
+        base.items = Array.isArray(task.items) ? task.items : [];
+        base.answer = task.answer;
+      }
+      if (hasChoices(task.formType) && !Array.isArray(base.choices) && Array.isArray(task.choices)) {
+        base.choices = task.choices.filter((choice) => choice.label).map((choice) => {
+          if (choice.image) return { value: choice.label, label: choice.label, image: choice.image };
+          return choice.label;
+        });
+        if (!base.answer) base.answer = (task.choices.find((choice) => choice.correct) || {}).label || "";
+      }
+      if (task.formType === "code") {
+        delete base.answer;
+      }
       return base;
     });
     return {
@@ -1567,10 +2580,19 @@
       }
       if (task.type === "audio" && task.animal) {
         if (!SOUNDS.some((sound) => sound.id === task.animal)) {
-          errors.push(`Aufgabe ${task.id}: unbekannte Tierstimme.`);
+          errors.push(`Aufgabe ${task.id}: unbekanntes Geräusch.`);
         }
         if (!Array.isArray(task.choices) || task.choices.length < 2) {
-          errors.push(`Aufgabe ${task.id}: mindestens zwei Tierbilder.`);
+          errors.push(`Aufgabe ${task.id}: mindestens zwei Bilder.`);
+        }
+        if (!task.answer) errors.push(`Aufgabe ${task.id}: richtige Antwort fehlt.`);
+        if (Array.isArray(task.choices) && !task.choices.some((choice) => (typeof choice === "string" ? choice : choice.value) === task.answer)) {
+          errors.push(`Aufgabe ${task.id}: Antwort kommt in den Auswahlmöglichkeiten nicht vor.`);
+        }
+      }
+      if (["drag", "teach_fill", "learn_quiz", "visual_choice", "bar_model", "audio"].includes(task.type)) {
+        if (!Array.isArray(task.choices) || task.choices.length < 2) {
+          errors.push(`Aufgabe ${task.id}: mindestens zwei Antworten.`);
         }
         if (!task.answer) errors.push(`Aufgabe ${task.id}: richtige Antwort fehlt.`);
         if (Array.isArray(task.choices) && !task.choices.some((choice) => (typeof choice === "string" ? choice : choice.value) === task.answer)) {
@@ -1608,8 +2630,8 @@
           if (!Array.isArray(task.waypoints) || task.waypoints.length < 3) errors.push(`Aufgabe ${task.id}: Nachspurpunkte fehlen.`);
           if (String(task.answer) !== String(task.glyph)) errors.push(`Aufgabe ${task.id}: Nachspur-Lösung passt nicht.`);
         } else if (kind === "sound_picture") {
-          if (!SOUNDS.some((sound) => sound.id === task.animal)) errors.push(`Aufgabe ${task.id}: Tierstimme fehlt.`);
-          if (!Array.isArray(task.choices) || task.choices.length < 2) errors.push(`Aufgabe ${task.id}: mindestens zwei Tierbilder.`);
+          if (!SOUNDS.some((sound) => sound.id === task.animal)) errors.push(`Aufgabe ${task.id}: Geräusch fehlt.`);
+          if (!Array.isArray(task.choices) || task.choices.length < 2) errors.push(`Aufgabe ${task.id}: mindestens zwei Bilder.`);
           if (!task.answer) errors.push(`Aufgabe ${task.id}: richtige Antwort fehlt.`);
           if (Array.isArray(task.choices) && !task.choices.some((choice) => (typeof choice === "string" ? choice : choice.value) === task.answer)) {
             errors.push(`Aufgabe ${task.id}: Antwort kommt in den Auswahlmöglichkeiten nicht vor.`);
@@ -1617,6 +2639,32 @@
         } else {
           errors.push(`Aufgabe ${task.id}: unbekannte Puzzle-Art.`);
         }
+      }
+      if (task.type === "size_tap") {
+        const items = Array.isArray(task.items) ? task.items : [];
+        if (items.length < 4 || items.length > 12) errors.push(`Aufgabe ${task.id}: 4 bis 12 Formen eintragen.`);
+        const ids = items.map((item) => String(item.id || ""));
+        if (new Set(ids).size !== ids.length) errors.push(`Aufgabe ${task.id}: Formen-IDs müssen eindeutig sein.`);
+        if (!ids.includes(String(task.answer))) errors.push(`Aufgabe ${task.id}: Lösung muss eine Form-ID sein.`);
+        const shape = String(task.shape || "dot");
+        const target = String(task.target || "largest");
+        if (["dot", "image"].includes(shape) && !["smallest", "largest"].includes(target)) {
+          errors.push(`Aufgabe ${task.id}: Punkte/Bilder unterstützen nur größte oder kleinste.`);
+        }
+        if (["bar", "ring"].includes(shape) && !["thinnest", "thickest"].includes(target)) {
+          errors.push(`Aufgabe ${task.id}: Balken/Ringe unterstützen nur dickste oder dünnste.`);
+        }
+        const valueOf = (item) => shape === "bar" ? Number(item.h) : (shape === "ring" ? Number(item.t) : Number(item.size));
+        const values = items.map(valueOf);
+        if (values.length) {
+          const extreme = ["smallest", "thinnest"].includes(target) ? Math.min(...values) : Math.max(...values);
+          if (values.filter((value) => value === extreme).length !== 1) errors.push(`Aufgabe ${task.id}: Zielgröße muss eindeutig sein.`);
+        }
+      }
+      if (task.type === "code") {
+        const valid = (cell) => cell && Number.isInteger(Number(cell.x)) && Number.isInteger(Number(cell.y))
+          && Number(cell.x) >= 0 && Number(cell.x) <= 4 && Number(cell.y) >= 0 && Number(cell.y) <= 4;
+        if (!valid(task.start) || !valid(task.goal)) errors.push(`Aufgabe ${task.id}: Start/Ziel im 5×5-Feld fehlt.`);
       }
       if (task.type === "place_parts") {
         if (!Array.isArray(task.pieces) || task.pieces.length < 2 || task.pieces.length > 8) {
@@ -1788,7 +2836,9 @@
     $("promptImage").value = "";
     updatePromptImageButton();
     $("answer").value = "";
-    $("taskType").value = "choice";
+    populateTypeOptions("choice");
+    state.dynamicType = "";
+    populateDynamicFields(currentType());
     updateFormVisibility();
     renderChoiceRowsFrom([makeChoice("", "", true), makeChoice("", "", false)]);
     updateTaskList();
@@ -1811,14 +2861,27 @@
   $("imageSearch").addEventListener("input", renderImageGrid);
   $("imageCategory").addEventListener("change", renderImageGrid);
   $("imageNone").addEventListener("click", () => setImageTarget(""));
+  $("testTask").addEventListener("click", openTest);
+  $("testClose").addEventListener("click", closeTest);
+  $("testBack").addEventListener("click", closeTest);
+  $("testRetry").addEventListener("click", resetTest);
+  $("testSolution").addEventListener("click", showTestSolution);
+  $("testOverlay").addEventListener("click", (event) => {
+    if (event.target === $("testOverlay")) closeTest();
+  });
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && !$("imageModal").hidden) closeImagePicker();
+    if (event.key !== "Escape") return;
+    if (!$("testOverlay").hidden) closeTest();
+    else if (!$("imageModal").hidden) closeImagePicker();
   });
 
   // Initialisierung
   buildSoundOptions();
   restoreDraft();
   buildImagePicker();
+  populateTypeOptions($("taskType").value || "choice");
+  state.dynamicType = "";
+  populateDynamicFields(currentType());
   updatePromptImageButton();
   updatePartsBoardButton();
   updateFormVisibility();

@@ -24,7 +24,7 @@ const SUPPORTED_SUBJECTS := [
 ]
 
 const SUPPORTED_TASK_TYPES := [
-	"mixed", "numpad", "visual_numpad", "drag_count", "choice", "drag", "audio",
+	"mixed", "numpad", "visual_numpad", "visual_choice", "drag_count", "choice", "drag", "audio",
 	"dictation", "keyboard", "order", "match_pairs", "memory", "sort_bins",
 	"size_tap", "scene_tap", "story", "spot_error", "number_line", "balance",
 	"bar_model", "clock_set", "money_pay", "trace", "tap_rhythm",
@@ -94,6 +94,49 @@ func get_sections(subject_id: String, grade: int) -> Array[Dictionary]:
 			section["_packed"] = true
 			result.append(section)
 	return result
+
+
+func get_all_lessons() -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	for pack in _packs:
+		var pack_id := str(pack.get("id", ""))
+		var pack_title := str(pack.get("title", ""))
+		var pack_version := str(pack.get("version", ""))
+		var pack_author := str(pack.get("author", ""))
+		var payload: Variant = pack.get("payload", {})
+		var created_at := str((payload as Dictionary).get("created_at", "")) if payload is Dictionary else ""
+		for entry_value in (pack.get("sections", []) as Array):
+			if not (entry_value is Dictionary):
+				continue
+			var entry := entry_value as Dictionary
+			var section_value: Variant = entry.get("section", {})
+			if not (section_value is Dictionary):
+				continue
+			result.append({
+				"source": "creator",
+				"pack_id": pack_id,
+				"pack_title": pack_title,
+				"pack_version": pack_version,
+				"pack_author": pack_author,
+				"created_at": created_at,
+				"language": str(pack.get("language", "de")),
+				"subject_id": str(entry.get("subject", "")),
+				"grade": int(entry.get("grade", 0)),
+				"section": (section_value as Dictionary).duplicate(true)
+			})
+	return result
+
+
+func get_section_by_id(subject_id: String, grade: int, section_id: String) -> Dictionary:
+	for lesson in get_all_lessons():
+		if str(lesson.get("subject_id", "")) != subject_id:
+			continue
+		if int(lesson.get("grade", -1)) != clampi(grade, 0, 4):
+			continue
+		var section: Dictionary = lesson.get("section", {}) as Dictionary
+		if str(section.get("id", "")) == section_id:
+			return section.duplicate(true)
+	return {}
 
 
 func merge_sections(base_sections: Array, subject_id: String, grade: int) -> Array[Dictionary]:
@@ -334,6 +377,32 @@ func validate_payload(payload: Dictionary) -> Dictionary:
 				return {"ok": false, "message": "Unbekannter Aufgabentyp: %s." % task_type}
 			if str(task.get("prompt", "")).strip_edges().is_empty() and str(task.get("spoken", "")).strip_edges().is_empty() and str(task.get("command", "")).strip_edges().is_empty():
 				return {"ok": false, "message": "Aufgabe %s hat keinen Text." % task_id}
+			var prompt_text := str(task.get("prompt", "")).strip_edges()
+			var prompt_lower := prompt_text.to_lower()
+			var generic_prompts := [
+				"wähle die richtige antwort.",
+				"ziehe das richtige wort in das feld.",
+				"ziehe die richtige antwort in das feld.",
+				"choose the correct answer.",
+				"drag the correct answer.",
+				"drag the correct picture.",
+			]
+			if prompt_lower in generic_prompts:
+				return {"ok": false, "message": "Aufgabe %s hat nur eine allgemeine Anweisung. Bitte die Frage ergänzen." % task_id}
+			var spoken_text := str(task.get("spoken", "")).strip_edges()
+			var animal_id := str(task.get("animal", "")).strip_edges()
+			var audio_ref := str(task.get("audio_path", task.get("audio", ""))).strip_edges()
+			var listening := false
+			for cue in ["welches wort hörst du", "welches geräusch hörst du", "hör zu", "höre zu", "listen", "hear", "sound"]:
+				if prompt_lower.contains(cue):
+					listening = true
+					break
+			if listening and task_type in ["choice", "drag"] and animal_id.is_empty() and audio_ref.is_empty():
+				if spoken_text.is_empty() or spoken_text.to_lower() == prompt_lower:
+					return {"ok": false, "message": "Aufgabe %s braucht ein gesprochenes Zielwort." % task_id}
+			if task_type == "audio" and animal_id.is_empty() and audio_ref.is_empty():
+				if spoken_text.is_empty() or spoken_text.to_lower() == prompt_lower:
+					return {"ok": false, "message": "Aufgabe %s braucht ein Geräusch oder ein gesprochenes Zielwort." % task_id}
 		total_tasks += tasks.size()
 		if total_tasks > MAX_TASKS_TOTAL:
 			return {"ok": false, "message": "Zu viele Aufgaben im Paket."}

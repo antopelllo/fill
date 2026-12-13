@@ -114,11 +114,61 @@
         },
         {
           "id": "su_k1_s01_t05",
-          "type": "learn_quiz",
+          "type": "sort_bins",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
+          "language": "de",
+          "choice_language": "de",
+          "passage": "Regen fällt aus Wolken. Wind ist bewegte Luft. Ein Regenbogen erscheint nach Regen und Sonne.",
+          "bins": [
+            {
+              "id": "stimmt",
+              "label": "stimmt"
+            },
+            {
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Regen fällt aus Wolken.",
+              "label": "Regen fällt aus Wolken.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Wind ist bewegte Luft.",
+              "label": "Wind ist bewegte Luft.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Ein Regenbogen erscheint nach Regen und Sonne.",
+              "label": "Ein Regenbogen erscheint nach Regen und Sonne.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Wind ist immer warm.",
+              "label": "Wind ist immer warm.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Regen kommt aus der Erde.",
+              "label": "Regen kommt aus der Erde.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Schnee fällt nur im Sommer.",
+              "label": "Schnee fällt nur im Sommer.",
+              "bin": "stimmt_nicht"
+            }
+          ],
+          "answer": "stimmt:Regen fällt aus Wolken.,Wind ist bewegte Luft.,Ein Regenbogen erscheint nach Regen und Sonne.|stimmt_nicht:Wind ist immer warm.,Regen kommt aus der Erde.,Schnee fällt nur im Sommer."
+        },
+        {
+          "id": "su_k1_s01_t06",
+          "type": "teach_fill",
           "prompt": "Was stimmt über Wetter?",
           "spoken": "Was stimmt über Wetter?",
-          "info_title": "Forscherwissen",
-          "info": "Regen fällt aus Wolken. Wind ist bewegte Luft. Ein Regenbogen erscheint nach Regen und Sonne. Bei Kälte kann Schnee fallen.",
           "language": "de",
           "choice_language": "de",
           "choices": [
@@ -126,57 +176,21 @@
             "Wind ist immer warm.",
             "Regen kommt aus der Erde."
           ],
-          "answer": "Regen fällt aus Wolken.",
-          "info_items": [
-            "Regen fällt aus Wolken.",
-            "Wind ist bewegte Luft.",
-            "Ein Regenbogen erscheint nach Regen und Sonne.",
-            "Bei Kälte kann Schnee fallen."
-          ]
-        },
-        {
-          "id": "su_k1_s01_t06",
-          "type": "learn_quiz",
-          "prompt": "Was hast du dir gemerkt?",
-          "spoken": "Was hast du dir gemerkt?",
-          "info_title": "Forscherwissen",
-          "info": "Regen fällt aus Wolken. Wind ist bewegte Luft. Ein Regenbogen erscheint nach Regen und Sonne. Bei Kälte kann Schnee fallen.",
-          "language": "de",
-          "choice_language": "de",
-          "choices": [
-            "Wind ist bewegte Luft.",
-            "Regen kommt aus der Erde.",
-            "Schnee fällt nur im Sommer."
-          ],
-          "answer": "Wind ist bewegte Luft.",
-          "info_items": [
-            "Regen fällt aus Wolken.",
-            "Wind ist bewegte Luft.",
-            "Ein Regenbogen erscheint nach Regen und Sonne.",
-            "Bei Kälte kann Schnee fallen."
-          ]
+          "answer": "Regen fällt aus Wolken."
         },
         {
           "id": "su_k1_s01_t07",
-          "type": "learn_quiz",
-          "prompt": "Welche Aussage passt zu Wetter?",
-          "spoken": "Welche Aussage passt zu Wetter?",
-          "info_title": "Forscherwissen",
-          "info": "Regen fällt aus Wolken. Wind ist bewegte Luft. Ein Regenbogen erscheint nach Regen und Sonne. Bei Kälte kann Schnee fallen.",
+          "type": "choice",
+          "prompt": "Was stimmt über Wetter?",
+          "spoken": "Was stimmt über Wetter?",
           "language": "de",
           "choice_language": "de",
           "choices": [
-            "Ein Regenbogen erscheint nach Regen und Sonne.",
-            "Schnee fällt nur im Sommer.",
-            "Wind ist immer warm."
-          ],
-          "answer": "Ein Regenbogen erscheint nach Regen und Sonne.",
-          "info_items": [
-            "Regen fällt aus Wolken.",
             "Wind ist bewegte Luft.",
-            "Ein Regenbogen erscheint nach Regen und Sonne.",
-            "Bei Kälte kann Schnee fallen."
-          ]
+            "Wind ist immer warm.",
+            "Regen kommt aus der Erde."
+          ],
+          "answer": "Wind ist bewegte Luft."
         },
         {
           "id": "su_k1_s01_t08",
@@ -357,11 +371,61 @@
         },
         {
           "id": "su_k1_s02_t05",
-          "type": "learn_quiz",
+          "type": "sort_bins",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
+          "language": "de",
+          "choice_language": "de",
+          "passage": "Fische leben im Wasser. Vögel bauen Nester. Frösche leben am Teich.",
+          "bins": [
+            {
+              "id": "stimmt",
+              "label": "stimmt"
+            },
+            {
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Fische leben im Wasser.",
+              "label": "Fische leben im Wasser.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Vögel bauen Nester.",
+              "label": "Vögel bauen Nester.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Frösche leben am Teich.",
+              "label": "Frösche leben am Teich.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Fische leben in der Wüste.",
+              "label": "Fische leben in der Wüste.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Vögel bauen Nester unter Wasser.",
+              "label": "Vögel bauen Nester unter Wasser.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Igel schlafen im Sommer im Schnee.",
+              "label": "Igel schlafen im Sommer im Schnee.",
+              "bin": "stimmt_nicht"
+            }
+          ],
+          "answer": "stimmt:Fische leben im Wasser.,Vögel bauen Nester.,Frösche leben am Teich.|stimmt_nicht:Fische leben in der Wüste.,Vögel bauen Nester unter Wasser.,Igel schlafen im Sommer im Schnee."
+        },
+        {
+          "id": "su_k1_s02_t06",
+          "type": "teach_fill",
           "prompt": "Was stimmt über Tiere & Lebensräume?",
           "spoken": "Was stimmt über Tiere & Lebensräume?",
-          "info_title": "Forscherwissen",
-          "info": "Fische leben im Wasser. Vögel bauen Nester. Frösche leben am Teich. Igel suchen im Winter einen geschützten Platz.",
           "language": "de",
           "choice_language": "de",
           "choices": [
@@ -369,57 +433,21 @@
             "Fische leben in der Wüste.",
             "Vögel bauen Nester unter Wasser."
           ],
-          "answer": "Fische leben im Wasser.",
-          "info_items": [
-            "Fische leben im Wasser.",
-            "Vögel bauen Nester.",
-            "Frösche leben am Teich.",
-            "Igel suchen im Winter einen geschützten Platz."
-          ]
-        },
-        {
-          "id": "su_k1_s02_t06",
-          "type": "learn_quiz",
-          "prompt": "Was hast du dir gemerkt?",
-          "spoken": "Was hast du dir gemerkt?",
-          "info_title": "Forscherwissen",
-          "info": "Fische leben im Wasser. Vögel bauen Nester. Frösche leben am Teich. Igel suchen im Winter einen geschützten Platz.",
-          "language": "de",
-          "choice_language": "de",
-          "choices": [
-            "Vögel bauen Nester.",
-            "Vögel bauen Nester unter Wasser.",
-            "Igel schlafen im Sommer im Schnee."
-          ],
-          "answer": "Vögel bauen Nester.",
-          "info_items": [
-            "Fische leben im Wasser.",
-            "Vögel bauen Nester.",
-            "Frösche leben am Teich.",
-            "Igel suchen im Winter einen geschützten Platz."
-          ]
+          "answer": "Fische leben im Wasser."
         },
         {
           "id": "su_k1_s02_t07",
-          "type": "learn_quiz",
-          "prompt": "Welche Aussage passt zu Tiere & Lebensräume?",
-          "spoken": "Welche Aussage passt zu Tiere & Lebensräume?",
-          "info_title": "Forscherwissen",
-          "info": "Fische leben im Wasser. Vögel bauen Nester. Frösche leben am Teich. Igel suchen im Winter einen geschützten Platz.",
+          "type": "choice",
+          "prompt": "Was stimmt über Tiere & Lebensräume?",
+          "spoken": "Was stimmt über Tiere & Lebensräume?",
           "language": "de",
           "choice_language": "de",
           "choices": [
-            "Frösche leben am Teich.",
-            "Igel schlafen im Sommer im Schnee.",
-            "Fische leben in der Wüste."
+            "Fische leben in der Wüste.",
+            "Vögel bauen Nester unter Wasser.",
+            "Vögel bauen Nester."
           ],
-          "answer": "Frösche leben am Teich.",
-          "info_items": [
-            "Fische leben im Wasser.",
-            "Vögel bauen Nester.",
-            "Frösche leben am Teich.",
-            "Igel suchen im Winter einen geschützten Platz."
-          ]
+          "answer": "Vögel bauen Nester."
         },
         {
           "id": "su_k1_s02_t08",
@@ -716,11 +744,61 @@
         },
         {
           "id": "su_k1_s03_t05",
-          "type": "learn_quiz",
+          "type": "sort_bins",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
+          "language": "de",
+          "choice_language": "de",
+          "passage": "Pflanzen brauchen Wasser. Pflanzen brauchen Licht. Wurzeln halten die Pflanze im Boden.",
+          "bins": [
+            {
+              "id": "stimmt",
+              "label": "stimmt"
+            },
+            {
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Pflanzen brauchen Wasser.",
+              "label": "Pflanzen brauchen Wasser.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Pflanzen brauchen Licht.",
+              "label": "Pflanzen brauchen Licht.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Wurzeln halten die Pflanze im Boden.",
+              "label": "Wurzeln halten die Pflanze im Boden.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Pflanzen brauchen keinen Boden.",
+              "label": "Pflanzen brauchen keinen Boden.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Wurzeln sind Blüten.",
+              "label": "Wurzeln sind Blüten.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Blätter sind unter der Erde.",
+              "label": "Blätter sind unter der Erde.",
+              "bin": "stimmt_nicht"
+            }
+          ],
+          "answer": "stimmt:Pflanzen brauchen Wasser.,Pflanzen brauchen Licht.,Wurzeln halten die Pflanze im Boden.|stimmt_nicht:Pflanzen brauchen keinen Boden.,Wurzeln sind Blüten.,Blätter sind unter der Erde."
+        },
+        {
+          "id": "su_k1_s03_t06",
+          "type": "teach_fill",
           "prompt": "Was stimmt über Pflanzen?",
           "spoken": "Was stimmt über Pflanzen?",
-          "info_title": "Forscherwissen",
-          "info": "Pflanzen brauchen Wasser. Pflanzen brauchen Licht. Wurzeln halten die Pflanze im Boden. Blätter nehmen Licht auf.",
           "language": "de",
           "choice_language": "de",
           "choices": [
@@ -728,57 +806,21 @@
             "Pflanzen brauchen keinen Boden.",
             "Wurzeln sind Blüten."
           ],
-          "answer": "Pflanzen brauchen Wasser.",
-          "info_items": [
-            "Pflanzen brauchen Wasser.",
-            "Pflanzen brauchen Licht.",
-            "Wurzeln halten die Pflanze im Boden.",
-            "Blätter nehmen Licht auf."
-          ]
-        },
-        {
-          "id": "su_k1_s03_t06",
-          "type": "learn_quiz",
-          "prompt": "Was hast du dir gemerkt?",
-          "spoken": "Was hast du dir gemerkt?",
-          "info_title": "Forscherwissen",
-          "info": "Pflanzen brauchen Wasser. Pflanzen brauchen Licht. Wurzeln halten die Pflanze im Boden. Blätter nehmen Licht auf.",
-          "language": "de",
-          "choice_language": "de",
-          "choices": [
-            "Pflanzen brauchen Licht.",
-            "Wurzeln sind Blüten.",
-            "Blätter sind unter der Erde."
-          ],
-          "answer": "Pflanzen brauchen Licht.",
-          "info_items": [
-            "Pflanzen brauchen Wasser.",
-            "Pflanzen brauchen Licht.",
-            "Wurzeln halten die Pflanze im Boden.",
-            "Blätter nehmen Licht auf."
-          ]
+          "answer": "Pflanzen brauchen Wasser."
         },
         {
           "id": "su_k1_s03_t07",
-          "type": "learn_quiz",
-          "prompt": "Welche Aussage passt zu Pflanzen?",
-          "spoken": "Welche Aussage passt zu Pflanzen?",
-          "info_title": "Forscherwissen",
-          "info": "Pflanzen brauchen Wasser. Pflanzen brauchen Licht. Wurzeln halten die Pflanze im Boden. Blätter nehmen Licht auf.",
+          "type": "choice",
+          "prompt": "Was stimmt über Pflanzen?",
+          "spoken": "Was stimmt über Pflanzen?",
           "language": "de",
           "choice_language": "de",
           "choices": [
-            "Wurzeln halten die Pflanze im Boden.",
-            "Blätter sind unter der Erde.",
+            "Wurzeln sind Blüten.",
+            "Pflanzen brauchen Licht.",
             "Pflanzen brauchen keinen Boden."
           ],
-          "answer": "Wurzeln halten die Pflanze im Boden.",
-          "info_items": [
-            "Pflanzen brauchen Wasser.",
-            "Pflanzen brauchen Licht.",
-            "Wurzeln halten die Pflanze im Boden.",
-            "Blätter nehmen Licht auf."
-          ]
+          "answer": "Pflanzen brauchen Licht."
         },
         {
           "id": "su_k1_s03_t08",
@@ -959,11 +1001,61 @@
         },
         {
           "id": "su_k1_s04_t05",
-          "type": "learn_quiz",
+          "type": "sort_bins",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
+          "language": "de",
+          "choice_language": "de",
+          "passage": "Mit den Augen sieht man. Mit den Ohren hört man. Die Haut fühlt warm und kalt. Die Nase riecht.",
+          "bins": [
+            {
+              "id": "stimmt",
+              "label": "stimmt"
+            },
+            {
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Mit den Augen sieht man.",
+              "label": "Mit den Augen sieht man.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Mit den Ohren hört man.",
+              "label": "Mit den Ohren hört man.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Die Haut fühlt warm und kalt.",
+              "label": "Die Haut fühlt warm und kalt.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Mit den Augen hört man.",
+              "label": "Mit den Augen hört man.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Die Haut sieht Farben.",
+              "label": "Die Haut sieht Farben.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Die Nase schmeckt.",
+              "label": "Die Nase schmeckt.",
+              "bin": "stimmt_nicht"
+            }
+          ],
+          "answer": "stimmt:Mit den Augen sieht man.,Mit den Ohren hört man.,Die Haut fühlt warm und kalt.|stimmt_nicht:Mit den Augen hört man.,Die Haut sieht Farben.,Die Nase schmeckt."
+        },
+        {
+          "id": "su_k1_s04_t06",
+          "type": "teach_fill",
           "prompt": "Was stimmt über Körper & Sinne?",
           "spoken": "Was stimmt über Körper & Sinne?",
-          "info_title": "Forscherwissen",
-          "info": "Mit den Augen sieht man. Mit den Ohren hört man. Die Haut fühlt warm und kalt. Die Nase riecht.",
           "language": "de",
           "choice_language": "de",
           "choices": [
@@ -971,57 +1063,15 @@
             "Mit den Augen hört man.",
             "Die Haut sieht Farben."
           ],
-          "answer": "Mit den Augen sieht man.",
-          "info_items": [
-            "Mit den Augen sieht man.",
-            "Mit den Ohren hört man.",
-            "Die Haut fühlt warm und kalt.",
-            "Die Nase riecht."
-          ]
-        },
-        {
-          "id": "su_k1_s04_t06",
-          "type": "learn_quiz",
-          "prompt": "Was hast du dir gemerkt?",
-          "spoken": "Was hast du dir gemerkt?",
-          "info_title": "Forscherwissen",
-          "info": "Mit den Augen sieht man. Mit den Ohren hört man. Die Haut fühlt warm und kalt. Die Nase riecht.",
-          "language": "de",
-          "choice_language": "de",
-          "choices": [
-            "Mit den Ohren hört man.",
-            "Die Haut sieht Farben.",
-            "Die Nase schmeckt."
-          ],
-          "answer": "Mit den Ohren hört man.",
-          "info_items": [
-            "Mit den Augen sieht man.",
-            "Mit den Ohren hört man.",
-            "Die Haut fühlt warm und kalt.",
-            "Die Nase riecht."
-          ]
+          "answer": "Mit den Augen sieht man."
         },
         {
           "id": "su_k1_s04_t07",
-          "type": "learn_quiz",
-          "prompt": "Welche Aussage passt zu Körper & Sinne?",
-          "spoken": "Welche Aussage passt zu Körper & Sinne?",
-          "info_title": "Forscherwissen",
-          "info": "Mit den Augen sieht man. Mit den Ohren hört man. Die Haut fühlt warm und kalt. Die Nase riecht.",
+          "type": "numpad",
+          "prompt": "Wie viele Sinne hat ein Mensch?",
+          "spoken": "Wie viele Sinne hat ein Mensch?",
           "language": "de",
-          "choice_language": "de",
-          "choices": [
-            "Die Haut fühlt warm und kalt.",
-            "Die Nase schmeckt.",
-            "Mit den Augen hört man."
-          ],
-          "answer": "Die Haut fühlt warm und kalt.",
-          "info_items": [
-            "Mit den Augen sieht man.",
-            "Mit den Ohren hört man.",
-            "Die Haut fühlt warm und kalt.",
-            "Die Nase riecht."
-          ]
+          "answer": "5"
         },
         {
           "id": "su_k1_s04_t08",
@@ -1202,11 +1252,61 @@
         },
         {
           "id": "su_k1_s05_t05",
-          "type": "learn_quiz",
+          "type": "sort_bins",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
+          "language": "de",
+          "choice_language": "de",
+          "passage": "Wasser kann flüssig sein. Eis ist gefrorenes Wasser. Luft kann man nicht sehen. Wind ist bewegte Luft.",
+          "bins": [
+            {
+              "id": "stimmt",
+              "label": "stimmt"
+            },
+            {
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Wasser kann flüssig sein.",
+              "label": "Wasser kann flüssig sein.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Eis ist gefrorenes Wasser.",
+              "label": "Eis ist gefrorenes Wasser.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Luft kann man nicht sehen.",
+              "label": "Luft kann man nicht sehen.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Eis ist warmes Wasser.",
+              "label": "Eis ist warmes Wasser.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Luft ist immer nass.",
+              "label": "Luft ist immer nass.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Wind steht immer still.",
+              "label": "Wind steht immer still.",
+              "bin": "stimmt_nicht"
+            }
+          ],
+          "answer": "stimmt:Wasser kann flüssig sein.,Eis ist gefrorenes Wasser.,Luft kann man nicht sehen.|stimmt_nicht:Eis ist warmes Wasser.,Luft ist immer nass.,Wind steht immer still."
+        },
+        {
+          "id": "su_k1_s05_t06",
+          "type": "teach_fill",
           "prompt": "Was stimmt über Wasser & Luft?",
           "spoken": "Was stimmt über Wasser & Luft?",
-          "info_title": "Forscherwissen",
-          "info": "Wasser kann flüssig sein. Eis ist gefrorenes Wasser. Luft kann man nicht sehen. Wind ist bewegte Luft.",
           "language": "de",
           "choice_language": "de",
           "choices": [
@@ -1214,57 +1314,28 @@
             "Eis ist warmes Wasser.",
             "Luft ist immer nass."
           ],
-          "answer": "Wasser kann flüssig sein.",
-          "info_items": [
-            "Wasser kann flüssig sein.",
-            "Eis ist gefrorenes Wasser.",
-            "Luft kann man nicht sehen.",
-            "Wind ist bewegte Luft."
-          ]
-        },
-        {
-          "id": "su_k1_s05_t06",
-          "type": "learn_quiz",
-          "prompt": "Was hast du dir gemerkt?",
-          "spoken": "Was hast du dir gemerkt?",
-          "info_title": "Forscherwissen",
-          "info": "Wasser kann flüssig sein. Eis ist gefrorenes Wasser. Luft kann man nicht sehen. Wind ist bewegte Luft.",
-          "language": "de",
-          "choice_language": "de",
-          "choices": [
-            "Eis ist gefrorenes Wasser.",
-            "Luft ist immer nass.",
-            "Wind steht immer still."
-          ],
-          "answer": "Eis ist gefrorenes Wasser.",
-          "info_items": [
-            "Wasser kann flüssig sein.",
-            "Eis ist gefrorenes Wasser.",
-            "Luft kann man nicht sehen.",
-            "Wind ist bewegte Luft."
-          ]
+          "answer": "Wasser kann flüssig sein."
         },
         {
           "id": "su_k1_s05_t07",
-          "type": "learn_quiz",
-          "prompt": "Welche Aussage passt zu Wasser & Luft?",
-          "spoken": "Welche Aussage passt zu Wasser & Luft?",
-          "info_title": "Forscherwissen",
-          "info": "Wasser kann flüssig sein. Eis ist gefrorenes Wasser. Luft kann man nicht sehen. Wind ist bewegte Luft.",
+          "type": "experiment",
+          "prompt": "Was passiert mit einem Stein im Wasser?",
+          "spoken": "Was passiert mit einem Stein im Wasser?",
           "language": "de",
-          "choice_language": "de",
-          "choices": [
-            "Luft kann man nicht sehen.",
-            "Wind steht immer still.",
-            "Eis ist warmes Wasser."
+          "predict_choices": [
+            "Der Stein sinkt.",
+            "Der Stein schwimmt.",
+            "Der Stein bleibt oben."
           ],
-          "answer": "Luft kann man nicht sehen.",
-          "info_items": [
-            "Wasser kann flüssig sein.",
-            "Eis ist gefrorenes Wasser.",
-            "Luft kann man nicht sehen.",
-            "Wind ist bewegte Luft."
-          ]
+          "predict_answer": "Der Stein sinkt.",
+          "observation": "Der Stein sinkt nach unten. Das Wasser steigt ein kleines Stück.",
+          "explain_choices": [
+            "Der Stein ist schwerer als Wasser.",
+            "Der Stein ist leichter als Wasser.",
+            "Wasser zieht Steine an."
+          ],
+          "explain_answer": "Der Stein ist schwerer als Wasser.",
+          "answer": "Der Stein sinkt.|Der Stein ist schwerer als Wasser."
         },
         {
           "id": "su_k1_s05_t08",
@@ -1445,11 +1516,61 @@
         },
         {
           "id": "su_k1_s06_t05",
-          "type": "learn_quiz",
+          "type": "sort_bins",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
+          "language": "de",
+          "choice_language": "de",
+          "passage": "Papier gehört in die Papiertonne. Glas kann recycelt werden. Bioabfall gehört auf den Kompost.",
+          "bins": [
+            {
+              "id": "stimmt",
+              "label": "stimmt"
+            },
+            {
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Papier gehört in die Papiertonne.",
+              "label": "Papier gehört in die Papiertonne.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Glas kann recycelt werden.",
+              "label": "Glas kann recycelt werden.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Bioabfall gehört auf den Kompost.",
+              "label": "Bioabfall gehört auf den Kompost.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Glas gehört in den Biomüll.",
+              "label": "Glas gehört in den Biomüll.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Papier gehört in die Restmülltonne.",
+              "label": "Papier gehört in die Restmülltonne.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Mülltrennung schadet der Umwelt.",
+              "label": "Mülltrennung schadet der Umwelt.",
+              "bin": "stimmt_nicht"
+            }
+          ],
+          "answer": "stimmt:Papier gehört in die Papiertonne.,Glas kann recycelt werden.,Bioabfall gehört auf den Kompost.|stimmt_nicht:Glas gehört in den Biomüll.,Papier gehört in die Restmülltonne.,Mülltrennung schadet der Umwelt."
+        },
+        {
+          "id": "su_k1_s06_t06",
+          "type": "teach_fill",
           "prompt": "Was stimmt über Müll & Umwelt?",
           "spoken": "Was stimmt über Müll & Umwelt?",
-          "info_title": "Forscherwissen",
-          "info": "Papier gehört in die Papiertonne. Glas kann recycelt werden. Bioabfall gehört auf den Kompost. Mülltrennung schützt die Umwelt.",
           "language": "de",
           "choice_language": "de",
           "choices": [
@@ -1457,57 +1578,62 @@
             "Glas gehört in den Biomüll.",
             "Papier gehört in die Restmülltonne."
           ],
-          "answer": "Papier gehört in die Papiertonne.",
-          "info_items": [
-            "Papier gehört in die Papiertonne.",
-            "Glas kann recycelt werden.",
-            "Bioabfall gehört auf den Kompost.",
-            "Mülltrennung schützt die Umwelt."
-          ]
-        },
-        {
-          "id": "su_k1_s06_t06",
-          "type": "learn_quiz",
-          "prompt": "Was hast du dir gemerkt?",
-          "spoken": "Was hast du dir gemerkt?",
-          "info_title": "Forscherwissen",
-          "info": "Papier gehört in die Papiertonne. Glas kann recycelt werden. Bioabfall gehört auf den Kompost. Mülltrennung schützt die Umwelt.",
-          "language": "de",
-          "choice_language": "de",
-          "choices": [
-            "Glas kann recycelt werden.",
-            "Papier gehört in die Restmülltonne.",
-            "Mülltrennung schadet der Umwelt."
-          ],
-          "answer": "Glas kann recycelt werden.",
-          "info_items": [
-            "Papier gehört in die Papiertonne.",
-            "Glas kann recycelt werden.",
-            "Bioabfall gehört auf den Kompost.",
-            "Mülltrennung schützt die Umwelt."
-          ]
+          "answer": "Papier gehört in die Papiertonne."
         },
         {
           "id": "su_k1_s06_t07",
-          "type": "learn_quiz",
-          "prompt": "Welche Aussage passt zu Müll & Umwelt?",
-          "spoken": "Welche Aussage passt zu Müll & Umwelt?",
-          "info_title": "Forscherwissen",
-          "info": "Papier gehört in die Papiertonne. Glas kann recycelt werden. Bioabfall gehört auf den Kompost. Mülltrennung schützt die Umwelt.",
+          "type": "sort_bins",
+          "prompt": "Sortiere den Müll.",
+          "spoken": "Sortiere den Müll.",
           "language": "de",
           "choice_language": "de",
-          "choices": [
-            "Bioabfall gehört auf den Kompost.",
-            "Mülltrennung schadet der Umwelt.",
-            "Glas gehört in den Biomüll."
+          "bins": [
+            {
+              "id": "papier",
+              "label": "Papier"
+            },
+            {
+              "id": "plastik",
+              "label": "Plastik"
+            },
+            {
+              "id": "rest",
+              "label": "Restmüll"
+            }
           ],
-          "answer": "Bioabfall gehört auf den Kompost.",
-          "info_items": [
-            "Papier gehört in die Papiertonne.",
-            "Glas kann recycelt werden.",
-            "Bioabfall gehört auf den Kompost.",
-            "Mülltrennung schützt die Umwelt."
-          ]
+          "tiles": [
+            {
+              "value": "Zeitung",
+              "label": "Zeitung",
+              "bin": "papier"
+            },
+            {
+              "value": "Karton",
+              "label": "Karton",
+              "bin": "papier"
+            },
+            {
+              "value": "Plastikflasche",
+              "label": "Plastikflasche",
+              "bin": "plastik"
+            },
+            {
+              "value": "Folie",
+              "label": "Folie",
+              "bin": "plastik"
+            },
+            {
+              "value": "Apfelgriebs",
+              "label": "Apfelgriebs",
+              "bin": "rest"
+            },
+            {
+              "value": "Glasscherbe",
+              "label": "Glasscherbe",
+              "bin": "rest"
+            }
+          ],
+          "answer": "papier:Zeitung,Karton|plastik:Plastikflasche,Folie|rest:Apfelgriebs,Glasscherbe"
         },
         {
           "id": "su_k1_s06_t08",

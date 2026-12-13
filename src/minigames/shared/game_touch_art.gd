@@ -3,7 +3,7 @@ extends Control
 
 ## Kleine, animierte Touch-Illustration für die "So geht's"-Karten.
 ## mode: "tap" (Finger tippt), "hold" (linke/rechte Taste halten),
-##       "drag" (Finger zieht waagerecht).
+##       "drag" (Finger zieht waagerecht), "tilt" (Gerät neigen).
 
 var mode := "tap"
 
@@ -42,6 +42,8 @@ func _draw() -> void:
 			_draw_hold(center, radius, pulse)
 		"drag":
 			_draw_drag(center, radius, pulse)
+		"tilt":
+			_draw_tilt(center, radius, pulse)
 		_:
 			_draw_tap(center, radius, pulse)
 
@@ -65,6 +67,40 @@ func _draw_hold(center: Vector2, radius: float, pulse: float) -> void:
 	var fingertip := left + Vector2(-radius * 0.03, -radius * 0.16)
 	draw_circle(fingertip, radius * 0.08, SKIN)
 	draw_arc(fingertip, radius * 0.08, 0.0, TAU, 20, SKIN_OUTLINE, 2.0, true)
+
+
+func _draw_tilt(center: Vector2, radius: float, pulse: float) -> void:
+	var angle := sin(_time * 1.9) * 0.20
+	draw_set_transform(center, angle, Vector2.ONE)
+	var width := radius * 0.58
+	var height := radius * 1.02
+	var phone := StyleBoxFlat.new()
+	phone.bg_color = Color(1, 1, 1, 0.98)
+	phone.border_color = TEAL
+	phone.border_width_left = 2
+	phone.border_width_right = 2
+	phone.border_width_top = 2
+	phone.border_width_bottom = 2
+	phone.corner_radius_top_left = int(radius * 0.10)
+	phone.corner_radius_top_right = int(radius * 0.10)
+	phone.corner_radius_bottom_left = int(radius * 0.10)
+	phone.corner_radius_bottom_right = int(radius * 0.10)
+	draw_style_box(phone, Rect2(-width * 0.5, -height * 0.5, width, height))
+	draw_rect(Rect2(-width * 0.36, -height * 0.30, width * 0.72, height * 0.50), Color("#DDF4F7"), true)
+	draw_circle(Vector2(0.0, height * 0.38), radius * 0.035, TEAL)
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+
+	var arrow_color := Color(0.10, 0.45, 0.50, 0.52)
+	var arc_center := center + Vector2(0.0, radius * 0.14)
+	draw_arc(arc_center, radius * 0.74, deg_to_rad(202.0), deg_to_rad(248.0), 18, arrow_color, 2.5, true)
+	draw_arc(arc_center, radius * 0.74, deg_to_rad(292.0), deg_to_rad(338.0), 18, arrow_color, 2.5, true)
+	var left_tip := arc_center + Vector2(cos(deg_to_rad(202.0)), sin(deg_to_rad(202.0))) * radius * 0.74
+	var right_tip := arc_center + Vector2(cos(deg_to_rad(338.0)), sin(deg_to_rad(338.0))) * radius * 0.74
+	draw_line(left_tip, left_tip + Vector2(radius * 0.10, -radius * 0.02), arrow_color, 2.5, true)
+	draw_line(left_tip, left_tip + Vector2(-radius * 0.02, radius * 0.10), arrow_color, 2.5, true)
+	draw_line(right_tip, right_tip + Vector2(-radius * 0.10, -radius * 0.02), arrow_color, 2.5, true)
+	draw_line(right_tip, right_tip + Vector2(radius * 0.02, radius * 0.10), arrow_color, 2.5, true)
+	draw_circle(center + Vector2(sin(_time * 2.2) * radius * 0.10, -radius * 0.02), radius * 0.045, Color(1, 1, 1, 0.72 + pulse * 0.2))
 
 
 func _draw_drag(center: Vector2, radius: float, pulse: float) -> void:

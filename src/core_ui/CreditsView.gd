@@ -14,11 +14,13 @@ const LICENSE_ENTRIES := [
 	{"label": "Godot Engine – MIT", "path": "res://LICENSES/MIT-Godot.txt"},
 	{"label": "Noto-Schriften – OFL 1.1", "path": "res://LICENSES/OFL-1.1.txt"},
 	{"label": "Piper – MIT", "path": "res://LICENSES/MIT-Piper.txt"},
+	{"label": "Web-Stimmen – CC0 / CC BY 4.0", "path": "res://LICENSES/TTS-VOICES.md"},
 	{"label": "Web-TTS – MIT", "path": "res://LICENSES/MIT-WebTTS.txt"},
 	{"label": "espeak-ng – GPLv3+", "path": "res://LICENSES/GPL-3.0.txt"},
 	{"label": "Quellenangebot (GPLv3)", "path": "res://LICENSES/SOURCE-OFFER.md"},
 	{"label": "Hinweise zu Fremdkomponenten", "path": "res://THIRD-PARTY-NOTICES.md"},
 	{"label": "Tierstimmen – CC0 / Public Domain / CC BY", "path": "res://LICENSES/ANIMAL-SOUNDS.md"},
+	{"label": "Geräusche – CC0 (Fahrzeuge, Berufe, Natur, Alltag)", "path": "res://LICENSES/SOUNDS.md"},
 ]
 
 var _license_select: OptionButton
@@ -172,8 +174,9 @@ func _build() -> void:
 		+ "erstellt; diese Assets stehen unter der Fill Art License 1.0, der "
 		+ "Code unter MIT. Details unter „Lizenztexte“ → „Kunst-Assets“. "
 		+ "Soundeffekte werden zur Laufzeit erzeugt. Tierstimmen: 17 freie Aufnahmen "
-		+ "(CC0, Public Domain, CC BY 3.0/4.0) – Urheber und Lizenzen unter "
-		+ "„Lizenztexte“ → „Tierstimmen“.")
+		+ "(CC0, Public Domain, CC BY 3.0/4.0); Geräusche: 18 CC0-Aufnahmen "
+		+ "(Fahrzeuge, Berufe, Natur, Alltag). Urheber und Lizenzen unter "
+		+ "„Lizenztexte“ → „Tierstimmen“ bzw. „Geräusche“.")
 	_add_section(right_column, "Datenschutz", "Keine Werbung, keine In-App-Käufe, kein Tracking, "
 		+ "keine Netzwerkverbindung. Alle Daten bleiben lokal auf diesem Gerät (save_data.json).")
 	_add_contact_section(right_column)
@@ -300,14 +303,17 @@ func _add_link_button(parent: Control, text: String, url: String) -> void:
 
 func _tts_text() -> String:
 	if OS.has_feature("web"):
-		return ("Im Browser: Web Speech API oder optionales Piper-Paket. Piper (MIT), "
+		return ("Im Browser: Web Speech API oder Piper-WASM. Piper (MIT), "
 			+ "espeak-ng im Piper-Paket (GPLv3+), ONNX Runtime (MIT). "
-			+ "Stimmen: de_DE-thorsten (CC0), en_GB-cori (public domain). "
+			+ "Stimmen: de_DE-thorsten-medium (CC0) und en_GB-cori-medium "
+			+ "(Cori Samuel / Hi-Fi TTS, CC BY 4.0, NVIDIA). "
+			+ "Namensnennung: LICENSES/TTS-VOICES.md. "
 			+ "Das Quellenangebot zur GPL-Komponente liegt unter LICENSES/SOURCE-OFFER.md.")
 	if OS.get_name() == "Android":
 		return "Android-System-Sprachausgabe. Es werden keine GPL-Binaries mitgeliefert."
 	return ("System-Sprachausgabe (spd-say) oder optionales Piper-Paket (Linux, nicht Teil "
-		+ "der Standard-Auslieferung). Piper: MIT; espeak-ng: GPLv3+.")
+		+ "der Standard-Auslieferung). Piper: MIT; espeak-ng: GPLv3+; "
+		+ "Stimmen: Thorsten high (CC0), Cori high (LibriVox, public domain).")
 
 
 func _version_string() -> String:

@@ -1,10 +1,12 @@
 extends Node
 
 signal speak_started(text: String)
+signal speak_loading
 signal speak_finished
 signal speak_unavailable(reason: String)
 
 const WATCHDOG_SECONDS := 45.0
+const WEB_WATCHDOG_SECONDS := 120.0
 const TTS_INPUT_PATH := "user://fill_tts_input.txt"
 const TTS_OUTPUT_PATH := "user://fill_tts_output.wav"
 const PIPER_USER_BASE := "user://piper"
@@ -25,6 +27,9 @@ var _watchdog: Timer
 var _native_available := true
 var _spd_available := false
 var _external_pid := 0
+var _web_poll_elapsed := 0.0
+var _web_started_emitted := false
+var _web_pending_text := ""
 
 var _piper_available := false
 var _piper_dir := ""
@@ -58,11 +63,28 @@ func _ready() -> void:
 		call_deferred("_preload_web_tts")
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if not _speaking:
 		set_process(false)
 		return
 	if OS.has_feature("web"):
+		_web_poll_elapsed += delta
+		if _web_poll_elapsed < 0.1:
+			return
+		_web_poll_elapsed = 0.0
+		var bridge := _web_bridge()
+		if bridge == null:
+			_finish()
+			return
+		var state := str(bridge.call("eval", "window.fillTTSState||''", true))
+		if state == "speaking" and not _web_started_emitted:
+			_web_started_emitted = true
+			speak_started.emit(_web_pending_text)
+		elif state == "error":
+			speak_unavailable.emit("web_speech_unsupported")
+			_finish()
+		elif state == "done" or state == "idle":
+			_finish()
 		return
 	if _piper_processing:
 		if _piper_pid > 0 and OS.is_process_running(_piper_pid):
@@ -126,8 +148,14 @@ func speak(text: String, language: String = "de") -> void:
 		DisplayServer.tts_speak(cleaned, voice, int(round(_volume * NATIVE_VOLUME_MAX)))
 	_speaking = true
 	_started_at_ms = Time.get_ticks_msec()
-	speak_started.emit(cleaned)
-	_watchdog.start(WATCHDOG_SECONDS)
+	_web_poll_elapsed = 0.0
+	_web_started_emitted = false
+	_web_pending_text = cleaned
+	if OS.has_feature("web"):
+		speak_loading.emit()
+	else:
+		speak_started.emit(cleaned)
+	_watchdog.start(WEB_WATCHDOG_SECONDS if OS.has_feature("web") else WATCHDOG_SECONDS)
 	set_process(true)
 
 
@@ -182,6 +210,8 @@ func _finish() -> void:
 	_piper_pid = 0
 	_piper_processing = false
 	_piper_playback = false
+	_web_poll_elapsed = 0.0
+	_web_started_emitted = false
 	set_process(false)
 	speak_finished.emit()
 
@@ -191,6 +221,7 @@ func _on_watchdog_timeout() -> void:
 		return
 	if OS.has_feature("web"):
 		_cancel_web()
+		speak_unavailable.emit("web_speech_unsupported")
 	elif _piper_processing or _piper_playback:
 		_cancel_piper()
 	elif _external_pid > 0:
@@ -393,6 +424,7 @@ func _preload_web_tts() -> void:
 	var bridge := _web_bridge()
 	if bridge == null:
 		return
+	bridge.call("eval", "if(window.FILL_PIPER_BUNDLED){window.FILL_PIPER_ENABLED=true;}", true)
 	bridge.call("eval", "if(window.fillTTS&&window.fillTTS.preload){window.fillTTS.preload();}", true)
 
 
@@ -400,12 +432,16 @@ func _speak_web(text: String, language: String) -> bool:
 	var bridge := _web_bridge()
 	if bridge == null:
 		return false
-	if SaveManager.is_neural_voice_enabled():
-		var has_bridge := bool(bridge.call("eval", "!!window.fillTTS", true))
-		if has_bridge:
-			var piper_script := "!!(window.fillTTS&&window.fillTTS.speak(%s,%s,%s));" % [JSON.stringify(text), JSON.stringify(language), str(_volume)]
-			bridge.call("eval", piper_script, true)
-			return true
+	var has_bridge := bool(bridge.call("eval", "!!window.fillTTS", true))
+	if has_bridge:
+		# Piper nur nutzen, wenn das Paket im Build liegt und die neuronale
+		# Stimme im Elternbereich aktiviert ist. Sonst bleibt es bei der
+		# Browser-Stimme; die Brücke meldet den Fortschritt über fillTTSState.
+		var gate := "if(window.FILL_PIPER_BUNDLED){window.FILL_PIPER_ENABLED=%s;}" % ("true" if SaveManager.is_neural_voice_enabled() else "false")
+		bridge.call("eval", gate, true)
+		var script := "window.fillTTS.speak(%s,%s,%s);true;" % [JSON.stringify(text), JSON.stringify(language), str(_volume)]
+		bridge.call("eval", script, true)
+		return true
 	return _speak_web_browser(bridge, text, language)
 
 

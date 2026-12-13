@@ -24,7 +24,7 @@ func _ready() -> void:
 	_subject = SubjectRegistry.get_subject(_subject_id)
 	if _subject.is_empty():
 		push_error("LessonControllerBase: Unbekanntes Fach " + _subject_id)
-		get_tree().change_scene_to_file(MAIN_SCENE)
+		SceneTransition.change_scene(MAIN_SCENE)
 		return
 	shell.back_requested.connect(_on_back_requested)
 	shell.answer_submitted.connect(_on_answer_submitted)
@@ -53,9 +53,14 @@ func _start_session() -> void:
 	if not SubjectRegistry.is_grade_supported(_subject_id, _grade):
 		_grade = SubjectRegistry.nearest_supported_grade(_subject_id, _grade)
 	if _launch.is_empty():
-		_launch = FuehrerscheinManager.consume_launch(_subject_id, _grade)
+		_launch = LessonLaunchManager.consume_launch(_subject_id, _grade)
+		if _launch.is_empty():
+			_launch = FuehrerscheinManager.consume_launch(_subject_id, _grade)
 	shell.setup(_subject)
-	_tasks = _build_tasks(_grade)
+	if LessonLaunchManager.is_custom_launch(_launch):
+		_tasks = LessonLaunchManager.load_tasks(_launch)
+	else:
+		_tasks = _build_tasks(_grade)
 	if _tasks.is_empty():
 		shell.show_unavailable("Für diese Klassenstufe sind noch keine Aufgaben hinterlegt.")
 		return
@@ -64,6 +69,20 @@ func _start_session() -> void:
 	_mistakes = 0
 	_retry_active = false
 	_session_active = true
+	var lesson_mode := "regular"
+	if LessonLaunchManager.is_custom_launch(_launch):
+		lesson_mode = "custom"
+	elif FuehrerscheinManager.is_module_launch(_launch) or FuehrerscheinManager.is_exam_launch(_launch):
+		lesson_mode = "fuehrerschein"
+	if lesson_mode == "regular":
+		var first_task: Dictionary = _tasks[0]
+		SaveManager.set_last_lesson(
+			_subject_id,
+			_grade,
+			str(first_task.get("section_id", "")),
+			str(first_task.get("section_title", "")),
+			lesson_mode
+		)
 	AnalyticsManager.start_session(_subject_id)
 	AnalyticsManager.record_section_started(_subject_id)
 	shell.set_task(_tasks[0], 0, _tasks.size())
@@ -125,6 +144,7 @@ func _finish_session() -> void:
 	AnalyticsManager.end_session(_subject_id)
 	var is_exam := FuehrerscheinManager.is_exam_launch(_launch)
 	var is_module := FuehrerscheinManager.is_module_launch(_launch)
+	var is_custom := LessonLaunchManager.is_custom_launch(_launch)
 	var threshold_ratio := SUCCESS_RATIO
 	if is_exam:
 		threshold_ratio = _exam_pass_ratio()
@@ -139,13 +159,14 @@ func _finish_session() -> void:
 		else:
 			AnalyticsManager.record_section_completed(_subject_id)
 			if not _tasks.is_empty():
-				RewardManager.record_section_completed(_subject_id, str(_tasks[0].get("section_id", "")), str(_tasks[0].get("section_title", "")))
-			var should_advance := true
-			if is_module:
-				var launch_index := int(_launch.get("section_index", -1))
-				should_advance = launch_index < 0 or launch_index == SaveManager.get_section_index(_subject_id, _grade)
-			if should_advance:
-				SaveManager.advance_section(_subject_id, _grade)
+				RewardManager.record_section_completed(_subject_id, str(_tasks[0].get("section_id", "")), str(_tasks[0].get("section_title", "")), _grade)
+			if not is_custom:
+				var should_advance := true
+				if is_module:
+					var launch_index := int(_launch.get("section_index", -1))
+					should_advance = launch_index < 0 or launch_index == SaveManager.get_section_index(_subject_id, _grade)
+				if should_advance:
+					SaveManager.advance_section(_subject_id, _grade)
 			CoinManager.add_coins(1)
 	shell.show_result(_correct, _tasks.size(), success)
 	if is_exam:
@@ -159,6 +180,13 @@ func _finish_session() -> void:
 		shell.set_result_restart_label("Prüfung wiederholen" if success else "Nochmal prüfen")
 	elif is_module:
 		shell.set_result_menu_label("Zum Pfad")
+	elif is_custom:
+		if success:
+			shell.set_result_copy("Eigene Lektion geschafft!", "Von Eltern oder aus dem Creator.")
+		else:
+			shell.set_result_copy("Fast geschafft!", "Schau noch einmal genau hin und probier es erneut.")
+		shell.set_result_menu_label("Zu meinen Lektionen")
+		shell.set_result_restart_label("Nochmal üben" if success else "Nochmal versuchen")
 	if success:
 		shell.play_reward_animation()
 
@@ -173,41 +201,7 @@ func _exam_pass_ratio() -> float:
 
 
 func _is_answer_correct(given: String, task: Dictionary) -> bool:
-	var accepted: Array = [str(task.get("answer", ""))]
-	var extra: Variant = task.get("answers", [])
-	if extra is Array:
-		accepted.append_array(extra as Array)
-	var case_sensitive := bool(task.get("case_sensitive", false))
-	if task.has("tolerance"):
-		var tolerance := absf(float(task.get("tolerance", 0.0)))
-		var given_number := given.strip_edges()
-		if given_number.is_valid_float():
-			for candidate in accepted:
-				var expected_number := str(candidate).strip_edges()
-				if expected_number.is_valid_float() and absf(given_number.to_float() - expected_number.to_float()) <= tolerance:
-					return true
-	for candidate in accepted:
-		if _answers_match(given, str(candidate), case_sensitive):
-			return true
-	return false
-
-
-func _answers_match(given: String, expected: String, case_sensitive: bool = false) -> bool:
-	var normalized_given := _normalize_answer(given, case_sensitive)
-	var normalized_expected := _normalize_answer(expected, case_sensitive)
-	if normalized_given.is_valid_int() and normalized_expected.is_valid_int():
-		return int(normalized_given) == int(normalized_expected)
-	return normalized_given == normalized_expected
-
-
-func _normalize_answer(value: String, case_sensitive: bool = false) -> String:
-	var text := value.strip_edges()
-	if not case_sensitive:
-		text = text.to_lower()
-	text = text.replace("ß", "ss").replace("ẞ", "SS")
-	while text.contains("  "):
-		text = text.replace("  ", " ")
-	return text
+	return LessonAnswerCheck.is_correct(given, task)
 
 
 func _on_restart_requested() -> void:
@@ -233,8 +227,11 @@ func _leave_lesson() -> void:
 		AnalyticsManager.end_session(_subject_id)
 		_session_active = false
 	TTSManager.stop()
+	if LessonLaunchManager.is_custom_launch(_launch):
+		SceneTransition.change_scene(MAIN_SCENE)
+		return
 	if not _launch.is_empty():
 		FuehrerscheinManager.active_scheme_id = str(_launch.get("scheme_id", "medien"))
-		get_tree().change_scene_to_file(FuehrerscheinManager.get_view_scene_path())
+		SceneTransition.change_scene(FuehrerscheinManager.get_view_scene_path())
 		return
-	get_tree().change_scene_to_file(MAIN_SCENE)
+	SceneTransition.change_scene(MAIN_SCENE)

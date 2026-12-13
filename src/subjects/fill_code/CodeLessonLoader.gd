@@ -40,6 +40,10 @@ static func load_tasks_by_id(grade: int, section_id: String) -> Array[Dictionary
 	return []
 
 
+static func load_tasks_from_section(section: Dictionary) -> Array[Dictionary]:
+	return _tasks_from_section(section)
+
+
 static func load_exam_tasks(grade: int, section_ids: Array[String], count: int) -> Array[Dictionary]:
 	var sections := _load_sections(clampi(grade, 0, 4))
 	var by_id: Dictionary = {}

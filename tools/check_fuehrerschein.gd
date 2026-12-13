@@ -190,6 +190,12 @@ func _check_views(save: Node, manager: Node) -> void:
 	else:
 		if path.get_node_count() != 6:
 			_errors.append("FuehrerscheinView: %d Pfadknoten, erwartet 6 (5 Module + Prüfungs-Flagge)." % path.get_node_count())
+	var background := view.get("_background") as TextureRect
+	if background == null or not background.size.is_equal_approx(Vector2(1728, 972)) \
+			or not background.position.is_equal_approx(Vector2(-224, -126)):
+		_errors.append("FuehrerscheinView: Der übergroße Hintergrund fehlt oder ist falsch positioniert.")
+	elif background.texture == null or not background.texture.resource_path.ends_with("_bleed.webp"):
+		_errors.append("FuehrerscheinView: Der Hintergrund nutzt nicht das Bleed-Asset.")
 	if view.get("_tabs_row") != null:
 		_errors.append("FuehrerscheinView: Der Medien/Code-Umschalter darf nicht mehr vorhanden sein.")
 	if view.get("_cta_button") != null:

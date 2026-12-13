@@ -11,6 +11,9 @@
 #   export FILL_KEYSTORE_PASSWORD="…"
 #   tools/package_releases.sh [--with-piper] [--skip-build] [--skip-android] [--skip-web]
 #
+# --with-piper baut den itch.io-Web-Build mit den beiden Medium-Stimmen
+# (de_DE-thorsten-medium, en_GB-cori-medium).
+#
 # Ergebnis: dist/fill-<version>/
 
 set -euo pipefail
@@ -88,7 +91,7 @@ if [ "$SKIP_BUILD" -eq 0 ]; then
   if [ "$SKIP_WEB" -eq 0 ]; then
     echo "[4/4] Web-Build für itch.io"
     if [ "$WITH_PIPER" -eq 1 ]; then
-      tools/build_web.sh
+      FILL_NO_PIPER=0 FILL_WEB_VOICE="${FILL_WEB_VOICE:-medium}" tools/build_web.sh
     else
       FILL_NO_PIPER=1 tools/build_web.sh
     fi

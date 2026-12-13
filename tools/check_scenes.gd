@@ -15,12 +15,16 @@ const SCENES := [
 	"res://src/core_ui/CertificateView.tscn",
 	"res://src/core_ui/GradeSelector.tscn",
 	"res://src/core_ui/ProfileSetup.tscn",
+	"res://src/core_ui/MinigameCabinet.tscn",
 	"res://src/core_ui/CreditsView.tscn",
 	"res://src/core_ui/StickerAlbum.tscn",
+	"res://src/core_ui/StickerUnlockView.tscn",
 	"res://src/core_ui/ReviewRunner.tscn",
 	"res://src/core_ui/LessonShell.tscn",
 	"res://src/core_ui/MinigameHub.tscn",
 	"res://src/core_ui/MinigameHubScreen.tscn",
+	"res://src/core_ui/MyLessonsView.tscn",
+	"res://src/core_ui/TaskPreviewOverlay.tscn",
 	"res://src/parent_zone/ParentDashboard.tscn",
 	"res://src/parent_zone/PinDialog.tscn",
 	"res://src/parent_zone/PinSetup.tscn",
@@ -62,6 +66,20 @@ func _run() -> void:
 		await process_frame
 		if not node.is_inside_tree():
 			errors.append("Szene hängt nicht im Baum: %s" % path)
+		if path == "res://src/core_ui/HomeView.tscn":
+			var stage := node.get("_stage") as Control
+			var background: TextureRect = null
+			if stage != null and stage.get_child_count() > 0:
+				background = stage.get_child(0) as TextureRect
+			if stage == null or stage.clip_contents:
+				errors.append("HomeView: Die Bühne darf den übergroßen Hintergrund nicht clippen.")
+			if background == null or not background.size.is_equal_approx(Vector2(1728, 972)) \
+					or not background.position.is_equal_approx(Vector2(-224, -126)):
+				errors.append("HomeView: Der übergroße Hintergrund fehlt oder ist falsch positioniert.")
+			elif background.texture == null or not background.texture.resource_path.ends_with("_bleed.webp"):
+				errors.append("HomeView: Der Hintergrund nutzt nicht das Bleed-Asset.")
+			if node.get("_lessons_button") == null:
+				errors.append("HomeView: Der Lektionen-Button unter Medien fehlt.")
 		node.queue_free()
 		await process_frame
 		checked += 1

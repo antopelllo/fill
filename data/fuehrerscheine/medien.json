@@ -232,6 +232,7 @@
   ],
   "theme": {
     "background": "res://assets/ui/fuehrerschein/bg_journey_medien.webp",
+    "background_bleed": "res://assets/ui/fuehrerschein/bg_journey_medien_bleed.webp",
     "emblem": "res://assets/ui/fuehrerschein/emblem_medien.png",
     "emblem_gray": "res://assets/ui/fuehrerschein/emblem_medien_gray.png",
     "fill": "res://assets/mascot/fill_point.png",

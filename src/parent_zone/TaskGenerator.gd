@@ -4,6 +4,7 @@ extends Control
 signal back_requested
 
 const ASSET_PICKER_SCENE := preload("res://src/parent_zone/AssetPicker.tscn")
+const TASK_PREVIEW_SCENE := preload("res://src/core_ui/TaskPreviewOverlay.tscn")
 const GRADE_LABELS := ["Vorschule", "Klasse 1", "Klasse 2", "Klasse 3", "Klasse 4"]
 
 const COMMON_KEYS := [
@@ -14,7 +15,7 @@ const COMMON_KEYS := [
 const TYPE_ORDER := [
 	"choice", "dictation", "keyboard", "audio", "drag", "numpad", "order",
 	"visual_numpad", "visual_choice", "drag_count", "match_pairs", "memory",
-	"sort_bins", "scene_tap", "story", "spot_error", "teach_fill",
+	"sort_bins", "size_tap", "scene_tap", "story", "spot_error", "teach_fill",
 	"number_line", "balance", "bar_model", "clock_set", "money_pay", "trace",
 	"tap_rhythm", "experiment", "scenario", "source_check", "learn_quiz",
 	"place_parts", "puzzle", "code"
@@ -51,7 +52,7 @@ const TASK_TYPES := {
 		"description": "Ein Geräusch oder Wort wird abgespielt, dann wird eine Antwort gewählt.",
 		"default_prompt": "Hör zu und tippe auf die richtige Antwort.",
 		"fields": [
-			{"key": "animal", "label": "Tierstimme (optional)", "kind": "animal", "default": ""},
+			{"key": "animal", "label": "Geräusch (optional)", "kind": "animal", "default": ""},
 			{"key": "choices", "label": "Antwortmöglichkeiten", "kind": "choices"},
 			{"key": "audio_path", "label": "Eigene Audiodatei (optional, sonst Vorlesen)", "kind": "asset", "asset_mode": "audio", "default": ""}
 		]
@@ -133,6 +134,36 @@ const TASK_TYPES := {
 			{"key": "bins", "label": "Körbe und Karten", "kind": "sort_bins", "default": [{"id": "b1", "label": "Gruppe A"}, {"id": "b2", "label": "Gruppe B"}]}
 		],
 		"extras": {"tiles": [{"value": "Karte 1", "label": "Karte 1", "bin": "b1"}, {"value": "Karte 2", "label": "Karte 2", "bin": "b2"}]}
+	},
+	"size_tap": {
+		"label": "Größen tippen (groß/klein/dick/dünn)",
+		"description": "Das Kind vergleicht Formen und tippt die kleinste, größte, dünnste oder dickste an. Die Formen werden automatisch angeordnet.",
+		"default_prompt": "Tippe die größte Form an.",
+		"structured_keys": ["items"],
+		"fields": [
+			{"key": "shape", "label": "Form", "kind": "dropdown", "default": "dot", "options": [
+				{"value": "dot", "label": "Punkte"},
+				{"value": "bar", "label": "Balken"},
+				{"value": "ring", "label": "Ringe"},
+				{"value": "image", "label": "Bilder"}
+			]},
+			{"key": "target", "label": "Was soll angetippt werden?", "kind": "dropdown", "default": "largest", "options": [
+				{"value": "largest", "label": "die größte Form"},
+				{"value": "smallest", "label": "die kleinste Form"},
+				{"value": "thickest", "label": "die dickste Form"},
+				{"value": "thinnest", "label": "die dünnste Form"}
+			]},
+			{"key": "color", "label": "Farbe", "kind": "dropdown", "default": "teal", "options": [
+				{"value": "teal", "label": "Türkis"},
+				{"value": "orange", "label": "Orange"},
+				{"value": "purple", "label": "Violett"},
+				{"value": "blue", "label": "Blau"},
+				{"value": "red", "label": "Rot"},
+				{"value": "green", "label": "Grün"}
+			]},
+			{"key": "count", "label": "Anzahl Formen", "kind": "int", "default": 6, "min": 4, "max": 6},
+			{"key": "image", "label": "Bild (nur bei Form „Bilder“)", "kind": "asset", "asset_mode": "image", "default": "res://assets/ui/icon_lemon.png"}
+		]
 	},
 	"scene_tap": {
 		"label": "Bild antippen",
@@ -323,7 +354,7 @@ const TASK_TYPES := {
 			{"key": "clock_minute", "label": "Uhr: Minute", "kind": "int", "default": 30, "min": 0, "max": 59},
 			{"key": "glyph", "label": "Zahl nachspuren: Ziffer", "kind": "text", "default": "3"},
 			{"key": "waypoints", "label": "Zahl nachspuren: Wegpunkte", "kind": "points", "default": [[0.32, 0.25], [0.6, 0.2], [0.62, 0.45], [0.45, 0.5], [0.65, 0.6], [0.6, 0.8], [0.32, 0.78]]},
-			{"key": "animal", "label": "Geräusch: Tierstimme", "kind": "animal", "default": ""},
+			{"key": "animal", "label": "Geräusch", "kind": "animal", "default": ""},
 			{"key": "choices", "label": "Antwortmöglichkeiten (Uhr/Geräusch)", "kind": "choices"}
 		],
 		"extras": {"min_coverage": 0.4, "trace_tolerance": 0.22}
@@ -391,10 +422,13 @@ var _status_label: Label
 var _save_collection_button: Button
 var _export_pack_button: Button
 var _delete_collection_button: Button
+var _play_collection_button: Button
 var _export_dialog: FileDialog
 var _pending_export: Dictionary = {}
 var _task_save_button: Button
 var _task_cancel_button: Button
+var _test_task_button: Button
+var _task_preview: TaskPreviewOverlay
 var _asset_picker: AssetPicker
 var _asset_target: Dictionary = {}
 
@@ -681,6 +715,16 @@ func _build_editor_header() -> void:
 	FillTheme.style_button_text(_save_collection_button, 15, FillTheme.WHITE)
 	_save_collection_button.pressed.connect(_on_save_collection_pressed)
 	header.add_child(_save_collection_button)
+	_play_collection_button = Button.new()
+	_play_collection_button.text = "Starten"
+	_play_collection_button.tooltip_text = "Gespeicherte Sammlung sofort im Kinderbereich starten"
+	_play_collection_button.custom_minimum_size = Vector2(110, 44)
+	_play_collection_button.focus_mode = Control.FOCUS_ALL
+	_play_collection_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	FillTheme.apply_button_skin(_play_collection_button, FillTheme.LEMON, FillTheme.TEAL_DEEP, 16)
+	FillTheme.style_button_text(_play_collection_button, 15, FillTheme.TEAL_DEEP)
+	_play_collection_button.pressed.connect(_on_play_collection_pressed)
+	header.add_child(_play_collection_button)
 	_export_pack_button = Button.new()
 	_export_pack_button.text = "Exportieren"
 	_export_pack_button.tooltip_text = "Sammlung als .fillpack.json für Repo oder GitHub-Release exportieren"
@@ -1004,6 +1048,16 @@ func _build_task_editor(panel: PanelContainer) -> void:
 	FillTheme.style_button_text(_task_cancel_button, 15, FillTheme.INK)
 	_task_cancel_button.pressed.connect(_close_task_editor)
 	buttons.add_child(_task_cancel_button)
+	_test_task_button = Button.new()
+	_test_task_button.text = "Testen"
+	_test_task_button.tooltip_text = "Diese Aufgabe einmal im Kinderbereich testen; danach geht es zurück ins Bearbeiten-Fenster"
+	_test_task_button.custom_minimum_size = Vector2(120, 42)
+	_test_task_button.focus_mode = Control.FOCUS_ALL
+	_test_task_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	FillTheme.apply_button_skin(_test_task_button, FillTheme.TEAL_STRONG, FillTheme.WHITE, 14)
+	FillTheme.style_button_text(_test_task_button, 15, FillTheme.WHITE)
+	_test_task_button.pressed.connect(_on_test_task_pressed)
+	buttons.add_child(_test_task_button)
 	_task_save_button = Button.new()
 	_task_save_button.text = "Aufgabe übernehmen"
 	_task_save_button.custom_minimum_size = Vector2(210, 42)
@@ -2299,6 +2353,43 @@ func _persist_collection(silent: bool) -> bool:
 	return true
 
 
+func _on_play_collection_pressed() -> void:
+	SFXManager.play_click()
+	if _collection.is_empty():
+		_set_status("Bitte zuerst eine Sammlung anlegen.", true)
+		return
+	if _collection_path.is_empty() or _collection_dirty:
+		if not _persist_collection(true):
+			return
+	var payload := TaskLibrary.get_collection(_collection_path)
+	if payload.is_empty():
+		_set_status("Die Sammlung konnte nicht geladen werden.", true)
+		return
+	var sections_value: Variant = payload.get("sections", [])
+	if not (sections_value is Array) or (sections_value as Array).is_empty():
+		_set_status("Die Sammlung enthält keinen Abschnitt.", true)
+		return
+	var section: Dictionary = (sections_value as Array)[0] as Dictionary
+	var entry := {
+		"source": "parent",
+		"subject_id": str(payload.get("subject", _collection_subject)),
+		"grade": int(payload.get("grade", _collection_grade)),
+		"section_id": str(section.get("id", "")),
+		"title": str(section.get("title", "Eigene Aufgaben")),
+		"task_count": (section.get("tasks", []) as Array).size(),
+		"created_at": str(payload.get("created_at", "")),
+		"updated_at": str(payload.get("updated_at", "")),
+		"path": _collection_path,
+		"language": str(payload.get("language", "de")),
+		"source_label": "Eltern",
+		"pack_id": "",
+		"pack_title": "",
+		"pack_author": ""
+	}
+	if not LessonLaunchManager.start_lesson(entry):
+		_set_status("Die Lektion konnte nicht gestartet werden.", true)
+
+
 func _on_delete_collection_pressed() -> void:
 	SFXManager.play_click()
 	if _collection_path.is_empty():
@@ -2471,6 +2562,9 @@ func _show_task_editor(title: String) -> void:
 
 
 func _close_task_editor() -> void:
+	if is_instance_valid(_task_preview):
+		_task_preview.queue_free()
+	_task_preview = null
 	_task_editor.visible = false
 	_editing_task_index = -1
 	_draft = {}
@@ -2553,6 +2647,8 @@ func _refresh_preview() -> void:
 			_preview_add_choices(task)
 		"puzzle":
 			_preview_puzzle(task)
+		"size_tap":
+			_preview_size_tap(task)
 		"clock_set":
 			_preview_clock_set(task)
 		"trace":
@@ -2773,7 +2869,7 @@ func _preview_puzzle(task: Dictionary) -> void:
 					image.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 					image.mouse_filter = Control.MOUSE_FILTER_IGNORE
 					_preview_host.add_child(image)
-			_preview_add_text("🔊 Tierstimme anhören")
+			_preview_add_text("🔊 %s" % AnimalSounds.audio_label(animal))
 			_preview_add_choices(task)
 		_:
 			_preview_add_text("Bitte eine Puzzle-Art wählen")
@@ -2796,6 +2892,36 @@ func _preview_trace(task: Dictionary) -> void:
 	FillTheme.style_title(label, 64, Color("#DDE8EB"))
 	_preview_host.add_child(label)
 	_preview_add_text("Nachspuren")
+
+
+func _preview_size_tap(task: Dictionary) -> void:
+	var board := SizeTapBoard.new()
+	board.custom_minimum_size = Vector2(320, 186)
+	board.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	board.shape = str(task.get("shape", "dot")).to_lower()
+	board.color_name = str(task.get("color", "teal")).to_lower()
+	board.image_path = str(task.get("image", "")).strip_edges()
+	var items_value: Variant = task.get("items", [])
+	if items_value is Array:
+		for raw_item in (items_value as Array):
+			if not (raw_item is Dictionary):
+				continue
+			var item := (raw_item as Dictionary).duplicate(true)
+			item["x"] = float(item.get("x", 0.0)) * 0.5
+			item["y"] = float(item.get("y", 0.0)) * 0.5
+			if item.has("size"):
+				item["size"] = float(item.get("size", 0.0)) * 0.5
+			if item.has("w"):
+				item["w"] = float(item.get("w", 0.0)) * 0.5
+			if item.has("h"):
+				item["h"] = maxf(2.0, float(item.get("h", 0.0)) * 0.5)
+			if item.has("r"):
+				item["r"] = float(item.get("r", 0.0)) * 0.5
+			if item.has("t"):
+				item["t"] = maxf(1.0, float(item.get("t", 0.0)) * 0.5)
+			board.items.append(item)
+	_preview_host.add_child(board)
+	_preview_add_text("Größen tippen · Ziel: %s" % str(task.get("target", "largest")))
 
 
 func _preview_place_parts(task: Dictionary) -> void:
@@ -2966,7 +3092,213 @@ func _default_task(type_id: String, common: Dictionary = {}) -> Dictionary:
 	if extras is Dictionary:
 		for key in (extras as Dictionary).keys():
 			task[str(key)] = _deep_copy((extras as Dictionary)[key])
+	if type_id == "size_tap":
+		task["items"] = _make_size_tap_items(
+			str(task.get("shape", "dot")),
+			str(task.get("target", "largest")),
+			int(task.get("count", 6)),
+			str(task.get("image", ""))
+		)
+		task["answer"] = _size_tap_answer(task)
 	return task
+
+
+func _make_size_tap_items(shape: String, target: String, count: int, image_path: String = "") -> Array:
+	var safe_shape := shape.to_lower()
+	if safe_shape != "bar" and safe_shape != "ring" and safe_shape != "image":
+		safe_shape = "dot"
+	var safe_target := target.to_lower()
+	if safe_shape == "bar" or safe_shape == "ring":
+		if safe_target != "thinnest" and safe_target != "thickest":
+			safe_target = "thickest"
+	else:
+		if safe_target != "smallest" and safe_target != "largest":
+			safe_target = "largest"
+	var safe_count := clampi(count, 4, 6)
+	var positions := [
+		Vector2(110, 92), Vector2(310, 86), Vector2(510, 98),
+		Vector2(124, 262), Vector2(320, 256), Vector2(508, 250)
+	]
+	if safe_shape == "bar":
+		positions = [
+			Vector2(160, 70), Vector2(460, 75), Vector2(160, 180),
+			Vector2(460, 185), Vector2(160, 290), Vector2(460, 295)
+		]
+	var values_by_target := {
+		"largest": [18, 22, 26, 28, 32, 40],
+		"smallest": [30, 24, 20, 16, 12, 8],
+		"thickest": [8, 10, 14, 16, 20, 26],
+		"thinnest": [24, 20, 16, 12, 8, 6]
+	}
+	var image_values := {
+		"largest": [50, 62, 76, 58, 70, 110],
+		"smallest": [100, 84, 72, 60, 48, 28]
+	}
+	var values: Array = []
+	if safe_shape == "image":
+		values = image_values.get(safe_target, image_values["largest"])
+	else:
+		values = values_by_target.get(safe_target, values_by_target["largest"])
+	var widths := [140, 180, 220, 160, 200, 240]
+	var radii := [30, 40, 50, 35, 45, 55]
+	var items: Array = []
+	for index in safe_count:
+		var position: Vector2 = positions[index]
+		var value := int(values[index])
+		var item := {
+			"id": "form_%d" % (index + 1),
+			"x": int(position.x),
+			"y": int(position.y)
+		}
+		match safe_shape:
+			"bar":
+				item["w"] = int(widths[index])
+				item["h"] = value
+			"ring":
+				item["r"] = int(radii[index])
+				item["t"] = value
+			"image":
+				item["size"] = value
+				if not image_path.strip_edges().is_empty():
+					item["image"] = image_path.strip_edges()
+			_:
+				item["size"] = value
+		items.append(item)
+	return items
+
+
+func _size_tap_extreme_index(items: Array, shape: String, target: String) -> int:
+	var values: Array[float] = []
+	for raw_item in items:
+		if not (raw_item is Dictionary):
+			values.append(0.0)
+			continue
+		var item := raw_item as Dictionary
+		match shape:
+			"bar":
+				values.append(float(item.get("h", 0)))
+			"ring":
+				values.append(float(item.get("t", 0)))
+			_:
+				values.append(float(item.get("size", 0)))
+	if values.is_empty():
+		return -1
+	var extreme := values[0]
+	var extreme_index := 0
+	for index in range(1, values.size()):
+		var better := values[index] < extreme if target in ["smallest", "thinnest"] else values[index] > extreme
+		if better:
+			extreme = values[index]
+			extreme_index = index
+	return extreme_index
+
+
+func _size_tap_answer(task: Dictionary) -> String:
+	var items_value: Variant = task.get("items", [])
+	if not (items_value is Array) or (items_value as Array).is_empty():
+		return ""
+	var items := items_value as Array
+	var shape := str(task.get("shape", "dot")).to_lower()
+	var target := str(task.get("target", "largest")).to_lower()
+	var index := _size_tap_extreme_index(items, shape, target)
+	if index < 0 or index >= items.size() or not (items[index] is Dictionary):
+		return ""
+	return str((items[index] as Dictionary).get("id", ""))
+
+
+func _size_tap_hit_rect(item: Dictionary, shape: String) -> Rect2:
+	var center := Vector2(float(item.get("x", 0.0)), float(item.get("y", 0.0)))
+	match shape:
+		"bar":
+			var bar_width := maxf(float(item.get("w", 200.0)), 24.0)
+			var bar_height := maxf(float(item.get("h", 10.0)), 52.0)
+			return Rect2(center - Vector2(bar_width * 0.5, bar_height * 0.5), Vector2(bar_width, bar_height))
+		"ring":
+			var ring_radius := float(item.get("r", 32.0))
+			var ring_thickness := float(item.get("t", 8.0))
+			var ring_side := (ring_radius + ring_thickness * 0.5) * 2.0 + 16.0
+			return Rect2(center - Vector2(ring_side * 0.5, ring_side * 0.5), Vector2(ring_side, ring_side))
+		"image":
+			var image_side := maxf(float(item.get("size", 48.0)), 56.0) + 12.0
+			return Rect2(center - Vector2(image_side * 0.5, image_side * 0.5), Vector2(image_side, image_side))
+		_:
+			var dot_radius := maxf(float(item.get("size", 12.0)), 28.0) + 6.0
+			return Rect2(center - Vector2(dot_radius, dot_radius), Vector2(dot_radius * 2.0, dot_radius * 2.0))
+
+
+func _validate_size_tap_task(task: Dictionary) -> String:
+	var shape := str(task.get("shape", "dot")).to_lower()
+	if shape != "dot" and shape != "bar" and shape != "ring" and shape != "image":
+		return "Größen tippen: Bitte eine Form wählen."
+	var target := str(task.get("target", "largest")).to_lower()
+	if target != "smallest" and target != "largest" and target != "thinnest" and target != "thickest":
+		return "Größen tippen: Bitte ein Ziel wählen."
+	if (shape == "dot" or shape == "image") and target != "smallest" and target != "largest":
+		return "Punkte und Bilder unterstützen nur „größte“ oder „kleinste“."
+	if (shape == "bar" or shape == "ring") and target != "thinnest" and target != "thickest":
+		return "Balken und Ringe unterstützen nur „dickste“ oder „dünnste“."
+	var items_value: Variant = task.get("items", [])
+	if not (items_value is Array) or (items_value as Array).size() < 4 or (items_value as Array).size() > 12:
+		return "Größen tippen: Bitte 4 bis 12 Formen anlegen."
+	var items := items_value as Array
+	var ids := {}
+	var values: Array[float] = []
+	var rects: Array[Rect2] = []
+	for raw_item in items:
+		if not (raw_item is Dictionary):
+			return "Größen tippen: Jede Form muss ein JSON-Objekt sein."
+		var item := raw_item as Dictionary
+		var item_id := str(item.get("id", "")).strip_edges()
+		if item_id.is_empty():
+			return "Größen tippen: Jede Form braucht eine ID."
+		if ids.has(item_id):
+			return "Größen tippen: Die IDs müssen eindeutig sein."
+		ids[item_id] = true
+		if not item.has("x") or not item.has("y"):
+			return "Größen tippen: Jede Form braucht x und y."
+		match shape:
+			"bar":
+				var width := float(item.get("w", 0.0))
+				var height := float(item.get("h", 0.0))
+				if width < 40.0 or width > 560.0 or height < 3.0 or height > 40.0:
+					return "Größen tippen: Balken brauchen w zwischen 40 und 560 und h zwischen 3 und 40."
+				values.append(height)
+			"ring":
+				var radius := float(item.get("r", 0.0))
+				var thickness := float(item.get("t", 0.0))
+				if radius < 10.0 or radius > 55.0 or thickness < 2.0 or thickness > 30.0:
+					return "Größen tippen: Ringe brauchen r zwischen 10 und 55 und t zwischen 2 und 30."
+				values.append(thickness)
+			"image":
+				var image_size := float(item.get("size", 0.0))
+				if image_size < 20.0 or image_size > 130.0:
+					return "Größen tippen: Bilder brauchen eine Größe zwischen 20 und 130."
+				values.append(image_size)
+			_:
+				var dot_size := float(item.get("size", 0.0))
+				if dot_size < 6.0 or dot_size > 48.0:
+					return "Größen tippen: Punkte brauchen eine Größe zwischen 6 und 48."
+				values.append(dot_size)
+		var rect := _size_tap_hit_rect(item, shape)
+		if rect.position.x < 0.0 or rect.position.y < 0.0 or rect.end.x > 620.0 or rect.end.y > 360.0:
+			return "Größen tippen: Eine Form ragt aus dem Spielfeld."
+		rects.append(rect)
+	var extreme := values[0]
+	for value in values:
+		if target == "smallest" or target == "thinnest":
+			extreme = minf(extreme, value)
+		else:
+			extreme = maxf(extreme, value)
+	if values.count(extreme) != 1:
+		return "Größen tippen: Die Zielform muss die einzige mit dieser Größe sein."
+	for first in range(rects.size()):
+		for second in range(first + 1, rects.size()):
+			if rects[first].intersects(rects[second]):
+				return "Größen tippen: Die Formen dürfen sich nicht überlappen."
+	var answer := str(task.get("answer", "")).strip_edges()
+	if answer != _size_tap_answer(task):
+		return "Größen tippen: Die Lösung passt nicht zur Zielform."
+	return ""
 
 
 func _empty_for_kind(kind: String) -> Variant:
@@ -3213,13 +3545,13 @@ func _make_animal_field(key: String, value: String) -> Control:
 	option.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	FillTheme.apply_button_skin(option, FillTheme.WHITE, FillTheme.TEAL_DEEP, 14)
 	FillTheme.style_button_text(option, 15, FillTheme.TEAL_DEEP)
-	option.add_item("— keine Tierstimme —")
+	option.add_item("— kein Geräusch —")
 	option.set_item_metadata(0, "")
 	var selected := 0
 	for animal in AnimalSounds.all():
 		var animal_id := str(animal.get("id", ""))
 		var index := option.item_count
-		option.add_item(str(animal.get("de", animal_id)))
+		option.add_item(AnimalSounds.menu_label(animal_id, "en" if _subject_id == "fill_english" else "de"))
 		option.set_item_metadata(index, animal_id)
 		if animal_id == value:
 			selected = index
@@ -3236,7 +3568,7 @@ func _make_animal_field(key: String, value: String) -> Control:
 	play.disabled = _animal_id_at(option, option.selected).is_empty()
 	row.add_child(play)
 	var fill := Button.new()
-	fill.text = "4 Tierbilder einsetzen"
+	fill.text = "4 Bilder einsetzen"
 	fill.custom_minimum_size = Vector2(190, 40)
 	fill.focus_mode = Control.FOCUS_ALL
 	fill.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
@@ -3294,7 +3626,7 @@ func _fill_animal_choices(animal_id: String) -> void:
 	_task_answer_edit.text = wanted
 	_draft["answer"] = wanted
 	_rebuild_type_fields()
-	_set_status("Tierstimme %s eingesetzt. Antworten kannst du oben anpassen." % wanted, false)
+	_set_status("Geräusch %s eingesetzt. Antworten kannst du oben anpassen." % wanted, false)
 
 
 func _fill_clock_choices(hour: int, minute: int) -> void:
@@ -3791,6 +4123,14 @@ func _collect_current_task() -> Dictionary:
 	for key in dynamic.keys():
 		result[key] = dynamic[key]
 	result["type"] = _selected_type()
+	if str(result.get("type", "")) == "size_tap":
+		result["items"] = _make_size_tap_items(
+			str(result.get("shape", "dot")),
+			str(result.get("target", "largest")),
+			int(result.get("count", 6)),
+			str(result.get("image", ""))
+		)
+		result["answer"] = _size_tap_answer(result)
 	result["prompt"] = str(result.get("prompt", "")).strip_edges()
 	result["spoken"] = str(result.get("spoken", "")).strip_edges()
 	result["hint"] = str(result.get("hint", "")).strip_edges()
@@ -3929,6 +4269,8 @@ func _parse_puzzle_equation(tokens: Array[String]) -> Variant:
 func _compute_answer(task: Dictionary) -> String:
 	var type_id := str(task.get("type", "choice"))
 	match type_id:
+		"size_tap":
+			return _size_tap_answer(task)
 		"order":
 			var tiles: Variant = task.get("tiles", [])
 			if tiles is Array:
@@ -4065,6 +4407,52 @@ func _update_texture_preview(preview: TextureRect, path: String) -> void:
 			preview.texture = texture as Texture2D
 
 
+func _on_test_task_pressed() -> void:
+	SFXManager.play_click()
+	if is_instance_valid(_task_preview):
+		return
+	var task := _collect_current_task()
+	if task.is_empty():
+		_set_status(_form_error if not _form_error.is_empty() else "Die Aufgabe konnte nicht gelesen werden.", true)
+		return
+	var type_id := str(task.get("type", "choice"))
+	if type_id == "code":
+		_set_status("Programmieraufgaben bitte nach dem Speichern über „Starten“ testen.", true)
+		return
+	var answer := str(task.get("answer", "")).strip_edges()
+	if answer.is_empty():
+		answer = _compute_answer(task)
+		if not answer.is_empty():
+			task["answer"] = answer
+			_task_answer_edit.text = answer
+	if answer.is_empty():
+		_set_status("Bitte zuerst eine Lösung eintragen oder berechnen lassen.", true)
+		return
+	var validation_error := _validate_task(task)
+	if not validation_error.is_empty():
+		_set_status(validation_error, true)
+		return
+	var subject := SubjectRegistry.get_subject(_subject_id)
+	if subject.is_empty():
+		_set_status("Das Fach konnte nicht geladen werden.", true)
+		return
+	_task_preview = TASK_PREVIEW_SCENE.instantiate() as TaskPreviewOverlay
+	if _task_preview == null:
+		_set_status("Der Testmodus konnte nicht geöffnet werden.", true)
+		return
+	add_child(_task_preview)
+	_task_preview.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_task_preview.z_index = 250
+	_task_preview.closed.connect(_on_test_preview_closed)
+	_task_preview.setup(subject, task)
+	_set_status("Testmodus geöffnet. Zurück mit ←.", false)
+
+
+func _on_test_preview_closed() -> void:
+	_task_preview = null
+	_set_status("Test beendet. Du bist wieder im Bearbeiten-Fenster.", false)
+
+
 func _on_save_task_pressed() -> void:
 	SFXManager.play_click()
 	_form_error = ""
@@ -4122,9 +4510,50 @@ func _on_save_task_pressed() -> void:
 
 func _validate_task(task: Dictionary) -> String:
 	var type_id := str(task.get("type", "choice"))
+	var prompt_text := str(task.get("prompt", "")).strip_edges()
+	var prompt_lower := prompt_text.to_lower()
+	var spoken_text := str(task.get("spoken", "")).strip_edges()
 	var animal_id := str(task.get("animal", "")).strip_edges()
+	var audio_ref := str(task.get("audio_path", task.get("audio", ""))).strip_edges()
+	var has_context := false
+	for key in ["passage", "context", "info", "explanation", "command", "prompt_image"]:
+		if not str(task.get(key, "")).strip_edges().is_empty():
+			has_context = true
+			break
+	if prompt_text.is_empty():
+		return "Bitte einen Aufgabentext eingeben."
+	var generic_prompts := [
+		"wähle die richtige antwort.",
+		"ziehe das richtige wort in das feld.",
+		"ziehe die richtige antwort in das feld.",
+		"choose the correct answer.",
+		"drag the correct answer.",
+		"drag the correct picture.",
+	]
+	if prompt_lower in generic_prompts:
+		return "Der Aufgabentext ist nur eine allgemeine Anweisung. Bitte die eigentliche Frage ergänzen."
+	if type_id == "teach_fill" and prompt_lower in ["welches wort passt?", "was passt?"] and not has_context:
+		return "Bitte einen Satz oder eine Erklärung angeben, zu dem das Wort passt."
+	var listening := false
+	for cue in ["welches wort hörst du", "welches geräusch hörst du", "hör zu", "höre zu", "listen", "hear", "sound"]:
+		if prompt_lower.contains(cue):
+			listening = true
+			break
+	var instruction_like := false
+	for prefix in ["hör", "hoer", "listen", "choose", "drag", "wähle", "waehle", "tippe", "drücke", "druecke"]:
+		if spoken_text.to_lower().begins_with(prefix):
+			instruction_like = true
+			break
+	var answer_text := str(task.get("answer", "")).strip_edges().to_lower()
+	var spoken_is_answer := not spoken_text.is_empty() and spoken_text.to_lower() == answer_text
+	if listening and type_id in ["choice", "drag"] and animal_id.is_empty() and audio_ref.is_empty():
+		if spoken_text.is_empty() or spoken_text.to_lower() == prompt_lower or (instruction_like and not spoken_is_answer):
+			return "Bitte das gesprochene Zielwort eintragen, das vorgelesen werden soll."
+	if type_id == "audio" and animal_id.is_empty() and audio_ref.is_empty():
+		if spoken_text.is_empty() or spoken_text.to_lower() == prompt_lower or (instruction_like and not spoken_is_answer):
+			return "Bitte ein Tiergeräusch, eine Audiodatei oder ein gesprochenes Zielwort angeben."
 	if not animal_id.is_empty() and not AnimalSounds.has_sound(animal_id):
-		return "Die gewählte Tierstimme ist unbekannt."
+		return "Das gewählte Geräusch ist unbekannt."
 	var choices_value: Variant = task.get("choices", [])
 	var choices: Array = choices_value as Array if choices_value is Array else []
 	match type_id:
@@ -4143,6 +4572,10 @@ func _validate_task(task: Dictionary) -> String:
 					break
 			if not found:
 				return "Die richtige Antwort muss eine der Antwortmöglichkeiten sein."
+		"size_tap":
+			var size_tap_error := _validate_size_tap_task(task)
+			if not size_tap_error.is_empty():
+				return size_tap_error
 		"order":
 			var tiles_value: Variant = task.get("tiles", [])
 			if not (tiles_value is Array) or (tiles_value as Array).size() < 2:
@@ -4334,10 +4767,10 @@ func _validate_task(task: Dictionary) -> String:
 				"sound_picture":
 					var sound_animal_id := str(task.get("animal", "")).strip_edges()
 					if sound_animal_id.is_empty() or not AnimalSounds.has_sound(sound_animal_id):
-						return "Geräusch zu Bild: Bitte eine Tierstimme wählen."
+						return "Geräusch zu Bild: Bitte ein Geräusch wählen."
 					var sound_choices: Variant = task.get("choices", [])
 					if not (sound_choices is Array) or (sound_choices as Array).size() < 2:
-						return "Geräusch zu Bild: Bitte mindestens zwei Tierbilder anlegen."
+						return "Geräusch zu Bild: Bitte mindestens zwei Bilder anlegen."
 					var sound_found := false
 					for raw_choice in (sound_choices as Array):
 						var choice_value := str((raw_choice as Dictionary).get("value", "")) if raw_choice is Dictionary else str(raw_choice)
@@ -4345,7 +4778,7 @@ func _validate_task(task: Dictionary) -> String:
 							sound_found = true
 							break
 					if not sound_found:
-						return "Geräusch zu Bild: Die Lösung muss unter den Tierbildern sein."
+						return "Geräusch zu Bild: Die Lösung muss unter den Bildern sein."
 				_:
 					return "Bitte eine Puzzle-Art wählen."
 		"place_parts":

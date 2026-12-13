@@ -83,16 +83,21 @@ def main() -> None:
             animal_id = str(entry.get("id", "")).strip()
             if not animal_id:
                 continue
-            audio_path = f"res://assets/audio/animals/{animal_id}.ogg"
-            if not (ROOT / audio_path[len("res://"):]).exists():
+            audio_path = str(entry.get("file", "")).strip()
+            if not audio_path:
+                audio_path = f"res://assets/audio/animals/{animal_id}.ogg"
+            if not (ROOT / audio_path.removeprefix("res://")).exists():
                 continue
-            image_path = f"res://assets/ui/animals/{animal_id}.png"
+            image_path = str(entry.get("image", "")).strip()
+            if not image_path:
+                image_path = f"res://assets/ui/animals/{animal_id}.png"
             sounds.append({
                 "id": animal_id,
                 "label": str(entry.get("de", animal_id)),
                 "en": str(entry.get("en", "")),
+                "category": str(entry.get("category", "animal")),
                 "path": audio_path,
-                "image": image_path if (ROOT / image_path[len("res://"):]).exists() else "",
+                "image": image_path if (ROOT / image_path.removeprefix("res://")).exists() else "",
             })
         sounds.sort(key=lambda item: item["label"].lower())
     # Bewusst ohne Zeitstempel: Der Check in tools/run_checks.sh vergleicht die
@@ -118,10 +123,10 @@ def main() -> None:
             print("FEHLER: creator/images.js ist nicht aktuell.", file=sys.stderr)
             print("Bitte python3 tools/generate_creator_images.py ausführen.", file=sys.stderr)
             raise SystemExit(1)
-        print(f"OK: creator/images.js ist aktuell ({len(images)} Bilder, {len(sounds)} Tierstimmen).")
+        print(f"OK: creator/images.js ist aktuell ({len(images)} Bilder, {len(sounds)} Geräusche).")
         return
     OUT.write_text(content, encoding="utf-8")
-    print(f"OK: {OUT} ({len(images)} Bilder, {len(categories)} Kategorien, {len(sounds)} Tierstimmen)")
+    print(f"OK: {OUT} ({len(images)} Bilder, {len(categories)} Kategorien, {len(sounds)} Geräusche)")
 
 
 if __name__ == "__main__":

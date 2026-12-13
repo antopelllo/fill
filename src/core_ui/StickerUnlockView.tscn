@@ -1,0 +1,121 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://src/core_ui/StickerUnlockView.gd" id="1_unlock"]
+[ext_resource type="Texture2D" path="res://assets/ui/stickers/unlock_rays.png" id="2_rays"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_card"]
+content_margin_left = 30.0
+content_margin_top = 24.0
+content_margin_right = 30.0
+content_margin_bottom = 22.0
+bg_color = Color(1, 0.992, 0.965, 1)
+corner_radius_top_left = 34
+corner_radius_top_right = 34
+corner_radius_bottom_right = 34
+corner_radius_bottom_left = 34
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.949, 0.784, 0.302, 1)
+shadow_color = Color(0.02, 0.09, 0.11, 0.42)
+shadow_size = 24
+shadow_offset = Vector2(0, 10)
+
+[node name="StickerUnlockView" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+script = ExtResource("1_unlock")
+
+[node name="Dimmer" type="ColorRect" parent="."]
+z_index = 0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.024, 0.102, 0.122, 0.8)
+
+[node name="Rays" type="TextureRect" parent="."]
+z_index = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -400.0
+offset_top = -400.0
+offset_right = 400.0
+offset_bottom = 400.0
+mouse_filter = 2
+texture = ExtResource("2_rays")
+expand_mode = 1
+stretch_mode = 5
+modulate = Color(1, 1, 1, 0.95)
+
+[node name="Center" type="CenterContainer" parent="."]
+z_index = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Card" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(760, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_card")
+
+[node name="VBox" type="VBoxContainer" parent="Center/Card"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Center/Card/VBox"]
+layout_mode = 2
+text = "Sticker freigeschaltet!"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="Center/Card/VBox"]
+layout_mode = 2
+text = "Du hast einen neuen Sticker gesammelt."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="StickerArea" type="GridContainer" parent="Center/Card/VBox"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/h_separation = 14
+theme_override_constants/v_separation = 14
+columns = 1
+
+[node name="Coins" type="Label" parent="Center/Card/VBox"]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="Center/Card/VBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 14
+
+[node name="ContinueButton" type="Button" parent="Center/Card/VBox/Buttons"]
+custom_minimum_size = Vector2(230, 56)
+layout_mode = 2
+focus_mode = 2
+mouse_default_cursor_shape = 2
+text = "Weiter üben"
+
+[node name="MenuButton" type="Button" parent="Center/Card/VBox/Buttons"]
+custom_minimum_size = Vector2(230, 56)
+layout_mode = 2
+focus_mode = 2
+mouse_default_cursor_shape = 2
+text = "Zum Hauptmenü"

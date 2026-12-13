@@ -565,3 +565,66 @@ Haupt-Vorlesen liest nur die aktuelle Frage. 540 Aufgaben gebaut, Validator 0/0.
 „Weiter“.
 Gilt für LessonControllerBase-Fächer und ReviewRunner; Lösung zählt nicht
 als richtig. Validator/Parse grün.
+
+11.12.2026 · Aufgabentyp-Vielfalt · [x] 24 statische Aufgabentypen in den
+Lesson-Dateien; `experiment`, `scenario` und `source_check` mit Inhalten
+gefüllt. Medien-Duplikate entfernt, Sachunterricht von 70 % auf rund 30 %
+`learn_quiz`, Deutsch/Englisch um Schreib-, Hör- und Ordnungstypen ergänzt.
+`LessonLoader` wählt typbewusst; `validate_lessons.py --report` zeigt
+Verteilung und monotypische Abschnitte. FillMath-Mix um Zahlenstrahl, Waage,
+Uhr, Geld und Streifenmodell erweitert. Validator 0/0, check_math 35.500
+Aufgaben 0 Fehler, run_checks grün.
+
+11.12.2026 · Lesson-Flow · [x] Mehrschritt-Situationen bestätigen jeden Schritt
+mit „Weiter“; Sortieraufgaben lesen den Beitext vor und erklären das Einsortieren/Bestätigen.
+Füllkachel „Das stimmt nicht.“ entfernt; Medien-Sortieraufgaben haben echte
+Distraktoren. Radio-Icon neu in Aseprite (`tools/radio_asset.lua`).
+
+11.12.2026 · teach_fill-Sprache · [x] Faktenbasierte teach_fill-Aufgaben
+ohne „Grund:“-Präfix; natürliche Fragen wie „Was stimmt über Wetter?“ oder
+die ursprüngliche Frage. Sortier-Beitexte und Radio-Icon bleiben.
+
+11.12.2026 · Sortier-Layout · [x] Sortieraufgaben kompakt: kürzerer Beitext,
+kleinere Körbe/Kacheln, einzeiliger Hinweis. Alle 70 sort_bins-Aufgaben
+passen bei 1280×720 ohne Scrollen in die Aufgabenkarte.
+
+11.12.2026 · Hauptmenü · [x] „Weiter“-Schild zeigt jetzt die konkrete
+nächste Lektion (Fach, Klasse, Abschnitt) und wird bei jedem Wechsel ins
+Hauptmenü, App-Fokus und nach Overlays neu berechnet. `SaveManager` merkt
+sich die zuletzt gestartete Lektion; `check_home_next.gd` prüft die
+Aktualisierung über Fach, Klasse und Abschnitt hinweg.
+
+11.12.2026 · Tastatur-Layout · [x] Voll-Tastatur kompakt (kleinere Tasten,
+28-px-Prompt, flachere Antwortanzeige, 48-px-Prüfen). Diktat-/Keyboard-
+Aufgaben passen auf 1280×720, 1024×600, 960×540 und 800×480 ohne Scrollen;
+`check_keyboard_layout.gd` in `run_checks.sh`.
+
+11.12.2026 · Tastatur-Seitenlayout · [x] Prüfen-Button rechts neben die
+Voll-Tastatur gesetzt (150×120), Tastatur und Button überlappen nicht mehr;
+`check_keyboard_layout.gd` prüft seitliche Position und vier Bildschirmgrößen.
+
+11.12.2026 · Tastatur responsiv · [x] Tastatur skaliert mit der
+Bildschirmgröße (60/40/36/34/32 px), Prompt 28/23/20/18 px, Prüfen-Button
+rechts (180×200 bis 130×100). Kein Abschneiden/Scrollen bei 1280×720,
+1024×600, 960×540, 800×480; `check_keyboard_layout.gd` prüft echte
+SubViewports inkl. seitlicher Position und Abschneiden.
+
+11.12.2026 · Tipps · [x] Grammatikbegriffe (Adjektiv, Nomen, Verb, Artikel,
+Pronomen, Präposition, Konjunktion, Adverb, Subjekt, Prädikat, Objekt,
+Fälle, Zeitformen, Einzahl/Mehrzahl, Silben, Vokale, Anlaut, Reim,
+wörtliche Rede, Satzzeichen, Groß-/Kleinschreibung, das/dass, s/ss/ß,
+Komma, Steigern, zusammengesetzte Nomen, Wortfamilie, Wortarten,
+Satzglieder, Satzbau) werden im Tipp erklärt. Sprechblase bleibt kompakt
+und scrollt lange Tipps intern; `check_grammar_hints.gd` prüft 16 Tipps
+und das Scroll-/Größenverhalten.
+
+11.12.2026 · HUD-Touchziele · [x] Obere Hauptmenü-Leiste: 64×64-Buttons
+(Führerschein, Sticker, Spielplatz, Wiederholen, Eltern), Münzen-Pille
+104×64, 12 px Abstände, Leiste 90 px hoch. `check_home_hud.gd` prüft
+Mindestgrößen und Abstände.
+
+12.12.2026 · HUD schmal · [x] Hauptmenü-Leiste wieder 78 px; Führerschein
+aus der HUD entfernt (bleibt über Medien/Code erreichbar). Münzen-Pille
+wächst dynamisch ab 84 px, `CoinManager` deckelt bei 9999. Sticker,
+Spielplatz, Wiederholen und Eltern bleiben 64×64 mit 12 px Abstand.
+`check_home_hud.gd` prüft Größen, Abstände, Wachstum und 9999-Grenze.

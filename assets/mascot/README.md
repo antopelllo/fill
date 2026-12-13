@@ -17,6 +17,9 @@ Git-Historie erhalten.
 | `fill_sign.png` | 256×256, transparent | „Bald verfügbar“-Screen mit leerem Holzschild |
 | `fill_idle.png` | 256×256, transparent | neutrale Reserve-Pose (noch nicht referenziert) |
 | `fill_point.png` | 256×256, transparent | Zeige-/Erklär-Pose (Reserve, noch nicht referenziert) |
+| `fill_flight.png` | 256×256, transparent | Fill Flight: Flugpose mit Jetpack, Flamme/Rauch laufen zur Laufzeit |
+| `fill_run_side.png` | 256×256, transparent | Lemon Jump: Seitenlaufpose, wird für links/rechts gespiegelt |
+| `fill_jump_side.png` | 256×256, transparent | Lemon Jump: Sprungpose für die Luftphase |
 
 Unter `hd/` liegen dieselben Posen mit 512×512 px für große Darstellungen.
 
@@ -51,7 +54,15 @@ dort einzutragen.
 Die Serie wurde mit Recraft `image_edit` (Modell `nano_banana_pro`, je
 20 Credits) aus der gelieferten Wasserfarben-Referenz erzeugt und anschließend
 mit `remove_background` (je 1 Credit) freigestellt. Sieben Posen ergeben
-zusammen 147 Credits. Danach wurden Alpha-Werte unter 8 auf 0 gesetzt, damit
+zusammen 147 Credits.
+
+Die drei Mini-Game-Posen `fill_flight`, `fill_run_side` und
+`fill_jump_side` wurden im Dezember 2026 mit Recraft `image_edit`
+(`nano_banana_2p1`) aus derselben Serie abgeleitet und mit
+`remove_background` freigestellt. Sie bleiben auf derselben 256er-Leinwand
+und werden zur Laufzeit gespiegelt, geneigt, gestaucht und mit Partikeln
+animiert. Details und Credits: `ASSET_PROVENANCE.md`. Die freigestellten
+Original-Downloads liegen in `source/` (per `.gdignore` nicht im Build). Danach wurden Alpha-Werte unter 8 auf 0 gesetzt, damit
 Papierkörnungs-Reste verschwinden, und die Bilder mit Lanczos auf 256 bzw. 512
 px reduziert. Details stehen in `ASSET_PROVENANCE.md`.
 

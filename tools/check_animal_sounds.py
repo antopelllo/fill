@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prüft Tierstimmen-Manifest und Dateien (keine Netzwerkzugriffe).
+"""Prüft Tierstimmen-/Geräusche-Manifest und Dateien (keine Netzwerkzugriffe).
 
 Aufruf: python3 tools/check_animal_sounds.py
 """
@@ -9,8 +9,12 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MANIFEST = os.path.join(ROOT, "data", "animal_sounds.json")
-AUDIO_DIR = os.path.join(ROOT, "assets", "audio", "animals")
+AUDIO_DIRS = (
+    os.path.join(ROOT, "assets", "audio", "animals"),
+    os.path.join(ROOT, "assets", "audio", "sounds"),
+)
 PICTURES = os.path.join(ROOT, "data", "picture_index.json")
+CATEGORIES = {"animal", "vehicle", "profession", "nature", "everyday"}
 
 
 def fail(errors):
@@ -39,9 +43,12 @@ def main():
             errors.append(f"ID fehlt oder doppelt: {sid!r}")
             continue
         seen.add(sid)
-        if sid not in animals:
+        category = str(entry.get("category", "animal")).strip()
+        if category not in CATEGORIES:
+            errors.append(f"{sid}: unbekannte Kategorie {category!r}")
+        if category == "animal" and sid not in animals:
             errors.append(f"{sid}: keine Tier-ID in data/picture_index.json")
-        for field in ("de", "en", "file", "source", "title", "license",
+        for field in ("de", "en", "file", "image", "source", "title", "license",
                       "license_url", "source_url", "edits", "download_date"):
             if not str(entry.get(field, "")).strip():
                 errors.append(f"{sid}: Feld {field} fehlt")
@@ -53,6 +60,12 @@ def main():
             errors.append(f"{sid}: Datei fehlt: {rel}")
         elif os.path.getsize(path) != entry.get("bytes"):
             errors.append(f"{sid}: Größe weicht ab ({os.path.getsize(path)} != {entry.get('bytes')})")
+        image_rel = str(entry.get("image", "")).removeprefix("res://")
+        image_path = os.path.join(ROOT, image_rel)
+        if not os.path.isfile(image_path):
+            errors.append(f"{sid}: Bild fehlt: {image_rel}")
+        elif not image_rel.startswith("assets/ui/"):
+            errors.append(f"{sid}: Bild liegt nicht unter assets/ui/: {image_rel}")
         if entry.get("license", "").startswith("CC BY") and not entry.get("author"):
             errors.append(f"{sid}: CC BY ohne Urheber")
 
@@ -62,24 +75,27 @@ def main():
             errors.append(f"{sid}: gleichzeitig mit Ton und ohne Ton gelistet")
         if not str(entry.get("reason", "")).strip():
             errors.append(f"{sid}: Begründung fehlt")
-        if os.path.exists(os.path.join(AUDIO_DIR, f"{sid}.ogg")):
+        if any(os.path.exists(os.path.join(folder, f"{sid}.ogg")) for folder in AUDIO_DIRS):
             errors.append(f"{sid}: als stumm dokumentiert, aber Datei vorhanden")
 
-    on_disk = {f[:-4] for f in os.listdir(AUDIO_DIR) if f.endswith(".ogg")} if os.path.isdir(AUDIO_DIR) else set()
+    on_disk = set()
+    for folder in AUDIO_DIRS:
+        if os.path.isdir(folder):
+            on_disk.update(f[:-4] for f in os.listdir(folder) if f.endswith(".ogg"))
     for orphan in sorted(on_disk - seen):
-        errors.append(f"{orphan}.ogg liegt im Ordner, steht aber nicht im Manifest")
+        errors.append(f"{orphan}.ogg liegt im Audio-Ordner, steht aber nicht im Manifest")
 
     uses = scan_animal_uses(errors)
 
     if errors:
         return fail(errors)
-    print(f"check_animal_sounds: OK ({len(sounds)} Stimmen, {len(silent)} stumm, "
-          f"{sum(e['bytes'] for e in sounds) // 1024} KB, {uses} Aufgaben mit Tierstimme)")
+    print(f"check_animal_sounds: OK ({len(sounds)} Geräusche, {len(silent)} stumm, "
+          f"{sum(e['bytes'] for e in sounds) // 1024} KB, {uses} Aufgaben mit Geräusch)")
     return 0
 
 
 def scan_animal_uses(errors):
-    """Prüft alle Aufgaben in Lektionen und Content-Paketen auf gültige animal-IDs."""
+    """Prüft alle Aufgaben in Lektionen und Content-Paketen auf gültige Sound-IDs."""
     sources = []
     for folder in ("data/lessons", "data/content_packs"):
         base = os.path.join(ROOT, folder)
@@ -88,7 +104,6 @@ def scan_animal_uses(errors):
         for name in sorted(os.listdir(base)):
             if name.endswith(".json"):
                 sources.append(os.path.join(base, name))
-    valid = set()
     manifest = json.load(open(MANIFEST, encoding="utf-8"))
     valid = {str(entry.get("id")) for entry in manifest.get("sounds", [])}
     count = 0
@@ -97,13 +112,13 @@ def scan_animal_uses(errors):
         nonlocal count
         if isinstance(node, dict):
             if "animal" in node:
-                animal_id = str(node.get("animal", ""))
+                sound_id = str(node.get("animal", ""))
                 count += 1
-                if animal_id not in valid:
-                    errors.append(f"{path}: unbekannte Tierstimme '{animal_id}'")
+                if sound_id not in valid:
+                    errors.append(f"{path}: unbekanntes Geräusch '{sound_id}'")
                 elif str(node.get("type", "")) != "audio":
                     if not (str(node.get("type", "")) == "puzzle" and str(node.get("puzzle_kind", "")) == "sound_picture"):
-                        errors.append(f"{path}: Tierstimme nur bei type audio oder Puzzle 'sound_picture' erlaubt")
+                        errors.append(f"{path}: Geräusch nur bei type audio oder Puzzle 'sound_picture' erlaubt")
             for value in node.values():
                 walk(value, path)
         elif isinstance(node, list):

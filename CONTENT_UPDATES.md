@@ -122,9 +122,12 @@ Innerhalb eines Pakets müssen Abschnitts- und Aufgaben-IDs eindeutig sein.
 ### Variante B: direkt im Elternbereich bauen
 
 Der **Fill Content Creator** (`creator/index.html`) ist ein eigenständiges
-Browser-Tool nur zum Aufgabenbauen. Alternativ kann der Aufgaben-Generator in
-der Haupt-App eine Sammlung als fertiges Content-Paket exportieren – ohne
-Texteditor:
+Browser-Tool nur zum Aufgabenbauen. Er lädt seine Typdefinitionen aus
+`creator/task_types.js` (erzeugt aus `data/task_types.json`) und bietet damit
+alle Lesson-Typen: häufige als Formular, komplexe Feldtypen als JSON-Editor mit
+Vorlage. Importierte Pakete erscheinen in der App unter **Meine Lektionen**.
+Alternativ kann der Aufgaben-Generator in der Haupt-App eine Sammlung als
+fertiges Content-Paket exportieren – ohne Texteditor:
 
 1. Elternbereich → **Aufgaben-Generator**, Fach und Klasse wählen.
 2. Sammlung anlegen, Aufgaben bearbeiten, **Sammlung speichern**.

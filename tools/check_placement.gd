@@ -6,7 +6,8 @@ extends SceneTree
 # - vollständiges Einsetzen ergibt exakt die hinterlegte Antwort,
 # - Entfernen sperrt die Prüfen-Taste wieder,
 # - die Lösungsansicht baut ein vollständiges Board,
-# - LessonShell bindet das Board und den Prüfen-Button korrekt ein.
+# - LessonShell bindet das Board und den Prüfen-Button korrekt ein,
+# - bei ausgewähltem Teil nur passende Felder aktiv sind (Schneemann-Kopf).
 #
 # Aufruf:
 #   FILL_SAVE_DIR=/tmp/fill-placement godot --headless --path . \
@@ -60,12 +61,13 @@ func _run() -> void:
 					group_task = task
 				await _check_task(task)
 
-	if _checked != 20:
-		_errors.append("Erwartet: 20 place_parts-Aufgaben, gefunden: %d." % _checked)
+	if _checked != 21:
+		_errors.append("Erwartet: 21 place_parts-Aufgaben, gefunden: %d." % _checked)
 	if first_task.is_empty():
 		_errors.append("Keine place_parts-Aufgabe gefunden.")
 	else:
 		await _check_drag_payload()
+		await _check_overlap_priority()
 		await _check_generator(first_task)
 		await _check_shell_integration(first_task)
 		if not group_task.is_empty():
@@ -169,6 +171,47 @@ func _check_task(task: Dictionary) -> void:
 	if solution.get_answer() != str(task.get("answer", "")):
 		_errors.append("%s: Lösungsboard-Antwort ist falsch." % task_id)
 	solution.queue_free()
+	await process_frame
+
+
+func _check_overlap_priority() -> void:
+	var snowman: Dictionary = {}
+	for raw_section in (JSON.parse_string(FileAccess.get_file_as_string("res://data/lessons/sachunterricht_k0.json")) as Dictionary).get("sections", []):
+		if not (raw_section is Dictionary):
+			continue
+		for raw_task in (raw_section as Dictionary).get("tasks", []):
+			if raw_task is Dictionary and str((raw_task as Dictionary).get("id", "")) == "su_k0_s05_t01":
+				snowman = raw_task as Dictionary
+				break
+		if not snowman.is_empty():
+			break
+	if snowman.is_empty():
+		_errors.append("Schneemann-Aufgabe su_k0_s05_t01 nicht gefunden.")
+		return
+	var board := PlacementBoard.new()
+	board.size = Vector2(600, 375)
+	root.add_child(board)
+	board.setup(snowman, true)
+	await process_frame
+	await process_frame
+	var head := board.get_node_or_null("Slot_kopf") as PlacementSlot
+	var nose := board.get_node_or_null("Slot_nase") as PlacementSlot
+	var hat := board.get_node_or_null("Slot_hut") as PlacementSlot
+	if head == null or nose == null or hat == null:
+		_errors.append("Schneemann: Kopf-, Nasen- oder Hut-Feld fehlt.")
+		board.queue_free()
+		return
+	if head.mouse_filter != Control.MOUSE_FILTER_STOP:
+		_errors.append("Schneemann: Kopf-Feld ist ohne Auswahl nicht antippbar.")
+	board.begin_drag("kopf")
+	if head.mouse_filter != Control.MOUSE_FILTER_STOP:
+		_errors.append("Schneemann: Kopf-Feld wird bei ausgewähltem Kopf nicht aktiviert.")
+	if nose.mouse_filter != Control.MOUSE_FILTER_IGNORE or hat.mouse_filter != Control.MOUSE_FILTER_IGNORE:
+		_errors.append("Schneemann: Nase/Hut blockieren das Kopf-Feld bei ausgewähltem Kopf.")
+	board.clear_selection()
+	if nose.mouse_filter != Control.MOUSE_FILTER_STOP or hat.mouse_filter != Control.MOUSE_FILTER_STOP:
+		_errors.append("Schneemann: Nase/Hut bleiben nach dem Abwählen gesperrt.")
+	board.queue_free()
 	await process_frame
 
 

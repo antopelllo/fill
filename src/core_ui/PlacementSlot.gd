@@ -23,6 +23,8 @@ var _occupied := false
 var _placed_piece := ""
 var _enabled := true
 var _selected_piece := ""
+var _has_selection := false
+var _is_match := false
 var _hovered := false
 var _show_ghost := true
 
@@ -114,10 +116,28 @@ func get_piece_id() -> String:
 
 func set_enabled_state(enabled: bool) -> void:
 	_enabled = enabled
-	mouse_filter = Control.MOUSE_FILTER_STOP if enabled else Control.MOUSE_FILTER_IGNORE
-	modulate = Color.WHITE if enabled else Color(1, 1, 1, 0.72)
 	_hovered = false
+	_apply_interaction_state()
+
+
+func set_target_state(has_selection: bool, is_match: bool) -> void:
+	_has_selection = has_selection
+	_is_match = is_match
+	_apply_interaction_state()
+	queue_redraw()
+
+
+func _apply_interaction_state() -> void:
+	var active := _enabled and (not _has_selection or _is_match)
+	mouse_filter = Control.MOUSE_FILTER_STOP if active else Control.MOUSE_FILTER_IGNORE
+	if not _enabled:
+		modulate = Color(1, 1, 1, 0.72)
+	elif _has_selection and not _is_match:
+		modulate = Color(1, 1, 1, 0.38)
+	else:
+		modulate = Color.WHITE
 	_update_layout()
+	queue_redraw()
 
 
 func set_selected_piece(piece_id: String) -> void:
@@ -152,10 +172,13 @@ func _draw() -> void:
 	if _visual_size.x <= 0.0 or _visual_size.y <= 0.0:
 		return
 	var rect := _visual_rect.grow(1.0)
-	var color := OUTLINE_SELECTED if (_hovered or not _selected_piece.is_empty()) and not _occupied else OUTLINE_COLOR
+	var highlighted := _hovered or (_has_selection and _is_match)
+	var color := OUTLINE_SELECTED if highlighted and not _occupied else OUTLINE_COLOR
 	var fill_alpha := FILL_COLOR
 	if _hovered and _enabled:
 		fill_alpha = Color(1.0, 0.96, 0.68, 0.52)
+	elif _has_selection and _is_match:
+		fill_alpha = Color(1.0, 0.96, 0.68, 0.30)
 	draw_rect(rect, fill_alpha, true)
 	var width := 3.0 if _occupied else 2.5
 	if not _occupied:
@@ -167,7 +190,7 @@ func _draw() -> void:
 	else:
 		# A subtle frame keeps the target visible without boxing in the finished picture.
 		draw_rect(rect, Color(color.r, color.g, color.b, 0.28), false, 1.5)
-	if not _occupied and _visual_size.x < 54.0 and _visual_size.y < 54.0:
+	if not _occupied and _visual_size.x < 54.0 and _visual_size.y < 54.0 and (not _has_selection or _is_match):
 		# Very small targets (nose, headlight, ...) get a friendly plus sign.
 		var center := rect.get_center()
 		var arm := 7.0

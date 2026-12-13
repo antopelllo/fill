@@ -9,165 +9,10 @@
       "type": "mixed",
       "tasks": [
         {
-          "type": "sort_bins",
-          "prompt": "Sortiere: Werbung oder keine Werbung?",
-          "language": "de",
-          "choice_language": "de",
-          "bins": [
-            {
-              "id": "werbung",
-              "label": "Werbung"
-            },
-            {
-              "id": "keine",
-              "label": "keine Werbung"
-            }
-          ],
-          "tiles": [
-            {
-              "value": "Kauf mich!",
-              "label": "Kauf mich!",
-              "bin": "werbung"
-            },
-            {
-              "value": "Nur heute!",
-              "label": "Nur heute!",
-              "bin": "werbung"
-            },
-            {
-              "value": "Ein Rezept",
-              "label": "Ein Rezept",
-              "bin": "keine"
-            },
-            {
-              "value": "Ein Brief",
-              "label": "Ein Brief",
-              "bin": "keine"
-            },
-            {
-              "value": "Gratis dazu!",
-              "label": "Gratis dazu!",
-              "bin": "werbung"
-            },
-            {
-              "value": "Eine Geschichte",
-              "label": "Eine Geschichte",
-              "bin": "keine"
-            }
-          ],
-          "answer": "werbung:Kauf mich!,Nur heute!,Gratis dazu!|keine:Ein Rezept,Ein Brief,Eine Geschichte",
-          "spoken": "Sortiere: Werbung oder keine Werbung?",
-          "id": "me_k1_s01_t01"
-        },
-        {
-          "type": "sort_bins",
-          "prompt": "Sortiere: privat oder öffentlich?",
-          "language": "de",
-          "choice_language": "de",
-          "bins": [
-            {
-              "id": "privat",
-              "label": "privat"
-            },
-            {
-              "id": "oeffentlich",
-              "label": "öffentlich"
-            }
-          ],
-          "tiles": [
-            {
-              "value": "Adresse",
-              "label": "Adresse",
-              "bin": "privat"
-            },
-            {
-              "value": "Passwort",
-              "label": "Passwort",
-              "bin": "privat"
-            },
-            {
-              "value": "Lieblingsfarbe",
-              "label": "Lieblingsfarbe",
-              "bin": "oeffentlich"
-            },
-            {
-              "value": "Foto",
-              "label": "Foto",
-              "bin": "privat"
-            },
-            {
-              "value": "Lieblingstier",
-              "label": "Lieblingstier",
-              "bin": "oeffentlich"
-            },
-            {
-              "value": "Telefonnummer",
-              "label": "Telefonnummer",
-              "bin": "privat"
-            }
-          ],
-          "answer": "privat:Adresse,Passwort,Foto,Telefonnummer|oeffentlich:Lieblingsfarbe,Lieblingstier",
-          "spoken": "Sortiere: privat oder öffentlich?",
-          "id": "me_k1_s01_t02"
-        },
-        {
-          "type": "sort_bins",
-          "prompt": "Sortiere: Medienzeit oder Pause?",
-          "language": "de",
-          "choice_language": "de",
-          "bins": [
-            {
-              "id": "medienzeit",
-              "label": "Medienzeit"
-            },
-            {
-              "id": "pause",
-              "label": "Pause"
-            }
-          ],
-          "tiles": [
-            {
-              "value": "Tablet",
-              "label": "Tablet",
-              "bin": "medienzeit"
-            },
-            {
-              "value": "Spielen",
-              "label": "Spielen",
-              "bin": "pause"
-            },
-            {
-              "value": "Buch",
-              "label": "Buch",
-              "bin": "pause"
-            },
-            {
-              "value": "Video",
-              "label": "Video",
-              "bin": "medienzeit"
-            },
-            {
-              "value": "Bewegen",
-              "label": "Bewegen",
-              "bin": "pause"
-            },
-            {
-              "value": "Radio",
-              "label": "Radio",
-              "bin": "medienzeit"
-            }
-          ],
-          "answer": "medienzeit:Tablet,Video,Radio|pause:Spielen,Buch,Bewegen",
-          "spoken": "Sortiere: Medienzeit oder Pause?",
-          "id": "me_k1_s01_t03"
-        },
-        {
-          "id": "me_k1_s01_t04",
-          "type": "learn_quiz",
+          "id": "me_k1_s01_t01",
+          "type": "teach_fill",
           "prompt": "Was stimmt über Medienarten?",
           "spoken": "Was stimmt über Medienarten?",
-          "info_title": "Medienwissen",
-          "info": "Ein Buch ist ein Medium. Ein Radio ist ein Medium. Ein Tablet ist ein Medium.",
           "language": "de",
           "choice_language": "de",
           "choices": [
@@ -175,33 +20,124 @@
             "Ein Baum ist ein Medium.",
             "Ein Tisch ist ein Medium."
           ],
-          "answer": "Ein Buch ist ein Medium.",
-          "info_items": [
-            "Ein Buch ist ein Medium.",
-            "Ein Radio ist ein Medium.",
-            "Ein Tablet ist ein Medium."
-          ]
+          "answer": "Ein Buch ist ein Medium."
         },
         {
-          "id": "me_k1_s01_t05",
-          "type": "learn_quiz",
-          "prompt": "Was hast du gelernt?",
-          "spoken": "Was hast du gelernt?",
-          "info_title": "Medienwissen",
-          "info": "Ein Buch ist ein Medium. Ein Radio ist ein Medium. Ein Tablet ist ein Medium.",
+          "id": "me_k1_s01_t02",
+          "type": "choice",
+          "prompt": "Was stimmt über Medienarten? (2)",
+          "spoken": "Welche Aussage passt zu Medienarten?",
           "language": "de",
           "choice_language": "de",
           "choices": [
-            "Ein Radio ist ein Medium.",
+            "Ein Baum ist ein Medium.",
             "Ein Tisch ist ein Medium.",
-            "Ein Baum ist ein Medium."
+            "Ein Buch ist ein Medium."
           ],
-          "answer": "Ein Radio ist ein Medium.",
-          "info_items": [
-            "Ein Buch ist ein Medium.",
-            "Ein Radio ist ein Medium.",
-            "Ein Tablet ist ein Medium."
-          ]
+          "answer": "Ein Buch ist ein Medium."
+        },
+        {
+          "id": "me_k1_s01_t03",
+          "type": "sort_bins",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
+          "language": "de",
+          "choice_language": "de",
+          "passage": "Ein Buch ist ein Medium. Ein Radio ist ein Medium. Ein Tablet ist ein Medium.",
+          "bins": [
+            {
+              "id": "stimmt",
+              "label": "stimmt"
+            },
+            {
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Ein Buch ist ein Medium.",
+              "label": "Ein Buch ist ein Medium.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Ein Radio ist ein Medium.",
+              "label": "Ein Radio ist ein Medium.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Ein Tablet ist ein Medium.",
+              "label": "Ein Tablet ist ein Medium.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Ein Baum ist ein Medium.",
+              "label": "Ein Baum ist ein Medium.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Ein Tisch ist ein Medium.",
+              "label": "Ein Tisch ist ein Medium.",
+              "bin": "stimmt_nicht"
+            }
+          ],
+          "answer": "stimmt:Ein Buch ist ein Medium.,Ein Radio ist ein Medium.,Ein Tablet ist ein Medium.|stimmt_nicht:Ein Baum ist ein Medium.,Ein Tisch ist ein Medium."
+        },
+        {
+          "id": "me_k1_s01_t04",
+          "type": "scenario",
+          "prompt": "Du willst wissen, was gerade in der Welt passiert.",
+          "spoken": "Du willst wissen, was gerade in der Welt passiert. Was machst du?",
+          "language": "de",
+          "steps": [
+            {
+              "prompt": "Wo kannst du am besten nachsehen?",
+              "choices": [
+                "Im Radio.",
+                "In einem Bilderbuch.",
+                "In einem Kochbuch."
+              ],
+              "answer": "Im Radio."
+            },
+            {
+              "prompt": "Was machst du mit der Information?",
+              "choices": [
+                "Ich erzähle sie weiter.",
+                "Ich frage einen Erwachsenen, ob sie stimmt.",
+                "Ich glaube sie sofort."
+              ],
+              "answer": "Ich frage einen Erwachsenen, ob sie stimmt."
+            }
+          ],
+          "answer": "Im Radio.|Ich frage einen Erwachsenen, ob sie stimmt."
+        },
+        {
+          "id": "me_k1_s01_t05",
+          "type": "scenario",
+          "prompt": "Du siehst ein Bild auf dem Tablet.",
+          "spoken": "Du siehst ein Bild auf dem Tablet. Was machst du?",
+          "language": "de",
+          "steps": [
+            {
+              "prompt": "Das Bild sieht komisch aus. Was machst du?",
+              "choices": [
+                "Ich schicke es an alle.",
+                "Ich schaue genau hin und frage nach.",
+                "Ich lösche das Tablet."
+              ],
+              "answer": "Ich schaue genau hin und frage nach."
+            },
+            {
+              "prompt": "Wer kann dir helfen?",
+              "choices": [
+                "Ein Erwachsener.",
+                "Ein fremdes Kind.",
+                "Niemand."
+              ],
+              "answer": "Ein Erwachsener."
+            }
+          ],
+          "answer": "Ich schaue genau hin und frage nach.|Ein Erwachsener."
         },
         {
           "id": "me_k1_s01_t06",
@@ -225,43 +161,68 @@
           ]
         },
         {
+          "id": "me_k1_s01_t07",
           "type": "teach_fill",
-          "prompt": "Warum ist ein Passwort geheim?",
-          "spoken": "Warum ist ein Passwort geheim?",
+          "prompt": "Was stimmt über Medienarten?",
+          "spoken": "Was stimmt über Medienarten?",
           "language": "de",
           "choice_language": "de",
           "choices": [
-            "Damit niemand mein Konto benutzt.",
-            "Damit es schneller geht."
+            "Ein Radio ist ein Medium.",
+            "Ein Baum ist ein Medium.",
+            "Ein Tisch ist ein Medium."
           ],
-          "answer": "Damit niemand mein Konto benutzt.",
-          "id": "me_k1_s01_t07"
+          "answer": "Ein Radio ist ein Medium."
         },
         {
-          "type": "teach_fill",
-          "prompt": "Warum macht man Bildschirmpausen?",
-          "spoken": "Warum macht man Bildschirmpausen?",
+          "id": "me_k1_s01_t08",
+          "type": "choice",
+          "prompt": "Was stimmt über Medienarten? (2)",
+          "spoken": "Welche Aussage passt zu Medienarten?",
           "language": "de",
           "choice_language": "de",
           "choices": [
-            "Für Augen und Bewegung.",
-            "Damit das Gerät lädt."
+            "Ein Tisch ist ein Medium.",
+            "Ein Radio ist ein Medium.",
+            "Ein Baum ist ein Medium."
           ],
-          "answer": "Für Augen und Bewegung.",
-          "id": "me_k1_s01_t08"
+          "answer": "Ein Radio ist ein Medium."
         },
         {
-          "type": "teach_fill",
-          "prompt": "Warum fragt man vor einem Foto?",
-          "spoken": "Warum fragt man vor einem Foto?",
+          "id": "me_k1_s01_t09",
+          "type": "scene_tap",
+          "prompt": "Tippe auf das Radio.",
+          "spoken": "Tippe auf das Radio.",
           "language": "de",
           "choice_language": "de",
-          "choices": [
-            "Weil alle einverstanden sein sollen.",
-            "Weil Fotos verboten sind."
+          "items": [
+            {
+              "id": "computer",
+              "label": "Computer",
+              "image": "res://assets/ui/pictures/medien/computer.png"
+            },
+            {
+              "id": "tablet",
+              "label": "Tablet",
+              "image": "res://assets/ui/pictures/medien/tablet.png"
+            },
+            {
+              "id": "radio",
+              "label": "Radio",
+              "image": "res://assets/ui/pictures/medien/radio.png"
+            },
+            {
+              "id": "fernseher",
+              "label": "Fernseher",
+              "image": "res://assets/ui/pictures/medien/fernseher.png"
+            },
+            {
+              "id": "handy",
+              "label": "Handy",
+              "image": "res://assets/ui/pictures/medien/handy.png"
+            }
           ],
-          "answer": "Weil alle einverstanden sein sollen.",
-          "id": "me_k1_s01_t09"
+          "answer": "radio"
         },
         {
           "id": "me_k1_s01_t10",
@@ -292,165 +253,10 @@
       "type": "mixed",
       "tasks": [
         {
-          "type": "sort_bins",
-          "prompt": "Sortiere: Werbung oder keine Werbung?",
-          "language": "de",
-          "choice_language": "de",
-          "bins": [
-            {
-              "id": "werbung",
-              "label": "Werbung"
-            },
-            {
-              "id": "keine",
-              "label": "keine Werbung"
-            }
-          ],
-          "tiles": [
-            {
-              "value": "Kauf mich!",
-              "label": "Kauf mich!",
-              "bin": "werbung"
-            },
-            {
-              "value": "Nur heute!",
-              "label": "Nur heute!",
-              "bin": "werbung"
-            },
-            {
-              "value": "Ein Rezept",
-              "label": "Ein Rezept",
-              "bin": "keine"
-            },
-            {
-              "value": "Ein Brief",
-              "label": "Ein Brief",
-              "bin": "keine"
-            },
-            {
-              "value": "Gratis dazu!",
-              "label": "Gratis dazu!",
-              "bin": "werbung"
-            },
-            {
-              "value": "Eine Geschichte",
-              "label": "Eine Geschichte",
-              "bin": "keine"
-            }
-          ],
-          "answer": "werbung:Kauf mich!,Nur heute!,Gratis dazu!|keine:Ein Rezept,Ein Brief,Eine Geschichte",
-          "spoken": "Sortiere: Werbung oder keine Werbung?",
-          "id": "me_k1_s02_t01"
-        },
-        {
-          "type": "sort_bins",
-          "prompt": "Sortiere: privat oder öffentlich?",
-          "language": "de",
-          "choice_language": "de",
-          "bins": [
-            {
-              "id": "privat",
-              "label": "privat"
-            },
-            {
-              "id": "oeffentlich",
-              "label": "öffentlich"
-            }
-          ],
-          "tiles": [
-            {
-              "value": "Adresse",
-              "label": "Adresse",
-              "bin": "privat"
-            },
-            {
-              "value": "Passwort",
-              "label": "Passwort",
-              "bin": "privat"
-            },
-            {
-              "value": "Lieblingsfarbe",
-              "label": "Lieblingsfarbe",
-              "bin": "oeffentlich"
-            },
-            {
-              "value": "Foto",
-              "label": "Foto",
-              "bin": "privat"
-            },
-            {
-              "value": "Lieblingstier",
-              "label": "Lieblingstier",
-              "bin": "oeffentlich"
-            },
-            {
-              "value": "Telefonnummer",
-              "label": "Telefonnummer",
-              "bin": "privat"
-            }
-          ],
-          "answer": "privat:Adresse,Passwort,Foto,Telefonnummer|oeffentlich:Lieblingsfarbe,Lieblingstier",
-          "spoken": "Sortiere: privat oder öffentlich?",
-          "id": "me_k1_s02_t02"
-        },
-        {
-          "type": "sort_bins",
-          "prompt": "Sortiere: Medienzeit oder Pause?",
-          "language": "de",
-          "choice_language": "de",
-          "bins": [
-            {
-              "id": "medienzeit",
-              "label": "Medienzeit"
-            },
-            {
-              "id": "pause",
-              "label": "Pause"
-            }
-          ],
-          "tiles": [
-            {
-              "value": "Tablet",
-              "label": "Tablet",
-              "bin": "medienzeit"
-            },
-            {
-              "value": "Spielen",
-              "label": "Spielen",
-              "bin": "pause"
-            },
-            {
-              "value": "Buch",
-              "label": "Buch",
-              "bin": "pause"
-            },
-            {
-              "value": "Video",
-              "label": "Video",
-              "bin": "medienzeit"
-            },
-            {
-              "value": "Bewegen",
-              "label": "Bewegen",
-              "bin": "pause"
-            },
-            {
-              "value": "Radio",
-              "label": "Radio",
-              "bin": "medienzeit"
-            }
-          ],
-          "answer": "medienzeit:Tablet,Video,Radio|pause:Spielen,Buch,Bewegen",
-          "spoken": "Sortiere: Medienzeit oder Pause?",
-          "id": "me_k1_s02_t03"
-        },
-        {
-          "id": "me_k1_s02_t04",
-          "type": "learn_quiz",
+          "id": "me_k1_s02_t01",
+          "type": "teach_fill",
           "prompt": "Was stimmt über Werbung erkennen?",
           "spoken": "Was stimmt über Werbung erkennen?",
-          "info_title": "Medienwissen",
-          "info": "Werbung will etwas verkaufen. Werbung ist nicht immer wahr. Werbung ist oft bunt und laut.",
           "language": "de",
           "choice_language": "de",
           "choices": [
@@ -458,33 +264,124 @@
             "Werbung will nur helfen.",
             "Werbung ist immer wahr."
           ],
-          "answer": "Werbung will etwas verkaufen.",
-          "info_items": [
-            "Werbung will etwas verkaufen.",
-            "Werbung ist nicht immer wahr.",
-            "Werbung ist oft bunt und laut."
-          ]
+          "answer": "Werbung will etwas verkaufen."
         },
         {
-          "id": "me_k1_s02_t05",
-          "type": "learn_quiz",
-          "prompt": "Was hast du gelernt?",
-          "spoken": "Was hast du gelernt?",
-          "info_title": "Medienwissen",
-          "info": "Werbung will etwas verkaufen. Werbung ist nicht immer wahr. Werbung ist oft bunt und laut.",
+          "id": "me_k1_s02_t02",
+          "type": "choice",
+          "prompt": "Was stimmt über Werbung erkennen? (2)",
+          "spoken": "Welche Aussage passt zu Werbung erkennen?",
           "language": "de",
           "choice_language": "de",
           "choices": [
-            "Werbung ist nicht immer wahr.",
-            "Werbung ist immer wahr.",
-            "Werbung will nur helfen."
-          ],
-          "answer": "Werbung ist nicht immer wahr.",
-          "info_items": [
             "Werbung will etwas verkaufen.",
-            "Werbung ist nicht immer wahr.",
-            "Werbung ist oft bunt und laut."
-          ]
+            "Werbung will nur helfen.",
+            "Werbung ist immer wahr."
+          ],
+          "answer": "Werbung will etwas verkaufen."
+        },
+        {
+          "id": "me_k1_s02_t03",
+          "type": "sort_bins",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
+          "language": "de",
+          "choice_language": "de",
+          "passage": "Werbung will etwas verkaufen. Werbung ist nicht immer wahr. Werbung ist oft bunt und laut.",
+          "bins": [
+            {
+              "id": "stimmt",
+              "label": "stimmt"
+            },
+            {
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Werbung will etwas verkaufen.",
+              "label": "Werbung will etwas verkaufen.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Werbung ist nicht immer wahr.",
+              "label": "Werbung ist nicht immer wahr.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Werbung ist oft bunt und laut.",
+              "label": "Werbung ist oft bunt und laut.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Werbung will nur helfen.",
+              "label": "Werbung will nur helfen.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Werbung ist immer wahr.",
+              "label": "Werbung ist immer wahr.",
+              "bin": "stimmt_nicht"
+            }
+          ],
+          "answer": "stimmt:Werbung will etwas verkaufen.,Werbung ist nicht immer wahr.,Werbung ist oft bunt und laut.|stimmt_nicht:Werbung will nur helfen.,Werbung ist immer wahr."
+        },
+        {
+          "id": "me_k1_s02_t04",
+          "type": "scenario",
+          "prompt": "Im Fernsehen läuft Werbung für ein Spielzeug.",
+          "spoken": "Im Fernsehen läuft Werbung für ein Spielzeug. Was machst du?",
+          "language": "de",
+          "steps": [
+            {
+              "prompt": "Was will die Werbung?",
+              "choices": [
+                "Dir etwas verkaufen.",
+                "Dir etwas erklären.",
+                "Dir helfen."
+              ],
+              "answer": "Dir etwas verkaufen."
+            },
+            {
+              "prompt": "Was machst du, bevor du es kaufst?",
+              "choices": [
+                "Ich frage meine Eltern.",
+                "Ich kaufe es sofort.",
+                "Ich rufe im Fernsehen an."
+              ],
+              "answer": "Ich frage meine Eltern."
+            }
+          ],
+          "answer": "Dir etwas verkaufen.|Ich frage meine Eltern."
+        },
+        {
+          "id": "me_k1_s02_t05",
+          "type": "scenario",
+          "prompt": "Eine App zeigt: „Nur heute gratis!“",
+          "spoken": "Eine App zeigt: Nur heute gratis. Was machst du?",
+          "language": "de",
+          "steps": [
+            {
+              "prompt": "Was ist das?",
+              "choices": [
+                "Werbung.",
+                "Eine Nachricht.",
+                "Ein Film."
+              ],
+              "answer": "Werbung."
+            },
+            {
+              "prompt": "Was machst du?",
+              "choices": [
+                "Ich klicke sofort.",
+                "Ich frage einen Erwachsenen.",
+                "Ich gebe mein Passwort ein."
+              ],
+              "answer": "Ich frage einen Erwachsenen."
+            }
+          ],
+          "answer": "Werbung.|Ich frage einen Erwachsenen."
         },
         {
           "id": "me_k1_s02_t06",
@@ -508,43 +405,68 @@
           ]
         },
         {
+          "id": "me_k1_s02_t07",
           "type": "teach_fill",
-          "prompt": "Warum ist ein Passwort geheim?",
-          "spoken": "Warum ist ein Passwort geheim?",
+          "prompt": "Was stimmt über Werbung erkennen?",
+          "spoken": "Was stimmt über Werbung erkennen?",
           "language": "de",
           "choice_language": "de",
           "choices": [
-            "Damit niemand mein Konto benutzt.",
-            "Damit es schneller geht."
+            "Werbung ist nicht immer wahr.",
+            "Werbung will nur helfen.",
+            "Werbung ist immer wahr."
           ],
-          "answer": "Damit niemand mein Konto benutzt.",
-          "id": "me_k1_s02_t07"
+          "answer": "Werbung ist nicht immer wahr."
         },
         {
-          "type": "teach_fill",
-          "prompt": "Warum macht man Bildschirmpausen?",
-          "spoken": "Warum macht man Bildschirmpausen?",
+          "id": "me_k1_s02_t08",
+          "type": "choice",
+          "prompt": "Was stimmt über Werbung erkennen? (2)",
+          "spoken": "Welche Aussage passt zu Werbung erkennen?",
           "language": "de",
           "choice_language": "de",
           "choices": [
-            "Für Augen und Bewegung.",
-            "Damit das Gerät lädt."
+            "Werbung will nur helfen.",
+            "Werbung ist immer wahr.",
+            "Werbung ist nicht immer wahr."
           ],
-          "answer": "Für Augen und Bewegung.",
-          "id": "me_k1_s02_t08"
+          "answer": "Werbung ist nicht immer wahr."
         },
         {
-          "type": "teach_fill",
-          "prompt": "Warum fragt man vor einem Foto?",
-          "spoken": "Warum fragt man vor einem Foto?",
+          "id": "me_k1_s02_t09",
+          "type": "scene_tap",
+          "prompt": "Tippe auf den Fernseher.",
+          "spoken": "Tippe auf den Fernseher.",
           "language": "de",
           "choice_language": "de",
-          "choices": [
-            "Weil alle einverstanden sein sollen.",
-            "Weil Fotos verboten sind."
+          "items": [
+            {
+              "id": "computer",
+              "label": "Computer",
+              "image": "res://assets/ui/pictures/medien/computer.png"
+            },
+            {
+              "id": "tablet",
+              "label": "Tablet",
+              "image": "res://assets/ui/pictures/medien/tablet.png"
+            },
+            {
+              "id": "radio",
+              "label": "Radio",
+              "image": "res://assets/ui/pictures/medien/radio.png"
+            },
+            {
+              "id": "fernseher",
+              "label": "Fernseher",
+              "image": "res://assets/ui/pictures/medien/fernseher.png"
+            },
+            {
+              "id": "handy",
+              "label": "Handy",
+              "image": "res://assets/ui/pictures/medien/handy.png"
+            }
           ],
-          "answer": "Weil alle einverstanden sein sollen.",
-          "id": "me_k1_s02_t09"
+          "answer": "fernseher"
         },
         {
           "id": "me_k1_s02_t10",
@@ -575,165 +497,10 @@
       "type": "mixed",
       "tasks": [
         {
-          "type": "sort_bins",
-          "prompt": "Sortiere: Werbung oder keine Werbung?",
-          "language": "de",
-          "choice_language": "de",
-          "bins": [
-            {
-              "id": "werbung",
-              "label": "Werbung"
-            },
-            {
-              "id": "keine",
-              "label": "keine Werbung"
-            }
-          ],
-          "tiles": [
-            {
-              "value": "Kauf mich!",
-              "label": "Kauf mich!",
-              "bin": "werbung"
-            },
-            {
-              "value": "Nur heute!",
-              "label": "Nur heute!",
-              "bin": "werbung"
-            },
-            {
-              "value": "Ein Rezept",
-              "label": "Ein Rezept",
-              "bin": "keine"
-            },
-            {
-              "value": "Ein Brief",
-              "label": "Ein Brief",
-              "bin": "keine"
-            },
-            {
-              "value": "Gratis dazu!",
-              "label": "Gratis dazu!",
-              "bin": "werbung"
-            },
-            {
-              "value": "Eine Geschichte",
-              "label": "Eine Geschichte",
-              "bin": "keine"
-            }
-          ],
-          "answer": "werbung:Kauf mich!,Nur heute!,Gratis dazu!|keine:Ein Rezept,Ein Brief,Eine Geschichte",
-          "spoken": "Sortiere: Werbung oder keine Werbung?",
-          "id": "me_k1_s03_t01"
-        },
-        {
-          "type": "sort_bins",
-          "prompt": "Sortiere: privat oder öffentlich?",
-          "language": "de",
-          "choice_language": "de",
-          "bins": [
-            {
-              "id": "privat",
-              "label": "privat"
-            },
-            {
-              "id": "oeffentlich",
-              "label": "öffentlich"
-            }
-          ],
-          "tiles": [
-            {
-              "value": "Adresse",
-              "label": "Adresse",
-              "bin": "privat"
-            },
-            {
-              "value": "Passwort",
-              "label": "Passwort",
-              "bin": "privat"
-            },
-            {
-              "value": "Lieblingsfarbe",
-              "label": "Lieblingsfarbe",
-              "bin": "oeffentlich"
-            },
-            {
-              "value": "Foto",
-              "label": "Foto",
-              "bin": "privat"
-            },
-            {
-              "value": "Lieblingstier",
-              "label": "Lieblingstier",
-              "bin": "oeffentlich"
-            },
-            {
-              "value": "Telefonnummer",
-              "label": "Telefonnummer",
-              "bin": "privat"
-            }
-          ],
-          "answer": "privat:Adresse,Passwort,Foto,Telefonnummer|oeffentlich:Lieblingsfarbe,Lieblingstier",
-          "spoken": "Sortiere: privat oder öffentlich?",
-          "id": "me_k1_s03_t02"
-        },
-        {
-          "type": "sort_bins",
-          "prompt": "Sortiere: Medienzeit oder Pause?",
-          "language": "de",
-          "choice_language": "de",
-          "bins": [
-            {
-              "id": "medienzeit",
-              "label": "Medienzeit"
-            },
-            {
-              "id": "pause",
-              "label": "Pause"
-            }
-          ],
-          "tiles": [
-            {
-              "value": "Tablet",
-              "label": "Tablet",
-              "bin": "medienzeit"
-            },
-            {
-              "value": "Spielen",
-              "label": "Spielen",
-              "bin": "pause"
-            },
-            {
-              "value": "Buch",
-              "label": "Buch",
-              "bin": "pause"
-            },
-            {
-              "value": "Video",
-              "label": "Video",
-              "bin": "medienzeit"
-            },
-            {
-              "value": "Bewegen",
-              "label": "Bewegen",
-              "bin": "pause"
-            },
-            {
-              "value": "Radio",
-              "label": "Radio",
-              "bin": "medienzeit"
-            }
-          ],
-          "answer": "medienzeit:Tablet,Video,Radio|pause:Spielen,Buch,Bewegen",
-          "spoken": "Sortiere: Medienzeit oder Pause?",
-          "id": "me_k1_s03_t03"
-        },
-        {
-          "id": "me_k1_s03_t04",
-          "type": "learn_quiz",
+          "id": "me_k1_s03_t01",
+          "type": "teach_fill",
           "prompt": "Was stimmt über Bildschirmzeit & Regeln?",
           "spoken": "Was stimmt über Bildschirmzeit & Regeln?",
-          "info_title": "Medienwissen",
-          "info": "Bildschirmpausen sind wichtig. Bewegung ist ein guter Ausgleich. Ein Timer kann an die Pause erinnern.",
           "language": "de",
           "choice_language": "de",
           "choices": [
@@ -741,33 +508,124 @@
             "Man soll den ganzen Tag spielen.",
             "Pausen sind unnötig."
           ],
-          "answer": "Bildschirmpausen sind wichtig.",
-          "info_items": [
-            "Bildschirmpausen sind wichtig.",
-            "Bewegung ist ein guter Ausgleich.",
-            "Ein Timer kann an die Pause erinnern."
-          ]
+          "answer": "Bildschirmpausen sind wichtig."
         },
         {
-          "id": "me_k1_s03_t05",
-          "type": "learn_quiz",
-          "prompt": "Was hast du gelernt?",
-          "spoken": "Was hast du gelernt?",
-          "info_title": "Medienwissen",
-          "info": "Bildschirmpausen sind wichtig. Bewegung ist ein guter Ausgleich. Ein Timer kann an die Pause erinnern.",
+          "id": "me_k1_s03_t02",
+          "type": "choice",
+          "prompt": "Was stimmt über Bildschirmzeit & Regeln? (2)",
+          "spoken": "Welche Aussage passt zu Bildschirmzeit & Regeln?",
           "language": "de",
           "choice_language": "de",
           "choices": [
-            "Bewegung ist ein guter Ausgleich.",
+            "Man soll den ganzen Tag spielen.",
             "Pausen sind unnötig.",
-            "Man soll den ganzen Tag spielen."
+            "Bildschirmpausen sind wichtig."
           ],
-          "answer": "Bewegung ist ein guter Ausgleich.",
-          "info_items": [
-            "Bildschirmpausen sind wichtig.",
-            "Bewegung ist ein guter Ausgleich.",
-            "Ein Timer kann an die Pause erinnern."
-          ]
+          "answer": "Bildschirmpausen sind wichtig."
+        },
+        {
+          "id": "me_k1_s03_t03",
+          "type": "sort_bins",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
+          "language": "de",
+          "choice_language": "de",
+          "passage": "Bildschirmpausen sind wichtig. Bewegung ist ein guter Ausgleich. Ein Timer kann an die Pause erinnern.",
+          "bins": [
+            {
+              "id": "stimmt",
+              "label": "stimmt"
+            },
+            {
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Bildschirmpausen sind wichtig.",
+              "label": "Bildschirmpausen sind wichtig.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Bewegung ist ein guter Ausgleich.",
+              "label": "Bewegung ist ein guter Ausgleich.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Ein Timer kann an die Pause erinnern.",
+              "label": "Ein Timer kann an die Pause erinnern.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Man soll den ganzen Tag spielen.",
+              "label": "Man soll den ganzen Tag spielen.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Pausen sind unnötig.",
+              "label": "Pausen sind unnötig.",
+              "bin": "stimmt_nicht"
+            }
+          ],
+          "answer": "stimmt:Bildschirmpausen sind wichtig.,Bewegung ist ein guter Ausgleich.,Ein Timer kann an die Pause erinnern.|stimmt_nicht:Man soll den ganzen Tag spielen.,Pausen sind unnötig."
+        },
+        {
+          "id": "me_k1_s03_t04",
+          "type": "scenario",
+          "prompt": "Du spielst auf dem Tablet. Es ist Zeit fürs Abendessen.",
+          "spoken": "Du spielst auf dem Tablet. Es ist Zeit fürs Abendessen. Was machst du?",
+          "language": "de",
+          "steps": [
+            {
+              "prompt": "Was machst du?",
+              "choices": [
+                "Ich spiele weiter.",
+                "Ich mache eine Pause.",
+                "Ich verstecke das Tablet."
+              ],
+              "answer": "Ich mache eine Pause."
+            },
+            {
+              "prompt": "Was hilft dir beim Aufhören?",
+              "choices": [
+                "Ein Timer.",
+                "Noch ein Spiel.",
+                "Lauter Ton."
+              ],
+              "answer": "Ein Timer."
+            }
+          ],
+          "answer": "Ich mache eine Pause.|Ein Timer."
+        },
+        {
+          "id": "me_k1_s03_t05",
+          "type": "scenario",
+          "prompt": "Du hast lange ferngesehen und bist müde.",
+          "spoken": "Du hast lange ferngesehen und bist müde. Was machst du?",
+          "language": "de",
+          "steps": [
+            {
+              "prompt": "Was ist jetzt gut?",
+              "choices": [
+                "Weiter schauen.",
+                "Eine Pause machen.",
+                "Noch eine Folge."
+              ],
+              "answer": "Eine Pause machen."
+            },
+            {
+              "prompt": "Was machst du stattdessen?",
+              "choices": [
+                "Etwas draußen spielen.",
+                "Noch mehr Fernsehen.",
+                "Das Tablet holen."
+              ],
+              "answer": "Etwas draußen spielen."
+            }
+          ],
+          "answer": "Eine Pause machen.|Etwas draußen spielen."
         },
         {
           "id": "me_k1_s03_t06",
@@ -791,43 +649,68 @@
           ]
         },
         {
+          "id": "me_k1_s03_t07",
           "type": "teach_fill",
-          "prompt": "Warum ist ein Passwort geheim?",
-          "spoken": "Warum ist ein Passwort geheim?",
+          "prompt": "Was stimmt über Bildschirmzeit & Regeln?",
+          "spoken": "Was stimmt über Bildschirmzeit & Regeln?",
           "language": "de",
           "choice_language": "de",
           "choices": [
-            "Damit niemand mein Konto benutzt.",
-            "Damit es schneller geht."
+            "Bewegung ist ein guter Ausgleich.",
+            "Man soll den ganzen Tag spielen.",
+            "Pausen sind unnötig."
           ],
-          "answer": "Damit niemand mein Konto benutzt.",
-          "id": "me_k1_s03_t07"
+          "answer": "Bewegung ist ein guter Ausgleich."
         },
         {
-          "type": "teach_fill",
-          "prompt": "Warum macht man Bildschirmpausen?",
-          "spoken": "Warum macht man Bildschirmpausen?",
+          "id": "me_k1_s03_t08",
+          "type": "choice",
+          "prompt": "Was stimmt über Bildschirmzeit & Regeln? (2)",
+          "spoken": "Welche Aussage passt zu Bildschirmzeit & Regeln?",
           "language": "de",
           "choice_language": "de",
           "choices": [
-            "Für Augen und Bewegung.",
-            "Damit das Gerät lädt."
+            "Pausen sind unnötig.",
+            "Bewegung ist ein guter Ausgleich.",
+            "Man soll den ganzen Tag spielen."
           ],
-          "answer": "Für Augen und Bewegung.",
-          "id": "me_k1_s03_t08"
+          "answer": "Bewegung ist ein guter Ausgleich."
         },
         {
-          "type": "teach_fill",
-          "prompt": "Warum fragt man vor einem Foto?",
-          "spoken": "Warum fragt man vor einem Foto?",
+          "id": "me_k1_s03_t09",
+          "type": "scene_tap",
+          "prompt": "Tippe auf das Tablet.",
+          "spoken": "Tippe auf das Tablet.",
           "language": "de",
           "choice_language": "de",
-          "choices": [
-            "Weil alle einverstanden sein sollen.",
-            "Weil Fotos verboten sind."
+          "items": [
+            {
+              "id": "computer",
+              "label": "Computer",
+              "image": "res://assets/ui/pictures/medien/computer.png"
+            },
+            {
+              "id": "tablet",
+              "label": "Tablet",
+              "image": "res://assets/ui/pictures/medien/tablet.png"
+            },
+            {
+              "id": "radio",
+              "label": "Radio",
+              "image": "res://assets/ui/pictures/medien/radio.png"
+            },
+            {
+              "id": "fernseher",
+              "label": "Fernseher",
+              "image": "res://assets/ui/pictures/medien/fernseher.png"
+            },
+            {
+              "id": "handy",
+              "label": "Handy",
+              "image": "res://assets/ui/pictures/medien/handy.png"
+            }
           ],
-          "answer": "Weil alle einverstanden sein sollen.",
-          "id": "me_k1_s03_t09"
+          "answer": "tablet"
         },
         {
           "id": "me_k1_s03_t10",
@@ -858,165 +741,10 @@
       "type": "mixed",
       "tasks": [
         {
-          "type": "sort_bins",
-          "prompt": "Sortiere: Werbung oder keine Werbung?",
-          "language": "de",
-          "choice_language": "de",
-          "bins": [
-            {
-              "id": "werbung",
-              "label": "Werbung"
-            },
-            {
-              "id": "keine",
-              "label": "keine Werbung"
-            }
-          ],
-          "tiles": [
-            {
-              "value": "Kauf mich!",
-              "label": "Kauf mich!",
-              "bin": "werbung"
-            },
-            {
-              "value": "Nur heute!",
-              "label": "Nur heute!",
-              "bin": "werbung"
-            },
-            {
-              "value": "Ein Rezept",
-              "label": "Ein Rezept",
-              "bin": "keine"
-            },
-            {
-              "value": "Ein Brief",
-              "label": "Ein Brief",
-              "bin": "keine"
-            },
-            {
-              "value": "Gratis dazu!",
-              "label": "Gratis dazu!",
-              "bin": "werbung"
-            },
-            {
-              "value": "Eine Geschichte",
-              "label": "Eine Geschichte",
-              "bin": "keine"
-            }
-          ],
-          "answer": "werbung:Kauf mich!,Nur heute!,Gratis dazu!|keine:Ein Rezept,Ein Brief,Eine Geschichte",
-          "spoken": "Sortiere: Werbung oder keine Werbung?",
-          "id": "me_k1_s04_t01"
-        },
-        {
-          "type": "sort_bins",
-          "prompt": "Sortiere: privat oder öffentlich?",
-          "language": "de",
-          "choice_language": "de",
-          "bins": [
-            {
-              "id": "privat",
-              "label": "privat"
-            },
-            {
-              "id": "oeffentlich",
-              "label": "öffentlich"
-            }
-          ],
-          "tiles": [
-            {
-              "value": "Adresse",
-              "label": "Adresse",
-              "bin": "privat"
-            },
-            {
-              "value": "Passwort",
-              "label": "Passwort",
-              "bin": "privat"
-            },
-            {
-              "value": "Lieblingsfarbe",
-              "label": "Lieblingsfarbe",
-              "bin": "oeffentlich"
-            },
-            {
-              "value": "Foto",
-              "label": "Foto",
-              "bin": "privat"
-            },
-            {
-              "value": "Lieblingstier",
-              "label": "Lieblingstier",
-              "bin": "oeffentlich"
-            },
-            {
-              "value": "Telefonnummer",
-              "label": "Telefonnummer",
-              "bin": "privat"
-            }
-          ],
-          "answer": "privat:Adresse,Passwort,Foto,Telefonnummer|oeffentlich:Lieblingsfarbe,Lieblingstier",
-          "spoken": "Sortiere: privat oder öffentlich?",
-          "id": "me_k1_s04_t02"
-        },
-        {
-          "type": "sort_bins",
-          "prompt": "Sortiere: Medienzeit oder Pause?",
-          "language": "de",
-          "choice_language": "de",
-          "bins": [
-            {
-              "id": "medienzeit",
-              "label": "Medienzeit"
-            },
-            {
-              "id": "pause",
-              "label": "Pause"
-            }
-          ],
-          "tiles": [
-            {
-              "value": "Tablet",
-              "label": "Tablet",
-              "bin": "medienzeit"
-            },
-            {
-              "value": "Spielen",
-              "label": "Spielen",
-              "bin": "pause"
-            },
-            {
-              "value": "Buch",
-              "label": "Buch",
-              "bin": "pause"
-            },
-            {
-              "value": "Video",
-              "label": "Video",
-              "bin": "medienzeit"
-            },
-            {
-              "value": "Bewegen",
-              "label": "Bewegen",
-              "bin": "pause"
-            },
-            {
-              "value": "Radio",
-              "label": "Radio",
-              "bin": "medienzeit"
-            }
-          ],
-          "answer": "medienzeit:Tablet,Video,Radio|pause:Spielen,Buch,Bewegen",
-          "spoken": "Sortiere: Medienzeit oder Pause?",
-          "id": "me_k1_s04_t03"
-        },
-        {
-          "id": "me_k1_s04_t04",
-          "type": "learn_quiz",
+          "id": "me_k1_s04_t01",
+          "type": "teach_fill",
           "prompt": "Was stimmt über Private Informationen?",
           "spoken": "Was stimmt über Private Informationen?",
-          "info_title": "Medienwissen",
-          "info": "Die Adresse ist privat. Ein Passwort ist privat. Die Telefonnummer ist privat.",
           "language": "de",
           "choice_language": "de",
           "choices": [
@@ -1024,33 +752,124 @@
             "Die Lieblingsfarbe ist geheim.",
             "Jeder darf dein Passwort wissen."
           ],
-          "answer": "Die Adresse ist privat.",
-          "info_items": [
-            "Die Adresse ist privat.",
-            "Ein Passwort ist privat.",
-            "Die Telefonnummer ist privat."
-          ]
+          "answer": "Die Adresse ist privat."
         },
         {
-          "id": "me_k1_s04_t05",
-          "type": "learn_quiz",
-          "prompt": "Was hast du gelernt?",
-          "spoken": "Was hast du gelernt?",
-          "info_title": "Medienwissen",
-          "info": "Die Adresse ist privat. Ein Passwort ist privat. Die Telefonnummer ist privat.",
+          "id": "me_k1_s04_t02",
+          "type": "choice",
+          "prompt": "Was stimmt über Private Informationen? (2)",
+          "spoken": "Welche Aussage passt zu Private Informationen?",
           "language": "de",
           "choice_language": "de",
           "choices": [
-            "Ein Passwort ist privat.",
             "Jeder darf dein Passwort wissen.",
+            "Die Adresse ist privat.",
             "Die Lieblingsfarbe ist geheim."
           ],
-          "answer": "Ein Passwort ist privat.",
-          "info_items": [
-            "Die Adresse ist privat.",
-            "Ein Passwort ist privat.",
-            "Die Telefonnummer ist privat."
-          ]
+          "answer": "Die Adresse ist privat."
+        },
+        {
+          "id": "me_k1_s04_t03",
+          "type": "sort_bins",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
+          "language": "de",
+          "choice_language": "de",
+          "passage": "Die Adresse ist privat. Ein Passwort ist privat. Die Telefonnummer ist privat.",
+          "bins": [
+            {
+              "id": "stimmt",
+              "label": "stimmt"
+            },
+            {
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Die Adresse ist privat.",
+              "label": "Die Adresse ist privat.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Ein Passwort ist privat.",
+              "label": "Ein Passwort ist privat.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Die Telefonnummer ist privat.",
+              "label": "Die Telefonnummer ist privat.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Die Lieblingsfarbe ist geheim.",
+              "label": "Die Lieblingsfarbe ist geheim.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Jeder darf dein Passwort wissen.",
+              "label": "Jeder darf dein Passwort wissen.",
+              "bin": "stimmt_nicht"
+            }
+          ],
+          "answer": "stimmt:Die Adresse ist privat.,Ein Passwort ist privat.,Die Telefonnummer ist privat.|stimmt_nicht:Die Lieblingsfarbe ist geheim.,Jeder darf dein Passwort wissen."
+        },
+        {
+          "id": "me_k1_s04_t04",
+          "type": "scenario",
+          "prompt": "Ein Spiel fragt nach deinem Namen und deiner Adresse.",
+          "spoken": "Ein Spiel fragt nach deinem Namen und deiner Adresse. Was machst du?",
+          "language": "de",
+          "steps": [
+            {
+              "prompt": "Was machst du?",
+              "choices": [
+                "Ich tippe alles ein.",
+                "Ich frage einen Erwachsenen.",
+                "Ich schreibe einen falschen Namen."
+              ],
+              "answer": "Ich frage einen Erwachsenen."
+            },
+            {
+              "prompt": "Was gehört nicht ins Internet?",
+              "choices": [
+                "Deine Adresse.",
+                "Deine Lieblingsfarbe.",
+                "Dein Lieblingstier."
+              ],
+              "answer": "Deine Adresse."
+            }
+          ],
+          "answer": "Ich frage einen Erwachsenen.|Deine Adresse."
+        },
+        {
+          "id": "me_k1_s04_t05",
+          "type": "scenario",
+          "prompt": "Ein fremdes Kind schreibt dir: „Wie heißt du und wo wohnst du?“",
+          "spoken": "Ein fremdes Kind schreibt dir: Wie heißt du und wo wohnst du? Was machst du?",
+          "language": "de",
+          "steps": [
+            {
+              "prompt": "Was antwortest du?",
+              "choices": [
+                "Ich verrate meine Adresse.",
+                "Ich antworte nicht und sage es einem Erwachsenen.",
+                "Ich schicke ein Foto von mir."
+              ],
+              "answer": "Ich antworte nicht und sage es einem Erwachsenen."
+            },
+            {
+              "prompt": "Warum ist das wichtig?",
+              "choices": [
+                "Damit ich sicher bleibe.",
+                "Damit ich mehr Freunde habe.",
+                "Damit das Spiel schneller geht."
+              ],
+              "answer": "Damit ich sicher bleibe."
+            }
+          ],
+          "answer": "Ich antworte nicht und sage es einem Erwachsenen.|Damit ich sicher bleibe."
         },
         {
           "id": "me_k1_s04_t06",
@@ -1074,43 +893,68 @@
           ]
         },
         {
+          "id": "me_k1_s04_t07",
           "type": "teach_fill",
-          "prompt": "Warum ist ein Passwort geheim?",
-          "spoken": "Warum ist ein Passwort geheim?",
+          "prompt": "Was stimmt über Private Informationen?",
+          "spoken": "Was stimmt über Private Informationen?",
           "language": "de",
           "choice_language": "de",
           "choices": [
-            "Damit niemand mein Konto benutzt.",
-            "Damit es schneller geht."
+            "Ein Passwort ist privat.",
+            "Die Lieblingsfarbe ist geheim.",
+            "Jeder darf dein Passwort wissen."
           ],
-          "answer": "Damit niemand mein Konto benutzt.",
-          "id": "me_k1_s04_t07"
+          "answer": "Ein Passwort ist privat."
         },
         {
-          "type": "teach_fill",
-          "prompt": "Warum macht man Bildschirmpausen?",
-          "spoken": "Warum macht man Bildschirmpausen?",
+          "id": "me_k1_s04_t08",
+          "type": "choice",
+          "prompt": "Was stimmt über Private Informationen? (2)",
+          "spoken": "Welche Aussage passt zu Private Informationen?",
           "language": "de",
           "choice_language": "de",
           "choices": [
-            "Für Augen und Bewegung.",
-            "Damit das Gerät lädt."
+            "Ein Passwort ist privat.",
+            "Die Lieblingsfarbe ist geheim.",
+            "Jeder darf dein Passwort wissen."
           ],
-          "answer": "Für Augen und Bewegung.",
-          "id": "me_k1_s04_t08"
+          "answer": "Ein Passwort ist privat."
         },
         {
-          "type": "teach_fill",
-          "prompt": "Warum fragt man vor einem Foto?",
-          "spoken": "Warum fragt man vor einem Foto?",
+          "id": "me_k1_s04_t09",
+          "type": "scene_tap",
+          "prompt": "Tippe auf den Computer.",
+          "spoken": "Tippe auf den Computer.",
           "language": "de",
           "choice_language": "de",
-          "choices": [
-            "Weil alle einverstanden sein sollen.",
-            "Weil Fotos verboten sind."
+          "items": [
+            {
+              "id": "computer",
+              "label": "Computer",
+              "image": "res://assets/ui/pictures/medien/computer.png"
+            },
+            {
+              "id": "tablet",
+              "label": "Tablet",
+              "image": "res://assets/ui/pictures/medien/tablet.png"
+            },
+            {
+              "id": "radio",
+              "label": "Radio",
+              "image": "res://assets/ui/pictures/medien/radio.png"
+            },
+            {
+              "id": "fernseher",
+              "label": "Fernseher",
+              "image": "res://assets/ui/pictures/medien/fernseher.png"
+            },
+            {
+              "id": "handy",
+              "label": "Handy",
+              "image": "res://assets/ui/pictures/medien/handy.png"
+            }
           ],
-          "answer": "Weil alle einverstanden sein sollen.",
-          "id": "me_k1_s04_t09"
+          "answer": "computer"
         },
         {
           "id": "me_k1_s04_t10",
@@ -1141,165 +985,10 @@
       "type": "mixed",
       "tasks": [
         {
-          "type": "sort_bins",
-          "prompt": "Sortiere: Werbung oder keine Werbung?",
-          "language": "de",
-          "choice_language": "de",
-          "bins": [
-            {
-              "id": "werbung",
-              "label": "Werbung"
-            },
-            {
-              "id": "keine",
-              "label": "keine Werbung"
-            }
-          ],
-          "tiles": [
-            {
-              "value": "Kauf mich!",
-              "label": "Kauf mich!",
-              "bin": "werbung"
-            },
-            {
-              "value": "Nur heute!",
-              "label": "Nur heute!",
-              "bin": "werbung"
-            },
-            {
-              "value": "Ein Rezept",
-              "label": "Ein Rezept",
-              "bin": "keine"
-            },
-            {
-              "value": "Ein Brief",
-              "label": "Ein Brief",
-              "bin": "keine"
-            },
-            {
-              "value": "Gratis dazu!",
-              "label": "Gratis dazu!",
-              "bin": "werbung"
-            },
-            {
-              "value": "Eine Geschichte",
-              "label": "Eine Geschichte",
-              "bin": "keine"
-            }
-          ],
-          "answer": "werbung:Kauf mich!,Nur heute!,Gratis dazu!|keine:Ein Rezept,Ein Brief,Eine Geschichte",
-          "spoken": "Sortiere: Werbung oder keine Werbung?",
-          "id": "me_k1_s05_t01"
-        },
-        {
-          "type": "sort_bins",
-          "prompt": "Sortiere: privat oder öffentlich?",
-          "language": "de",
-          "choice_language": "de",
-          "bins": [
-            {
-              "id": "privat",
-              "label": "privat"
-            },
-            {
-              "id": "oeffentlich",
-              "label": "öffentlich"
-            }
-          ],
-          "tiles": [
-            {
-              "value": "Adresse",
-              "label": "Adresse",
-              "bin": "privat"
-            },
-            {
-              "value": "Passwort",
-              "label": "Passwort",
-              "bin": "privat"
-            },
-            {
-              "value": "Lieblingsfarbe",
-              "label": "Lieblingsfarbe",
-              "bin": "oeffentlich"
-            },
-            {
-              "value": "Foto",
-              "label": "Foto",
-              "bin": "privat"
-            },
-            {
-              "value": "Lieblingstier",
-              "label": "Lieblingstier",
-              "bin": "oeffentlich"
-            },
-            {
-              "value": "Telefonnummer",
-              "label": "Telefonnummer",
-              "bin": "privat"
-            }
-          ],
-          "answer": "privat:Adresse,Passwort,Foto,Telefonnummer|oeffentlich:Lieblingsfarbe,Lieblingstier",
-          "spoken": "Sortiere: privat oder öffentlich?",
-          "id": "me_k1_s05_t02"
-        },
-        {
-          "type": "sort_bins",
-          "prompt": "Sortiere: Medienzeit oder Pause?",
-          "language": "de",
-          "choice_language": "de",
-          "bins": [
-            {
-              "id": "medienzeit",
-              "label": "Medienzeit"
-            },
-            {
-              "id": "pause",
-              "label": "Pause"
-            }
-          ],
-          "tiles": [
-            {
-              "value": "Tablet",
-              "label": "Tablet",
-              "bin": "medienzeit"
-            },
-            {
-              "value": "Spielen",
-              "label": "Spielen",
-              "bin": "pause"
-            },
-            {
-              "value": "Buch",
-              "label": "Buch",
-              "bin": "pause"
-            },
-            {
-              "value": "Video",
-              "label": "Video",
-              "bin": "medienzeit"
-            },
-            {
-              "value": "Bewegen",
-              "label": "Bewegen",
-              "bin": "pause"
-            },
-            {
-              "value": "Radio",
-              "label": "Radio",
-              "bin": "medienzeit"
-            }
-          ],
-          "answer": "medienzeit:Tablet,Video,Radio|pause:Spielen,Buch,Bewegen",
-          "spoken": "Sortiere: Medienzeit oder Pause?",
-          "id": "me_k1_s05_t03"
-        },
-        {
-          "id": "me_k1_s05_t04",
-          "type": "learn_quiz",
+          "id": "me_k1_s05_t01",
+          "type": "teach_fill",
           "prompt": "Was stimmt über Höflich online?",
           "spoken": "Was stimmt über Höflich online?",
-          "info_title": "Medienwissen",
-          "info": "Danke sagen ist höflich. Beleidigungen sind unhöflich. Helfen ist freundlich.",
           "language": "de",
           "choice_language": "de",
           "choices": [
@@ -1307,33 +996,124 @@
             "Auslachen ist höflich.",
             "Drohen ist freundlich."
           ],
-          "answer": "Danke sagen ist höflich.",
-          "info_items": [
-            "Danke sagen ist höflich.",
-            "Beleidigungen sind unhöflich.",
-            "Helfen ist freundlich."
-          ]
+          "answer": "Danke sagen ist höflich."
         },
         {
-          "id": "me_k1_s05_t05",
-          "type": "learn_quiz",
-          "prompt": "Was hast du gelernt?",
-          "spoken": "Was hast du gelernt?",
-          "info_title": "Medienwissen",
-          "info": "Danke sagen ist höflich. Beleidigungen sind unhöflich. Helfen ist freundlich.",
+          "id": "me_k1_s05_t02",
+          "type": "choice",
+          "prompt": "Was stimmt über Höflich online? (2)",
+          "spoken": "Welche Aussage passt zu Höflich online?",
           "language": "de",
           "choice_language": "de",
           "choices": [
-            "Beleidigungen sind unhöflich.",
+            "Auslachen ist höflich.",
             "Drohen ist freundlich.",
-            "Auslachen ist höflich."
+            "Danke sagen ist höflich."
           ],
-          "answer": "Beleidigungen sind unhöflich.",
-          "info_items": [
-            "Danke sagen ist höflich.",
-            "Beleidigungen sind unhöflich.",
-            "Helfen ist freundlich."
-          ]
+          "answer": "Danke sagen ist höflich."
+        },
+        {
+          "id": "me_k1_s05_t03",
+          "type": "sort_bins",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
+          "language": "de",
+          "choice_language": "de",
+          "passage": "Danke sagen ist höflich. Beleidigungen sind unhöflich. Helfen ist freundlich.",
+          "bins": [
+            {
+              "id": "stimmt",
+              "label": "stimmt"
+            },
+            {
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Danke sagen ist höflich.",
+              "label": "Danke sagen ist höflich.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Beleidigungen sind unhöflich.",
+              "label": "Beleidigungen sind unhöflich.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Helfen ist freundlich.",
+              "label": "Helfen ist freundlich.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Auslachen ist höflich.",
+              "label": "Auslachen ist höflich.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Drohen ist freundlich.",
+              "label": "Drohen ist freundlich.",
+              "bin": "stimmt_nicht"
+            }
+          ],
+          "answer": "stimmt:Danke sagen ist höflich.,Beleidigungen sind unhöflich.,Helfen ist freundlich.|stimmt_nicht:Auslachen ist höflich.,Drohen ist freundlich."
+        },
+        {
+          "id": "me_k1_s05_t04",
+          "type": "scenario",
+          "prompt": "Du schreibst einer Freundin. Sie antwortet nicht.",
+          "spoken": "Du schreibst einer Freundin. Sie antwortet nicht. Was machst du?",
+          "language": "de",
+          "steps": [
+            {
+              "prompt": "Was machst du?",
+              "choices": [
+                "Ich schreibe ihr viele Nachrichten.",
+                "Ich warte und frage freundlich nach.",
+                "Ich beschwere mich."
+              ],
+              "answer": "Ich warte und frage freundlich nach."
+            },
+            {
+              "prompt": "Wie schreibst du?",
+              "choices": [
+                "Freundlich.",
+                "Mit vielen Ausrufezeichen.",
+                "Mit Beleidigungen."
+              ],
+              "answer": "Freundlich."
+            }
+          ],
+          "answer": "Ich warte und frage freundlich nach.|Freundlich."
+        },
+        {
+          "id": "me_k1_s05_t05",
+          "type": "scenario",
+          "prompt": "Im Klassenchat macht sich jemand über ein Kind lustig.",
+          "spoken": "Im Klassenchat macht sich jemand über ein Kind lustig. Was machst du?",
+          "language": "de",
+          "steps": [
+            {
+              "prompt": "Was machst du?",
+              "choices": [
+                "Ich lache mit.",
+                "Ich schreibe, dass das nicht okay ist.",
+                "Ich schicke es weiter."
+              ],
+              "answer": "Ich schreibe, dass das nicht okay ist."
+            },
+            {
+              "prompt": "Was ist die beste Hilfe?",
+              "choices": [
+                "Einen Erwachsenen holen.",
+                "Mitlachen.",
+                "Schweigen."
+              ],
+              "answer": "Einen Erwachsenen holen."
+            }
+          ],
+          "answer": "Ich schreibe, dass das nicht okay ist.|Einen Erwachsenen holen."
         },
         {
           "id": "me_k1_s05_t06",
@@ -1357,43 +1137,68 @@
           ]
         },
         {
+          "id": "me_k1_s05_t07",
           "type": "teach_fill",
-          "prompt": "Warum ist ein Passwort geheim?",
-          "spoken": "Warum ist ein Passwort geheim?",
+          "prompt": "Was stimmt über Höflich online?",
+          "spoken": "Was stimmt über Höflich online?",
           "language": "de",
           "choice_language": "de",
           "choices": [
-            "Damit niemand mein Konto benutzt.",
-            "Damit es schneller geht."
+            "Beleidigungen sind unhöflich.",
+            "Auslachen ist höflich.",
+            "Drohen ist freundlich."
           ],
-          "answer": "Damit niemand mein Konto benutzt.",
-          "id": "me_k1_s05_t07"
+          "answer": "Beleidigungen sind unhöflich."
         },
         {
-          "type": "teach_fill",
-          "prompt": "Warum macht man Bildschirmpausen?",
-          "spoken": "Warum macht man Bildschirmpausen?",
+          "id": "me_k1_s05_t08",
+          "type": "choice",
+          "prompt": "Was stimmt über Höflich online? (2)",
+          "spoken": "Welche Aussage passt zu Höflich online?",
           "language": "de",
           "choice_language": "de",
           "choices": [
-            "Für Augen und Bewegung.",
-            "Damit das Gerät lädt."
+            "Drohen ist freundlich.",
+            "Beleidigungen sind unhöflich.",
+            "Auslachen ist höflich."
           ],
-          "answer": "Für Augen und Bewegung.",
-          "id": "me_k1_s05_t08"
+          "answer": "Beleidigungen sind unhöflich."
         },
         {
-          "type": "teach_fill",
-          "prompt": "Warum fragt man vor einem Foto?",
-          "spoken": "Warum fragt man vor einem Foto?",
+          "id": "me_k1_s05_t09",
+          "type": "scene_tap",
+          "prompt": "Tippe auf das Handy.",
+          "spoken": "Tippe auf das Handy.",
           "language": "de",
           "choice_language": "de",
-          "choices": [
-            "Weil alle einverstanden sein sollen.",
-            "Weil Fotos verboten sind."
+          "items": [
+            {
+              "id": "computer",
+              "label": "Computer",
+              "image": "res://assets/ui/pictures/medien/computer.png"
+            },
+            {
+              "id": "tablet",
+              "label": "Tablet",
+              "image": "res://assets/ui/pictures/medien/tablet.png"
+            },
+            {
+              "id": "radio",
+              "label": "Radio",
+              "image": "res://assets/ui/pictures/medien/radio.png"
+            },
+            {
+              "id": "fernseher",
+              "label": "Fernseher",
+              "image": "res://assets/ui/pictures/medien/fernseher.png"
+            },
+            {
+              "id": "handy",
+              "label": "Handy",
+              "image": "res://assets/ui/pictures/medien/handy.png"
+            }
           ],
-          "answer": "Weil alle einverstanden sein sollen.",
-          "id": "me_k1_s05_t09"
+          "answer": "handy"
         },
         {
           "id": "me_k1_s05_t10",

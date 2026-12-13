@@ -22,6 +22,8 @@ var _toast: PanelContainer
 var _saving := false
 var _setup_ready := false
 var _content: Control
+var _shine_material: ShaderMaterial
+var _shine_tween: Tween
 
 
 func _notification(what: int) -> void:
@@ -79,6 +81,8 @@ func _build() -> void:
 	_background.texture = CERT_BG
 	_background.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	_background.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_shine_material = PaperEffects.make_certificate_material()
+	_background.material = _shine_material
 	_content.add_child(_background)
 	_buttons = HBoxContainer.new()
 	_buttons.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -213,7 +217,33 @@ func _apply() -> void:
 	seal.position = Vector2(648, 392)
 	seal.size = Vector2(94, 94)
 	seal.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	seal.material = _shine_material
 	_content.add_child(seal)
+	_play_certificate_shine()
+
+
+func _play_certificate_shine() -> void:
+	if _shine_material == null:
+		return
+	if _shine_tween != null and _shine_tween.is_valid():
+		_shine_tween.kill()
+	_shine_tween = null
+
+	if SaveManager.is_reduced_motion():
+		_shine_material.set_shader_parameter("shine_position", 0.5)
+		_shine_material.set_shader_parameter("shine_strength", 0.08)
+		return
+
+	_shine_material.set_shader_parameter("shine_strength", 0.32)
+	_set_shine_position(-0.4)
+	_shine_tween = create_tween()
+	_shine_tween.tween_interval(0.18)
+	_shine_tween.tween_method(_set_shine_position, -0.4, 1.4, 1.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+
+func _set_shine_position(value: float) -> void:
+	if _shine_material != null:
+		_shine_material.set_shader_parameter("shine_position", value)
 
 
 func _modules_of_level() -> Array:

@@ -1084,20 +1084,63 @@ window.FILL_IMAGES = {
       "id": "affe",
       "label": "Affe",
       "en": "monkey",
+      "category": "animal",
       "path": "res://assets/audio/animals/affe.ogg",
       "image": "res://assets/ui/animals/affe.png"
+    },
+    {
+      "id": "arzt",
+      "label": "Arzt",
+      "en": "doctor",
+      "category": "profession",
+      "path": "res://assets/audio/sounds/arzt.ogg",
+      "image": "res://assets/ui/pictures/berufe/arzt.png"
+    },
+    {
+      "id": "auto",
+      "label": "Auto",
+      "en": "car",
+      "category": "vehicle",
+      "path": "res://assets/audio/sounds/auto.ogg",
+      "image": "res://assets/ui/pictures/dinge/auto.png"
+    },
+    {
+      "id": "ball",
+      "label": "Ball",
+      "en": "ball",
+      "category": "everyday",
+      "path": "res://assets/audio/sounds/ball.ogg",
+      "image": "res://assets/ui/pictures/dinge/ball.png"
+    },
+    {
+      "id": "bauer",
+      "label": "Bauer",
+      "en": "farmer",
+      "category": "profession",
+      "path": "res://assets/audio/sounds/bauer.ogg",
+      "image": "res://assets/ui/pictures/berufe/bauer.png"
     },
     {
       "id": "biene",
       "label": "Biene",
       "en": "bee",
+      "category": "animal",
       "path": "res://assets/audio/animals/biene.ogg",
       "image": "res://assets/ui/animals/biene.png"
+    },
+    {
+      "id": "computer",
+      "label": "Computer",
+      "en": "computer",
+      "category": "everyday",
+      "path": "res://assets/audio/sounds/computer.ogg",
+      "image": "res://assets/ui/pictures/medien/computer.png"
     },
     {
       "id": "elefant",
       "label": "Elefant",
       "en": "elephant",
+      "category": "animal",
       "path": "res://assets/audio/animals/elefant.ogg",
       "image": "res://assets/ui/animals/elefant.png"
     },
@@ -1105,6 +1148,7 @@ window.FILL_IMAGES = {
       "id": "ente",
       "label": "Ente",
       "en": "duck",
+      "category": "animal",
       "path": "res://assets/audio/animals/ente.ogg",
       "image": "res://assets/ui/animals/ente.png"
     },
@@ -1112,27 +1156,71 @@ window.FILL_IMAGES = {
       "id": "eule",
       "label": "Eule",
       "en": "owl",
+      "category": "animal",
       "path": "res://assets/audio/animals/eule.ogg",
       "image": "res://assets/ui/animals/eule.png"
+    },
+    {
+      "id": "fahrrad",
+      "label": "Fahrrad",
+      "en": "bicycle",
+      "category": "vehicle",
+      "path": "res://assets/audio/sounds/fahrrad.ogg",
+      "image": "res://assets/ui/pictures/dinge/fahrrad.png"
+    },
+    {
+      "id": "feuerwehrmann",
+      "label": "Feuerwehrmann",
+      "en": "firefighter",
+      "category": "profession",
+      "path": "res://assets/audio/sounds/feuerwehrmann.ogg",
+      "image": "res://assets/ui/pictures/berufe/feuerwehrmann.png"
     },
     {
       "id": "frosch",
       "label": "Frosch",
       "en": "frog",
+      "category": "animal",
       "path": "res://assets/audio/animals/frosch.ogg",
       "image": "res://assets/ui/animals/frosch.png"
+    },
+    {
+      "id": "gewitter",
+      "label": "Gewitter",
+      "en": "thunderstorm",
+      "category": "nature",
+      "path": "res://assets/audio/sounds/gewitter.ogg",
+      "image": "res://assets/ui/pictures/wetter/gewitter.png"
+    },
+    {
+      "id": "handy",
+      "label": "Handy",
+      "en": "phone",
+      "category": "everyday",
+      "path": "res://assets/audio/sounds/handy.ogg",
+      "image": "res://assets/ui/pictures/medien/handy.png"
     },
     {
       "id": "hase",
       "label": "Hase",
       "en": "rabbit",
+      "category": "animal",
       "path": "res://assets/audio/animals/hase.ogg",
       "image": "res://assets/ui/animals/hase.png"
+    },
+    {
+      "id": "haus",
+      "label": "Haus",
+      "en": "house",
+      "category": "everyday",
+      "path": "res://assets/audio/sounds/haus.ogg",
+      "image": "res://assets/ui/pictures/dinge/haus.png"
     },
     {
       "id": "hund",
       "label": "Hund",
       "en": "dog",
+      "category": "animal",
       "path": "res://assets/audio/animals/hund.ogg",
       "image": "res://assets/ui/animals/hund.png"
     },
@@ -1140,13 +1228,23 @@ window.FILL_IMAGES = {
       "id": "igel",
       "label": "Igel",
       "en": "hedgehog",
+      "category": "animal",
       "path": "res://assets/audio/animals/igel.ogg",
       "image": "res://assets/ui/animals/igel.png"
+    },
+    {
+      "id": "kanne",
+      "label": "Kanne",
+      "en": "jug",
+      "category": "everyday",
+      "path": "res://assets/audio/sounds/kanne.ogg",
+      "image": "res://assets/ui/pictures/dinge/kanne.png"
     },
     {
       "id": "katze",
       "label": "Katze",
       "en": "cat",
+      "category": "animal",
       "path": "res://assets/audio/animals/katze.ogg",
       "image": "res://assets/ui/animals/katze.png"
     },
@@ -1154,6 +1252,7 @@ window.FILL_IMAGES = {
       "id": "kuh",
       "label": "Kuh",
       "en": "cow",
+      "category": "animal",
       "path": "res://assets/audio/animals/kuh.ogg",
       "image": "res://assets/ui/animals/kuh.png"
     },
@@ -1161,6 +1260,7 @@ window.FILL_IMAGES = {
       "id": "loewe",
       "label": "Löwe",
       "en": "lion",
+      "category": "animal",
       "path": "res://assets/audio/animals/loewe.ogg",
       "image": "res://assets/ui/animals/loewe.png"
     },
@@ -1168,6 +1268,7 @@ window.FILL_IMAGES = {
       "id": "moewe",
       "label": "Möwe",
       "en": "seagull",
+      "category": "animal",
       "path": "res://assets/audio/animals/moewe.ogg",
       "image": "res://assets/ui/animals/moewe.png"
     },
@@ -1175,29 +1276,89 @@ window.FILL_IMAGES = {
       "id": "pferd",
       "label": "Pferd",
       "en": "horse",
+      "category": "animal",
       "path": "res://assets/audio/animals/pferd.ogg",
       "image": "res://assets/ui/animals/pferd.png"
+    },
+    {
+      "id": "pilot",
+      "label": "Pilot",
+      "en": "pilot",
+      "category": "profession",
+      "path": "res://assets/audio/sounds/pilot.ogg",
+      "image": "res://assets/ui/pictures/berufe/pilot.png"
+    },
+    {
+      "id": "radio",
+      "label": "Radio",
+      "en": "radio",
+      "category": "everyday",
+      "path": "res://assets/audio/sounds/radio.ogg",
+      "image": "res://assets/ui/pictures/medien/radio.png"
+    },
+    {
+      "id": "regen",
+      "label": "Regen",
+      "en": "rain",
+      "category": "nature",
+      "path": "res://assets/audio/sounds/regen.ogg",
+      "image": "res://assets/ui/pictures/wetter/regen.png"
     },
     {
       "id": "schaf",
       "label": "Schaf",
       "en": "sheep",
+      "category": "animal",
       "path": "res://assets/audio/animals/schaf.ogg",
       "image": "res://assets/ui/animals/schaf.png"
+    },
+    {
+      "id": "schiff",
+      "label": "Schiff",
+      "en": "ship",
+      "category": "vehicle",
+      "path": "res://assets/audio/sounds/schiff.ogg",
+      "image": "res://assets/ui/pictures/dinge/schiff.png"
+    },
+    {
+      "id": "schluessel",
+      "label": "Schlüssel",
+      "en": "key",
+      "category": "everyday",
+      "path": "res://assets/audio/sounds/schluessel.ogg",
+      "image": "res://assets/ui/pictures/dinge/schluessel.png"
     },
     {
       "id": "schwein",
       "label": "Schwein",
       "en": "pig",
+      "category": "animal",
       "path": "res://assets/audio/animals/schwein.ogg",
       "image": "res://assets/ui/animals/schwein.png"
+    },
+    {
+      "id": "uhr",
+      "label": "Uhr",
+      "en": "clock",
+      "category": "everyday",
+      "path": "res://assets/audio/sounds/uhr.ogg",
+      "image": "res://assets/ui/pictures/dinge/uhr.png"
     },
     {
       "id": "vogel",
       "label": "Vogel",
       "en": "bird",
+      "category": "animal",
       "path": "res://assets/audio/animals/vogel.ogg",
       "image": "res://assets/ui/animals/vogel.png"
+    },
+    {
+      "id": "wind",
+      "label": "Wind",
+      "en": "wind",
+      "category": "nature",
+      "path": "res://assets/audio/sounds/wind.ogg",
+      "image": "res://assets/ui/pictures/wetter/wind.png"
     }
   ]
 };

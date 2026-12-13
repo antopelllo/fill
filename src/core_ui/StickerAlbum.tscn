@@ -44,39 +44,37 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Card" type="PanelContainer" parent="Center"]
-custom_minimum_size = Vector2(760, 0)
+custom_minimum_size = Vector2(920, 0)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBox_card")
 
 [node name="VBox" type="VBoxContainer" parent="Center/Card"]
 layout_mode = 2
-theme_override_constants/separation = 10
+theme_override_constants/separation = 8
 
 [node name="Title" type="Label" parent="Center/Card/VBox"]
 layout_mode = 2
 text = "Meine Sticker"
 horizontal_alignment = 1
 
-[node name="Quest" type="Label" parent="Center/Card/VBox"]
+[node name="Subtitle" type="Label" parent="Center/Card/VBox"]
 layout_mode = 2
-text = "Wochenauftrag"
 horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="Scroll" type="ScrollContainer" parent="Center/Card/VBox"]
-custom_minimum_size = Vector2(0, 320)
+custom_minimum_size = Vector2(0, 390)
 layout_mode = 2
 horizontal_scroll_mode = 0
 vertical_scroll_mode = 2
 
-[node name="Grid" type="GridContainer" parent="Center/Card/VBox/Scroll"]
+[node name="Content" type="VBoxContainer" parent="Center/Card/VBox/Scroll"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/h_separation = 10
-theme_override_constants/v_separation = 10
-columns = 4
+theme_override_constants/separation = 8
 
 [node name="Empty" type="Label" parent="Center/Card/VBox"]
+visible = false
 layout_mode = 2
 text = "Noch keine Sticker. Schaffe einen Abschnitt – dann bekommst du deinen ersten Sticker!"
 horizontal_alignment = 1

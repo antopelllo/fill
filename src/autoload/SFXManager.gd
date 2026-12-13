@@ -3,6 +3,7 @@ extends Node
 const SAMPLE_RATE := 22050
 const PLAYER_POOL_SIZE := 6
 const ANIMAL_DIR := "res://assets/audio/animals/"
+const SOUND_DIR := "res://assets/audio/sounds/"
 
 var _players: Array[AudioStreamPlayer] = []
 var _next_player := 0
@@ -30,18 +31,18 @@ func play(sound_name: String, extra_volume_db: float = 0.0) -> void:
 	_play_stream(stream, extra_volume_db)
 
 
-## Spielt die Tierstimme zu einer ID aus data/animal_sounds.json
-## (z. B. "hund", "katze", "kuh"). Ohne Datei passiert nichts.
-func play_animal(animal_id: String, extra_volume_db: float = 0.0) -> void:
-	var stream := _get_animal_stream(animal_id)
+## Spielt eine Tierstimme oder ein Geräusch aus data/animal_sounds.json
+## (z. B. "hund", "auto", "feuerwehrmann"). Ohne Datei passiert nichts.
+func play_animal(sound_id: String, extra_volume_db: float = 0.0) -> void:
+	var stream := _get_animal_stream(sound_id)
 	if stream == null:
 		return
-	# Tierstimmen und Audio-Aufgaben haben einen eigenen Medien-Regler.
+	# Tierstimmen, Geräusche und Audio-Aufgaben haben einen eigenen Medien-Regler.
 	_play_stream(stream, extra_volume_db, _media_volume)
 
 
-func has_animal(animal_id: String) -> bool:
-	return ResourceLoader.exists(ANIMAL_DIR + animal_id + ".ogg")
+func has_animal(sound_id: String) -> bool:
+	return ResourceLoader.exists(_sound_path(sound_id))
 
 
 func _play_stream(stream: AudioStream, extra_volume_db: float, volume_override: float = -1.0) -> void:
@@ -102,17 +103,31 @@ func _get_stream(sound_name: String) -> AudioStream:
 	return null
 
 
-func _get_animal_stream(animal_id: String) -> AudioStream:
-	var key := "animal:" + animal_id
+func _get_animal_stream(sound_id: String) -> AudioStream:
+	var key := "animal:" + sound_id
 	if _cache.has(key):
 		return _cache[key] as AudioStream
-	var path := ANIMAL_DIR + animal_id + ".ogg"
+	var path := _sound_path(sound_id)
 	if ResourceLoader.exists(path):
 		var resource := load(path)
 		if resource is AudioStream:
 			_cache[key] = resource
 			return resource as AudioStream
 	return null
+
+
+## Löst die Datei über das Manifest auf. Fällt auf die alten Tierpfade zurück,
+## falls AnimalSounds noch nicht bereit ist.
+func _sound_path(sound_id: String) -> String:
+	var animals := get_node_or_null("/root/AnimalSounds")
+	if animals != null and animals.has_method("audio_path"):
+		var resolved := str(animals.call("audio_path", sound_id))
+		if not resolved.is_empty():
+			return resolved
+	var animal_path := ANIMAL_DIR + sound_id + ".ogg"
+	if ResourceLoader.exists(animal_path):
+		return animal_path
+	return SOUND_DIR + sound_id + ".ogg"
 
 
 func _refresh_volume() -> void:

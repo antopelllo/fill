@@ -4,7 +4,7 @@ Dieses Dokument belegt die Herkunft aller in Fill enthaltenen Grafiken, Texte
 und Klänge und ordnet sie den jeweiligen Lizenzen zu. Es ergänzt `LICENSE`,
 `NOTICE`, `LICENSE_AUDIT.md` und `LICENSES/ART-ASSETS.md`.
 
-**Stand:** 10.12.2026
+**Stand:** 13.12.2026
 
 ## 1. Übersicht
 
@@ -12,11 +12,16 @@ und Klänge und ordnet sie den jeweiligen Lizenzen zu. Es ergänzt `LICENSE`,
 |---|---|---|---|
 | Maskottchen „Fill“ | `assets/mascot/` | aktuelle Wasserfarben-Serie, mit Recraft aus der gelieferten Fill-Referenz erzeugt | 7 Posen als 256-/512-px-PNG mit Transparenz; `.aseprite`-Arbeitsquellen der Serie ebenfalls FAL; Client-Freigabe erforderlich; Herkunft unten |
 | UI-Symbole | `assets/ui/*.png` | eigene Pixelart | `.aseprite`-Quelldateien |
+| Profil-Avatare (Baukasten + 300 Presets) | `assets/ui/profile/avatars/` | eigene, deterministisch mit Aseprite/Lua erzeugte Pixelart | 379 Bausteine + 300× PNG + 300× `.aseprite`, `manifest.json`, Generator `tools/generate_avatars.lua`; keine Fremdmaterialien |
+| Mini-Game-Hintergründe | `assets/ui/minigames/backgrounds/` | mit Recraft `recraftv4_1_raster` im Stil `Fill Watercolor Storybook` erzeugt | 3× WebP 1344×756 (16:9), ohne Figuren/Text; `catcher` nach einem leeren Neuentwurf; 8 Credits |
+| Fill-Animationen | `assets/mascot/fill_flight.png`, `fill_run_side.png`, `fill_jump_side.png` | mit Recraft `image_edit` (`nano_banana_2p1`) aus der Fill-Serie abgeleitet, per `remove_background` freigestellt | je 256×256, transparent; 38 Credits; Flamme/Rauch/Flip/Squash zur Laufzeit |
+| Mini-Game-Cover | `assets/ui/minigames/fill_flight.png`, `lemon_jump.png`, `fill_catcher.png` | Recraft `image_edit` (`nano_banana_2p1`) aus Fill-Pose + Bühne, textlos | 600×338 (16:9), 21 Credits + 29 Credits Korrekturversuche für Lemon Jump; Originale in `assets/ui/minigames/source/` (nicht im Build) |
 | Bildbibliothek | `assets/ui/pictures/`, `assets/ui/animals/` | eigene Pixelart | `.aseprite`-Quelldateien, `data/picture_index.json` |
 | An-die-richtige-Stelle-Boards | `assets/ui/place/` | eigene Illustrationen | `tools/generate_place_assets.py` (deterministisch, ohne Fremdmaterial) |
 | Limonadenstand | `assets/ui/home/limonadenstand.png` | vom Projektauftraggeber gelieferte Aquarell-Illustration | 1024×1024-PNG mit Transparenz; Client-Freigabe erforderlich; Pixelart-Original weiterhin unter `pixelart/limonadenstand/` |
 | Ruhige Home-Bühne (Quelle) | `assets/ui/home/home_bg_garden.webp` | mit Recraft `recraftv4_1_raster` im Stil `Fill Watercolor Storybook` neu generiert | 2560×1440; 4 Credits + 1 Credit Upscale; dient als Quell-Bühne |
-| Aktive Hauptmenü-Bühne | `assets/ui/home/home_bg_garden_mainmenu_baked.webp` | eigene Komposition aus dem ausgewählten Bild, Stand, Fill und leerem Weiter-Schild; keine neue KI-Generierung | `tools/generate_home_mainmenu_stage.py`; 2752×1536; Text/Icons/Fortschritt/Klickflächen sind Code; enthält den gelieferten Limonadenstand (Client-Freigabe erforderlich) |
+| Aktive Hauptmenü-Bühne | `assets/ui/home/home_bg_garden_mainmenu_baked.webp` | eigene Komposition aus dem ausgewählten Bild, Stand, Fill und leerem Weiter-Schild; keine neue KI-Generierung | `tools/generate_home_mainmenu_stage.py`; 2752×1536; 16:9-Sicherheitsbereich; Text/Icons/Fortschritt/Klickflächen sind Code; enthält den gelieferten Limonadenstand (Client-Freigabe erforderlich) |
+| Übergroßer Home-Hintergrund | `assets/ui/home/home_bg_garden_mainmenu_bleed.webp` | deterministische Pillow-Ableitung aus der Baked Stage: gespiegelter, weichgezeichneter Rand für andere Seitenverhältnisse | `tools/generate_screen_bleed.py`; 3456×1944; zentraler 2560×1440-Sicherheitsbereich unverändert |
 | Ausgewähltes Hauptmenü-Quellbild | `assets/ui/home/home_bg_garden_mainmenu.webp` | Kopie des ausgewählten Recraft-Kandidaten mit sechs leeren Schildern (ursprünglich `candidates/home_bg_garden_signs_blank.webp`) | 2752×1536; 20 Credits; ohne Stand/Fill/CTA/Text |
 | Vorherige Baked Stage (Altbestand) | `assets/ui/home/home_bg_garden_baked.webp` | eigene Komposition der vorherigen Home-Variante | `tools/generate_home_baked_stage.py`; 2560×1440; nicht mehr aktive Hauptmenü-Bühne; enthält den gelieferten Limonadenstand (Client-Freigabe erforderlich) |
 | Home-Bühnen-Variante mit Halbkreis + leerem Weiter-Schild | `assets/ui/home/candidates/home_bg_garden_signs_blank_with_cta.webp` | eigene Komposition aus dem Recraft-Kandidaten `home_bg_garden_signs_blank.webp`, dem neuen Kandidaten-Log `sach_fallen_log_sign_blank.png` und der vorhandenen leeren CTA-Requisite `world/cta_weiter.png` | 2752×1536; exakt 6 Fächer-Schilder + 1 leeres Weiter-Schild; Sach als umgefallener Baumstamm; nicht in `HomeView` eingebunden |
@@ -24,7 +29,8 @@ und Klänge und ordnet sie den jeweiligen Lizenzen zu. Es ergänzt `LICENSE`,
 | Home-Weltbuttons (Quell-Requisiten) | `assets/ui/home/world/button_*.png`, `assets/ui/home/world/cta_weiter.png` | mit Recraft `recraftv4_1_raster` im Stil `Fill Watercolor Storybook` erzeugt und freigestellt | 7 Requisiten (655–1421 px breit); ca. 31 Credits inkl. Freisteller; in der aktiven Baked Stage verwendet |
 | Welt-Layer (Schatten, Vordergrund, Nagel, langer Mathe-Pfosten) | `assets/ui/home/world/shadow_*.png`, `foreground_*.png`, `nail_iron.png`, `brush_dab.png`, `button_mathe_long.png` | eigene, mit Python/Pillow aus vorhandenen Assets/Bühne abgeleitete Layer; soweit aus Recraft-Assets abgeleitet, FAL | `tools/generate_home_world_layers.py`; deterministisch |
 | Wasserfarben-Platten (Alternative) | `assets/ui/home/world/plate_*.png` | eigene, mit Python/Pillow deterministisch erzeugte Wasserfarben-Flächen | `tools/generate_home_assets.py`; 140×36 bis 340×114; auf dem aktiven Home-Screen nicht verwendet |
-| Fächer-Icons Home | `assets/ui/home/icons/*.png` | eigene, mit Python/Pillow deterministisch gezeichnete Icons | `tools/generate_home_icons.py`; 512×512, transparent |
+| Fächer-Icons Home (Altbestand) | `assets/ui/home/icons/*.png` | eigene, mit Python/Pillow deterministisch gezeichnete Icons | `tools/generate_home_icons.py`; 512×512, transparent; nicht mehr aktiv |
+| Animierte Fächer-Icons Home | `assets/ui/home/icons/animated/*.png`; Rohbilder unter `.../animated/source/` | sechs Wasserfarben-Icons mit Recraft `generate_image` (`recraftv4_1_raster`, eigener Stil `Fill Watercolor Storybook`, 1024×1024, ohne Text) erzeugt, per `remove_background` freigestellt, anschließend mit Pillow tight zugeschnitten, leicht entsättigt/geschärft und auf max. 512 px skaliert | 9 Generierungen + 8 Freisteller = 26 Credits (inkl. verworfener Roboterkopf-Variante und Code-Zahnrad-Alternativen); aktiv: Buch, Abakus, Globus+Sprechblase, Lupe+Pflanze, Laptop mit `</>` und Kamera; FAL 1.0 |
 | Holzschild-Rahmen (Altbestand) | `assets/ui/home/sign_frame_wood.png` | mit Recraft im selben Stil generiert und freigestellt | 512×573; 4 Credits + 1 Credit `remove_background`; auf dem Home-Screen nicht mehr verwendet |
 | Blattornament | `assets/ui/home/ornament_leaf.png` | eigene, mit Python/Pillow deterministisch gezeichnete Grafik | 128×128; Altbestand/andere Screens |
 | Belebte Home-Karte (Alternative) | `assets/ui/home/garden_bg_watercolor.webp` | vom Projektauftraggeber gelieferte Orientierungskarte, per Recraft-Image-Edit vom zentralen Stand befreit | 2752×1536; KI-Bearbeitung FAL, Client-Freigabe für die Karte erforderlich; Kandidat B unter `assets/ui/home/candidates/` |
@@ -33,6 +39,8 @@ und Klänge und ordnet sie den jeweiligen Lizenzen zu. Es ergänzt `LICENSE`,
 | Garten-/Führerschein-Platzhalter | `assets/ui/home/garden_bg.png`, `garden_foreground.png`, `location_*.png`, `assets/ui/fuehrerschein/stamp_done.png`, `certificate_bg.png` | eigene Illustrationen | `tools/generate_home_assets.py` (deterministisch, ohne Fremdmaterial) |
 | Führerschein-Reise: Hintergründe, Embleme, Knoten, CTA, Zertifikatspapier | `assets/ui/fuehrerschein/bg_journey_*.webp`, `emblem_*.png`, `node_*.png`, `cta_button.png`, `certificate_bg_*.webp`, `certificate_seal.png`, `decor/flag_finish.png` | Pflanzen-Bühnen mit Recraft `recraftv4_1_raster`; breiter, warm gelber Weg per Recraft `image_edit` (`nano_banana_pro`) direkt in die Bühne gemalt; Embleme/Knoten/Siegel/Flagge freigestellt | Details unten; CTA aktuell nicht aktiv |
 | Führerschein-Icons, Badges und Deko | `assets/ui/fuehrerschein/icons/`, `badges/`, `decor/leaf_sprig.png`, `decor/node_glow.png` | eigene, mit Python/Pillow deterministisch gezeichnete Icons | `tools/generate_fuehrerschein_icons.py` |
+| Lernraum „Meine Lektionen“ | `assets/ui/lessons/lesson_room.webp`, `lesson_room_bleed.webp`, `source/lesson_room_recraft_*.webp` | mit Recraft `recraftv4_1_raster` im Stil `Fill Watercolor Storybook` erzeugt; erster Entwurf gewählt, mit Pillow auf 2560×1440 gebracht | 2 Entwürfe, 4 Credits; `tools/generate_screen_bleed.py`; Details in `assets/ui/lessons/README.md`; FAL |
+| Lektionskarten-Papier | `assets/ui/lessons/lesson_card.png` | eigene, mit Python/Pillow deterministisch gezeichnete Wasserfarben-Karte | `tools/generate_lesson_card.py`; 1024×600, transparent; MIT |
 | Store-Grafiken Wasserfarben | `store/source/feature_bg_watercolor.webp`, `store/source/itch_cover_bg_watercolor.webp`, `store/feature-graphic-1024x500.png`, `store/itch-cover-630x500.png` | Bühnen mit Recraft `recraftv3_raster` im eigenen Stil `Fill Wasserfarben Storybook`; Schrift und Fill-Posen lokal komponiert | `tools/generate_store_graphics.py`; 8 Credits inkl. verworfener Varianten; FAL |
 | Fächer-Kacheln | `assets/ui/subjects/` | eigene Pixelart | `.aseprite`-Quelldateien |
 | App-Icon | `assets/ui/icon_app.aseprite` | eigene Pixelart | `.aseprite`-Quelle, PNG-Export |
@@ -41,7 +49,8 @@ und Klänge und ordnet sie den jeweiligen Lizenzen zu. Es ergänzt `LICENSE`,
 | Lernpfad-Generator | `src/subjects/fill_math/MathGenerator.gd` | eigener Code | Quellcode |
 | Soundeffekte | `src/autoload/SFXManager.gd` | prozedural erzeugt | Quellcode, keine Samples |
 | Tierstimmen | `assets/audio/animals/` | BigSoundBank (12× CC0), Wikimedia Commons (2× CC0, 1× Public Domain, 1× CC BY 3.0, 1× CC BY 4.0) | Quell-URL, Urheber und Lizenz pro Datei in `LICENSES/ANIMAL-SOUNDS.md` und `data/animal_sounds.json` |
-| Musik | – | nicht enthalten | – |
+| Geräusche | `assets/audio/sounds/` | BigSoundBank (18× CC0) | Quell-URL, Titel und Lizenz pro Datei in `LICENSES/SOUNDS.md` und `data/animal_sounds.json` |
+| Lern-Musik | `assets/audio/music/fill_study_loop.ogg` | eigene, vollständig synthetische Produktion (Rhodes, Bass, Marimba, Fläche, Drums, Vinyl-Textur); keine Samples | `tools/generate_study_music.py`; 72-s-Loop, 80 BPM, C-Dur; MIDI-Quelle unter `music_source/`; MIT |
 | Sprachausgabe | `assets/tts/web/`, `tools/fetch_piper.sh` | Fremdkomponenten | `LICENSES/`, `THIRD-PARTY-NOTICES.md` |
 | Referenzbilder | `beispiel bilder/`, `bug screenshots/` | Moodboards/Screenshots | **nicht** Teil der App, per `.gitignore` und Exportfilter ausgeschlossen |
 
@@ -49,12 +58,14 @@ und Klänge und ordnet sie den jeweiligen Lizenzen zu. Es ergänzt `LICENSE`,
 
 | Gruppe | Lizenz | Nachweis |
 |---|---|---|
-| Quellcode, eigene Pixelart, Texte | **MIT** | `LICENSE` |
+| Quellcode, eigene Pixelart, Texte, eigene Musik | **MIT** | `LICENSE` |
 | Mit Recraft erstellte Kunst-Assets | **Fill Art License 1.0** | `LICENSES/FILL-ART-LICENSE-1.0.txt`, Dateiliste `LICENSES/ART-ASSETS.md` |
 | Vom Auftraggeber gelieferte Aquarelle | separate schriftliche Freigabe | Abschnitt 2 dieses Dokuments |
 | Noto-Schriften | SIL OFL 1.1 | `LICENSES/OFL-1.1.txt` |
 | Tierstimmen | CC0 / Public Domain / CC BY | `LICENSES/ANIMAL-SOUNDS.md` |
+| Geräusche | CC0 1.0 | `LICENSES/SOUNDS.md` |
 | Piper / espeak-ng | MIT / GPLv3+ | `THIRD-PARTY-NOTICES.md` |
+| Web-Stimmen (Piper medium) | CC0 / CC BY 4.0 | `LICENSES/TTS-VOICES.md` |
 
 Die Fill Art License 1.0 erlaubt Nutzung, Bearbeitung, Weitergabe und
 kommerzielle Nutzung; sie untersagt das Training von KI-Modellen mit den
@@ -79,6 +90,28 @@ bleibt MIT.
 - Recraft kann Metadaten/Watermarks einbetten. Die Original-Downloads werden
   aufbewahrt; vorhandene Metadaten nicht entfernen.
 
+> **Hinweis Mini-Game-Art (11.12.2026):** Die drei Hintergründe
+> `assets/ui/minigames/backgrounds/*.webp` wurden mit
+> `generate_image` (`recraftv4_1_raster`, Stil `Fill Watercolor Storybook`,
+> 2 Credits je Bild) erzeugt; der Catcher-Entwurf wurde wegen fliegender
+> Zitronen im Spielbereich einmal wiederholt (2 Credits). Die drei
+> Fill-Posen `fill_flight`, `fill_run_side`, `fill_jump_side` entstanden mit
+> `image_edit` (`nano_banana_2p1`, 14 + 14 + 7 Credits) aus der bestehenden
+> Fill-Serie und wurden mit `remove_background` (3 Credits) freigestellt.
+> Zusammen 46 Credits. Die freigestellten Original-Downloads liegen unter
+> `assets/ui/minigames/backgrounds/source/` und `assets/mascot/source/`
+> (nicht im Build); die finalen WebP-/PNG-Fassungen sind oben dokumentiert.
+> Die Bühnen enthalten bewusst keine Figuren, keinen Text und keine UI.
+>
+> **Hinweis Mini-Game-Cover (11.12.2026):** Die drei Hub-Cover wurden mit
+> Recraft `image_edit` (`nano_banana_2p1`) aus der jeweiligen Fill-Pose und
+> Bühne als textlose 16:9-Cover erzeugt (3 × 7 = 21 Credits) und mit
+> Pillow auf 600×338 gebracht. Der erste Lemon-Jump-Entwurf hatte einen
+> zweiten Mund; zwei Korrekturversuche (14 + 1 + 14 = 29 Credits) und eine
+> Gesichtsprüfung führten zum finalen Cover mit genau einem Mund. Gesamte
+> Mini-Game-Art: 96 Credits. Originale: `assets/ui/minigames/source/`
+> (per `.gdignore`/Exportfilter nicht im Build).
+>
 > **Hinweis Pinguin (29.11.2026):** `assets/ui/animals/pinguin.png` wurde in
 > Aseprite neu gezeichnet (10-Farben-Palette, `.aseprite`-Quelle daneben). Als
 > Vorlage diente ein PixelLab-Entwurf; dieser ist nicht Bestandteil der
@@ -259,6 +292,52 @@ bleibt MIT.
 > Prüfungsflagge ist ein Recraft-Asset. Der Weg ist von Recraft in die Bühnen
 > gemalt; die Knoten folgen der extrahierten Kurve aus `paths.json`. Keine
 > Texte, Buttons oder Requisiten sind in die Hintergründe gebacken.
+>
+> **Hinweis Bildschirmgrößen (10.12.2026):** Für 16:10-, 4:3- und
+> 20:9-Bildschirme wurden aus den 16:9-Bühnen übergroße
+> `*_bleed.webp`-Hintergründe (3456×1944) erzeugt. Der zentrale
+> 2560×1440-Sicherheitsbereich bleibt unverändert; der Rand besteht aus
+> gespiegelten, weichgezeichneten Bildkanten und wird deterministisch mit
+> `tools/generate_screen_bleed.py` erzeugt. Das betrifft
+> `home_bg_garden_mainmenu_bleed.webp`, `bg_journey_medien_bleed.webp`,
+> `bg_journey_code_bleed.webp` und `lesson_room_bleed.webp`. Keine neue
+> KI-Generierung.
+>
+> **Hinweis „Meine Lektionen“ (10.12.2026):** Der Lernraum
+> `assets/ui/lessons/lesson_room.webp` wurde mit Recraft `generate_image` im
+> Stil `Fill Watercolor Storybook` erzeugt (zwei Entwürfe, 4 Credits); der
+> erste Entwurf wurde mit Pillow/Lanczos auf 2560×1440 gebracht. Die
+> Kartenpapier-Textur `lesson_card.png` ist eine eigene deterministische
+> Pillow-Zeichnung (`tools/generate_lesson_card.py`, MIT). Der Gold-Shine auf
+> der neuesten Eltern-Karte verwendet den vorhandenen
+> `certificate_shine.gdshader`; es wurde kein neues KI-Asset für die Karten
+> erzeugt. Details: `assets/ui/lessons/README.md`.
+>
+> **Hinweis Sammel-Sticker (12.12.2026):** Die Rahmen, Klassenmedaille,
+> der Meisterkranz und die Wochen-Trophäe unter
+> `assets/ui/stickers/source/` wurden mit Recraft `generate_image` im Stil
+> `Fill Watercolor Storybook` erzeugt (je vier Entwürfe, zusammen 48 Credits)
+> und mit `remove_background` freigestellt (6 Credits). Daraus komponiert
+> `tools/generate_sticker_assets.py` deterministisch 40 Sticker mit den
+> vorhandenen Fach-Icons; der Katalog steht in `data/stickers.json`.
+> Der Gold-Shader für neue Sticker ist `assets/shaders/sticker_new.gdshader`.
+> Der Sonnenkranz `assets/ui/stickers/unlock_rays.png` und der Freischalt-
+> Screen sind deterministische Pillow-/Godot-Arbeiten ohne neue KI-Generierung.
+
+### 1.3 Lern-Musik
+
+- `assets/audio/music/fill_study_loop.ogg` („Fill's Lernzeit“) ist eine
+  vollständig synthetische Eigenproduktion: Rhodes, E-Bass, Marimba, Fläche,
+  leise Drums, Vinyl-Textur und ein synthetischer Raum. Es wurden **keine
+  fremden Samples** verwendet.
+- Der Loop ist 72 s lang (24 Takte bei 80 BPM), nahtlos loopbar und für
+  ruhiges Lernen gemischt. Die bearbeitbare MIDI-Quelle liegt unter
+  `music_source/fill_study_loop.mid`.
+- Reproduktion und Sounddesign: `tools/generate_study_music.py`; Details:
+  `assets/audio/music/README.md`. Lizenz: **MIT**.
+- Die App spielt ihn über `MusicManager` mit etwa 9 dB Abstand zu den
+  Systemtönen; der Eltern-Regler **Ton → Musik** steuert
+  `settings.music_volume`.
 
 ## 2. Erklärung
 
@@ -322,6 +401,8 @@ ausgenommen.
 - [ ] Tierstimmen: `LICENSES/ANIMAL-SOUNDS.md` ist in jeder Auslieferung
       enthalten und im Elternbereich unter **Über Fill & Lizenzen** lesbar
       (CC-BY-Namensnennung für Affe und Schwein).
+- [ ] Geräusche: `LICENSES/SOUNDS.md` ist in jeder Auslieferung enthalten und
+      im Elternbereich unter **Über Fill & Lizenzen** lesbar.
 - [ ] In der App unter **Elternbereich → Über Fill & Lizenzen** sind alle
       Lizenztexte lesbar.
 - [ ] Erklärung in Abschnitt 2 ausgefüllt und im Repository abgelegt.

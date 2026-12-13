@@ -1,7 +1,8 @@
 [gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://src/minigames/lemon_jump/LemonJump.gd" id="1_game"]
-[ext_resource type="Texture2D" path="res://assets/mascot/fill_wave.png" id="2_fill"]
+[ext_resource type="Texture2D" path="res://assets/mascot/fill_run_side.png" id="2_fill"]
+[ext_resource type="Texture2D" path="res://assets/ui/minigames/backgrounds/jump.webp" id="4_bg"]
 [ext_resource type="Texture2D" path="res://assets/ui/icon_coin.png" id="3_coin"]
 
 [sub_resource type="Gradient" id="Gradient_sky"]
@@ -39,13 +40,14 @@ script = ExtResource("1_game")
 layer = -2
 
 [node name="Sky" type="TextureRect" parent="Background"]
+texture_filter = 4
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-texture = SubResource("GradientTexture2D_sky")
+texture = ExtResource("4_bg")
 expand_mode = 1
 stretch_mode = 0
 
@@ -56,6 +58,15 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+
+[node name="Veil" type="ColorRect" parent="Background"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0.97, 0.9, 0.16)
 
 [node name="Platforms" type="Node2D" parent="."]
 

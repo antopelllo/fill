@@ -9,7 +9,7 @@
       "type": "choice",
       "tasks": [
         {
-          "type": "choice",
+          "type": "keyboard",
           "prompt": "Welches englische Wort bedeutet „Arzt“?",
           "spoken": "Welches englische Wort bedeutet „Arzt“?",
           "answer": "doctor",
@@ -18,10 +18,12 @@
             "teacher",
             "baker"
           ],
-          "id": "en_k4_s01_t01"
+          "id": "en_k4_s01_t01",
+          "keyboard_layout": "en",
+          "max_length": 40
         },
         {
-          "type": "choice",
+          "type": "drag",
           "prompt": "Welches englische Wort bedeutet „Lehrerin“?",
           "spoken": "Welches englische Wort bedeutet „Lehrerin“?",
           "answer": "teacher",
@@ -33,7 +35,7 @@
           "id": "en_k4_s01_t02"
         },
         {
-          "type": "choice",
+          "type": "drag",
           "prompt": "Welches englische Wort bedeutet „Bäcker“?",
           "spoken": "Welches englische Wort bedeutet „Bäcker“?",
           "answer": "baker",
@@ -45,7 +47,7 @@
           "id": "en_k4_s01_t03"
         },
         {
-          "type": "choice",
+          "type": "drag",
           "prompt": "Welches englische Wort bedeutet „Koch“?",
           "spoken": "Welches englische Wort bedeutet „Koch“?",
           "answer": "cook",
@@ -160,7 +162,7 @@
       "type": "choice",
       "tasks": [
         {
-          "type": "choice",
+          "type": "keyboard",
           "prompt": "Welches englische Wort bedeutet „schwimmen“?",
           "spoken": "Welches englische Wort bedeutet „schwimmen“?",
           "answer": "swim",
@@ -169,10 +171,12 @@
             "run",
             "read"
           ],
-          "id": "en_k4_s02_t01"
+          "id": "en_k4_s02_t01",
+          "keyboard_layout": "en",
+          "max_length": 40
         },
         {
-          "type": "choice",
+          "type": "drag",
           "prompt": "Welches englische Wort bedeutet „laufen“?",
           "spoken": "Welches englische Wort bedeutet „laufen“?",
           "answer": "run",
@@ -184,7 +188,7 @@
           "id": "en_k4_s02_t02"
         },
         {
-          "type": "choice",
+          "type": "drag",
           "prompt": "Welches englische Wort bedeutet „lesen“?",
           "spoken": "Welches englische Wort bedeutet „lesen“?",
           "answer": "read",
@@ -196,7 +200,7 @@
           "id": "en_k4_s02_t03"
         },
         {
-          "type": "choice",
+          "type": "drag",
           "prompt": "Welches englische Wort bedeutet „singen“?",
           "spoken": "Welches englische Wort bedeutet „singen“?",
           "answer": "sing",
@@ -311,7 +315,7 @@
       "type": "choice",
       "tasks": [
         {
-          "type": "choice",
+          "type": "keyboard",
           "prompt": "Wie sagt man „Ich mag Äpfel.“ auf Englisch?",
           "spoken": "Wie sagt man „Ich mag Äpfel.“ auf Englisch?",
           "answer": "I like apples.",
@@ -320,34 +324,50 @@
             "I have a dog.",
             "Where is the school?"
           ],
-          "id": "en_k4_s03_t01"
+          "id": "en_k4_s03_t01",
+          "keyboard_layout": "en",
+          "max_length": 40
         },
         {
-          "type": "choice",
-          "prompt": "Wie sagt man „Ich habe einen Hund.“ auf Englisch?",
-          "spoken": "Wie sagt man „Ich habe einen Hund.“ auf Englisch?",
+          "type": "order",
+          "prompt": "Put the sentence in order.",
+          "spoken": "Put the sentence in order: I have a dog.",
           "answer": "I have a dog.",
           "choices": [
             "I like apples.",
             "I have a dog.",
             "Where is the school?"
           ],
-          "id": "en_k4_s03_t02"
+          "id": "en_k4_s03_t02",
+          "tiles": [
+            "I",
+            "have",
+            "a",
+            "dog."
+          ],
+          "joiner": " "
         },
         {
-          "type": "choice",
-          "prompt": "Wie sagt man „Wo ist die Schule?“ auf Englisch?",
-          "spoken": "Wie sagt man „Wo ist die Schule?“ auf Englisch?",
+          "type": "order",
+          "prompt": "Put the sentence in order.",
+          "spoken": "Put the sentence in order: Where is the school?",
           "answer": "Where is the school?",
           "choices": [
             "I like apples.",
             "I have a dog.",
             "Where is the school?"
           ],
-          "id": "en_k4_s03_t03"
+          "id": "en_k4_s03_t03",
+          "tiles": [
+            "Where",
+            "is",
+            "the",
+            "school?"
+          ],
+          "joiner": " "
         },
         {
-          "type": "choice",
+          "type": "drag",
           "prompt": "Wie sagt man „Ich bin sieben Jahre alt.“ auf Englisch?",
           "spoken": "Wie sagt man „Ich bin sieben Jahre alt.“ auf Englisch?",
           "answer": "I am seven years old.",
@@ -359,7 +379,7 @@
           "id": "en_k4_s03_t04"
         },
         {
-          "type": "choice",
+          "type": "drag",
           "prompt": "Wie sagt man „Wie heißt du?“ auf Englisch?",
           "spoken": "Wie sagt man „Wie heißt du?“ auf Englisch?",
           "answer": "What is your name?",
@@ -371,7 +391,7 @@
           "id": "en_k4_s03_t05"
         },
         {
-          "type": "choice",
+          "type": "drag",
           "prompt": "Wie sagt man „Ich gehe schlafen.“ auf Englisch?",
           "spoken": "Wie sagt man „Ich gehe schlafen.“ auf Englisch?",
           "answer": "I go to sleep.",
@@ -462,31 +482,46 @@
       "type": "choice",
       "tasks": [
         {
-          "type": "choice",
-          "prompt": "Welche Antwort passt? „What's your name?“",
-          "spoken": "Welche Antwort passt? „What's your name?“",
+          "type": "order",
+          "prompt": "Put the sentence in order.",
+          "spoken": "Put the sentence in order: My name is Mia.",
           "answer": "My name is Mia.",
           "choices": [
             "My name is Mia.",
             "I am nine years old.",
             "I live in Berlin."
           ],
-          "id": "en_k4_s04_t01"
+          "id": "en_k4_s04_t01",
+          "tiles": [
+            "My",
+            "name",
+            "is",
+            "Mia."
+          ],
+          "joiner": " "
         },
         {
-          "type": "choice",
-          "prompt": "Welche Antwort passt? „How old are you?“",
-          "spoken": "Welche Antwort passt? „How old are you?“",
+          "type": "order",
+          "prompt": "Put the sentence in order.",
+          "spoken": "Put the sentence in order: I am nine years old.",
           "answer": "I am nine years old.",
           "choices": [
             "My name is Mia.",
             "I am nine years old.",
             "I live in Berlin."
           ],
-          "id": "en_k4_s04_t02"
+          "id": "en_k4_s04_t02",
+          "tiles": [
+            "I",
+            "am",
+            "nine",
+            "years",
+            "old."
+          ],
+          "joiner": " "
         },
         {
-          "type": "choice",
+          "type": "keyboard",
           "prompt": "Welche Antwort passt? „Where do you live?“",
           "spoken": "Welche Antwort passt? „Where do you live?“",
           "answer": "I live in Berlin.",
@@ -495,10 +530,12 @@
             "I am nine years old.",
             "I live in Berlin."
           ],
-          "id": "en_k4_s04_t03"
+          "id": "en_k4_s04_t03",
+          "keyboard_layout": "en",
+          "max_length": 40
         },
         {
-          "type": "choice",
+          "type": "drag",
           "prompt": "Welche Antwort passt? „What is your favourite colour?“",
           "spoken": "Welche Antwort passt? „What is your favourite colour?“",
           "answer": "My favourite colour is blue.",
@@ -510,7 +547,7 @@
           "id": "en_k4_s04_t04"
         },
         {
-          "type": "choice",
+          "type": "drag",
           "prompt": "Welche Antwort passt? „Do you like apples?“",
           "spoken": "Welche Antwort passt? „Do you like apples?“",
           "answer": "Yes, I do.",
@@ -522,7 +559,7 @@
           "id": "en_k4_s04_t05"
         },
         {
-          "type": "choice",
+          "type": "drag",
           "prompt": "Welche Antwort passt? „Can you swim?“",
           "spoken": "Welche Antwort passt? „Can you swim?“",
           "answer": "Yes, I can.",
@@ -613,7 +650,7 @@
       "type": "choice",
       "tasks": [
         {
-          "type": "choice",
+          "type": "drag",
           "prompt": "What time is it? „seven o’clock“",
           "spoken": "What time is it? „seven o’clock“",
           "answer": "7:00",
@@ -625,7 +662,7 @@
           "id": "en_k4_s05_t01"
         },
         {
-          "type": "choice",
+          "type": "drag",
           "prompt": "What time is it? „half past seven“",
           "spoken": "What time is it? „half past seven“",
           "answer": "7:30",
@@ -637,7 +674,7 @@
           "id": "en_k4_s05_t02"
         },
         {
-          "type": "choice",
+          "type": "drag",
           "prompt": "What time is it? „eight o’clock“",
           "spoken": "What time is it? „eight o’clock“",
           "answer": "8:00",
@@ -764,31 +801,45 @@
       "type": "choice",
       "tasks": [
         {
-          "type": "choice",
-          "prompt": "How much is the ball?",
-          "spoken": "How much is the ball?",
+          "type": "order",
+          "prompt": "Put the sentence in order.",
+          "spoken": "Put the sentence in order: It is two euros.",
           "answer": "It is two euros.",
           "choices": [
             "It is two euros.",
             "They are three euros.",
             "It is five euros."
           ],
-          "id": "en_k4_s06_t01"
+          "id": "en_k4_s06_t01",
+          "tiles": [
+            "It",
+            "is",
+            "two",
+            "euros."
+          ],
+          "joiner": " "
         },
         {
-          "type": "choice",
-          "prompt": "How much are the apples?",
-          "spoken": "How much are the apples?",
+          "type": "order",
+          "prompt": "Put the sentence in order.",
+          "spoken": "Put the sentence in order: They are three euros.",
           "answer": "They are three euros.",
           "choices": [
             "It is two euros.",
             "They are three euros.",
             "It is five euros."
           ],
-          "id": "en_k4_s06_t02"
+          "id": "en_k4_s06_t02",
+          "tiles": [
+            "They",
+            "are",
+            "three",
+            "euros."
+          ],
+          "joiner": " "
         },
         {
-          "type": "choice",
+          "type": "keyboard",
           "prompt": "How much is the book?",
           "spoken": "How much is the book?",
           "answer": "It is five euros.",
@@ -797,10 +848,12 @@
             "They are three euros.",
             "It is five euros."
           ],
-          "id": "en_k4_s06_t03"
+          "id": "en_k4_s06_t03",
+          "keyboard_layout": "en",
+          "max_length": 40
         },
         {
-          "type": "choice",
+          "type": "drag",
           "prompt": "How much is the teddy?",
           "spoken": "How much is the teddy?",
           "answer": "It is four euros.",
@@ -812,7 +865,7 @@
           "id": "en_k4_s06_t04"
         },
         {
-          "type": "choice",
+          "type": "drag",
           "prompt": "How much are the shoes?",
           "spoken": "How much are the shoes?",
           "answer": "They are ten euros.",
@@ -824,7 +877,7 @@
           "id": "en_k4_s06_t05"
         },
         {
-          "type": "choice",
+          "type": "drag",
           "prompt": "How much is the milk?",
           "spoken": "How much is the milk?",
           "answer": "It is one euro.",
@@ -915,7 +968,7 @@
       "type": "choice",
       "tasks": [
         {
-          "type": "choice",
+          "type": "keyboard",
           "prompt": "The cat is ___ the table.",
           "spoken": "The cat is ___ the table.",
           "answer": "under",
@@ -924,10 +977,12 @@
             "on",
             "in"
           ],
-          "id": "en_k4_s07_t01"
+          "id": "en_k4_s07_t01",
+          "keyboard_layout": "en",
+          "max_length": 40
         },
         {
-          "type": "choice",
+          "type": "drag",
           "prompt": "The book is ___ the table.",
           "spoken": "The book is ___ the table.",
           "answer": "on",
@@ -939,7 +994,7 @@
           "id": "en_k4_s07_t02"
         },
         {
-          "type": "choice",
+          "type": "drag",
           "prompt": "The ball is ___ the box.",
           "spoken": "The ball is ___ the box.",
           "answer": "in",
@@ -951,7 +1006,7 @@
           "id": "en_k4_s07_t03"
         },
         {
-          "type": "choice",
+          "type": "drag",
           "prompt": "The dog is ___ the house.",
           "spoken": "The dog is ___ the house.",
           "answer": "next to",
@@ -1066,7 +1121,7 @@
       "type": "choice",
       "tasks": [
         {
-          "type": "choice",
+          "type": "drag",
           "prompt": "When does Mia get up?",
           "spoken": "When does Mia get up?",
           "answer": "at seven o’clock",
@@ -1079,7 +1134,7 @@
           "id": "en_k4_s08_t01"
         },
         {
-          "type": "choice",
+          "type": "keyboard",
           "prompt": "What is the dog’s name?",
           "spoken": "What is the dog’s name?",
           "answer": "Max",
@@ -1089,10 +1144,12 @@
             "Mia"
           ],
           "passage": "Ben has a dog called Max. Max likes to play in the garden. Every morning Ben feeds Max and gives him water. After school they go for a walk.",
-          "id": "en_k4_s08_t02"
+          "id": "en_k4_s08_t02",
+          "keyboard_layout": "en",
+          "max_length": 40
         },
         {
-          "type": "choice",
+          "type": "drag",
           "prompt": "What is the weather like?",
           "spoken": "What is the weather like?",
           "answer": "cold and snowy",
@@ -1105,7 +1162,7 @@
           "id": "en_k4_s08_t03"
         },
         {
-          "type": "choice",
+          "type": "drag",
           "prompt": "What does Tom make?",
           "spoken": "What does Tom make?",
           "answer": "a sandwich",
@@ -1144,9 +1201,9 @@
           "id": "en_k4_s08_t06"
         },
         {
-          "type": "choice",
-          "prompt": "What do they buy?",
-          "spoken": "What do they buy?",
+          "type": "order",
+          "prompt": "Put the sentence in order.",
+          "spoken": "Put the sentence in order: apples, bread and milk",
           "answer": "apples, bread and milk",
           "choices": [
             "apples, bread and milk",
@@ -1154,12 +1211,19 @@
             "cheese and eggs"
           ],
           "passage": "It is Saturday morning. Finn goes to the market with his mother. They buy apples, bread and milk. Finn carries the bag home.",
-          "id": "en_k4_s08_t07"
+          "id": "en_k4_s08_t07",
+          "tiles": [
+            "apples,",
+            "bread",
+            "and",
+            "milk"
+          ],
+          "joiner": " "
         },
         {
-          "type": "choice",
-          "prompt": "Where does Aylin sit?",
-          "spoken": "Where does Aylin sit?",
+          "type": "order",
+          "prompt": "Put the sentence in order.",
+          "spoken": "Put the sentence in order: next to the window",
           "answer": "next to the window",
           "choices": [
             "next to the door",
@@ -1167,7 +1231,14 @@
             "behind the driver"
           ],
           "passage": "The bus stops in front of the school. Aylin gets on the bus. She sits next to the window. At the next stop, her friend Emre gets on.",
-          "id": "en_k4_s08_t08"
+          "id": "en_k4_s08_t08",
+          "tiles": [
+            "next",
+            "to",
+            "the",
+            "window"
+          ],
+          "joiner": " "
         },
         {
           "type": "choice",
@@ -1196,25 +1267,28 @@
           "id": "en_k4_s08_t10"
         },
         {
-          "type": "choice",
-          "prompt": "What does the baker put on the shelf?",
+          "type": "scene_tap",
+          "prompt": "Listen and tap the correct picture.",
           "spoken": "What does the baker put on the shelf?",
           "answer": "bread",
-          "choices": [
-            "books",
+          "passage": "At the bakery, the bread smells fresh. The baker puts the bread on the shelf. People come in to buy bread and cakes. The baker smiles at them.",
+          "id": "en_k4_s08_t11",
+          "items": [
             {
-              "value": "bread",
+              "id": "books",
+              "label": "books"
+            },
+            {
+              "id": "bread",
               "label": "bread",
               "image": "res://assets/ui/pictures/essen/brot.png"
             },
             {
-              "value": "shoes",
+              "id": "shoes",
               "label": "shoes",
               "image": "res://assets/ui/pictures/dinge/schuh.png"
             }
-          ],
-          "passage": "At the bakery, the bread smells fresh. The baker puts the bread on the shelf. People come in to buy bread and cakes. The baker smiles at them.",
-          "id": "en_k4_s08_t11"
+          ]
         },
         {
           "type": "choice",
@@ -1237,58 +1311,76 @@
       "type": "dictation",
       "tasks": [
         {
-          "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
-          "spoken": "green",
-          "spoken_language": "en",
-          "answer": "green",
           "id": "en_k4_s09_t01",
-          "context": "The grass is green."
+          "type": "keyboard",
+          "prompt": "Write the past form of „go“.",
+          "spoken": "Write the past form of „go“.",
+          "language": "de",
+          "answer": "went",
+          "keyboard_layout": "en",
+          "max_length": 40
         },
         {
-          "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
-          "spoken": "blue",
-          "spoken_language": "en",
-          "answer": "blue",
           "id": "en_k4_s09_t02",
-          "context": "The sky is blue."
+          "type": "keyboard",
+          "prompt": "Write the opposite of „always“.",
+          "spoken": "Write the opposite of „always“.",
+          "language": "de",
+          "answer": "never",
+          "keyboard_layout": "en",
+          "max_length": 40
         },
         {
-          "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
-          "spoken": "yellow",
-          "spoken_language": "en",
-          "answer": "yellow",
           "id": "en_k4_s09_t03",
-          "context": "The banana is yellow."
+          "type": "keyboard",
+          "prompt": "Write the plural of „child“.",
+          "spoken": "Write the plural of „child“.",
+          "language": "de",
+          "answer": "children",
+          "keyboard_layout": "en",
+          "max_length": 40
         },
         {
-          "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
-          "spoken": "Monday",
-          "spoken_language": "en",
-          "answer": "Monday",
           "id": "en_k4_s09_t04",
-          "context": "On Monday we go to school."
+          "type": "choice",
+          "prompt": "Which word do you hear?",
+          "spoken": "Monday",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "went",
+            "never",
+            "Monday"
+          ],
+          "answer": "Monday"
         },
         {
-          "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
-          "spoken": "Friday",
-          "spoken_language": "en",
-          "answer": "Friday",
           "id": "en_k4_s09_t05",
-          "context": "Friday is my favourite day."
+          "type": "choice",
+          "prompt": "Which word do you hear?",
+          "spoken": "Friday",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "went",
+            "never",
+            "Friday"
+          ],
+          "answer": "Friday"
         },
         {
-          "type": "dictation",
-          "prompt": "Schreibe das Wort, das Fill vorliest.",
-          "spoken": "apple",
-          "spoken_language": "en",
-          "answer": "apple",
           "id": "en_k4_s09_t06",
-          "context": "I eat an apple."
+          "type": "choice",
+          "prompt": "Which word do you hear?",
+          "spoken": "apple",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "never",
+            "apple",
+            "went"
+          ],
+          "answer": "apple"
         },
         {
           "type": "dictation",
@@ -1598,30 +1690,37 @@
           "id": "en_k4_s10_t06"
         },
         {
-          "type": "teach_fill",
-          "prompt": "Warum heißt es 'an apple'?",
-          "spoken": "Warum heißt es 'an apple'?",
+          "id": "en_k4_s10_t07",
+          "type": "spot_error",
+          "prompt": "Find the mistake.",
+          "spoken": "She don't like the video .",
           "language": "de",
           "choice_language": "de",
-          "choices": [
-            "Weil apple mit einem Vokal beginnt.",
-            "Weil apple ein Verb ist."
+          "tokens": [
+            "She",
+            "don't",
+            "like",
+            "the",
+            "video",
+            "."
           ],
-          "answer": "Weil apple mit einem Vokal beginnt.",
-          "id": "en_k4_s10_t07"
+          "wrong_index": 1,
+          "fix_choices": [
+            "doesn't",
+            "didn't",
+            "not"
+          ],
+          "answer": "1:doesn't"
         },
         {
-          "type": "teach_fill",
-          "prompt": "Warum heißt es 'two cats'?",
-          "spoken": "Warum heißt es 'two cats'?",
+          "id": "en_k4_s10_t08",
+          "type": "keyboard",
+          "prompt": "Write the word that means „weil“.",
+          "spoken": "Write the word that means „weil“.",
           "language": "de",
-          "choice_language": "de",
-          "choices": [
-            "Weil es zwei sind.",
-            "Weil es ein Wort ist."
-          ],
-          "answer": "Weil es zwei sind.",
-          "id": "en_k4_s10_t08"
+          "answer": "because",
+          "keyboard_layout": "en",
+          "max_length": 40
         },
         {
           "type": "teach_fill",
@@ -1767,45 +1866,52 @@
           "id": "en_k4_s11_t06"
         },
         {
-          "type": "spot_error",
-          "prompt": "Finde den Fehler: She have a cat .",
-          "language": "en",
-          "choice_language": "en",
-          "tokens": [
-            "She",
-            "have",
-            "a",
-            "cat",
-            "."
-          ],
-          "wrong_index": 1,
-          "fix_choices": [
-            "have",
-            "has"
-          ],
-          "answer": "1:has",
           "id": "en_k4_s11_t07",
-          "spoken": "Finde den Fehler: She have a cat ."
+          "type": "story",
+          "prompt": "Put the story in the right order.",
+          "spoken": "Put the story in the right order.",
+          "language": "de",
+          "choice_language": "de",
+          "cards": [
+            {
+              "value": "Noah has an idea.",
+              "label": "Noah has an idea."
+            },
+            {
+              "value": "He draws a plan.",
+              "label": "He draws a plan."
+            },
+            {
+              "value": "He builds a model.",
+              "label": "He builds a model."
+            }
+          ],
+          "questions": [
+            {
+              "prompt": "What does Noah draw?",
+              "choices": [
+                "A plan.",
+                "A cake."
+              ],
+              "answer": "A plan."
+            }
+          ],
+          "answer": "Noah has an idea.>He draws a plan.>He builds a model.|A plan."
         },
         {
-          "type": "spot_error",
-          "prompt": "Finde den Fehler: We is happy .",
-          "language": "en",
-          "choice_language": "en",
-          "tokens": [
-            "We",
-            "is",
-            "happy",
-            "."
-          ],
-          "wrong_index": 1,
-          "fix_choices": [
-            "is",
-            "are"
-          ],
-          "answer": "1:are",
           "id": "en_k4_s11_t08",
-          "spoken": "Finde den Fehler: We is happy ."
+          "type": "order",
+          "prompt": "Put the sentence in order.",
+          "spoken": "Put the sentence in order: She reads the book",
+          "language": "de",
+          "tiles": [
+            "She",
+            "reads",
+            "the",
+            "book"
+          ],
+          "joiner": " ",
+          "answer": "She reads the book"
         },
         {
           "type": "spot_error",

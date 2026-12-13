@@ -248,7 +248,7 @@ alignment = 1
 
 [node name="TaskCard" type="PanelContainer" parent="Main/HBox/TaskColumn"]
 layout_mode = 2
-size_flags_vertical = 4
+size_flags_vertical = 3
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBox_task_card")
 
@@ -353,11 +353,17 @@ alignment = 1
 
 [node name="SpeechBubble" type="PanelContainer" parent="Main/HBox/MascotColumn"]
 layout_mode = 2
-mouse_filter = 2
+mouse_filter = 1
 theme_override_styles/panel = SubResource("StyleBox_speech")
 
-[node name="SpeechLabel" type="Label" parent="Main/HBox/MascotColumn/SpeechBubble"]
+[node name="SpeechScroll" type="ScrollContainer" parent="Main/HBox/MascotColumn/SpeechBubble"]
 layout_mode = 2
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 1
+
+[node name="SpeechLabel" type="Label" parent="Main/HBox/MascotColumn/SpeechBubble/SpeechScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.059, 0.29, 0.329, 1)
 theme_override_font_sizes/font_size = 17
 text = "Du schaffst das!"

@@ -5,6 +5,9 @@ Die Tierstimmen in `assets/audio/animals/` sind Fremdaufnahmen. Sie stehen
 Lizenzen. Die MIT-Lizenz des Fill-Quellcodes bleibt davon unberührt; die
 Audio-Dateien werden lediglich mit der App ausgeliefert.
 
+Weitere Alltags-, Natur-, Fahrzeug- und Berufsgeräusche stehen in
+`assets/audio/sounds/` und sind in `LICENSES/SOUNDS.md` dokumentiert.
+
 **Stand:** 26.11.2026 (Download- und Prüfdatum)
 
 ## 1. Bearbeitung

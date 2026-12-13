@@ -15,8 +15,10 @@ Vorschau: `docs/fuehrerschein_journey_preview.jpg` und
 
 | Datei | Größe | Verwendung |
 |---|---|---|
-| `bg_journey_medien.webp` | 2560×1440 | Medien-Bühne: nur Pflanzen in den Ecken + gemalter Weg |
-| `bg_journey_code.webp` | 2560×1440 | Code-Bühne: nur Pflanzen in den Ecken + gemalter Weg |
+| `bg_journey_medien_bleed.webp` | 3456×1944 | aktiver Medien-Hintergrund: 2560×1440-Sicherheitsbereich + weicher Rand für 16:10, 4:3 und 20:9 |
+| `bg_journey_code_bleed.webp` | 3456×1944 | aktiver Code-Hintergrund: 2560×1440-Sicherheitsbereich + weicher Rand |
+| `bg_journey_medien.webp` | 2560×1440 | 16:9-Sicherheitsbereich Medien: nur Pflanzen in den Ecken + gemalter Weg; Quelle für die Pfadextraktion |
+| `bg_journey_code.webp` | 2560×1440 | 16:9-Sicherheitsbereich Code; Quelle für die Pfadextraktion |
 | `source/bg_journey_*_plants.webp` | 2560×1440 | Pflanzen-Quellen ohne Weg; Basis für den Recraft-Image-Edit |
 | `emblem_medien.png` | 512×512, transparent | farbiges Zertifikat-Emblem Medien |
 | `emblem_code.png` | 512×512, transparent | farbiges Zertifikat-Emblem Code |
@@ -62,7 +64,11 @@ Die Icons, Badges und Deko-Assets (inkl. `node_glow.png`) sind deterministische 
 ```bash
 python3 tools/generate_fuehrerschein_icons.py
 python3 tools/extract_fuehrerschein_paths.py
+python3 tools/generate_screen_bleed.py
 ```
+
+`generate_screen_bleed.py` erzeugt aus den 16:9-Bühnen die übergroßen
+`*_bleed.webp`-Hintergründe mit gespiegeltem, weichem Rand.
 
 Die Pflanzen-Bühnen, Embleme, Knotenbasen und Zertifikatspapiere stammen aus
 Recraft. Der Weg wurde mit Recraft `image_edit` (`nano_banana_pro`, je
@@ -105,6 +111,9 @@ godot --path . --script res://tools/_shot_fuehrerschein.gd
 - Die Reise liegt auf einer festen 1280×720-Bühne, die als Ganzes in den
   sicheren Bildbereich skaliert wird. Nur so bleiben Knoten und gemalter Weg
   bei jeder Fenstergröße deckungsgleich.
+- Der Hintergrund ist mit 1728×972 größer als die Bühne und liegt bei
+  `(-224, -126)`; sein zentraler 1280×720-Bereich ist die gemalte Szene. Der
+  weiche Rand füllt 16:10, 4:3 und 20:9 ohne doppelte Bildkanten.
 - Icons und Icon-Scheibe sitzen mittig im 104-px-Knoten. Nur die aktuelle
   Station trägt den lila `decor/node_glow.png`-Hof.
 - Das Programm wird im Hauptmenü gewählt; auf der Reise gibt es keinen

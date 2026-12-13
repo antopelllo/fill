@@ -1,0 +1,550 @@
+{
+  "version": 1,
+  "total": 40,
+  "grade_labels": [
+    "Vorschule",
+    "Klasse 1",
+    "Klasse 2",
+    "Klasse 3",
+    "Klasse 4"
+  ],
+  "subjects": [
+    {
+      "key": "math",
+      "id": "fill_math",
+      "name": "Mathe",
+      "grades": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "key": "deutsch",
+      "id": "fill_deutsch",
+      "name": "Deutsch",
+      "grades": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "key": "english",
+      "id": "fill_english",
+      "name": "Englisch",
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "key": "sach",
+      "id": "fill_sachunterricht",
+      "name": "Sachunterricht",
+      "grades": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "key": "code",
+      "id": "fill_code",
+      "name": "Code",
+      "grades": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "key": "medien",
+      "id": "fill_medienkompetenz",
+      "name": "Medien",
+      "grades": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  ],
+  "stickers": [
+    {
+      "id": "set_math_k0",
+      "kind": "subject_grade",
+      "subject_key": "math",
+      "subject_id": "fill_math",
+      "grade": 0,
+      "title": "Mathe · Vorschule",
+      "short_title": "Mathe K0",
+      "rarity": "common",
+      "coins": 2,
+      "art": "res://assets/ui/stickers/set_math_k0.png"
+    },
+    {
+      "id": "set_math_k1",
+      "kind": "subject_grade",
+      "subject_key": "math",
+      "subject_id": "fill_math",
+      "grade": 1,
+      "title": "Mathe · Klasse 1",
+      "short_title": "Mathe K1",
+      "rarity": "common",
+      "coins": 3,
+      "art": "res://assets/ui/stickers/set_math_k1.png"
+    },
+    {
+      "id": "set_math_k2",
+      "kind": "subject_grade",
+      "subject_key": "math",
+      "subject_id": "fill_math",
+      "grade": 2,
+      "title": "Mathe · Klasse 2",
+      "short_title": "Mathe K2",
+      "rarity": "rare",
+      "coins": 4,
+      "art": "res://assets/ui/stickers/set_math_k2.png"
+    },
+    {
+      "id": "set_math_k3",
+      "kind": "subject_grade",
+      "subject_key": "math",
+      "subject_id": "fill_math",
+      "grade": 3,
+      "title": "Mathe · Klasse 3",
+      "short_title": "Mathe K3",
+      "rarity": "rare",
+      "coins": 5,
+      "art": "res://assets/ui/stickers/set_math_k3.png"
+    },
+    {
+      "id": "set_math_k4",
+      "kind": "subject_grade",
+      "subject_key": "math",
+      "subject_id": "fill_math",
+      "grade": 4,
+      "title": "Mathe · Klasse 4",
+      "short_title": "Mathe K4",
+      "rarity": "legendary",
+      "coins": 6,
+      "art": "res://assets/ui/stickers/set_math_k4.png"
+    },
+    {
+      "id": "set_deutsch_k0",
+      "kind": "subject_grade",
+      "subject_key": "deutsch",
+      "subject_id": "fill_deutsch",
+      "grade": 0,
+      "title": "Deutsch · Vorschule",
+      "short_title": "Deutsch K0",
+      "rarity": "common",
+      "coins": 2,
+      "art": "res://assets/ui/stickers/set_deutsch_k0.png"
+    },
+    {
+      "id": "set_deutsch_k1",
+      "kind": "subject_grade",
+      "subject_key": "deutsch",
+      "subject_id": "fill_deutsch",
+      "grade": 1,
+      "title": "Deutsch · Klasse 1",
+      "short_title": "Deutsch K1",
+      "rarity": "common",
+      "coins": 3,
+      "art": "res://assets/ui/stickers/set_deutsch_k1.png"
+    },
+    {
+      "id": "set_deutsch_k2",
+      "kind": "subject_grade",
+      "subject_key": "deutsch",
+      "subject_id": "fill_deutsch",
+      "grade": 2,
+      "title": "Deutsch · Klasse 2",
+      "short_title": "Deutsch K2",
+      "rarity": "rare",
+      "coins": 4,
+      "art": "res://assets/ui/stickers/set_deutsch_k2.png"
+    },
+    {
+      "id": "set_deutsch_k3",
+      "kind": "subject_grade",
+      "subject_key": "deutsch",
+      "subject_id": "fill_deutsch",
+      "grade": 3,
+      "title": "Deutsch · Klasse 3",
+      "short_title": "Deutsch K3",
+      "rarity": "rare",
+      "coins": 5,
+      "art": "res://assets/ui/stickers/set_deutsch_k3.png"
+    },
+    {
+      "id": "set_deutsch_k4",
+      "kind": "subject_grade",
+      "subject_key": "deutsch",
+      "subject_id": "fill_deutsch",
+      "grade": 4,
+      "title": "Deutsch · Klasse 4",
+      "short_title": "Deutsch K4",
+      "rarity": "legendary",
+      "coins": 6,
+      "art": "res://assets/ui/stickers/set_deutsch_k4.png"
+    },
+    {
+      "id": "set_english_k1",
+      "kind": "subject_grade",
+      "subject_key": "english",
+      "subject_id": "fill_english",
+      "grade": 1,
+      "title": "Englisch · Klasse 1",
+      "short_title": "Englisch K1",
+      "rarity": "common",
+      "coins": 3,
+      "art": "res://assets/ui/stickers/set_english_k1.png"
+    },
+    {
+      "id": "set_english_k2",
+      "kind": "subject_grade",
+      "subject_key": "english",
+      "subject_id": "fill_english",
+      "grade": 2,
+      "title": "Englisch · Klasse 2",
+      "short_title": "Englisch K2",
+      "rarity": "rare",
+      "coins": 4,
+      "art": "res://assets/ui/stickers/set_english_k2.png"
+    },
+    {
+      "id": "set_english_k3",
+      "kind": "subject_grade",
+      "subject_key": "english",
+      "subject_id": "fill_english",
+      "grade": 3,
+      "title": "Englisch · Klasse 3",
+      "short_title": "Englisch K3",
+      "rarity": "rare",
+      "coins": 5,
+      "art": "res://assets/ui/stickers/set_english_k3.png"
+    },
+    {
+      "id": "set_english_k4",
+      "kind": "subject_grade",
+      "subject_key": "english",
+      "subject_id": "fill_english",
+      "grade": 4,
+      "title": "Englisch · Klasse 4",
+      "short_title": "Englisch K4",
+      "rarity": "legendary",
+      "coins": 6,
+      "art": "res://assets/ui/stickers/set_english_k4.png"
+    },
+    {
+      "id": "set_sach_k0",
+      "kind": "subject_grade",
+      "subject_key": "sach",
+      "subject_id": "fill_sachunterricht",
+      "grade": 0,
+      "title": "Sachunterricht · Vorschule",
+      "short_title": "Sachunterricht K0",
+      "rarity": "common",
+      "coins": 2,
+      "art": "res://assets/ui/stickers/set_sach_k0.png"
+    },
+    {
+      "id": "set_sach_k1",
+      "kind": "subject_grade",
+      "subject_key": "sach",
+      "subject_id": "fill_sachunterricht",
+      "grade": 1,
+      "title": "Sachunterricht · Klasse 1",
+      "short_title": "Sachunterricht K1",
+      "rarity": "common",
+      "coins": 3,
+      "art": "res://assets/ui/stickers/set_sach_k1.png"
+    },
+    {
+      "id": "set_sach_k2",
+      "kind": "subject_grade",
+      "subject_key": "sach",
+      "subject_id": "fill_sachunterricht",
+      "grade": 2,
+      "title": "Sachunterricht · Klasse 2",
+      "short_title": "Sachunterricht K2",
+      "rarity": "rare",
+      "coins": 4,
+      "art": "res://assets/ui/stickers/set_sach_k2.png"
+    },
+    {
+      "id": "set_sach_k3",
+      "kind": "subject_grade",
+      "subject_key": "sach",
+      "subject_id": "fill_sachunterricht",
+      "grade": 3,
+      "title": "Sachunterricht · Klasse 3",
+      "short_title": "Sachunterricht K3",
+      "rarity": "rare",
+      "coins": 5,
+      "art": "res://assets/ui/stickers/set_sach_k3.png"
+    },
+    {
+      "id": "set_sach_k4",
+      "kind": "subject_grade",
+      "subject_key": "sach",
+      "subject_id": "fill_sachunterricht",
+      "grade": 4,
+      "title": "Sachunterricht · Klasse 4",
+      "short_title": "Sachunterricht K4",
+      "rarity": "legendary",
+      "coins": 6,
+      "art": "res://assets/ui/stickers/set_sach_k4.png"
+    },
+    {
+      "id": "set_code_k0",
+      "kind": "subject_grade",
+      "subject_key": "code",
+      "subject_id": "fill_code",
+      "grade": 0,
+      "title": "Code · Vorschule",
+      "short_title": "Code K0",
+      "rarity": "common",
+      "coins": 2,
+      "art": "res://assets/ui/stickers/set_code_k0.png"
+    },
+    {
+      "id": "set_code_k1",
+      "kind": "subject_grade",
+      "subject_key": "code",
+      "subject_id": "fill_code",
+      "grade": 1,
+      "title": "Code · Klasse 1",
+      "short_title": "Code K1",
+      "rarity": "common",
+      "coins": 3,
+      "art": "res://assets/ui/stickers/set_code_k1.png"
+    },
+    {
+      "id": "set_code_k2",
+      "kind": "subject_grade",
+      "subject_key": "code",
+      "subject_id": "fill_code",
+      "grade": 2,
+      "title": "Code · Klasse 2",
+      "short_title": "Code K2",
+      "rarity": "rare",
+      "coins": 4,
+      "art": "res://assets/ui/stickers/set_code_k2.png"
+    },
+    {
+      "id": "set_code_k3",
+      "kind": "subject_grade",
+      "subject_key": "code",
+      "subject_id": "fill_code",
+      "grade": 3,
+      "title": "Code · Klasse 3",
+      "short_title": "Code K3",
+      "rarity": "rare",
+      "coins": 5,
+      "art": "res://assets/ui/stickers/set_code_k3.png"
+    },
+    {
+      "id": "set_code_k4",
+      "kind": "subject_grade",
+      "subject_key": "code",
+      "subject_id": "fill_code",
+      "grade": 4,
+      "title": "Code · Klasse 4",
+      "short_title": "Code K4",
+      "rarity": "legendary",
+      "coins": 6,
+      "art": "res://assets/ui/stickers/set_code_k4.png"
+    },
+    {
+      "id": "set_medien_k0",
+      "kind": "subject_grade",
+      "subject_key": "medien",
+      "subject_id": "fill_medienkompetenz",
+      "grade": 0,
+      "title": "Medien · Vorschule",
+      "short_title": "Medien K0",
+      "rarity": "common",
+      "coins": 2,
+      "art": "res://assets/ui/stickers/set_medien_k0.png"
+    },
+    {
+      "id": "set_medien_k1",
+      "kind": "subject_grade",
+      "subject_key": "medien",
+      "subject_id": "fill_medienkompetenz",
+      "grade": 1,
+      "title": "Medien · Klasse 1",
+      "short_title": "Medien K1",
+      "rarity": "common",
+      "coins": 3,
+      "art": "res://assets/ui/stickers/set_medien_k1.png"
+    },
+    {
+      "id": "set_medien_k2",
+      "kind": "subject_grade",
+      "subject_key": "medien",
+      "subject_id": "fill_medienkompetenz",
+      "grade": 2,
+      "title": "Medien · Klasse 2",
+      "short_title": "Medien K2",
+      "rarity": "rare",
+      "coins": 4,
+      "art": "res://assets/ui/stickers/set_medien_k2.png"
+    },
+    {
+      "id": "set_medien_k3",
+      "kind": "subject_grade",
+      "subject_key": "medien",
+      "subject_id": "fill_medienkompetenz",
+      "grade": 3,
+      "title": "Medien · Klasse 3",
+      "short_title": "Medien K3",
+      "rarity": "rare",
+      "coins": 5,
+      "art": "res://assets/ui/stickers/set_medien_k3.png"
+    },
+    {
+      "id": "set_medien_k4",
+      "kind": "subject_grade",
+      "subject_key": "medien",
+      "subject_id": "fill_medienkompetenz",
+      "grade": 4,
+      "title": "Medien · Klasse 4",
+      "short_title": "Medien K4",
+      "rarity": "legendary",
+      "coins": 6,
+      "art": "res://assets/ui/stickers/set_medien_k4.png"
+    },
+    {
+      "id": "grade_k0",
+      "kind": "grade",
+      "grade": 0,
+      "title": "Vorschule geschafft",
+      "short_title": "Vorschule",
+      "rarity": "rare",
+      "coins": 15,
+      "art": "res://assets/ui/stickers/grade_k0.png"
+    },
+    {
+      "id": "grade_k1",
+      "kind": "grade",
+      "grade": 1,
+      "title": "Klasse 1 geschafft",
+      "short_title": "Klasse 1",
+      "rarity": "rare",
+      "coins": 15,
+      "art": "res://assets/ui/stickers/grade_k1.png"
+    },
+    {
+      "id": "grade_k2",
+      "kind": "grade",
+      "grade": 2,
+      "title": "Klasse 2 geschafft",
+      "short_title": "Klasse 2",
+      "rarity": "rare",
+      "coins": 15,
+      "art": "res://assets/ui/stickers/grade_k2.png"
+    },
+    {
+      "id": "grade_k3",
+      "kind": "grade",
+      "grade": 3,
+      "title": "Klasse 3 geschafft",
+      "short_title": "Klasse 3",
+      "rarity": "legendary",
+      "coins": 15,
+      "art": "res://assets/ui/stickers/grade_k3.png"
+    },
+    {
+      "id": "grade_k4",
+      "kind": "grade",
+      "grade": 4,
+      "title": "Klasse 4 geschafft",
+      "short_title": "Klasse 4",
+      "rarity": "legendary",
+      "coins": 15,
+      "art": "res://assets/ui/stickers/grade_k4.png"
+    },
+    {
+      "id": "mastery_math",
+      "kind": "mastery",
+      "subject_key": "math",
+      "subject_id": "fill_math",
+      "title": "Mathe-Meister",
+      "short_title": "Mathe-Meister",
+      "rarity": "legendary",
+      "coins": 30,
+      "art": "res://assets/ui/stickers/mastery_math.png"
+    },
+    {
+      "id": "mastery_deutsch",
+      "kind": "mastery",
+      "subject_key": "deutsch",
+      "subject_id": "fill_deutsch",
+      "title": "Deutsch-Meister",
+      "short_title": "Deutsch-Meister",
+      "rarity": "legendary",
+      "coins": 30,
+      "art": "res://assets/ui/stickers/mastery_deutsch.png"
+    },
+    {
+      "id": "mastery_english",
+      "kind": "mastery",
+      "subject_key": "english",
+      "subject_id": "fill_english",
+      "title": "Englisch-Meister",
+      "short_title": "Englisch-Meister",
+      "rarity": "legendary",
+      "coins": 30,
+      "art": "res://assets/ui/stickers/mastery_english.png"
+    },
+    {
+      "id": "mastery_sach",
+      "kind": "mastery",
+      "subject_key": "sach",
+      "subject_id": "fill_sachunterricht",
+      "title": "Sachunterricht-Meister",
+      "short_title": "Sachunterricht-Meister",
+      "rarity": "legendary",
+      "coins": 30,
+      "art": "res://assets/ui/stickers/mastery_sach.png"
+    },
+    {
+      "id": "mastery_code",
+      "kind": "mastery",
+      "subject_key": "code",
+      "subject_id": "fill_code",
+      "title": "Code-Meister",
+      "short_title": "Code-Meister",
+      "rarity": "legendary",
+      "coins": 30,
+      "art": "res://assets/ui/stickers/mastery_code.png"
+    },
+    {
+      "id": "mastery_medien",
+      "kind": "mastery",
+      "subject_key": "medien",
+      "subject_id": "fill_medienkompetenz",
+      "title": "Medien-Meister",
+      "short_title": "Medien-Meister",
+      "rarity": "legendary",
+      "coins": 30,
+      "art": "res://assets/ui/stickers/mastery_medien.png"
+    }
+  ]
+}

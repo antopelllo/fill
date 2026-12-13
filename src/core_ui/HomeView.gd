@@ -10,14 +10,14 @@ const PARENT_DASHBOARD_SCENE := preload("res://src/parent_zone/ParentDashboard.t
 const MINIGAME_HUB_SCENE := preload("res://src/core_ui/MinigameHub.tscn")
 const REVIEW_SCENE := preload("res://src/core_ui/ReviewRunner.tscn")
 const STICKER_SCENE := preload("res://src/core_ui/StickerAlbum.tscn")
+const MY_LESSONS_SCENE := preload("res://src/core_ui/MyLessonsView.tscn")
 
 const ICON_COIN := preload("res://assets/ui/icon_coin.png")
 const ICON_GAMEPAD := preload("res://assets/ui/icon_gamepad.png")
 const ICON_LOCK := preload("res://assets/ui/icon_lock.png")
 const ICON_STAR := preload("res://assets/ui/pictures/dinge/stern.png")
 const ICON_LEMON := preload("res://assets/ui/icon_lemon.png")
-const CERT_SEAL := preload("res://assets/ui/fuehrerschein/certificate_seal.png")
-const BG_TEXTURE := preload("res://assets/ui/home/home_bg_garden_mainmenu_baked.webp")
+const BG_TEXTURE := preload("res://assets/ui/home/home_bg_garden_mainmenu_bleed.webp")
 
 const ATTENTION_ORDER := [
 	"fill_deutsch",
@@ -31,12 +31,12 @@ const ATTENTION_ORDER := [
 # Vorerst nur visuell aus: Die Daten bleiben für Tooltip/Barrierefreiheit da.
 const SHOW_SIGN_PROGRESS := false
 
-const ICON_DEUTSCH := preload("res://assets/ui/home/icons/deutsch.png")
-const ICON_ENGLISCH := preload("res://assets/ui/home/icons/englisch.png")
-const ICON_MATHE := preload("res://assets/ui/home/icons/mathe.png")
-const ICON_CODE := preload("res://assets/ui/home/icons/code.png")
-const ICON_SACH := preload("res://assets/ui/home/icons/sach.png")
-const ICON_MEDIEN := preload("res://assets/ui/home/icons/medien.png")
+const ICON_DEUTSCH := preload("res://assets/ui/home/icons/animated/deutsch.png")
+const ICON_ENGLISCH := preload("res://assets/ui/home/icons/animated/englisch.png")
+const ICON_MATHE := preload("res://assets/ui/home/icons/animated/mathe.png")
+const ICON_CODE := preload("res://assets/ui/home/icons/animated/code_small.png")
+const ICON_SACH := preload("res://assets/ui/home/icons/animated/sach.png")
+const ICON_MEDIEN := preload("res://assets/ui/home/icons/animated/medien.png")
 
 const FILL_RECT := Rect2(330, 360, 170, 190)
 
@@ -49,6 +49,7 @@ var _daily_segments: Array[PanelContainer] = []
 var _daily_label: Label
 var _review_button: Button
 var _sticker_quick: Button
+var _sticker_new_badge: Label
 var _play_quick: Button
 var _coin_label: Label
 var _profile_button: Button
@@ -57,10 +58,12 @@ var _profile_name: Label
 var _profile_grade: Label
 var _world_buttons: Dictionary = {}
 var _world_layout: Dictionary = {}
+var _lessons_button: HomeSignOverlay
 var _attention_timer: Timer
 var _attention_tween: Tween
 var _overlay: Control
 var _next_subject_id := "fill_math"
+var _next_grade := -1
 var _profile_edit_mode := false
 
 
@@ -70,6 +73,11 @@ func _notification(what: int) -> void:
 			_close_overlay()
 		else:
 			get_tree().quit()
+	elif what == NOTIFICATION_VISIBILITY_CHANGED:
+		if is_visible_in_tree():
+			call_deferred("_refresh_all")
+	elif what == NOTIFICATION_APPLICATION_FOCUS_IN:
+		call_deferred("_refresh_all")
 
 
 func _ready() -> void:
@@ -79,6 +87,7 @@ func _ready() -> void:
 	_build_scene()
 	_build_hud()
 	_build_world_buttons()
+	_build_lessons_sign()
 	_build_cta()
 	_build_attention_timer()
 	_layout()
@@ -90,10 +99,22 @@ func _ready() -> void:
 	ReviewManager.review_changed.connect(_refresh_all)
 	RewardManager.rewards_changed.connect(_refresh_all)
 	FuehrerscheinManager.changed.connect(_refresh_all)
+	TaskLibrary.changed.connect(_refresh_lessons_sign)
+	ContentPacks.changed.connect(_refresh_lessons_sign)
 	TTSManager.speak_unavailable.connect(_on_tts_unavailable)
 	_refresh_all()
+	if LessonLaunchManager.should_reopen_catalog():
+		call_deferred("_open_my_lessons_overlay")
 	if not SaveManager.is_profile_onboarded():
 		_show_profile_setup(false)
+
+
+func _open_my_lessons_overlay() -> void:
+	var view := _open_overlay(MY_LESSONS_SCENE) as MyLessonsView
+	if view == null:
+		return
+	view.back_requested.connect(_close_overlay)
+	view.lesson_selected.connect(_on_my_lesson_selected)
 
 
 func _build_background() -> void:
@@ -102,14 +123,6 @@ func _build_background() -> void:
 	fill.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(fill)
-	var bleed := TextureRect.new()
-	bleed.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	bleed.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	bleed.texture = BG_TEXTURE
-	bleed.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-	bleed.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	bleed.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(bleed)
 
 
 func _build_stage() -> void:
@@ -117,14 +130,20 @@ func _build_stage() -> void:
 	_stage.name = "Stage"
 	_stage.custom_minimum_size = Vector2(1280, 720)
 	_stage.size = Vector2(1280, 720)
+	_stage.clip_contents = false
 	add_child(_stage)
+	# Die Bühne bleibt der 1280×720-Sicherheitsbereich. Der übergroße
+	# Hintergrund reicht an allen Seiten darüber hinaus und füllt so auch
+	# 16:10-, 4:3- und 20:9-Bildschirme ohne doppelte Bildkanten.
 	var background := TextureRect.new()
 	background.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	background.stretch_mode = TextureRect.STRETCH_SCALE
 	background.texture = BG_TEXTURE
-	background.size = Vector2(1280, 720)
+	background.position = Vector2(-224, -126)
+	background.size = Vector2(1728, 972)
 	background.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	background.material = PaperEffects.make_grain_material(0.018, 8.0, 0.0)
 	_stage.add_child(background)
 
 
@@ -164,8 +183,8 @@ func _build_hud() -> void:
 	var margin := MarginContainer.new()
 	margin.add_theme_constant_override("margin_left", 16)
 	margin.add_theme_constant_override("margin_right", 16)
-	margin.add_theme_constant_override("margin_top", 10)
-	margin.add_theme_constant_override("margin_bottom", 10)
+	margin.add_theme_constant_override("margin_top", 6)
+	margin.add_theme_constant_override("margin_bottom", 6)
 	bar.add_child(margin)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 12)
@@ -180,7 +199,7 @@ func _build_hud() -> void:
 
 func _build_profile_widget(parent: HBoxContainer) -> void:
 	_profile_button = Button.new()
-	_profile_button.custom_minimum_size = Vector2(280, 56)
+	_profile_button.custom_minimum_size = Vector2(260, 64)
 	_profile_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_profile_button.focus_mode = Control.FOCUS_ALL
 	_profile_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
@@ -201,13 +220,13 @@ func _build_profile_widget(parent: HBoxContainer) -> void:
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_profile_button.add_child(row)
 	var avatar_panel := PanelContainer.new()
-	avatar_panel.custom_minimum_size = Vector2(46, 46)
+	avatar_panel.custom_minimum_size = Vector2(52, 52)
 	avatar_panel.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	avatar_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	avatar_panel.add_theme_stylebox_override("panel", FillTheme.rounded_style(FillTheme.WHITE, 23, 0, 0))
 	row.add_child(avatar_panel)
 	_profile_avatar = TextureRect.new()
-	_profile_avatar.custom_minimum_size = Vector2(46, 46)
+	_profile_avatar.custom_minimum_size = Vector2(52, 52)
 	_profile_avatar.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_profile_avatar.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	_profile_avatar.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -228,7 +247,7 @@ func _build_profile_widget(parent: HBoxContainer) -> void:
 
 func _build_daily_widget(parent: HBoxContainer) -> void:
 	_daily_section = HBoxContainer.new()
-	_daily_section.custom_minimum_size = Vector2(330, 56)
+	_daily_section.custom_minimum_size = Vector2(300, 64)
 	_daily_section.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_daily_section.add_theme_constant_override("separation", 8)
 	parent.add_child(_daily_section)
@@ -270,18 +289,28 @@ func _build_daily_widget(parent: HBoxContainer) -> void:
 		_daily_segments.append(segment)
 
 
+func _bar_icon_style(alpha: float) -> StyleBoxFlat:
+	var style := FillTheme.rounded_style(Color(1, 1, 1, alpha), 32, 0, 0)
+	style.border_color = Color("#E7D9B6")
+	style.border_width_left = 1
+	style.border_width_right = 1
+	style.border_width_top = 1
+	style.border_width_bottom = 1
+	return style
+
+
 func _build_right_widget(parent: HBoxContainer) -> void:
 	var right := HBoxContainer.new()
-	right.add_theme_constant_override("separation", 6)
+	right.add_theme_constant_override("separation", 12)
 	right.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	parent.add_child(right)
-	right.add_child(_make_bar_icon_button(CERT_SEAL, "Führerschein", _on_fuehrerschein_pressed))
 	var coin_pill := PanelContainer.new()
-	coin_pill.custom_minimum_size = Vector2(84, 40)
+	coin_pill.custom_minimum_size = Vector2(84, 64)
 	coin_pill.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	coin_pill.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	coin_pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	coin_pill.tooltip_text = "Münzen"
-	var coin_style := FillTheme.rounded_style(Color(1, 1, 1, 0.82), 20, 10, 4)
+	var coin_style := FillTheme.rounded_style(Color(1, 1, 1, 0.82), 32, 12, 6)
 	coin_style.border_color = Color("#E7D9B6")
 	coin_style.border_width_left = 1
 	coin_style.border_width_right = 1
@@ -291,64 +320,76 @@ func _build_right_widget(parent: HBoxContainer) -> void:
 	right.add_child(coin_pill)
 	var coin_row := HBoxContainer.new()
 	coin_row.alignment = BoxContainer.ALIGNMENT_CENTER
-	coin_row.add_theme_constant_override("separation", 5)
+	coin_row.add_theme_constant_override("separation", 6)
 	coin_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	coin_pill.add_child(coin_row)
 	var coin_icon := TextureRect.new()
-	coin_icon.custom_minimum_size = Vector2(20, 20)
+	coin_icon.custom_minimum_size = Vector2(24, 24)
 	coin_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	coin_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	coin_icon.texture = ICON_COIN
 	coin_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	coin_row.add_child(coin_icon)
 	_coin_label = Label.new()
-	FillTheme.style_title(_coin_label, 17, FillTheme.INK)
+	FillTheme.style_title(_coin_label, 20, FillTheme.INK)
 	coin_row.add_child(_coin_label)
 	_sticker_quick = _make_bar_icon_button(ICON_STAR, "Sticker", _on_sticker_pressed)
 	right.add_child(_sticker_quick)
+	_sticker_new_badge = Label.new()
+	_sticker_new_badge.position = Vector2(42, -2)
+	_sticker_new_badge.size = Vector2(24, 24)
+	_sticker_new_badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_sticker_new_badge.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_sticker_new_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_sticker_new_badge.add_theme_font_override("font", FillTheme.bold_font())
+	_sticker_new_badge.add_theme_font_size_override("font_size", 12)
+	_sticker_new_badge.add_theme_color_override("font_color", FillTheme.TEAL_DEEP)
+	_sticker_new_badge.add_theme_stylebox_override("normal", FillTheme.rounded_style(FillTheme.LEMON, 12, 0, 0))
+	_sticker_new_badge.visible = false
+	_sticker_quick.add_child(_sticker_new_badge)
 	_play_quick = _make_bar_icon_button(ICON_GAMEPAD, "Spielplatz", _on_play_pressed)
 	right.add_child(_play_quick)
 	_review_button = Button.new()
 	_review_button.text = "↻"
-	_review_button.custom_minimum_size = Vector2(42, 42)
+	_review_button.custom_minimum_size = Vector2(64, 64)
 	_review_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_review_button.focus_mode = Control.FOCUS_ALL
 	_review_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	_review_button.tooltip_text = "Falsche Aufgaben wiederholen"
 	_review_button.accessibility_name = "Falsche Aufgaben wiederholen"
-	_review_button.add_theme_stylebox_override("normal", FillTheme.rounded_style(Color(1, 1, 1, 0), 21, 0, 0))
-	_review_button.add_theme_stylebox_override("hover", FillTheme.rounded_style(Color(1, 1, 1, 0.6), 21, 0, 0))
-	_review_button.add_theme_stylebox_override("pressed", FillTheme.rounded_style(Color(1, 1, 1, 0.9), 21, 0, 0))
-	_review_button.add_theme_stylebox_override("focus", FillTheme.focus_style(21))
-	FillTheme.style_button_text(_review_button, 22, FillTheme.TEAL_DEEP)
+	_review_button.add_theme_stylebox_override("normal", _bar_icon_style(0.55))
+	_review_button.add_theme_stylebox_override("hover", _bar_icon_style(0.85))
+	_review_button.add_theme_stylebox_override("pressed", _bar_icon_style(0.95))
+	_review_button.add_theme_stylebox_override("focus", FillTheme.focus_style(32))
+	FillTheme.style_button_text(_review_button, 26, FillTheme.TEAL_DEEP)
 	_review_button.pressed.connect(_on_review_pressed)
 	_review_button.visible = false
 	right.add_child(_review_button)
 	var parent_button := Button.new()
-	parent_button.custom_minimum_size = Vector2(150, 46)
+	parent_button.custom_minimum_size = Vector2(160, 64)
 	parent_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	parent_button.text = "  Eltern"
 	parent_button.icon = ICON_LOCK
 	parent_button.focus_mode = Control.FOCUS_ALL
 	parent_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	FillTheme.apply_button_skin(parent_button, Color(1, 1, 1, 0.9), FillTheme.TEAL_DEEP, 23)
-	FillTheme.style_button_text(parent_button, 15, FillTheme.TEAL_DEEP)
+	FillTheme.apply_button_skin(parent_button, Color(1, 1, 1, 0.9), FillTheme.TEAL_DEEP, 32)
+	FillTheme.style_button_text(parent_button, 16, FillTheme.TEAL_DEEP)
 	parent_button.pressed.connect(_on_parent_pressed)
 	right.add_child(parent_button)
 
 
 func _make_bar_icon_button(icon: Texture2D, label: String, callback: Callable) -> Button:
 	var button := Button.new()
-	button.custom_minimum_size = Vector2(42, 42)
+	button.custom_minimum_size = Vector2(64, 64)
 	button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	button.focus_mode = Control.FOCUS_ALL
 	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	button.tooltip_text = label
 	button.accessibility_name = label
-	button.add_theme_stylebox_override("normal", FillTheme.rounded_style(Color(1, 1, 1, 0), 21, 0, 0))
-	button.add_theme_stylebox_override("hover", FillTheme.rounded_style(Color(1, 1, 1, 0.6), 21, 0, 0))
-	button.add_theme_stylebox_override("pressed", FillTheme.rounded_style(Color(1, 1, 1, 0.9), 21, 0, 0))
-	button.add_theme_stylebox_override("focus", FillTheme.focus_style(21))
+	button.add_theme_stylebox_override("normal", _bar_icon_style(0.55))
+	button.add_theme_stylebox_override("hover", _bar_icon_style(0.85))
+	button.add_theme_stylebox_override("pressed", _bar_icon_style(0.95))
+	button.add_theme_stylebox_override("focus", FillTheme.focus_style(32))
 	button.pressed.connect(callback)
 	var icon_rect := TextureRect.new()
 	icon_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -365,18 +406,23 @@ func _make_bar_icon_button(icon: Texture2D, label: String, callback: Callable) -
 
 
 func _world_button_configs() -> Dictionary:
+	# Die Fächer-Beschriftungen sind vorerst nur für Tooltip und
+	# Barrierefreiheit aktiv. Zum Wiedereinblenden genügt pro Schild
+	# "show_label": true (die Label-Rechtecke bleiben erhalten).
 	return {
 		"fill_deutsch": {
 			"subject_id": "fill_deutsch",
 			"label": "Deutsch",
+			"show_label": false,
 			"icon": ICON_DEUTSCH,
 			"position": Vector2(330, 173),
 			"size": Vector2(121, 70),
 			"accent": Color("#A9563F"),
 			"content_rect": Rect2(10, 7, 108, 58),
-			"medallion_rect": Rect2(52, 9, 24, 24),
-			"icon_rect": Rect2(55, 12, 18, 18),
-			"label_rect": Rect2(10, 34, 108, 20),
+			"medallion_rect": Rect2(),
+			"icon_rect": Rect2(12, 4, 108, 60),
+			"icon_rect_with_label": Rect2(35, 0, 51, 34),
+			"label_rect": Rect2(10, 38, 108, 23),
 			"label_size": 18,
 			"progress_rect": Rect2(14, 56, 100, 3),
 			"hover_kind": "pulse"
@@ -384,30 +430,34 @@ func _world_button_configs() -> Dictionary:
 		"fill_english": {
 			"subject_id": "fill_english",
 			"label": "Englisch",
+			"show_label": false,
 			"icon": ICON_ENGLISCH,
 			"position": Vector2(1055, 335),
 			"size": Vector2(120, 110),
 			"accent": Color("#3D6F9E"),
 			"content_rect": Rect2(14, 15, 94, 75),
-			"medallion_rect": Rect2(50, 24, 22, 22),
-			"icon_rect": Rect2(53, 27, 16, 16),
-			"label_rect": Rect2(14, 50, 94, 22),
-			"label_size": 16,
+			"medallion_rect": Rect2(),
+			"icon_rect": Rect2(26, 13, 68, 68),
+			"icon_rect_with_label": Rect2(38, 10, 44, 44),
+			"label_rect": Rect2(14, 55, 94, 23),
+			"label_size": 17,
 			"progress_rect": Rect2(27, 74, 68, 3),
 			"hover_kind": "pulse"
 		},
 		"fill_math": {
 			"subject_id": "fill_math",
 			"label": "Mathe",
+			"show_label": false,
 			"icon": ICON_MATHE,
 			"position": Vector2(20, 190),
 			"size": Vector2(160, 145),
 			"accent": Color("#2F7D86"),
 			"content_rect": Rect2(32, 12, 98, 108),
-			"medallion_rect": Rect2(68, 32, 26, 26),
-			"icon_rect": Rect2(71, 35, 20, 20),
-			"label_rect": Rect2(32, 66, 98, 24),
-			"label_size": 19,
+			"medallion_rect": Rect2(),
+			"icon_rect": Rect2(41, 34, 64, 68),
+			"icon_rect_with_label": Rect2(56, 15, 48, 48),
+			"label_rect": Rect2(32, 68, 98, 28),
+			"label_size": 20,
 			"progress_rect": Rect2(41, 96, 80, 3),
 			"hover_kind": "pulse"
 		},
@@ -415,15 +465,17 @@ func _world_button_configs() -> Dictionary:
 			"subject_id": "fill_code",
 			"label": "Code",
 			"spoken_label": "Programmieren",
+			"show_label": false,
 			"icon": ICON_CODE,
 			"position": Vector2(1070, 225),
 			"size": Vector2(110, 75),
 			"accent": Color("#5B4B7A"),
 			"content_rect": Rect2(15, 15, 77, 32),
-			"medallion_rect": Rect2(47, 15, 12, 12),
-			"icon_rect": Rect2(48, 16, 10, 10),
-			"label_rect": Rect2(15, 28, 77, 16),
-			"label_size": 16,
+			"medallion_rect": Rect2(),
+			"icon_rect": Rect2(32, 19, 38, 32),
+			"icon_rect_with_label": Rect2(15, 18, 26, 26),
+			"label_rect": Rect2(41, 19, 49, 24),
+			"label_size": 17,
 			"progress_rect": Rect2(28, 45, 50, 2),
 			"hover_kind": "spin"
 		},
@@ -431,14 +483,16 @@ func _world_button_configs() -> Dictionary:
 			"subject_id": "fill_sachunterricht",
 			"label": "Sach-\nunterricht",
 			"spoken_label": "Sachunterricht",
+			"show_label": false,
 			"icon": ICON_SACH,
 			"position": Vector2(183, 428),
 			"size": Vector2(155, 117),
 			"accent": Color("#4F6B3A"),
 			"content_rect": Rect2(22, 10, 125, 97),
-			"medallion_rect": Rect2(72, 20, 24, 24),
-			"icon_rect": Rect2(75, 23, 18, 18),
-			"label_rect": Rect2(22, 46, 125, 38),
+			"medallion_rect": Rect2(),
+			"icon_rect": Rect2(44, 31, 88, 88),
+			"icon_rect_with_label": Rect2(61, 22, 30, 30),
+			"label_rect": Rect2(22, 56, 125, 42),
 			"label_size": 16,
 			"progress_rect": Rect2(32, 88, 105, 3),
 			"hover_kind": "pulse"
@@ -446,15 +500,17 @@ func _world_button_configs() -> Dictionary:
 		"fill_medienkompetenz": {
 			"subject_id": "fill_medienkompetenz",
 			"label": "Medien",
+			"show_label": false,
 			"icon": ICON_MEDIEN,
 			"position": Vector2(1005, 440),
 			"size": Vector2(160, 170),
 			"accent": Color("#6B4B7A"),
 			"content_rect": Rect2(13, 10, 127, 97),
-			"medallion_rect": Rect2(62, 24, 28, 28),
-			"icon_rect": Rect2(65, 27, 22, 22),
-			"label_rect": Rect2(13, 54, 127, 24),
-			"label_size": 18,
+			"medallion_rect": Rect2(),
+			"icon_rect": Rect2(23, 5, 104, 86),
+			"icon_rect_with_label": Rect2(49, 1, 62, 50),
+			"label_rect": Rect2(13, 58, 127, 28),
+			"label_size": 19,
 			"progress_rect": Rect2(31, 82, 90, 3),
 			"hover_kind": "glint"
 		}
@@ -484,6 +540,31 @@ func _build_world_buttons() -> void:
 		_world_buttons[subject_id] = button
 
 
+func _build_lessons_sign() -> void:
+	var config := {
+		"subject_id": "__lessons",
+		"label": "Lektionen",
+		"icon": null,
+		"position": Vector2(1008, 552),
+		"size": Vector2(148, 46),
+		"accent": Color("#6B4B7A"),
+		"content_rect": Rect2(10, 6, 128, 34),
+		"medallion_rect": Rect2(),
+		"icon_rect": Rect2(),
+		"label_rect": Rect2(10, 14, 128, 30),
+		"label_size": 16,
+		"label_rotation_degrees": 5.0,
+		"hover_kind": "glint"
+	}
+	_lessons_button = HomeSignOverlay.new()
+	_lessons_button.setup(config)
+	_lessons_button.position = config.get("position", Vector2(1008, 552))
+	_lessons_button.size = config.get("size", Vector2(148, 46))
+	_lessons_button.z_index = 2
+	_lessons_button.pressed.connect(_on_my_lessons_pressed)
+	_stage.add_child(_lessons_button)
+
+
 func _build_cta() -> void:
 	var config := {
 		"subject_id": "__cta",
@@ -492,10 +573,10 @@ func _build_cta() -> void:
 		"position": Vector2(430, 500),
 		"size": Vector2(420, 220),
 		"accent": Color("#46603A"),
-		"content_rect": Rect2(64, 47, 310, 96),
+		"content_rect": Rect2(80, 44, 300, 100),
 		"icon_rect": Rect2(),
-		"label_rect": Rect2(68, 51, 303, 89),
-		"label_size": 26,
+		"label_rect": Rect2(80, 49, 300, 90),
+		"label_size": 22,
 		"text_color": Color("#2E4A2A"),
 		"progress_rect": Rect2(),
 		"hover_kind": "pulse"
@@ -532,6 +613,7 @@ func _pause_attention() -> void:
 	for value in _world_buttons.values():
 		var button := value as HomeSignOverlay
 		if button != null:
+			button.cancel_showcase()
 			button.reset_label_scale()
 
 
@@ -542,15 +624,15 @@ func _start_attention_loop() -> void:
 	_attention_tween = create_tween().set_loops()
 	_attention_tween.tween_interval(0.8)
 	for subject_id in ATTENTION_ORDER:
-		_attention_tween.tween_callback(_pulse_world_label.bind(subject_id))
-		_attention_tween.tween_interval(0.68)
-	_attention_tween.tween_interval(1.1)
+		_attention_tween.tween_callback(_play_world_showcase.bind(subject_id))
+		_attention_tween.tween_interval(1.35)
+	_attention_tween.tween_interval(4.2)
 
 
-func _pulse_world_label(subject_id: String) -> void:
+func _play_world_showcase(subject_id: String) -> void:
 	var button := _world_buttons.get(subject_id) as HomeSignOverlay
 	if button != null:
-		button.pulse_label()
+		button.play_showcase()
 
 
 func _paper_style(color: Color, radius: int, margin_x: int, margin_y: int) -> StyleBoxFlat:
@@ -590,13 +672,25 @@ func _refresh_all() -> void:
 	_refresh_next()
 	_refresh_world_buttons()
 	_refresh_daily()
+	_refresh_lessons_sign()
+	_refresh_sticker_badge()
+
+
+func _refresh_sticker_badge() -> void:
+	if _sticker_new_badge == null or _sticker_quick == null:
+		return
+	var new_count := RewardManager.get_new_sticker_count()
+	_sticker_new_badge.visible = new_count > 0
+	_sticker_new_badge.text = str(mini(new_count, 9))
+	_sticker_quick.tooltip_text = "Sticker" if new_count <= 0 else "Sticker – %d neu" % new_count
+	_sticker_quick.accessibility_name = _sticker_quick.tooltip_text
 
 
 func _refresh_profile() -> void:
 	var profile := SaveManager.get_profile()
 	_profile_name.text = SaveManager.get_profile_name()
 	_profile_grade.text = FuehrerscheinManager.get_grade_label(SaveManager.get_selected_grade())
-	_profile_avatar.texture = FillTheme.avatar_texture(str(profile.get("avatar", "girl")))
+	_profile_avatar.texture = AvatarComposer.texture_for_profile(profile)
 
 
 func _refresh_coins() -> void:
@@ -604,16 +698,29 @@ func _refresh_coins() -> void:
 
 
 func _refresh_next() -> void:
-	_next_subject_id = AnalyticsManager.get_last_subject_id()
-	if _next_subject_id.is_empty() or not SubjectRegistry.has_subject(_next_subject_id) or not SubjectRegistry.is_active(_next_subject_id):
-		var subjects := SubjectRegistry.get_active_subjects()
-		_next_subject_id = str(subjects[0].get("id", "fill_math")) if not subjects.is_empty() else "fill_math"
-	var grade := _supported_grade(_next_subject_id, SaveManager.get_selected_grade())
-	var section_index := SaveManager.get_section_index(_next_subject_id, grade)
-	var section_title := SubjectRegistry.get_section_title(_next_subject_id, grade, section_index)
+	var last_lesson := SaveManager.get_last_lesson()
+	var last_subject := str(last_lesson.get("subject_id", "")).strip_edges()
+	if not last_subject.is_empty() and SubjectRegistry.has_subject(last_subject) and SubjectRegistry.is_active(last_subject):
+		_next_subject_id = last_subject
+	else:
+		_next_subject_id = AnalyticsManager.get_last_subject_id()
+		if _next_subject_id.is_empty() or not SubjectRegistry.has_subject(_next_subject_id) or not SubjectRegistry.is_active(_next_subject_id):
+			var subjects := SubjectRegistry.get_active_subjects()
+			_next_subject_id = str(subjects[0].get("id", "fill_math")) if not subjects.is_empty() else "fill_math"
+	var fallback_grade := SaveManager.get_selected_grade()
+	var stored_grade := int(last_lesson.get("grade", fallback_grade)) if str(last_lesson.get("subject_id", "")) == _next_subject_id else fallback_grade
+	_next_grade = _supported_grade(_next_subject_id, stored_grade)
+	var section_index := SaveManager.get_section_index(_next_subject_id, _next_grade)
+	var section_title := SubjectRegistry.get_section_title(_next_subject_id, _next_grade, section_index).strip_edges()
 	var display_name := FillTheme.subject_display_name(_next_subject_id, _subject_name(_next_subject_id))
-	_fill_speech_text = "Weiter mit %s?" % display_name
-	_continue_button.set_label_text("Weiter: %s" % display_name)
+	var shown_title := section_title
+	if shown_title.length() > 22:
+		shown_title = shown_title.substr(0, 20).strip_edges() + "…"
+	if shown_title.is_empty():
+		shown_title = display_name
+	_fill_speech_text = "Weiter mit %s – %s?" % [display_name, section_title] if not section_title.is_empty() else "Weiter mit %s?" % display_name
+	var continue_tooltip := "%s · %s" % [display_name, section_title] if not section_title.is_empty() else display_name
+	_continue_button.set_label_text("Weiter: %s" % shown_title, continue_tooltip)
 	_fill.tooltip_text = "Fill vorlesen: %s" % _fill_speech_text
 	_fill.accessibility_name = _fill.tooltip_text
 
@@ -638,6 +745,14 @@ func _refresh_world_buttons() -> void:
 		if total <= 0:
 			total = 10
 		button.set_progress(mini(done, total), total, subject_id == _next_subject_id)
+
+
+func _refresh_lessons_sign() -> void:
+	if _lessons_button == null:
+		return
+	var count: int = int(LessonLaunchManager.get_counts(false).get("all", 0))
+	_lessons_button.tooltip_text = "Meine Lektionen (%d)" % int(count)
+	_lessons_button.accessibility_name = "Meine Lektionen öffnen, %d gespeichert" % int(count)
 
 
 func _refresh_daily() -> void:
@@ -684,8 +799,12 @@ func _on_location_pressed(subject_id: String) -> void:
 	var scheme := FuehrerscheinManager.get_scheme_for_subject(subject_id)
 	if not scheme.is_empty():
 		FuehrerscheinManager.active_scheme_id = str(scheme.get("id", "medien"))
-		get_tree().change_scene_to_file(FuehrerscheinManager.get_view_scene_path())
+		SceneTransition.change_scene(FuehrerscheinManager.get_view_scene_path())
 		return
+	SceneTransition.run_wipe(_open_grade_selector.bind(subject))
+
+
+func _open_grade_selector(subject: Dictionary) -> void:
 	var selector := _open_overlay(GRADE_SELECTOR_SCENE) as GradeSelector
 	if selector == null:
 		return
@@ -696,7 +815,7 @@ func _on_location_pressed(subject_id: String) -> void:
 
 func _on_continue_pressed() -> void:
 	SFXManager.play_pop()
-	var grade := _supported_grade(_next_subject_id, SaveManager.get_selected_grade())
+	var grade := _next_grade if _next_grade >= 0 else _supported_grade(_next_subject_id, SaveManager.get_selected_grade())
 	_start_subject(_next_subject_id, grade)
 
 
@@ -709,7 +828,7 @@ func _start_subject(subject_id: String, grade: int) -> void:
 	SaveManager.set_selected_grade(grade)
 	var scene_path := SubjectRegistry.get_scene_path(subject_id)
 	if not scene_path.is_empty() and ResourceLoader.exists(scene_path):
-		get_tree().change_scene_to_file(scene_path)
+		SceneTransition.change_scene(scene_path)
 		return
 	_show_coming_soon(_subject_name(subject_id), "Die Aufgaben für dieses Fach werden gerade vorbereitet.")
 
@@ -746,6 +865,16 @@ func _on_fill_pressed() -> void:
 	tween.tween_property(_fill, "scale", Vector2.ONE, 0.18)
 
 
+func _on_my_lessons_pressed() -> void:
+	SFXManager.play_pop()
+	SceneTransition.run_wipe(_open_my_lessons_overlay)
+
+
+func _on_my_lesson_selected(entry: Dictionary) -> void:
+	if not LessonLaunchManager.start_lesson(entry):
+		_show_toast("Diese Lektion konnte nicht gestartet werden.")
+
+
 func _on_sticker_pressed() -> void:
 	SFXManager.play_click()
 	var album := _open_overlay(STICKER_SCENE) as StickerAlbum
@@ -768,7 +897,8 @@ func _on_minigame_selected(_game_id: String, scene_path: String) -> void:
 	if scene_path.is_empty() or not ResourceLoader.exists(scene_path):
 		_show_toast("Dieses Mini-Spiel wird gerade vorbereitet.")
 		return
-	get_tree().change_scene_to_file(scene_path)
+	MinigameCabinet.pending_game_path = scene_path
+	SceneTransition.change_scene("res://src/core_ui/MinigameCabinet.tscn")
 
 
 func _on_review_pressed() -> void:
@@ -777,13 +907,6 @@ func _on_review_pressed() -> void:
 	if runner == null:
 		return
 	runner.back_requested.connect(_close_overlay)
-
-
-func _on_fuehrerschein_pressed() -> void:
-	SFXManager.play_click()
-	if not FuehrerscheinManager.has_scheme(FuehrerscheinManager.active_scheme_id):
-		FuehrerscheinManager.active_scheme_id = "medien"
-	get_tree().change_scene_to_file(FuehrerscheinManager.get_view_scene_path())
 
 
 func _on_parent_pressed() -> void:
@@ -887,6 +1010,8 @@ func _close_overlay() -> void:
 	_overlay = null
 	if _attention_timer != null and is_inside_tree():
 		_attention_timer.start(1.5)
+	if _profile_name != null:
+		_refresh_all()
 
 
 func _show_toast(message: String) -> void:

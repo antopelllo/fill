@@ -4,7 +4,7 @@
 # Platzhalter vor der Einreichung ersetzen:
 #   tools/set_repo_url.sh https://github.com/antopelllo/fill
 #
-# F-Droid baut aus dem in "Builds" genannten Tag (aktuell v1.2.0). Die
+# F-Droid baut aus dem in "Builds" genannten Tag (aktuell v1.3.0). Die
 # Android-APK enthält kein Piper/espeak-ng
 # (System-TTS); der Web-Build mit Piper ist nicht Teil der APK.
 #
@@ -34,8 +34,9 @@ Description: |
   Medienkompetenz – mit klaren Aufgaben, Vorlesefunktion und tierischen
   Belohnungen.
 
-  Dazu kommen echte Tierstimmen (Hund, Katze, Kuh, Löwe und mehr), drei
-  Minigames sowie ein PIN-geschützter Elternbereich mit Fortschritt und
+  Dazu kommen echte Tierstimmen (Hund, Katze, Kuh, Löwe und mehr) und
+  Alltagsgeräusche (Auto, Feuerwehr, Gewitter, Uhr und mehr), drei Minigames
+  sowie ein PIN-geschützter Elternbereich mit Fortschritt und
   Bildschirmzeit-Erinnerung. Der Limonaden-Garten ist der Startbildschirm;
   im Medien- und Code-Führerschein sammeln Kinder Stufen, Prüfungsstempel
   und ein Zertifikat.
@@ -56,6 +57,13 @@ RepoType: git
 Repo: https://github.com/antopelllo/fill.git
 
 Builds:
+  - versionName: "1.3.0"
+    versionCode: 10
+    commit: v1.3.0
+    subdir: .
+    prebuild: ./fdroid/prebuild.sh
+    build: ./fdroid/build.sh
+    output: build/android/fill-unsigned.apk
   - versionName: "1.2.0"
     versionCode: 9
     commit: v1.2.0
@@ -73,8 +81,8 @@ Builds:
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
-CurrentVersion: "1.2.0"
-CurrentVersionCode: 9
+CurrentVersion: "1.3.0"
+CurrentVersionCode: 10
 
 AntiFeatures: []
 
@@ -83,4 +91,5 @@ MaintainerNotes: |
   ebenfalls. Der Build ist ein unsigniertes Release-APK (Preset
   "Android F-Droid"); F-Droid signiert selbst. Piper/espeak-ng (GPLv3+) ist
   per Exportfilter aus der Android-APK ausgeschlossen. Tierstimmen: 14x CC0,
-  1x Public Domain, 2x CC BY (Namensnennung in LICENSES/ANIMAL-SOUNDS.md).
+  1x Public Domain, 2x CC BY (Namensnennung in LICENSES/ANIMAL-SOUNDS.md);
+  Geräusche: 18x CC0 (LICENSES/SOUNDS.md).

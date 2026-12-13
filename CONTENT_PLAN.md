@@ -74,6 +74,31 @@ Die abzuarbeitende Aufgabenliste für die nächste KI steht in
 | FillMath | 55 Themenabschnitte (generativ) | 55 |
 | Bilder | ≈ 100 (Stufe A: 40, Stufe B: ≈ 60) | 104 (A 48 + B 56) |
 
+### 2.2 Aufgabentyp-Vielfalt (Stand 11.12.2026)
+
+Jeder Abschnitt soll 2–3 Typen mischen; kein Typ soll eine 10er-Runde
+dominieren. Die aktuelle Verteilung wird mit
+`python3 tools/validate_lessons.py --report` geprüft.
+
+| Fach | Typen | effektive Typen | Top-3-Anteil | monotypische Abschnitte |
+|---|---:|---:|---:|---:|
+| Deutsch | 16 | 5,3 | 65,0 % | 0 / 58 |
+| Englisch | 13 | 5,5 | 65,0 % | 0 / 40 |
+| Sachunterricht | 12 | 5,1 | 69,6 % | 1 / 34 (size_tap-Drill) |
+| Medien | 9 | 5,9 | 60,4 % | 0 / 26 |
+| Mathe | 11 (generiert) | – | – | – |
+| Code | 1 | 1,0 | 100 % | 29 / 29 (gewollt) |
+
+Leitlinien:
+
+- `learn_quiz` max. 4 von 10 in Sachunterricht/Medien.
+- `choice`/`audio` max. 5 von 10 in Deutsch/Englisch.
+- `scenario`, `source_check` und `experiment` nur mit echten Entscheidungen,
+  Quellen bzw. Vermutung–Beobachtung–Erklärung; keine Zwei-Antwort-Aufgaben.
+- `keyboard` erst ab Klasse 2, `trace` nur für Buchstaben/Ziffern/Formen.
+- Math-Typen werden zur Laufzeit erzeugt und im Report als Laufzeitabdeckung
+  mitgedacht.
+
 ---
 
 ## 3. Phase 0 – Content-Infrastruktur (Voraussetzung für alles Weitere)

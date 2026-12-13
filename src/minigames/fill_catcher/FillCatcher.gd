@@ -14,6 +14,11 @@ const SPAWN_START := 0.75
 const SPAWN_MIN := 0.42
 const FALL_SPEED_START := 230.0
 const FALL_SPEED_MAX := 430.0
+const TILT_DEADZONE := 0.045
+const TILT_MAX := 0.42
+const TILT_SMOOTHING := 14.0
+const TILT_CALIBRATION_TIME := 0.35
+const TILT_SENSOR_TIMEOUT := 1.2
 
 const FILL_WAVE := preload("res://assets/mascot/fill_wave.png")
 const FILL_CHEER := preload("res://assets/mascot/fill_cheer.png")
@@ -42,10 +47,19 @@ var _combo_label: Label
 var _pause_layer: Control
 var _new_best := false
 var _fever_tint: ColorRect
-var _decor_clouds: Array[CloudPuff] = []
 var _time_bar: ProgressBar
 var _time_fill_style: StyleBoxFlat
 var _hearts: Array[HeartArt] = []
+var _player_base_y := 0.0
+var _player_shadow: Polygon2D
+var _tilt_supported := false
+var _tilt_active := false
+var _tilt_zero := 0.0
+var _tilt_axis := 0.0
+var _tilt_calibration_left := 0.0
+var _tilt_calibration_sum := 0.0
+var _tilt_calibration_count := 0
+var _tilt_missing_time := 0.0
 
 @onready var game_area: Control = $GameArea
 @onready var player: TextureRect = $GameArea/Player
@@ -72,6 +86,8 @@ var _hearts: Array[HeartArt] = []
 
 func _ready() -> void:
 	_rng.randomize()
+	_tilt_supported = OS.get_name() == "Android"
+	_tilt_active = _tilt_supported
 	theme = FillTheme.get_theme()
 	_style_ui()
 	back_button.pressed.connect(_on_back_pressed)
@@ -83,9 +99,7 @@ func _ready() -> void:
 	right_button.button_up.connect(_on_touch_right.bind(false))
 	CoinManager.coins_changed.connect(_on_coins_changed)
 	_on_coins_changed(CoinManager.get_coins())
-	_create_counter()
-	_create_decor()
-	_create_backdrop()
+	_create_player_shadow()
 	_create_fever_tint()
 	_create_combo_label()
 	_create_time_bar()
@@ -114,7 +128,10 @@ func _style_ui() -> void:
 	FillTheme.style_label(score_label, 20, FillTheme.TEAL_DEEP, true)
 	FillTheme.style_label(lives_label, 20, FillTheme.ERROR, true)
 	FillTheme.style_label(hint_label, 16, FillTheme.WHITE, true)
-	hint_label.text = "Ziehe Fill oder tippe auf das Ziel"
+	if _tilt_supported:
+		hint_label.text = "Ziehe Fill, tippe oder neige dein Gerät"
+	else:
+		hint_label.text = "Ziehe Fill oder tippe auf das Ziel"
 	hint_label.add_theme_constant_override("outline_size", 6)
 	hint_label.add_theme_color_override("font_outline_color", FillTheme.TEAL_DEEP)
 	FillTheme.apply_button_skin(left_button, Color(1, 1, 1, 0.97), FillTheme.TEAL_DEEP, 30)
@@ -124,7 +141,7 @@ func _style_ui() -> void:
 
 
 func _process(delta: float) -> void:
-	_update_backdrop(delta)
+	_update_tilt(delta)
 	if _state != State.PLAYING:
 		return
 	_elapsed += delta
@@ -149,7 +166,7 @@ func _reset_game() -> void:
 			item.queue_free()
 	_items.clear()
 	for child in game_area.get_children():
-		if child != player and child != _fever_tint:
+		if child != player and child != _fever_tint and child != _player_shadow:
 			game_area.remove_child(child)
 			child.queue_free()
 	_score = 0
@@ -166,10 +183,14 @@ func _reset_game() -> void:
 	_pointer_target = -1.0
 	_touch_left = false
 	_touch_right = false
+	_tilt_axis = 0.0
 	var view := _view_size()
 	player.size = PLAYER_SIZE
-	player.position = Vector2((view.x - PLAYER_SIZE.x) * 0.5, view.y - PLAYER_SIZE.y - 28.0)
+	_player_base_y = view.y - PLAYER_SIZE.y - 28.0
+	player.position = Vector2((view.x - PLAYER_SIZE.x) * 0.5, _player_base_y)
 	player.pivot_offset = PLAYER_SIZE * 0.5
+	if _player_shadow != null:
+		_player_shadow.position = Vector2(player.position.x + PLAYER_SIZE.x * 0.5, _player_base_y + PLAYER_SIZE.y - 4.0)
 	player.rotation = 0.0
 	player.texture = FILL_WAVE
 	player.modulate = Color.WHITE
@@ -206,6 +227,7 @@ func _update_player(delta: float) -> void:
 		axis -= 1.0
 	if _touch_right:
 		axis += 1.0
+	axis += _tilt_axis
 	axis = clampf(axis, -1.0, 1.0)
 	if _pointer_target >= 0.0:
 		var player_center := player.position.x + player.size.x * 0.5
@@ -215,6 +237,10 @@ func _update_player(delta: float) -> void:
 	var max_x := maxf(min_x, view.x - player.size.x - 10.0)
 	player.position.x = clampf(player.position.x + axis * PLAYER_SPEED * delta, min_x, max_x)
 	player.rotation = clampf(axis, -1.0, 1.0) * 0.08
+	player.position.y = _player_base_y + sin(_elapsed * 4.2) * 2.2
+	if _player_shadow != null:
+		_player_shadow.position = Vector2(player.position.x + PLAYER_SIZE.x * 0.5, _player_base_y + PLAYER_SIZE.y - 4.0)
+		_player_shadow.scale = Vector2(1.0 + absf(axis) * 0.06, 1.0 + sin(_elapsed * 4.2) * 0.05)
 
 
 func _spawn_item() -> void:
@@ -445,21 +471,34 @@ func _configure_overlay_content(mode: String) -> void:
 			primary_button.visible = false
 		_:
 			overlay_title.text = "Fill Catcher"
+			var use_tilt := _tilt_supported and _tilt_active
 			if coins > 0:
-				overlay_message.text = "Ziehe Fill mit dem Finger nach links und rechts. Fange Zitronen, Sterne und Münzen und weiche den Stacheln aus! 30 Sekunden oder 3 Leben."
+				if use_tilt:
+					overlay_message.text = "Ziehe Fill, nutze die Pfeile oder neige dein Gerät nach links und rechts. Fange Zitronen, Sterne und Münzen und weiche den Stacheln aus! 30 Sekunden oder 3 Leben."
+				else:
+					overlay_message.text = "Ziehe Fill mit dem Finger nach links und rechts. Fange Zitronen, Sterne und Münzen und weiche den Stacheln aus! 30 Sekunden oder 3 Leben."
 				primary_button.text = "Spielen (eine Münze)"
 			else:
 				overlay_message.text = "Du brauchst eine Münze für einen Versuch. Verdiene sie in einer Lektion."
 				primary_button.text = "Eine Münze nötig"
 				primary_button.disabled = true
 			if coins > 0:
-				GameKit.add_tutorial(
-					vbox,
-					"drag",
-					["Finger ziehen", "Gute Sachen fangen", "Stacheln meiden"],
-					"Ziehe Fill mit dem Finger nach links und rechts. Fange Zitronen, Sterne und Münzen und weiche den Stacheln aus. Du hast 30 Sekunden oder drei Leben. Eine Münze pro Versuch.",
-					overlay_highscore
-				)
+				if use_tilt:
+					GameKit.add_tutorial(
+						vbox,
+						"tilt",
+						["Gerät neigen", "Alternativ ziehen", "Stacheln meiden"],
+						"Neige dein Gerät nach links und rechts, um Fill zu bewegen. Du kannst Fill auch mit dem Finger ziehen oder die Pfeile nutzen. Fange Zitronen, Sterne und Münzen und weiche den Stacheln aus. Eine Münze pro Versuch.",
+						overlay_highscore
+					)
+				else:
+					GameKit.add_tutorial(
+						vbox,
+						"drag",
+						["Finger ziehen", "Gute Sachen fangen", "Stacheln meiden"],
+						"Ziehe Fill mit dem Finger nach links und rechts. Fange Zitronen, Sterne und Münzen und weiche den Stacheln aus. Du hast 30 Sekunden oder drei Leben. Eine Münze pro Versuch.",
+						overlay_highscore
+					)
 	_fill_primary_style(coins)
 	FillTheme.apply_button_skin(menu_button, Color("#E4E9EC"), FillTheme.INK, 22)
 	FillTheme.style_button_text(menu_button, 20, FillTheme.INK)
@@ -547,14 +586,14 @@ func _on_menu_pressed() -> void:
 	SFXManager.play_click()
 	GameKit.stop_voice()
 	get_tree().paused = false
-	get_tree().change_scene_to_file(MAIN_SCENE)
+	SceneTransition.change_scene(MAIN_SCENE)
 
 
 func _on_back_pressed() -> void:
 	SFXManager.play_click()
 	GameKit.stop_voice()
 	get_tree().paused = false
-	get_tree().change_scene_to_file(HUB_SCENE)
+	SceneTransition.change_scene(HUB_SCENE)
 
 
 func _pause_game() -> void:
@@ -568,6 +607,7 @@ func _resume_game() -> void:
 	get_tree().paused = false
 	if _pause_layer != null:
 		_pause_layer.visible = false
+	_start_tilt_calibration()
 
 
 func _notification(what: int) -> void:
@@ -617,6 +657,69 @@ func _apply_safe_area(pause_button: Button) -> void:
 	right_button.offset_bottom -= safe.w
 
 
+## Same screen-relative gravity mapping as Lemon Jump. Godot remaps the
+## Android sensor axes to the screen, so gravity.x is left/right in landscape.
+static func tilt_axis_from_gravity(gravity: Vector3, zero_roll: float = 0.0) -> float:
+	if gravity.length_squared() < 0.0001:
+		return 0.0
+	var roll := gravity.x / gravity.length()
+	var delta := roll - zero_roll
+	var magnitude := absf(delta)
+	if magnitude <= TILT_DEADZONE:
+		return 0.0
+	var strength := clampf(
+		(magnitude - TILT_DEADZONE) / maxf(TILT_MAX - TILT_DEADZONE, 0.0001),
+		0.0,
+		1.0
+	)
+	return strength if delta > 0.0 else -strength
+
+
+func _update_tilt(delta: float) -> void:
+	if not _tilt_supported:
+		return
+	var gravity := Input.get_gravity()
+	if gravity.length_squared() < 0.01:
+		_tilt_missing_time += delta
+		if _tilt_missing_time >= TILT_SENSOR_TIMEOUT:
+			_set_tilt_active(false)
+		_tilt_axis = move_toward(_tilt_axis, 0.0, TILT_SMOOTHING * delta)
+		return
+	_tilt_missing_time = 0.0
+	_set_tilt_active(true)
+	if _state != State.PLAYING:
+		_tilt_axis = move_toward(_tilt_axis, 0.0, TILT_SMOOTHING * delta)
+		return
+	if _tilt_calibration_left > 0.0:
+		_tilt_calibration_left -= delta
+		_tilt_calibration_sum += gravity.x / gravity.length()
+		_tilt_calibration_count += 1
+		if _tilt_calibration_left <= 0.0:
+			_tilt_zero = _tilt_calibration_sum / float(maxi(1, _tilt_calibration_count))
+		_tilt_axis = 0.0
+		return
+	var target := tilt_axis_from_gravity(gravity, _tilt_zero)
+	_tilt_axis = move_toward(_tilt_axis, target, TILT_SMOOTHING * delta)
+
+
+func _start_tilt_calibration() -> void:
+	_tilt_calibration_left = TILT_CALIBRATION_TIME
+	_tilt_calibration_sum = 0.0
+	_tilt_calibration_count = 0
+	_tilt_axis = 0.0
+	var gravity := Input.get_gravity()
+	if gravity.length_squared() > 0.01:
+		_tilt_zero = gravity.x / gravity.length()
+
+
+func _set_tilt_active(active: bool) -> void:
+	if _tilt_active == active:
+		return
+	_tilt_active = active
+	if is_instance_valid(overlay) and overlay.visible:
+		_configure_overlay_content(_overlay_mode)
+
+
 func _on_coins_changed(coins: int) -> void:
 	coin_label.text = str(coins)
 	if overlay.visible:
@@ -633,8 +736,12 @@ func _begin_play() -> void:
 	if _state != State.COUNTDOWN:
 		return
 	_state = State.PLAYING
+	_start_tilt_calibration()
 	SFXManager.play("pop")
-	GameKit.show_touch_hint($HUD, "Ziehe Fill mit dem Finger!", "drag", 230.0)
+	if _tilt_supported and _tilt_active:
+		GameKit.show_touch_hint($HUD, "Neige dein Gerät oder ziehe Fill!", "tilt", 230.0)
+	else:
+		GameKit.show_touch_hint($HUD, "Ziehe Fill mit dem Finger!", "drag", 230.0)
 
 
 func _multiplier() -> int:
@@ -720,34 +827,18 @@ func _create_fever_tint() -> void:
 	_fever_tint.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 
-func _create_counter() -> void:
-	var counter := ColorRect.new()
-	counter.color = Color("#0E5966")
-	counter.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(counter)
-	move_child(counter, 1)
-	counter.anchor_left = 0.0
-	counter.anchor_right = 1.0
-	counter.anchor_top = 1.0
-	counter.anchor_bottom = 1.0
-	counter.offset_top = -88.0
-	counter.offset_bottom = 0.0
-	var edge := ColorRect.new()
-	edge.color = Color("#1FB6C9")
-	edge.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	counter.add_child(edge)
-	edge.anchor_left = 0.0
-	edge.anchor_right = 1.0
-	edge.anchor_top = 0.0
-	edge.anchor_bottom = 0.0
-	edge.offset_bottom = 7.0
-
-
-func _create_decor() -> void:
-	var decor := CatcherDecor.new()
-	decor.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(decor)
-	move_child(decor, 2)
+func _create_player_shadow() -> void:
+	var points := PackedVector2Array()
+	for index in 24:
+		var angle := TAU * float(index) / 24.0
+		points.append(Vector2(cos(angle) * 44.0, sin(angle) * 10.0))
+	_player_shadow = Polygon2D.new()
+	_player_shadow.name = "PlayerShadow"
+	_player_shadow.polygon = points
+	_player_shadow.color = Color(0.16, 0.08, 0.04, 0.18)
+	_player_shadow.z_index = -1
+	game_area.add_child(_player_shadow)
+	game_area.move_child(_player_shadow, 0)
 
 
 func _create_time_bar() -> void:
@@ -785,28 +876,3 @@ func _create_hearts() -> void:
 		row.add_child(heart)
 		_hearts.append(heart)
 	lives_pill.add_child(row)
-
-
-func _create_backdrop() -> void:
-	var sun := GameSun.new()
-	sun.size = Vector2(130, 130)
-	sun.position = Vector2(62.0, 80.0)
-	sun.modulate = Color(1, 1, 1, 0.75)
-	$Background.add_child(sun)
-	for _index in 5:
-		var cloud := CloudPuff.new()
-		cloud.tint = Color(1, 1, 1, 0.45)
-		var height := _rng.randf_range(42.0, 70.0)
-		cloud.custom_minimum_size = Vector2(_rng.randf_range(120.0, 220.0), height)
-		cloud.size = cloud.custom_minimum_size
-		cloud.position = Vector2(_rng.randf_range(-100.0, 1180.0), _rng.randf_range(120.0, 470.0))
-		$Background.add_child(cloud)
-		_decor_clouds.append(cloud)
-
-
-func _update_backdrop(delta: float) -> void:
-	for cloud in _decor_clouds:
-		cloud.position.x -= 6.0 * delta
-		if cloud.position.x + cloud.size.x < 0.0:
-			cloud.position.x = 1300.0 + _rng.randf_range(0.0, 120.0)
-			cloud.position.y = _rng.randf_range(120.0, 470.0)

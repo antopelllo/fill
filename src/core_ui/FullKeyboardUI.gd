@@ -24,6 +24,12 @@ var _shift_mode := ShiftMode.OFF
 var _last_shift_press_ms := -10000
 var _layout := "de"
 var _max_length := MAX_LENGTH
+var _key_size := 52
+var _row_sep := 6
+var _layout_sep := 6
+var _shift_size := Vector2(86, 52)
+var _space_size := Vector2(210, 52)
+var _key_font_size := 20
 
 
 func _ready() -> void:
@@ -31,9 +37,24 @@ func _ready() -> void:
 	_build()
 
 
-func configure(layout_name: String, max_length: int = MAX_LENGTH) -> void:
+func configure(layout_name: String, max_length: int = MAX_LENGTH, key_size: int = 0) -> void:
 	_layout = "en" if layout_name.to_lower().begins_with("en") else "de"
 	_max_length = clampi(max_length, 1, 120)
+	_key_size = key_size if key_size > 0 else 52
+	_row_sep = 3 if _key_size <= 44 else 4
+	_layout_sep = 4 if _key_size <= 44 else 6
+	_shift_size = Vector2(roundi(_key_size * 1.65), _key_size)
+	_space_size = Vector2(roundi(_key_size * 4.0), _key_size)
+	_key_font_size = clampi(roundi(_key_size * 0.38), 15, 22)
+
+
+func preferred_width() -> int:
+	var widest := 0
+	for row in _rows():
+		var width: int = len(row) * _key_size + (len(row) - 1) * _row_sep
+		widest = maxi(widest, width)
+	var bottom_width: int = _shift_size.x * 2 + _space_size.x + 2 * (_row_sep + 2)
+	return maxi(widest, bottom_width)
 
 
 func _rows() -> Array:
@@ -47,18 +68,21 @@ func _rows() -> Array:
 
 
 func _build() -> void:
+	var key_size := Vector2(_key_size, _key_size)
 	var layout := VBoxContainer.new()
 	layout.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	layout.add_theme_constant_override("separation", 6)
+	layout.alignment = BoxContainer.ALIGNMENT_CENTER
+	layout.add_theme_constant_override("separation", _layout_sep)
 	add_child(layout)
 	for row in _rows():
 		var row_box := HBoxContainer.new()
 		row_box.alignment = BoxContainer.ALIGNMENT_CENTER
-		row_box.add_theme_constant_override("separation", 4)
+		row_box.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row_box.add_theme_constant_override("separation", _row_sep)
 		layout.add_child(row_box)
 		for character in row:
 			var character_text := str(character)
-			var key := _make_key(character_text, Vector2(52, 52))
+			var key := _make_key(character_text, key_size)
 			if _is_letter(character_text):
 				key.set_meta("lower", character_text)
 				key.set_meta("upper", _upper_character(character_text))
@@ -69,34 +93,53 @@ func _build() -> void:
 			row_box.add_child(key)
 	var bottom := HBoxContainer.new()
 	bottom.alignment = BoxContainer.ALIGNMENT_CENTER
-	bottom.add_theme_constant_override("separation", 6)
+	bottom.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	bottom.add_theme_constant_override("separation", _row_sep + 2)
 	layout.add_child(bottom)
-	var shift := _make_key("⇧", Vector2(86, 52))
+	var shift := _make_key("⇧", _shift_size)
 	shift.tooltip_text = "Einmal groß, zweimal feststellen"
-	shift.add_theme_font_size_override("font_size", 26)
+	shift.add_theme_font_size_override("font_size", clampi(roundi(_key_size * 0.5), 16, 26))
 	FillTheme.apply_button_skin(shift, Color("#E4E9EC"), FillTheme.INK, 16)
+	_set_key_margins(shift)
 	shift.pressed.connect(_on_shift_pressed)
 	bottom.add_child(shift)
 	_shift_button = shift
-	var space := _make_key("Leertaste", Vector2(210, 52))
+	var space := _make_key("Leertaste", _space_size)
 	space.pressed.connect(_append_character.bind(" "))
 	bottom.add_child(space)
-	var backspace := _make_key("←", Vector2(86, 52))
+	var backspace := _make_key("←", _shift_size)
 	FillTheme.apply_button_skin(backspace, Color("#E4E9EC"), FillTheme.INK, 16)
+	_set_key_margins(backspace)
 	backspace.pressed.connect(_backspace)
 	bottom.add_child(backspace)
 	_update_letter_case()
+
+
+func _set_key_margins(button: Button) -> void:
+	var vertical := 2 if _key_size <= 38 else 4
+	var horizontal := 4 if _key_size <= 38 else 8
+	for state in ["normal", "hover", "pressed"]:
+		var style := button.get_theme_stylebox(state) as StyleBoxFlat
+		if style == null:
+			continue
+		style.content_margin_left = horizontal
+		style.content_margin_right = horizontal
+		style.content_margin_top = vertical
+		style.content_margin_bottom = vertical
 
 
 func _make_key(label: String, minimum_size: Vector2) -> Button:
 	var key := Button.new()
 	key.text = label
 	key.custom_minimum_size = minimum_size
+	key.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	key.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	key.focus_mode = Control.FOCUS_ALL
 	key.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	key.add_theme_font_override("font", FillTheme.bold_font())
-	key.add_theme_font_size_override("font_size", 20)
+	key.add_theme_font_size_override("font_size", _key_font_size)
 	FillTheme.apply_button_skin(key, FillTheme.WHITE, FillTheme.INK, 14)
+	_set_key_margins(key)
 	for state in ["normal", "hover", "pressed"]:
 		var style := key.get_theme_stylebox(state) as StyleBoxFlat
 		if style != null:
@@ -159,7 +202,8 @@ func _update_letter_case() -> void:
 	var active := _shift_mode != ShiftMode.OFF
 	var background := FillTheme.YELLOW if active else Color("#E4E9EC")
 	FillTheme.apply_button_skin(_shift_button, background, FillTheme.INK, 16)
-	_shift_button.add_theme_font_size_override("font_size", 26)
+	_set_key_margins(_shift_button)
+	_shift_button.add_theme_font_size_override("font_size", clampi(roundi(_key_size * 0.5), 16, 26))
 	_shift_button.text = "⇧"
 	if _shift_mode == ShiftMode.LOCKED:
 		_shift_button.tooltip_text = "Festgestellt: nochmal tippen zum Ausschalten"

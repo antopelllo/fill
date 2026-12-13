@@ -9,220 +9,161 @@
       "type": "mixed",
       "tasks": [
         {
-          "type": "sort_bins",
-          "prompt": "Sortiere: privat oder öffentlich?",
+          "id": "me_k2_s01_t01",
+          "type": "teach_fill",
+          "prompt": "Was stimmt über Werbung & In-App-Käufe?",
+          "spoken": "Was stimmt über Werbung & In-App-Käufe?",
           "language": "de",
           "choice_language": "de",
-          "bins": [
-            {
-              "id": "privat",
-              "label": "privat"
-            },
-            {
-              "id": "oeffentlich",
-              "label": "öffentlich"
-            }
+          "choices": [
+            "Ein In-App-Kauf kostet oft echtes Geld.",
+            "In-App-Käufe sind immer kostenlos.",
+            "Man kauft ohne zu fragen."
           ],
-          "tiles": [
-            {
-              "value": "Adresse",
-              "label": "Adresse",
-              "bin": "privat"
-            },
-            {
-              "value": "Passwort",
-              "label": "Passwort",
-              "bin": "privat"
-            },
-            {
-              "value": "Lieblingsfarbe",
-              "label": "Lieblingsfarbe",
-              "bin": "oeffentlich"
-            },
-            {
-              "value": "Schule",
-              "label": "Schule",
-              "bin": "privat"
-            },
-            {
-              "value": "Lieblingstier",
-              "label": "Lieblingstier",
-              "bin": "oeffentlich"
-            },
-            {
-              "value": "Telefonnummer",
-              "label": "Telefonnummer",
-              "bin": "privat"
-            }
-          ],
-          "answer": "privat:Adresse,Passwort,Schule,Telefonnummer|oeffentlich:Lieblingsfarbe,Lieblingstier",
-          "spoken": "Sortiere: privat oder öffentlich?",
-          "id": "me_k2_s01_t01"
+          "answer": "Ein In-App-Kauf kostet oft echtes Geld."
         },
         {
-          "type": "sort_bins",
-          "prompt": "Sortiere: sicher oder unsicher?",
+          "id": "me_k2_s01_t02",
+          "type": "choice",
+          "prompt": "Was stimmt über Werbung & In-App-Käufe? (2)",
+          "spoken": "Was hast du dir gemerkt?",
           "language": "de",
           "choice_language": "de",
-          "bins": [
-            {
-              "id": "sicher",
-              "label": "sicher"
-            },
-            {
-              "id": "unsicher",
-              "label": "unsicher"
-            }
+          "choices": [
+            "Ein In-App-Kauf kostet oft echtes Geld.",
+            "In-App-Käufe sind immer kostenlos.",
+            "Man kauft ohne zu fragen."
           ],
-          "tiles": [
-            {
-              "value": "Langes Passwort",
-              "label": "Langes Passwort",
-              "bin": "sicher"
-            },
-            {
-              "value": "1234",
-              "label": "1234",
-              "bin": "unsicher"
-            },
-            {
-              "value": "Eltern fragen",
-              "label": "Eltern fragen",
-              "bin": "sicher"
-            },
-            {
-              "value": "Adresse teilen",
-              "label": "Adresse teilen",
-              "bin": "unsicher"
-            },
-            {
-              "value": "Unbekannten Link öffnen",
-              "label": "Unbekannten Link öffnen",
-              "bin": "unsicher"
-            },
-            {
-              "value": "Abmelden",
-              "label": "Abmelden",
-              "bin": "sicher"
-            }
-          ],
-          "answer": "sicher:Langes Passwort,Eltern fragen,Abmelden|unsicher:1234,Adresse teilen,Unbekannten Link öffnen",
-          "spoken": "Sortiere: sicher oder unsicher?",
-          "id": "me_k2_s01_t02"
+          "answer": "Ein In-App-Kauf kostet oft echtes Geld."
         },
         {
+          "id": "me_k2_s01_t03",
           "type": "sort_bins",
-          "prompt": "Sortiere: Werbung oder keine Werbung?",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
           "language": "de",
           "choice_language": "de",
+          "passage": "Ein In-App-Kauf kostet oft echtes Geld. Man fragt vor einem Kauf die Eltern.",
           "bins": [
             {
-              "id": "werbung",
-              "label": "Werbung"
+              "id": "stimmt",
+              "label": "stimmt"
             },
             {
-              "id": "keine",
-              "label": "keine Werbung"
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
             }
           ],
           "tiles": [
             {
-              "value": "Nur heute!",
-              "label": "Nur heute!",
-              "bin": "werbung"
+              "value": "Ein In-App-Kauf kostet oft echtes Geld.",
+              "label": "Ein In-App-Kauf kostet oft echtes Geld.",
+              "bin": "stimmt"
             },
             {
-              "value": "Kaufe jetzt!",
-              "label": "Kaufe jetzt!",
-              "bin": "werbung"
+              "value": "Man fragt vor einem Kauf die Eltern.",
+              "label": "Man fragt vor einem Kauf die Eltern.",
+              "bin": "stimmt"
             },
             {
-              "value": "Ein Brief",
-              "label": "Ein Brief",
-              "bin": "keine"
+              "value": "Kosten stehen manchmal klein im Text.",
+              "label": "Kosten stehen manchmal klein im Text.",
+              "bin": "stimmt"
             },
             {
-              "value": "Eine Geschichte",
-              "label": "Eine Geschichte",
-              "bin": "keine"
+              "value": "In-App-Käufe sind immer kostenlos.",
+              "label": "In-App-Käufe sind immer kostenlos.",
+              "bin": "stimmt_nicht"
             },
             {
-              "value": "Gratis dazu!",
-              "label": "Gratis dazu!",
-              "bin": "werbung"
-            },
-            {
-              "value": "Ein Rezept",
-              "label": "Ein Rezept",
-              "bin": "keine"
+              "value": "Man kauft ohne zu fragen.",
+              "label": "Man kauft ohne zu fragen.",
+              "bin": "stimmt_nicht"
             }
           ],
-          "answer": "werbung:Nur heute!,Kaufe jetzt!,Gratis dazu!|keine:Ein Brief,Eine Geschichte,Ein Rezept",
-          "spoken": "Sortiere: Werbung oder keine Werbung?",
-          "id": "me_k2_s01_t03"
+          "answer": "stimmt:Ein In-App-Kauf kostet oft echtes Geld.,Man fragt vor einem Kauf die Eltern.,Kosten stehen manchmal klein im Text.|stimmt_nicht:In-App-Käufe sind immer kostenlos.,Man kauft ohne zu fragen."
         },
         {
           "id": "me_k2_s01_t04",
-          "type": "learn_quiz",
-          "prompt": "Was stimmt über Werbung & In-App-Käufe?",
-          "spoken": "Was stimmt über Werbung & In-App-Käufe?",
-          "info_title": "Medienwissen",
-          "info": "Ein In-App-Kauf kostet oft echtes Geld. Man fragt vor einem Kauf die Eltern. Kosten stehen manchmal klein im Text.",
+          "type": "scenario",
+          "prompt": "In einem Spiel erscheint: „Kaufe 100 Münzen für 5 Euro.“",
+          "spoken": "In einem Spiel erscheint: Kaufe 100 Münzen für 5 Euro. Was machst du?",
           "language": "de",
-          "choice_language": "de",
-          "choices": [
-            "Ein In-App-Kauf kostet oft echtes Geld.",
-            "In-App-Käufe sind immer kostenlos.",
-            "Man kauft ohne zu fragen."
+          "steps": [
+            {
+              "prompt": "Was machst du?",
+              "choices": [
+                "Ich klicke sofort.",
+                "Ich schließe die Werbung.",
+                "Ich gebe das Passwort meiner Eltern ein."
+              ],
+              "answer": "Ich schließe die Werbung."
+            },
+            {
+              "prompt": "Was machst du, wenn du etwas kaufen willst?",
+              "choices": [
+                "Ich frage meine Eltern.",
+                "Ich kaufe heimlich.",
+                "Ich leihe mir Geld."
+              ],
+              "answer": "Ich frage meine Eltern."
+            }
           ],
-          "answer": "Ein In-App-Kauf kostet oft echtes Geld.",
-          "info_items": [
-            "Ein In-App-Kauf kostet oft echtes Geld.",
-            "Man fragt vor einem Kauf die Eltern.",
-            "Kosten stehen manchmal klein im Text."
-          ]
+          "answer": "Ich schließe die Werbung.|Ich frage meine Eltern."
         },
         {
           "id": "me_k2_s01_t05",
-          "type": "learn_quiz",
-          "prompt": "Was hast du gelernt?",
-          "spoken": "Was hast du gelernt?",
-          "info_title": "Medienwissen",
-          "info": "Ein In-App-Kauf kostet oft echtes Geld. Man fragt vor einem Kauf die Eltern. Kosten stehen manchmal klein im Text.",
+          "type": "scenario",
+          "prompt": "Eine App fragt nach deinem Passwort für „mehr Punkte“.",
+          "spoken": "Eine App fragt nach deinem Passwort für mehr Punkte. Was machst du?",
           "language": "de",
-          "choice_language": "de",
-          "choices": [
-            "Man fragt vor einem Kauf die Eltern.",
-            "Man kauft ohne zu fragen.",
-            "In-App-Käufe sind immer kostenlos."
+          "steps": [
+            {
+              "prompt": "Was machst du?",
+              "choices": [
+                "Ich gebe das Passwort ein.",
+                "Ich gebe es nicht ein.",
+                "Ich schreibe es in den Chat."
+              ],
+              "answer": "Ich gebe es nicht ein."
+            },
+            {
+              "prompt": "Was ist richtig?",
+              "choices": [
+                "Passwörter bleiben geheim.",
+                "Passwörter darf man teilen.",
+                "Passwörter sind nicht wichtig."
+              ],
+              "answer": "Passwörter bleiben geheim."
+            }
           ],
-          "answer": "Man fragt vor einem Kauf die Eltern.",
-          "info_items": [
-            "Ein In-App-Kauf kostet oft echtes Geld.",
-            "Man fragt vor einem Kauf die Eltern.",
-            "Kosten stehen manchmal klein im Text."
-          ]
+          "answer": "Ich gebe es nicht ein.|Passwörter bleiben geheim."
         },
         {
           "id": "me_k2_s01_t06",
-          "type": "learn_quiz",
-          "prompt": "Welche Aussage passt zu Werbung & In-App-Käufe?",
-          "spoken": "Welche Aussage passt zu Werbung & In-App-Käufe?",
-          "info_title": "Medienwissen",
-          "info": "Ein In-App-Kauf kostet oft echtes Geld. Man fragt vor einem Kauf die Eltern. Kosten stehen manchmal klein im Text.",
+          "type": "spot_error",
+          "prompt": "Finde den Fehler.",
+          "spoken": "In einer App darf man einfach Geld ausgeben .",
           "language": "de",
           "choice_language": "de",
-          "choices": [
-            "Kosten stehen manchmal klein im Text.",
-            "In-App-Käufe sind immer kostenlos.",
-            "Man kauft ohne zu fragen."
+          "tokens": [
+            "In",
+            "einer",
+            "App",
+            "darf",
+            "man",
+            "einfach",
+            "Geld",
+            "ausgeben",
+            "."
           ],
-          "answer": "Kosten stehen manchmal klein im Text.",
-          "info_items": [
-            "Ein In-App-Kauf kostet oft echtes Geld.",
-            "Man fragt vor einem Kauf die Eltern.",
-            "Kosten stehen manchmal klein im Text."
-          ]
+          "wrong_index": 5,
+          "fix_choices": [
+            "Eltern fragen",
+            "bezahlen",
+            "klicken"
+          ],
+          "answer": "5:Eltern fragen"
         },
         {
           "id": "me_k2_s01_t07",
@@ -316,220 +257,158 @@
       "type": "mixed",
       "tasks": [
         {
-          "type": "sort_bins",
-          "prompt": "Sortiere: privat oder öffentlich?",
+          "id": "me_k2_s02_t01",
+          "type": "teach_fill",
+          "prompt": "Was stimmt über Passwörter & Geheimnisse?",
+          "spoken": "Was stimmt über Passwörter & Geheimnisse?",
           "language": "de",
           "choice_language": "de",
-          "bins": [
-            {
-              "id": "privat",
-              "label": "privat"
-            },
-            {
-              "id": "oeffentlich",
-              "label": "öffentlich"
-            }
+          "choices": [
+            "Ein starkes Passwort ist lang.",
+            "1234 ist ein starkes Passwort.",
+            "Ein Passwort darf man teilen."
           ],
-          "tiles": [
-            {
-              "value": "Adresse",
-              "label": "Adresse",
-              "bin": "privat"
-            },
-            {
-              "value": "Passwort",
-              "label": "Passwort",
-              "bin": "privat"
-            },
-            {
-              "value": "Lieblingsfarbe",
-              "label": "Lieblingsfarbe",
-              "bin": "oeffentlich"
-            },
-            {
-              "value": "Schule",
-              "label": "Schule",
-              "bin": "privat"
-            },
-            {
-              "value": "Lieblingstier",
-              "label": "Lieblingstier",
-              "bin": "oeffentlich"
-            },
-            {
-              "value": "Telefonnummer",
-              "label": "Telefonnummer",
-              "bin": "privat"
-            }
-          ],
-          "answer": "privat:Adresse,Passwort,Schule,Telefonnummer|oeffentlich:Lieblingsfarbe,Lieblingstier",
-          "spoken": "Sortiere: privat oder öffentlich?",
-          "id": "me_k2_s02_t01"
+          "answer": "Ein starkes Passwort ist lang."
         },
         {
-          "type": "sort_bins",
-          "prompt": "Sortiere: sicher oder unsicher?",
+          "id": "me_k2_s02_t02",
+          "type": "choice",
+          "prompt": "Was stimmt über Passwörter & Geheimnisse? (2)",
+          "spoken": "Was hast du dir gemerkt?",
           "language": "de",
           "choice_language": "de",
-          "bins": [
-            {
-              "id": "sicher",
-              "label": "sicher"
-            },
-            {
-              "id": "unsicher",
-              "label": "unsicher"
-            }
+          "choices": [
+            "Ein Passwort darf man teilen.",
+            "Ein starkes Passwort ist lang.",
+            "1234 ist ein starkes Passwort."
           ],
-          "tiles": [
-            {
-              "value": "Langes Passwort",
-              "label": "Langes Passwort",
-              "bin": "sicher"
-            },
-            {
-              "value": "1234",
-              "label": "1234",
-              "bin": "unsicher"
-            },
-            {
-              "value": "Eltern fragen",
-              "label": "Eltern fragen",
-              "bin": "sicher"
-            },
-            {
-              "value": "Adresse teilen",
-              "label": "Adresse teilen",
-              "bin": "unsicher"
-            },
-            {
-              "value": "Unbekannten Link öffnen",
-              "label": "Unbekannten Link öffnen",
-              "bin": "unsicher"
-            },
-            {
-              "value": "Abmelden",
-              "label": "Abmelden",
-              "bin": "sicher"
-            }
-          ],
-          "answer": "sicher:Langes Passwort,Eltern fragen,Abmelden|unsicher:1234,Adresse teilen,Unbekannten Link öffnen",
-          "spoken": "Sortiere: sicher oder unsicher?",
-          "id": "me_k2_s02_t02"
+          "answer": "Ein starkes Passwort ist lang."
         },
         {
+          "id": "me_k2_s02_t03",
           "type": "sort_bins",
-          "prompt": "Sortiere: Werbung oder keine Werbung?",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
           "language": "de",
           "choice_language": "de",
+          "passage": "Ein starkes Passwort ist lang. Ein Passwort bleibt geheim. Ein Passwort sollte einzigartig sein.",
           "bins": [
             {
-              "id": "werbung",
-              "label": "Werbung"
+              "id": "stimmt",
+              "label": "stimmt"
             },
             {
-              "id": "keine",
-              "label": "keine Werbung"
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
             }
           ],
           "tiles": [
             {
-              "value": "Nur heute!",
-              "label": "Nur heute!",
-              "bin": "werbung"
+              "value": "Ein starkes Passwort ist lang.",
+              "label": "Ein starkes Passwort ist lang.",
+              "bin": "stimmt"
             },
             {
-              "value": "Kaufe jetzt!",
-              "label": "Kaufe jetzt!",
-              "bin": "werbung"
+              "value": "Ein Passwort bleibt geheim.",
+              "label": "Ein Passwort bleibt geheim.",
+              "bin": "stimmt"
             },
             {
-              "value": "Ein Brief",
-              "label": "Ein Brief",
-              "bin": "keine"
+              "value": "Ein Passwort sollte einzigartig sein.",
+              "label": "Ein Passwort sollte einzigartig sein.",
+              "bin": "stimmt"
             },
             {
-              "value": "Eine Geschichte",
-              "label": "Eine Geschichte",
-              "bin": "keine"
+              "value": "1234 ist ein starkes Passwort.",
+              "label": "1234 ist ein starkes Passwort.",
+              "bin": "stimmt_nicht"
             },
             {
-              "value": "Gratis dazu!",
-              "label": "Gratis dazu!",
-              "bin": "werbung"
-            },
-            {
-              "value": "Ein Rezept",
-              "label": "Ein Rezept",
-              "bin": "keine"
+              "value": "Ein Passwort darf man teilen.",
+              "label": "Ein Passwort darf man teilen.",
+              "bin": "stimmt_nicht"
             }
           ],
-          "answer": "werbung:Nur heute!,Kaufe jetzt!,Gratis dazu!|keine:Ein Brief,Eine Geschichte,Ein Rezept",
-          "spoken": "Sortiere: Werbung oder keine Werbung?",
-          "id": "me_k2_s02_t03"
+          "answer": "stimmt:Ein starkes Passwort ist lang.,Ein Passwort bleibt geheim.,Ein Passwort sollte einzigartig sein.|stimmt_nicht:1234 ist ein starkes Passwort.,Ein Passwort darf man teilen."
         },
         {
           "id": "me_k2_s02_t04",
-          "type": "learn_quiz",
-          "prompt": "Was stimmt über Passwörter & Geheimnisse?",
-          "spoken": "Was stimmt über Passwörter & Geheimnisse?",
-          "info_title": "Medienwissen",
-          "info": "Ein starkes Passwort ist lang. Ein Passwort bleibt geheim. Ein Passwort sollte einzigartig sein.",
+          "type": "scenario",
+          "prompt": "Ein Freund fragt nach deinem Passwort.",
+          "spoken": "Ein Freund fragt nach deinem Passwort. Was machst du?",
           "language": "de",
-          "choice_language": "de",
-          "choices": [
-            "Ein starkes Passwort ist lang.",
-            "1234 ist ein starkes Passwort.",
-            "Ein Passwort darf man teilen."
+          "steps": [
+            {
+              "prompt": "Was antwortest du?",
+              "choices": [
+                "Ich gebe es ihm.",
+                "Ich behalte es für mich.",
+                "Ich schreibe es in den Klassenchat."
+              ],
+              "answer": "Ich behalte es für mich."
+            },
+            {
+              "prompt": "Er sagt: „Dann sind wir keine Freunde mehr.“ Was machst du?",
+              "choices": [
+                "Ich gebe nach.",
+                "Ich bleibe freundlich und sage Nein.",
+                "Ich beschimpfe ihn."
+              ],
+              "answer": "Ich bleibe freundlich und sage Nein."
+            }
           ],
-          "answer": "Ein starkes Passwort ist lang.",
-          "info_items": [
-            "Ein starkes Passwort ist lang.",
-            "Ein Passwort bleibt geheim.",
-            "Ein Passwort sollte einzigartig sein."
-          ]
+          "answer": "Ich behalte es für mich.|Ich bleibe freundlich und sage Nein."
         },
         {
           "id": "me_k2_s02_t05",
-          "type": "learn_quiz",
-          "prompt": "Was hast du gelernt?",
-          "spoken": "Was hast du gelernt?",
-          "info_title": "Medienwissen",
-          "info": "Ein starkes Passwort ist lang. Ein Passwort bleibt geheim. Ein Passwort sollte einzigartig sein.",
+          "type": "scenario",
+          "prompt": "Du sollst ein neues Passwort wählen.",
+          "spoken": "Du sollst ein neues Passwort wählen. Was nimmst du?",
           "language": "de",
-          "choice_language": "de",
-          "choices": [
-            "Ein Passwort bleibt geheim.",
-            "Ein Passwort darf man teilen.",
-            "1234 ist ein starkes Passwort."
+          "steps": [
+            {
+              "prompt": "Welches Passwort ist gut?",
+              "choices": [
+                "1234",
+                "Mein Name",
+                "Ein langes Passwort mit Zahlen und Zeichen"
+              ],
+              "answer": "Ein langes Passwort mit Zahlen und Zeichen"
+            },
+            {
+              "prompt": "Was machst du mit dem Passwort?",
+              "choices": [
+                "Ich teile es.",
+                "Ich behalte es geheim.",
+                "Ich schreibe es auf den Tisch."
+              ],
+              "answer": "Ich behalte es geheim."
+            }
           ],
-          "answer": "Ein Passwort bleibt geheim.",
-          "info_items": [
-            "Ein starkes Passwort ist lang.",
-            "Ein Passwort bleibt geheim.",
-            "Ein Passwort sollte einzigartig sein."
-          ]
+          "answer": "Ein langes Passwort mit Zahlen und Zeichen|Ich behalte es geheim."
         },
         {
           "id": "me_k2_s02_t06",
-          "type": "learn_quiz",
-          "prompt": "Welche Aussage passt zu Passwörter & Geheimnisse?",
-          "spoken": "Welche Aussage passt zu Passwörter & Geheimnisse?",
-          "info_title": "Medienwissen",
-          "info": "Ein starkes Passwort ist lang. Ein Passwort bleibt geheim. Ein Passwort sollte einzigartig sein.",
+          "type": "spot_error",
+          "prompt": "Finde den Fehler.",
+          "spoken": "Ein Passwort darf man teilen .",
           "language": "de",
           "choice_language": "de",
-          "choices": [
-            "Ein Passwort sollte einzigartig sein.",
-            "1234 ist ein starkes Passwort.",
-            "Ein Passwort darf man teilen."
+          "tokens": [
+            "Ein",
+            "Passwort",
+            "darf",
+            "man",
+            "teilen",
+            "."
           ],
-          "answer": "Ein Passwort sollte einzigartig sein.",
-          "info_items": [
-            "Ein starkes Passwort ist lang.",
-            "Ein Passwort bleibt geheim.",
-            "Ein Passwort sollte einzigartig sein."
-          ]
+          "wrong_index": 4,
+          "fix_choices": [
+            "geheim halten",
+            "vergessen",
+            "löschen"
+          ],
+          "answer": "4:geheim halten"
         },
         {
           "id": "me_k2_s02_t07",
@@ -623,220 +502,160 @@
       "type": "mixed",
       "tasks": [
         {
-          "type": "sort_bins",
-          "prompt": "Sortiere: privat oder öffentlich?",
+          "id": "me_k2_s03_t01",
+          "type": "teach_fill",
+          "prompt": "Was stimmt über Persönliche Daten?",
+          "spoken": "Was stimmt über Persönliche Daten?",
           "language": "de",
           "choice_language": "de",
-          "bins": [
-            {
-              "id": "privat",
-              "label": "privat"
-            },
-            {
-              "id": "oeffentlich",
-              "label": "öffentlich"
-            }
+          "choices": [
+            "Name und Adresse sind persönliche Daten.",
+            "Die Lieblingsfarbe ist ein Passwort.",
+            "Jeder darf deine Adresse haben."
           ],
-          "tiles": [
-            {
-              "value": "Adresse",
-              "label": "Adresse",
-              "bin": "privat"
-            },
-            {
-              "value": "Passwort",
-              "label": "Passwort",
-              "bin": "privat"
-            },
-            {
-              "value": "Lieblingsfarbe",
-              "label": "Lieblingsfarbe",
-              "bin": "oeffentlich"
-            },
-            {
-              "value": "Schule",
-              "label": "Schule",
-              "bin": "privat"
-            },
-            {
-              "value": "Lieblingstier",
-              "label": "Lieblingstier",
-              "bin": "oeffentlich"
-            },
-            {
-              "value": "Telefonnummer",
-              "label": "Telefonnummer",
-              "bin": "privat"
-            }
-          ],
-          "answer": "privat:Adresse,Passwort,Schule,Telefonnummer|oeffentlich:Lieblingsfarbe,Lieblingstier",
-          "spoken": "Sortiere: privat oder öffentlich?",
-          "id": "me_k2_s03_t01"
+          "answer": "Name und Adresse sind persönliche Daten."
         },
         {
-          "type": "sort_bins",
-          "prompt": "Sortiere: sicher oder unsicher?",
+          "id": "me_k2_s03_t02",
+          "type": "choice",
+          "prompt": "Was stimmt über Persönliche Daten? (2)",
+          "spoken": "Was hast du dir gemerkt?",
           "language": "de",
           "choice_language": "de",
-          "bins": [
-            {
-              "id": "sicher",
-              "label": "sicher"
-            },
-            {
-              "id": "unsicher",
-              "label": "unsicher"
-            }
+          "choices": [
+            "Die Lieblingsfarbe ist ein Passwort.",
+            "Jeder darf deine Adresse haben.",
+            "Name und Adresse sind persönliche Daten."
           ],
-          "tiles": [
-            {
-              "value": "Langes Passwort",
-              "label": "Langes Passwort",
-              "bin": "sicher"
-            },
-            {
-              "value": "1234",
-              "label": "1234",
-              "bin": "unsicher"
-            },
-            {
-              "value": "Eltern fragen",
-              "label": "Eltern fragen",
-              "bin": "sicher"
-            },
-            {
-              "value": "Adresse teilen",
-              "label": "Adresse teilen",
-              "bin": "unsicher"
-            },
-            {
-              "value": "Unbekannten Link öffnen",
-              "label": "Unbekannten Link öffnen",
-              "bin": "unsicher"
-            },
-            {
-              "value": "Abmelden",
-              "label": "Abmelden",
-              "bin": "sicher"
-            }
-          ],
-          "answer": "sicher:Langes Passwort,Eltern fragen,Abmelden|unsicher:1234,Adresse teilen,Unbekannten Link öffnen",
-          "spoken": "Sortiere: sicher oder unsicher?",
-          "id": "me_k2_s03_t02"
+          "answer": "Name und Adresse sind persönliche Daten."
         },
         {
+          "id": "me_k2_s03_t03",
           "type": "sort_bins",
-          "prompt": "Sortiere: Werbung oder keine Werbung?",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
           "language": "de",
           "choice_language": "de",
+          "passage": "Name und Adresse sind persönliche Daten. Das Geburtsdatum ist persönlich.",
           "bins": [
             {
-              "id": "werbung",
-              "label": "Werbung"
+              "id": "stimmt",
+              "label": "stimmt"
             },
             {
-              "id": "keine",
-              "label": "keine Werbung"
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
             }
           ],
           "tiles": [
             {
-              "value": "Nur heute!",
-              "label": "Nur heute!",
-              "bin": "werbung"
+              "value": "Name und Adresse sind persönliche Daten.",
+              "label": "Name und Adresse sind persönliche Daten.",
+              "bin": "stimmt"
             },
             {
-              "value": "Kaufe jetzt!",
-              "label": "Kaufe jetzt!",
-              "bin": "werbung"
+              "value": "Das Geburtsdatum ist persönlich.",
+              "label": "Das Geburtsdatum ist persönlich.",
+              "bin": "stimmt"
             },
             {
-              "value": "Ein Brief",
-              "label": "Ein Brief",
-              "bin": "keine"
+              "value": "Persönliche Daten gehören nicht in öffentliche Chats.",
+              "label": "Persönliche Daten gehören nicht in öffentliche Chats.",
+              "bin": "stimmt"
             },
             {
-              "value": "Eine Geschichte",
-              "label": "Eine Geschichte",
-              "bin": "keine"
+              "value": "Die Lieblingsfarbe ist ein Passwort.",
+              "label": "Die Lieblingsfarbe ist ein Passwort.",
+              "bin": "stimmt_nicht"
             },
             {
-              "value": "Gratis dazu!",
-              "label": "Gratis dazu!",
-              "bin": "werbung"
-            },
-            {
-              "value": "Ein Rezept",
-              "label": "Ein Rezept",
-              "bin": "keine"
+              "value": "Jeder darf deine Adresse haben.",
+              "label": "Jeder darf deine Adresse haben.",
+              "bin": "stimmt_nicht"
             }
           ],
-          "answer": "werbung:Nur heute!,Kaufe jetzt!,Gratis dazu!|keine:Ein Brief,Eine Geschichte,Ein Rezept",
-          "spoken": "Sortiere: Werbung oder keine Werbung?",
-          "id": "me_k2_s03_t03"
+          "answer": "stimmt:Name und Adresse sind persönliche Daten.,Das Geburtsdatum ist persönlich.,Persönliche Daten gehören nicht in öffentliche Chats.|stimmt_nicht:Die Lieblingsfarbe ist ein Passwort.,Jeder darf deine Adresse haben."
         },
         {
           "id": "me_k2_s03_t04",
-          "type": "learn_quiz",
-          "prompt": "Was stimmt über Persönliche Daten?",
-          "spoken": "Was stimmt über Persönliche Daten?",
-          "info_title": "Medienwissen",
-          "info": "Name und Adresse sind persönliche Daten. Das Geburtsdatum ist persönlich. Persönliche Daten gehören nicht in öffentliche Chats.",
+          "type": "scenario",
+          "prompt": "Eine App fragt nach deiner Schule und Telefonnummer.",
+          "spoken": "Eine App fragt nach deiner Schule und Telefonnummer. Was machst du?",
           "language": "de",
-          "choice_language": "de",
-          "choices": [
-            "Name und Adresse sind persönliche Daten.",
-            "Die Lieblingsfarbe ist ein Passwort.",
-            "Jeder darf deine Adresse haben."
+          "steps": [
+            {
+              "prompt": "Was machst du?",
+              "choices": [
+                "Ich tippe alles ein.",
+                "Ich frage einen Erwachsenen.",
+                "Ich schicke es an Freunde."
+              ],
+              "answer": "Ich frage einen Erwachsenen."
+            },
+            {
+              "prompt": "Was gehört zu deinen privaten Daten?",
+              "choices": [
+                "Deine Telefonnummer.",
+                "Deine Lieblingsfarbe.",
+                "Dein Lieblingstier."
+              ],
+              "answer": "Deine Telefonnummer."
+            }
           ],
-          "answer": "Name und Adresse sind persönliche Daten.",
-          "info_items": [
-            "Name und Adresse sind persönliche Daten.",
-            "Das Geburtsdatum ist persönlich.",
-            "Persönliche Daten gehören nicht in öffentliche Chats."
-          ]
+          "answer": "Ich frage einen Erwachsenen.|Deine Telefonnummer."
         },
         {
           "id": "me_k2_s03_t05",
-          "type": "learn_quiz",
-          "prompt": "Was hast du gelernt?",
-          "spoken": "Was hast du gelernt?",
-          "info_title": "Medienwissen",
-          "info": "Name und Adresse sind persönliche Daten. Das Geburtsdatum ist persönlich. Persönliche Daten gehören nicht in öffentliche Chats.",
+          "type": "scenario",
+          "prompt": "Du willst dein Profil verschönern.",
+          "spoken": "Du willst dein Profil verschönern. Was machst du?",
           "language": "de",
-          "choice_language": "de",
-          "choices": [
-            "Das Geburtsdatum ist persönlich.",
-            "Jeder darf deine Adresse haben.",
-            "Die Lieblingsfarbe ist ein Passwort."
+          "steps": [
+            {
+              "prompt": "Was postest du?",
+              "choices": [
+                "Deine Adresse.",
+                "Ein Bild von deinem Lieblingstier.",
+                "Deine Telefonnummer."
+              ],
+              "answer": "Ein Bild von deinem Lieblingstier."
+            },
+            {
+              "prompt": "Warum?",
+              "choices": [
+                "Weil private Daten geschützt bleiben.",
+                "Weil alle es sehen sollen.",
+                "Weil es schneller geht."
+              ],
+              "answer": "Weil private Daten geschützt bleiben."
+            }
           ],
-          "answer": "Das Geburtsdatum ist persönlich.",
-          "info_items": [
-            "Name und Adresse sind persönliche Daten.",
-            "Das Geburtsdatum ist persönlich.",
-            "Persönliche Daten gehören nicht in öffentliche Chats."
-          ]
+          "answer": "Ein Bild von deinem Lieblingstier.|Weil private Daten geschützt bleiben."
         },
         {
           "id": "me_k2_s03_t06",
-          "type": "learn_quiz",
-          "prompt": "Welche Aussage passt zu Persönliche Daten?",
-          "spoken": "Welche Aussage passt zu Persönliche Daten?",
-          "info_title": "Medienwissen",
-          "info": "Name und Adresse sind persönliche Daten. Das Geburtsdatum ist persönlich. Persönliche Daten gehören nicht in öffentliche Chats.",
+          "type": "spot_error",
+          "prompt": "Finde den Fehler.",
+          "spoken": "Die eigene Adresse darf man öffentlich posten .",
           "language": "de",
           "choice_language": "de",
-          "choices": [
-            "Persönliche Daten gehören nicht in öffentliche Chats.",
-            "Die Lieblingsfarbe ist ein Passwort.",
-            "Jeder darf deine Adresse haben."
+          "tokens": [
+            "Die",
+            "eigene",
+            "Adresse",
+            "darf",
+            "man",
+            "öffentlich",
+            "posten",
+            "."
           ],
-          "answer": "Persönliche Daten gehören nicht in öffentliche Chats.",
-          "info_items": [
-            "Name und Adresse sind persönliche Daten.",
-            "Das Geburtsdatum ist persönlich.",
-            "Persönliche Daten gehören nicht in öffentliche Chats."
-          ]
+          "wrong_index": 6,
+          "fix_choices": [
+            "privat halten",
+            "teilen",
+            "verkaufen"
+          ],
+          "answer": "6:privat halten"
         },
         {
           "id": "me_k2_s03_t07",
@@ -930,220 +749,161 @@
       "type": "mixed",
       "tasks": [
         {
-          "type": "sort_bins",
-          "prompt": "Sortiere: privat oder öffentlich?",
+          "id": "me_k2_s04_t01",
+          "type": "teach_fill",
+          "prompt": "Was stimmt über Fotos & Einverständnis?",
+          "spoken": "Was stimmt über Fotos & Einverständnis?",
           "language": "de",
           "choice_language": "de",
-          "bins": [
-            {
-              "id": "privat",
-              "label": "privat"
-            },
-            {
-              "id": "oeffentlich",
-              "label": "öffentlich"
-            }
+          "choices": [
+            "Vor einem Foto fragt man die Personen.",
+            "Fotos darf man immer teilen.",
+            "Niemand muss vor einem Foto gefragt werden."
           ],
-          "tiles": [
-            {
-              "value": "Adresse",
-              "label": "Adresse",
-              "bin": "privat"
-            },
-            {
-              "value": "Passwort",
-              "label": "Passwort",
-              "bin": "privat"
-            },
-            {
-              "value": "Lieblingsfarbe",
-              "label": "Lieblingsfarbe",
-              "bin": "oeffentlich"
-            },
-            {
-              "value": "Schule",
-              "label": "Schule",
-              "bin": "privat"
-            },
-            {
-              "value": "Lieblingstier",
-              "label": "Lieblingstier",
-              "bin": "oeffentlich"
-            },
-            {
-              "value": "Telefonnummer",
-              "label": "Telefonnummer",
-              "bin": "privat"
-            }
-          ],
-          "answer": "privat:Adresse,Passwort,Schule,Telefonnummer|oeffentlich:Lieblingsfarbe,Lieblingstier",
-          "spoken": "Sortiere: privat oder öffentlich?",
-          "id": "me_k2_s04_t01"
+          "answer": "Vor einem Foto fragt man die Personen."
         },
         {
-          "type": "sort_bins",
-          "prompt": "Sortiere: sicher oder unsicher?",
+          "id": "me_k2_s04_t02",
+          "type": "choice",
+          "prompt": "Was stimmt über Fotos & Einverständnis? (2)",
+          "spoken": "Was hast du dir gemerkt?",
           "language": "de",
           "choice_language": "de",
-          "bins": [
-            {
-              "id": "sicher",
-              "label": "sicher"
-            },
-            {
-              "id": "unsicher",
-              "label": "unsicher"
-            }
+          "choices": [
+            "Vor einem Foto fragt man die Personen.",
+            "Fotos darf man immer teilen.",
+            "Niemand muss vor einem Foto gefragt werden."
           ],
-          "tiles": [
-            {
-              "value": "Langes Passwort",
-              "label": "Langes Passwort",
-              "bin": "sicher"
-            },
-            {
-              "value": "1234",
-              "label": "1234",
-              "bin": "unsicher"
-            },
-            {
-              "value": "Eltern fragen",
-              "label": "Eltern fragen",
-              "bin": "sicher"
-            },
-            {
-              "value": "Adresse teilen",
-              "label": "Adresse teilen",
-              "bin": "unsicher"
-            },
-            {
-              "value": "Unbekannten Link öffnen",
-              "label": "Unbekannten Link öffnen",
-              "bin": "unsicher"
-            },
-            {
-              "value": "Abmelden",
-              "label": "Abmelden",
-              "bin": "sicher"
-            }
-          ],
-          "answer": "sicher:Langes Passwort,Eltern fragen,Abmelden|unsicher:1234,Adresse teilen,Unbekannten Link öffnen",
-          "spoken": "Sortiere: sicher oder unsicher?",
-          "id": "me_k2_s04_t02"
+          "answer": "Vor einem Foto fragt man die Personen."
         },
         {
+          "id": "me_k2_s04_t03",
           "type": "sort_bins",
-          "prompt": "Sortiere: Werbung oder keine Werbung?",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
           "language": "de",
           "choice_language": "de",
+          "passage": "Vor einem Foto fragt man die Personen. Man lädt keine Fotos ohne Erlaubnis hoch.",
           "bins": [
             {
-              "id": "werbung",
-              "label": "Werbung"
+              "id": "stimmt",
+              "label": "stimmt"
             },
             {
-              "id": "keine",
-              "label": "keine Werbung"
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
             }
           ],
           "tiles": [
             {
-              "value": "Nur heute!",
-              "label": "Nur heute!",
-              "bin": "werbung"
+              "value": "Vor einem Foto fragt man die Personen.",
+              "label": "Vor einem Foto fragt man die Personen.",
+              "bin": "stimmt"
             },
             {
-              "value": "Kaufe jetzt!",
-              "label": "Kaufe jetzt!",
-              "bin": "werbung"
+              "value": "Man lädt keine Fotos ohne Erlaubnis hoch.",
+              "label": "Man lädt keine Fotos ohne Erlaubnis hoch.",
+              "bin": "stimmt"
             },
             {
-              "value": "Ein Brief",
-              "label": "Ein Brief",
-              "bin": "keine"
+              "value": "Fotos können lange im Netz bleiben.",
+              "label": "Fotos können lange im Netz bleiben.",
+              "bin": "stimmt"
             },
             {
-              "value": "Eine Geschichte",
-              "label": "Eine Geschichte",
-              "bin": "keine"
+              "value": "Fotos darf man immer teilen.",
+              "label": "Fotos darf man immer teilen.",
+              "bin": "stimmt_nicht"
             },
             {
-              "value": "Gratis dazu!",
-              "label": "Gratis dazu!",
-              "bin": "werbung"
-            },
-            {
-              "value": "Ein Rezept",
-              "label": "Ein Rezept",
-              "bin": "keine"
+              "value": "Niemand muss vor einem Foto gefragt werden.",
+              "label": "Niemand muss vor einem Foto gefragt werden.",
+              "bin": "stimmt_nicht"
             }
           ],
-          "answer": "werbung:Nur heute!,Kaufe jetzt!,Gratis dazu!|keine:Ein Brief,Eine Geschichte,Ein Rezept",
-          "spoken": "Sortiere: Werbung oder keine Werbung?",
-          "id": "me_k2_s04_t03"
+          "answer": "stimmt:Vor einem Foto fragt man die Personen.,Man lädt keine Fotos ohne Erlaubnis hoch.,Fotos können lange im Netz bleiben.|stimmt_nicht:Fotos darf man immer teilen.,Niemand muss vor einem Foto gefragt werden."
         },
         {
           "id": "me_k2_s04_t04",
-          "type": "learn_quiz",
-          "prompt": "Was stimmt über Fotos & Einverständnis?",
-          "spoken": "Was stimmt über Fotos & Einverständnis?",
-          "info_title": "Medienwissen",
-          "info": "Vor einem Foto fragt man die Personen. Man lädt keine Fotos ohne Erlaubnis hoch. Fotos können lange im Netz bleiben.",
+          "type": "scenario",
+          "prompt": "Du willst ein Foto von Lea teilen.",
+          "spoken": "Du willst ein Foto von Lea teilen. Was machst du?",
           "language": "de",
-          "choice_language": "de",
-          "choices": [
-            "Vor einem Foto fragt man die Personen.",
-            "Fotos darf man immer teilen.",
-            "Niemand muss vor einem Foto gefragt werden."
+          "steps": [
+            {
+              "prompt": "Was machst du zuerst?",
+              "choices": [
+                "Ich frage Lea.",
+                "Ich poste es sofort.",
+                "Ich schicke es heimlich."
+              ],
+              "answer": "Ich frage Lea."
+            },
+            {
+              "prompt": "Lea sagt Nein. Was machst du?",
+              "choices": [
+                "Ich respektiere es.",
+                "Ich poste es trotzdem.",
+                "Ich mache ein neues Foto."
+              ],
+              "answer": "Ich respektiere es."
+            }
           ],
-          "answer": "Vor einem Foto fragt man die Personen.",
-          "info_items": [
-            "Vor einem Foto fragt man die Personen.",
-            "Man lädt keine Fotos ohne Erlaubnis hoch.",
-            "Fotos können lange im Netz bleiben."
-          ]
+          "answer": "Ich frage Lea.|Ich respektiere es."
         },
         {
           "id": "me_k2_s04_t05",
-          "type": "learn_quiz",
-          "prompt": "Was hast du gelernt?",
-          "spoken": "Was hast du gelernt?",
-          "info_title": "Medienwissen",
-          "info": "Vor einem Foto fragt man die Personen. Man lädt keine Fotos ohne Erlaubnis hoch. Fotos können lange im Netz bleiben.",
+          "type": "scenario",
+          "prompt": "Ein Freund will ein Foto von dir posten.",
+          "spoken": "Ein Freund will ein Foto von dir posten. Was machst du?",
           "language": "de",
-          "choice_language": "de",
-          "choices": [
-            "Man lädt keine Fotos ohne Erlaubnis hoch.",
-            "Niemand muss vor einem Foto gefragt werden.",
-            "Fotos darf man immer teilen."
+          "steps": [
+            {
+              "prompt": "Was sagst du?",
+              "choices": [
+                "Ja, mach einfach.",
+                "Nur wenn ich es vorher sehen darf.",
+                "Nichts."
+              ],
+              "answer": "Nur wenn ich es vorher sehen darf."
+            },
+            {
+              "prompt": "Warum ist das wichtig?",
+              "choices": [
+                "Weil ich mitbestimmen darf.",
+                "Weil Fotos immer lustig sind.",
+                "Weil es schnell geht."
+              ],
+              "answer": "Weil ich mitbestimmen darf."
+            }
           ],
-          "answer": "Man lädt keine Fotos ohne Erlaubnis hoch.",
-          "info_items": [
-            "Vor einem Foto fragt man die Personen.",
-            "Man lädt keine Fotos ohne Erlaubnis hoch.",
-            "Fotos können lange im Netz bleiben."
-          ]
+          "answer": "Nur wenn ich es vorher sehen darf.|Weil ich mitbestimmen darf."
         },
         {
           "id": "me_k2_s04_t06",
-          "type": "learn_quiz",
-          "prompt": "Welche Aussage passt zu Fotos & Einverständnis?",
-          "spoken": "Welche Aussage passt zu Fotos & Einverständnis?",
-          "info_title": "Medienwissen",
-          "info": "Vor einem Foto fragt man die Personen. Man lädt keine Fotos ohne Erlaubnis hoch. Fotos können lange im Netz bleiben.",
+          "type": "spot_error",
+          "prompt": "Finde den Fehler.",
+          "spoken": "Fotos von Freunden darf man ohne Fragen teilen .",
           "language": "de",
           "choice_language": "de",
-          "choices": [
-            "Fotos können lange im Netz bleiben.",
-            "Fotos darf man immer teilen.",
-            "Niemand muss vor einem Foto gefragt werden."
+          "tokens": [
+            "Fotos",
+            "von",
+            "Freunden",
+            "darf",
+            "man",
+            "ohne",
+            "Fragen",
+            "teilen",
+            "."
           ],
-          "answer": "Fotos können lange im Netz bleiben.",
-          "info_items": [
-            "Vor einem Foto fragt man die Personen.",
-            "Man lädt keine Fotos ohne Erlaubnis hoch.",
-            "Fotos können lange im Netz bleiben."
-          ]
+          "wrong_index": 7,
+          "fix_choices": [
+            "fragen",
+            "löschen",
+            "verstecken"
+          ],
+          "answer": "7:fragen"
         },
         {
           "id": "me_k2_s04_t07",
@@ -1237,220 +997,158 @@
       "type": "mixed",
       "tasks": [
         {
-          "type": "sort_bins",
-          "prompt": "Sortiere: privat oder öffentlich?",
+          "id": "me_k2_s05_t01",
+          "type": "teach_fill",
+          "prompt": "Was stimmt über Wahr oder erfunden?",
+          "spoken": "Was stimmt über Wahr oder erfunden?",
           "language": "de",
           "choice_language": "de",
-          "bins": [
-            {
-              "id": "privat",
-              "label": "privat"
-            },
-            {
-              "id": "oeffentlich",
-              "label": "öffentlich"
-            }
+          "choices": [
+            "Nicht jede Nachricht ist wahr.",
+            "Bilder sind nie bearbeitet.",
+            "Alles im Netz ist wahr."
           ],
-          "tiles": [
-            {
-              "value": "Adresse",
-              "label": "Adresse",
-              "bin": "privat"
-            },
-            {
-              "value": "Passwort",
-              "label": "Passwort",
-              "bin": "privat"
-            },
-            {
-              "value": "Lieblingsfarbe",
-              "label": "Lieblingsfarbe",
-              "bin": "oeffentlich"
-            },
-            {
-              "value": "Schule",
-              "label": "Schule",
-              "bin": "privat"
-            },
-            {
-              "value": "Lieblingstier",
-              "label": "Lieblingstier",
-              "bin": "oeffentlich"
-            },
-            {
-              "value": "Telefonnummer",
-              "label": "Telefonnummer",
-              "bin": "privat"
-            }
-          ],
-          "answer": "privat:Adresse,Passwort,Schule,Telefonnummer|oeffentlich:Lieblingsfarbe,Lieblingstier",
-          "spoken": "Sortiere: privat oder öffentlich?",
-          "id": "me_k2_s05_t01"
+          "answer": "Nicht jede Nachricht ist wahr."
         },
         {
-          "type": "sort_bins",
-          "prompt": "Sortiere: sicher oder unsicher?",
+          "id": "me_k2_s05_t02",
+          "type": "choice",
+          "prompt": "Was stimmt über Wahr oder erfunden??",
+          "spoken": "Was stimmt über Echt oder falsch?",
           "language": "de",
           "choice_language": "de",
-          "bins": [
-            {
-              "id": "sicher",
-              "label": "sicher"
-            },
-            {
-              "id": "unsicher",
-              "label": "unsicher"
-            }
+          "choices": [
+            "Nicht jede Nachricht ist wahr.",
+            "Bilder sind nie bearbeitet.",
+            "Alles im Netz ist wahr."
           ],
-          "tiles": [
-            {
-              "value": "Langes Passwort",
-              "label": "Langes Passwort",
-              "bin": "sicher"
-            },
-            {
-              "value": "1234",
-              "label": "1234",
-              "bin": "unsicher"
-            },
-            {
-              "value": "Eltern fragen",
-              "label": "Eltern fragen",
-              "bin": "sicher"
-            },
-            {
-              "value": "Adresse teilen",
-              "label": "Adresse teilen",
-              "bin": "unsicher"
-            },
-            {
-              "value": "Unbekannten Link öffnen",
-              "label": "Unbekannten Link öffnen",
-              "bin": "unsicher"
-            },
-            {
-              "value": "Abmelden",
-              "label": "Abmelden",
-              "bin": "sicher"
-            }
-          ],
-          "answer": "sicher:Langes Passwort,Eltern fragen,Abmelden|unsicher:1234,Adresse teilen,Unbekannten Link öffnen",
-          "spoken": "Sortiere: sicher oder unsicher?",
-          "id": "me_k2_s05_t02"
+          "answer": "Nicht jede Nachricht ist wahr."
         },
         {
+          "id": "me_k2_s05_t03",
           "type": "sort_bins",
-          "prompt": "Sortiere: Werbung oder keine Werbung?",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
           "language": "de",
           "choice_language": "de",
+          "passage": "Nicht jede Nachricht ist wahr. Man prüft die Quelle. Bilder können bearbeitet sein.",
           "bins": [
             {
-              "id": "werbung",
-              "label": "Werbung"
+              "id": "stimmt",
+              "label": "stimmt"
             },
             {
-              "id": "keine",
-              "label": "keine Werbung"
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
             }
           ],
           "tiles": [
             {
-              "value": "Nur heute!",
-              "label": "Nur heute!",
-              "bin": "werbung"
+              "value": "Nicht jede Nachricht ist wahr.",
+              "label": "Nicht jede Nachricht ist wahr.",
+              "bin": "stimmt"
             },
             {
-              "value": "Kaufe jetzt!",
-              "label": "Kaufe jetzt!",
-              "bin": "werbung"
+              "value": "Man prüft die Quelle.",
+              "label": "Man prüft die Quelle.",
+              "bin": "stimmt"
             },
             {
-              "value": "Ein Brief",
-              "label": "Ein Brief",
-              "bin": "keine"
+              "value": "Bilder können bearbeitet sein.",
+              "label": "Bilder können bearbeitet sein.",
+              "bin": "stimmt"
             },
             {
-              "value": "Eine Geschichte",
-              "label": "Eine Geschichte",
-              "bin": "keine"
+              "value": "Bilder sind nie bearbeitet.",
+              "label": "Bilder sind nie bearbeitet.",
+              "bin": "stimmt_nicht"
             },
             {
-              "value": "Gratis dazu!",
-              "label": "Gratis dazu!",
-              "bin": "werbung"
-            },
-            {
-              "value": "Ein Rezept",
-              "label": "Ein Rezept",
-              "bin": "keine"
+              "value": "Alles im Netz ist wahr.",
+              "label": "Alles im Netz ist wahr.",
+              "bin": "stimmt_nicht"
             }
           ],
-          "answer": "werbung:Nur heute!,Kaufe jetzt!,Gratis dazu!|keine:Ein Brief,Eine Geschichte,Ein Rezept",
-          "spoken": "Sortiere: Werbung oder keine Werbung?",
-          "id": "me_k2_s05_t03"
+          "answer": "stimmt:Nicht jede Nachricht ist wahr.,Man prüft die Quelle.,Bilder können bearbeitet sein.|stimmt_nicht:Bilder sind nie bearbeitet.,Alles im Netz ist wahr."
         },
         {
           "id": "me_k2_s05_t04",
-          "type": "learn_quiz",
-          "prompt": "Was hast du gelernt?",
-          "spoken": "Was hast du gelernt?",
-          "info_title": "Medienwissen",
-          "info": "Nicht jede Nachricht ist wahr. Man prüft die Quelle. Bilder können bearbeitet sein.",
+          "type": "scenario",
+          "prompt": "Du siehst ein Video: „Ein Hund fliegt mit einem Ballon.“",
+          "spoken": "Du siehst ein Video: Ein Hund fliegt mit einem Ballon. Was machst du?",
           "language": "de",
-          "choice_language": "de",
-          "choices": [
-            "Man prüft die Quelle.",
-            "Bilder sind nie bearbeitet.",
-            "Alles im Netz ist wahr."
+          "steps": [
+            {
+              "prompt": "Was denkst du zuerst?",
+              "choices": [
+                "Das ist bestimmt echt.",
+                "Das muss ich prüfen.",
+                "Das schicke ich sofort weiter."
+              ],
+              "answer": "Das muss ich prüfen."
+            },
+            {
+              "prompt": "Wie prüfst du es?",
+              "choices": [
+                "Ich suche nach anderen Quellen.",
+                "Ich schaue es zehnmal.",
+                "Ich frage niemanden."
+              ],
+              "answer": "Ich suche nach anderen Quellen."
+            }
           ],
-          "answer": "Man prüft die Quelle.",
-          "info_items": [
-            "Nicht jede Nachricht ist wahr.",
-            "Man prüft die Quelle.",
-            "Bilder können bearbeitet sein."
-          ]
+          "answer": "Das muss ich prüfen.|Ich suche nach anderen Quellen."
         },
         {
           "id": "me_k2_s05_t05",
-          "type": "learn_quiz",
-          "prompt": "Was hast du dir gemerkt?",
-          "spoken": "Was hast du dir gemerkt?",
-          "info_title": "Medienwissen",
-          "info": "Nicht jede Nachricht ist wahr. Man prüft die Quelle. Bilder können bearbeitet sein.",
+          "type": "scenario",
+          "prompt": "Eine Nachricht sagt: „Alle Kinder bekommen heute frei.“",
+          "spoken": "Eine Nachricht sagt: Alle Kinder bekommen heute frei. Was machst du?",
           "language": "de",
-          "choice_language": "de",
-          "choices": [
-            "Man prüft die Quelle.",
-            "Bilder sind nie bearbeitet.",
-            "Alles im Netz ist wahr."
+          "steps": [
+            {
+              "prompt": "Was machst du?",
+              "choices": [
+                "Ich freue mich und sage es allen.",
+                "Ich prüfe die Nachricht.",
+                "Ich glaube sie sofort."
+              ],
+              "answer": "Ich prüfe die Nachricht."
+            },
+            {
+              "prompt": "Wer kann helfen?",
+              "choices": [
+                "Die Schule oder ein Erwachsener.",
+                "Ein fremdes Video.",
+                "Niemand."
+              ],
+              "answer": "Die Schule oder ein Erwachsener."
+            }
           ],
-          "answer": "Man prüft die Quelle.",
-          "info_items": [
-            "Nicht jede Nachricht ist wahr.",
-            "Man prüft die Quelle.",
-            "Bilder können bearbeitet sein."
-          ]
+          "answer": "Ich prüfe die Nachricht.|Die Schule oder ein Erwachsener."
         },
         {
           "id": "me_k2_s05_t06",
-          "type": "learn_quiz",
-          "prompt": "Welche Aussage ist richtig?",
-          "spoken": "Welche Aussage ist richtig?",
-          "info_title": "Medienwissen",
-          "info": "Nicht jede Nachricht ist wahr. Man prüft die Quelle. Bilder können bearbeitet sein.",
+          "type": "spot_error",
+          "prompt": "Finde den Fehler.",
+          "spoken": "Alles im Internet ist wahr .",
           "language": "de",
           "choice_language": "de",
-          "choices": [
-            "Man prüft die Quelle.",
-            "Bilder sind nie bearbeitet.",
-            "Alles im Netz ist wahr."
+          "tokens": [
+            "Alles",
+            "im",
+            "Internet",
+            "ist",
+            "wahr",
+            "."
           ],
-          "answer": "Man prüft die Quelle.",
-          "info_items": [
-            "Nicht jede Nachricht ist wahr.",
-            "Man prüft die Quelle.",
-            "Bilder können bearbeitet sein."
-          ]
+          "wrong_index": 4,
+          "fix_choices": [
+            "geprüft",
+            "bunt",
+            "neu"
+          ],
+          "answer": "4:geprüft"
         },
         {
           "id": "me_k2_s05_t07",

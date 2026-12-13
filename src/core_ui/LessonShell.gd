@@ -21,6 +21,131 @@ const FILL_SAD_HD := preload("res://assets/mascot/hd/fill_sad.png")
 const CHECK_ICON := preload("res://assets/ui/icon_check.png")
 const CROSS_ICON := preload("res://assets/ui/icon_cross.png")
 const SPEAKER_ICON := preload("res://assets/ui/icon_speaker.png")
+const STICKER_UNLOCK_SCENE := preload("res://src/core_ui/StickerUnlockView.tscn")
+const HOME_SCENE := "res://main.tscn"
+
+const GRAMMAR_HINTS := [
+	{
+		"words": ["adjektiv", "adjektive", "wiewort", "wiewörter"],
+		"hint": "Adjektive sind Wiewörter. Sie beschreiben, wie jemand oder etwas ist. Frage: Wie ist das Haus? – Das Haus ist groß."
+	},
+	{
+		"words": ["nomen", "nomens", "namenwort", "substantiv"],
+		"hint": "Nomen sind Namenwörter für Menschen, Tiere, Dinge und Gedanken. Man schreibt sie groß. Prüfe, ob „der“, „die“ oder „das“ davor passt."
+	},
+	{
+		"words": ["verb", "verben", "tunwort", "zeitwort"],
+		"hint": "Verben sind Tunwörter. Sie sagen, was jemand tut. Prüfe, ob du „ich ...“, „du ...“ oder „er ...“ davor setzen kannst."
+	},
+	{
+		"words": ["artikel", "artikels", "begleiter"],
+		"hint": "Artikel begleiten Nomen: der, die, das, ein, eine. Sie zeigen das Geschlecht des Nomens."
+	},
+	{
+		"words": ["pronomen", "fürwort"],
+		"hint": "Pronomen ersetzen ein Nomen: ich, du, er, sie, es, wir, ihr, sie. Statt „Mia liest“ kann man „Sie liest“ sagen."
+	},
+	{
+		"words": ["präposition", "präpositionen", "verhältniswort"],
+		"hint": "Präpositionen sind Verhältniswörter: in, auf, unter, neben, vor, hinter, über. Sie sagen, wo oder wann etwas ist."
+	},
+	{
+		"words": ["konjunktion", "konjunktionen", "bindewort"],
+		"hint": "Konjunktionen verbinden Wörter oder Sätze: und, oder, aber, weil, dass. Sie kleben Sätze zusammen."
+	},
+	{
+		"words": ["adverb", "adverbien", "umstandswort"],
+		"hint": "Adverbien beschreiben Umstände: heute, hier, gern. Sie sagen, wie, wann oder wo etwas passiert."
+	},
+	{
+		"words": ["subjekt", "subjekts", "satzgegenstand"],
+		"hint": "Das Subjekt ist der Handelnde im Satz. Frage: Wer oder was tut etwas?"
+	},
+	{
+		"words": ["prädikat", "prädikats", "satzaussage"],
+		"hint": "Das Prädikat ist das Verb im Satz. Frage: Was tut das Subjekt?"
+	},
+	{
+		"words": ["objekt", "objekts", "satzergänzung"],
+		"hint": "Das Objekt ergänzt den Satz. Frage: Wen oder was?"
+	},
+	{
+		"words": ["fall", "fälle", "fällen", "nominativ", "genitiv", "dativ", "akkusativ"],
+		"hint": "Die vier Fälle: Nominativ (wer?), Genitiv (wessen?), Dativ (wem?), Akkusativ (wen?)."
+	},
+	{
+		"words": ["zeitform", "zeitformen", "gegenwart", "vergangenheit", "präteritum", "perfekt", "futur", "präsens"],
+		"hint": "Zeitformen: Präsens (jetzt), Präteritum (gestern), Perfekt (habe gemacht), Futur (werde machen)."
+	},
+	{
+		"words": ["einzahl", "mehrzahl", "singular", "plural"],
+		"hint": "Einzahl = ein Ding, Mehrzahl = mehrere. Prüfe, wie viele gemeint sind."
+	},
+	{
+		"words": ["silbe", "silben", "silbentrennung"],
+		"hint": "Silben sind Sprechstücke. Klatsche das Wort langsam und zähle die Klatscher."
+	},
+	{
+		"words": ["vokal", "vokale", "konsonant", "konsonanten"],
+		"hint": "Vokale sind a, e, i, o, u (und ä, ö, ü). Konsonanten sind alle anderen Buchstaben."
+	},
+	{
+		"words": ["anlaut", "anlaute"],
+		"hint": "Der Anlaut ist der erste Laut eines Wortes. Höre genau auf den ersten Laut."
+	},
+	{
+		"words": ["reim", "reime", "reimen", "reimt"],
+		"hint": "Wörter reimen sich, wenn sie am Ende gleich klingen. Höre auf die letzten Laute."
+	},
+	{
+		"words": ["wörtliche rede", "wörtlichen rede"],
+		"hint": "Wörtliche Rede steht in Anführungszeichen. Der Begleitsatz zeigt, wer spricht."
+	},
+	{
+		"words": ["satzzeichen", "satzzeichens"],
+		"hint": "Satzzeichen zeigen, wie ein Satz endet: Punkt (.), Fragezeichen (?), Ausrufezeichen (!)."
+	},
+	{
+		"words": ["großschreibung", "kleinschreibung", "groß- und kleinschreibung", "groß-/kleinschreibung"],
+		"hint": "Nomen schreibt man groß. Am Satzanfang wird das erste Wort großgeschrieben."
+	},
+	{
+		"words": ["das oder dass", "das/dass"],
+		"hint": "„das“ ist Artikel oder Pronomen (das Haus, das ich sehe). „dass“ ist eine Konjunktion (Ich hoffe, dass ...)."
+	},
+	{
+		"words": ["s, ss oder ß", "ss oder ß"],
+		"hint": "Nach kurzem Vokal schreibt man oft ss (Fluss), nach langem Vokal ß (Fuß)."
+	},
+	{
+		"words": ["komma", "kommas"],
+		"hint": "Ein Komma trennt Aufzählungen und steht vor Bindewörtern wie „aber“ oder „weil“."
+	},
+	{
+		"words": ["steigern", "steigere", "steigerung", "gesteigert"],
+		"hint": "Adjektive kann man steigern: Grundform, Vergleichsform, Superlativ."
+	},
+	{
+		"words": ["zusammengesetzte nomen", "zusammengesetzten nomen", "zusammengesetztes nomen"],
+		"hint": "Zusammengesetzte Nomen bestehen aus zwei Wörtern. Das zweite Wort bestimmt das Geschlecht."
+	},
+	{
+		"words": ["wortfamilie", "wortfamilien", "wortstamm", "wortstämme"],
+		"hint": "Wörter einer Wortfamilie haben denselben Wortstamm. Sie gehören inhaltlich zusammen."
+	},
+	{
+		"words": ["wortart", "wortarten"],
+		"hint": "Die wichtigsten Wortarten: Nomen (Namenwörter), Verben (Tunwörter), Adjektive (Wiewörter) und Artikel (Begleiter)."
+	},
+	{
+		"words": ["satzglied", "satzglieder"],
+		"hint": "Satzglieder sind Teile eines Satzes: Subjekt, Prädikat und Objekt. Frage: Wer? Was tut? Wen oder was?"
+	},
+	{
+		"words": ["satzbau", "satzbausteine"],
+		"hint": "Ein Satz besteht aus Subjekt, Prädikat und oft einem Objekt. Frage: Wer tut was?"
+	},
+]
 
 var _subject: Dictionary = {}
 var _task: Dictionary = {}
@@ -79,6 +204,10 @@ var _experiment_confirm: Button
 var _scenario_steps: Array = []
 var _scenario_index := 0
 var _scenario_answers: Array[String] = []
+var _scenario_selected := ""
+var _scenario_selected_label := ""
+var _scenario_choice_buttons: Array[Button] = []
+var _scenario_continue: Button
 var _scenario_box: VBoxContainer
 var _source_selected: Array[String] = []
 var _extra_sliders: Array[HSlider] = []
@@ -106,6 +235,8 @@ var _header_hidden := false
 
 const HEADER_HEIGHT := 76.0
 var _exit_overlay: Control
+var _session_stickers: Array[Dictionary] = []
+var _sticker_unlock_view: Control
 
 @onready var back_button: Button = $TopBar/HBox/BackButton
 @onready var subject_icon: TextureRect = $TopBar/HBox/SubjectPill/Row/SubjectIcon
@@ -118,7 +249,8 @@ var _exit_overlay: Control
 @onready var fill_button: TextureButton = $Main/HBox/MascotColumn/FillButton
 @onready var speaker_button: SpeakerButton = $Main/HBox/MascotColumn/SpeakerButton
 @onready var fill_name: Label = $Main/HBox/MascotColumn/FillName
-@onready var speech_label: Label = $Main/HBox/MascotColumn/SpeechBubble/SpeechLabel
+@onready var speech_label: Label = $Main/HBox/MascotColumn/SpeechBubble/SpeechScroll/SpeechLabel
+@onready var speech_scroll: ScrollContainer = $Main/HBox/MascotColumn/SpeechBubble/SpeechScroll
 @onready var _speech_bubble_panel: PanelContainer = $Main/HBox/MascotColumn/SpeechBubble
 @onready var mascot_column: VBoxContainer = $Main/HBox/MascotColumn
 @onready var actions_column: VBoxContainer = $Main/HBox/MascotColumn/Actions
@@ -157,8 +289,8 @@ func _ready() -> void:
 	FillTheme.style_label(passage_label, 21, FillTheme.INK, false)
 	FillTheme.style_title(fill_name, 20, FillTheme.TEAL_DEEP)
 	FillTheme.style_label(speech_label, 17, FillTheme.TEAL_DEEP, true)
-	speech_label.max_lines_visible = 4
-	speech_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	speech_label.max_lines_visible = -1
+	speech_label.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
 	FillTheme.style_title(goal_label, 17, FillTheme.TEAL_DEEP)
 	FillTheme.style_title(result_title, 32, FillTheme.TEAL_DEEP)
 	FillTheme.style_title(result_stats, 24, FillTheme.INK)
@@ -173,6 +305,7 @@ func _ready() -> void:
 	fill_button.pressed.connect(_on_speak_requested)
 	speaker_button.speak_requested.connect(_on_speak_requested)
 	TTSManager.speak_unavailable.connect(_on_tts_unavailable)
+	TTSManager.speak_loading.connect(_on_speak_loading)
 	TTSManager.speak_started.connect(_on_speak_started)
 	TTSManager.speak_finished.connect(_on_speak_finished)
 	_build_hint_button()
@@ -187,6 +320,7 @@ func _ready() -> void:
 	_audio_player = AudioStreamPlayer.new()
 	add_child(_audio_player)
 	CoinManager.coins_changed.connect(_on_coins_changed)
+	RewardManager.sticker_unlocked.connect(_on_sticker_unlocked)
 	_on_coins_changed(CoinManager.get_coins())
 	input_scroll.resized.connect(_sync_input_host_height)
 	input_host.minimum_size_changed.connect(_sync_input_host_height)
@@ -210,7 +344,13 @@ func setup(subject: Dictionary) -> void:
 	_on_coins_changed(CoinManager.get_coins())
 
 
+func _on_sticker_unlocked(sticker: Dictionary) -> void:
+	_session_stickers.append(sticker.duplicate(true))
+
+
 func set_task(task: Dictionary, index: int, total: int) -> void:
+	if index == 0:
+		_session_stickers.clear()
 	_task = task.duplicate(true)
 	_current_index = index
 	_total = total
@@ -259,11 +399,21 @@ func set_task(task: Dictionary, index: int, total: int) -> void:
 		prompt_size = 30
 	if get_viewport_rect().size.y < 620.0:
 		prompt_size = mini(prompt_size, 28)
+	if task_type == "keyboard" or task_type == "dictation":
+		if size.y < 560.0:
+			prompt_size = mini(prompt_size, 18)
+		elif size.y < 640.0:
+			prompt_size = mini(prompt_size, 20)
+		elif size.y < 700.0:
+			prompt_size = mini(prompt_size, 23)
+		else:
+			prompt_size = mini(prompt_size, 28)
 	FillTheme.style_title(prompt_label, prompt_size, FillTheme.INK)
 	prompt_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER if prompt_text.length() <= 70 else HORIZONTAL_ALIGNMENT_LEFT
 	prompt_label.scale = Vector2.ONE
 	prompt_label.modulate = Color.WHITE
 	speech_label.text = _encouragement(task_type)
+	_update_speech_bubble_height()
 	speech_label.tooltip_text = ""
 	if _speech_bubble_panel != null:
 		_speech_bubble_panel.tooltip_text = ""
@@ -279,9 +429,17 @@ func set_task(task: Dictionary, index: int, total: int) -> void:
 	var passage_text := str(_task.get("passage", "")).strip_edges()
 	passage_label.text = passage_text
 	passage_card.visible = not passage_text.is_empty()
+	var is_sort_bins := task_type == "sort_bins"
+	passage_card.custom_minimum_size = Vector2(0, 72 if is_sort_bins else (80 if get_viewport_rect().size.y < 620.0 else 104))
+	passage_label.add_theme_font_size_override("font_size", 18 if is_sort_bins else 21)
 	answer_label.text = "?"
 	answer_label.add_theme_color_override("font_color", FillTheme.MUTED)
 	answer_display.visible = task_type == "numpad" or task_type == "dictation" or task_type == "keyboard"
+	if answer_display.visible:
+		if task_type == "dictation" or task_type == "keyboard":
+			answer_display.custom_minimum_size = Vector2(0, 44 if size.y < 640.0 else 52)
+		else:
+			answer_display.custom_minimum_size = Vector2(0, 62)
 	if _hint_button != null:
 		_hint_button.visible = true
 	_clear_input_host()
@@ -364,6 +522,7 @@ func show_feedback(correct: bool) -> void:
 	fill_button.texture_normal = FILL_CHEER_HD if correct else FILL_SAD_HD
 	progress_tracker.mark(_current_index, correct)
 	speech_label.text = "Super gemacht!" if correct else "Fast! Du schaffst das!"
+	_update_speech_bubble_height()
 	speech_label.tooltip_text = ""
 	if _speech_bubble_panel != null:
 		_speech_bubble_panel.tooltip_text = ""
@@ -644,7 +803,21 @@ func show_result(correct_count: int, total: int, success: bool) -> void:
 	result_fill.texture = FILL_CHEER if success else FILL_SAD
 	result_title.text = "Super gemacht!" if success else "Das war knapp!"
 	result_stats.text = "%d von %d richtig" % [correct_count, total]
-	result_message.text = "Du hast eine Münze verdient!" if success else "Nicht aufgeben – beim nächsten Mal klappt es!"
+	if success and not _session_stickers.is_empty():
+		var reward_coins := 1
+		var first_title := ""
+		for sticker in _session_stickers:
+			reward_coins += int(sticker.get("coins", 0))
+			if first_title.is_empty():
+				first_title = str(sticker.get("title", "Sticker"))
+		var reward_text := "Neuer Sticker: %s" % first_title
+		if _session_stickers.size() > 1:
+			reward_text = "Neue Sticker: %s +%d weitere" % [first_title, _session_stickers.size() - 1]
+		if reward_coins > 0:
+			reward_text += " · +%d Münzen" % reward_coins
+		result_message.text = reward_text
+	else:
+		result_message.text = "Du hast eine Münze verdient!" if success else "Nicht aufgeben – beim nächsten Mal klappt es!"
 	restart_button.visible = true
 	restart_button.text = "Neue Aufgaben" if success else "Nochmal versuchen"
 	var accent := FillTheme.SUCCESS if success else FillTheme.YELLOW
@@ -656,6 +829,45 @@ func show_result(correct_count: int, total: int, success: bool) -> void:
 	TTSManager.stop()
 	result_overlay.visible = true
 	result_overlay.modulate.a = 1.0
+	_present_sticker_unlock.call_deferred()
+
+
+func _present_sticker_unlock() -> void:
+	if _session_stickers.is_empty() or is_instance_valid(_sticker_unlock_view):
+		return
+	await get_tree().create_timer(0.35).timeout
+	if not is_inside_tree() or _session_stickers.is_empty() or is_instance_valid(_sticker_unlock_view):
+		return
+	var view: Control = STICKER_UNLOCK_SCENE.instantiate() as Control
+	if view == null:
+		return
+	add_child(view)
+	view.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	view.z_index = 160
+	_sticker_unlock_view = view
+	var coins_total := 0
+	for sticker in _session_stickers:
+		coins_total += int(sticker.get("coins", 0))
+	view.call("setup", _session_stickers, coins_total)
+	view.connect("continue_requested", Callable(self, "_on_sticker_unlock_continue"))
+	view.connect("menu_requested", Callable(self, "_on_sticker_unlock_menu"))
+
+
+func _clear_sticker_unlock() -> void:
+	if is_instance_valid(_sticker_unlock_view):
+		_sticker_unlock_view.queue_free()
+	_sticker_unlock_view = null
+
+
+func _on_sticker_unlock_continue() -> void:
+	_clear_sticker_unlock()
+	_on_restart_pressed()
+
+
+func _on_sticker_unlock_menu() -> void:
+	_clear_sticker_unlock()
+	TTSManager.stop()
+	SceneTransition.change_scene(HOME_SCENE)
 
 
 func set_result_copy(title: String, message: String) -> void:
@@ -703,19 +915,52 @@ func _build_numpad() -> void:
 
 
 func _build_keyboard() -> void:
+	var key_size := 60
+	if size.y < 520.0:
+		key_size = 32
+	elif size.y < 600.0:
+		key_size = 34
+	elif size.y < 660.0:
+		key_size = 36
+	elif size.y < 700.0:
+		key_size = 40
+	if size.x < 900.0:
+		key_size = mini(key_size, 34)
+	elif size.x < 1100.0:
+		key_size = mini(key_size, 36)
+	var compact := key_size <= 44
+	var row_sep := 3 if key_size <= 44 else 4
+	var keyboard_height := 4 * key_size + 3 * row_sep + 8
 	var keyboard := KEYBOARD_SCENE.instantiate() as FullKeyboardUI
-	keyboard.configure(str(_task.get("keyboard_layout", "de")), int(_task.get("max_length", 24)))
-	keyboard.custom_minimum_size = Vector2(0, 272)
+	keyboard.configure(str(_task.get("keyboard_layout", "de")), int(_task.get("max_length", 24)), key_size)
+	keyboard.custom_minimum_size = Vector2(keyboard.preferred_width(), keyboard_height)
 	keyboard.text_changed.connect(_on_text_changed)
 	keyboard.submitted.connect(_on_input_submitted)
 	_text_input = keyboard
-	var holder := VBoxContainer.new()
+	var holder := HBoxContainer.new()
+	holder.name = "KeyboardHolder"
+	holder.custom_minimum_size = Vector2(0, keyboard_height)
 	holder.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	holder.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	holder.alignment = BoxContainer.ALIGNMENT_CENTER
-	holder.add_theme_constant_override("separation", 10)
+	holder.add_theme_constant_override("separation", 12 if compact else 16)
+	keyboard.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	keyboard.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	holder.add_child(keyboard)
-	holder.add_child(_make_check_button(keyboard.submit))
+	var check := _make_check_button(keyboard.submit)
+	check.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	check.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	if key_size >= 56:
+		check.custom_minimum_size = Vector2(180, 200)
+	elif key_size >= 52:
+		check.custom_minimum_size = Vector2(160, 160)
+	elif key_size <= 32:
+		check.custom_minimum_size = Vector2(130, 100)
+	elif key_size <= 38:
+		check.custom_minimum_size = Vector2(140, 110)
+	else:
+		check.custom_minimum_size = Vector2(150, 120)
+	holder.add_child(check)
 	input_host.add_child(holder)
 
 
@@ -823,11 +1068,29 @@ func _make_choice_box(options: Array, with_audio: bool) -> VBoxContainer:
 	var box := VBoxContainer.new()
 	box.custom_minimum_size = Vector2(560, 0)
 	box.add_theme_constant_override("separation", 10)
+	var audio_label := ""
 	if with_audio:
 		var animal_id := str(_task.get("animal", "")).strip_edges()
-		var audio_label := "Tierstimme anhören" if not animal_id.is_empty() else "Geräusch anhören"
+		var audio_path := str(_task.get("audio_path", _task.get("audio", ""))).strip_edges()
+		var spoken_text := str(_task.get("spoken", "")).strip_edges()
+		audio_label = str(_task.get("audio_label", "")).strip_edges()
+		if audio_label.is_empty():
+			if not animal_id.is_empty():
+				audio_label = AnimalSounds.audio_label(animal_id)
+			elif not audio_path.is_empty():
+				audio_label = "Geräusch anhören"
+			elif not spoken_text.is_empty():
+				audio_label = _spoken_button_label(spoken_text)
+			else:
+				audio_label = "Anhören"
+	else:
+		var spoken_target := _spoken_target()
+		if not spoken_target.is_empty():
+			audio_label = _spoken_button_label(spoken_target)
+	if not audio_label.is_empty():
 		var audio_button := _make_wide_button(audio_label, FillTheme.TEAL_DEEP, FillTheme.WHITE)
 		audio_button.icon = SPEAKER_ICON
+		audio_button.accessibility_name = audio_label
 		audio_button.add_theme_color_override("icon_normal_color", FillTheme.WHITE)
 		audio_button.add_theme_color_override("icon_hover_color", FillTheme.WHITE)
 		audio_button.add_theme_color_override("icon_pressed_color", FillTheme.WHITE)
@@ -989,6 +1252,18 @@ func _make_drag_box(options: Array) -> VBoxContainer:
 	var box := VBoxContainer.new()
 	box.custom_minimum_size = Vector2(560, 0)
 	box.add_theme_constant_override("separation", 12)
+	var spoken_target := _spoken_target()
+	if not spoken_target.is_empty():
+		var audio_label := _spoken_button_label(spoken_target)
+		var audio_button := _make_wide_button(audio_label, FillTheme.TEAL_DEEP, FillTheme.WHITE)
+		audio_button.icon = SPEAKER_ICON
+		audio_button.accessibility_name = audio_label
+		audio_button.add_theme_color_override("icon_normal_color", FillTheme.WHITE)
+		audio_button.add_theme_color_override("icon_hover_color", FillTheme.WHITE)
+		audio_button.add_theme_color_override("icon_pressed_color", FillTheme.WHITE)
+		audio_button.pressed.connect(_play_task_audio)
+		_action_buttons.append(audio_button)
+		box.add_child(audio_button)
 	var zone := DropZone.new()
 	box.add_child(zone)
 	zone.custom_minimum_size = Vector2(560, 84)
@@ -1167,7 +1442,8 @@ func _build_clock_read() -> void:
 
 func _build_sound_picture() -> void:
 	var box := _make_drag_box(_get_choices())
-	var audio_button := _make_wide_button("Tierstimme anhören", FillTheme.TEAL_DEEP, FillTheme.WHITE)
+	var sound_id := str(_task.get("animal", "")).strip_edges()
+	var audio_button := _make_wide_button(AnimalSounds.audio_label(sound_id), FillTheme.TEAL_DEEP, FillTheme.WHITE)
 	audio_button.icon = SPEAKER_ICON
 	audio_button.add_theme_color_override("icon_normal_color", FillTheme.WHITE)
 	audio_button.add_theme_color_override("icon_hover_color", FillTheme.WHITE)
@@ -1557,6 +1833,8 @@ func _build_place_parts() -> void:
 		piece_button.setup(piece_data)
 		piece_button.piece_pressed.connect(_on_placement_piece_pressed)
 		piece_button.preview_requested.connect(_on_placement_piece_preview)
+		piece_button.drag_started.connect(_on_placement_piece_drag_started)
+		piece_button.drag_finished.connect(_on_placement_piece_drag_finished)
 		var piece_id := str(piece_data.get("id", ""))
 		piece_button.set_used(board.is_piece_used(piece_id))
 		_placement_pieces.append(piece_button)
@@ -1591,6 +1869,16 @@ func _on_placement_piece_preview(label_text: String) -> void:
 	var spoken := label_text.strip_edges()
 	if not spoken.is_empty():
 		TTSManager.speak(spoken, _choice_language())
+
+
+func _on_placement_piece_drag_started(piece_id: String) -> void:
+	if _placement_board != null:
+		_placement_board.begin_drag(piece_id)
+
+
+func _on_placement_piece_drag_finished(_piece_id: String) -> void:
+	if _placement_board != null:
+		_placement_board.clear_selection()
 
 
 func _on_placement_selection_changed(piece_id: String) -> void:
@@ -1871,7 +2159,11 @@ func _build_sort_bins() -> void:
 	var tiles: Array = _task.get("tiles", [])
 	if bins.is_empty() or tiles.is_empty():
 		return
+	if bool(_task.get("shuffle", true)) and tiles.size() > 1:
+		tiles = tiles.duplicate()
+		tiles.shuffle()
 	var box := _new_box(760.0)
+	box.add_theme_constant_override("separation", 6)
 	var has_images := false
 	for tile_data in tiles:
 		if tile_data is Dictionary and not str(tile_data.get("image", "")).is_empty():
@@ -1880,11 +2172,17 @@ func _build_sort_bins() -> void:
 	var hint := Label.new()
 	hint.text = "Tippe ein Bild und dann den passenden Korb." if has_images else "Tippe ein Wort und dann den passenden Korb."
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	FillTheme.style_label(hint, 14, FillTheme.MUTED, true)
+	FillTheme.style_label(hint, 13, FillTheme.MUTED, true)
 	box.add_child(hint)
+	var hint_continue := Label.new()
+	hint_continue.text = "Erst alle einsortieren, dann „Prüfen“."
+	hint_continue.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	hint_continue.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	FillTheme.style_label(hint_continue, 12, FillTheme.MUTED, false)
+	box.add_child(hint_continue)
 	var bins_row := HBoxContainer.new()
 	bins_row.alignment = BoxContainer.ALIGNMENT_CENTER
-	bins_row.add_theme_constant_override("separation", 8)
+	bins_row.add_theme_constant_override("separation", 6)
 	box.add_child(bins_row)
 	for bin_data in bins:
 		if not (bin_data is Dictionary):
@@ -1905,18 +2203,18 @@ func _build_sort_bins() -> void:
 		bin_panel.add_child(bin_box)
 		var title := Button.new()
 		title.text = bin_label
-		title.custom_minimum_size = Vector2(180, 42)
+		title.custom_minimum_size = Vector2(160, 36)
 		title.focus_mode = Control.FOCUS_ALL
 		title.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-		FillTheme.apply_button_skin(title, FillTheme.TEAL_DEEP, FillTheme.WHITE, 16)
-		FillTheme.style_button_text(title, 18, FillTheme.WHITE)
+		FillTheme.apply_button_skin(title, FillTheme.TEAL_DEEP, FillTheme.WHITE, 14)
+		FillTheme.style_button_text(title, 16, FillTheme.WHITE)
 		title.pressed.connect(_on_sort_bin_pressed.bind(bin_id))
 		_action_buttons.append(title)
 		bin_box.add_child(title)
 		var flow := HFlowContainer.new()
-		flow.custom_minimum_size = Vector2(170, 82)
-		flow.add_theme_constant_override("h_separation", 6)
-		flow.add_theme_constant_override("v_separation", 6)
+		flow.custom_minimum_size = Vector2(160, 48)
+		flow.add_theme_constant_override("h_separation", 5)
+		flow.add_theme_constant_override("v_separation", 5)
 		bin_box.add_child(flow)
 		bins_row.add_child(bin_panel)
 		_sort_bins.append({"id": bin_id, "label": bin_label, "flow": flow, "title": title})
@@ -1924,8 +2222,8 @@ func _build_sort_bins() -> void:
 	tray.custom_minimum_size = Vector2(0, 0)
 	tray.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	tray.alignment = FlowContainer.ALIGNMENT_CENTER
-	tray.add_theme_constant_override("h_separation", 8)
-	tray.add_theme_constant_override("v_separation", 6)
+	tray.add_theme_constant_override("h_separation", 6)
+	tray.add_theme_constant_override("v_separation", 5)
 	box.add_child(tray)
 	for tile_data in tiles:
 		if not (tile_data is Dictionary):
@@ -1933,9 +2231,9 @@ func _build_sort_bins() -> void:
 		var value := str(tile_data.get("value", ""))
 		var label := str(tile_data.get("label", value))
 		var texture := _choice_image(tile_data)
-		var tile_size := Vector2(104, 104) if texture != null else Vector2(116, 48)
+		var tile_size := Vector2(96, 96) if texture != null else Vector2(108, 42)
 		var button := _make_tile_button(value, label, texture, tile_size)
-		button.add_theme_font_size_override("font_size", 17)
+		button.add_theme_font_size_override("font_size", 15)
 		button.pressed.connect(_on_sort_tile_pressed.bind(_sort_tiles.size()))
 		_action_buttons.append(button)
 		tray.add_child(button)
@@ -1945,6 +2243,7 @@ func _build_sort_bins() -> void:
 			"button": button, "placed": "", "placed_button": null
 		})
 	_confirm_button = _make_confirm_button()
+	_confirm_button.custom_minimum_size = Vector2(460, 48)
 	var confirm_wrap := CenterContainer.new()
 	confirm_wrap.add_child(_confirm_button)
 	_action_buttons.append(_confirm_button)
@@ -1985,11 +2284,11 @@ func _on_sort_bin_pressed(bin_id: String) -> void:
 	tile["placed"] = bin_id
 	var placed := Button.new()
 	placed.text = str(tile.get("label", tile.get("value", "")))
-	placed.custom_minimum_size = Vector2(112, 38)
+	placed.custom_minimum_size = Vector2(96, 30)
 	placed.focus_mode = Control.FOCUS_ALL
 	placed.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	FillTheme.apply_button_skin(placed, FillTheme.WHITE, FillTheme.INK, 12)
-	FillTheme.style_button_text(placed, 14, FillTheme.INK)
+	FillTheme.apply_button_skin(placed, FillTheme.WHITE, FillTheme.INK, 10)
+	FillTheme.style_button_text(placed, 12, FillTheme.INK)
 	var tile_index := _sort_selected
 	placed.pressed.connect(_on_sort_placed_pressed.bind(tile_index))
 	_action_buttons.append(placed)
@@ -3110,6 +3409,9 @@ func _build_scenario() -> void:
 	_scenario_steps = _task.get("steps", [])
 	_scenario_index = 0
 	_scenario_answers.clear()
+	_scenario_selected = ""
+	_scenario_selected_label = ""
+	_scenario_choice_buttons.clear()
 	if _scenario_steps.is_empty():
 		return
 	var box := _new_box(620.0)
@@ -3120,8 +3422,11 @@ func _build_scenario() -> void:
 
 func _show_scenario_step() -> void:
 	_clear_box(_scenario_box)
+	_scenario_selected = ""
+	_scenario_selected_label = ""
+	_scenario_choice_buttons.clear()
+	_scenario_continue = null
 	if _scenario_index >= _scenario_steps.size():
-		_submit_answer("|".join(_scenario_answers))
 		return
 	var step: Dictionary = _scenario_steps[_scenario_index]
 	var prompt := Label.new()
@@ -3138,22 +3443,51 @@ func _show_scenario_step() -> void:
 		var label := _choice_label(choice)
 		var button := _make_wide_button(label, FillTheme.WHITE, FillTheme.INK)
 		button.custom_minimum_size = Vector2(700, 50)
-		button.pressed.connect(_on_scenario_choice.bind(value, label))
+		button.pressed.connect(_on_scenario_choice.bind(value, label, button))
 		_action_buttons.append(button)
+		_scenario_choice_buttons.append(button)
 		flow.add_child(button)
+	var continue_wrap := CenterContainer.new()
+	_scenario_continue = _make_wide_button(
+		"Prüfen" if _scenario_index + 1 >= _scenario_steps.size() else "Weiter",
+		FillTheme.TEAL_STRONG,
+		FillTheme.WHITE
+	)
+	_scenario_continue.custom_minimum_size = Vector2(700, 54)
+	_scenario_continue.disabled = true
+	_scenario_continue.pressed.connect(_on_scenario_continue)
+	_action_buttons.append(_scenario_continue)
+	continue_wrap.add_child(_scenario_continue)
+	_scenario_box.add_child(continue_wrap)
 	var counter := Label.new()
 	counter.text = "Schritt %d von %d" % [_scenario_index + 1, _scenario_steps.size()]
 	FillTheme.style_label(counter, 13, FillTheme.MUTED, false)
 	_scenario_box.add_child(counter)
 
 
-func _on_scenario_choice(value: String, label: String) -> void:
+func _on_scenario_choice(value: String, label: String, button: Button) -> void:
 	if _input_locked:
 		return
-	_scenario_answers.append(value)
-	_scenario_index += 1
-	TTSManager.speak(label, _choice_language())
+	_scenario_selected = value
+	_scenario_selected_label = label
 	SFXManager.play_click()
+	TTSManager.speak(label, _choice_language())
+	for choice_button in _scenario_choice_buttons:
+		if is_instance_valid(choice_button):
+			_highlight_tile(choice_button, choice_button == button)
+	if _scenario_continue != null:
+		_scenario_continue.disabled = false
+
+
+func _on_scenario_continue() -> void:
+	if _input_locked or _scenario_selected.is_empty():
+		return
+	SFXManager.play_click()
+	_scenario_answers.append(_scenario_selected)
+	_scenario_index += 1
+	if _scenario_index >= _scenario_steps.size():
+		_submit_answer("|".join(_scenario_answers))
+		return
 	_show_scenario_step()
 
 
@@ -3549,6 +3883,10 @@ func _sync_input_host_height() -> void:
 	var available := size.y - main.offset_top + main.offset_bottom
 	available -= main.get_theme_constant("margin_top") + main.get_theme_constant("margin_bottom")
 	var max_input := maxf(80.0, available - padding - input_scroll.position.y)
+	var keyboard_holder := input_host.get_node_or_null("KeyboardHolder") as Control
+	if keyboard_holder != null and _text_input != null:
+		var keyboard_min := (_text_input as Control).custom_minimum_size.y
+		keyboard_holder.custom_minimum_size.y = maxf(keyboard_min, max_input - 8.0)
 	var content := input_host.get_combined_minimum_size().y
 	var target := minf(content + 8.0, max_input)
 	target = maxf(target, 1.0)
@@ -3563,15 +3901,22 @@ func _on_shell_resized() -> void:
 	mascot_column.custom_minimum_size = Vector2(196 if compact else 228, 0)
 	fill_button.custom_minimum_size = Vector2(118 if compact else 168, 118 if compact else 168)
 	FillTheme.style_label(speech_label, 15 if compact else 17, FillTheme.TEAL_DEEP, true)
+	_update_speech_bubble_height()
 	speaker_button.custom_minimum_size = Vector2(0, 46 if compact else 52)
 	if _hint_button != null:
 		_hint_button.custom_minimum_size = Vector2(0, 44 if compact else 48)
 	if is_instance_valid(_knowledge_button):
 		_knowledge_button.custom_minimum_size = Vector2(0, 44 if compact else 48)
 	if answer_display != null:
-		answer_display.custom_minimum_size = Vector2(0, 54 if compact else 62)
+		var task_type := str(_task.get("type", "")).to_lower()
+		var is_write_task := task_type == "dictation" or task_type == "keyboard"
+		var write_height := 44 if size.y < 640.0 else 52
+		answer_display.custom_minimum_size = Vector2(0, write_height if is_write_task else (54 if compact else 62))
 	if passage_card != null:
-		passage_card.custom_minimum_size = Vector2(0, 80 if compact else 104)
+		var is_sort_bins := str(_task.get("type", "")).to_lower() == "sort_bins"
+		passage_card.custom_minimum_size = Vector2(0, 72 if is_sort_bins else (80 if compact else 104))
+		if passage_label != null:
+			passage_label.add_theme_font_size_override("font_size", 18 if is_sort_bins else 21)
 	if is_instance_valid(_header_restore):
 		var safe_top := LayoutManager.safe_insets(size).y
 		_header_restore.offset_top = safe_top + 8.0
@@ -3608,25 +3953,26 @@ func _on_hint_pressed() -> void:
 		return
 	SFXManager.play_click()
 	var hint_text := _hint_text()
-	speech_label.text = "Tipp: " + _speech_tip(hint_text)
+	speech_label.text = "Tipp: " + hint_text
 	speech_label.tooltip_text = hint_text
 	if _speech_bubble_panel != null:
 		_speech_bubble_panel.tooltip_text = hint_text
+	_update_speech_bubble_height()
 	TTSManager.speak(hint_text, "de")
 	_pulse_speech_bubble()
 
 
-func _speech_tip(text: String) -> String:
-	# Keep the visible speech bubble compact; the full tip stays in the tooltip
-	# and is still read aloud.
-	var cleaned := text.strip_edges()
-	if cleaned.length() <= 80:
-		return cleaned
-	for separator in [". ", "? ", "! "]:
-		var cut := cleaned.find(separator)
-		if cut > 12 and cut <= 74:
-			return cleaned.substr(0, cut + 1)
-	return cleaned.substr(0, 74).strip_edges() + "…"
+func _update_speech_bubble_height() -> void:
+	if speech_scroll == null or speech_label == null:
+		return
+	var compact := size.x < 1120.0 or size.y < 620.0
+	var line_height := 20.0 if compact else 22.0
+	var chars_per_line := 24.0 if compact else 22.0
+	var text := speech_label.text
+	var lines := maxi(1, int(ceil(float(text.length()) / chars_per_line)))
+	var max_height := 116.0 if compact else 144.0
+	var height := minf(float(lines) * line_height + 8.0, max_height)
+	speech_scroll.custom_minimum_size = Vector2(0, maxf(1.0, height))
 
 
 func _pulse_speech_bubble() -> void:
@@ -3638,7 +3984,31 @@ func _pulse_speech_bubble() -> void:
 	tween.tween_property(_speech_bubble_panel, "scale", Vector2.ONE, 0.16)
 
 
+func _hint_matches(prompt: String, word: String) -> bool:
+	var needle := str(word).to_lower()
+	if needle.contains(" ") or needle.contains("-") or needle.contains("/") or needle.contains(","):
+		return prompt.contains(needle)
+	var padded := " " + prompt + " "
+	for separator in [".", ",", "?", "!", ":", ";", "(", ")", "\"", "„", "“", "’", "'", "/", "-"]:
+		padded = padded.replace(separator, " ")
+	return padded.contains(" " + needle + " ")
+
+
+func _specific_grammar_hint() -> String:
+	if str(_subject.get("id", "")) != "fill_deutsch":
+		return ""
+	var prompt := str(_task.get("prompt", "")).to_lower()
+	for entry in GRAMMAR_HINTS:
+		for word in entry.get("words", []):
+			if _hint_matches(prompt, str(word)):
+				return str(entry.get("hint", ""))
+	return ""
+
+
 func _hint_text() -> String:
+	var grammar := _specific_grammar_hint()
+	if not grammar.is_empty():
+		return grammar
 	var existing := str(_task.get("hint", "")).strip_edges()
 	if not existing.is_empty() and not _hint_reveals_answer(existing):
 		return existing
@@ -3671,17 +4041,25 @@ func _generated_hint() -> String:
 		"dictation", "keyboard":
 			return "Hör das Wort noch einmal und sprich es langsam in Silben. Schreibe dann Laut für Laut mit."
 		"audio":
-			return "Hör dir das Geräusch noch einmal an. Überlege, woher es kommt und wozu es gehört."
+			if str(_task.get("prompt", "")).to_lower().contains("wort"):
+				return "Hör dir das Wort über den Lautsprecher an. Überlege, welches der Wörter du gehört hast."
+			return "Hör dir die Aufnahme noch einmal an. Überlege, was du gehört hast, und vergleiche mit den Antworten."
 		"scene_tap":
 			return "Hör den Satz noch einmal. Suche zuerst das wichtigste Ding im Bild und tippe dann darauf."
 		"teach_fill":
 			return "Erkläre in deinen Worten, warum deine Antwort stimmt. Ein Beispiel hilft dir dabei."
 		"choice", "visual_choice":
+			if not _spoken_target().is_empty():
+				return "Hör dir das Wort über den Lautsprecher an. Tippe dann die passende Antwort an."
 			if str(_task.get("language", "de")).to_lower().begins_with("en"):
 				return "Lies die englische Frage. Überlege, welches Wort du schon kennst, und schließe Antworten aus, die nicht passen."
 			return "Lies alle Antworten genau durch. Schließe zuerst die aus, die eindeutig nicht passen."
-		"drag", "order":
+		"order":
 			return "Überlege zuerst, welches Teil an den Anfang gehört. Sortiere dann Schritt für Schritt weiter."
+		"drag":
+			if not _spoken_target().is_empty():
+				return "Hör dir das Wort über den Lautsprecher an. Lies dann die Auswahl und ziehe das passende Wort in das Feld."
+			return "Lies die Aufgabe genau. Vergleiche die Auswahl und ziehe die passende Antwort in das Feld."
 		"place_parts":
 			return "Lege zuerst die großen Teile, dann die kleinen. Antippen geht auch."
 		"drag_count":
@@ -3698,7 +4076,7 @@ func _generated_hint() -> String:
 				"number_trace":
 					return "Fahre langsam und ohne Eile auf der grauen Linie. Du kannst auch neu ansetzen."
 				"sound_picture":
-					return "Hör dir das Geräusch noch einmal an. Überlege, welches Tier so klingt, und ziehe sein Bild in den Rahmen."
+					return "Hör dir das Geräusch noch einmal an. Überlege, wozu es gehört, und ziehe das passende Bild in den Rahmen."
 			return "Schau dir das Puzzle genau an und probiere Schritt für Schritt."
 		"match_pairs", "memory":
 			return "Merke dir die Positionen der Karten. Drehe zuerst zwei Karten um, die zusammengehören könnten."
@@ -3835,6 +4213,10 @@ func _schedule_autoplay() -> void:
 		TTSManager.speak(text, _speech_language())
 
 
+func _on_speak_loading() -> void:
+	speaker_button.text = "Lädt …"
+
+
 func _on_speak_started(_text: String) -> void:
 	speaker_button.text = "Stopp"
 
@@ -3881,6 +4263,47 @@ func _speech_language() -> String:
 	return "de"
 
 
+func _prompt_is_listening() -> bool:
+	var prompt := str(_task.get("prompt", "")).to_lower()
+	for cue in ["welches wort hörst du", "welches geräusch hörst du", "hör zu", "höre zu", "listen", "hear", "sound"]:
+		if prompt.contains(cue):
+			return true
+	return false
+
+
+func _spoken_button_label(spoken: String) -> String:
+	if _choice_language().begins_with("en"):
+		return "Listen"
+	return "Satz anhören" if spoken.contains(" ") else "Wort anhören"
+
+
+func _spoken_target() -> String:
+	var task_type := str(_task.get("type", "choice")).to_lower()
+	if task_type not in ["choice", "drag", "visual_choice"]:
+		return ""
+	if not _prompt_is_listening():
+		return ""
+	var spoken := str(_task.get("spoken", "")).strip_edges()
+	if spoken.is_empty():
+		return ""
+	var prompt := str(_task.get("prompt", "")).strip_edges()
+	if spoken.to_lower() == prompt.to_lower():
+		return ""
+	var accepted: Array[String] = []
+	var answer := str(_task.get("answer", "")).strip_edges()
+	if not answer.is_empty():
+		accepted.append(answer)
+	var extra: Variant = _task.get("answers", [])
+	if extra is Array:
+		for item in extra:
+			accepted.append(str(item).strip_edges())
+	for candidate in accepted:
+		for part in candidate.split("|"):
+			if part.strip_edges().to_lower() == spoken.to_lower():
+				return spoken
+	return ""
+
+
 func _speech_text() -> String:
 	var task_type := str(_task.get("type", "choice")).to_lower()
 	var spoken := str(_task.get("spoken", "")).strip_edges()
@@ -3894,10 +4317,19 @@ func _speech_text() -> String:
 	elif task_type == "scene_tap":
 		var command := str(_task.get("command", spoken)).strip_edges()
 		text = command if not command.is_empty() else str(_task.get("prompt", spoken)).strip_edges()
+	elif task_type == "scenario" and _scenario_index < _scenario_steps.size():
+		var setup := str(_task.get("prompt", spoken)).strip_edges()
+		var step: Dictionary = _scenario_steps[_scenario_index]
+		var step_text := str(step.get("prompt", "")).strip_edges()
+		text = (setup + " " + step_text).strip_edges() if not step_text.is_empty() else setup
 	elif (task_type == "numpad" or task_type == "visual_numpad" or task_type == "drag_count") and not spoken.is_empty():
 		text = spoken
 	else:
 		text = str(_task.get("prompt", spoken)).strip_edges()
+	if task_type in ["choice", "drag", "visual_choice"]:
+		var spoken_target := _spoken_target()
+		if not spoken_target.is_empty():
+			text = (text + " " + spoken_target).strip_edges()
 	var passage := str(_task.get("passage", "")).strip_edges()
 	if not passage.is_empty():
 		return passage + " " + text

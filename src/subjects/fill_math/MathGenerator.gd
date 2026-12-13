@@ -42,7 +42,7 @@ const CURRICULUM := {
 		{"id": "k1_s08", "title": "Geld: Münzen bis 20 €", "topics": ["money_coins"]},
 		{"id": "k1_s09", "title": "Formen: Ecken und Seiten", "topics": ["geometry"]},
 		{"id": "k1_s10", "title": "Sachaufgaben", "topics": ["word_problem_1"]},
-		{"id": "k1_s11", "title": "Mix", "topics": ["numbers_20", "compare_numbers", "decompose", "add_sub_10", "double_half", "cross_ten", "clock", "money_coins", "geometry", "word_problem_1"]},
+		{"id": "k1_s11", "title": "Mix", "topics": ["numbers_20", "compare_numbers", "decompose", "add_sub_10", "double_half", "cross_ten", "clock", "money_coins", "geometry", "word_problem_1", "compare_groups", "drag_count", "number_line_estimation", "balance"]},
 		{"id": "k1_s12", "title": "Am Zahlenstrahl", "topics": ["number_line_estimation"]},
 		{"id": "k1_s13", "title": "Die Waage", "topics": ["balance"]},
 		{"id": "k1_s14", "title": "Zahlenhäuser", "topics": ["number_house"]},
@@ -61,7 +61,7 @@ const CURRICULUM := {
 		{"id": "k2_s09", "title": "Geld: Euro und Cent", "topics": ["money"]},
 		{"id": "k2_s10", "title": "Längen: cm und m", "topics": ["length_cm_m"]},
 		{"id": "k2_s11", "title": "Sachaufgaben", "topics": ["word_problem_2"]},
-		{"id": "k2_s12", "title": "Mix", "topics": ["place_value_100", "compare_numbers_100", "add_sub_100", "add_sub_100_carry", "times_core", "times_all", "division", "clock", "money", "length_cm_m", "word_problem_2"]},
+		{"id": "k2_s12", "title": "Mix", "topics": ["place_value_100", "compare_numbers_100", "add_sub_100", "add_sub_100_carry", "times_core", "times_all", "division", "clock", "money", "length_cm_m", "word_problem_2", "number_line_estimation", "balance", "clock_set", "money_pay"]},
 		{"id": "k2_s13", "title": "Interaktiv: Strahl, Waage, Uhr, Geld", "topics": ["number_line_estimation", "balance", "clock_set", "money_pay"]},
 		{"id": "k2_s14", "title": "Uhr stellen", "topics": ["clock_set"]},
 		{"id": "k2_s15", "title": "Geld bezahlen", "topics": ["money_pay"]},
@@ -81,7 +81,7 @@ const CURRICULUM := {
 		{"id": "k3_s10", "title": "Zeit und Zeitspannen", "topics": ["time_24h"]},
 		{"id": "k3_s11", "title": "Körper", "topics": ["solids"]},
 		{"id": "k3_s12", "title": "Sachaufgaben", "topics": ["word_problem_3"]},
-		{"id": "k3_s13", "title": "Mix", "topics": ["place_value_1000", "rounding", "add_sub_1000", "written_add", "written_sub", "times_pro", "division_remainder", "units_length", "units_weight", "time_24h", "solids", "word_problem_3"]},
+		{"id": "k3_s13", "title": "Mix", "topics": ["place_value_1000", "rounding", "add_sub_1000", "written_add", "written_sub", "times_pro", "division_remainder", "units_length", "units_weight", "time_24h", "solids", "word_problem_3", "bar_model", "number_line_100"]},
 		{"id": "k3_s14", "title": "Streifenmodell", "topics": ["bar_model"]},
 		{"id": "k3_s15", "title": "Noch mehr Streifen", "topics": ["bar_model"]}
 	],
@@ -96,7 +96,7 @@ const CURRICULUM := {
 		{"id": "k4_s08", "title": "Zeit und Kalender", "topics": ["calendar"]},
 		{"id": "k4_s09", "title": "Wahrscheinlichkeit", "topics": ["probability"]},
 		{"id": "k4_s10", "title": "Sachaufgaben", "topics": ["word_problem_4"]},
-		{"id": "k4_s11", "title": "Mix", "topics": ["place_value_million", "rounding_estimate", "written_add_sub", "written_mul", "written_div", "units_convert", "perimeter_area", "calendar", "probability", "word_problem_4"]},
+		{"id": "k4_s11", "title": "Mix", "topics": ["place_value_million", "rounding_estimate", "written_add_sub", "written_mul", "written_div", "units_convert", "perimeter_area", "calendar", "probability", "word_problem_4", "bar_model", "number_line_100"]},
 		{"id": "k4_s12", "title": "Schätzen bis 100", "topics": ["number_line_100"]}
 	]
 }

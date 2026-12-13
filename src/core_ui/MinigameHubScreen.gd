@@ -19,11 +19,12 @@ func _notification(what: int) -> void:
 
 func _on_back_requested() -> void:
 	TTSManager.stop()
-	get_tree().change_scene_to_file("res://main.tscn")
+	SceneTransition.change_scene("res://main.tscn")
 
 
 func _on_game_selected(_game_id: String, scene_path: String) -> void:
 	TTSManager.stop()
 	if scene_path.is_empty() or not ResourceLoader.exists(scene_path):
 		return
-	get_tree().change_scene_to_file(scene_path)
+	MinigameCabinet.pending_game_path = scene_path
+	SceneTransition.change_scene("res://src/core_ui/MinigameCabinet.tscn")

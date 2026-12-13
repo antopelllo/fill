@@ -12,7 +12,6 @@ var _state := State.MENU
 var _overlay_mode := "start"
 var _score := 0
 var _last_flap_ms := -1000
-var _clouds: Array[CloudPuff] = []
 var _pause_layer: Control
 var _trail: CPUParticles2D
 var _new_best := false
@@ -57,9 +56,7 @@ func _ready() -> void:
 	_pause_layer = GameFx.build_pause_overlay(self, _resume_game, _on_menu_pressed)
 	var pause_button := GameFx.build_pause_button($HUD, _pause_game)
 	_setup_trail()
-	_create_backdrop()
 	player.reset(_player_start(), _ground_top() - 36.0)
-	_create_clouds()
 	_apply_safe_area(pause_button)
 	_on_coins_changed(CoinManager.get_coins())
 	overlay_fill.texture = FILL_TEXTURE
@@ -70,7 +67,6 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	_update_clouds(delta)
 	if _state != State.PLAYING:
 		return
 	var floor_hit := player.update_player(delta)
@@ -147,14 +143,12 @@ func _die() -> void:
 		return
 	_state = State.GAME_OVER
 	spawner.stop()
+	player.stop_fx()
 	_trail.emitting = false
 	var previous := SaveManager.get_highscore(HIGHSCORE_ID)
 	_new_best = _score > previous
 	SFXManager.play("hit")
 	GameFx.shake($Pipes, 10.0, 0.3)
-	GameFx.shake($Ground, 10.0, 0.3)
-	GameFx.shake($Grass, 10.0, 0.3)
-	GameFx.shake($Clouds, 6.0, 0.3)
 	GameFx.flash($HUD, Color(1.0, 0.2, 0.2, 0.35), 0.3)
 	GameFx.burst(self, player.position, Color("#FF6B6B"), 22, 280.0, 5.0)
 	SaveManager.submit_highscore(HIGHSCORE_ID, _score)
@@ -278,14 +272,14 @@ func _on_menu_pressed() -> void:
 	SFXManager.play_click()
 	GameKit.stop_voice()
 	get_tree().paused = false
-	get_tree().change_scene_to_file(MAIN_SCENE)
+	SceneTransition.change_scene(MAIN_SCENE)
 
 
 func _on_back_pressed() -> void:
 	SFXManager.play_click()
 	GameKit.stop_voice()
 	get_tree().paused = false
-	get_tree().change_scene_to_file(HUB_SCENE)
+	SceneTransition.change_scene(HUB_SCENE)
 
 
 func _pause_game() -> void:
@@ -338,27 +332,6 @@ func _on_coins_changed(coins: int) -> void:
 		_configure_overlay_content(_overlay_mode)
 
 
-func _create_clouds() -> void:
-	for index in 6:
-		var cloud := CloudPuff.new()
-		cloud.tint = Color(1, 1, 1, 0.7)
-		var height := randf_range(42.0, 68.0)
-		cloud.custom_minimum_size = Vector2(randf_range(120.0, 220.0), height)
-		cloud.size = cloud.custom_minimum_size
-		cloud.position = Vector2(randf_range(-100.0, size.x), randf_range(80.0, 420.0))
-		clouds.add_child(cloud)
-		_clouds.append(cloud)
-
-
-func _update_clouds(delta: float) -> void:
-	for index in _clouds.size():
-		var cloud := _clouds[index]
-		cloud.position.x -= (10.0 + float(index) * 2.0) * delta
-		if cloud.position.x + cloud.size.x < 0.0:
-			cloud.position.x = size.x + randf_range(40.0, 200.0)
-			cloud.position.y = randf_range(80.0, 420.0)
-
-
 func _player_start() -> Vector2:
 	return Vector2(size.x * 0.24, size.y * 0.45)
 
@@ -384,35 +357,3 @@ func _setup_trail() -> void:
 	_trail.color = Color(1.0, 0.9, 0.35, 0.55)
 	_trail.position = Vector2(-22, 8)
 	player.add_child(_trail)
-
-
-func _create_backdrop() -> void:
-	var sun := GameSun.new()
-	sun.size = Vector2(150, 150)
-	sun.position = Vector2(size.x - 395.0, 36.0)
-	sun.modulate = Color(1, 1, 1, 0.9)
-	$Background.add_child(sun)
-
-	var decor := FlightDecor.new()
-	decor.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	$Background.add_child(decor)
-
-	var back := Polygon2D.new()
-	back.color = Color("#9AD9CE")
-	back.polygon = PackedVector2Array([
-		Vector2(-20, 660), Vector2(-20, 560), Vector2(140, 500), Vector2(300, 565),
-		Vector2(460, 495), Vector2(640, 570), Vector2(800, 500), Vector2(980, 565),
-		Vector2(1140, 505), Vector2(1300, 555), Vector2(1300, 660)
-	])
-	add_child(back)
-	move_child(back, 1)
-
-	var front := Polygon2D.new()
-	front.color = Color("#5FC9B8")
-	front.polygon = PackedVector2Array([
-		Vector2(-20, 660), Vector2(-20, 610), Vector2(170, 560), Vector2(340, 615),
-		Vector2(520, 555), Vector2(700, 620), Vector2(880, 560), Vector2(1060, 615),
-		Vector2(1230, 565), Vector2(1300, 605), Vector2(1300, 660)
-	])
-	add_child(front)
-	move_child(front, 2)

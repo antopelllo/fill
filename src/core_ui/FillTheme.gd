@@ -90,6 +90,8 @@ const AVATARS := {
 	"neutral": "res://assets/ui/profile/avatar_neutral.png"
 }
 
+const AVATAR_DIR := "res://assets/ui/profile/avatars/png/"
+
 # Austauschpunkt für die Art-Bible-Displayschrift (Fredoka, OFL).
 # Fehlt die Datei, bleibt Noto Sans Bold der ruhige Fallback.
 const DISPLAY_FONT_PATH := "res://assets/fonts/Fredoka-SemiBold.ttf"
@@ -329,7 +331,13 @@ static func subject_icon(subject_id: String) -> Texture2D:
 
 
 static func avatar_texture(avatar_id: String) -> Texture2D:
-	var path := str(AVATARS.get(avatar_id, AVATARS["girl"]))
+	var path := ""
+	if AvatarCatalog.is_valid_id(avatar_id):
+		path = AVATAR_DIR + avatar_id + ".png"
+	elif AVATARS.has(avatar_id):
+		path = str(AVATARS[avatar_id])
+	else:
+		path = str(AVATARS["girl"])
 	if ResourceLoader.exists(path):
 		return load(path) as Texture2D
 	return null

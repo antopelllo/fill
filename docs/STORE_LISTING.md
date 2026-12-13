@@ -1,6 +1,6 @@
 # Store-Texte (Play Store, F-Droid, itch.io)
 
-Stand: 10.12.2026 · Version 1.2.0
+Stand: 13.12.2026 · Version 1.3.0
 
 ## Google Play
 
@@ -137,8 +137,8 @@ Die Dateien 01–06 liegen in `store/screenshots/` (1280 × 720).
 
 **Tags:** education, kids, learning, offline, godot, german, elementary-school
 
-**Upload:** `fill-1.2.0-itch-web.zip` (HTML5, 1280×720, Fullscreen).
-Optional zusätzlich `fill-1.2.0-release.apk` als Download.
+**Upload:** `fill-1.3.0-itch-web.zip` (HTML5, 1280×720, Fullscreen).
+Optional zusätzlich `fill-1.3.0-release.apk` als Download.
 
 **Hinweis:** butler aktualisiert nur die Builds. Beschreibung und Screenshots
 müssen im itch.io-Dashboard unter *Edit game* gepflegt werden.
@@ -150,9 +150,11 @@ müssen im itch.io-Dashboard unter *Edit game* gepflegt werden.
 Code, Sachunterricht und Medien – mit echten Tierstimmen, drei Minigames und
 Vorlesefunktion.</p>
 <ul>
-  <li><strong>Neu:</strong> Fills Limonaden-Garten als Startbildschirm</li>
-  <li><strong>Neu:</strong> Medien- und Code-Führerschein mit fünf Stufen,
-      Prüfung und Zertifikat zum Speichern</li>
+  <li><strong>Neu:</strong> Avatar-Editor mit 379 Bausteinen und 300 Presets</li>
+  <li><strong>Neu:</strong> 40 Sammel-Sticker mit Gold-Glanz und Freischalt-Screen</li>
+  <li><strong>Neu:</strong> Lernmusik, TV-Modus für Minigames und Gyro-Steuerung</li>
+  <li>Fills Limonaden-Garten als Startbildschirm</li>
+  <li>Medien- und Code-Führerschein mit fünf Stufen und Zertifikat</li>
   <li>Sechs Fächer, über 2.000 Aufgaben</li>
   <li>Echte Tierstimmen: Hund, Katze, Kuh, Löwe und mehr</li>
   <li>Fill Flight, Lemon Jump und Fill Catcher</li>
@@ -169,6 +171,16 @@ Quellcode: <a href="https://github.com/antopelllo/fill">github.com/antopelllo/fi
 ```
 
 ## Textbausteine für Release-Notes
+
+**1.3.0:**
+
+> Der neue Avatar-Editor lässt Kinder aus 379 Bausteinen ihren eigenen Fill-Freund
+> zusammenstellen. Dazu kommen 40 Sammel-Sticker mit Gold-Glanz und
+> Freischalt-Screen, ruhige Lernmusik sowie ein TV-Modus für die drei Minigames.
+> Fill Catcher und Lemon Jump lassen sich auf Android per Neigung steuern; die
+> Minigames haben neue Wasserfarben-Cover. Außerdem: 35 Tierstimmen und
+> Alltagsgeräusche, neue Aufgabenvielfalt und viele Layout- und Bugfixes.
+> Keine Änderungen an Berechtigungen, Netzwerk oder Tracking.
 
 **1.2.0:**
 

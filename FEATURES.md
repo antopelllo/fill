@@ -6,11 +6,14 @@ vorhanden ist, statt sie doppelt zu bauen.
 
 **Stand:** Mini-Games Fill Flight, Lemon Jump und Fill Catcher sind auf
 Touch-/Android-Niveau ausgebaut (Tutorial, Vorlesen, Safe-Area, Medaillen,
-eigene Bühnen, Rückweg zum Mini-Spiele-Hub). FillCode, FillEnglish und die
+neue Wasserfarben-Bühnen, animierter Fill, TV-Modus auf großen Screens,
+Rückweg zum Mini-Spiele-Hub). FillCode, FillEnglish und die
 erweiterten Mathe-Generatoren sind integriert. Neu: der Bildpuzzle-Typ
 `place_parts` („An die richtige Stelle“) mit fünf Sach-Abschnitten sowie der
 Aufgabentyp `puzzle` mit Zahlenhäusern, fehlenden Zahlen, Uhrzeit lesen,
-Zahlen nachspuren und Geräusch-zu-Bild-Ziehen.
+Zahlen nachspuren und Geräusch-zu-Bild-Ziehen. Neu ist **Meine Lektionen**:
+alle Eltern- und Creator-Lektionen als Wasserfarben-Karten mit Direktstart und
+Shine für die neueste Eltern-Lektion.
 **UI/UX-Stand:** Startbildschirm **Fills Limonaden-Garten**: eine gebackene
 Aquarell-Bühne mit dem gelieferten Limonadenstand, der neuen Wasserfarben-Fill-
 Pose und sechs leeren, in das Bild gemalten Schildern für Deutsch, Mathe,
@@ -41,10 +44,16 @@ eigenen Vektor-Illustrationen.
   nächste Station des zuletzt genutzten Fachs.
 - **Sechs Fächer-Schilder:** Deutsch, Mathe, Englisch, Programmieren,
   Sachunterricht und Medien sind leere, in die Bühne gemalte Schilder. Jedes
-  Schild bekommt in Godot Fächer-Icon, Namen, Fokus-Glow und Klickfläche;
-  die Fortschrittsbalken sind derzeit visuell deaktiviert, die Werte bleiben
-  im Tooltip und in der Accessibility-Ausgabe. Medien und Programmieren
-  öffnen direkt ihren Führerschein-Pfad.
+  Schild bekommt in Godot ein großes Wasserfarben-Icon, Fokus-Glow, eine
+  eigene Showcase-Animation und Klickfläche. Die Titel sind standardmäßig
+  ausgeblendet und bleiben für Tooltip/Vorlesen/Barrierefreiheit erhalten
+  (`show_label: true` blendet sie wieder ein). Die Fortschrittsbalken sind
+  derzeit visuell deaktiviert, die Werte bleiben im Tooltip und in der
+  Accessibility-Ausgabe. Medien und Programmieren öffnen direkt ihren
+  Führerschein-Pfad.
+- **Ruhige Icon-Choreografie:** Die sechs Animationen laufen nacheinander
+  (Deutsch → Code → Englisch → Medien → Sachunterricht → Mathe), nie alle
+  gleichzeitig. Reduced Motion schaltet den Reigen ab.
 - **Aquarell-Bühne:** Ruhiger Garten mit Stand, neuer Wasserfarben-Fill-Pose
   links daneben und leerem Weiter-Schild in einem gebackenen Bild. Keine
   schwebenden Hotspot-Pillen und keine Sprechblase.
@@ -52,6 +61,24 @@ eigenen Vektor-Illustrationen.
   oder Verlustdruck.
 - **Schnellzugriff:** Sticker-Album, Mini-Spiele und Elternbereich (PIN) sind
   direkt erreichbar.
+
+### Meine Lektionen
+
+- **Kleines Schild unter Medien:** öffnet das Wasserfarben-Fenster
+  „Meine Lektionen“ mit allen aktiven Eltern-Sammlungen und importierten
+  Creator-Paketen als anklickbare Papierkarten.
+- **Direktstart:** Ein Tipp startet die Lektion im passenden Fach-Runner, ohne
+  den normalen Lehrpfad zu verschieben. Nach dem Ende geht es zurück ins
+  Lektionsmenü.
+- **Filter:** Alle / Eltern / Creator und Fachfilter; Karten zeigen Fach,
+  Klasse, Aufgabenzahl, Quelle und Datum.
+- **Neueste Eltern-Lektion:** bekommt ein goldenes „Neu“-Badge und den
+  `certificate_shine.gdshader` als langsamen Gold-Loop; bei reduzierter
+  Bewegung statisch.
+- **Zugänge:** Hauptmenü-Schild, Button im Elternbereich und „Starten“ im
+  Aufgaben-Generator.
+- **Hintergrund:** eigener Recraft-Lernraum (`assets/ui/lessons/`), Kartenpapier
+  als deterministische Pillow-Textur.
 
 ### Medien- und Code-Führerschein
 
@@ -63,10 +90,12 @@ eigenen Vektor-Illustrationen.
 - **Wasserfarben-Reise:** breiter, warm gelber gemalter Weg mit weißen
   Strichen und Papier-Schatten, gelben erledigten Modulen (Haken), violettem
   aktuellem Modul (Nummer) und gesperrten Papierknoten (Schloss). Die Bühne
-  zeigt nur Pflanzen in den Ecken, keine Requisiten. Kein Zahnrad, keine separate Titelzeile, kein Scheme-Tab und
-  kein Modul-starten-Button; das aktuelle Modul startet direkt über den
-  Kreis, zukünftige sind gesperrt. Wiederholen erledigter Module ist
-  jederzeit möglich.
+  zeigt nur Pflanzen in den Ecken, keine Requisiten. Kein Zahnrad, kein
+  Scheme-Tab und kein Modul-starten-Button; das aktuelle Modul startet direkt
+  über den Kreis, zukünftige sind gesperrt. Wiederholen erledigter Module ist
+  jederzeit möglich. Oben rechts benennt eine kleine Papier-Pille das
+  Programm („Medien“ bzw. „Code“) samt Wasserfarben-Icon und dem Zusatz
+  „Führerschein“.
 - **Prüfungs-Flagge:** am Wegende, wird erst nach allen Modulen aktiv und
   startet die Prüfung. Nach Bestehen wird sie gold mit Haken.
 - **Zertifikat-Emblem oben:** grau mit Schloss, bis das Zertifikat ausgestellt
@@ -169,7 +198,10 @@ und Analytics-Tabs entstehen automatisch aus der Registry.
   Aufgabe hat eine kindgerechte „Warum?“-Erklärung; die Lösung zeigt das
   vollständig zusammengesetzte Board. Bei den Körperteilen sind beide Arme
   bzw. Beine gleichwertig und dürfen beliebig in den beiden passenden Feldern
-  platziert werden.
+  platziert werden. Sobald ein Teil ausgewählt oder gezogen wird, leuchten nur
+  die passenden freien Felder; alle anderen werden gedimmt und ignorieren
+  Eingaben. Dadurch bleibt auch der Schneemann-Kopf erreichbar, obwohl Hut und
+  Nase direkt daneben liegen.
 - **Lernkarten-Quiz** (`learn_quiz`): Quizfrage direkt im Zentrum; seitlicher
   „Wissen“-Button öffnet die Merksätze als separate Vorlese-Buttons. Der
   Vorlese-Button liest nur die aktuelle Frage. In K0/K1 zusätzlich
@@ -294,6 +326,12 @@ Zahlen numerisch (führende Nullen erlaubt).
 - **Zählhilfe:** In Bild-Zählaufgaben lassen sich die Dinge antippen und
   abstreichen; der Mathe-Tipp verweist nur dann darauf, wenn diese Bilder
   tatsächlich sichtbar sind.
+- **Wasserfarben-Effekte:** dezentes Papierkorn auf Home- und
+  Führerschein-Hintergründen, ein goldener Lichtstreifen über dem Zertifikat
+  und ein weicher Wasserfarben-Reveal bei Szenenwechseln, beim Öffnen der
+  Klassenauswahl und beim Öffnen von „Meine Lektionen“. Die Effekte nutzen
+  keine Screen-Textur; bei reduzierter Bewegung bleibt der Glanz statisch und
+  Szenenwechsel erfolgen direkt.
 - Untere Leiste: **„Dein Übungsziel: x von 3 Aufgaben“** mit Fortschrittspunkten
   aus der Tagesstatistik.
 - Feedback: Fortschrittssegment wird grün/rot, Fill jubelt bzw. schaut traurig,
@@ -310,6 +348,10 @@ Start nur mit mindestens eine Münze; jeder Versuch (auch „Nochmal“) kostet
   animierter Touch-Geste (Tippen, Halten, Ziehen) und Vorlesen-Button
   (`TTSManager`); Start- und Game-Over-Overlay mit Medaille, Bestwert,
   Münzstand und „Nochmal (eine Münze)“.
+- **TV-Modus:** Desktop/large screens starten über `MinigameCabinet` einen
+  echten 1280×720-SubViewport im prozeduralen Retro-TV-Gehäuse (Zimmer,
+  Standfuß, Knöpfe, Glasreflexion). Mobil/kleine Fenster spielen
+  bildschirmfüllend; die Spiellogik bleibt überall 1280×720.
 - **Touch & Android:** Safe-Area für Zurück/Pause/Münze/Lenkung, großer
   Zurück-Pfeil zum Mini-Spiele-Hub, Android-System-Zurück (Spiel pausiert
   bzw. kehrt zum Hub zurück) und Auto-Pause bei App-/Fokuswechsel.
@@ -328,13 +370,15 @@ Start nur mit mindestens eine Münze; jeder Versuch (auch „Nochmal“) kostet
   schneller und schwingen ab Score 5 vertikal; die ersten Röhren sind ruhig.
 - Sammel-Zitronen in den Lücken geben +1 Punkt; Partikel, Trail, Screenshake
   und roter Treffer-Blitz beim Tod.
-- Eigene Bühne: gezeichnete Sonne, Heißluftballon, Vögel, Wolken und
-  Bergsilhouetten; Start mit traurigem Fill im Game-Over.
+- Neue Recraft-Bühne (Zitronengarten/Hügel) plus animierter Fill:
+  Flugpose mit Jetpack, Flamme und Rauch bei jedem Tipp, Neigung und
+  Squash. Start mit traurigem Fill im Game-Over.
 
 ### Lemon Jump (`highscores.lemon_jump`)
 
 - Vertikaler Endless Jumper: Fill prallt automatisch ab und springt weiter.
 - Steuerung: Pfeiltasten/A/D oder große Touch-Buttons links/rechts;
+  auf Android zusätzlich per Neigungssensor (Gerät nach links/rechts kippen).
   Bildschirmrand-Wrapping.
 - Prozedurale Plattformen: statisch (grün, mit Gras), beweglich (blau,
   schwingt horizontal), zerbrechlich (orange, bricht nach einem Sprung),
@@ -343,18 +387,25 @@ Start nur mit mindestens eine Münze; jeder Versuch (auch „Nochmal“) kostet
   geben +2 und einen höheren Sprung; alle 250 Höhenpunkte ein Meilenstein.
 - 3-2-1-Countdown, Pause (Button/Esc/P), Medaillen (80/200/400), „Neuer
   Bestwert!“, Kamerashake und Wolken-Parallaxe.
+- Android-Neigung: `Input.get_gravity()` liefert die screen-relative
+  Links-rechts-Achse; 0,35 s Kalibrierung beim Start, Deadzone und weiche
+  Rückstellung. Ohne Sensordaten erscheinen automatisch die Touch-Buttons.
 - Kamera folgt nur nach oben; Sturz unter den Bildschirm beendet das Spiel.
 - Score = Höhe + Bonus; Bestwert unter `highscores.lemon_jump`.
 - Audio: `jump` beim Abprallen, `spring` auf der Feder, `break` beim Zerbrechen,
   `fall` beim Sturz.
-- Eigene Garten-Bühne: seitliche Blätter, Blüten, Schmetterlinge und eine
-  gezeichnete Sonne; die Spielbreite folgt dem tatsächlichen Viewport
-  (`_view_width`) statt fest 1280 px.
+- Neue Recraft-Gartenbühne und animierter Fill: Seitenlaufpose, die für
+  links/rechts gespiegelt wird, eigene Sprungpose in der Luft, Lauf-Bob,
+  Neigung, Sprungstaub und Lande-Squash. Die Spielbreite folgt dem
+  tatsächlichen Viewport (`_view_width`) statt fest 1280 px.
 
 ### Fill Catcher (`highscores.fill_catcher`)
 
 - Fill bewegt sich am unteren Rand: Pfeiltasten/A/D, Touch-Buttons, Finger-
-  Ziehen oder Tippen.
+  Ziehen oder Tippen. Auf Android zusätzlich per **Gyro-/Neigungssensor**
+  (Kalibrierung, Deadzone, weiche Rückstellung); Touch und Pfeile bleiben
+  parallel nutzbar. Neue Limonadenstand-Bühne, Atem-Bob und weicher
+  Bodenschatten.
 - Fallende Objekte: Zitrone +1, Stern +2, Münze +3, goldene Zitrone +5 und
   +1 Leben, Stachel-Hindernis −1 Leben.
 - Combo: aufeinanderfolgende Fänge erhöhen den Multiplikator bis ×5; ab 12
@@ -404,21 +455,29 @@ Start nur mit mindestens eine Münze; jeder Versuch (auch „Nochmal“) kostet
 - **Toggles:** Mini-Games an/aus (`SaveManager.is_minigames_enabled()` /
   `set_minigames_enabled()`); bei „Aus“ zeigen Hauptmenü und Minigame-Hub
   „Von Eltern gesperrt“.
-- **Lautstärke:** getrennte Regler für Systemtöne (`settings.sfx_volume`),
-  **Medien** (`settings.media_volume`: Tierstimmen und Audio-Aufgaben) und
-  Sprache (`settings.tts_volume`) mit Prozentanzeige. Beim Loslassen gibt es
-  eine kurze Probe: ein SFX-Klick, eine Tierstimme bzw. „Hallo! Ich bin Fill.“
-  über die jeweilige Lautstärke. `settings.music_volume` bleibt für spätere
-  Musik im Save-Schema, hat aber bewusst keinen sichtbaren Regler mehr.
+- **Lautstärke:** getrennte Regler für **Musik** (`settings.music_volume`),
+  Systemtöne (`settings.sfx_volume`), **Medien** (`settings.media_volume`:
+  Tierstimmen, Geräusche und Audio-Aufgaben) und Sprache
+  (`settings.tts_volume`) mit Prozentanzeige. Beim Loslassen gibt es eine
+  kurze Probe: ein SFX-Klick, eine Tierstimme bzw. „Hallo! Ich bin Fill.“
+  über die jeweilige Lautstärke. Die Musik reagiert direkt beim Ziehen.
 - **Getrennte Regelung:** SFX und Sprache werden getrennt geregelt; die Sprachlautstärke
   wirkt auf Piper/Web-Browser und den System-TTS-Volume-Parameter (`spd-say -i`
   bzw. Android-TTS).
 - **Analytics-Tabs:** pro Fach automatisch aus der `SubjectRegistry`, mit
   Abschnitten (abgeschlossen/versucht), Aufgaben, richtigen Antworten,
   Erfolgsquote, Lernzeit und Datum; Fortschrittsbalken.
-- **Sticker & Wochenauftrag:** Jeder geschaffte Abschnitt vergibt einen
-  Sticker (einmalig); drei Abschnitte pro Woche geben einen Bonus-Sticker und
-  eine Münze. Das Sticker-Album ist über den Stern im Hauptmenü erreichbar.
+- **Sammel-Sticker & Wochenauftrag:** 40 feste Sammel-Sticker (29 Fach-Sticker,
+  5 Klassen-Medaillen, 6 Meister-Sticker) plus wiederholbare Wochen-Trophäen.
+  Fach-Sticker schalten sich frei, wenn alle Abschnitte eines Fachs in einer
+  Klasse geschafft sind; Klassen- und Meister-Sticker bauen darauf auf. Jeder
+  Sticker gibt einmalig Münzen; neue Sticker tragen im Album einen Gold-Shader,
+  einen goldenen Rahmen und ein `NEU`-Badge, bis sie angesehen wurden. Nach
+  dem Freischalten erscheint ein inszenierter Sticker-Screen mit Konfetti,
+  Sonnenkranz, Rarität, Münzwert und den Optionen „Weiter üben“ oder „Zum
+  Hauptmenü“. Alte Abschnitts-Sticker zählen bei der Migration als Fortschritt,
+  ohne rückwirkend Münzen zu geben. Das Sticker-Album ist über den Stern im
+  Hauptmenü erreichbar.
 - **Wochenreport:** Der Elternbereich zeigt „Diese Woche: Aufgaben, Erfolgsquote,
   Abschnitte, Auftrag, Sticker“.
 - **Wiederholen:** falsch beantwortete JSON-Aufgaben landen in einer
@@ -430,16 +489,22 @@ Start nur mit mindestens eine Münze; jeder Versuch (auch „Nochmal“) kostet
   `user://generated_lessons/` gespeichert und dem Fach angehängt. Der Editor
   unterstützt alle Lesson-Typen von `LessonShell` (Auswahl, Diktat, Tastatur,
   Audio, Drag, Numpad, Reihenfolge, Bilder-Rechnen, Mengen-Drag, Paare/Memory,
-  Sortieren, Bild antippen, Geschichte, Fehler finden, Erklärfragen, Zahlenstrahl,
-  Waage, Streifenmodell, Uhr, Geld, Nachspuren, Rhythmus, Experiment, Szenario,
-  Quellencheck, Lernkarten-Quiz, An die richtige Stelle, Puzzle) sowie
-  FillCode-Aufgaben.
+  Sortieren, Größen tippen (groß/klein/dick/dünn), Bild antippen, Geschichte,
+  Fehler finden, Erklärfragen, Zahlenstrahl, Waage, Streifenmodell, Uhr, Geld,
+  Nachspuren, Rhythmus, Experiment, Szenario, Quellencheck, Lernkarten-Quiz,
+  An die richtige Stelle, Puzzle) sowie FillCode-Aufgaben. Die gemeinsame
+  Typdefinition liegt in `data/task_types.json`; der HTML-Creator rendert
+  daraus alle Typen (häufige Felder als Formular, komplexe als JSON-Vorlage).
   Für `place_parts` werden Teile/Felder als JSON eingetragen; die Antwort wird
   automatisch aus den Feldern berechnet. Die Eingaben sind
   klick- und listenbasiert (Körbe, Karten, Paare, Bilder, Fragen, Münzen,
   Start/Ziel) – JSON ist nur ein optionaler Expertenmodus für Sonderfälle.
   Eine Live-Vorschau zeigt Prompt, Antworten und Puzzle-Grafiken direkt beim
-  Bearbeiten; die Lösung wird laufend berechnet.
+  Bearbeiten; die Lösung wird laufend berechnet. Mit **„Testen“** öffnet sich
+  die aktuelle Aufgabe einmal in der LessonShell; nach dem Test geht es zurück
+  ins Bearbeiten-Fenster. Der HTML-Creator hat denselben Test-Knopf mit
+  interaktiver Testansicht für die häufigen Typen und Lösungsansicht für
+  komplexe Typen.
   Aufgaben lassen sich anlegen, bearbeiten, duplizieren und einzeln löschen;
   die letzte Aufgabe löscht auch die JSON-Datei. **„Als Paket exportieren“**
   schreibt die Sammlung als `.fillpack.json` (Content-Paket v1) inkl.
@@ -480,25 +545,44 @@ Start nur mit mindestens eine Münze; jeder Versuch (auch „Nochmal“) kostet
 - Eigene Dateien unter `res://assets/audio/<name>.ogg` bzw. `.wav` überschreiben
   den Built-in-Sound; Lautstärke über `SFXManager.set_volume()` in
   `settings.sfx_volume` oder den Eltern-Regler.
-- **Tierstimmen:** `assets/audio/animals/<id>.ogg` (17 Aufnahmen),
-  Manifest `data/animal_sounds.json`, Aufruf `SFXManager.play_animal("hund")`;
-  `has_animal(id)` prüft, ob eine Datei vorhanden ist. Herkunft und Lizenzen:
-  `LICENSES/ANIMAL-SOUNDS.md`. Fisch, Schnecke und Maus haben bewusst keinen
-  Ton (keine für Menschen hörbare Lautäußerung bzw. nur Ultraschall).
-- **Tierstimmen in Aufgaben:** `type: "audio"` plus `animal: "<id>"`; der
-  Button heißt dann „Tierstimme anhören“ und spielt die Aufnahme statt TTS.
-  Der Autoload `AnimalSounds` liefert Liste, Labels, Bildpfade und Choice-
-  Objekte. In den Lektionen `de_k0_s01`, `en_k1_s01`, `su_k0_s03` und
-  `su_k1_s02` sind Tierstimmen-Aufgaben enthalten; der Aufgaben-Generator
-  (Elternbereich), der Paket-Editor und der Web-Creator bieten den Typ
-  „Tierstimme“ an.
+- **Tierstimmen und Geräusche:** `assets/audio/animals/<id>.ogg` (17
+  Tierstimmen) und `assets/audio/sounds/<id>.ogg` (18 Geräusche, u. a. Auto,
+  Feuerwehr, Traktor, Flugzeug, Gewitter, Regen, Handy, Uhr), Manifest
+  `data/animal_sounds.json`, Aufruf `SFXManager.play_animal("hund")` bzw.
+  `("auto")`; `has_animal(id)` prüft, ob eine Datei vorhanden ist. Herkunft
+  und Lizenzen: `LICENSES/ANIMAL-SOUNDS.md` und `LICENSES/SOUNDS.md`. Fisch,
+  Schnecke und Maus haben bewusst keinen Ton (keine für Menschen hörbare
+  Lautäußerung bzw. nur Ultraschall).
+- **Geräusche in Aufgaben:** `type: "audio"` plus `animal: "<id>"`; der
+  Button heißt bei Tieren „Tierstimme anhören“, sonst „Geräusch anhören“,
+  und spielt die Aufnahme statt TTS. Der Autoload `AnimalSounds` liefert
+  Liste, Labels, Kategorien, Bildpfade und Choice-Objekte. In den Lektionen
+  `de_k0_s01`, `en_k1_s01`, `su_k0_s03` und `su_k1_s02` sind Tierstimmen-
+  Aufgaben enthalten; der Aufgaben-Generator (Elternbereich), der Paket-
+  Editor und der Web-Creator bieten den Typ „Geräusch (Hören → Bild)“ mit
+  nach Kategorien gruppierter Auswahl an.
+
+### MusicManager
+
+- **Lern-Loop „Fill's Lernzeit“:** `assets/audio/music/fill_study_loop.ogg`,
+  72 s, 80 BPM, C-Dur, nahtlos loopbar. Eigene synthetische Produktion ohne
+  Samples (Rhodes, Bass, Marimba, Fläche, leise Drums, Vinyl-Textur).
+- Startet als Autoload `MusicManager` mit 2,5 s Fade-in; läuft über
+  Szenenwechsel hinweg weiter.
+- Lautstärke über `MusicManager.set_volume()` / `settings.music_volume`,
+  Eltern-Regler **Ton → Musik**. Die App mischt die Musik etwa 9 dB leiser
+  als die Effekt-Spur.
+- Bearbeitbare MIDI-Quelle: `music_source/fill_study_loop.mid` (u. a. für
+  Ardour). Reproduktion: `tools/generate_study_music.py`; Details:
+  `assets/audio/music/README.md`. Lizenz: MIT.
+- Test: `tools/check_audio.gd` prüft Datei, Loop-Flag, Länge und Regler.
 
 ## 7. Minigame-Hub
 
 - `res://src/core_ui/MinigameHub.tscn` als Overlay aus dem Hauptmenü.
-- Drei Karten: Fill Flight, Lemon Jump, Fill Catcher – je mit echter
-  Gameplay-Vorschau (16:9-Screenshot aus dem laufenden Spiel, abgerundet und
-  mit Schatten), Beschreibung, Bestwert und „Öffnen“-Button.
+- Drei Karten: Fill Flight, Lemon Jump, Fill Catcher – je mit textlosem
+  Recraft-Spiel-Cover (600×338, 16:9, abgerundet und mit Schatten),
+  Beschreibung, Bestwert und „Öffnen“-Button.
 - Vorlesen-Button im Header liest die Auswahl und die drei Spielbeschreibungen.
 - Zeigt den aktuellen Münzstand; ohne Münze sind die Startbuttons deaktiviert
   und ein Hinweis erscheint.
@@ -506,6 +590,9 @@ Start nur mit mindestens eine Münze; jeder Versuch (auch „Nochmal“) kostet
   Buttons.
 - Die Spiele buchen die Münze erst beim eigenen Start ab; darum heißt der
   Hub-Button „Öffnen“.
+- Start über `MinigameCabinet`: Auf Desktop/large screens läuft das Spiel in
+  einem 1280×720-SubViewport im Retro-TV-Gehäuse; auf Mobil/kleinen Fenstern
+  bildschirmfüllend. Ein Button-Klick-Test prüft die Eingabe-Weitergabe.
 - Eigene, vollflächige Hub-Szene (`MinigameHubScreen`) und Rückweg aus den
   Spielen direkt in die Auswahl.
 

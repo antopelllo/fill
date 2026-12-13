@@ -12,38 +12,51 @@ Im Repository (MIT):
   `@realtimex/piper-tts-web`, ONNX Runtime Web, `@diffusionstudio/piper-wasm`).
   Lizenzhinweise stehen am Ende der Datei.
 
-Nur im optionalen Paket (nicht im Repo, Download über `tools/fetch_piper.sh --web`):
+Nur im optionalen Paket (nicht im Repo, Download über `tools/fetch_piper.sh`):
 - `piper_phonemize.wasm` / `piper_phonemize.data` – Piper-Phonemizer,
   enthält **espeak-ng (GPLv3+)**
 - `ort/ort-wasm-simd-threaded.jsep.wasm` / `.mjs` – ONNX Runtime Web (MIT)
+- `voices/de_DE-thorsten-medium.onnx`, `voices/en_GB-cori-medium.onnx` (+ `.json`)
+  für den Web-Build
 - `voices/de_DE-thorsten-high.onnx`, `voices/en_GB-cori-high.onnx` (+ `.json`)
+  für Linux/Desktop
 
 Fehlt das Paket, versucht `fill_tts.js` zuerst die Browser-Stimme und meldet
-sonst einen Fehler; Fill fällt dann auf die Browser-Sprachausgabe zurück
-(`TTSManager._speak_web_browser`). Es wird nichts nachgeladen und nichts
-übertragen.
+sonst einen Fehler; Fill zeigt dann „Vorlesen nicht verfügbar“. Es wird nichts
+nachgeladen und nichts übertragen.
 
 ## Bauen
 
 `tools/build_web.sh` kopiert das Paket nur, wenn es vorhanden ist:
 
 ```bash
-tools/fetch_piper.sh --web              # optionales Web-Paket nach assets/tts/web/
-FILL_PIPER_WEB=1 tools/build_web.sh     # Build bewusst MIT Piper-Paket
+tools/fetch_piper.sh --web-medium          # Medium-Stimmen für den itch-Web-Build
+FILL_WEB_VOICE=medium tools/build_web.sh   # Web-Build MIT Piper-Medium-Stimmen
 ```
 
-Ohne `FILL_PIPER_WEB=1` lässt `build_web.sh` das Paket weg; der Build bleibt
-permissiv (nur Browser-Stimme, `fill_tts.js` ist MIT).
+Ohne `FILL_WEB_VOICE` wird die High-Stimme verwendet (Linux/Desktop). Für einen
+reinen permissiven Web-Build ohne Piper:
 
-Ein Web-Build **mit** Paket enthält GPLv3-Code (espeak-ng). Wer ihn
-veröffentlicht, muss die GPLv3-Pflichten erfüllen (Lizenztext beilegen,
-Quellen nennen). Der Fill-Quellcode bleibt MIT, weil das Paket getrennt und
-optional ist.
+```bash
+FILL_NO_PIPER=1 tools/build_web.sh
+```
+
+Der Build mit Piper enthält GPLv3-Code (espeak-ng). Wer ihn veröffentlicht, muss
+die GPLv3-Pflichten erfüllen (Lizenztext beilegen, Quellen nennen). Der
+Fill-Quellcode bleibt MIT, weil das Paket getrennt und optional ist.
+
+## Stimmen
+
+- **Web:** `de_DE-thorsten-medium` (Thorsten-Voice, CC0) und
+  `en_GB-cori-medium` (Cori Samuel, Hi-Fi TTS, **CC BY 4.0**, NVIDIA
+  Corporation). Namensnennung: `LICENSES/TTS-VOICES.md`.
+- **Linux/Desktop:** `de_DE-thorsten-high` (CC0) und `en_GB-cori-high`
+  (LibriVox, public domain).
 
 ## Lizenzen
 
 - `fill_tts.js`: MIT (ONNX Runtime Web, piper-wasm, piper-tts-web), Hinweise
   stehen im Datei-Footer.
 - `piper_phonemize.*`: GPLv3+ wegen espeak-ng (Volltext `LICENSES/GPL-3.0.txt`).
-- Stimmen: Thorsten (Dataset CC0), Cori (LibriVox, public domain); siehe
+- Stimmen: siehe `LICENSES/TTS-VOICES.md` und
   `assets/tts/piper/MODEL_CARD-*.txt`.

@@ -9,8 +9,8 @@
       "type": "audio",
       "tasks": [
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf die Zahl.",
+          "type": "drag",
+          "prompt": "Listen and drag the correct word.",
           "spoken": "eleven",
           "spoken_language": "en",
           "choice_language": "en",
@@ -23,8 +23,8 @@
           "id": "en_k2_s01_t01"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf die Zahl.",
+          "type": "drag",
+          "prompt": "Listen and drag the correct word.",
           "spoken": "twelve",
           "spoken_language": "en",
           "choice_language": "en",
@@ -37,8 +37,8 @@
           "id": "en_k2_s01_t02"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf die Zahl.",
+          "type": "drag",
+          "prompt": "Listen and drag the correct word.",
           "spoken": "thirteen",
           "spoken_language": "en",
           "choice_language": "en",
@@ -51,8 +51,8 @@
           "id": "en_k2_s01_t03"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf die Zahl.",
+          "type": "choice",
+          "prompt": "Listen and choose the correct answer.",
           "spoken": "fourteen",
           "spoken_language": "en",
           "choice_language": "en",
@@ -65,8 +65,8 @@
           "id": "en_k2_s01_t04"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf die Zahl.",
+          "type": "choice",
+          "prompt": "Listen and choose the correct answer.",
           "spoken": "fifteen",
           "spoken_language": "en",
           "choice_language": "en",
@@ -79,8 +79,8 @@
           "id": "en_k2_s01_t05"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf die Zahl.",
+          "type": "choice",
+          "prompt": "Listen and choose the correct answer.",
           "spoken": "sixteen",
           "spoken_language": "en",
           "choice_language": "en",
@@ -184,8 +184,8 @@
       "type": "audio",
       "tasks": [
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf das Kleidungsstück.",
+          "type": "drag",
+          "prompt": "Listen and drag the correct picture.",
           "spoken": "shoes",
           "spoken_language": "en",
           "choice_language": "en",
@@ -210,8 +210,8 @@
           "id": "en_k2_s02_t01"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf das Kleidungsstück.",
+          "type": "drag",
+          "prompt": "Listen and drag the correct picture.",
           "spoken": "hat",
           "spoken_language": "en",
           "choice_language": "en",
@@ -236,8 +236,8 @@
           "id": "en_k2_s02_t02"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf das Kleidungsstück.",
+          "type": "drag",
+          "prompt": "Listen and drag the correct picture.",
           "spoken": "trousers",
           "spoken_language": "en",
           "choice_language": "en",
@@ -262,8 +262,8 @@
           "id": "en_k2_s02_t03"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf das Kleidungsstück.",
+          "type": "choice",
+          "prompt": "Listen and choose the correct picture.",
           "spoken": "T-shirt",
           "spoken_language": "en",
           "choice_language": "en",
@@ -284,8 +284,8 @@
           "id": "en_k2_s02_t04"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf das Kleidungsstück.",
+          "type": "choice",
+          "prompt": "Listen and choose the correct picture.",
           "spoken": "socks",
           "spoken_language": "en",
           "choice_language": "en",
@@ -310,8 +310,8 @@
           "id": "en_k2_s02_t05"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf das Kleidungsstück.",
+          "type": "choice",
+          "prompt": "Listen and choose the correct picture.",
           "spoken": "jacket",
           "spoken_language": "en",
           "choice_language": "en",
@@ -487,9 +487,9 @@
       "type": "audio",
       "tasks": [
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf das richtige Wort.",
-          "spoken": "Hör zu und tippe auf das richtige Wort.",
+          "type": "drag",
+          "prompt": "Listen and drag the correct picture.",
+          "spoken": "book",
           "spoken_language": "en",
           "choice_language": "en",
           "answer": "book",
@@ -513,9 +513,9 @@
           "id": "en_k2_s03_t01"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf das richtige Wort.",
-          "spoken": "Hör zu und tippe auf das richtige Wort.",
+          "type": "drag",
+          "prompt": "Listen and drag the correct picture.",
+          "spoken": "pencil",
           "spoken_language": "en",
           "choice_language": "en",
           "answer": "pencil",
@@ -539,9 +539,9 @@
           "id": "en_k2_s03_t02"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf das richtige Wort.",
-          "spoken": "Hör zu und tippe auf das richtige Wort.",
+          "type": "drag",
+          "prompt": "Listen and drag the correct picture.",
+          "spoken": "table",
           "spoken_language": "en",
           "choice_language": "en",
           "answer": "table",
@@ -565,9 +565,9 @@
           "id": "en_k2_s03_t03"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf das richtige Wort.",
-          "spoken": "Hör zu und tippe auf das richtige Wort.",
+          "type": "choice",
+          "prompt": "Listen and choose the correct picture.",
+          "spoken": "chair",
           "spoken_language": "en",
           "choice_language": "en",
           "answer": "chair",
@@ -591,9 +591,9 @@
           "id": "en_k2_s03_t04"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf das richtige Wort.",
-          "spoken": "Hör zu und tippe auf das richtige Wort.",
+          "type": "choice",
+          "prompt": "Listen and choose the correct picture.",
+          "spoken": "bag",
           "spoken_language": "en",
           "choice_language": "en",
           "answer": "bag",
@@ -617,9 +617,9 @@
           "id": "en_k2_s03_t05"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf das richtige Wort.",
-          "spoken": "Hör zu und tippe auf das richtige Wort.",
+          "type": "choice",
+          "prompt": "Listen and choose the correct picture.",
+          "spoken": "notebook",
           "spoken_language": "en",
           "choice_language": "en",
           "answer": "notebook",
@@ -645,7 +645,7 @@
         {
           "type": "audio",
           "prompt": "Hör zu und tippe auf das richtige Wort.",
-          "spoken": "Hör zu und tippe auf das richtige Wort.",
+          "spoken": "scissors",
           "spoken_language": "en",
           "choice_language": "en",
           "answer": "scissors",
@@ -671,7 +671,7 @@
         {
           "type": "audio",
           "prompt": "Hör zu und tippe auf das richtige Wort.",
-          "spoken": "Hör zu und tippe auf das richtige Wort.",
+          "spoken": "ruler",
           "spoken_language": "en",
           "choice_language": "en",
           "answer": "ruler",
@@ -697,7 +697,7 @@
         {
           "type": "audio",
           "prompt": "Hör zu und tippe auf das richtige Wort.",
-          "spoken": "Hör zu und tippe auf das richtige Wort.",
+          "spoken": "teacher",
           "spoken_language": "en",
           "choice_language": "en",
           "answer": "teacher",
@@ -719,7 +719,7 @@
         {
           "type": "audio",
           "prompt": "Hör zu und tippe auf das richtige Wort.",
-          "spoken": "Hör zu und tippe auf das richtige Wort.",
+          "spoken": "school",
           "spoken_language": "en",
           "choice_language": "en",
           "answer": "school",
@@ -741,7 +741,7 @@
         {
           "type": "audio",
           "prompt": "Hör zu und tippe auf das richtige Wort.",
-          "spoken": "Hör zu und tippe auf das richtige Wort.",
+          "spoken": "board",
           "spoken_language": "en",
           "choice_language": "en",
           "answer": "board",
@@ -767,7 +767,7 @@
         {
           "type": "audio",
           "prompt": "Hör zu und tippe auf das richtige Wort.",
-          "spoken": "Hör zu und tippe auf das richtige Wort.",
+          "spoken": "window",
           "spoken_language": "en",
           "choice_language": "en",
           "answer": "window",
@@ -794,8 +794,8 @@
       "type": "audio",
       "tasks": [
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf das Obst oder Gemüse.",
+          "type": "drag",
+          "prompt": "Listen and drag the correct picture.",
           "spoken": "apple",
           "spoken_language": "en",
           "choice_language": "en",
@@ -820,8 +820,8 @@
           "id": "en_k2_s04_t01"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf das Obst oder Gemüse.",
+          "type": "drag",
+          "prompt": "Listen and drag the correct picture.",
           "spoken": "banana",
           "spoken_language": "en",
           "choice_language": "en",
@@ -846,8 +846,8 @@
           "id": "en_k2_s04_t02"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf das Obst oder Gemüse.",
+          "type": "drag",
+          "prompt": "Listen and drag the correct picture.",
           "spoken": "pear",
           "spoken_language": "en",
           "choice_language": "en",
@@ -872,8 +872,8 @@
           "id": "en_k2_s04_t03"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf das Obst oder Gemüse.",
+          "type": "choice",
+          "prompt": "Listen and choose the correct picture.",
           "spoken": "strawberry",
           "spoken_language": "en",
           "choice_language": "en",
@@ -898,8 +898,8 @@
           "id": "en_k2_s04_t04"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf das Obst oder Gemüse.",
+          "type": "choice",
+          "prompt": "Listen and choose the correct picture.",
           "spoken": "tomato",
           "spoken_language": "en",
           "choice_language": "en",
@@ -924,8 +924,8 @@
           "id": "en_k2_s04_t05"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf das Obst oder Gemüse.",
+          "type": "choice",
+          "prompt": "Listen and choose the correct picture.",
           "spoken": "carrot",
           "spoken_language": "en",
           "choice_language": "en",
@@ -1101,8 +1101,8 @@
       "type": "audio",
       "tasks": [
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf die richtige Anweisung.",
+          "type": "drag",
+          "prompt": "Listen and drag the correct word.",
           "spoken": "stand up",
           "spoken_language": "en",
           "choice_language": "en",
@@ -1115,8 +1115,8 @@
           "id": "en_k2_s05_t01"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf die richtige Anweisung.",
+          "type": "drag",
+          "prompt": "Listen and drag the correct word.",
           "spoken": "sit down",
           "spoken_language": "en",
           "choice_language": "en",
@@ -1129,8 +1129,8 @@
           "id": "en_k2_s05_t02"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf die richtige Anweisung.",
+          "type": "drag",
+          "prompt": "Listen and drag the correct word.",
           "spoken": "listen",
           "spoken_language": "en",
           "choice_language": "en",
@@ -1143,8 +1143,8 @@
           "id": "en_k2_s05_t03"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf die richtige Anweisung.",
+          "type": "choice",
+          "prompt": "Listen and choose the correct answer.",
           "spoken": "open your book",
           "spoken_language": "en",
           "choice_language": "en",
@@ -1157,8 +1157,8 @@
           "id": "en_k2_s05_t04"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf die richtige Anweisung.",
+          "type": "choice",
+          "prompt": "Listen and choose the correct answer.",
           "spoken": "be quiet",
           "spoken_language": "en",
           "choice_language": "en",
@@ -1171,8 +1171,8 @@
           "id": "en_k2_s05_t05"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf die richtige Anweisung.",
+          "type": "choice",
+          "prompt": "Listen and choose the correct answer.",
           "spoken": "clap your hands",
           "spoken_language": "en",
           "choice_language": "en",
@@ -1276,8 +1276,8 @@
       "type": "audio",
       "tasks": [
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf das Gefühl.",
+          "type": "drag",
+          "prompt": "Listen and drag the correct word.",
           "spoken": "happy",
           "spoken_language": "en",
           "choice_language": "en",
@@ -1290,8 +1290,8 @@
           "id": "en_k2_s06_t01"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf das Gefühl.",
+          "type": "drag",
+          "prompt": "Listen and drag the correct word.",
           "spoken": "sad",
           "spoken_language": "en",
           "choice_language": "en",
@@ -1304,8 +1304,8 @@
           "id": "en_k2_s06_t02"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf das Gefühl.",
+          "type": "drag",
+          "prompt": "Listen and drag the correct word.",
           "spoken": "tired",
           "spoken_language": "en",
           "choice_language": "en",
@@ -1318,8 +1318,8 @@
           "id": "en_k2_s06_t03"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf das Gefühl.",
+          "type": "choice",
+          "prompt": "Listen and choose the correct answer.",
           "spoken": "hungry",
           "spoken_language": "en",
           "choice_language": "en",
@@ -1332,8 +1332,8 @@
           "id": "en_k2_s06_t04"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf das Gefühl.",
+          "type": "choice",
+          "prompt": "Listen and choose the correct answer.",
           "spoken": "angry",
           "spoken_language": "en",
           "choice_language": "en",
@@ -1346,8 +1346,8 @@
           "id": "en_k2_s06_t05"
         },
         {
-          "type": "audio",
-          "prompt": "Hör zu und tippe auf das Gefühl.",
+          "type": "choice",
+          "prompt": "Listen and choose the correct answer.",
           "spoken": "scared",
           "spoken_language": "en",
           "choice_language": "en",
@@ -1451,41 +1451,58 @@
       "type": "mixed",
       "tasks": [
         {
-          "type": "scene_tap",
-          "prompt": "Hör zu und tippe auf das richtige Bild.",
-          "spoken": "Touch the elephant.",
-          "prompt_language": "en",
-          "spoken_language": "en",
-          "choice_language": "en",
-          "items": [
+          "id": "en_k2_s07_t01",
+          "type": "match_pairs",
+          "prompt": "Find the pairs.",
+          "spoken": "Find the pairs.",
+          "language": "de",
+          "pairs": [
             {
-              "id": "elephant",
-              "label": "",
-              "image": "res://assets/ui/animals/elefant.png"
+              "left": {
+                "value": "cat",
+                "label": "cat",
+                "image": "res://assets/ui/animals/katze.png"
+              },
+              "right": {
+                "value": "Katze",
+                "label": "Katze"
+              }
             },
             {
-              "id": "duck",
-              "label": "",
-              "image": "res://assets/ui/animals/ente.png"
+              "left": {
+                "value": "dog",
+                "label": "dog",
+                "image": "res://assets/ui/animals/hund.png"
+              },
+              "right": {
+                "value": "Hund",
+                "label": "Hund"
+              }
             },
             {
-              "id": "fish",
-              "label": "",
-              "image": "res://assets/ui/animals/fisch.png"
+              "left": {
+                "value": "bird",
+                "label": "bird",
+                "image": "res://assets/ui/animals/ente.png"
+              },
+              "right": {
+                "value": "Ente",
+                "label": "Ente"
+              }
             },
             {
-              "id": "rabbit",
-              "label": "",
-              "image": "res://assets/ui/animals/hase.png"
-            },
-            {
-              "id": "dog",
-              "label": "",
-              "image": "res://assets/ui/animals/hund.png"
+              "left": {
+                "value": "fish",
+                "label": "fish",
+                "image": "res://assets/ui/animals/fisch.png"
+              },
+              "right": {
+                "value": "Fisch",
+                "label": "Fisch"
+              }
             }
           ],
-          "answer": "elephant",
-          "id": "en_k2_s07_t01"
+          "answer": "bird:Ente|cat:Katze|dog:Hund|fish:Fisch"
         },
         {
           "type": "scene_tap",
@@ -1986,34 +2003,24 @@
           "id": "en_k2_s08_t06"
         },
         {
-          "type": "choice",
-          "prompt": "Which word fits? ___ cat is black.",
-          "spoken": "Which word fits? ___ cat is black.",
-          "language": "en",
-          "choice_language": "en",
-          "answer": "The",
-          "choices": [
-            "The",
-            "Is",
-            "My"
-          ],
           "id": "en_k2_s08_t07",
-          "prompt_language": "en"
+          "type": "keyboard",
+          "prompt": "Write the plural of „cat“.",
+          "spoken": "Write the plural of „cat“.",
+          "language": "de",
+          "answer": "cats",
+          "keyboard_layout": "en",
+          "max_length": 40
         },
         {
-          "type": "choice",
-          "prompt": "Which word fits? My dog ___ big.",
-          "spoken": "Which word fits? My dog ___ big.",
-          "language": "en",
-          "choice_language": "en",
-          "answer": "is",
-          "choices": [
-            "the",
-            "is",
-            "like"
-          ],
           "id": "en_k2_s08_t08",
-          "prompt_language": "en"
+          "type": "keyboard",
+          "prompt": "Write the opposite of „big“.",
+          "spoken": "Write the opposite of „big“.",
+          "language": "de",
+          "answer": "small",
+          "keyboard_layout": "en",
+          "max_length": 40
         },
         {
           "type": "choice",
@@ -2083,36 +2090,28 @@
       "type": "mixed",
       "tasks": [
         {
-          "type": "order",
-          "prompt": "Baue den Satz.",
-          "spoken": "Baue den Satz.",
-          "language": "en",
-          "choice_language": "en",
-          "tiles": [
-            "I",
-            "like",
-            "apples",
-            "."
-          ],
-          "joiner": " ",
-          "answer": "I like apples .",
-          "id": "en_k2_s09_t01"
+          "id": "en_k2_s09_t01",
+          "type": "keyboard",
+          "prompt": "Write the missing word: I ___ happy.",
+          "spoken": "Write the missing word: I ___ happy.",
+          "language": "de",
+          "answer": "am",
+          "keyboard_layout": "en",
+          "max_length": 40
         },
         {
+          "id": "en_k2_s09_t02",
           "type": "order",
-          "prompt": "Baue den Satz.",
-          "spoken": "Baue den Satz.",
-          "language": "en",
-          "choice_language": "en",
+          "prompt": "Put the sentence in order.",
+          "spoken": "Put the sentence in order: I like apples.",
+          "language": "de",
           "tiles": [
             "I",
             "like",
-            "bananas",
-            "."
+            "apples"
           ],
           "joiner": " ",
-          "answer": "I like bananas .",
-          "id": "en_k2_s09_t02"
+          "answer": "I like apples"
         },
         {
           "type": "order",

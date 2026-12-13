@@ -40,6 +40,8 @@ res://
 ├── main.tscn                           ✅ Einstieg (MainMenu-Instanz)
 │
 ├── assets/
+│   ├── shaders/                        ✅ Wasserfarben-Shader (Papierkorn,
+│   │                                      Zertifikat-Glanz, Szenen-Reveal)
 │   ├── audio/                          ✅ Ordner (Custom-Sounds: <name>.ogg/.wav)
 │   ├── fonts/                          ✅ NotoSans + Symbol-/Mathe-Fallbacks (OFL)
 │   ├── mascot/                         ✅ Wasserfarben-Fill: idle, wave, cheer, thinking, sad, sign, point (256/512 px)
@@ -105,11 +107,17 @@ res://
 │   ├── check_credits.gd                ✅ Credits-Screen, Lizenztexte, Elternbereich-Button
 │   ├── check_save.gd                   ✅ PIN-Hash/-Migration/-Sperre, Backup-Fallback
 │   ├── check_content_packs.gd          ✅ Import, Override, Loader, Entfernen
+│   ├── check_my_lessons.gd             ✅ Katalog, neueste Eltern-Lektion, Creator, Shine
+│   ├── check_lesson_launch.gd          ✅ Direktstart einer Eltern-Lektion
+│   ├── check_lesson_launch_code.gd     ✅ Direktstart einer Creator-Code-Lektion
+│   ├── check_task_preview.gd           ✅ Testmodus im Aufgaben-Generator
+│   ├── export_task_types.gd            ✅ data/task_types.json aus TaskGenerator exportieren
+│   ├── generate_creator_task_types.py  ✅ creator/task_types.js erzeugen/prüfen
 │   ├── build_content_pack.py           ✅ Content-Paket bauen/prüfen
 │   ├── release_content_pack.sh          ✅ Content-Release bauen/taggen
 │   ├── bump_app_version.sh              ✅ App-Version + Android-versionCode
 │   ├── check_fuehrerschein.gd          ✅ Metadaten, Fortschritt, Prüfung, Zertifikat, Pfad-UI
-│   ├── check_scenes.gd                 ✅ 28 Szenen instanziieren
+│   ├── check_scenes.gd                 ✅ 30 Szenen instanziieren
 │   ├── run_checks.sh                   ✅ alle Prüfungen in einem Lauf
 │   └── validate_lessons.py             ✅ Lesson-/Code-Inhaltsprüfung (JSON, IDs, Pfade, BFS)
 │
@@ -122,15 +130,20 @@ res://
     │   ├── SubjectRegistry.gd          ✅ Fächer-Registrierung & Default-Fächer
     │   ├── AnalyticsManager.gd         ✅ Erfolgsquote, Abschnitte, Lernzeit
     │   ├── SFXManager.gd               ✅ prozedurale Sounds + Custom-Audio
-    │   ├── AnimalSounds.gd             ✅ Tierstimmen-Liste, Labels, Wiedergabe
+    │   ├── MusicManager.gd             ✅ Lern-Loop, Loop-Player, Musik-Lautstärke
+    │   ├── AnimalSounds.gd             ✅ Tierstimmen-/Geräusche-Liste, Labels, Wiedergabe
     │   ├── TTSManager.gd               ✅ Piper (Linux) / Piper-WASM (Web) / System-TTS
     │   ├── LayoutManager.gd            ✅ Fenster-Fit, adaptive Ränder, Safe Area
     │   ├── FuehrerscheinManager.gd     ✅ lädt Stufen, Fortschritt, Prüfungen, Zertifikate
+    │   ├── LessonLaunchManager.gd      ✅ Katalog eigener Lektionen + Direktstart über section_id
     │   └── BreakReminder.gd            ✅ Pausen-Erinnerung (Banner, Fokuszeit)
     │
     ├── core_ui/
     │   ├── FillTheme.gd                 ✅ Theme, Palette, Fonts, Button-Skins, Tabs
     │   ├── HomeView.tscn / .gd          ✅ Hauptmenü-Bühne, sieben Sign-Overlays, HUD-Leiste, „Weiter“
+    │   ├── MyLessonsView.tscn / .gd     ✅ „Meine Lektionen“: Eltern-/Creator-Karten, Filter, Shine
+    │   ├── TaskPreviewOverlay.tscn / .gd ✅ Testmodus: eine Aufgabe in der LessonShell, zurück zum Editor
+    │   ├── LessonAnswerCheck.gd         ✅ gemeinsame Antwortprüfung (Runner, Review, Testmodus)
     │   ├── HomeSignOverlay.gd           ✅ Text/Icon/Fortschritt/Klickfläche über gebackenen Schildern
     │   ├── HomeWorldButton.gd           ◐ älterer Weltbutton mit eigener Requisite; für andere Screens
     │   ├── HomeSignButton.gd            ◐ älterer Holzschild-Button; für andere Screens weiter nutzbar
@@ -153,8 +166,8 @@ res://
     │   ├── DragTile.gd                  ✅ ziehbarer Text-/Bildbaustein
     │   ├── DropZone.gd                  ✅ Snap-in-Ziel für Drag-and-Drop
     │   ├── PlacementBoard.gd            ✅ Bildpuzzle-Board für place_parts (Felder, Teile, Vorbelegung)
-    │   ├── PlacementSlot.gd             ✅ Zielfeld mit Schattenbild, Tap-/Drop-Ziel
-    │   ├── PlacementPiece.gd            ✅ ziehbares Puzzle-Teil mit Bild und Label
+    │   ├── PlacementSlot.gd             ✅ Zielfeld mit Schattenbild, Fokus-Dimming, Tap-/Drop-Ziel
+    │   ├── PlacementPiece.gd            ✅ ziehbares Puzzle-Teil mit Bild, Label und Drag-Signalen
     │   ├── NumberHouse.gd               ✅ gezeichnetes Zahlenhaus für puzzle
     │   └── CreditsView.tscn / .gd       ✅ „Über Fill & Lizenzen“ (Version, Reiter, Lizenztexte)
     │
@@ -214,19 +227,29 @@ res://
 5. `SubjectRegistry` – Default-Fächer, bindet eigene Sammlungen ein.
 6. `AnalyticsManager` – nutzt SaveManager + SubjectRegistry.
 7. `SFXManager` – nutzt SaveManager (Volume).
-8. `AnimalSounds` – liest `data/animal_sounds.json`, liefert Labels/Bilder und
-   spielt Tierstimmen über SFXManager.
-9. `TTSManager` – nutzt SaveManager (TTS-Toggle).
-10. `LayoutManager` – Fenster-/Rand-Anpassung (Desktop), Safe-Area (Mobile).
-11. `ReviewManager` – Spacing-Queue für falsch beantwortete JSON-Aufgaben
+8. `MusicManager` – lädt den 72-s-Lern-Loop, spielt ihn über einen eigenen
+   `AudioStreamPlayer` mit Loop und Fade-in und regelt `settings.music_volume`.
+9. `AnimalSounds` – liest `data/animal_sounds.json`, liefert Labels, Bilder und
+   Kategorien und spielt Tierstimmen/Geräusche über SFXManager.
+10. `TTSManager` – nutzt SaveManager (TTS-Toggle).
+11. `LayoutManager` – Fenster-/Rand-Anpassung (Desktop), Safe-Area (Mobile).
+12. `ReviewManager` – Spacing-Queue für falsch beantwortete JSON-Aufgaben
     (`review_queue`), Intervall 1/3/7/14/30 Tage, tägliche Wiederholungsrunde.
-12. `RewardManager` – Sticker pro geschafftem Abschnitt, Wochenauftrag
-    (3 Abschnitte → Bonus-Sticker + Münze), Wochenstatistik; `StickerAlbum`.
-13. `FuehrerscheinManager` – lädt `data/fuehrerscheine/*.json`, berechnet den
+13. `RewardManager` – sammelt Abschnittsfortschritt, vergibt 29 Fach-Sticker,
+    5 Klassen-Medaillen und 6 Meister-Sticker (einmalige Münzbelohnung),
+    Wochenauftrag (3 Abschnitte → Wochen-Trophäe + Münzen), Wochenstatistik;
+    `StickerAlbum` zeigt Katalog, gesperrte Plätze und neue Sticker mit Shader;
+    `StickerUnlockView` inszeniert neue Sticker nach der Aufgabe.
+14. `FuehrerscheinManager` – lädt `data/fuehrerscheine/*.json`, berechnet den
     Modulfortschritt aus `section_progress`/Stickern, startet Module oder
     Prüfungen über einen einmaligen Launch und stellt Zertifikate lokal aus.
-14. `BreakReminder` – zählt fokussierte Nutzungszeit und zeigt nach der
+15. `BreakReminder` – zählt fokussierte Nutzungszeit und zeigt nach der
     Elterneinstellung ein nicht-blockierendes Pausen-Banner; `reset_timer()`.
+16. `SceneTransition` – zentraler Szenenwechsel mit Wasserfarben-Reveal; alle
+    `change_scene`-Aufrufe laufen darüber. Klassenauswahl und „Meine Lektionen“
+    nutzen denselben Wipe über `run_wipe()` als Overlay-Übergang.
+17. `LessonLaunchManager` – Katalog eigener Lektionen + Direktstart über
+    `section_id`.
 
 ### Führerschein-Schicht
 
@@ -320,7 +343,7 @@ SaveManager.is_tts_autoplay() / set_tts_autoplay(bool)
 SaveManager.is_reduced_motion() / set_reduced_motion(bool)
 SaveManager.get_break_reminder_minutes() / set_break_reminder_minutes(0..120)
 SaveManager.get_sfx_volume() / set_sfx_volume(0..1)
-SaveManager.get_media_volume() / set_media_volume(0..1)   # Tierstimmen/Audio
+SaveManager.get_media_volume() / set_media_volume(0..1)   # Tierstimmen/Geräusche/Audio
 SaveManager.get_highscore(game_id) / submit_highscore(game_id, score)
 SaveManager.get_subject_stats(subject_id) / set_subject_stats(...)
 SaveManager.get_completed_sections() / set_completed_sections(int)
@@ -333,6 +356,8 @@ ContentPacks.install_from_path(path) -> Dictionary
 ContentPacks.install_from_text(text) -> Dictionary
 ContentPacks.validate_payload(payload) -> Dictionary
 ContentPacks.get_sections(subject_id, grade) -> Array[Dictionary]
+ContentPacks.get_all_lessons() -> Array[Dictionary]
+ContentPacks.get_section_by_id(subject_id, grade, section_id) -> Dictionary
 ContentPacks.merge_sections(base_sections, subject_id, grade) -> Array[Dictionary]
 ContentPacks.get_installed_packs() -> Array[Dictionary]
 ContentPacks.get_pack(pack_id) -> Dictionary
@@ -350,6 +375,40 @@ Basisabschnitt, neue IDs werden angehängt. `LessonLoader`, `CodeLessonLoader`,
 `PackEditorView` lokal geändert werden (Aufgaben ergänzen/ändern/löschen);
 gespeichert wird über `install_from_text` mit `pack.json.bak`.
 Format/Runbook: `CONTENT_UPDATES.md`.
+
+### LessonLaunchManager
+
+```gdscript
+LessonLaunchManager.get_catalog(include_disabled_parent := false) -> Array[Dictionary]
+LessonLaunchManager.get_counts(include_disabled_parent := false) -> Dictionary
+LessonLaunchManager.get_latest_parent_key() -> String
+LessonLaunchManager.build_launch(entry) -> Dictionary
+LessonLaunchManager.start_lesson(entry, return_to_catalog := true) -> bool
+LessonLaunchManager.consume_launch(subject_id, grade) -> Dictionary
+LessonLaunchManager.is_custom_launch(launch) -> bool
+LessonLaunchManager.load_tasks(launch) -> Array[Dictionary]
+LessonLaunchManager.should_reopen_catalog() -> bool
+```
+
+Der Katalog vereinigt `TaskLibrary`-Sammlungen (Quelle `parent`) und
+`ContentPacks`-Abschnitte (Quelle `creator`). Die neueste Eltern-Lektion wird
+über `created_at`/`updated_at` markiert und in `MyLessonsView` mit dem
+`certificate_shine.gdshader` hervorgehoben. `start_lesson` setzt einen
+`mode: "custom"`-Launch und wechselt in die Runner-Szene; die Runner laden die
+Aufgaben über `load_tasks` direkt aus der gespeicherten `section_id`. Der
+normale `SaveManager.advance_section`-Pfad wird dabei übersprungen.
+
+### TaskPreviewOverlay
+
+```gdscript
+TaskPreviewOverlay.setup(subject, task)
+signal closed
+```
+
+Öffnet genau eine Aufgabe in der echten `LessonShell`, prüft Antworten über
+`LessonAnswerCheck.is_correct()` und schließt sich nach richtigem Feedback,
+„Weiter“ oder Zurück. Der Aufgaben-Generator behält dabei seinen Entwurf und
+das Bearbeiten-Fenster; es findet kein Szenenwechsel statt.
 
 ### CoinManager
 
@@ -461,10 +520,28 @@ Prozedurale Retro-Sounds (keine Binärdateien nötig): `click`, `pop`, `success`
 SFXManager.play("coin")
 SFXManager.play_animal("hund")   # nutzt settings.media_volume
 SFXManager.set_volume(0.8)       # speichert in settings.sfx_volume
-SFXManager.set_media_volume(1.0) # Tierstimmen/Audio-Aufgaben, settings.media_volume
+SFXManager.set_media_volume(1.0) # Tierstimmen/Geräusche/Audio-Aufgaben, settings.media_volume
 TTSManager.set_volume(0.9)       # settings.tts_volume (Piper/Web/System-TTS)
-SaveManager.get_music_volume()   # bleibt im Schema; kein UI-Regler/Player aktiv
+MusicManager.set_volume(0.7)     # settings.music_volume (Eltern-Regler Ton → Musik)
 ```
+
+### MusicManager
+
+Der Autoload lädt `assets/audio/music/fill_study_loop.ogg` (72 s, 80 BPM,
+C-Dur) und spielt ihn über einen eigenen `AudioStreamPlayer` mit
+`loop = true` und 2,5 s Fade-in. Er läuft über Szenenwechsel hinweg weiter.
+
+- **Lautstärke:** `settings.music_volume`, Standard 1.0; die App mischt den
+  Loop mit `BASE_GAIN_DB = -9.0` bewusst unter die Effekte.
+- **Elternbereich:** Regler **Ton → Musik** (Prozentanzeige, direkte
+  Reaktion). Beim Einstellen wird `MusicManager.set_volume()` aufgerufen.
+- **Headless-Tests:** Im Headless-Modus wird der Stream geladen und geprüft,
+  aber nicht abgespielt (kein Audio-Thread-Leak).
+- **Quelle:** vollständig synthetisch mit `tools/generate_study_music.py`;
+  MIDI-Arrangement unter `music_source/fill_study_loop.mid`; Lizenz MIT.
+  Details: `assets/audio/music/README.md`.
+- **Check:** `tools/check_audio.gd` prüft OGG, Loop-Flag, Länge und
+  Lautstärke-Speicherung.
 
 ## 4. Speicherschema
 
@@ -548,6 +625,11 @@ Hinweise:
   Nearest-Filter bleibt für Pixelart-Icons erhalten. Die früheren
   `.aseprite`-Posen sind Altbestand, die aktuellen PNGs werden mit Recraft
   erzeugt (siehe `assets/mascot/README.md`).
+- `PaperEffects.gd` erzeugt kleine Rauschtexturen und ShaderMaterialien für
+  `paper_grain`, `certificate_shine` und `watercolor_reveal`. Die Shader
+  nutzen keine Screen-Textur und respektieren `reduced_motion` (Glanz wird
+  dann statisch, Szenenwechsel erfolgen ohne Wipe). Papierkorn liegt nur auf
+  großen Hintergründen, nicht auf Text oder Bedienelementen.
 - `MainMenu._open_overlay(scene)` legt Vollbild-Overlays als letztes Kind mit
   `z_index = 100` ab. Overlays melden `back_requested`/`cancelled` und werden über
   `MainMenu._close_overlay()` per `queue_free()` entfernt.
@@ -582,6 +664,9 @@ eine Münze + Belohnungsanimation; sonst 0 Münzen und Neustart-Aufforderung.
 
 1. `LessonControllerBase._start_session()` holt die Klassenstufe, lädt 10 Aufgaben
    über `_build_tasks()` und startet Analytics-Session + Abschnittsversuch.
+   Bei Aufgabenpools mit mehr als 10 Einträgen wählt `LessonLoader` typbewusst:
+   kein Typ erhält mehr als fünf Plätze, solange der Pool genug andere Typen
+   bietet. `python3 tools/validate_lessons.py --report` zeigt die Verteilung.
 2. `LessonShell.set_task()` wählt anhand `task.type` den Eingabemodus:
    `numpad` (Math), `visual_numpad` (Icon-Gruppen + Numpad, auch eine einzelne
    Gruppe mit `right: 0`/`operator: ""`), `visual_choice` (Icon-Gruppen +
@@ -623,7 +708,11 @@ eine Münze + Belohnungsanimation; sonst 0 Münzen und Neustart-Aufforderung.
 ### 6.3 Lemon Jump
 
 - `CoinManager.spend_coins(1)` beim Start/Retry; Eltern-Toggle blockiert.
-- Fill springt automatisch ab; links/rechts über Pfeile, A/D oder Touch-Buttons.
+- Fill springt automatisch ab; links/rechts über Pfeile, A/D, Touch-Buttons
+  oder (Android) den Neigungssensor. `project.godot` aktiviert
+  `input_devices/sensors/enable_gravity`; Godot remappt die Sensorachsen auf
+  die Bildschirmausrichtung. Kalibrierung 0,35 s, Deadzone 0,045, weiche
+  Rückstellung; ohne Sensordaten erscheinen die Touch-Buttons wieder.
 - Prozedurale Plattformen: statisch (Gras), horizontal bewegt
   (`AnimatableBody2D`), zerbrechlich, Federplattform (starker Sprung).
   Kamera folgt nur nach oben; Wolken parallaxen zur Kamera.
@@ -636,8 +725,11 @@ eine Münze + Belohnungsanimation; sonst 0 Münzen und Neustart-Aufforderung.
 ### 6.4 Fill Catcher
 
 - `CoinManager.spend_coins(1)` beim Start/Retry; Eltern-Toggle blockiert.
-- Fill am unteren Rand; Steuerung per Pfeilen, A/D, Touch oder Ziehen;
-  Countdown, Pause, Medaillen (30/70/120), „Neuer Bestwert!“.
+- Fill am unteren Rand; Steuerung per Pfeilen, A/D, Touch, Ziehen oder
+  (Android) dem Neigungssensor. `project.godot` aktiviert
+  `input_devices/sensors/enable_gravity`; Kalibrierung 0,35 s, Deadzone
+  0,045, weiche Rückstellung. Touch-Pfeile bleiben als Alternative sichtbar.
+- Countdown, Pause, Medaillen (30/70/120), „Neuer Bestwert!“.
 - Fallende Objekte: Zitrone +1, Stern +2, Münze +3, goldene Zitrone +5 und
   +1 Leben, Hindernis −1 Leben.
 - Combo-Multiplikator bis ×5; ab 12 Fängen 6 s Fieber-Modus (×2, Gold-Tint).
@@ -780,7 +872,9 @@ Der Elternbereich kann eigene Lesson-JSONs erzeugen. Sie liegen unter
 `user://generated_lessons/<subject>/k<grade>/<id>.json` (nicht im Export-Paket)
 und haben dasselbe Schema wie die eingebauten Dateien. Eine Sammlung enthält
 genau einen Abschnitt mit beliebig vielen Aufgaben. `TaskLibrary` liest,
-schreibt, löscht und validiert diese Dateien (atomar über `.tmp`). Bei
+schreibt, löscht und validiert diese Dateien (atomar über `.tmp`);
+`get_all_collections()` und `get_section_by_id()` versorgen den
+Lektionskatalog. Für Tests setzt `FILL_LESSONS_DIR` das Wurzelverzeichnis. Bei
 aktivem `parent_settings.task_generator_enabled` hängt `LessonLoader` die
 Sammlungen an die Abschnitte des Fachs an; `MathRunner`, `CodeLessonLoader`,
 `SubjectRegistry` und `ReviewManager` binden sie ebenfalls ein. Beim
@@ -788,12 +882,16 @@ Ausschalten bleiben die Dateien erhalten, werden aber nicht mehr geladen.
 Der Generator-Editor unterstützt alle Lesson-Typen aus `LessonShell`
 (`choice`, `dictation`, `keyboard`, `audio`, `drag`, `numpad`, `order`,
 `visual_numpad`, `visual_choice`, `drag_count`, `match_pairs`, `memory`,
-`sort_bins`, `scene_tap`, `story`, `spot_error`, `teach_fill`, `number_line`,
-`balance`, `bar_model`, `clock_set`, `money_pay`, `trace`, `tap_rhythm`,
-`experiment`, `scenario`, `source_check`, `learn_quiz`, `place_parts`,
-`puzzle`) sowie
-`code` für FillCode. Der eigenständige HTML-Creator unter `creator/` bietet
-zusätzlich `puzzle` (fünf Arten) und `place_parts` als eigene Formulare an.
+`sort_bins`, `size_tap`, `scene_tap`, `story`, `spot_error`, `teach_fill`,
+`number_line`, `balance`, `bar_model`, `clock_set`, `money_pay`, `trace`,
+`tap_rhythm`, `experiment`, `scenario`, `source_check`, `learn_quiz`,
+`place_parts`, `puzzle`) sowie `code` für FillCode. Die Typdefinitionen liegen
+gemeinsam in `data/task_types.json` (erzeugt aus `TaskGenerator.TASK_TYPES`);
+`tools/generate_creator_task_types.py` schreibt daraus
+`creator/task_types.js`. Der eigenständige HTML-Creator rendert daraus alle
+Typen: häufige Felder als echte Eingaben, komplexe Feldtypen als JSON-Editor
+mit Vorlage. `puzzle`, `place_parts` und `size_tap` haben zusätzlich eigene
+Formulare und automatische Lösungsberechnung.
 Der Eltern-Generator zeigt außerdem eine Live-Vorschau der aktuellen Aufgabe
 (Prompt, Antworten, Zahlenhaus, Uhr, Nachspur-Ziffer, Tierstimme) und berechnet
 die Lösung während der Eingabe. Die Masken sind klick-/listenbasiert (Körbe und Karten,
@@ -810,6 +908,22 @@ mit entfernt. Bilder werden über `AssetPicker` aus `data/picture_index.json`,
 Der Generator kann eine Sammlung über **„Als Paket exportieren“** direkt in
 ein `fill.contentpack`-JSON (v1) mit Prüfsumme umwandeln; der Export nutzt
 `ContentPacks.build_pack_from_section` + `save_pack_to`.
+
+### Gemeinsame Aufgaben-Typdefinition
+
+`data/task_types.json` ist die gemeinsame Quelle für Typ-ID, Label,
+Beschreibung, Felder und Defaults. Sie wird aus den Konstanten in
+`src/parent_zone/TaskGenerator.gd` erzeugt:
+
+```bash
+godot --headless --path . --script res://tools/export_task_types.gd
+python3 tools/generate_creator_task_types.py
+```
+
+`creator/task_types.js` ist die Offline-Kopie für den HTML-Creator;
+`tools/generate_creator_task_types.py --check` und
+`export_task_types.gd -- --check` laufen in `tools/run_checks.sh`. So können
+Generator und Creator nicht auseinanderlaufen.
 
 `data/picture_index.json` ist eine Autoren-/Validator-Hilfe (nicht zur Laufzeit):
 eine Liste mit `id`, `path`, `category`, `de`, `article`, `plural`, `syllables`,
@@ -881,8 +995,11 @@ Regular/Bold. Touch-Ziele mindestens 56×56 px; Hauptaktionen (Weiter/Prüfen)
   `tools/check_fuehrerschein.gd` prüft Metadaten gegen die Lesson-JSONs,
   Fortschritt, Prüfung, Zertifikat, Modul-/Prüfungs-Launches und die Pfad-UI;
   `tools/check_lesson_ui.gd` prüft die ausblendbare Kopfzeile und
-  `accessibility_name` von Memory-Bildkarten; `tools/check_placement.gd`
-  prüft alle 20 `place_parts`-Aufgaben (Felder, Vorbelegung, Drag-Nutzlast,
+  `accessibility_name` von Memory-Bildkarten; `tools/check_shaders.gd` lädt
+  die drei Wasserfarben-Shader, prüft ihre Materialparameter und den
+  `SceneTransition`-Übergang; `tools/check_placement.gd`
+  prüft alle 21 `place_parts`-Aufgaben (Felder, Vorbelegung, Drag-Nutzlast,
+  Zielfeld-Fokus, Schneemann-Kopf-Erreichbarkeit,
   Antippen, Antwort, Lösungsboard und LessonShell-Anbindung).
   `tools/check_puzzle.gd` prüft die fünf `puzzle`-Arten im LessonShell
   (Zahlenblock, Ziffernblatt, Nachspurfläche, Tierstimmen-Drag), die acht

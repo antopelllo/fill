@@ -8,13 +8,15 @@ Android (APK/AAB), Web (HTML5/itch.io) und F-Droid gedacht.
 - Engine: Godot 4.7 (GDScript), GL Compatibility
 - Auflösung: 1280×720, Landscape, `canvas_items`-Stretch
 - Speicherung: lokal in `user://save_data.json` (atomar mit `.tmp` + `.bak`)
-- Sprachausgabe: Standard System-/Browser-TTS; optional Piper (neuronal, offline) auf Linux/Web über den Elternbereich; Systemtöne, Tierstimmen/Audio und Sprache haben getrennte Lautstärkeregler
+- Sprachausgabe: Standard System-/Browser-TTS; Piper (neuronal, offline) fest im itch.io-Web-Build (Deutsch/Englisch, Medium) und optional auf Linux; im Elternbereich abschaltbar; Musik, Systemtöne, Tierstimmen/Geräusche/Audio und Sprache haben getrennte Lautstärkeregler. Der eigene ruhige Lern-Loop „Fill's Lernzeit“ (72 s, 80 BPM) läuft über `MusicManager`.
 - Mini-Games: Fill Flight, Lemon Jump, Fill Catcher – mit Countdown, Pause,
-  Medaillen, Sammelobjekten, Combos/Fieber-Modus, Partikeln und Screenshake
+  Medaillen, Sammelobjekten, Combos/Fieber-Modus, Partikeln und Screenshake;
+  neue Wasserfarben-Bühnen und animierter Fill, auf Desktop im Retro-TV-Gehäuse;
+  Lemon Jump und Fill Catcher steuern auf Android zusätzlich per Neigungssensor
 - Keine Werbung, keine In-App-Käufe, keine Netzwerk-/Tracking-Dienste
 - Sprache der Oberfläche: Deutsch
 
-<img src="store/feature-graphic-1024x500.png" alt="Fill 1.2.0 – Fills Limonaden-Garten und Medien-Führerschein im Wasserfarben-Stil." width="100%">
+<img src="store/feature-graphic-1024x500.png" alt="Fill 1.3.0 – Fills Limonaden-Garten und Medien-Führerschein im Wasserfarben-Stil." width="100%">
 
 Die verbindliche Modul- und Pfadübersicht steht in [`ARCHITECTURE.md`](ARCHITECTURE.md).
 Der aktuelle Arbeitsstand, Builds und nächste Schritte stehen in
@@ -28,13 +30,21 @@ Der aktuelle Arbeitsstand, Builds und nächste Schritte stehen in
 
 ---
 
+## Neu in 1.3.0
+
+- **Avatar-Editor** mit 379 Bausteinen, Live-Vorschau und 300 Presets
+- **40 Sammel-Sticker** mit Gold-Glanz, Freischalt-Screen und Münzbelohnung
+- **TV-Modus** für die Minigames, neue Cover und Gyro-Steuerung auf Android
+- **Lernmusik**, 35 Tierstimmen und Alltagsgeräusche
+- Viele Lesson-Flow-, Layout- und Bugfix-Verbesserungen
+
 ## Screenshots
 
-Echte Aufnahmen aus Fill 1.2.0 (1280 × 720):
+Echte Aufnahmen aus Fill 1.3.0 (1280 × 720):
 
 <img src="store/screenshots/05-fuehrerschein.png" alt="Medien-Führerschein: Wasserfarben-Reise mit Modul-Knoten, Prüfungsflagge und Zertifikat-Emblem." width="100%">
 
-**Neu: Medien- und Code-Führerschein** – fünf Stufen auf einer ruhigen Wasserfarben-Reise, Prüfungen mit Stempeln und ein Zertifikat zum Speichern.
+**Medien- und Code-Führerschein** – fünf Stufen auf einer ruhigen Wasserfarben-Reise, Prüfungen mit Stempeln und ein Zertifikat zum Speichern.
 
 <table>
   <tr>
@@ -80,7 +90,9 @@ godot --path .
 
 - Alles per Touch/Maus; im Editor ist „Touch aus Maus emulieren“ aktiviert.
 - Beim ersten Start führt ein kurzes Profil-Onboarding zu Name, Avatar und Klasse;
-  Name/Avatar/Klasse lassen sich später über den Profil-Button im Hauptmenü ändern.
+  der Avatar-Editor bietet 2 Geschlechter, 8 Hauttöne, 12 Frisuren, 10 Haarfarben,
+  8 Outfits, 10 Accessoires und 4 Hintergründe zum freien Kombinieren. Name,
+  Avatar und Klasse lassen sich später über den Profil-Button im Hauptmenü ändern.
 - Vorlesen startet nur auf ausdrücklichen Klick auf Fill bzw. den Lautsprecher.
 - In Fill Flight: Screen-Tap, Mausklick oder Leertaste = Hüpfen.
 - Zurück-Navigation ist auf jedem Bildschirm möglich.
@@ -111,7 +123,7 @@ res://
 ├── CONTENT_UPDATES.md     Content-Pakete: Format, Workflow, Verteilung, Rollback
 ├── creator/               Fill Content Creator (eigenständiges HTML-Tool)
 ├── export_presets.cfg     Web-, Android-APK- und Android-AAB-Presets
-├── tools/build_web.sh     Web-Export + Piper-Paket (GPLv3, Standard)
+├── tools/build_web.sh     Web-Export + Piper-Paket (Medium für itch.io)
 ├── tools/build_android_release.sh  Signiertes AAB (Play Store)
 ├── tools/create_release_keystore.sh Release-Keystore anlegen
 ├── tools/install_android_template.sh Android-Gradle-Vorlage installieren
@@ -121,12 +133,14 @@ res://
 ├── tools/set_repo_url.sh  GitHub-/Codeberg-URL in Metadaten einsetzen
 ├── tools/fetch_piper.sh   Piper-Paket/Stimmen laden (nicht im Repo)
 ├── tools/check_brands.py  Marken-Check für Inhalte und UI-Texte
-├── tools/check_animal_sounds.py Manifest, Lizenzen und Tierstimmen-Aufgaben
+├── tools/check_animal_sounds.py Manifest, Lizenzen und Geräusche-Aufgaben
 ├── tools/check_repo_hygiene.py Keystore-/Secret-/Build-Artefakt-Check
 ├── tools/check_docs_sync.py Version, Zähler und Screenshot-Kopien abgleichen
 ├── tools/check_credits.gd Rauchtest für den Lizenz-/Credits-Bildschirm
 ├── tools/check_save.gd    PIN/Save-Tests (isoliertes Test-Verzeichnis)
-├── tools/check_scenes.gd  Szenen-Rauchtest (28 Szenen)
+├── tools/check_scenes.gd  Szenen-Rauchtest (31 Szenen)
+├── tools/check_lemon_jump.gd Android-Neigung, Deadzone und Sensor-Fallback
+├── tools/test_minigame_animations.gd Posen, Schatten und Gyro-Steuerung
 ├── tools/check_lesson_ui.gd Kopfzeile + Memory-Barrierefreiheit
 ├── tools/check_content_packs.gd Paket-Import/-Override/-Loader-Test
 ├── tools/build_content_pack.py  Content-Paket bauen und prüfen
@@ -139,13 +153,17 @@ res://
 ├── project.godot          Autoloads, Landscape, Renderer, App-Icon, Version
 ├── main.tscn              Einstiegsszene
 ├── assets/                audio, fonts, mascot, ui, tts
+│                          ui/lessons/: Lernraum + Kartenpapier für „Meine Lektionen“
 ├── data/lessons/          JSON-Lehrpfade (deutsch_k0–k4, english_k1–k4, code_k0–k4)
+├── data/task_types.json   gemeinsame Typdefinition für Generator und Creator
 ├── data/content_packs/    Beispiel-Spec für Content-Pakete
 └── src/
     ├── autoload/          SaveManager, CoinManager, TaskLibrary, ContentPacks,
-    │                      SubjectRegistry, AnalyticsManager, SFXManager, AnimalSounds, TTSManager
+    │                      SubjectRegistry, AnalyticsManager, SFXManager,
+    │                      AnimalSounds, TTSManager, LessonLaunchManager
     ├── core_ui/           Hauptmenü, GradeSelector, LessonShell, Numpad,
     │                      Voll-Tastatur, ProgressTracker, Drag & Drop,
+    │                      MyLessonsView (eigene Lektionen),
     │                      CreditsView (Über Fill & Lizenzen)
     ├── parent_zone/       PIN, Erwachsenen-Aufgabe, Dashboard, Analytics-Tabs,
     │                      Aufgaben-Generator, Asset-Auswahl, Credits-Zugang,
@@ -164,9 +182,10 @@ res://
 | `CoinManager` | Münzstand, Aufladen/Ausgeben, Transaktions-Signale |
 | `SubjectRegistry` | Registrierung aller Fächer, Aktiv-Status, Szenen-Pfade |
 | `AnalyticsManager` | Erfolgsquote, abgeschlossene Abschnitte, Lernzeit |
-| `SFXManager` | Prozedurale Sounds + Tierstimmen (`play_animal`) + optionales Custom-Audio |
-| `AnimalSounds` | Tierstimmen aus `data/animal_sounds.json`: Liste, Labels, Bildpfade, Wiedergabe |
-| `TTSManager` | Vorlesen: System-/Browser-TTS; optional Piper (de/en) per Settings-Toggle |
+| `SFXManager` | Prozedurale Sounds + Tierstimmen/Geräusche (`play_animal`) + optionales Custom-Audio |
+| `MusicManager` | Ruhiger Lern-Loop „Fill's Lernzeit“ (`assets/audio/music/fill_study_loop.ogg`) mit Eltern-Regler |
+| `AnimalSounds` | Tierstimmen und Geräusche aus `data/animal_sounds.json`: Liste, Labels, Bildpfade, Wiedergabe |
+| `TTSManager` | Vorlesen: System-/Browser-TTS; Piper im itch-Web-Build fest (de/en, Medium), Linux optional; per Settings-Toggle abschaltbar |
 | `BreakReminder` | Nicht-blockierender Pausenhinweis nach der im Elternbereich gewählten Zeit |
 | `ContentPacks` | Offline-Content-Pakete: Import, Validierung, Overrides, Entfernen |
 
@@ -209,6 +228,28 @@ Live-Vorschau, Export) und schreibt direkt ein `.fillpack.json` mit Prüfsumme.
 python3 tools/build_content_pack.py --spec data/content_packs/example_spec.json \
   --out build/packs/deutsch-k2-2026-11.fillpack.json
 python3 tools/build_content_pack.py --check build/packs/deutsch-k2-2026-11.fillpack.json
+```
+
+### Meine Lektionen
+
+Das kleine Schild unter dem Medien-Blumenschild im Garten öffnet
+**„Meine Lektionen“**. Dort stehen alle aktiven Eltern-Sammlungen und
+importierten Creator-Pakete als Wasserfarben-Karten; ein Tipp startet die
+Lektion direkt. Die neueste Eltern-Lektion bekommt einen goldenen
+`certificate_shine.gdshader` und ein „Neu“-Badge. Der normale Lehrpfad wird
+durch eigene Lektionen nicht verschoben. Im Elternbereich gibt es zusätzlich
+den Button **Lektionen** und im Aufgaben-Generator **Starten**.
+
+Der HTML-Creator bietet jetzt alle Aufgabentypen aus
+`data/task_types.json`; häufige Typen haben eigene Formulare, komplexe Typen
+einen JSON-Editor mit Vorlage. In beiden Erstellungsbereichen gibt es
+**„Testen“**: Die aktuelle Aufgabe wird einmal im Kinderbereich geöffnet,
+danach geht es zurück ins Bearbeiten-Fenster. Nach Änderungen an der
+Typdefinition:
+
+```bash
+godot --headless --path . --script res://tools/export_task_types.gd
+python3 tools/generate_creator_task_types.py
 ```
 
 ### Save-Schema
@@ -287,7 +328,7 @@ GODOT_BIN=/pfad/zu/godot tools/run_checks.sh
 
 Das umfasst Lehrplan-Validator, Marken-Check, Import/Parse, SaveManager-Tests
 (PIN-Hash, Migration, Sperre, Backup-Fallback), Content-Paket-Tests,
-Szenen-Rauchtest (28 Szenen), Credits-Screen, Führerschein-Pfad und 35.500 Mathe-Aufgaben. Die CI
+Szenen-Rauchtest (30 Szenen), Credits-Screen, Führerschein-Pfad und 35.500 Mathe-Aufgaben. Die CI
 führt dieselben Schritte aus (`.github/workflows/ci.yml`).
 
 Checkliste:
@@ -302,6 +343,7 @@ Checkliste:
   Barrierefreiheit (Bewegung reduzieren, automatisches Vorlesen,
   Pausen-Erinnerung nach 10/15/20/30 Minuten).
 - [ ] Lektion: 10 Zitronen, Numpad/Tastatur/Choice/Drag, 1-s-Feedback, Münzvergabe.
+- [ ] „Meine Lektionen“: Schild unter Medien, Karten für Eltern/Creator, neueste Eltern-Karte mit Shine und „Neu“, Direktstart ohne Verschieben des Lehrpfads.
 - [ ] Fill Flight: Münzabzug, Permadeath, Highscore, gesperrter Zugang bei Toggle.
 - [ ] Browser/Android: Touch, Landscape, TTS-Fallback.
 
@@ -331,17 +373,18 @@ Checkliste:
 > ```bash
 > FILL_KEYSTORE="$HOME/.config/fill/fill-release.keystore" \
 > FILL_KEYSTORE_PASSWORD="$(cat "$HOME/.config/fill/keystore-password.txt")" \
-> GODOT_BIN=/pfad/zu/godot tools/package_releases.sh
-> # → dist/fill-1.2.0/ (GitHub-APK, Play-AAB, F-Droid-APK, itch-ZIP, SHA256)
+> GODOT_BIN=/pfad/zu/godot tools/package_releases.sh --with-piper
+> # → dist/fill-1.3.0/ (GitHub-APK, Play-AAB, F-Droid-APK, itch-ZIP, SHA256)
 > ```
 >
-> Der Web-Build enthält das Piper-Paket **standardmäßig**: Piper-WASM, ONNX
-> Runtime und beide Stimmen (ca. **305 MB**). Das Paket enthält **espeak-ng
-> (GPLv3+)**; Quellenangebot und Lizenztexte liegen im Build
+> Der itch.io-Web-Build enthält das Piper-Paket mit den beiden
+> **Medium-Stimmen** (ca. **247 MB**): Piper-WASM, ONNX Runtime,
+> `de_DE-thorsten-medium` und `en_GB-cori-medium`. Das Paket enthält
+> **espeak-ng (GPLv3+)**; Quellenangebot und Lizenztexte liegen im Build
 > (`SOURCE-OFFER.md`, `LICENSES/`). Für einen rein permissiven Web-Build:
 > `FILL_NO_PIPER=1 tools/build_web.sh` (ca. 43 MB, nur Browser-Stimme).
 > Die Piper-Stimmen werden erst nach der ersten Interaktion geladen;
-> der Seitenstart lädt keine 109-MB-Stimme im Hintergrund.
+> der Seitenstart lädt keine 63-MB-Stimme im Hintergrund.
 
 ### 6.1 Web (HTML5)
 
@@ -359,11 +402,12 @@ python3 -m http.server 8000
 
 5. **Wichtig:** Der Helfer kopiert die Browser-Brücke (`fill_tts.js`) und das
    Piper-Paket (WASM, ONNX Runtime, Stimmen) nach `build/web/tts-assets/`.
-   Fehlt das Paket, lädt `tools/fetch_piper.sh --web` es nach.
+   Fehlt das Paket, lädt `tools/fetch_piper.sh --web-medium` es nach.
 
    ```bash
-   GODOT_BIN=/pfad/zu/godot tools/build_web.sh              # mit Piper (Standard)
-   FILL_NO_PIPER=1 GODOT_BIN=/pfad/zu/godot tools/build_web.sh  # permissiv
+   tools/fetch_piper.sh --web-medium
+   FILL_WEB_VOICE=medium GODOT_BIN=/pfad/zu/godot tools/build_web.sh  # itch-Build
+   FILL_NO_PIPER=1 GODOT_BIN=/pfad/zu/godot tools/build_web.sh       # permissiv
    ```
 
    Ein reiner Editor-Export enthält die TTS-Dateien nicht automatisch.
@@ -455,7 +499,7 @@ In den Presets für Release zusätzlich setzen:
 1. Kostenlosen itch.io-Account erstellen → **Dashboard → Create new project**.
 2. Titel, Beschreibung, Screenshots und Cover hochladen.
 3. **Kind of project:** HTML (für den Web-Build) oder Download (APK).
-4. Web-Build: `fill-1.2.0-itch-web.zip` aus `dist/` im Dashboard hochladen
+4. Web-Build: `fill-1.3.0-itch-web.zip` aus `dist/` im Dashboard hochladen
    („This file will be played in the browser“, Viewport 1280×720) – oder direkt
    per butler: `tools/install_butler.sh`, einmalig `butler login`, dann
    `tools/publish_itch.sh --build --with-apk`. Beim ersten Push die Channels
@@ -513,7 +557,7 @@ abhängige Binärblobs (z. B. Audio) nur mit freier Lizenz aufnehmen.
    - Keine Werbung, keine In-App-Käufe
    - Datensicherheit: „Es werden keine Daten erhoben/übertragen“
    - Inhaltsbewertung: Fragebogen ausfüllen
-5. **Signierung:** AAB aus `dist/fill-1.2.0/fill-1.2.0-play.aab` (oder
+5. **Signierung:** AAB aus `dist/fill-1.3.0/fill-1.3.0-play.aab` (oder
    `tools/package_releases.sh`) in der Play Console unter **App-Bundle**
    hochladen. Der Keystore liegt außerhalb des Repos; Backup nicht vergessen.
 6. **Test:** Interner Testtrack → Tester einladen → Feedback abwarten.
@@ -530,11 +574,12 @@ Fill speichert ausschließlich lokal auf dem Gerät: Münzen, Fortschritt,
 Lernstatistiken, Einstellungen und die Eltern-PIN. Es gibt keine Konten, keine
 Netzwerkübertragung, kein Tracking und keine Werbung. Die PIN ist eine
 Kindersperre und kein verschlüsselter Schutz der lokalen Datei; sie hält
-neugierige Kinder fern, nicht jemanden mit vollem Dateizugriff. Vorlesen erfolgt über die
-System-TTS des Geräts bzw. die Browser-Sprachausgabe. Die App selbst überträgt
+neugierige Kinder fern, nicht jemanden mit vollem Dateizugriff. Vorlesen erfolgt
+über die System-TTS des Geräts, die Browser-Sprachausgabe oder – im
+itch.io-Web-Build – über das mitgelieferte Piper-Paket. Die App selbst überträgt
 keine Daten; ob die jeweilige System-/Browser-Stimme lokal oder online arbeitet,
-hängt vom installierten Sprachpaket bzw. Browser ab. Das optionale Piper-Paket
-synthetisiert vollständig lokal. Ein Fortschritts-Reset ist im Elternbereich möglich.
+hängt vom installierten Sprachpaket bzw. Browser ab. Piper synthetisiert
+vollständig lokal. Ein Fortschritts-Reset ist im Elternbereich möglich.
 
 ---
 
@@ -544,7 +589,7 @@ synthetisiert vollständig lokal. Ein Fortschritts-Reset ist im Elternbereich m�
 |---|---|
 | „Failed to load resource“ beim Start | Godot einmal mit `--headless --path . --editor --quit` importieren, danach neu starten. |
 | Kein Ton im Web | Browser-Autoplay-Regel: erst nach der ersten Nutzer-Interaktion wird Audio freigeschaltet (App wartet auf Klick). |
-| TTS stumm | Elternbereich → „Sprache“-Regler prüfen; Linux: System-TTS (`spd-say`) prüfen; optional Piper über Elternbereich → „Neuronale Stimme“ und `tools/fetch_piper.sh`. Android: System-Sprachpaket und Medienlautstärke prüfen. Web: Browser-Stimme prüfen. |
+| TTS stumm | Elternbereich → „Sprache“-Regler prüfen; Linux: System-TTS (`spd-say`) prüfen; optional Piper über Elternbereich → „Neuronale Stimme“ und `tools/fetch_piper.sh`. Android: System-Sprachpaket und Medienlautstärke prüfen. Web: „Neuronale Stimme“ aktivieren; der itch-Build lädt die Medium-Stimme beim ersten Vorlesen („Lädt …“). |
 | Android-Export: SDK/Keystore fehlt | Editor-Settings → Export → Android konfigurieren; Debug-Keystore eintragen. |
 | Web-Export lädt nicht | `index.html` niemals per `file://` öffnen. Im Ordner `build/web` einen HTTP-Server starten: `python3 -m http.server 8000`, dann http://localhost:8000 öffnen. |
 | „Failed to fetch“ im Web-Build | Ursache ist meist `file://`: Browser blockieren `fetch` für `.wasm`/`.pck`. Lokalen HTTP-Server verwenden (siehe oben). |
@@ -587,30 +632,35 @@ der Code bleibt OSI-konform MIT.
 - `assets/tts/web/fill_tts.js` – gebündelte MIT-Pakete (ONNX Runtime Web,
   piper-tts-web, piper-wasm, Piper); Hinweise stehen am Ende der Datei.
 
-**Piper-Paket (Web-Release fest eingebaut; Android nicht):**
-Der Web-Release enthält Piper, Piper-WASM und beide Stimmen. Es enthält
-**espeak-ng (GPLv3+)**; die GPL-Pflichten sind mit `LICENSES/GPL-3.0.txt` und
-`SOURCE-OFFER.md` erfüllt. Die Android-APK enthält das Paket **nicht** und nutzt
-die System-TTS (kein GPL in der APK). Liegt das Paket für Linux/Web vor,
-aktiviert Fill es beim ersten Start automatisch; der Schalter im Elternbereich
-(„Neuronale Stimme“) bleibt verfügbar. Installation:
+**Piper-Paket (nur itch.io-Web-Release; Android nicht):**
+Der itch.io-Web-Release enthält Piper, Piper-WASM und die beiden
+**Medium-Stimmen**. Es enthält **espeak-ng (GPLv3+)**; die GPL-Pflichten sind
+mit `LICENSES/GPL-3.0.txt` und `SOURCE-OFFER.md` erfüllt. Die Android-APK
+enthält das Paket **nicht** und nutzt die System-TTS (kein GPL in der APK).
+Liegt das Paket für Linux/Web vor, aktiviert Fill es beim ersten Start
+automatisch; der Schalter im Elternbereich („Neuronale Stimme“) bleibt
+verfügbar. Installation:
 
 ```bash
-tools/fetch_piper.sh                    # Linux: assets/tts/piper/
+tools/fetch_piper.sh                    # Linux: assets/tts/piper/ (High)
 tools/fetch_piper.sh --user-dir         # exportierte Linux-Builds: user://piper
-tools/fetch_piper.sh --web              # Web-Paket (WASM + Stimmen)
-tools/build_web.sh                      # Web-Build MIT Piper (GPLv3, Standard)
-FILL_NO_PIPER=1 tools/build_web.sh      # permissiver Web-Build (42 MB)
+tools/fetch_piper.sh --web-medium       # Web-Paket (WASM + Medium-Stimmen)
+tools/fetch_piper.sh --web              # Web-Paket (WASM + High-Stimmen)
+FILL_WEB_VOICE=medium tools/build_web.sh  # itch-Web-Build (GPLv3)
+FILL_NO_PIPER=1 tools/build_web.sh        # permissiver Web-Build (42 MB)
 ```
 
 Der Android-Build (`Android APK`/`Android AAB`/`Android F-Droid`) schließt
 `assets/tts/*` aus und nutzt die System-TTS. Die F-Droid-Vorbereitung liegt
 unter `fdroid/`.
 
-Stimmen: `de_DE-thorsten-high` (Thorsten-Voice, Datensatz CC0) und
-`en_GB-cori-high` (LibriVox, public domain). Beide Modelle stammen aus dem
-MIT-lizenzierten Repository `rhasspy/piper-voices`; Details in den Model Cards
-unter `assets/tts/piper/`.
+Stimmen im Web-Build: `de_DE-thorsten-medium` (Thorsten-Voice, Datensatz CC0)
+und `en_GB-cori-medium` (Cori Samuel, Hi-Fi TTS, **CC BY 4.0**, NVIDIA
+Corporation; Namensnennung in `LICENSES/TTS-VOICES.md`). Die optionalen
+Linux-High-Stimmen sind `de_DE-thorsten-high` (CC0) und `en_GB-cori-high`
+(LibriVox, public domain). Alle Modelle stammen aus dem MIT-lizenzierten
+Repository `rhasspy/piper-voices`; Details in den Model Cards unter
+`assets/tts/piper/`.
 
 Wer ein Paket **mit** Piper-Dateien veröffentlicht, verteilt GPLv3-Binaries
 und muss die GPLv3-Pflichten erfüllen (Lizenztext, Quellenangabe). Für eine rein
@@ -620,8 +670,9 @@ Die Stimme kann ausgetauscht werden: passende Piper-ONNX-Datei unter
 `assets/tts/piper/voices/` ablegen und `PIPER_VOICE_FILES` in
 `src/autoload/TTSManager.gd` anpassen. Für eine kindlichere Klangfarbe stehen im
 Piper-Katalog u. a. `de_DE-kerstin` (weiblich, CC0) oder
-`de_DE-thorsten_emotional` (fröhlich, CC0) zur Auswahl. Die Web-Ausgabe nutzt
-zuerst die Browser-Stimme und nur bei aktivierter neuronaler Stimme das
-optionale Piper-WASM-Paket (`assets/tts/web/README.md`). Ist keine Stimme
-verfügbar, stürzt nichts ab: Die LessonShell zeigt „Vorlesen nicht verfügbar –
-lies den Text“, hebt den Aufgabentext hervor und spielt einen SFX.
+`de_DE-thorsten_emotional` (fröhlich, CC0) zur Auswahl. Der itch.io-Web-Build
+nutzt bei aktivierter neuronaler Stimme zuerst Piper (Medium) und fällt bei
+einem Ladefehler auf die Browser-Stimme zurück (`assets/tts/web/README.md`).
+Ist keine Stimme verfügbar, stürzt nichts ab: Die LessonShell zeigt „Vorlesen
+nicht verfügbar – lies den Text“, hebt den Aufgabentext hervor und spielt einen
+SFX.

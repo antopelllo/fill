@@ -174,6 +174,39 @@ func _run() -> void:
 					errors.append("Falsche Form meldet die richtige Antwort.")
 
 	shell.queue_free()
+
+	var generator_scene := load("res://src/parent_zone/TaskGenerator.tscn") as PackedScene
+	if generator_scene == null:
+		errors.append("TaskGenerator.tscn lädt nicht.")
+	else:
+		var generator := generator_scene.instantiate() as Node
+		root.add_child(generator)
+		await process_frame
+		await process_frame
+		var types: Array = generator.call("_available_types")
+		if not types.has("size_tap"):
+			errors.append("Eltern-Generator bietet size_tap nicht an.")
+		var draft: Dictionary = generator.call("_default_task", "size_tap")
+		var draft_items: Variant = draft.get("items", [])
+		if not (draft_items is Array) or (draft_items as Array).size() != 6:
+			errors.append("Eltern-Generator: size_tap-Vorlage hat nicht sechs Formen.")
+		if str(generator.call("_compute_answer", draft)) != str(draft.get("answer", "")):
+			errors.append("Eltern-Generator berechnet die size_tap-Lösung falsch.")
+		var validation := str(generator.call("_validate_task", draft))
+		if not validation.is_empty():
+			errors.append("Eltern-Generator lehnt gültige size_tap-Aufgabe ab: " + validation)
+		for shape in ["bar", "ring"]:
+			var shaped: Dictionary = generator.call("_default_task", "size_tap")
+			shaped["shape"] = shape
+			shaped["target"] = "thickest"
+			shaped["items"] = generator.call("_make_size_tap_items", shape, "thickest", 6, "")
+			shaped["answer"] = generator.call("_size_tap_answer", shaped)
+			var shaped_validation := str(generator.call("_validate_task", shaped))
+			if not shaped_validation.is_empty():
+				errors.append("Eltern-Generator lehnt gültige %s-Aufgabe ab: %s" % [shape, shaped_validation])
+		generator.queue_free()
+		await process_frame
+
 	_finish(errors, "")
 
 
