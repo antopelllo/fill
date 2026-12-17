@@ -93,12 +93,16 @@ var _spot_wrong_option: OptionButton
 var _spot_correction_edit: LineEdit
 var _spot_extra_fixes_edit: LineEdit
 var _form_error := ""
-var _preview_panel: PanelContainer
-var _preview_host: VBoxContainer
-var _preview_solution: Label
+var _preview_panel: TaskPreviewPanel
+var _preview_host: VBoxContainer:
+	get:
+		return _preview_panel.host if _preview_panel != null else null
+var _preview_solution: Label:
+	get:
+		return _preview_panel.solution if _preview_panel != null else null
 var _preview_toggle: CheckButton
 var _preview_timer: Timer
-var _preview_signature := ""
+
 
 
 func _ready() -> void:
@@ -487,43 +491,20 @@ func _build_editor_body() -> void:
 
 
 func _build_preview_panel(parent: Container) -> void:
-	_preview_panel = PanelContainer.new()
-	_preview_panel.custom_minimum_size = Vector2(0, 320)
-	_preview_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_preview_panel.add_theme_stylebox_override("panel", FillTheme.rounded_style(Color("#EAF6F7"), 18, 10, 10))
+	_preview_panel = TaskPreviewPanel.new()
+	_preview_panel.hide_requested.connect(_on_preview_hide_pressed)
 	parent.add_child(_preview_panel)
-	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 6)
-	_preview_panel.add_child(box)
-	var head := HBoxContainer.new()
-	head.add_theme_constant_override("separation", 6)
-	box.add_child(head)
-	var title := Label.new()
-	title.text = "Vorschau"
-	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	FillTheme.style_title(title, 18, FillTheme.TEAL_DEEP)
-	head.add_child(title)
-	var hide := _make_small_button("Ausblenden", Color("#DDF4F7"), FillTheme.TEAL_DEEP)
-	hide.pressed.connect(_on_preview_hide_pressed)
-	head.add_child(hide)
-	var scroll := TouchScrollContainer.new()
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	box.add_child(scroll)
-	_preview_host = VBoxContainer.new()
-	_preview_host.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_preview_host.add_theme_constant_override("separation", 6)
-	scroll.add_child(_preview_host)
-	_preview_solution = Label.new()
-	_preview_solution.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	FillTheme.style_label(_preview_solution, 13, FillTheme.TEAL_DEEP, true)
-	box.add_child(_preview_solution)
 	_preview_timer = Timer.new()
 	_preview_timer.wait_time = 0.35
 	_preview_timer.autostart = true
 	_preview_timer.timeout.connect(_on_preview_timer)
 	add_child(_preview_timer)
-	_show_preview_placeholder()
+	_preview_panel.show_placeholder()
+
+
+func _invalidate_preview() -> void:
+	if _preview_panel != null:
+		_preview_panel.invalidate()
 
 
 func _build_task_editor(panel: PanelContainer) -> void:
@@ -2245,7 +2226,7 @@ func _show_task_editor(title: String) -> void:
 	_task_editor_title.text = title
 	_task_editor.visible = true
 	_task_editor.modulate.a = 0.0
-	_preview_signature = ""
+	_invalidate_preview()
 	_refresh_preview()
 	var tween := create_tween()
 	tween.tween_property(_task_editor, "modulate:a", 1.0, 0.12)
@@ -2271,7 +2252,7 @@ func _on_preview_toggled(pressed: bool) -> void:
 	if _preview_panel != null:
 		_preview_panel.visible = pressed
 	if pressed:
-		_preview_signature = ""
+		_invalidate_preview()
 		_refresh_preview()
 
 
@@ -2291,118 +2272,23 @@ func _on_preview_timer() -> void:
 
 
 func _clear_preview() -> void:
-	if _preview_host == null:
-		return
-	for child in _preview_host.get_children():
-		_preview_host.remove_child(child)
-		child.queue_free()
+	if _preview_panel != null:
+		_preview_panel.clear()
 
 
 func _show_preview_placeholder() -> void:
-	if _preview_host == null:
-		return
-	_clear_preview()
-	var label := Label.new()
-	label.text = "Wähle eine Aufgabe zum Bearbeiten – hier erscheint die Vorschau."
-	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	FillTheme.style_label(label, 14, FillTheme.MUTED, false)
-	_preview_host.add_child(label)
-	if _preview_solution != null:
-		_preview_solution.text = ""
-	_preview_signature = ""
+	if _preview_panel != null:
+		_preview_panel.show_placeholder()
 
 
 func _refresh_preview() -> void:
-	if _preview_host == null:
+	if _preview_panel == null or _preview_host == null:
 		return
 	if _task_editor == null or not _task_editor.visible:
-		_show_preview_placeholder()
+		_preview_panel.show_placeholder()
 		return
 	var task := _collect_current_task()
-	if task.is_empty():
-		_clear_preview()
-		var problem := Label.new()
-		problem.text = "Vorschau: " + (_form_error if not _form_error.is_empty() else "Bitte Felder ausfüllen.")
-		problem.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		FillTheme.style_label(problem, 14, FillTheme.ORANGE, false)
-		_preview_host.add_child(problem)
-		if _preview_solution != null:
-			_preview_solution.text = ""
-		_preview_signature = ""
-		return
-	var signature := JSON.stringify(task)
-	if signature == _preview_signature:
-		return
-	_preview_signature = signature
-	_clear_preview()
-	_preview_add_prompt(task)
-	var type_id := str(task.get("type", "choice"))
-	match type_id:
-		"color_choice":
-			_preview_color_choices(task)
-		"choice", "audio", "drag", "teach_fill", "visual_choice":
-			_preview_add_choices(task)
-		"learn_quiz":
-			_preview_learn_quiz(task)
-		"puzzle":
-			_preview_puzzle(task)
-		"size_tap":
-			_preview_size_tap(task)
-		"clock_set":
-			_preview_clock_set(task)
-		"trace":
-			_preview_trace(task)
-		"place_parts":
-			_preview_place_parts(task)
-		"order":
-			var tiles: Variant = task.get("tiles", [])
-			_preview_add_text("Reihenfolge: " + _preview_join_array(tiles))
-		"drag_count":
-			_preview_add_text("Mengen ziehen: %d Teile" % int(task.get("available", 0)))
-		"match_pairs", "memory":
-			var pairs: Variant = task.get("pairs", [])
-			_preview_add_text("Paare: %d" % ((pairs as Array).size() if pairs is Array else 0))
-		"sort_bins":
-			var bins: Variant = task.get("bins", [])
-			_preview_add_text("Körbe: " + _preview_join_array(bins, "label"))
-		"story":
-			var cards: Variant = task.get("cards", [])
-			_preview_add_text("Geschichte: %d Karten" % ((cards as Array).size() if cards is Array else 0))
-		"spot_error":
-			_preview_add_text("Fehler finden: " + _preview_join_array(task.get("tokens", []), "", " "))
-		"scenario":
-			var steps: Variant = task.get("steps", [])
-			_preview_add_text("Alltagssituation: %d Schritte" % ((steps as Array).size() if steps is Array else 0))
-		"source_check":
-			_preview_add_text("Quelle prüfen: " + str(task.get("claim", "")))
-		"experiment":
-			_preview_add_text("Vermutung: " + str(task.get("predict_answer", "")))
-		"number_line":
-			_preview_add_text("Zahlenstrahl: %d bis %d" % [int(task.get("min", 0)), int(task.get("max", 0))])
-		"balance":
-			_preview_add_text("Waage: links %d" % int(task.get("left", 0)))
-		"bar_model":
-			_preview_add_text("Streifenmodell: " + _preview_join_array(task.get("parts", []), "", " + "))
-		"money_pay":
-			_preview_add_text("Bezahlen: %d,%02d €" % [int(task.get("price_cents", 0)) / 100, int(task.get("price_cents", 0)) % 100])
-		"dictation":
-			_preview_add_text("Diktat: Wort hören und schreiben")
-		"keyboard":
-			_preview_add_text("Freie Eingabe mit der Kinder-Tastatur")
-		"numpad", "visual_numpad":
-			_preview_add_text("Antwort mit dem Zahlenblock")
-		"code":
-			_preview_add_text("FillCode: 5×5-Feld")
-		_:
-			_preview_add_text(_type_label(type_id))
-	if bool(task.get("scratchpad", false)):
-		_preview_add_text("Mit Notizblatt: Kästchenpapier, Stift, Radieren, Löschen", FillTheme.TEAL_DEEP, 13)
-	var answer := str(task.get("answer", "")).strip_edges()
-	if answer.is_empty():
-		answer = _compute_answer(task)
-	if _preview_solution != null:
-		_preview_solution.text = "Lösung: " + _preview_solution_text(task, answer)
+	_preview_panel.refresh(task, _form_error, _subject_id)
 
 
 ## Liefert die Merksätze eines Lernkarten-Quiz aus info_items oder ersatzweise
@@ -2411,322 +2297,28 @@ func _learn_quiz_facts(task: Dictionary) -> Array[String]:
 	return TaskDefaults.learn_quiz_facts(task)
 
 
-func _preview_learn_quiz(task: Dictionary) -> void:
-	var facts := _learn_quiz_facts(task)
-	var title_text := str(task.get("info_title", "")).strip_edges()
-	if title_text.is_empty():
-		title_text = "Wissen"
-	var panel := PanelContainer.new()
-	panel.add_theme_stylebox_override("panel", FillTheme.rounded_style(Color("#FFF8DE"), 14, 10, 8))
-	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 4)
-	panel.add_child(box)
-	var title := Label.new()
-	title.text = title_text
-	FillTheme.style_title(title, 14, FillTheme.TEAL_DEEP)
-	box.add_child(title)
-	if facts.is_empty():
-		var empty := Label.new()
-		empty.text = "Noch keine Merksätze eingetragen."
-		empty.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		FillTheme.style_label(empty, 13, FillTheme.ORANGE, false)
-		box.add_child(empty)
-	else:
-		for fact in facts:
-			var fact_label := Label.new()
-			fact_label.text = "• " + fact
-			fact_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			FillTheme.style_label(fact_label, 13, FillTheme.INK, false)
-			box.add_child(fact_label)
-		var listen := Button.new()
-		listen.text = "🔊 Merksätze anhören"
-		listen.custom_minimum_size = Vector2(0, 38)
-		listen.focus_mode = Control.FOCUS_ALL
-		listen.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-		listen.tooltip_text = "Merksätze vorlesen"
-		FillTheme.apply_button_skin(listen, Color("#DDF4F7"), FillTheme.TEAL_DEEP, 12)
-		FillTheme.style_button_text(listen, 14, FillTheme.TEAL_DEEP)
-		listen.pressed.connect(func() -> void:
-			TTSManager.speak(" ".join(facts), "en" if _subject_id == "fill_english" else "de")
-		)
-		box.add_child(listen)
-	_preview_host.add_child(panel)
-	_preview_add_choices(task)
 
 
-func _preview_solution_text(task: Dictionary, answer: String) -> String:
-	if answer.is_empty():
-		return "noch offen"
-	var type_id := str(task.get("type", ""))
-	if type_id == "spot_error":
-		var parts := answer.split(":", true, 1)
-		if parts.size() == 2 and str(parts[0]).is_valid_int():
-			return "Wort %d → %s" % [int(parts[0]) + 1, str(parts[1])]
-	if type_id == "place_parts" or type_id == "sort_bins":
-		return answer.replace("|", " · ").replace(":", ": ")
-	return answer
 
 
-func _preview_add_prompt(task: Dictionary) -> void:
-	var prompt := str(task.get("prompt", "")).strip_edges()
-	var label := Label.new()
-	label.text = prompt if not prompt.is_empty() else "(Aufgabentext fehlt)"
-	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	FillTheme.style_title(label, 17, FillTheme.INK)
-	_preview_host.add_child(label)
-	var image_path := str(task.get("prompt_image", "")).strip_edges()
-	if image_path.is_empty() or not ResourceLoader.exists(image_path):
-		return
-	var texture := load(image_path)
-	if texture is Texture2D:
-		var image := TextureRect.new()
-		image.texture = texture as Texture2D
-		image.custom_minimum_size = Vector2(120, 120)
-		image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		image.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-		image.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		_preview_host.add_child(image)
 
 
-func _preview_add_text(text: String, color: Color = FillTheme.MUTED, font_size: int = 14) -> void:
-	var label := Label.new()
-	label.text = text
-	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	FillTheme.style_label(label, font_size, color, false)
-	_preview_host.add_child(label)
 
 
-func _preview_join_array(values: Variant, key: String = "", separator: String = ", ") -> String:
-	if not (values is Array):
-		return ""
-	var parts: Array[String] = []
-	for raw in (values as Array):
-		if raw is Dictionary and not key.is_empty():
-			parts.append(str((raw as Dictionary).get(key, "")))
-		elif raw is Dictionary:
-			parts.append(str((raw as Dictionary).get("value", (raw as Dictionary).get("label", ""))))
-		else:
-			parts.append(str(raw))
-	return separator.join(parts)
 
 
-func _preview_color_choices(task: Dictionary) -> void:
-	var choices_value: Variant = task.get("choices", [])
-	if not (choices_value is Array) or (choices_value as Array).is_empty():
-		_preview_add_text("Noch keine Farben")
-		return
-	var flow := HFlowContainer.new()
-	flow.alignment = FlowContainer.ALIGNMENT_CENTER
-	flow.add_theme_constant_override("h_separation", 8)
-	flow.add_theme_constant_override("v_separation", 8)
-	for raw_choice in (choices_value as Array):
-		if not (raw_choice is Dictionary):
-			continue
-		var choice := raw_choice as Dictionary
-		var label := str(choice.get("label", choice.get("value", "")))
-		var color_text := str(choice.get("color", "")).strip_edges()
-		var color: Color = Color.from_string(color_text, Color("#DDE8EB")) if Color.html_is_valid(color_text) else Color("#DDE8EB")
-		var swatch := PanelContainer.new()
-		swatch.custom_minimum_size = Vector2(76, 52)
-		swatch.tooltip_text = label
-		swatch.add_theme_stylebox_override("panel", FillTheme.rounded_style(color, 14, 10, 8))
-		if not bool(choice.get("hide_label", true)):
-			var label_node := Label.new()
-			label_node.text = label
-			label_node.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			label_node.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-			var luminance := color.r * 0.299 + color.g * 0.587 + color.b * 0.114
-			FillTheme.style_label(label_node, 15, FillTheme.INK if luminance > 0.6 else FillTheme.WHITE, true)
-			swatch.add_child(label_node)
-		flow.add_child(swatch)
-	_preview_host.add_child(flow)
 
 
-func _preview_add_choices(task: Dictionary) -> void:
-	var choices_value: Variant = task.get("choices", [])
-	if not (choices_value is Array) or (choices_value as Array).is_empty():
-		_preview_add_text("Noch keine Antworten")
-		return
-	var shown := 0
-	for raw in (choices_value as Array):
-		if shown >= 4:
-			break
-		var label_text := ""
-		var image_path := ""
-		if raw is Dictionary:
-			var choice := raw as Dictionary
-			label_text = str(choice.get("label", choice.get("value", "")))
-			image_path = str(choice.get("image", ""))
-		else:
-			label_text = str(raw)
-		if label_text.is_empty() and image_path.is_empty():
-			continue
-		var panel := PanelContainer.new()
-		panel.add_theme_stylebox_override("panel", FillTheme.rounded_style(Color.WHITE, 12, 8, 6))
-		var row := HBoxContainer.new()
-		row.add_theme_constant_override("separation", 6)
-		panel.add_child(row)
-		if not image_path.is_empty() and ResourceLoader.exists(image_path):
-			var texture := load(image_path)
-			if texture is Texture2D:
-				var image := TextureRect.new()
-				image.texture = texture as Texture2D
-				image.custom_minimum_size = Vector2(38, 38)
-				image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-				image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-				image.mouse_filter = Control.MOUSE_FILTER_IGNORE
-				row.add_child(image)
-		var label := Label.new()
-		label.text = label_text
-		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		FillTheme.style_label(label, 14, FillTheme.INK, false)
-		row.add_child(label)
-		_preview_host.add_child(panel)
-		shown += 1
 
 
-func _preview_puzzle(task: Dictionary) -> void:
-	var kind := str(task.get("puzzle_kind", ""))
-	match kind:
-		"number_house":
-			var house := NumberHouse.new()
-			house.custom_minimum_size = Vector2(220, 130)
-			house.setup(
-				int(task.get("roof", 10)),
-				int(task.get("left", 0)),
-				int(task.get("right", 0)),
-				str(task.get("missing", "right"))
-			)
-			house.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-			_preview_host.add_child(house)
-		"missing_number":
-			var row := HBoxContainer.new()
-			row.alignment = BoxContainer.ALIGNMENT_CENTER
-			row.add_theme_constant_override("separation", 4)
-			for token in _puzzle_equation_tokens(task):
-				if token == "?":
-					var blank := PanelContainer.new()
-					blank.add_theme_stylebox_override("panel", FillTheme.rounded_style(Color("#FFF8D6"), 10, 6, 2))
-					var blank_label := Label.new()
-					blank_label.text = "?"
-					blank_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-					FillTheme.style_title(blank_label, 22, FillTheme.MUTED)
-					blank.add_child(blank_label)
-					row.add_child(blank)
-				else:
-					var label := Label.new()
-					label.text = token
-					FillTheme.style_title(label, 22, FillTheme.TEAL_DEEP)
-					row.add_child(label)
-			_preview_host.add_child(row)
-		"clock_read":
-			var face := ClockFace.new()
-			face.custom_minimum_size = Vector2(150, 150)
-			face.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-			face.set_time(int(task.get("clock_hour", 12)), int(task.get("clock_minute", 0)))
-			_preview_host.add_child(face)
-			_preview_add_choices(task)
-		"number_trace":
-			var glyph := str(task.get("glyph", "3"))
-			var label := Label.new()
-			label.text = glyph
-			label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			FillTheme.style_title(label, 64, Color("#DDE8EB"))
-			_preview_host.add_child(label)
-			_preview_add_text("Mit dem Finger nachspuren")
-		"sound_picture":
-			var animal := str(task.get("animal", ""))
-			var image_path := AnimalSounds.image_path(animal)
-			if not image_path.is_empty() and ResourceLoader.exists(image_path):
-				var texture := load(image_path)
-				if texture is Texture2D:
-					var image := TextureRect.new()
-					image.texture = texture as Texture2D
-					image.custom_minimum_size = Vector2(90, 90)
-					image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-					image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-					image.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-					image.mouse_filter = Control.MOUSE_FILTER_IGNORE
-					_preview_host.add_child(image)
-			_preview_add_text("🔊 %s" % AnimalSounds.audio_label(animal))
-			_preview_add_choices(task)
-		_:
-			_preview_add_text("Bitte eine Puzzle-Art wählen")
 
 
-func _preview_clock_set(task: Dictionary) -> void:
-	var hour := int(task.get("hour", 12))
-	var minute := int(task.get("minute", 0))
-	var face := ClockFace.new()
-	face.custom_minimum_size = Vector2(150, 150)
-	face.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	face.set_show_24h(true)
-	face.set_time(hour, minute)
-	_preview_host.add_child(face)
-	_preview_add_text("Uhr stellen: %02d:%02d Uhr" % [hour, minute])
 
 
-func _preview_trace(task: Dictionary) -> void:
-	var glyph := str(task.get("glyph", ""))
-	var label := Label.new()
-	label.text = glyph if not glyph.is_empty() else "?"
-	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	FillTheme.style_title(label, 64, Color("#DDE8EB"))
-	_preview_host.add_child(label)
-	_preview_add_text("Nachspuren")
 
 
-func _preview_size_tap(task: Dictionary) -> void:
-	var board := SizeTapBoard.new()
-	board.custom_minimum_size = Vector2(320, 186)
-	board.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	board.shape = str(task.get("shape", "dot")).to_lower()
-	board.color_name = str(task.get("color", "teal")).to_lower()
-	board.image_path = str(task.get("image", "")).strip_edges()
-	var items_value: Variant = task.get("items", [])
-	if items_value is Array:
-		for raw_item in (items_value as Array):
-			if not (raw_item is Dictionary):
-				continue
-			var item := (raw_item as Dictionary).duplicate(true)
-			item["x"] = float(item.get("x", 0.0)) * 0.5
-			item["y"] = float(item.get("y", 0.0)) * 0.5
-			if item.has("size"):
-				item["size"] = float(item.get("size", 0.0)) * 0.5
-			if item.has("w"):
-				item["w"] = float(item.get("w", 0.0)) * 0.5
-			if item.has("h"):
-				item["h"] = maxf(2.0, float(item.get("h", 0.0)) * 0.5)
-			if item.has("r"):
-				item["r"] = float(item.get("r", 0.0)) * 0.5
-			if item.has("t"):
-				item["t"] = maxf(1.0, float(item.get("t", 0.0)) * 0.5)
-			board.items.append(item)
-	_preview_host.add_child(board)
-	_preview_add_text("Größen tippen · Ziel: %s" % str(task.get("target", "largest")))
 
 
-func _preview_place_parts(task: Dictionary) -> void:
-	var board_image := str(task.get("board_image", "")).strip_edges()
-	if not board_image.is_empty() and ResourceLoader.exists(board_image):
-		var texture := load(board_image)
-		if texture is Texture2D:
-			var image := TextureRect.new()
-			image.texture = texture as Texture2D
-			image.custom_minimum_size = Vector2(200, 120)
-			image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-			image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-			image.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-			image.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			_preview_host.add_child(image)
-	var pieces: Variant = task.get("pieces", [])
-	_preview_add_text("Teile: " + _preview_join_array(pieces, "label"))
-	var slots: Variant = task.get("slots", [])
-	_preview_add_text("Felder: %d" % ((slots as Array).size() if slots is Array else 0))
 
 
 func _puzzle_equation_tokens(task: Dictionary) -> Array[String]:
@@ -2779,7 +2371,7 @@ func _fill_task_form() -> void:
 	_rebuild_type_fields()
 	_update_advanced_text()
 	_set_status("", false)
-	_preview_signature = ""
+	_invalidate_preview()
 	_refresh_preview()
 
 
@@ -2801,7 +2393,7 @@ func _on_task_type_selected(_index: int) -> void:
 	_rebuild_type_fields()
 	_update_advanced_text()
 	_set_status(str(TASK_TYPES.get(type_id, {}).get("description", "")), false)
-	_preview_signature = ""
+	_invalidate_preview()
 	_refresh_preview()
 
 
@@ -2886,13 +2478,13 @@ func _on_advanced_toggled(pressed: bool) -> void:
 func _on_optional_toggled(pressed: bool) -> void:
 	if _optional_box != null:
 		_optional_box.visible = pressed
-	_preview_signature = ""
+	_invalidate_preview()
 	_refresh_preview()
 
 
 func _on_scratchpad_toggled(pressed: bool) -> void:
 	_draft["scratchpad"] = pressed
-	_preview_signature = ""
+	_invalidate_preview()
 	_refresh_preview()
 
 
@@ -3119,7 +2711,7 @@ func _make_asset_field(key: String, value: Variant, mode: String) -> Control:
 		path_edit.text = ""
 		if preview != null:
 			_update_texture_preview(preview, "")
-		_preview_signature = ""
+		_invalidate_preview()
 		_refresh_preview()
 	)
 	row.add_child(clear)
@@ -4269,7 +3861,7 @@ func _on_prompt_image_text_changed(text: String) -> void:
 	_update_texture_preview(_prompt_image_preview, text)
 	if _draft is Dictionary:
 		_draft["prompt_image"] = text.strip_edges()
-	_preview_signature = ""
+	_invalidate_preview()
 	_refresh_preview()
 
 
@@ -4281,7 +3873,7 @@ func _on_clear_prompt_image_pressed() -> void:
 	_update_texture_preview(_prompt_image_preview, "")
 	if _draft is Dictionary:
 		_draft["prompt_image"] = ""
-	_preview_signature = ""
+	_invalidate_preview()
 	_refresh_preview()
 
 
@@ -4295,7 +3887,7 @@ func _on_asset_selected(path: String) -> void:
 			_update_texture_preview(_prompt_image_preview, path)
 			if _draft is Dictionary:
 				_draft["prompt_image"] = path.strip_edges()
-			_preview_signature = ""
+			_invalidate_preview()
 			_refresh_preview()
 		"dynamic":
 			var key := str(target.get("key", ""))
