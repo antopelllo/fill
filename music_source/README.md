@@ -11,5 +11,8 @@ Audiodateien aus `assets/audio/`.
 - gedacht für den Import in Ardour, Reaper, FL Studio oder andere DAWs
 - keine Mix-Effekte, keine Samples, keine Vinyl-Textur
 
-Erzeugt von `tools/generate_study_music.py`; Details und Lizenz:
+Erzeugt von `tools/generate_study_music.py`; Details:
 `assets/audio/music/README.md`.
+
+**Lizenz:** MIT, Copyright (c) 2026 Fill contributors. Volltext:
+`LICENSES/MUSIC.md` und `assets/audio/music/LICENSE`.

@@ -1,7 +1,7 @@
 # Datenschutzerklärung / Privacy Policy
 
 **Fill – Lern-App für Vorschule bis Klasse 4**
-Stand: 27.11.2026
+Stand: 14.12.2026
 
 Verantwortlich: Fill contributors · Kontakt: Issues des Projekts ·
 Projekt: `<https://github.com/antopelllo/fill>`
@@ -25,6 +25,9 @@ lokal auf dem Gerät.
   `user://save_data.json` gespeichert (mit `.tmp`/`.bak`-Sicherung).
 - **Eigene Aufgaben und Content-Pakete:** lokal unter
   `user://generated_lessons/` bzw. `user://content_packs/`.
+- **Eigene Wimmelbilder:** Von Eltern ausgewählte Bilder werden lokal unter
+  `user://wimmel/` gespeichert, neu kodiert (ohne EXIF/Metadaten) und
+  ausschließlich auf dem Gerät verwendet. Sie werden nicht hochgeladen.
 - **Keine** Standort-, Kamera-, Mikrofon- oder Kontaktdaten.
 - **Keine** Geräte-ID, Werbe-ID, IP-Adresse oder Nutzungsanalyse.
 
@@ -51,7 +54,8 @@ Kindern erhoben oder weitergegeben.
 - Daten bleiben so lange auf dem Gerät, bis die App gelöscht oder der
   Fortschritt im Elternbereich zurückgesetzt wird.
 - **Fortschritt zurücksetzen:** Elternbereich → Einstellungen → Fortschritt
-  löschen.
+  löschen. Eigene Wimmelbilder und hochgeladene Bilder bleiben dabei
+  erhalten und werden separat in der Wimmel-Werkstatt gelöscht.
 - **Alles löschen:** App deinstallieren; damit werden die lokalen Daten
   entfernt.
 

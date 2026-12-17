@@ -5,6 +5,7 @@ window.FILL_TASK_TYPES = {
   "format_version": 1,
   "order": [
     "choice",
+    "color_choice",
     "dictation",
     "keyboard",
     "audio",
@@ -47,6 +48,38 @@ window.FILL_TASK_TYPES = {
           "key": "choices",
           "label": "Antwortmöglichkeiten",
           "kind": "choices"
+        }
+      ]
+    },
+    "color_choice": {
+      "label": "Farben wählen",
+      "description": "Farbfelder werden gezeigt; das Kind tippt die gesuchte Farbe direkt an.",
+      "default_prompt": "Drücke auf die richtige Farbe.",
+      "fields": [
+        {
+          "key": "choices",
+          "label": "Farben",
+          "kind": "color_choices",
+          "default": [
+            {
+              "value": "rot",
+              "label": "Rot",
+              "color": "#E53935",
+              "hide_label": true
+            },
+            {
+              "value": "gelb",
+              "label": "Gelb",
+              "color": "#FDD835",
+              "hide_label": true
+            },
+            {
+              "value": "blau",
+              "label": "Blau",
+              "color": "#1E88E5",
+              "hide_label": true
+            }
+          ]
         }
       ]
     },
@@ -205,8 +238,8 @@ window.FILL_TASK_TYPES = {
     },
     "visual_choice": {
       "label": "Bilder + Auswahl",
-      "description": "Icon-Gruppen werden gezeigt, die Antwort wird angetippt.",
-      "default_prompt": "Welche Seite zeigt mehr?",
+      "description": "Icon-Gruppen werden gezeigt; das Kind wählt die richtige Zahl aus.",
+      "default_prompt": "Wie viele sind es zusammen?",
       "fields": [
         {
           "key": "icon",
@@ -235,13 +268,18 @@ window.FILL_TASK_TYPES = {
           "key": "operator",
           "label": "Rechenzeichen",
           "kind": "text",
-          "default": "?",
-          "hint": "+,-,? oder leer"
+          "default": "+",
+          "hint": "+ oder -; leer = nur linke Gruppe; ? = Vergleichsaufgabe (links/rechts/gleich viele)"
         },
         {
           "key": "choices",
-          "label": "Antwortmöglichkeiten",
-          "kind": "choices"
+          "label": "Zahlen zur Auswahl",
+          "kind": "choices",
+          "default": [
+            "4",
+            "5",
+            "6"
+          ]
         }
       ]
     },
@@ -670,24 +708,26 @@ window.FILL_TASK_TYPES = {
     },
     "clock_set": {
       "label": "Uhr stellen",
-      "description": "Die Zeiger werden auf die vorgegebene Uhrzeit gestellt.",
+      "description": "Die Zeiger werden auf die vorgegebene Uhrzeit im 12- oder 24-Stunden-Format gestellt.",
       "default_prompt": "Stelle die Uhr.",
       "fields": [
         {
           "key": "hour",
-          "label": "Stunde",
+          "label": "Stunde (0–23)",
           "kind": "int",
           "default": 3,
-          "min": 1,
-          "max": 12
+          "min": 0,
+          "max": 23,
+          "hint": "0–12 für das 12-Stunden-Format, 13–23 für das 24-Stunden-Format (z. B. 14 für 14:30 Uhr)."
         },
         {
           "key": "minute",
-          "label": "Minute",
+          "label": "Minute (5er-Schritte)",
           "kind": "int",
           "default": 30,
           "min": 0,
-          "max": 59
+          "max": 55,
+          "hint": "Nur 5er-Schritte (0, 5, 10, …, 55)."
         }
       ]
     },
@@ -713,6 +753,12 @@ window.FILL_TASK_TYPES = {
             100,
             200
           ]
+        },
+        {
+          "key": "show_paid_total",
+          "label": "Bezahlt-Summe anzeigen (für jüngere Kinder)",
+          "kind": "bool",
+          "default": true
         }
       ]
     },
@@ -1004,9 +1050,9 @@ window.FILL_TASK_TYPES = {
       ]
     },
     "puzzle": {
-      "label": "Puzzle (Zahlenhaus, Rechnen, Uhr, Schreiben, Geräusch)",
-      "description": "Ein kindgerechtes Puzzle: Zahlenhaus, fehlende Zahl, Uhrzeit lesen, Zahl nachspuren oder Geräusch-Bild zuordnen. Nur die Felder der gewählten Puzzle-Art werden benutzt.",
-      "default_prompt": "Löse das Puzzle.",
+      "label": "Zahlenhaus",
+      "description": "Ein Zahlenhaus: Die Dachzahl ist die Summe der beiden Fenster. Eine der drei Zahlen fehlt und wird berechnet.",
+      "default_prompt": "Löse das Zahlenhaus.",
       "fields": [
         {
           "key": "puzzle_kind",
@@ -1154,6 +1200,21 @@ window.FILL_TASK_TYPES = {
       "extras": {
         "min_coverage": 0.4,
         "trace_tolerance": 0.22
+      }
+    },
+    "wimmel": {
+      "label": "Wimmelbild",
+      "description": "Wird in der Wimmel-Werkstatt erstellt: Bild hochladen, Objekte markieren, Fakten hinterlegen.",
+      "default_prompt": "Finde die gesuchten Dinge.",
+      "fields": [],
+      "extras": {
+        "scene_image": "",
+        "image_size": [
+          0,
+          0
+        ],
+        "items": [],
+        "missions": []
       }
     },
     "code": {

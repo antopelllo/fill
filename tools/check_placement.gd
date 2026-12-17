@@ -252,8 +252,24 @@ func _check_generator(task: Dictionary) -> void:
 		_errors.append("Aufgaben-Generator hat keine place_parts-Vorlage (Felder).")
 	if str(generator.call("_compute_answer", draft)).is_empty():
 		_errors.append("Aufgaben-Generator berechnet die Vorlagen-Antwort nicht.")
+	await _check_existing_text_editable(generator, task)
 	generator.queue_free()
 	await process_frame
+
+
+func _check_existing_text_editable(generator: Node, task: Dictionary) -> void:
+	# Neue place_parts-Aufgaben sind im Eltern-Generator ausgeblendet,
+	# bestehende gespeicherte Aufgaben müssen aber weiter bearbeitbar bleiben.
+	generator.call("_on_new_collection_pressed")
+	await process_frame
+	generator.set("_draft", task.duplicate(true))
+	generator.call("_fill_task_form")
+	await process_frame
+	if str(generator.call("_selected_type")) != "place_parts":
+		_errors.append("Bestehende place_parts-Aufgabe ist im Generator nicht mehr editierbar.")
+	var type_ids: Array = generator.get("_type_ids")
+	if not type_ids.has("place_parts"):
+		_errors.append("Bestehende place_parts-Aufgabe fehlt in der Typenauswahl.")
 
 
 func _check_drag_payload() -> void:

@@ -5,20 +5,37 @@ signal back_requested
 
 const ASSET_PICKER_SCENE := preload("res://src/parent_zone/AssetPicker.tscn")
 const TASK_PREVIEW_SCENE := preload("res://src/core_ui/TaskPreviewOverlay.tscn")
+const WIMMEL_EDITOR_SCENE := preload("res://src/parent_zone/WimmelEditorView.tscn")
 const GRADE_LABELS := ["Vorschule", "Klasse 1", "Klasse 2", "Klasse 3", "Klasse 4"]
 
 const COMMON_KEYS := [
 	"id", "type", "prompt", "spoken", "hint", "passage", "prompt_image",
-	"answer", "case_sensitive", "shuffle"
+	"answer", "case_sensitive", "shuffle", "scratchpad"
 ]
+const PUZZLE_NUMBER_HOUSE_FIELDS := ["roof", "left", "right", "missing"]
 
 const TYPE_ORDER := [
-	"choice", "dictation", "keyboard", "audio", "drag", "numpad", "order",
+	"choice", "color_choice", "dictation", "keyboard", "audio", "drag", "numpad", "order",
 	"visual_numpad", "visual_choice", "drag_count", "match_pairs", "memory",
 	"sort_bins", "size_tap", "scene_tap", "story", "spot_error", "teach_fill",
 	"number_line", "balance", "bar_model", "clock_set", "money_pay", "trace",
 	"tap_rhythm", "experiment", "scenario", "source_check", "learn_quiz",
 	"place_parts", "puzzle", "code"
+]
+
+const COLOR_PALETTE := [
+	{"value": "rot", "label": "Rot", "color": "#E53935"},
+	{"value": "gelb", "label": "Gelb", "color": "#FDD835"},
+	{"value": "blau", "label": "Blau", "color": "#1E88E5"},
+	{"value": "gruen", "label": "Grün", "color": "#43A047"},
+	{"value": "orange", "label": "Orange", "color": "#F28C00"},
+	{"value": "lila", "label": "Lila", "color": "#8E44AD"},
+	{"value": "rosa", "label": "Rosa", "color": "#EC407A"},
+	{"value": "braun", "label": "Braun", "color": "#8D6E63"},
+	{"value": "schwarz", "label": "Schwarz", "color": "#263238"},
+	{"value": "weiss", "label": "Weiß", "color": "#FFFFFF"},
+	{"value": "tuerkis", "label": "Türkis", "color": "#1FB6C9"},
+	{"value": "grau", "label": "Grau", "color": "#9E9E9E"}
 ]
 
 const TASK_TYPES := {
@@ -27,6 +44,18 @@ const TASK_TYPES := {
 		"description": "Das Kind tippt die richtige von mehreren Antworten an.",
 		"default_prompt": "Wähle die richtige Antwort.",
 		"fields": [{"key": "choices", "label": "Antwortmöglichkeiten", "kind": "choices"}]
+	},
+	"color_choice": {
+		"label": "Farben wählen",
+		"description": "Farbfelder werden gezeigt; das Kind tippt die gesuchte Farbe direkt an.",
+		"default_prompt": "Drücke auf die richtige Farbe.",
+		"fields": [
+			{"key": "choices", "label": "Farben", "kind": "color_choices", "default": [
+				{"value": "rot", "label": "Rot", "color": "#E53935", "hide_label": true},
+				{"value": "gelb", "label": "Gelb", "color": "#FDD835", "hide_label": true},
+				{"value": "blau", "label": "Blau", "color": "#1E88E5", "hide_label": true}
+			]}
+		]
 	},
 	"dictation": {
 		"label": "Diktat (Tastatur)",
@@ -91,14 +120,14 @@ const TASK_TYPES := {
 	},
 	"visual_choice": {
 		"label": "Bilder + Auswahl",
-		"description": "Icon-Gruppen werden gezeigt, die Antwort wird angetippt.",
-		"default_prompt": "Welche Seite zeigt mehr?",
+		"description": "Icon-Gruppen werden gezeigt; das Kind wählt die richtige Zahl aus.",
+		"default_prompt": "Wie viele sind es zusammen?",
 		"fields": [
 			{"key": "icon", "label": "Icon", "kind": "asset", "asset_mode": "image", "default": "res://assets/ui/icon_lemon.png"},
 			{"key": "left", "label": "Anzahl links", "kind": "int", "default": 3, "min": 0, "max": 20},
 			{"key": "right", "label": "Anzahl rechts", "kind": "int", "default": 2, "min": 0, "max": 20},
-			{"key": "operator", "label": "Rechenzeichen", "kind": "text", "default": "?", "hint": "+,-,? oder leer"},
-			{"key": "choices", "label": "Antwortmöglichkeiten", "kind": "choices"}
+			{"key": "operator", "label": "Rechenzeichen", "kind": "text", "default": "+", "hint": "+ oder -; leer = nur linke Gruppe; ? = Vergleichsaufgabe (links/rechts/gleich viele)"},
+			{"key": "choices", "label": "Zahlen zur Auswahl", "kind": "choices", "default": ["4", "5", "6"]}
 		]
 	},
 	"drag_count": {
@@ -234,11 +263,11 @@ const TASK_TYPES := {
 	},
 	"clock_set": {
 		"label": "Uhr stellen",
-		"description": "Die Zeiger werden auf die vorgegebene Uhrzeit gestellt.",
+		"description": "Die Zeiger werden auf die vorgegebene Uhrzeit im 12- oder 24-Stunden-Format gestellt.",
 		"default_prompt": "Stelle die Uhr.",
 		"fields": [
-			{"key": "hour", "label": "Stunde", "kind": "int", "default": 3, "min": 1, "max": 12},
-			{"key": "minute", "label": "Minute", "kind": "int", "default": 30, "min": 0, "max": 59}
+			{"key": "hour", "label": "Stunde (0–23)", "kind": "int", "default": 3, "min": 0, "max": 23, "hint": "0–12 für das 12-Stunden-Format, 13–23 für das 24-Stunden-Format (z. B. 14 für 14:30 Uhr)."},
+			{"key": "minute", "label": "Minute (5er-Schritte)", "kind": "int", "default": 30, "min": 0, "max": 55, "hint": "Nur 5er-Schritte (0, 5, 10, …, 55)."}
 		]
 	},
 	"money_pay": {
@@ -247,7 +276,8 @@ const TASK_TYPES := {
 		"default_prompt": "Bezahle den Betrag passend.",
 		"fields": [
 			{"key": "price_cents", "label": "Preis in Euro (z. B. 3,50)", "kind": "euro", "default": 300},
-			{"key": "coins", "label": "Münzen zum Bezahlen", "kind": "coins", "default": [10, 20, 50, 100, 200]}
+			{"key": "coins", "label": "Münzen zum Bezahlen", "kind": "coins", "default": [10, 20, 50, 100, 200]},
+			{"key": "show_paid_total", "label": "Bezahlt-Summe anzeigen (für jüngere Kinder)", "kind": "bool", "default": true}
 		]
 	},
 	"trace": {
@@ -331,9 +361,9 @@ const TASK_TYPES := {
 		]
 	},
 	"puzzle": {
-		"label": "Puzzle (Zahlenhaus, Rechnen, Uhr, Schreiben, Geräusch)",
-		"description": "Ein kindgerechtes Puzzle: Zahlenhaus, fehlende Zahl, Uhrzeit lesen, Zahl nachspuren oder Geräusch-Bild zuordnen. Nur die Felder der gewählten Puzzle-Art werden benutzt.",
-		"default_prompt": "Löse das Puzzle.",
+		"label": "Zahlenhaus",
+		"description": "Ein Zahlenhaus: Die Dachzahl ist die Summe der beiden Fenster. Eine der drei Zahlen fehlt und wird berechnet.",
+		"default_prompt": "Löse das Zahlenhaus.",
 		"fields": [
 			{"key": "puzzle_kind", "label": "Puzzle-Art", "kind": "dropdown", "default": "number_house", "options": [
 				{"value": "number_house", "label": "Zahlenhaus"},
@@ -358,6 +388,13 @@ const TASK_TYPES := {
 			{"key": "choices", "label": "Antwortmöglichkeiten (Uhr/Geräusch)", "kind": "choices"}
 		],
 		"extras": {"min_coverage": 0.4, "trace_tolerance": 0.22}
+	},
+	"wimmel": {
+		"label": "Wimmelbild",
+		"description": "Wird in der Wimmel-Werkstatt erstellt: Bild hochladen, Objekte markieren, Fakten hinterlegen.",
+		"default_prompt": "Finde die gesuchten Dinge.",
+		"fields": [],
+		"extras": {"scene_image": "", "image_size": [0, 0], "items": [], "missions": []}
 	},
 	"code": {
 		"label": "Programmieraufgabe (FillCode)",
@@ -410,6 +447,7 @@ var _task_passage_edit: TextEdit
 var _prompt_image_edit: LineEdit
 var _prompt_image_preview: TextureRect
 var _task_answer_edit: LineEdit
+var _task_scratchpad_check: CheckBox
 var _task_case_check: CheckBox
 var _task_shuffle_check: CheckBox
 var _type_fields_host: VBoxContainer
@@ -430,6 +468,7 @@ var _task_cancel_button: Button
 var _test_task_button: Button
 var _task_preview: TaskPreviewOverlay
 var _asset_picker: AssetPicker
+var _wimmel_editor_overlay: Control
 var _asset_target: Dictionary = {}
 
 var _collection: Dictionary = {}
@@ -447,6 +486,7 @@ var _collection_buttons: Dictionary = {}
 var _field_controls: Dictionary = {}
 var _asset_controls: Dictionary = {}
 var _choice_rows: Array[Dictionary] = []
+var _color_choice_rows: Array[Dictionary] = []
 var _pair_rows: Array[Dictionary] = []
 var _sort_bin_rows: Array[Dictionary] = []
 var _sort_tile_rows: Array[Dictionary] = []
@@ -603,7 +643,7 @@ func _build_sidebar(main: HBoxContainer) -> void:
 	_filter_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	FillTheme.style_label(_filter_hint, 13, FillTheme.MUTED, false)
 	box.add_child(_filter_hint)
-	var scroll := ScrollContainer.new()
+	var scroll := TouchScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	box.add_child(scroll)
@@ -814,7 +854,7 @@ func _export_pack_web(payload: Dictionary, file_name: String) -> void:
 
 func _build_editor_body() -> void:
 	_build_preview_panel(_editor_root)
-	var scroll := ScrollContainer.new()
+	var scroll := TouchScrollContainer.new()
 	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -874,7 +914,7 @@ func _build_preview_panel(parent: Container) -> void:
 	var hide := _make_small_button("Ausblenden", Color("#DDF4F7"), FillTheme.TEAL_DEEP)
 	hide.pressed.connect(_on_preview_hide_pressed)
 	head.add_child(hide)
-	var scroll := ScrollContainer.new()
+	var scroll := TouchScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	box.add_child(scroll)
@@ -947,6 +987,13 @@ func _build_task_editor(panel: PanelContainer) -> void:
 	FillTheme.style_button_text(auto_button, 14, FillTheme.TEAL_DEEP)
 	auto_button.pressed.connect(_on_auto_answer_pressed)
 	answer_row.add_child(auto_button)
+	_task_scratchpad_check = CheckBox.new()
+	_task_scratchpad_check.name = "ScratchpadCheck"
+	_task_scratchpad_check.text = "Notizblatt anbieten (Kästchenpapier zum Rechnen)"
+	_task_scratchpad_check.tooltip_text = "Öffnet im Kinderbereich ein Vollbild-Notizblatt mit Karo-Raster, Stift, Radierer und Löschen – zum Beispiel für schriftliches Rechnen oder Sachaufgaben."
+	_task_scratchpad_check.add_theme_font_size_override("font_size", 14)
+	_task_scratchpad_check.toggled.connect(_on_scratchpad_toggled)
+	box.add_child(_task_scratchpad_check)
 	_optional_toggle = CheckButton.new()
 	_optional_toggle.text = "Weitere Optionen (Vorlesen, Bild, Tipp)"
 	_optional_toggle.add_theme_font_size_override("font_size", 14)
@@ -997,12 +1044,22 @@ func _build_task_editor(panel: PanelContainer) -> void:
 	FillTheme.style_button_text(image_button, 14, FillTheme.TEAL_DEEP)
 	image_button.pressed.connect(_open_asset_picker.bind("image", {"kind": "prompt_image"}))
 	image_row.add_child(image_button)
+	var image_clear := Button.new()
+	image_clear.text = "Entfernen"
+	image_clear.custom_minimum_size = Vector2(110, 40)
+	image_clear.focus_mode = Control.FOCUS_ALL
+	image_clear.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	FillTheme.apply_button_skin(image_clear, Color("#E4E9EC"), FillTheme.INK, 14)
+	FillTheme.style_button_text(image_clear, 14, FillTheme.INK)
+	image_clear.pressed.connect(_on_clear_prompt_image_pressed)
+	image_row.add_child(image_clear)
 	_prompt_image_preview = TextureRect.new()
 	_prompt_image_preview.custom_minimum_size = Vector2(54, 54)
 	_prompt_image_preview.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_prompt_image_preview.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	_prompt_image_preview.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	image_row.add_child(_prompt_image_preview)
+	_prompt_image_edit.text_changed.connect(_on_prompt_image_text_changed)
 	var flags := HBoxContainer.new()
 	flags.add_theme_constant_override("separation", 18)
 	_optional_box.add_child(flags)
@@ -1963,7 +2020,7 @@ func _collect_coins(key: String) -> Array:
 		for entry in (controls as Array):
 			if not (entry is Dictionary):
 				continue
-			var check := (entry as Dictionary).get("check") as CheckBox
+			var check := (entry as Dictionary).get("check") as BaseButton
 			if check != null and check.button_pressed:
 				values.append(int((entry as Dictionary).get("value", 0)))
 	return values
@@ -2004,7 +2061,7 @@ func _build_spot_error_editor(value: Variant) -> void:
 	FillTheme.style_label(correction_label, 13, FillTheme.MUTED, true)
 	box.add_child(correction_label)
 	_spot_correction_edit = _make_line_edit("z. B. richtig")
-	_spot_correction_edit.text = str(_draft.get("fix_answer", ""))
+	_spot_correction_edit.text = _spot_fix_answer(_draft)
 	box.add_child(_spot_correction_edit)
 	var extras_label := Label.new()
 	extras_label.text = "Weitere falsche Vorschläge (optional, mit Komma)"
@@ -2014,9 +2071,10 @@ func _build_spot_error_editor(value: Variant) -> void:
 	var fix_choices: Variant = _draft.get("fix_choices", [])
 	if fix_choices is Array:
 		var extras: Array[String] = []
+		var correct_fix := _spot_correction_edit.text.strip_edges()
 		for raw_fix in (fix_choices as Array):
 			var fix := str(raw_fix)
-			if fix != _spot_correction_edit.text.strip_edges():
+			if fix != correct_fix and not extras.has(fix):
 				extras.append(fix)
 		_spot_extra_fixes_edit.text = ", ".join(extras)
 	box.add_child(_spot_extra_fixes_edit)
@@ -2046,25 +2104,63 @@ func _on_spot_sentence_changed(_text: String) -> void:
 
 func _tokens_to_sentence(tokens: Array) -> String:
 	var text := ""
-	var punctuation := [".", ",", "!", "?", ";", ":"]
+	var no_space_before := [".", ",", "!", "?", ";", ":", "“", "”", ")", "]"]
+	var no_space_after := ["„", "“", "(", "["]
+	var glue_next := false
 	for raw_token in tokens:
 		var token := str(raw_token)
-		if punctuation.has(token) and not text.is_empty():
-			text += token
-		elif text.is_empty():
+		if text.is_empty():
 			text = token
+		elif no_space_before.has(token):
+			text += token
+		elif glue_next:
+			text += token
 		else:
 			text += " " + token
+		glue_next = no_space_after.has(token)
 	return text
 
 
 func _sentence_to_tokens(sentence: String) -> Array:
 	var tokens: Array = []
+	var punctuation := [".", ",", "!", "?", ";", ":", "„", "“", "”", "(", ")"]
 	for part in sentence.strip_edges().split(" ", false):
-		var cleaned := str(part).strip_edges()
-		if not cleaned.is_empty():
-			tokens.append(cleaned)
+		var word := ""
+		for char_index in part.length():
+			var character := part.substr(char_index, 1)
+			if punctuation.has(character):
+				if not word.is_empty():
+					tokens.append(word)
+					word = ""
+				tokens.append(character)
+			else:
+				word += character
+		if not word.is_empty():
+			tokens.append(word)
 	return tokens
+
+
+## Liest die Korrektur aus fix_answer oder rückwärtskompatibel aus answer
+## ("<index>:<korrektur>"). So funktionieren auch ältere Aufgaben ohne
+## separates fix_answer-Feld.
+func _spot_fix_answer(task: Dictionary) -> String:
+	var direct := str(task.get("fix_answer", "")).strip_edges()
+	if not direct.is_empty():
+		return direct
+	var answer := str(task.get("answer", "")).strip_edges()
+	var separator := answer.find(":")
+	if separator >= 0:
+		return answer.substr(separator + 1).strip_edges()
+	return ""
+
+
+## Interne spot_error-Antworten sind 0-basiert ("3:Fehler"). Für die
+## Anzeige im Generator und im Dropdown zählen Wörter ab 1 ("4:Fehler").
+func _spot_answer_display(answer: String) -> String:
+	var parts := answer.strip_edges().split(":", true, 1)
+	if parts.size() == 2 and str(parts[0]).is_valid_int():
+		return "%d:%s" % [int(parts[0]) + 1, str(parts[1])]
+	return answer
 
 
 func _collect_spot_error() -> Dictionary:
@@ -2484,10 +2580,49 @@ func _on_edit_task_pressed(index: int) -> void:
 	var tasks: Variant = _collection.get("tasks", [])
 	if not (tasks is Array) or index < 0 or index >= (tasks as Array).size():
 		return
+	var task := (tasks as Array)[index] as Dictionary
+	if str(task.get("type", "")).to_lower() == "wimmel":
+		_open_wimmel_editor_for_task(task)
+		return
 	_editing_task_index = index
-	_draft = ((tasks as Array)[index] as Dictionary).duplicate(true)
+	_draft = task.duplicate(true)
 	_show_task_editor("Aufgabe bearbeiten")
 	_fill_task_form()
+
+
+func _open_wimmel_editor_for_task(task: Dictionary) -> void:
+	if is_instance_valid(_wimmel_editor_overlay):
+		return
+	var overlay := WIMMEL_EDITOR_SCENE.instantiate() as WimmelEditorView
+	if overlay == null:
+		_set_status("Die Wimmel-Werkstatt konnte nicht geöffnet werden.", true)
+		return
+	add_child(overlay)
+	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	overlay.z_index = 320
+	overlay.closed.connect(_on_wimmel_editor_closed)
+	overlay.setup_existing(
+		task,
+		_subject_id,
+		_grade,
+		_collection_path,
+		str(_collection.get("id", "")),
+		str(_collection.get("title", ""))
+	)
+	_wimmel_editor_overlay = overlay
+
+
+func _on_wimmel_editor_closed() -> void:
+	if is_instance_valid(_wimmel_editor_overlay):
+		_wimmel_editor_overlay.queue_free()
+	_wimmel_editor_overlay = null
+	if _collection_path.is_empty():
+		return
+	var payload := TaskLibrary.get_collection(_collection_path)
+	var sections_value: Variant = payload.get("sections", [])
+	if sections_value is Array and not (sections_value as Array).is_empty():
+		_collection = ((sections_value as Array)[0] as Dictionary).duplicate(true)
+		_refresh_task_list()
 
 
 func _on_duplicate_task_pressed(index: int) -> void:
@@ -2523,12 +2658,15 @@ func _delete_task_at(index: int) -> void:
 	if not (tasks is Array) or index < 0 or index >= (tasks as Array).size():
 		return
 	var task: Dictionary = (tasks as Array)[index] as Dictionary
+	var wimmel_image := str(task.get("scene_image", "")) if str(task.get("type", "")).to_lower() == "wimmel" else ""
 	if not _collection_path.is_empty():
 		var task_id := str(task.get("id", ""))
 		var result := TaskLibrary.delete_task(_collection_path, task_id)
 		if not bool(result.get("ok", false)):
 			_set_status(str(result.get("message", "Löschen fehlgeschlagen.")), true)
 			return
+		if not wimmel_image.is_empty():
+			WimmelStore.delete_asset_if_unused(wimmel_image)
 		if bool(result.get("deleted_collection", false)):
 			SFXManager.play_success()
 			_show_empty_state()
@@ -2567,6 +2705,12 @@ func _close_task_editor() -> void:
 	_task_preview = null
 	_task_editor.visible = false
 	_editing_task_index = -1
+	if _prompt_image_edit != null:
+		_prompt_image_edit.set_block_signals(true)
+		_prompt_image_edit.text = ""
+		_prompt_image_edit.set_block_signals(false)
+	if _prompt_image_preview != null:
+		_update_texture_preview(_prompt_image_preview, "")
 	_draft = {}
 	_show_preview_placeholder()
 
@@ -2643,8 +2787,12 @@ func _refresh_preview() -> void:
 	_preview_add_prompt(task)
 	var type_id := str(task.get("type", "choice"))
 	match type_id:
-		"choice", "audio", "drag", "teach_fill", "learn_quiz", "visual_choice":
+		"color_choice":
+			_preview_color_choices(task)
+		"choice", "audio", "drag", "teach_fill", "visual_choice":
 			_preview_add_choices(task)
+		"learn_quiz":
+			_preview_learn_quiz(task)
 		"puzzle":
 			_preview_puzzle(task)
 		"size_tap":
@@ -2696,11 +2844,75 @@ func _refresh_preview() -> void:
 			_preview_add_text("FillCode: 5×5-Feld")
 		_:
 			_preview_add_text(_type_label(type_id))
+	if bool(task.get("scratchpad", false)):
+		_preview_add_text("Mit Notizblatt: Kästchenpapier, Stift, Radieren, Löschen", FillTheme.TEAL_DEEP, 13)
 	var answer := str(task.get("answer", "")).strip_edges()
 	if answer.is_empty():
 		answer = _compute_answer(task)
 	if _preview_solution != null:
 		_preview_solution.text = "Lösung: " + _preview_solution_text(task, answer)
+
+
+## Liefert die Merksätze eines Lernkarten-Quiz aus info_items oder ersatzweise
+## aus dem mehrzeiligen info-Feld (auch für ältere Aufgaben).
+func _learn_quiz_facts(task: Dictionary) -> Array[String]:
+	var facts: Array[String] = []
+	var raw_items: Variant = task.get("info_items", [])
+	if raw_items is Array:
+		for raw in (raw_items as Array):
+			for line in str(raw).split("\n", false):
+				var text := line.strip_edges()
+				if not text.is_empty() and not facts.has(text):
+					facts.append(text)
+	if facts.is_empty():
+		for line in str(task.get("info", "")).split("\n", false):
+			var text := line.strip_edges()
+			if not text.is_empty() and not facts.has(text):
+				facts.append(text)
+	return facts
+
+
+func _preview_learn_quiz(task: Dictionary) -> void:
+	var facts := _learn_quiz_facts(task)
+	var title_text := str(task.get("info_title", "")).strip_edges()
+	if title_text.is_empty():
+		title_text = "Wissen"
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", FillTheme.rounded_style(Color("#FFF8DE"), 14, 10, 8))
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 4)
+	panel.add_child(box)
+	var title := Label.new()
+	title.text = title_text
+	FillTheme.style_title(title, 14, FillTheme.TEAL_DEEP)
+	box.add_child(title)
+	if facts.is_empty():
+		var empty := Label.new()
+		empty.text = "Noch keine Merksätze eingetragen."
+		empty.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		FillTheme.style_label(empty, 13, FillTheme.ORANGE, false)
+		box.add_child(empty)
+	else:
+		for fact in facts:
+			var fact_label := Label.new()
+			fact_label.text = "• " + fact
+			fact_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			FillTheme.style_label(fact_label, 13, FillTheme.INK, false)
+			box.add_child(fact_label)
+		var listen := Button.new()
+		listen.text = "🔊 Merksätze anhören"
+		listen.custom_minimum_size = Vector2(0, 38)
+		listen.focus_mode = Control.FOCUS_ALL
+		listen.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		listen.tooltip_text = "Merksätze vorlesen"
+		FillTheme.apply_button_skin(listen, Color("#DDF4F7"), FillTheme.TEAL_DEEP, 12)
+		FillTheme.style_button_text(listen, 14, FillTheme.TEAL_DEEP)
+		listen.pressed.connect(func() -> void:
+			TTSManager.speak(" ".join(facts), "en" if _subject_id == "fill_english" else "de")
+		)
+		box.add_child(listen)
+	_preview_host.add_child(panel)
+	_preview_add_choices(task)
 
 
 func _preview_solution_text(task: Dictionary, answer: String) -> String:
@@ -2760,6 +2972,38 @@ func _preview_join_array(values: Variant, key: String = "", separator: String = 
 		else:
 			parts.append(str(raw))
 	return separator.join(parts)
+
+
+func _preview_color_choices(task: Dictionary) -> void:
+	var choices_value: Variant = task.get("choices", [])
+	if not (choices_value is Array) or (choices_value as Array).is_empty():
+		_preview_add_text("Noch keine Farben")
+		return
+	var flow := HFlowContainer.new()
+	flow.alignment = FlowContainer.ALIGNMENT_CENTER
+	flow.add_theme_constant_override("h_separation", 8)
+	flow.add_theme_constant_override("v_separation", 8)
+	for raw_choice in (choices_value as Array):
+		if not (raw_choice is Dictionary):
+			continue
+		var choice := raw_choice as Dictionary
+		var label := str(choice.get("label", choice.get("value", "")))
+		var color_text := str(choice.get("color", "")).strip_edges()
+		var color: Color = Color.from_string(color_text, Color("#DDE8EB")) if Color.html_is_valid(color_text) else Color("#DDE8EB")
+		var swatch := PanelContainer.new()
+		swatch.custom_minimum_size = Vector2(76, 52)
+		swatch.tooltip_text = label
+		swatch.add_theme_stylebox_override("panel", FillTheme.rounded_style(color, 14, 10, 8))
+		if not bool(choice.get("hide_label", true)):
+			var label_node := Label.new()
+			label_node.text = label
+			label_node.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			label_node.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			var luminance := color.r * 0.299 + color.g * 0.587 + color.b * 0.114
+			FillTheme.style_label(label_node, 15, FillTheme.INK if luminance > 0.6 else FillTheme.WHITE, true)
+			swatch.add_child(label_node)
+		flow.add_child(swatch)
+	_preview_host.add_child(flow)
 
 
 func _preview_add_choices(task: Dictionary) -> void:
@@ -2876,12 +3120,15 @@ func _preview_puzzle(task: Dictionary) -> void:
 
 
 func _preview_clock_set(task: Dictionary) -> void:
+	var hour := int(task.get("hour", 12))
+	var minute := int(task.get("minute", 0))
 	var face := ClockFace.new()
 	face.custom_minimum_size = Vector2(150, 150)
 	face.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	face.set_time(int(task.get("hour", 12)), int(task.get("minute", 0)))
+	face.set_show_24h(true)
+	face.set_time(hour, minute)
 	_preview_host.add_child(face)
-	_preview_add_text("Uhr stellen: %02d:%02d Uhr" % [int(task.get("hour", 12)), int(task.get("minute", 0))])
+	_preview_add_text("Uhr stellen: %02d:%02d Uhr" % [hour, minute])
 
 
 func _preview_trace(task: Dictionary) -> void:
@@ -2968,7 +3215,7 @@ func _fill_task_form() -> void:
 		_advanced_toggle.set_pressed_no_signal(false)
 	if _advanced_box != null:
 		_advanced_box.visible = false
-	_type_ids = _available_types()
+	_type_ids = _available_types(task_type)
 	var selected := _type_ids.find(task_type)
 	if selected < 0:
 		task_type = _first_available_type()
@@ -2985,7 +3232,12 @@ func _fill_task_form() -> void:
 	_task_passage_edit.text = str(_draft.get("passage", ""))
 	_prompt_image_edit.text = str(_draft.get("prompt_image", ""))
 	_update_texture_preview(_prompt_image_preview, _prompt_image_edit.text)
-	_task_answer_edit.text = str(_draft.get("answer", ""))
+	var answer_text := str(_draft.get("answer", ""))
+	if task_type == "spot_error":
+		answer_text = _spot_answer_display(answer_text)
+	_task_answer_edit.text = answer_text
+	if _task_scratchpad_check != null:
+		_task_scratchpad_check.set_pressed_no_signal(bool(_draft.get("scratchpad", false)))
 	_task_case_check.button_pressed = bool(_draft.get("case_sensitive", false))
 	_task_shuffle_check.button_pressed = bool(_draft.get("shuffle", true))
 	var has_optional := not str(_draft.get("spoken", "")).strip_edges().is_empty() \
@@ -3008,6 +3260,15 @@ func _on_task_type_selected(_index: int) -> void:
 		return
 	var type_id := _type_ids[_task_type_option.selected] if _task_type_option.selected >= 0 and _task_type_option.selected < _type_ids.size() else _first_available_type()
 	var common := _collect_common_fields()
+	# Beim Wechsel der Aufgabenart den passenden Standardtext setzen, solange
+	# der Elternbereich noch keinen eigenen Aufgabentext eingegeben hat.
+	var previous_type := str(_draft.get("type", ""))
+	var previous_default := str(TASK_TYPES.get(previous_type, {}).get("default_prompt", "")).strip_edges()
+	var current_prompt := str(common.get("prompt", "")).strip_edges()
+	if current_prompt.is_empty() or current_prompt == previous_default:
+		common["prompt"] = str(TASK_TYPES.get(type_id, {}).get("default_prompt", ""))
+		if _task_prompt_edit != null:
+			_task_prompt_edit.text = str(common["prompt"])
 	_draft = _default_task(type_id, common)
 	_rebuild_type_fields()
 	_update_advanced_text()
@@ -3017,14 +3278,16 @@ func _on_task_type_selected(_index: int) -> void:
 
 
 func _collect_common_fields() -> Dictionary:
+	var optional_active := _optional_fields_active()
 	return {
 		"type": _selected_type(),
 		"prompt": _task_prompt_edit.text if _task_prompt_edit != null else "",
-		"spoken": _task_spoken_edit.text if _task_spoken_edit != null else "",
-		"hint": _task_hint_edit.text if _task_hint_edit != null else "",
-		"passage": _task_passage_edit.text if _task_passage_edit != null else "",
-		"prompt_image": _prompt_image_edit.text if _prompt_image_edit != null else "",
+		"spoken": _task_spoken_edit.text if _task_spoken_edit != null and optional_active else "",
+		"hint": _task_hint_edit.text if _task_hint_edit != null and optional_active else "",
+		"passage": _task_passage_edit.text if _task_passage_edit != null and optional_active else "",
+		"prompt_image": _prompt_image_edit.text if _prompt_image_edit != null and optional_active else "",
 		"answer": _task_answer_edit.text if _task_answer_edit != null else "",
+		"scratchpad": _task_scratchpad_check.button_pressed if _task_scratchpad_check != null else false,
 		"case_sensitive": _task_case_check.button_pressed if _task_case_check != null else false,
 		"shuffle": _task_shuffle_check.button_pressed if _task_shuffle_check != null else true
 	}
@@ -3039,13 +3302,18 @@ func _selected_type() -> String:
 	return _first_available_type()
 
 
-func _available_types() -> Array[String]:
+func _available_types(include_type: String = "") -> Array[String]:
 	var types: Array[String] = []
 	if _subject_id == "fill_code":
 		types.append("code")
 		return types
 	for type_id in TYPE_ORDER:
 		if type_id == "code":
+			continue
+		# „An die richtige Stelle“ braucht JSON-Teile/Felder und ist für den
+		# Eltern-Generator zu technisch. Bestehende Aufgaben bleiben über
+		# include_type bearbeitbar; der HTML-Creator bietet den Typ weiter an.
+		if type_id == "place_parts" and include_type != "place_parts":
 			continue
 		types.append(str(type_id))
 	return types
@@ -3077,6 +3345,7 @@ func _default_task(type_id: String, common: Dictionary = {}) -> Dictionary:
 		"passage": str(common.get("passage", "")),
 		"prompt_image": str(common.get("prompt_image", "")),
 		"answer": str(common.get("answer", "")),
+		"scratchpad": bool(common.get("scratchpad", false)),
 		"case_sensitive": bool(common.get("case_sensitive", false)),
 		"shuffle": bool(common.get("shuffle", true))
 	}
@@ -3303,7 +3572,7 @@ func _validate_size_tap_task(task: Dictionary) -> String:
 
 func _empty_for_kind(kind: String) -> Variant:
 	match kind:
-		"lines", "csv", "choices", "pairs", "json", "sort_bins", "scene_items", "story_cards", "story_questions", "scenario_steps", "criteria", "points", "spot_error", "coins":
+		"lines", "csv", "choices", "color_choices", "pairs", "json", "sort_bins", "scene_items", "story_cards", "story_questions", "scenario_steps", "criteria", "points", "spot_error", "coins":
 			return []
 		"int", "float", "index1", "euro":
 			return 0
@@ -3331,6 +3600,22 @@ func _on_advanced_toggled(pressed: bool) -> void:
 func _on_optional_toggled(pressed: bool) -> void:
 	if _optional_box != null:
 		_optional_box.visible = pressed
+	_preview_signature = ""
+	_refresh_preview()
+
+
+func _on_scratchpad_toggled(pressed: bool) -> void:
+	_draft["scratchpad"] = pressed
+	_preview_signature = ""
+	_refresh_preview()
+
+
+func _optional_fields_active() -> bool:
+	return _optional_toggle == null or _optional_toggle.button_pressed
+
+
+func _puzzle_uses_number_house_ui() -> bool:
+	return str(_draft.get("puzzle_kind", "number_house")).to_lower() == "number_house"
 
 
 func _rebuild_type_fields() -> void:
@@ -3340,6 +3625,7 @@ func _rebuild_type_fields() -> void:
 	_field_controls.clear()
 	_asset_controls.clear()
 	_choice_rows.clear()
+	_color_choice_rows.clear()
 	_pair_rows.clear()
 	_sort_bin_rows.clear()
 	_sort_tile_rows.clear()
@@ -3361,11 +3647,14 @@ func _rebuild_type_fields() -> void:
 		info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		FillTheme.style_label(info, 13, FillTheme.MUTED, false)
 		_type_fields_host.add_child(info)
+	var puzzle_number_house := type_id == "puzzle" and _puzzle_uses_number_house_ui()
 	for raw_field in _type_fields(type_id):
 		if not (raw_field is Dictionary):
 			continue
 		var field := raw_field as Dictionary
 		var key := str(field.get("key", ""))
+		if puzzle_number_house and not PUZZLE_NUMBER_HOUSE_FIELDS.has(key):
+			continue
 		var label := str(field.get("label", key))
 		var kind := str(field.get("kind", "text"))
 		var value: Variant = _draft.get(key, field.get("default", _empty_for_kind(kind)))
@@ -3489,6 +3778,8 @@ func _rebuild_type_fields() -> void:
 				_field_controls[key] = edit
 			"choices":
 				_build_choices_editor(value)
+			"color_choices":
+				_build_color_choices_editor(value)
 			"pairs":
 				_build_pairs_editor(value)
 			_:
@@ -3531,6 +3822,23 @@ func _make_asset_field(key: String, value: Variant, mode: String) -> Control:
 		FillTheme.style_title(audio_badge, 24, FillTheme.TEAL_DEEP)
 		row.add_child(audio_badge)
 		preview = null
+	var clear := Button.new()
+	clear.text = "Entfernen"
+	clear.custom_minimum_size = Vector2(110, 38)
+	clear.focus_mode = Control.FOCUS_ALL
+	clear.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	FillTheme.apply_button_skin(clear, Color("#E4E9EC"), FillTheme.INK, 12)
+	FillTheme.style_button_text(clear, 13, FillTheme.INK)
+	clear.pressed.connect(func() -> void:
+		path_edit.text = ""
+		if preview != null:
+			_update_texture_preview(preview, "")
+		_preview_signature = ""
+		_refresh_preview()
+	)
+	row.add_child(clear)
+	if mode == "image" and preview != null:
+		path_edit.text_changed.connect(func(text: String) -> void: _update_texture_preview(preview, text))
 	_asset_controls[key] = {"path": path_edit, "preview": preview, "mode": mode}
 	return row
 
@@ -3664,6 +3972,9 @@ func _wrap_clock_hour(hour: int) -> int:
 
 
 func _build_choices_editor(value: Variant) -> void:
+	if _selected_type() == "visual_choice":
+		_build_visual_choice_number_editor(value)
+		return
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 6)
 	_type_fields_host.add_child(box)
@@ -3698,6 +4009,295 @@ func _build_choices_editor(value: Variant) -> void:
 			bool(choice.get("hide_label", false)),
 			str(choice.get("color", ""))
 		)
+
+
+func _color_palette_index_for(choice: Dictionary) -> int:
+	var color_hex := str(choice.get("color", "")).strip_edges().to_upper()
+	if not color_hex.is_empty():
+		for index in COLOR_PALETTE.size():
+			var entry := COLOR_PALETTE[index] as Dictionary
+			if str(entry.get("color", "")).to_upper() == color_hex:
+				return index
+	var label_key := str(choice.get("label", choice.get("value", ""))).strip_edges().to_lower()
+	if not label_key.is_empty():
+		for index in COLOR_PALETTE.size():
+			var entry := COLOR_PALETTE[index] as Dictionary
+			if str(entry.get("value", "")).to_lower() == label_key or str(entry.get("label", "")).to_lower() == label_key:
+				return index
+	return 0
+
+
+func _next_color_palette_index() -> int:
+	var used: Dictionary = {}
+	for row in _color_choice_rows:
+		if bool(row.get("removed", false)):
+			continue
+		var option := row.get("color_option") as OptionButton
+		if option != null and option.selected >= 0:
+			used[option.selected] = true
+	for index in COLOR_PALETTE.size():
+		if not used.has(index):
+			return index
+	return maxi(0, COLOR_PALETTE.size() - 1)
+
+
+func _build_color_choices_editor(value: Variant) -> void:
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 6)
+	_type_fields_host.add_child(box)
+	var header := HBoxContainer.new()
+	header.add_theme_constant_override("separation", 6)
+	box.add_child(header)
+	var hint := Label.new()
+	hint.text = "Farbfelder für die Antworten. Eine Farbe als richtig markieren; Namen können optional angezeigt werden."
+	hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	FillTheme.style_label(hint, 12, FillTheme.MUTED, false)
+	header.add_child(hint)
+	var add := _make_small_button("+ Farbe", Color("#DDF4F7"), FillTheme.TEAL_DEEP)
+	add.pressed.connect(_add_color_choice_row.bind(box, -1, "", false))
+	header.add_child(add)
+	var choices: Array = []
+	if value is Array:
+		choices = value as Array
+	if choices.is_empty():
+		for index in 3:
+			choices.append(COLOR_PALETTE[index])
+	for raw_choice in choices:
+		var choice: Dictionary = raw_choice as Dictionary if raw_choice is Dictionary else {}
+		var palette_index := _color_palette_index_for(choice)
+		var palette := COLOR_PALETTE[palette_index] as Dictionary
+		var label_text := str(choice.get("label", palette.get("label", ""))).strip_edges()
+		var show_name := not bool(choice.get("hide_label", true))
+		_add_color_choice_row(box, palette_index, label_text, show_name)
+
+
+func _add_color_choice_row(box: VBoxContainer, palette_index: int, label_text: String, show_name: bool) -> void:
+	var safe_index := palette_index
+	if safe_index < 0:
+		safe_index = _next_color_palette_index()
+	safe_index = clampi(safe_index, 0, COLOR_PALETTE.size() - 1)
+	var palette := COLOR_PALETTE[safe_index] as Dictionary
+	if label_text.strip_edges().is_empty():
+		label_text = str(palette.get("label", ""))
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", FillTheme.rounded_style(FillTheme.WHITE, 12, 8, 5))
+	box.add_child(panel)
+	var content := VBoxContainer.new()
+	content.add_theme_constant_override("separation", 4)
+	panel.add_child(content)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 6)
+	content.add_child(row)
+	var swatch := ColorRect.new()
+	swatch.custom_minimum_size = Vector2(34, 34)
+	swatch.color = Color.from_string(str(palette.get("color", "#E53935")), Color("#E53935"))
+	swatch.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(swatch)
+	var color_option := OptionButton.new()
+	color_option.custom_minimum_size = Vector2(118, 36)
+	color_option.focus_mode = Control.FOCUS_ALL
+	color_option.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	FillTheme.apply_button_skin(color_option, FillTheme.WHITE, FillTheme.TEAL_DEEP, 12)
+	FillTheme.style_button_text(color_option, 14, FillTheme.TEAL_DEEP)
+	for index in COLOR_PALETTE.size():
+		var entry := COLOR_PALETTE[index] as Dictionary
+		color_option.add_item(str(entry.get("label", "")))
+		color_option.set_item_metadata(index, index)
+	color_option.select(safe_index)
+	row.add_child(color_option)
+	var label_edit := _make_line_edit("Name (z. B. Rot)")
+	label_edit.text = label_text
+	label_edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(label_edit)
+	var correct := CheckBox.new()
+	correct.text = "richtig"
+	correct.add_theme_font_size_override("font_size", 13)
+	row.add_child(correct)
+	var remove := _make_small_button("×", FillTheme.ERROR, FillTheme.WHITE)
+	remove.custom_minimum_size = Vector2(40, 34)
+	row.add_child(remove)
+	var show_check := CheckBox.new()
+	show_check.text = "Name auf dem Farbfeld anzeigen"
+	show_check.button_pressed = show_name
+	show_check.add_theme_font_size_override("font_size", 12)
+	content.add_child(show_check)
+	_color_choice_rows.append({
+		"panel": panel,
+		"swatch": swatch,
+		"color_option": color_option,
+		"label": label_edit,
+		"show_name": show_check,
+		"correct": correct,
+		"remove": remove,
+		"removed": false,
+		"box": box
+	})
+	var row_index := _color_choice_rows.size() - 1
+	color_option.item_selected.connect(_on_color_choice_palette_selected.bind(row_index))
+	label_edit.text_changed.connect(_on_color_choice_label_changed.bind(row_index))
+	correct.toggled.connect(_on_color_choice_correct_toggled.bind(row_index))
+	remove.pressed.connect(_on_remove_color_choice_pressed.bind(row_index))
+	var answer := _task_answer_edit.text.strip_edges().to_lower() if _task_answer_edit != null else ""
+	correct.set_pressed_no_signal(not answer.is_empty() and label_text.strip_edges().to_lower() == answer)
+
+
+func _on_color_choice_palette_selected(index: int, row_index: int) -> void:
+	if row_index < 0 or row_index >= _color_choice_rows.size():
+		return
+	var row := _color_choice_rows[row_index] as Dictionary
+	if bool(row.get("removed", false)):
+		return
+	var safe_index := clampi(index, 0, COLOR_PALETTE.size() - 1)
+	var palette := COLOR_PALETTE[safe_index] as Dictionary
+	var label := str(palette.get("label", ""))
+	var label_edit := row.get("label") as LineEdit
+	if label_edit != null:
+		label_edit.text = label
+	var swatch := row.get("swatch") as ColorRect
+	if swatch != null:
+		swatch.color = Color.from_string(str(palette.get("color", "#E53935")), Color("#E53935"))
+	var correct := row.get("correct") as CheckBox
+	if correct != null and correct.button_pressed and _task_answer_edit != null:
+		_task_answer_edit.text = label.to_lower()
+
+
+func _on_color_choice_label_changed(text: String, row_index: int) -> void:
+	if row_index < 0 or row_index >= _color_choice_rows.size():
+		return
+	var row := _color_choice_rows[row_index] as Dictionary
+	var correct := row.get("correct") as CheckBox
+	if correct == null or not correct.button_pressed:
+		return
+	if _task_answer_edit != null:
+		_task_answer_edit.text = text.strip_edges().to_lower()
+
+
+func _on_color_choice_correct_toggled(pressed: bool, row_index: int) -> void:
+	if not pressed or row_index < 0 or row_index >= _color_choice_rows.size():
+		return
+	for index in _color_choice_rows.size():
+		if index == row_index:
+			continue
+		var other := _color_choice_rows[index].get("correct") as CheckBox
+		if other != null:
+			other.set_pressed_no_signal(false)
+	var row := _color_choice_rows[row_index] as Dictionary
+	var label_edit := row.get("label") as LineEdit
+	if label_edit != null and _task_answer_edit != null:
+		var label_text := label_edit.text.strip_edges()
+		_task_answer_edit.text = label_text.to_lower()
+		var default_prompt := str(TASK_TYPES.get("color_choice", {}).get("default_prompt", ""))
+		if _task_prompt_edit != null:
+			var current_prompt := _task_prompt_edit.text.strip_edges()
+			if current_prompt.is_empty() or current_prompt == default_prompt:
+				_task_prompt_edit.text = "Drücke auf %s." % label_text
+
+
+func _on_remove_color_choice_pressed(row_index: int) -> void:
+	if row_index < 0 or row_index >= _color_choice_rows.size():
+		return
+	SFXManager.play_click()
+	var row := _color_choice_rows[row_index] as Dictionary
+	row["removed"] = true
+	var panel := row.get("panel") as Control
+	if panel != null:
+		panel.visible = false
+
+
+func _serialize_color_choices() -> Array:
+	var choices: Array = []
+	for row in _color_choice_rows:
+		if bool(row.get("removed", false)):
+			continue
+		var option := row.get("color_option") as OptionButton
+		var palette_index := 0
+		if option != null and option.selected >= 0:
+			palette_index = clampi(option.selected, 0, COLOR_PALETTE.size() - 1)
+		var palette := COLOR_PALETTE[palette_index] as Dictionary
+		var label_edit := row.get("label") as LineEdit
+		var label := label_edit.text.strip_edges() if label_edit != null else ""
+		if label.is_empty():
+			label = str(palette.get("label", ""))
+		var show_check := row.get("show_name") as BaseButton
+		choices.append({
+			"value": label.to_lower(),
+			"label": label,
+			"color": str(palette.get("color", "#E53935")),
+			"hide_label": not (show_check.button_pressed if show_check != null else false)
+		})
+	return choices
+
+
+func _build_visual_choice_number_editor(value: Variant) -> void:
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 6)
+	_type_fields_host.add_child(box)
+	var header := HBoxContainer.new()
+	header.add_theme_constant_override("separation", 6)
+	box.add_child(header)
+	var hint := Label.new()
+	hint.text = "Zahlen zur Auswahl – eine Zahl pro Möglichkeit, keine Bilder. Die richtige Zahl markieren."
+	hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	FillTheme.style_label(hint, 12, FillTheme.MUTED, false)
+	header.add_child(hint)
+	var add := _make_small_button("+ Zahl", Color("#DDF4F7"), FillTheme.TEAL_DEEP)
+	add.pressed.connect(_add_visual_choice_number_row.bind(box, ""))
+	header.add_child(add)
+	var choices: Array = []
+	if value is Array:
+		choices = value as Array
+	if choices.is_empty():
+		choices = ["4", "5", "6"]
+	for raw_choice in choices:
+		var text := ""
+		if raw_choice is Dictionary:
+			var choice := raw_choice as Dictionary
+			text = str(choice.get("label", choice.get("value", "")))
+		else:
+			text = str(raw_choice)
+		_add_visual_choice_number_row(box, text)
+
+
+func _add_visual_choice_number_row(box: VBoxContainer, text: String) -> void:
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", FillTheme.rounded_style(FillTheme.WHITE, 12, 8, 5))
+	box.add_child(panel)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 6)
+	panel.add_child(row)
+	var number_edit := _make_line_edit("Zahl")
+	number_edit.text = text
+	number_edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(number_edit)
+	var correct := CheckBox.new()
+	correct.text = "richtig"
+	correct.add_theme_font_size_override("font_size", 13)
+	row.add_child(correct)
+	var remove := _make_small_button("×", FillTheme.ERROR, FillTheme.WHITE)
+	remove.custom_minimum_size = Vector2(40, 34)
+	row.add_child(remove)
+	_choice_rows.append({
+		"panel": panel,
+		"label": number_edit,
+		"value": number_edit,
+		"image": null,
+		"preview": null,
+		"color": null,
+		"hide": null,
+		"correct": correct,
+		"asset_button": null,
+		"remove_button": remove,
+		"removed": false,
+		"box": box
+	})
+	var row_index := _choice_rows.size() - 1
+	number_edit.text_changed.connect(_on_choice_text_changed.bind(row_index))
+	correct.toggled.connect(_on_choice_correct_toggled.bind(row_index))
+	remove.pressed.connect(_on_remove_choice_pressed.bind(row_index))
+	var answer := _task_answer_edit.text.strip_edges()
+	correct.set_pressed_no_signal(not answer.is_empty() and text.strip_edges() == answer)
 
 
 func _add_choice_row(box: VBoxContainer, label: String, value: String, image: String, hide_label: bool, color: String = "") -> void:
@@ -3995,6 +4595,8 @@ func _collect_dynamic_fields() -> Dictionary:
 		match kind:
 			"choices":
 				result[key] = _serialize_choices()
+			"color_choices":
+				result[key] = _serialize_color_choices()
 			"pairs":
 				result[key] = _serialize_pairs()
 			"json":
@@ -4123,6 +4725,13 @@ func _collect_current_task() -> Dictionary:
 	for key in dynamic.keys():
 		result[key] = dynamic[key]
 	result["type"] = _selected_type()
+	if str(result.get("type", "")) == "learn_quiz":
+		var facts := _learn_quiz_facts(result)
+		if not facts.is_empty():
+			if str(result.get("info", "")).strip_edges().is_empty():
+				result["info"] = " ".join(facts)
+			if not (result.get("info_items", []) is Array) or (result.get("info_items", []) as Array).is_empty():
+				result["info_items"] = facts
 	if str(result.get("type", "")) == "size_tap":
 		result["items"] = _make_size_tap_items(
 			str(result.get("shape", "dot")),
@@ -4136,6 +4745,12 @@ func _collect_current_task() -> Dictionary:
 	result["hint"] = str(result.get("hint", "")).strip_edges()
 	result["prompt_image"] = str(result.get("prompt_image", "")).strip_edges()
 	result["answer"] = str(result.get("answer", "")).strip_edges()
+	if str(result.get("type", "")) == "spot_error":
+		var spot_answer := _compute_answer(result)
+		if not spot_answer.is_empty():
+			result["answer"] = spot_answer
+			if _task_answer_edit != null:
+				_task_answer_edit.text = _spot_answer_display(spot_answer)
 	if str(result.get("type", "")) == "puzzle" and str(result.get("puzzle_kind", "")) == "missing_number":
 		var raw_equation: Variant = result.get("equation", [])
 		if raw_equation is String:
@@ -4212,10 +4827,11 @@ func _on_auto_answer_pressed() -> void:
 	if answer.is_empty():
 		_set_status("Für diesen Typ kann die Antwort nicht automatisch berechnet werden. Bitte oben eintragen.", true)
 		return
-	_task_answer_edit.text = answer
+	var display_answer := _spot_answer_display(answer) if str(current.get("type", "")) == "spot_error" else answer
+	_task_answer_edit.text = display_answer
 	_draft["answer"] = answer
 	SFXManager.play_success()
-	_set_status("Antwort berechnet: %s" % answer, false)
+	_set_status("Antwort berechnet: %s" % display_answer, false)
 
 
 func _compute_puzzle_answer(task: Dictionary) -> String:
@@ -4295,11 +4911,14 @@ func _compute_answer(task: Dictionary) -> String:
 			var tokens: Variant = task.get("tokens", [])
 			var fixes: Variant = task.get("fix_choices", [])
 			var wrong_index := int(task.get("wrong_index", -1))
-			var fix_answer := str(task.get("fix_answer", "")).strip_edges()
-			if wrong_index >= 0 and not fix_answer.is_empty():
+			if not (tokens is Array) or wrong_index < 0 or wrong_index >= (tokens as Array).size():
+				return ""
+			var fix_answer := _spot_fix_answer(task)
+			if not fix_answer.is_empty():
 				return "%d:%s" % [wrong_index, fix_answer]
-			if tokens is Array and fixes is Array and wrong_index >= 0 and (fixes as Array).size() > 0:
+			if fixes is Array and (fixes as Array).size() > 0:
 				return "%d:%s" % [wrong_index, str((fixes as Array)[0])]
+			return ""
 		"number_line":
 			return str(int(task.get("target", 0)))
 		"balance":
@@ -4317,10 +4936,18 @@ func _compute_answer(task: Dictionary) -> String:
 			return str(task.get("glyph", ""))
 		"tap_rhythm":
 			return str(int(task.get("taps", 0)))
-		"visual_numpad":
+		"visual_numpad", "visual_choice":
 			var left := int(task.get("left", 0))
 			var right := int(task.get("right", 0))
-			match str(task.get("operator", "")):
+			var default_op := "+" if type_id == "visual_choice" else ""
+			var op := str(task.get("operator", default_op)).strip_edges()
+			if type_id == "visual_choice" and op == "?":
+				if left > right:
+					return "links"
+				if right > left:
+					return "rechts"
+				return "gleich viele"
+			match op:
 				"-":
 					return str(maxi(0, left - right))
 				"":
@@ -4424,7 +5051,7 @@ func _on_test_task_pressed() -> void:
 		answer = _compute_answer(task)
 		if not answer.is_empty():
 			task["answer"] = answer
-			_task_answer_edit.text = answer
+			_task_answer_edit.text = _spot_answer_display(answer) if type_id == "spot_error" else answer
 	if answer.is_empty():
 		_set_status("Bitte zuerst eine Lösung eintragen oder berechnen lassen.", true)
 		return
@@ -4468,7 +5095,7 @@ func _on_save_task_pressed() -> void:
 	if answer.is_empty():
 		answer = _compute_answer(task)
 		if not answer.is_empty():
-			_task_answer_edit.text = answer
+			_task_answer_edit.text = _spot_answer_display(answer) if type_id == "spot_error" else answer
 			task["answer"] = answer
 	if answer.is_empty() and type_id != "code":
 		_set_status("Bitte eine richtige Antwort eintragen oder berechnen lassen.", true)
@@ -4510,6 +5137,8 @@ func _on_save_task_pressed() -> void:
 
 func _validate_task(task: Dictionary) -> String:
 	var type_id := str(task.get("type", "choice"))
+	if task.has("scratchpad") and typeof(task.get("scratchpad")) != TYPE_BOOL:
+		return "Die Notizblatt-Option muss wahr oder falsch sein."
 	var prompt_text := str(task.get("prompt", "")).strip_edges()
 	var prompt_lower := prompt_text.to_lower()
 	var spoken_text := str(task.get("spoken", "")).strip_edges()
@@ -4529,6 +5158,8 @@ func _validate_task(task: Dictionary) -> String:
 		"choose the correct answer.",
 		"drag the correct answer.",
 		"drag the correct picture.",
+		"drücke auf die richtige farbe.",
+		"tap the correct color.",
 	]
 	if prompt_lower in generic_prompts:
 		return "Der Aufgabentext ist nur eine allgemeine Anweisung. Bitte die eigentliche Frage ergänzen."
@@ -4557,7 +5188,33 @@ func _validate_task(task: Dictionary) -> String:
 	var choices_value: Variant = task.get("choices", [])
 	var choices: Array = choices_value as Array if choices_value is Array else []
 	match type_id:
-		"choice", "audio", "drag", "teach_fill", "learn_quiz", "visual_choice":
+		"color_choice":
+			if choices.size() < 2:
+				return "Bitte mindestens zwei Farben anlegen."
+			if choices.size() > 12:
+				return "Bitte höchstens zwölf Farben anlegen."
+			var color_answer := str(task.get("answer", "")).strip_edges().to_lower()
+			var color_found := false
+			var seen_colors: Dictionary = {}
+			for raw_choice in choices:
+				if not (raw_choice is Dictionary):
+					return "Jede Farbe braucht Name und Hex-Farbwert."
+				var color_choice := raw_choice as Dictionary
+				var color_label := str(color_choice.get("label", color_choice.get("value", ""))).strip_edges()
+				var color_value := str(color_choice.get("value", color_label)).strip_edges()
+				var color_hex := str(color_choice.get("color", "")).strip_edges()
+				if color_label.is_empty() or color_value.is_empty():
+					return "Bitte jede Farbe benennen."
+				if not Color.html_is_valid(color_hex):
+					return "Farbe „%s“ hat keinen gültigen Hex-Wert (z. B. #E53935)." % color_label
+				if seen_colors.has(color_hex.to_upper()):
+					return "Bitte keine Farbe doppelt anlegen."
+				seen_colors[color_hex.to_upper()] = true
+				if color_value.to_lower() == color_answer or color_label.to_lower() == color_answer:
+					color_found = true
+			if not color_found:
+				return "Die richtige Farbe muss als Antwort markiert sein."
+		"choice", "audio", "drag", "teach_fill", "learn_quiz":
 			if choices.size() < 2:
 				return "Bitte mindestens zwei Antwortmöglichkeiten anlegen."
 			var answer := str(task.get("answer", "")).strip_edges().to_lower()
@@ -4572,6 +5229,36 @@ func _validate_task(task: Dictionary) -> String:
 					break
 			if not found:
 				return "Die richtige Antwort muss eine der Antwortmöglichkeiten sein."
+			if type_id == "learn_quiz" and _learn_quiz_facts(task).is_empty():
+				return "Bitte mindestens einen Merksatz eintragen."
+		"visual_choice":
+			if choices.size() < 2:
+				return "Bitte mindestens zwei Zahlen als Antwortmöglichkeiten anlegen."
+			var vc_answer := str(task.get("answer", "")).strip_edges().to_lower()
+			var vc_operator := str(task.get("operator", "+")).strip_edges()
+			if vc_operator not in ["+", "-", "?", ""]:
+				return "Das Rechenzeichen muss +, -, ? oder leer sein."
+			var vc_found := false
+			for raw_choice in choices:
+				var vc_value := ""
+				var vc_label := ""
+				if raw_choice is Dictionary:
+					var vc_choice := raw_choice as Dictionary
+					vc_value = str(vc_choice.get("value", vc_choice.get("label", ""))).strip_edges()
+					vc_label = str(vc_choice.get("label", vc_value)).strip_edges()
+					if not str(vc_choice.get("image", "")).strip_edges().is_empty() or not str(vc_choice.get("color", "")).strip_edges().is_empty():
+						return "Bei „Bilder + Auswahl“ bitte Zahlen als Antworten verwenden, keine Bilder oder Farbfelder."
+				else:
+					vc_value = str(raw_choice).strip_edges()
+					vc_label = vc_value
+				if vc_value.is_empty() and vc_label.is_empty():
+					return "Bitte keine leere Antwortmöglichkeit anlegen."
+				if vc_operator != "?" and not vc_value.is_valid_int() and not vc_label.is_valid_int():
+					return "Bei „Bilder + Auswahl“ bitte Zahlen als Antwortmöglichkeiten eintragen (oder ? für Vergleichsaufgaben)."
+				if vc_value.to_lower() == vc_answer or vc_label.to_lower() == vc_answer:
+					vc_found = true
+			if not vc_found:
+				return "Die richtige Zahl muss eine der Antwortmöglichkeiten sein."
 		"size_tap":
 			var size_tap_error := _validate_size_tap_task(task)
 			if not size_tap_error.is_empty():
@@ -4631,8 +5318,14 @@ func _validate_task(task: Dictionary) -> String:
 			var wrong_index := int(task.get("wrong_index", -1))
 			if wrong_index < 0 or wrong_index >= (tokens_value as Array).size():
 				return "Bitte das falsche Wort auswählen."
-			if str(task.get("fix_answer", "")).strip_edges().is_empty():
+			var fix_answer := _spot_fix_answer(task)
+			if fix_answer.is_empty():
 				return "Bitte die richtige Korrektur eintragen."
+			if not (fixes_value as Array).has(fix_answer):
+				return "Die richtige Korrektur muss unter den Vorschlägen sein."
+			var expected_answer := "%d:%s" % [wrong_index, fix_answer]
+			if str(task.get("answer", "")).strip_edges() != expected_answer:
+				return "Die Lösung passt nicht zu Wort und Korrektur."
 		"number_line":
 			if int(task.get("max", 0)) <= int(task.get("min", 0)):
 				return "Das Maximum muss größer als das Minimum sein."
@@ -4659,10 +5352,12 @@ func _validate_task(task: Dictionary) -> String:
 			if not bar_found:
 				return "Die richtige Antwort muss eine der Balken-Antworten sein."
 		"clock_set":
-			if int(task.get("hour", 0)) < 1 or int(task.get("hour", 0)) > 12:
-				return "Die Stunde muss zwischen 1 und 12 liegen."
-			if int(task.get("minute", 0)) < 0 or int(task.get("minute", 0)) > 59:
-				return "Die Minute muss zwischen 0 und 59 liegen."
+			var clock_hour := int(task.get("hour", 0))
+			var clock_minute := int(task.get("minute", 0))
+			if clock_hour < 0 or clock_hour > 23:
+				return "Die Stunde muss zwischen 0 und 23 liegen."
+			if clock_minute < 0 or clock_minute > 55 or clock_minute % 5 != 0:
+				return "Die Minute muss ein 5er-Schritt zwischen 0 und 55 sein."
 		"money_pay":
 			var coins_value: Variant = task.get("coins", [])
 			if int(task.get("price_cents", 0)) <= 0:
@@ -4848,6 +5543,26 @@ func _open_asset_picker(mode: String, target: Dictionary) -> void:
 	_asset_picker = picker
 
 
+func _on_prompt_image_text_changed(text: String) -> void:
+	_update_texture_preview(_prompt_image_preview, text)
+	if _draft is Dictionary:
+		_draft["prompt_image"] = text.strip_edges()
+	_preview_signature = ""
+	_refresh_preview()
+
+
+func _on_clear_prompt_image_pressed() -> void:
+	SFXManager.play_click()
+	if _prompt_image_edit == null:
+		return
+	_prompt_image_edit.text = ""
+	_update_texture_preview(_prompt_image_preview, "")
+	if _draft is Dictionary:
+		_draft["prompt_image"] = ""
+	_preview_signature = ""
+	_refresh_preview()
+
+
 func _on_asset_selected(path: String) -> void:
 	var target := _asset_target.duplicate()
 	_asset_target = {}
@@ -4856,6 +5571,10 @@ func _on_asset_selected(path: String) -> void:
 		"prompt_image":
 			_prompt_image_edit.text = path
 			_update_texture_preview(_prompt_image_preview, path)
+			if _draft is Dictionary:
+				_draft["prompt_image"] = path.strip_edges()
+			_preview_signature = ""
+			_refresh_preview()
 		"dynamic":
 			var key := str(target.get("key", ""))
 			var controls: Dictionary = _asset_controls.get(key, {})

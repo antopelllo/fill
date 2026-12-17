@@ -93,6 +93,8 @@
   .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .row3 { display: grid; grid-template-columns: 1fr 1fr 1.6fr; gap: 12px; }
   .hint { color: var(--muted); font-size: 12px; margin-top: 4px; }
+  .check-row { display: flex; align-items: center; gap: 10px; margin-top: 14px; font-weight: 600; font-size: 14px; cursor: pointer; }
+  .check-row input { width: 20px; height: 20px; accent-color: var(--teal); }
   .section-title {
     margin: 20px 0 8px;
     padding-top: 14px;
@@ -110,6 +112,10 @@
   }
   .choice input[type="radio"] { width: 20px; height: 20px; accent-color: var(--success); }
   .choice input[type="text"] { margin: 0; }
+  .choice.with-color { grid-template-columns: 28px 48px 1fr auto 34px; }
+  .choice input[type="color"].choice-color { width: 44px; height: 36px; padding: 2px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+  .choice-show-label { display: flex; align-items: center; gap: 4px; font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .choice-show-label input { width: auto; accent-color: var(--teal); }
   .choice .remove {
     border: 0;
     background: #EEF2F4;
@@ -211,6 +217,10 @@
   .preview-clock { font-size: 62px; line-height: 1; margin-top: 12px; }
   .preview-trace { font-size: 96px; font-weight: 800; color: #DDE8EB; margin-top: 6px; line-height: 1; }
   .preview-note { margin-top: 10px; color: var(--muted); font-size: 13px; font-weight: 600; }
+  .preview-knowledge { margin: 12px 0 0; padding: 10px 12px; border-radius: 12px; background: #FFF8DE; border: 2px solid #F0D98A; text-align: left; }
+  .preview-knowledge-title { font-weight: 800; color: var(--teal-deep); font-size: 14px; margin-bottom: 4px; }
+  .preview-knowledge-item { font-size: 13px; font-weight: 600; color: #083D45; margin-top: 3px; line-height: 1.35; }
+  .test-knowledge { margin: 12px 0; padding: 10px 12px; border-radius: 12px; background: #FFF8DE; border: 2px solid #F0D98A; text-align: left; }
   .puzzle-fields { margin-top: 10px; }
   .puzzle-fields textarea { font-family: ui-monospace, monospace; font-size: 12px; }
   .preview-solution {
@@ -393,7 +403,7 @@
           <option value="image_prompt">Bild → Wort</option>
           <option value="image_choice">Bild-Auswahl</option>
           <option value="animal_sound">Geräusch (Hören → Bild)</option>
-          <option value="puzzle">Puzzle (5 Arten)</option>
+          <option value="puzzle">Zahlenhaus</option>
           <option value="place_parts">An die richtige Stelle</option>
           <option value="dictation">Diktat</option>
           <option value="numpad">Zahleneingabe</option>
@@ -425,14 +435,16 @@
     </div>
 
     <div id="puzzleBox" style="display:none">
-      <label class="field" for="puzzleKind">Puzzle-Art</label>
-      <select id="puzzleKind">
-        <option value="number_house">Zahlenhaus</option>
-        <option value="missing_number">Fehlende Zahl (4 + ? = 10)</option>
-        <option value="clock_read">Uhrzeit lesen</option>
-        <option value="number_trace">Zahl nachspuren</option>
-        <option value="sound_picture">Geräusch zu Bild ziehen</option>
-      </select>
+      <div id="puzzleKindRow" style="display:none">
+        <label class="field" for="puzzleKind">Puzzle-Art</label>
+        <select id="puzzleKind">
+          <option value="number_house">Zahlenhaus</option>
+          <option value="missing_number">Fehlende Zahl (4 + ? = 10)</option>
+          <option value="clock_read">Uhrzeit lesen</option>
+          <option value="number_trace">Zahl nachspuren</option>
+          <option value="sound_picture">Geräusch zu Bild ziehen</option>
+        </select>
+      </div>
 
       <div class="puzzle-fields" id="numberHouseBox">
         <div class="row3">
@@ -539,6 +551,12 @@
       <label class="field" for="answer">Richtige Antwort</label>
       <input type="text" id="answer" placeholder="z. B. 12 oder spielen">
     </div>
+
+    <label class="check-row" for="scratchpad">
+      <input type="checkbox" id="scratchpad">
+      <span>Notizblatt anbieten (Kästchenpapier zum Rechnen)</span>
+    </label>
+    <div class="hint">Zeigt im Kinderbereich einen „Notizblatt“-Knopf für ein Vollbild-Kästchenpapier mit Stift, Radieren und Löschen.</div>
 
     <label class="field" for="hint">Hinweis (optional)</label>
     <input type="text" id="hint" placeholder="z. B. Achte auf den ersten Buchstaben.">
@@ -689,7 +707,7 @@
     image_prompt: "Bild → Wort",
     image_choice: "Bild-Auswahl",
     animal_sound: "Geräusch",
-    puzzle: "Puzzle",
+    puzzle: "Zahlenhaus",
     place_parts: "An die richtige Stelle",
     dictation: "Diktat",
     numpad: "Zahleneingabe"
@@ -698,8 +716,20 @@
   const TASK_TYPES = TASK_SCHEMA.types || {};
   const TASK_ORDER = Array.isArray(TASK_SCHEMA.order) ? TASK_SCHEMA.order : Object.keys(TASK_TYPES);
   const PSEUDO_TYPES = ["choice", "image_prompt", "image_choice", "animal_sound"];
-  const COMMON_FIELD_KEYS = new Set(["prompt", "spoken", "hint", "passage", "prompt_image", "answer", "case_sensitive", "shuffle", "id"]);
-  const CHOICE_TYPES = new Set(["choice", "image_prompt", "image_choice", "animal_sound", "audio", "drag", "teach_fill", "learn_quiz", "visual_choice", "bar_model"]);
+  const COMMON_FIELD_KEYS = new Set(["prompt", "spoken", "hint", "passage", "prompt_image", "answer", "case_sensitive", "shuffle", "scratchpad", "id"]);
+  const CHOICE_TYPES = new Set(["choice", "color_choice", "image_prompt", "image_choice", "animal_sound", "audio", "drag", "teach_fill", "learn_quiz", "visual_choice", "bar_model"]);
+  const COLOR_PALETTE = [
+    { label: "Rot", color: "#E53935" },
+    { label: "Gelb", color: "#FDD835" },
+    { label: "Blau", color: "#1E88E5" },
+    { label: "Grün", color: "#43A047" },
+    { label: "Orange", color: "#F28C00" },
+    { label: "Lila", color: "#8E44AD" },
+    { label: "Rosa", color: "#EC407A" },
+    { label: "Braun", color: "#8D6E63" },
+    { label: "Schwarz", color: "#263238" },
+    { label: "Weiß", color: "#FFFFFF" }
+  ];
 
   const IMAGE_DATA = window.FILL_IMAGES || { images: [], categories: [] };
   const IMAGES = Array.isArray(IMAGE_DATA.images) ? IMAGE_DATA.images : [];
@@ -1022,6 +1052,39 @@
     return { values, extras, errors };
   }
 
+  function learnQuizFacts(fields) {
+    const values = fields || {};
+    const facts = [];
+    const add = (text) => {
+      String(text == null ? "" : text).split(/\r?\n/).forEach((line) => {
+        const cleaned = line.trim();
+        if (cleaned && !facts.includes(cleaned)) facts.push(cleaned);
+      });
+    };
+    if (Array.isArray(values.info_items)) values.info_items.forEach(add);
+    if (!facts.length) add(values.info);
+    return facts;
+  }
+
+  function speakText(text) {
+    const cleaned = String(text || "").trim();
+    if (!cleaned) return;
+    if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") {
+      toast("Vorlesen wird in diesem Browser nicht unterstützt.");
+      return;
+    }
+    try {
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(cleaned);
+      const language = $("packLanguage").value || "de";
+      utterance.lang = language.startsWith("en") ? "en-US" : "de-DE";
+      utterance.rate = 0.92;
+      window.speechSynthesis.speak(utterance);
+    } catch (error) {
+      toast("Vorlesen ist gerade nicht möglich.");
+    }
+  }
+
   function makeSizeTapItems(shape, target, count, imagePath = "") {
     let safeShape = String(shape || "dot").toLowerCase();
     if (!["dot", "bar", "ring", "image"].includes(safeShape)) safeShape = "dot";
@@ -1190,17 +1253,33 @@
     renderPreview();
   }
 
-  function makeChoice(label = "", image = "", correct = false) {
-    return { label, image, correct };
+  function makeChoice(label = "", image = "", correct = false, color = "", hide_label = true) {
+    return { label, image, correct, color, hide_label };
+  }
+
+  function contrastTextFor(hex) {
+    const value = String(hex || "").replace("#", "");
+    if (!/^[0-9a-fA-F]{6}$/.test(value)) return "#153A40";
+    const r = parseInt(value.slice(0, 2), 16) / 255;
+    const g = parseInt(value.slice(2, 4), 16) / 255;
+    const b = parseInt(value.slice(4, 6), 16) / 255;
+    return (r * 0.299 + g * 0.587 + b * 0.114) > 0.6 ? "#153A40" : "#FFFFFF";
   }
 
   function readChoices() {
     const rows = [...document.querySelectorAll("#choiceRows .choice")];
-    return rows.map((row) => ({
-      label: row.querySelector(".choice-label").value.trim(),
-      image: row.querySelector(".choice-image") ? row.querySelector(".choice-image").value.trim() : "",
-      correct: row.querySelector("input[type=radio]").checked
-    }));
+    return rows.map((row) => {
+      const colorInput = row.querySelector(".choice-color");
+      const hideInput = row.querySelector(".choice-show");
+      const color = colorInput ? colorInput.value.trim() : "";
+      return {
+        label: row.querySelector(".choice-label").value.trim(),
+        image: row.querySelector(".choice-image") ? row.querySelector(".choice-image").value.trim() : "",
+        correct: row.querySelector("input[type=radio]").checked,
+        color,
+        hide_label: color ? !(hideInput && hideInput.checked) : false
+      };
+    });
   }
 
   function imageInfo(path) {
@@ -1299,15 +1378,24 @@
 
   function renderChoiceRowsFrom(choices) {
     const type = currentType();
-    const withImage = type === "image_choice" || type === "animal_sound" || type === "audio";
+    const colorMode = type === "color_choice";
+    const withImage = !colorMode && (type === "image_choice" || type === "animal_sound" || type === "audio");
     const host = $("choiceRows");
     host.innerHTML = choices.map((choice, index) => {
       const imageCell = withImage
         ? `<button class="choice-image-btn" type="button" title="Bild wählen">🖼️</button><input type="hidden" class="choice-image" value="${escapeHtml(choice.image || "")}">`
         : `<input type="hidden" class="choice-image" value="${escapeHtml(choice.image || "")}">`;
-      return `<div class="choice ${withImage ? "with-image" : ""}">
+      const colorCell = colorMode
+        ? `<input type="color" class="choice-color" value="${escapeHtml(choice.color || COLOR_PALETTE[index % COLOR_PALETTE.length].color)}" title="Farbe">`
+        : "";
+      const showCell = colorMode
+        ? `<label class="choice-show-label" title="Name auf dem Farbfeld anzeigen"><input type="checkbox" class="choice-show" ${choice.hide_label === false ? "checked" : ""}> Name</label>`
+        : "";
+      return `<div class="choice ${withImage ? "with-image" : ""} ${colorMode ? "with-color" : ""}">
         <input type="radio" name="correctChoice" ${choice.correct ? "checked" : ""} title="richtige Antwort">
-        <input type="text" class="choice-label" value="${escapeHtml(choice.label)}" placeholder="Antwort ${index + 1}">
+        ${colorCell}
+        <input type="text" class="choice-label" value="${escapeHtml(choice.label)}" placeholder="${colorMode ? "Farbname" : "Antwort " + (index + 1)}">
+        ${showCell}
         ${imageCell}
         <button class="remove" type="button" title="Antwort entfernen">×</button>
       </div>`;
@@ -1328,19 +1416,40 @@
       });
     });
     host.querySelectorAll(".choice-label").forEach((input) => input.addEventListener("input", renderPreview));
+    host.querySelectorAll(".choice-color").forEach((input) => input.addEventListener("input", renderPreview));
+    host.querySelectorAll(".choice-show").forEach((input) => input.addEventListener("change", renderPreview));
     host.querySelectorAll("input[type=radio]").forEach((input) => input.addEventListener("change", renderPreview));
   }
 
   function renderChoiceRows() {
+    const type = currentType();
     const existing = readChoices();
-    const rows = existing.length ? existing : [makeChoice("", "", true), makeChoice("", "", false)];
+    let rows = existing.length ? existing : [makeChoice("", "", true), makeChoice("", "", false)];
+    if (type === "color_choice") {
+      if (rows.every((choice) => !choice.label)) {
+        rows = COLOR_PALETTE.slice(0, 3).map((item, index) => makeChoice(item.label, "", index === 0, item.color, true));
+      } else {
+        rows = rows.map((choice, index) => ({
+          ...choice,
+          color: choice.color || COLOR_PALETTE[index % COLOR_PALETTE.length].color,
+          hide_label: choice.hide_label !== false
+        }));
+      }
+    }
     renderChoiceRowsFrom(rows);
   }
 
   $("addChoice").addEventListener("click", () => {
     const choices = readChoices();
+    const type = currentType();
     if (choices.length >= 6) { toast("Mehr als 6 Antworten sind nicht vorgesehen."); return; }
-    choices.push(makeChoice("", "", false));
+    if (type === "color_choice") {
+      const used = new Set(choices.map((choice) => String(choice.color || "").toLowerCase()));
+      const pick = COLOR_PALETTE.find((item) => !used.has(item.color.toLowerCase())) || COLOR_PALETTE[choices.length % COLOR_PALETTE.length];
+      choices.push(makeChoice(pick.label, "", false, pick.color, true));
+    } else {
+      choices.push(makeChoice("", "", false));
+    }
     renderChoiceRowsFrom(choices);
     renderPreview();
   });
@@ -1550,6 +1659,10 @@
   });
 
   $("taskType").addEventListener("change", () => {
+    if (currentType() === "puzzle") {
+      $("puzzleKind").value = "number_house";
+      updatePuzzleVisibility();
+    }
     updateFormVisibility();
     if (currentType() === "animal_sound") applyAnimalChoices();
   });
@@ -1580,7 +1693,7 @@
     renderPreview();
   });
   $("grade").addEventListener("change", renderPreview);
-  ["prompt", "spoken", "promptImage", "answer", "hint"].forEach((id) => {
+  ["prompt", "spoken", "promptImage", "answer", "hint", "scratchpad"].forEach((id) => {
     $(id).addEventListener("input", renderPreview);
   });
 
@@ -1594,6 +1707,13 @@
     const parts = type === "place_parts" ? readPlaceParts() : null;
     const dynamic = readDynamicValues(type);
     const values = dynamic.values;
+    if (type === "learn_quiz") {
+      const facts = learnQuizFacts(values);
+      if (facts.length) {
+        if (!String(values.info || "").trim()) values.info = facts.join(" ");
+        if (!Array.isArray(values.info_items) || !values.info_items.length) values.info_items = facts;
+      }
+    }
     let answer = choiceMode ? (correct ? correct.label : "") : $("answer").value.trim();
     let taskChoices = choices;
     if (puzzle) {
@@ -1619,6 +1739,7 @@
       spoken: $("spoken").value.trim(),
       hint: $("hint").value.trim(),
       promptImage: $("promptImage").value.trim(),
+      scratchpad: $("scratchpad").checked,
       animal: (type === "animal_sound" || type === "audio") ? $("animalSound").value : (puzzle && puzzle.kind === "sound_picture" ? puzzle.animal : ""),
       answer: answer,
       choices: taskChoices,
@@ -1680,8 +1801,21 @@
     if (task.formType === "drag_count" && !/^\d+$/.test(String(task.answer))) {
       errors.push("Mengen ziehen: Lösung muss eine Zahl sein.");
     }
+    if (task.formType === "learn_quiz" && !learnQuizFacts(fields).length) {
+      errors.push("Lernkarten-Quiz: mindestens einen Merksatz eintragen.");
+    }
     if (task.formType === "code" && !String(fields.mode || "").trim()) {
       errors.push("Programmieren: Aufgabenart fehlt.");
+    }
+    if (task.formType === "clock_set") {
+      const hour = Number(fields.hour);
+      const minute = Number(fields.minute);
+      if (!Number.isInteger(hour) || hour < 0 || hour > 23) {
+        errors.push("Uhr stellen: Stunde muss zwischen 0 und 23 liegen.");
+      }
+      if (!Number.isInteger(minute) || minute < 0 || minute > 55 || minute % 5 !== 0) {
+        errors.push("Uhr stellen: Minute muss ein 5er-Schritt zwischen 0 und 55 sein.");
+      }
     }
     if (task.formType === "choice" || task.formType === "image_prompt") {
       const filled = task.choices.filter((choice) => choice.label);
@@ -1712,6 +1846,11 @@
       }
       const labels = (task.choices || []).map((choice) => choice.label).filter(Boolean);
       if (new Set(labels).size !== labels.length) errors.push("Antworten müssen unterschiedlich sein.");
+      if (task.formType === "color_choice") {
+        const colors = filled.map((choice) => String(choice.color || "").toUpperCase());
+        if (colors.some((color) => !/^#[0-9A-F]{6}$/.test(color))) errors.push("Farben wählen: gültige Farben wählen.");
+        if (new Set(colors).size !== colors.length) errors.push("Farben wählen: Farben müssen unterschiedlich sein.");
+      }
     }
     if (task.formType === "dictation") {
       if (!task.answer) errors.push("Die Lösung fehlt.");
@@ -1799,10 +1938,15 @@
   function testChoiceButtons(choices) {
     return (Array.isArray(choices) ? choices : []).map((choice) => {
       const label = typeof choice === "string" ? choice : String(choice.label || choice.value || "");
+      const color = typeof choice === "object" && choice.color ? String(choice.color) : "";
+      const hide = color && choice.hide_label !== false;
       const image = typeof choice === "object" && choice.image
         ? `<img src="${escapeHtml(assetSrc(choice.image))}" alt="" onerror="this.style.display='none'">`
         : "";
-      return `<button class="preview-choice test-choice" type="button" data-test-value="${escapeHtml(label)}">${image}${escapeHtml(label)}</button>`;
+      const style = color
+        ? ` style="background:${escapeHtml(color)};color:${contrastTextFor(color)};min-width:84px;min-height:64px" title="${escapeHtml(label)}"`
+        : "";
+      return `<button class="preview-choice test-choice" type="button" data-test-value="${escapeHtml(label)}"${style}>${image}${hide ? "" : escapeHtml(label)}</button>`;
     }).filter((html) => html.includes("data-test-value=\"\"") === false).join("");
   }
 
@@ -1864,7 +2008,17 @@
     let body = "";
     const fields = task.fields || {};
     const extras = task.extras || {};
-    if (["choice", "image_prompt", "image_choice", "animal_sound", "audio", "drag", "teach_fill", "learn_quiz", "visual_choice", "bar_model"].includes(type)) {
+    if (type === "learn_quiz") {
+      const facts = learnQuizFacts(fields);
+      const title = String(fields.info_title || "Wissen").trim() || "Wissen";
+      const knowledge = `<div class="test-knowledge"><div class="preview-knowledge-title">${escapeHtml(title)}</div>${facts.length
+        ? facts.map((fact) => `<div class="preview-knowledge-item">• ${escapeHtml(fact)}</div>`).join("")
+        : `<div class="preview-knowledge-item">Keine Merksätze eingetragen.</div>`}</div>`;
+      const readButton = facts.length
+        ? `<div class="test-input-row"><button class="btn soft" id="testReadKnowledge" type="button">🔊 Merksätze anhören</button></div>`
+        : "";
+      body = knowledge + readButton + testChoiceButtons(task.choices);
+    } else if (["choice", "color_choice", "image_prompt", "image_choice", "animal_sound", "audio", "drag", "teach_fill", "visual_choice", "bar_model"].includes(type)) {
       body = testChoiceButtons(task.choices);
     } else if (type === "dictation" || type === "keyboard") {
       body = testInputRow("Antwort schreiben …");
@@ -1963,7 +2117,7 @@
       const placeholders = {
         number_line: "Zahl eingeben …",
         balance: "Gewicht links …",
-        clock_set: "z. B. 03:30",
+        clock_set: "z. B. 14:30",
         trace: "Zeichen / Form …",
         tap_rhythm: "Anzahl Silben …",
         money_pay: "z. B. 3,50"
@@ -1972,12 +2126,16 @@
     } else {
       body = `<div class="test-note">Für diesen Aufgabentyp zeigt der Testmodus die Lösung. Die vollständige Interaktion bietet der Eltern-Generator.</div>`;
     }
+    const scratchpadNote = task.scratchpad
+      ? `<div class="test-note">Notizblatt verfügbar: Kästchenpapier, Stift, Radieren, Löschen</div>`
+      : "";
     $("testStage").innerHTML = `
       <div class="preview-card">
         <img class="mascot" src="../assets/mascot/hd/fill_cheer.png" alt="" onerror="this.style.display='none'">
         ${image}
         <div class="preview-prompt">${escapeHtml(prompt)}</div>
         ${body}
+        ${scratchpadNote}
       </div>`;
     bindTestInteractions();
   }
@@ -2046,6 +2204,10 @@
     const check = $("testCheck");
     if (check) {
       check.addEventListener("click", () => checkTestAnswer($("testAnswerInput").value));
+    }
+    const readKnowledge = $("testReadKnowledge");
+    if (readKnowledge) {
+      readKnowledge.addEventListener("click", () => speakText(learnQuizFacts(testState.task.fields || {}).join(" ")));
     }
     const done = $("testDone");
     if (done) done.addEventListener("click", () => checkTestAnswer(testState.task.answer));
@@ -2200,6 +2362,7 @@
     $("spoken").value = task.spoken || "";
     $("hint").value = task.hint || "";
     $("promptImage").value = task.promptImage || "";
+    $("scratchpad").checked = Boolean(task.scratchpad);
     $("animalSound").value = task.animal || "";
     if (task.formType === "puzzle" && task.puzzle) {
       const puzzle = task.puzzle;
@@ -2266,8 +2429,10 @@
     $("hint").value = "";
     $("promptImage").value = "";
     updatePromptImageButton();
+    $("scratchpad").checked = false;
     $("answer").value = "";
     populateTypeOptions("choice");
+    $("puzzleKind").value = "number_house";
     state.dynamicType = "";
     populateDynamicFields(currentType());
     updateFormVisibility();
@@ -2294,6 +2459,12 @@
     if (type === "choice") {
       body = draft.choices.filter((choice) => choice.label).map((choice) => `
         <div class="preview-choice">${escapeHtml(choice.label)}</div>`).join("");
+    } else if (type === "color_choice") {
+      body = draft.choices.filter((choice) => choice.label).map((choice) => {
+        const color = String(choice.color || "#E53935");
+        const label = choice.hide_label === false ? escapeHtml(choice.label) : "";
+        return `<div class="preview-choice" style="background:${escapeHtml(color)};color:${contrastTextFor(color)};min-width:72px;min-height:48px;display:grid;place-items:center" title="${escapeHtml(choice.label)}">${label}</div>`;
+      }).join("");
     } else if (type === "image_prompt") {
       body = draft.choices.filter((choice) => choice.label).map((choice) => `
         <div class="preview-choice">${escapeHtml(choice.label)}</div>`).join("");
@@ -2305,6 +2476,19 @@
         </div>`).join("");
     } else if (type === "animal_sound") {
       body = `<div class="preview-input">🔊 Geräusch …</div>` + draft.choices.filter((choice) => choice.label).map((choice) => `
+        <div class="preview-choice">
+          ${choice.image ? `<img src="${escapeHtml(assetSrc(choice.image))}" alt="" onerror="this.style.display='none'">` : ""}
+          ${escapeHtml(choice.label)}
+        </div>`).join("");
+    } else if (type === "learn_quiz") {
+      const fields = draft.fields || {};
+      const facts = learnQuizFacts(fields);
+      const title = String(fields.info_title || "Wissen").trim() || "Wissen";
+      const knowledge = `<div class="preview-knowledge"><div class="preview-knowledge-title">${escapeHtml(title)}</div>${facts.length
+        ? facts.map((fact) => `<div class="preview-knowledge-item">• ${escapeHtml(fact)}</div>`).join("")
+        : `<div class="preview-knowledge-item">Noch keine Merksätze eingetragen.</div>`}</div>`;
+      body = knowledge + `<div class="preview-input">Antwort wählen</div>` +
+        draft.choices.filter((choice) => choice.label).map((choice) => `
         <div class="preview-choice">
           ${choice.image ? `<img src="${escapeHtml(assetSrc(choice.image))}" alt="" onerror="this.style.display='none'">` : ""}
           ${escapeHtml(choice.label)}
@@ -2404,12 +2588,16 @@
           `${escapeHtml(key)}: ${escapeHtml(Array.isArray(value) ? `${value.length} Einträge` : String(value))}`).join(" · ")}</div>`
         : `<div class="preview-note">${escapeHtml(typeLabel(type))}</div>`;
     }
+    const scratchpadNote = draft.scratchpad
+      ? `<div class="preview-note">Mit Notizblatt: Kästchenpapier, Stift, Radieren, Löschen</div>`
+      : "";
     $("previewHost").innerHTML = `
       <div class="preview-card">
         <img class="mascot" src="../assets/mascot/hd/fill_cheer.png" alt="" onerror="this.style.display='none'">
         ${image}
         <div class="preview-prompt">${escapeHtml(prompt)}</div>
         <div class="preview-choices">${body}</div>
+        ${scratchpadNote}
       </div>`;
     const solution = draft.answer || (draft.choices.find((choice) => choice.correct) || {}).label || "–";
     $("previewSolution").textContent = `Lösung: ${solution}`;
@@ -2436,9 +2624,19 @@
       };
       if (task.spoken) base.spoken = task.spoken;
       if (task.hint) base.hint = task.hint;
+      if (task.scratchpad) base.scratchpad = true;
       if (task.promptImage && task.type === "choice" && !task.hadImageChoice) base.prompt_image = task.promptImage;
       if (task.formType === "choice" || task.formType === "image_prompt") {
         base.choices = task.choices.map((choice) => choice.label).filter(Boolean);
+        base.answer = (task.choices.find((choice) => choice.correct) || {}).label || "";
+      } else if (task.formType === "color_choice") {
+        base.type = "color_choice";
+        base.choices = task.choices.filter((choice) => choice.label).map((choice) => ({
+          value: choice.label,
+          label: choice.label,
+          color: choice.color || "#E53935",
+          hide_label: choice.hide_label !== false
+        }));
         base.answer = (task.choices.find((choice) => choice.correct) || {}).label || "";
       } else if (task.formType === "image_choice") {
         base.choices = task.choices.filter((choice) => choice.label).map((choice) => {
@@ -2568,6 +2766,9 @@
       if (ids.has(task.id)) errors.push("Doppelte Aufgaben-ID: " + task.id);
       ids.add(task.id);
       if (!task.prompt) errors.push(`Aufgabe ${task.id}: Frage fehlt.`);
+      if (task.scratchpad !== undefined && typeof task.scratchpad !== "boolean") {
+        errors.push(`Aufgabe ${task.id}: Notizblatt-Option muss wahr oder falsch sein.`);
+      }
       if (task.type === "choice") {
         if (!Array.isArray(task.choices) || task.choices.length < 2) errors.push(`Aufgabe ${task.id}: mindestens zwei Antworten.`);
         if (!task.answer) errors.push(`Aufgabe ${task.id}: richtige Antwort fehlt.`);
@@ -2590,13 +2791,16 @@
           errors.push(`Aufgabe ${task.id}: Antwort kommt in den Auswahlmöglichkeiten nicht vor.`);
         }
       }
-      if (["drag", "teach_fill", "learn_quiz", "visual_choice", "bar_model", "audio"].includes(task.type)) {
+      if (["drag", "teach_fill", "learn_quiz", "visual_choice", "color_choice", "bar_model", "audio"].includes(task.type)) {
         if (!Array.isArray(task.choices) || task.choices.length < 2) {
           errors.push(`Aufgabe ${task.id}: mindestens zwei Antworten.`);
         }
         if (!task.answer) errors.push(`Aufgabe ${task.id}: richtige Antwort fehlt.`);
         if (Array.isArray(task.choices) && !task.choices.some((choice) => (typeof choice === "string" ? choice : choice.value) === task.answer)) {
           errors.push(`Aufgabe ${task.id}: Antwort kommt in den Auswahlmöglichkeiten nicht vor.`);
+        }
+        if (task.type === "learn_quiz" && !learnQuizFacts(task).length) {
+          errors.push(`Aufgabe ${task.id}: mindestens einen Merksatz eintragen.`);
         }
       }
       if (task.type === "puzzle") {
@@ -2665,6 +2869,22 @@
         const valid = (cell) => cell && Number.isInteger(Number(cell.x)) && Number.isInteger(Number(cell.y))
           && Number(cell.x) >= 0 && Number(cell.x) <= 4 && Number(cell.y) >= 0 && Number(cell.y) <= 4;
         if (!valid(task.start) || !valid(task.goal)) errors.push(`Aufgabe ${task.id}: Start/Ziel im 5×5-Feld fehlt.`);
+      }
+      if (task.type === "clock_set") {
+        const hour = Number(task.hour);
+        const minute = Number(task.minute);
+        if (!Number.isInteger(hour) || hour < 0 || hour > 23) {
+          errors.push(`Aufgabe ${task.id}: Stunde muss zwischen 0 und 23 liegen.`);
+        }
+        if (!Number.isInteger(minute) || minute < 0 || minute > 55 || minute % 5 !== 0) {
+          errors.push(`Aufgabe ${task.id}: Minute muss ein 5er-Schritt zwischen 0 und 55 sein.`);
+        }
+        if (Number.isInteger(hour) && Number.isInteger(minute)) {
+          const expected = `${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}`;
+          if (String(task.answer) !== expected) {
+            errors.push(`Aufgabe ${task.id}: Uhrzeit-Lösung muss ${expected} sein.`);
+          }
+        }
       }
       if (task.type === "place_parts") {
         if (!Array.isArray(task.pieces) || task.pieces.length < 2 || task.pieces.length > 8) {
@@ -2835,8 +3055,10 @@
     $("hint").value = "";
     $("promptImage").value = "";
     updatePromptImageButton();
+    $("scratchpad").checked = false;
     $("answer").value = "";
     populateTypeOptions("choice");
+    $("puzzleKind").value = "number_house";
     state.dynamicType = "";
     populateDynamicFields(currentType());
     updateFormVisibility();

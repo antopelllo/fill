@@ -1,22 +1,23 @@
-# Lizenz-, Marken- und TTS-Audit (Stand 10.12.2026)
+# Lizenz-, Marken- und TTS-Audit (Stand 13.12.2026)
 
 Ziel: FOSS-Veröffentlichung des Codes (F-Droid, itch.io, Play Store) ohne
 GPL-Infektion, mit transparenten Medienlizenzen und einer hochwertigen, frei
-verwendbaren Sprachausgabe. Der Quellcode bleibt MIT; die mit Recraft
-erstellten Kunst-Assets stehen unter der separaten Fill Art License 1.0.
+verwendbaren Sprachausgabe. Der Quellcode und die eigene Lern-Musik bleiben
+MIT; die mit Recraft erstellten Kunst-Assets stehen unter der separaten
+Fill Art License 1.0.
 Dies ist eine technische Prüfung, keine Rechtsberatung.
 
 ## 1. Ergebnis in Kurzform
 
 | Bereich | Status |
 |---|---|
-| Quellcode + eigene Pixelart | MIT (`LICENSE`) |
+| Quellcode + eigene Pixelart + eigene Lern-Musik | MIT (`LICENSE`; Musik: `LICENSES/MUSIC.md`) |
 | Recraft-Kunst-Assets | Fill Art License 1.0 (`LICENSES/FILL-ART-LICENSE-1.0.txt`); Dateiliste `LICENSES/ART-ASSETS.md` |
 | Gelieferte Aquarelle | separate Freigabe des Projektauftraggebers erforderlich (`ASSET_PROVENANCE.md`) |
 | Standard-Builds (Web/Android) | keine GPL-Binaries; dokumentierte Recraft-/Client-Assets (keine undokumentierten Fremdbilder) |
 | Schriften | Noto, SIL OFL 1.1, Lizenz + Copyright in `LICENSES/` und APK/Web |
 | Bilder | eigene Pixelart (MIT), Recraft-Assets (FAL 1.0), gelieferte Aquarelle (Client-Freigabe erforderlich); Quellen in `ASSET_PROVENANCE.md` und `LICENSES/ART-ASSETS.md` |
-| Audio | Tierstimmen: 17 freie Aufnahmen (14× CC0, 1× PD, 2× CC BY); Geräusche: 18× CC0; übrige SFX prozedural (`SFXManager.gd`) |
+| Audio | Lern-Musik: eigene Produktion unter MIT (`LICENSES/MUSIC.md`); Tierstimmen: 17 freie Aufnahmen (14× CC0, 1× PD, 2× CC BY); Geräusche: 18× CC0; übrige SFX prozedural (`SFXManager.gd`) |
 | Mini-Game-Name | „Flappy Fill“ → **„Fill Flight“** (Code, UI, Pfade, Save-Key) |
 | Marken-Check | `tools/check_brands.py`: 0 Treffer |
 | TTS | Web: Piper fest eingebaut (GPLv3 mit Quellenangebot); Android: System-TTS ohne GPL; Linux: Piper optional |
@@ -32,6 +33,7 @@ Der Web-Release erfüllt die GPLv3-Pflichten mit `LICENSES/GPL-3.0.txt` und
 | Komponente | Lizenz | Im Repo? | Web-Build | Android-Build |
 |---|---|---|---|---|
 | Fill-Code, eigene Pixelart | MIT | ja | ja | ja |
+| Eigene Lern-Musik („Fill's Lernzeit“) | MIT | ja | ja | ja |
 | Recraft-Kunst-Assets | Fill Art License 1.0 (kein KI-Training) | ja | ja | ja |
 | Gelieferte Aquarelle | separate Client-Freigabe erforderlich | ja | ja | ja |
 | Godot Engine | MIT | Build-Tool | ja (Lizenz) | ja (Lizenz) |
@@ -67,11 +69,13 @@ Prüfungen an den Artefakten:
   diese sind aus den Recraft-Posen abgeleitet und stehen unter der Fill Art
   License 1.0. Die früheren Pixelart-Posen sind nur noch in der Git-Historie.
   `icon_app_192.png` ist die 192-px-Exportversion von `icon_app.aseprite`.
-- `assets/audio/`: Tierstimmen mit freien Lizenzen (`assets/audio/animals/`,
-  17 Dateien; Quellen und Urheber in `LICENSES/ANIMAL-SOUNDS.md`) und
-  Geräusche (`assets/audio/sounds/`, 18 Dateien, alle CC0; Quellen in
-  `LICENSES/SOUNDS.md`). Alle übrigen Sounds werden prozedural erzeugt.
-  Keine NC-/ND-/SA-Aufnahmen.
+- `assets/audio/`: Lern-Musik „Fill's Lernzeit“ als eigene synthetische
+  Produktion unter MIT (`assets/audio/music/fill_study_loop.ogg`,
+  `LICENSES/MUSIC.md`, `assets/audio/music/LICENSE`); Tierstimmen mit freien
+  Lizenzen (`assets/audio/animals/`, 17 Dateien; Quellen und Urheber in
+  `LICENSES/ANIMAL-SOUNDS.md`) und Geräusche (`assets/audio/sounds/`, 18
+  Dateien, alle CC0; Quellen in `LICENSES/SOUNDS.md`). Alle übrigen Sounds
+  werden prozedural erzeugt. Keine NC-/ND-/SA-Aufnahmen.
 - `beispiel bilder/` (Gemini-Mockups) und `bug screenshots/`: keine App-Assets;
   per `.gitignore` und Exportfilter ausgeschlossen.
 - **Aquarell- und Fill-Assets (10.12.2026):** Der Limonadenstand wurde vom

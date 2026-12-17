@@ -1,0 +1,351 @@
+{
+	"id": "stadt",
+	"type": "wimmel",
+	"wimmel_version": 1,
+	"title": "Unsere Stadt",
+	"grade": 3,
+	"subject": "fill_sachunterricht",
+	"language": "de",
+	"scene_image": "res://assets/wimmel/scenes/stadt.webp",
+	"image_size": [
+		2560,
+		1429
+	],
+	"prompt": "Entdecke die Stadt: Verkehr, Berufe und Orte.",
+	"spoken": "Entdecke die Stadt: Verkehr, Berufe und Orte.",
+	"hint": "Du kannst das Bild verschieben, zoomen und die Ziele unten groß ansehen.",
+	"answer": "wimmel",
+	"items": [
+		{
+			"id": "rathaus",
+			"label": "das Rathaus",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.0327,
+					0.01953,
+					0.23256,
+					0.50781
+				]
+			},
+			"tags": [
+				"stadt",
+				"ort"
+			],
+			"fact": "Im Rathaus arbeitet die Stadtverwaltung. Hier werden wichtige Entscheidungen für die Stadt getroffen.",
+			"fact_more": "Viele Menschen gehen ins Rathaus, um Papiere zu beantragen. Die Uhr am Turm zeigt die Zeit.",
+			"wrong_hint": ""
+		},
+		{
+			"id": "buecherei",
+			"label": "die Bücherei",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.36337,
+					0.01628,
+					0.22711,
+					0.4069
+				]
+			},
+			"tags": [
+				"stadt",
+				"ort",
+				"medien"
+			],
+			"fact": "In der Bücherei kann man Bücher und andere Medien ausleihen. Man darf dort stöbern, lesen und ausruhen.",
+			"fact_more": "Büchereien verleihen Bücher, Hörbücher und Spiele. Wer ein Buch zurückbringt, findet vielleicht ein neues.",
+			"wrong_hint": ""
+		},
+		{
+			"id": "baeckerei",
+			"label": "die Bäckerei",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.5923,
+					0.02604,
+					0.12355,
+					0.27344
+				]
+			},
+			"tags": [
+				"stadt",
+				"beruf",
+				"essen"
+			],
+			"fact": "In der Bäckerei werden Brot, Brötchen und Kuchen gebacken. Der Bäcker knetet den Teig und backt ihn im Ofen.",
+			"fact_more": "Brot wird meist aus Mehl, Wasser, Salz und Hefe gemacht. Die Hefe lässt den Teig aufgehen.",
+			"wrong_hint": ""
+		},
+		{
+			"id": "feuerwehr",
+			"label": "die Feuerwehr",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.71948,
+					0.01953,
+					0.1835,
+					0.24414
+				]
+			},
+			"tags": [
+				"stadt",
+				"beruf",
+				"helfen"
+			],
+			"fact": "Die Feuerwehr hilft bei Bränden und Unfällen. Sie rettet auch Tiere und sperrt Gefahrenstellen ab.",
+			"fact_more": "Feuerwehrleute üben regelmäßig. Ihre Schutzjacken, Helme und Atemgeräte schützen sie vor Hitze und Rauch.",
+			"wrong_hint": ""
+		},
+		{
+			"id": "schule",
+			"label": "die Schule",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.90389,
+					0.01628,
+					0.09448,
+					0.39062
+				]
+			},
+			"tags": [
+				"stadt",
+				"ort"
+			],
+			"fact": "In der Schule lernen Kinder lesen, schreiben und rechnen. Die Glocke läutet zum Beginn und zur Pause.",
+			"fact_more": "In der Schule gibt es Klassenzimmer, eine Turnhalle und oft einen Schulhof zum Spielen.",
+			"wrong_hint": ""
+		},
+		{
+			"id": "bus",
+			"label": "der Bus",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.60683,
+					0.30273,
+					0.20894,
+					0.20182
+				]
+			},
+			"tags": [
+				"stadt",
+				"verkehr"
+			],
+			"fact": "Der Bus bringt viele Menschen gemeinsam durch die Stadt. An der Haltestelle steigen Fahrgäste ein und aus.",
+			"fact_more": "Busse fahren nach einem Fahrplan. Wer einsteigt, braucht ein Ticket und lässt ältere Menschen gern zuerst aussteigen.",
+			"wrong_hint": ""
+		},
+		{
+			"id": "arztpraxis",
+			"label": "die Arztpraxis",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.84847,
+					0.42643,
+					0.14535,
+					0.26042
+				]
+			},
+			"tags": [
+				"stadt",
+				"beruf",
+				"helfen"
+			],
+			"fact": "In einer Arztpraxis untersucht die Ärztin oder der Arzt kranke Menschen und hilft ihnen wieder gesund zu werden.",
+			"fact_more": "Vor einer Untersuchung wäscht man sich die Hände. Impfungen schützen vor gefährlichen Krankheiten.",
+			"wrong_hint": ""
+		},
+		{
+			"id": "markt",
+			"label": "der Markt",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.62137,
+					0.51758,
+					0.18714,
+					0.17578
+				]
+			},
+			"tags": [
+				"stadt",
+				"einkaufen"
+			],
+			"fact": "Auf dem Markt verkaufen Händler Gemüse, Obst und Blumen. Die Kundinnen und Kunden kaufen dort frisch ein.",
+			"fact_more": "Viele Märkte finden nur an bestimmten Tagen statt, zum Beispiel als Wochenmarkt. Man kann dort nach Herkunft fragen.",
+			"wrong_hint": ""
+		},
+		{
+			"id": "ampel",
+			"label": "die Ampel",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.44331,
+					0.64453,
+					0.03634,
+					0.26693
+				]
+			},
+			"tags": [
+				"stadt",
+				"verkehr"
+			],
+			"fact": "Die Ampel regelt den Verkehr. Bei Rot musst du warten, bei Grün darfst du gehen, wenn der Weg frei ist.",
+			"fact_more": "Gelb bedeutet: Bleib stehen und warte auf die nächste Grünphase. An Fußgängerampeln gibt es oft auch ein Signal für blinde Menschen.",
+			"wrong_hint": ""
+		},
+		{
+			"id": "zebrastreifen",
+			"label": "der Zebrastreifen",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.33612,
+					0.73568,
+					0.10719,
+					0.19531
+				]
+			},
+			"tags": [
+				"stadt",
+				"verkehr"
+			],
+			"fact": "Am Zebrastreifen haben Fußgänger Vorrang. Autos müssen anhalten, damit man sicher hinübergehen kann.",
+			"fact_more": "Vor dem Überqueren schauen Fußgänger nach links und rechts. Blickkontakt mit dem Fahrer hilft, gesehen zu werden.",
+			"wrong_hint": ""
+		},
+		{
+			"id": "polizist",
+			"label": "der Polizist am Zebrastreifen",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.53416,
+					0.63151,
+					0.05814,
+					0.19531
+				]
+			},
+			"tags": [
+				"stadt",
+				"beruf",
+				"helfen",
+				"verkehr"
+			],
+			"fact": "Der Polizist hilft Kindern beim Überqueren der Straße. Er achtet darauf, dass Autos anhalten und alle sicher ankommen.",
+			"fact_more": "Die Polizei hilft bei Unfällen, sucht vermisste Menschen und sorgt dafür, dass Regeln eingehalten werden.",
+			"wrong_hint": ""
+		},
+		{
+			"id": "bike_helmet",
+			"label": "der blaue Fahrradhelm",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.6895,
+					0.71289,
+					0.02998,
+					0.05046
+				]
+			},
+			"tags": [
+				"stadt",
+				"verkehr"
+			],
+			"fact": "Ein Fahrradhelm schützt den Kopf bei einem Sturz. Er muss gut sitzen und fest verschlossen sein.",
+			"fact_more": "Der Helm sollte nicht verrutschen. Nach einem Unfall oder Sturz braucht man oft einen neuen Helm.",
+			"wrong_hint": ""
+		},
+		{
+			"id": "baustelle",
+			"label": "die Baustelle",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.85392,
+					0.71615,
+					0.14172,
+					0.27995
+				]
+			},
+			"tags": [
+				"stadt",
+				"beruf",
+				"bauen"
+			],
+			"fact": "Auf der Baustelle bauen Arbeiter ein neues Haus oder eine Mauer. Ein Kran hebt schwere Steine nach oben.",
+			"fact_more": "Auf Baustellen gelten Sicherheitsregeln. Helme und Warnwesten schützen die Menschen vor Verletzungen.",
+			"wrong_hint": ""
+		}
+	],
+	"missions": [
+		{
+			"id": "sicher",
+			"label": "Sicher unterwegs",
+			"prompt": "Finde 5 Dinge, die beim Unterwegssein wichtig sind.",
+			"spoken": "Finde fünf Dinge, die beim Unterwegssein wichtig sind.",
+			"targets": [
+				"ampel",
+				"zebrastreifen",
+				"polizist",
+				"bike_helmet",
+				"bus"
+			],
+			"hint": "Schau zur Ampel, zum Zebrastreifen, zum Polizisten, zum Helm und zum Bus."
+		},
+		{
+			"id": "orte",
+			"label": "Orte in der Stadt",
+			"prompt": "Finde 4 Orte in der Stadt.",
+			"spoken": "Finde vier Orte in der Stadt.",
+			"targets": [
+				"rathaus",
+				"buecherei",
+				"schule",
+				"markt"
+			],
+			"hint": "Schau zu den großen Gebäuden und zum Marktplatz."
+		},
+		{
+			"id": "arbeit",
+			"label": "Menschen bei der Arbeit",
+			"prompt": "Finde 4 Orte, an denen Menschen arbeiten.",
+			"spoken": "Finde vier Orte, an denen Menschen arbeiten.",
+			"targets": [
+				"feuerwehr",
+				"arztpraxis",
+				"baeckerei",
+				"baustelle"
+			],
+			"hint": "Schau zur Feuerwehr, zur Arztpraxis, zur Bäckerei und zur Baustelle."
+		}
+	],
+	"quiz": [],
+	"rewards": {
+		"coins": 2
+	},
+	"meta": {
+		"source": "builtin",
+		"author": "Fill",
+		"license": "Fill Art License 1.0",
+		"model": "nano_banana_pro_4k",
+		"style": "Wimmelbild-Referenz des Nutzers",
+		"credits_used": 40,
+		"reviewed_at": "2026-12-16",
+		"source_resolution": [
+			5504,
+			3072
+		],
+		"runtime_resolution": [
+			2560,
+			1429
+		],
+		"retouch_note": "Schriftzüge auf Bäckerei-Schild und -Fenster, Busanzeige, Feuerwehrfront und Nummernschild lokal entfernt."
+	}
+}

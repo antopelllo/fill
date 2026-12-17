@@ -813,10 +813,14 @@ func _on_game_pressed() -> void:
 	hub.game_selected.connect(_on_minigame_selected)
 
 
-func _on_minigame_selected(_game_id: String, scene_path: String) -> void:
+func _on_minigame_selected(game_id: String, scene_path: String) -> void:
 	_close_overlay()
 	if scene_path.is_empty() or not ResourceLoader.exists(scene_path):
 		_show_toast("Dieses Mini-Spiel wird gerade vorbereitet.")
+		return
+	# Die Wimmelwelt nutzt den ganzen Bildschirm statt des TV-Gehäuses.
+	if game_id == "wimmelwelt":
+		SceneTransition.change_scene(scene_path)
 		return
 	MinigameCabinet.pending_game_path = scene_path
 	SceneTransition.change_scene("res://src/core_ui/MinigameCabinet.tscn")

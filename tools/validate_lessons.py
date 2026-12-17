@@ -56,6 +56,7 @@ FILE_META = {
 KNOWN_TASK_TYPES = {
     "dictation",
     "choice",
+    "color_choice",
     "drag",
     "audio",
     "order",
@@ -86,6 +87,7 @@ KNOWN_TASK_TYPES = {
     "learn_quiz",
     "place_parts",
     "puzzle",
+    "wimmel",
 }
 KNOWN_SECTION_TYPES = KNOWN_TASK_TYPES | {"mixed"}
 DICTATION_ALLOWED = set("abcdefghijklmnopqrstuvwxyzäöüß .,?-")
@@ -261,7 +263,7 @@ def validate_question_quality(
 
     listening = bool(LISTENING_PROMPT_RE.search(prompt_lower))
     instruction_spoken = bool(SPOKEN_INSTRUCTION_RE.match(spoken.lower()))
-    if listening and task_type in {"choice", "drag", "visual_choice"}:
+    if listening and task_type in {"choice", "drag", "visual_choice", "color_choice"}:
         if not spoken and not has_audio:
             fail(location, "listening task has no spoken/audio target")
         elif spoken and not has_audio:
@@ -419,7 +421,7 @@ def validate_file(path: Path) -> None:
                 stats["order"] += 1
             elif task_type in {"numpad", "visual_numpad"}:
                 stats["numpad"] += 1
-            elif task_type in {"choice", "drag", "audio", "visual_choice"}:
+            elif task_type in {"choice", "color_choice", "drag", "audio", "visual_choice"}:
                 stats["choice"] += 1
             elif task_type == "size_tap":
                 stats["size_tap"] += 1
@@ -443,6 +445,8 @@ def validate_file(path: Path) -> None:
             prompt_image = task.get("prompt_image")
             if prompt_image is not None:
                 resolve_res_path(prompt_image, location, "prompt_image")
+            if "scratchpad" in task and not isinstance(task.get("scratchpad"), bool):
+                fail(location, "scratchpad must be a boolean")
             picture_prompt = (
                 re.search(
                     r"(zum Bild|Welches Bild|Finde das Bild|auf das (?:passende |richtige )?Bild|Bild zu|Bild und Wort)",
@@ -478,6 +482,15 @@ def validate_file(path: Path) -> None:
                     values = [choice_value(option) for option in choices]
                     if answer in values and values.index(answer) == 0:
                         choice_first += 1
+            elif task_type == "color_choice":
+                validated = validate_color_choices(task, location)
+                if validated:
+                    choice_total += 1
+                    answer = str(task.get("answer", ""))
+                    choices = task.get("choices", [])
+                    values = [choice_value(option) for option in choices]
+                    if answer in values and values.index(answer) == 0:
+                        choice_first += 1
             elif task_type == "order":
                 validate_order(task, location)
             elif task_type in {"numpad", "visual_numpad"}:
@@ -492,6 +505,8 @@ def validate_file(path: Path) -> None:
                 validate_size_tap(task, location)
             elif task_type == "scene_tap":
                 validate_scene_tap(task, location)
+            elif task_type == "wimmel":
+                validate_wimmel(task, location)
             elif task_type == "story":
                 validate_story(task, location)
             elif task_type == "spot_error":
@@ -653,6 +668,48 @@ def validate_choices(task: dict[str, Any], location: str, task_type: str) -> boo
         icon = task.get("icon")
         if icon is not None:
             resolve_res_path(icon, location, "visual_choice icon")
+    return True
+
+
+def validate_color_choices(task: dict[str, Any], location: str) -> bool:
+    choices = task.get("choices")
+    if not isinstance(choices, list):
+        fail(location, "choices must be an array")
+        return False
+    if not 2 <= len(choices) <= 12:
+        fail(location, f"color_choice needs 2-12 colors, got {len(choices)}")
+    values: list[str] = []
+    colors: set[str] = set()
+    for index, option in enumerate(choices):
+        option_location = f"{location}:choice{index + 1}"
+        if not isinstance(option, dict):
+            fail(option_location, "color choice must be an object with value, label and color")
+            continue
+        value = option.get("value")
+        label = option.get("label", value)
+        if not isinstance(value, str) or not value.strip():
+            fail(option_location, "color choice needs a non-empty value")
+            continue
+        if not isinstance(label, str) or not label.strip():
+            fail(option_location, "color choice needs a non-empty label")
+        color = option.get("color")
+        if not isinstance(color, str) or not COLOR_RE.fullmatch(color):
+            fail(option_location, f"invalid color hex '{color}'")
+        elif color.upper() in colors:
+            fail(option_location, f"duplicate color '{color}'")
+        else:
+            colors.add(color.upper())
+        hide_label = option.get("hide_label")
+        if hide_label is not None and not isinstance(hide_label, bool):
+            fail(option_location, "hide_label must be a boolean")
+        if value.strip().lower() in [item.lower() for item in values]:
+            fail(option_location, f"duplicate color choice value '{value}'")
+        values.append(value.strip())
+    answer = task.get("answer")
+    if not isinstance(answer, str) or not answer.strip():
+        fail(location, "missing answer")
+    elif answer.strip().lower() not in [item.lower() for item in values]:
+        fail(location, f"answer '{answer}' is not one of the colors")
     return True
 
 
@@ -945,6 +1002,70 @@ def validate_scene_tap(task: dict[str, Any], location: str) -> None:
         fail(location, "scene_tap needs command/spoken")
 
 
+def validate_wimmel(task: dict[str, Any], location: str) -> None:
+    image_path = task.get("scene_image")
+    if not isinstance(image_path, str) or not image_path.strip():
+        fail(location, "wimmel needs a scene_image")
+    else:
+        resolve_res_path(image_path, location, "scene_image")
+    image_size = task.get("image_size")
+    if not isinstance(image_size, list) or len(image_size) < 2:
+        fail(location, "wimmel needs image_size [width, height]")
+    items = task.get("items")
+    if not isinstance(items, list) or not items:
+        fail(location, "wimmel needs items")
+        return
+    seen = set()
+    for index, item in enumerate(items):
+        if not isinstance(item, dict):
+            fail(location, f"wimmel item {index + 1} must be an object")
+            continue
+        item_id = item.get("id")
+        if not isinstance(item_id, str) or not item_id:
+            fail(location, f"wimmel item {index + 1} needs an id")
+            continue
+        if item_id in seen:
+            fail(location, f"duplicate wimmel item id {item_id}")
+        seen.add(item_id)
+        if not isinstance(item.get("label"), str) or not str(item.get("label", "")).strip():
+            fail(location, f"wimmel item {item_id} needs a label")
+        fact = item.get("fact", "")
+        if fact is not None and (not isinstance(fact, str) or len(fact) > 180):
+            fail(location, f"wimmel item {item_id} fact is too long")
+        hitbox = item.get("hitbox")
+        if not isinstance(hitbox, dict):
+            fail(location, f"wimmel item {item_id} needs a hitbox")
+            continue
+        rect = hitbox.get("rect")
+        if not isinstance(rect, list) or len(rect) != 4:
+            fail(location, f"wimmel item {item_id} needs a rect [x,y,w,h]")
+            continue
+        try:
+            x, y, w, h = (float(value) for value in rect)
+        except (TypeError, ValueError):
+            fail(location, f"wimmel item {item_id} rect must be numeric")
+            continue
+        if min(x, y) < 0 or w <= 0 or h <= 0 or x + w > 1.001 or y + h > 1.001:
+            fail(location, f"wimmel item {item_id} rect is outside 0..1")
+    missions = task.get("missions")
+    if not isinstance(missions, list) or not missions:
+        fail(location, "wimmel needs missions")
+        return
+    for index, mission in enumerate(missions):
+        if not isinstance(mission, dict):
+            fail(location, f"wimmel mission {index + 1} must be an object")
+            continue
+        targets = mission.get("targets")
+        if not isinstance(targets, list) or not 2 <= len(targets) <= 12:
+            fail(location, f"wimmel mission {index + 1} needs 2-12 targets")
+            continue
+        for target in targets:
+            if not isinstance(target, str) or target not in seen:
+                fail(location, f"wimmel mission {index + 1} targets unknown item {target}")
+        if not isinstance(mission.get("prompt"), str) or not str(mission.get("prompt", "")).strip():
+            fail(location, f"wimmel mission {index + 1} needs a prompt")
+
+
 def validate_story(task: dict[str, Any], location: str) -> None:
     cards = task.get("cards")
     if not isinstance(cards, list) or not 2 <= len(cards) <= 5:
@@ -1064,10 +1185,10 @@ def validate_bar_model(task: dict[str, Any], location: str) -> None:
 def validate_clock_set(task: dict[str, Any], location: str) -> None:
     hour = as_int(task.get("hour"))
     minute = as_int(task.get("minute"))
-    if hour is None or not 1 <= hour <= 12:
-        fail(location, "clock_set hour must be 1-12")
+    if hour is None or not 0 <= hour <= 23:
+        fail(location, "clock_set hour must be 0-23")
         return
-    if minute is None or not 0 <= minute <= 59 or minute % 5 != 0:
+    if minute is None or not 0 <= minute <= 55 or minute % 5 != 0:
         fail(location, "clock_set minute must be a multiple of 5 (0-55)")
         return
     expected = f"{hour:02d}:{minute:02d}"
@@ -1086,6 +1207,9 @@ def validate_money_pay(task: dict[str, Any], location: str) -> None:
         return
     if str(task.get("answer")) != str(price):
         fail(location, "money_pay answer must equal price_cents")
+        return
+    if "show_paid_total" in task and not isinstance(task.get("show_paid_total"), bool):
+        fail(location, "money_pay show_paid_total must be a boolean")
 
 
 def validate_trace(task: dict[str, Any], location: str) -> None:
@@ -1350,10 +1474,15 @@ def validate_scenario(task: dict[str, Any], location: str) -> None:
 
 def validate_learn_quiz(task: dict[str, Any], location: str) -> None:
     info = task.get("info")
-    if not isinstance(info, str) or not info.strip():
-        fail(location, "learn_quiz needs info")
-    elif len(info) > 280:
+    info_text = info.strip() if isinstance(info, str) else ""
+    raw_items = task.get("info_items")
+    facts = [item.strip() for item in raw_items if isinstance(item, str) and item.strip()] if isinstance(raw_items, list) else []
+    if not info_text and not facts:
+        fail(location, "learn_quiz needs info or info_items")
+    elif len(info_text) > 280:
         warn(location, "learn_quiz info is longer than 280 characters")
+    if raw_items is not None and not isinstance(raw_items, list):
+        fail(location, "learn_quiz info_items must be a list")
     validate_choices(task, location, "choice")
 
 

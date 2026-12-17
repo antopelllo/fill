@@ -100,7 +100,7 @@ func _build() -> void:
 	FillTheme.style_button_text(_category, 15, FillTheme.TEAL_DEEP)
 	_category.item_selected.connect(func(_index: int) -> void: _refresh())
 	toolbar.add_child(_category)
-	_scroll = ScrollContainer.new()
+	_scroll = TouchScrollContainer.new()
 	_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	box.add_child(_scroll)

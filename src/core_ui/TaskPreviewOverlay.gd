@@ -60,6 +60,7 @@ func _start() -> void:
 	_shell.answer_submitted.connect(_on_answer_submitted)
 	_shell.feedback_finished.connect(_on_feedback_finished)
 	_shell.feedback_choice.connect(_on_feedback_choice)
+	_shell.wimmel_completed.connect(_close)
 	_shell.back_requested.connect(_close)
 	_shell.restart_requested.connect(_restart)
 	_shell.menu_requested.connect(_close)

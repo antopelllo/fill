@@ -168,7 +168,7 @@ func _build() -> void:
 	list_title.text = "Aufgaben"
 	FillTheme.style_title(list_title, 18, FillTheme.TEAL_DEEP)
 	left.add_child(list_title)
-	var list_scroll := ScrollContainer.new()
+	var list_scroll := TouchScrollContainer.new()
 	list_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	list_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	left.add_child(list_scroll)
@@ -186,7 +186,7 @@ func _build() -> void:
 	new_button.pressed.connect(_new_task)
 	left.add_child(new_button)
 
-	var right_scroll := ScrollContainer.new()
+	var right_scroll := TouchScrollContainer.new()
 	right_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	right_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	main.add_child(right_scroll)

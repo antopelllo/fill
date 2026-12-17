@@ -26,6 +26,7 @@ const SCENES := [
 	"res://src/core_ui/MyLessonsView.tscn",
 	"res://src/core_ui/TaskPreviewOverlay.tscn",
 	"res://src/parent_zone/ParentDashboard.tscn",
+	"res://src/parent_zone/LearningReport.tscn",
 	"res://src/parent_zone/PinDialog.tscn",
 	"res://src/parent_zone/PinSetup.tscn",
 	"res://src/parent_zone/ContentPacksView.tscn",

@@ -8,7 +8,8 @@ const ISSUES_URL := "https://github.com/antopelllo/fill/issues"
 const PRIVACY_URL := "https://antopelllo.github.io/fill/privacy.html"
 
 const LICENSE_ENTRIES := [
-	{"label": "Fill – MIT-Lizenz (Code + eigene Pixelart)", "path": "res://LICENSE"},
+	{"label": "Fill – MIT-Lizenz (Code + eigene Pixelart + Musik)", "path": "res://LICENSE"},
+	{"label": "Lern-Musik „Fill's Lernzeit“ – MIT", "path": "res://LICENSES/MUSIC.md"},
 	{"label": "Fill Art License 1.0 (Recraft-Kunst-Assets)", "path": "res://LICENSES/FILL-ART-LICENSE-1.0.txt"},
 	{"label": "Kunst-Assets – Herkunft und Dateiliste", "path": "res://LICENSES/ART-ASSETS.md"},
 	{"label": "Godot Engine – MIT", "path": "res://LICENSES/MIT-Godot.txt"},
@@ -95,7 +96,7 @@ func _build() -> void:
 	title_box.add_child(title)
 
 	var subtitle := Label.new()
-	subtitle.text = "Version %s · Code MIT · Kunst-Assets FAL 1.0 · werbefrei · kein Tracking" % _version_string()
+	subtitle.text = "Version %s · Code & eigene Musik MIT · Kunst-Assets FAL 1.0 · werbefrei · kein Tracking" % _version_string()
 	FillTheme.style_label(subtitle, 14, FillTheme.MUTED, false)
 	subtitle.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	title_box.add_child(subtitle)
@@ -159,20 +160,24 @@ func _build() -> void:
 	content.add_child(right_column)
 
 	_add_section(left_column, "Fill", "Werbefreie Lern-App für Vorschule bis Klasse 4. "
-		+ "Der Quellcode und die eigene Pixelart stehen unter der MIT-Lizenz. "
+		+ "Der Quellcode, die eigene Pixelart und die eigene Lern-Musik "
+		+ "„Fill's Lernzeit“ stehen unter der MIT-Lizenz. "
 		+ "Ein Teil der Illustrationen (Fill-Posen, Home-Bühne, Führerschein, "
 		+ "Zertifikat) wurde mit KI-Unterstützung (Recraft) erstellt und steht "
 		+ "unter der Fill Art License 1.0. "
 		+ "Copyright (c) 2026 Fill contributors.")
+	_add_credit_section(left_column)
 	_add_section(left_column, "Godot Engine", "Godot Engine 4.7.2 (MIT-Lizenz), "
 		+ "Copyright (c) Godot Engine contributors.")
 	_add_section(left_column, "Schriften", "Noto Sans, Noto Sans Math und Noto Sans Symbols 2 – "
 		+ "SIL Open Font License 1.1.")
 	_add_section(right_column, "Sprachausgabe", _tts_text())
-	_add_section(right_column, "Bilder und Ton", "Eigene Pixelart mit .aseprite-Quellen. "
+	_add_section(right_column, "Bilder und Ton", "Eigene Pixelart mit .aseprite-Quellen "
+		+ "sowie eigene Handzeichnungen (siehe Credits). "
 		+ "Ein Teil der Illustrationen wurde mit KI-Unterstützung (Recraft) "
 		+ "erstellt; diese Assets stehen unter der Fill Art License 1.0, der "
 		+ "Code unter MIT. Details unter „Lizenztexte“ → „Kunst-Assets“. "
+		+ "Die eigene Lern-Musik „Fill's Lernzeit“ steht unter MIT. "
 		+ "Soundeffekte werden zur Laufzeit erzeugt. Tierstimmen: 17 freie Aufnahmen "
 		+ "(CC0, Public Domain, CC BY 3.0/4.0); Geräusche: 18 CC0-Aufnahmen "
 		+ "(Fahrzeuge, Berufe, Natur, Alltag). Urheber und Lizenzen unter "
@@ -253,7 +258,36 @@ func _add_section(parent: VBoxContainer, heading: String, body: String) -> void:
 	title.text = heading
 	FillTheme.style_title(title, 18, FillTheme.TEAL_DEEP)
 	parent.add_child(title)
+	parent.add_child(_make_body_label(body))
 
+
+func _add_credit_section(parent: VBoxContainer) -> void:
+	var title := Label.new()
+	title.text = "Credits"
+	FillTheme.style_title(title, 18, FillTheme.TEAL_DEEP)
+	parent.add_child(title)
+
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 12)
+	parent.add_child(row)
+
+	var heart := TextureRect.new()
+	heart.texture = load("res://assets/ui/icon_herz_gezeichnet.png") as Texture2D
+	heart.custom_minimum_size = Vector2(48, 64)
+	heart.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	heart.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	heart.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	heart.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	heart.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(heart)
+
+	var credit := _make_body_label(
+		"Antonino Filippello – Projektidee, Entwicklung, Gestaltung und Grafikdesign.")
+	credit.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(credit)
+
+
+func _make_body_label(body: String) -> RichTextLabel:
 	var label := RichTextLabel.new()
 	label.bbcode_enabled = false
 	label.text = body
@@ -263,7 +297,7 @@ func _add_section(parent: VBoxContainer, heading: String, body: String) -> void:
 	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	label.add_theme_font_size_override("normal_font_size", 14)
 	label.add_theme_color_override("default_color", FillTheme.INK)
-	parent.add_child(label)
+	return label
 
 
 func _add_contact_section(parent: VBoxContainer) -> void:

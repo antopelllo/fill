@@ -1,6 +1,6 @@
 # Kunst-Assets und Lizenzen
 
-**Stand:** 12.12.2026
+**Stand:** 14.12.2026
 
 Diese Datei ist die vollständige Übersicht über die Kunst-Assets in Fill. Sie
 ergänzt `LICENSE`, `NOTICE`, `THIRD-PARTY-NOTICES.md` und
@@ -205,6 +205,37 @@ Herkunft: Recraft `recraftv4_1_raster` im Stil
 wurde nach einem ersten Entwurf mit zu vielen fliegenden Zitronen einmal
 neu erzeugt. Lizenz: Fill Art License 1.0.
 
+### 2.9 Wimmelwelt-Szene Hafen
+
+- `assets/wimmel/scenes/hafen.webp` (Laufzeit, 2560×1429)
+- `assets/wimmel/thumbs/hafen.webp`
+- 4K-Quelle: `docs/candidates/wimmel_hafen_4k.webp` (5504×3072, nicht im Build)
+
+Herkunft: Recraft `image_edit` mit externem Modell `nano_banana_pro_4k`,
+40 Credits, Dezember 2026. Die vom Nutzer bereitgestellte Wimmelbild-Vorlage
+diente als Referenz für Dichte und Stil; die Ausgabe ist eine neue Hafenszene.
+Lizenz: Fill Art License 1.0. Die Laufzeitfassung ist Teil des Katalogs; die
+4K-Quelle liegt nur zur Dokumentation unter `docs/candidates/`.
+
+### 2.10 Weitere Wimmelwelt-Szenen
+
+- `assets/wimmel/scenes/wald.webp`, `assets/wimmel/thumbs/wald.webp`
+  (4K-Quelle: `docs/candidates/wimmel_wald_4k.webp`)
+- `assets/wimmel/scenes/stadt.webp`, `assets/wimmel/thumbs/stadt.webp`
+  (4K-Quelle: `docs/candidates/wimmel_stadt_4k.webp`)
+- `assets/wimmel/scenes/klima.webp`, `assets/wimmel/thumbs/klima.webp`
+  (4K-Quelle: `docs/candidates/wimmel_klima_4k.webp`)
+- `assets/wimmel/scenes/medien.webp`, `assets/wimmel/thumbs/medien.webp`
+  (4K-Quelle: `docs/candidates/wimmel_medien_4k.webp`)
+
+Herkunft: Recraft `image_edit` mit externem Modell `nano_banana_pro_4k`,
+je 40 Credits (zusammen 160 Credits), Dezember 2026. Als Referenz für Dichte
+und Wasserfarben-Stil diente die integrierte Hafen-Szene
+(`docs/candidates/wimmel_hafen_4k.webp`). Die 4K-Quellen liegen (5504×3072)
+nur zur Dokumentation unter `docs/candidates/`; die Laufzeitfassungen sind
+2560×1429. Kleine Schrift-/Textreste in Stadt, Klima und Medien wurden lokal
+retuschiert (siehe `docs/candidates/README.md`). Lizenz: Fill Art License 1.0.
+
 ## 3. Vom Auftraggeber gelieferte Aquarelle
 
 - `assets/ui/home/limonadenstand.png` – vom Projektauftraggeber gelieferte
@@ -235,6 +266,8 @@ Dateien sind eigene Arbeiten und stehen unter MIT:
 - `assets/ui/subjects/**`
 - `assets/ui/profile/**`
 - `assets/ui/icon_*.png`, `assets/ui/icon_app*.png`, `assets/ui/logo_fill.png`
+  (davon `assets/ui/icon_herz_gezeichnet.png`: handgezeichnet von
+  Antonino Filippello)
 - `store/icon-512.png` (eigener App-Icon-Export)
 - `assets/ui/home/icons/*.png` (ältere flache Fächer-Icons; die animierten
   Wasserfarben-Icons unter `assets/ui/home/icons/animated/**` stehen unter
@@ -280,10 +313,11 @@ neu gezeichnet; der Entwurf ist nicht Bestandteil der Auslieferung.
 - `assets/audio/sounds/`: 18 Geräusche – CC0 1.0. Quellen:
   `LICENSES/SOUNDS.md` und `data/animal_sounds.json`.
 - `assets/audio/music/fill_study_loop.ogg`: eigener, vollständig
-  synthetischer Lern-Loop – **MIT**. Erzeugt mit
-  `tools/generate_study_music.py`; MIDI-Quelle unter
+  synthetischer Lern-Loop – **MIT**, Copyright (c) 2026 Fill contributors.
+  Erzeugt mit `tools/generate_study_music.py`; MIDI-Quelle unter
   `music_source/fill_study_loop.mid`; keine Samples. Details:
-  `assets/audio/music/README.md`.
+  `assets/audio/music/README.md`; Lizenztext: `LICENSES/MUSIC.md` und
+  `assets/audio/music/LICENSE`.
 - Soundeffekte: prozedural in `src/autoload/SFXManager.gd`, keine Samples.
 - TTS/Piper: siehe `THIRD-PARTY-NOTICES.md`.
 

@@ -32,6 +32,9 @@ Fertige Aufnahmen aus der App (1280×720, 16:9) liegen in
 | `04-minigames.png` | Minigame-Auswahl (Fill Flight, Lemon Jump, Fill Catcher) |
 | `05-fuehrerschein.png` | Medien-Führerschein: Wasserfarben-Reise mit Modulen und Prüfungsflagge |
 | `06-zertifikat.png` | Ausgestelltes Zertifikat mit Modulen und Stempel |
+| `07-elternbereich.png` | Eltern-Cockpit: adaptiver Wochenplan, Kinderauswahl, Einstellungen |
+| `08-lernreport-heatmap.png` | Lernreport: Kompetenz-Heatmap pro Fach und Klasse |
+| `09-lernreport-aufgaben.png` | Aufgaben, die noch haken: konkrete Aufgaben mit Fehlversuchen |
 
 Play Store verlangt mindestens **2 Querformat-Screenshots**, empfohlen 16:9,
 mindestens 320 px, maximal 3840 px pro Seite. Die Dateien können direkt

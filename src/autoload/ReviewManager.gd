@@ -7,7 +7,7 @@ const INTERVALS := [1, 3, 7, 14, 30]
 const SUPPORTED_TYPES := {
 	"choice": true, "drag": true, "audio": true, "dictation": true,
 	"keyboard": true, "numpad": true, "visual_numpad": true,
-	"visual_choice": true, "order": true, "drag_count": true,
+	"visual_choice": true, "color_choice": true, "order": true, "drag_count": true,
 	"match_pairs": true, "memory": true, "sort_bins": true, "size_tap": true, "scene_tap": true,
 	"story": true, "spot_error": true, "teach_fill": true,
 	"number_line": true, "balance": true, "bar_model": true,
@@ -96,7 +96,12 @@ func record_result(subject_id: String, grade: int, task: Dictionary, correct: bo
 			"grade": clampi(grade, 0, 4),
 			"due": now + DAY_SECONDS,
 			"interval": 1,
-			"lapses": int(previous.get("lapses", 0)) + 1
+			"lapses": int(previous.get("lapses", 0)) + 1,
+			"prompt": str(task.get("prompt", previous.get("prompt", ""))),
+			"section_id": str(task.get("section_id", previous.get("section_id", ""))),
+			"section_title": str(task.get("section_title", previous.get("section_title", ""))),
+			"type": str(task.get("type", "")),
+			"wrong_at": now
 		}
 		SaveManager.set_root("review_queue", queue)
 		review_changed.emit()
@@ -143,6 +148,87 @@ func get_queue_size() -> int:
 	return (SaveManager.get_root("review_queue", {}) as Dictionary).size()
 
 
+func get_pending_entries(only_due: bool = false, max_count: int = 200) -> Array[Dictionary]:
+	_ensure_index()
+	var queue: Dictionary = SaveManager.get_root("review_queue", {})
+	var now := _now()
+	var entries: Array[Dictionary] = []
+	for key in queue.keys():
+		var entry_value: Variant = queue[key]
+		if not (entry_value is Dictionary):
+			continue
+		var entry := entry_value as Dictionary
+		var due := int(entry.get("due", 0))
+		if only_due and due > now:
+			continue
+		var task_id := str(key)
+		var indexed: Variant = _index.get(task_id, {})
+		var task: Dictionary = {}
+		var indexed_subject := str(entry.get("subject", ""))
+		var indexed_section_id := str(entry.get("section_id", ""))
+		var indexed_section_title := str(entry.get("section_title", ""))
+		var indexed_grade := int(entry.get("grade", -1))
+		if indexed is Dictionary:
+			var index_dict := indexed as Dictionary
+			var task_value: Variant = index_dict.get("task", {})
+			if task_value is Dictionary:
+				task = task_value as Dictionary
+			if indexed_subject.is_empty():
+				indexed_subject = str(index_dict.get("subject", ""))
+			if indexed_section_id.is_empty():
+				indexed_section_id = str(index_dict.get("section_id", ""))
+			if indexed_section_title.is_empty():
+				indexed_section_title = str(index_dict.get("section_title", ""))
+			if indexed_grade < 0:
+				indexed_grade = int(index_dict.get("grade", -1))
+		var prompt := str(entry.get("prompt", "")).strip_edges()
+		if prompt.is_empty():
+			prompt = str(task.get("prompt", "")).strip_edges()
+		entries.append({
+			"task_id": task_id,
+			"subject": indexed_subject,
+			"grade": indexed_grade,
+			"prompt": prompt,
+			"section_id": indexed_section_id,
+			"section_title": indexed_section_title,
+			"type": str(entry.get("type", task.get("type", ""))),
+			"due": due,
+			"interval": int(entry.get("interval", 1)),
+			"lapses": maxi(1, int(entry.get("lapses", 1))),
+			"wrong_at": int(entry.get("wrong_at", 0))
+		})
+	entries.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		if int(a.get("due", 0)) != int(b.get("due", 0)):
+			return int(a.get("due", 0)) < int(b.get("due", 0))
+		if int(a.get("lapses", 0)) != int(b.get("lapses", 0)):
+			return int(a.get("lapses", 0)) > int(b.get("lapses", 0))
+		return str(a.get("task_id", "")) < str(b.get("task_id", ""))
+	)
+	if entries.size() > max_count:
+		entries.resize(max_count)
+	return entries
+
+
+func get_weakest_entries(max_count: int = 200) -> Array[Dictionary]:
+	var entries := get_pending_entries(false, max_count)
+	entries.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		if int(a.get("lapses", 0)) != int(b.get("lapses", 0)):
+			return int(a.get("lapses", 0)) > int(b.get("lapses", 0))
+		return int(a.get("due", 0)) < int(b.get("due", 0))
+	)
+	return entries
+
+
+func get_pending_count(subject_id: String = "", only_due: bool = false) -> int:
+	if subject_id.is_empty() and not only_due:
+		return get_queue_size()
+	var count := 0
+	for entry in get_pending_entries(only_due, 10000):
+		if subject_id.is_empty() or str(entry.get("subject", "")) == subject_id:
+			count += 1
+	return count
+
+
 func _ensure_index() -> void:
 	if _index_ready:
 		return
@@ -172,25 +258,28 @@ func _ensure_index() -> void:
 		var sections: Variant = (data as Dictionary).get("sections", [])
 		if not (sections is Array):
 			continue
+		var grade_from_file := str(entry[1]).right(1).to_int()
 		for section_value in sections:
 			if not (section_value is Dictionary):
 				continue
-			_index_section(subject_id, section_value as Dictionary, language)
+			_index_section(subject_id, section_value as Dictionary, language, grade_from_file)
 	if TaskLibrary.is_enabled():
 		for subject_id in TaskLibrary.SUPPORTED_SUBJECTS:
 			for grade in range(5):
 				for section_value in TaskLibrary.get_sections(str(subject_id), grade):
-					_index_section(str(subject_id), section_value, str(section_value.get("_generated_language", "de")))
+					_index_section(str(subject_id), section_value, str(section_value.get("_generated_language", "de")), grade)
 	if is_instance_valid(ContentPacks):
 		for subject_id in ContentPacks.SUPPORTED_SUBJECTS:
 			for grade in range(5):
 				for section_value in ContentPacks.get_sections(str(subject_id), grade):
-					_index_section(str(subject_id), section_value, str(section_value.get("_pack_language", "de")))
+					_index_section(str(subject_id), section_value, str(section_value.get("_pack_language", "de")), grade)
 	_index_ready = true
 
 
-func _index_section(subject_id: String, section: Dictionary, language: String) -> void:
+func _index_section(subject_id: String, section: Dictionary, language: String, grade: int = -1) -> void:
 	var section_type := str(section.get("type", "choice"))
+	var section_id := str(section.get("id", ""))
+	var section_title := str(section.get("title", ""))
 	var section_case := bool(section.get("case_sensitive", false))
 	var tasks: Variant = section.get("tasks", [])
 	if not (tasks is Array):
@@ -212,4 +301,10 @@ func _index_section(subject_id: String, section: Dictionary, language: String) -
 		task["spoken"] = str(task.get("spoken", ""))
 		if not task.has("case_sensitive"):
 			task["case_sensitive"] = section_case
-		_index[task_id] = {"task": task, "subject": subject_id}
+		_index[task_id] = {
+			"task": task,
+			"subject": subject_id,
+			"section_id": section_id,
+			"section_title": section_title,
+			"grade": grade
+		}

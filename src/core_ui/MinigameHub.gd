@@ -28,12 +28,24 @@ const GAMES := [
 		"icon_mode": "catch",
 		"thumbnail": "res://assets/ui/minigames/fill_catcher.png",
 		"scene": "res://src/minigames/fill_catcher/FillCatcher.tscn"
+	},
+	{
+		"id": "wimmelwelt",
+		"title": "Fills Wimmelwelt",
+		"tagline": "Suche Dinge, höre Fakten und sammle Sterne.",
+		"icon_mode": "search",
+		"thumbnail": "res://assets/wimmel/thumbs/hafen.webp",
+		"scene": "res://src/minigames/wimmel/WimmelWorld.tscn",
+		"free": true,
+		"stat_text": "Suchen & entdecken"
 	}
 ]
-const SPEAK_TEXT := ("Wähle ein Spiel. Jeder Versuch kostet eine Münze. " +
+const SPEAK_TEXT := ("Wähle ein Spiel. Die drei Mini-Spiele kosten eine Münze. " +
+	"Fills Wimmelwelt ist kostenlos. " +
 	"Fill Flight: Fliege durch die Röhren. " +
 	"Lemon Jump: Hüpfe immer höher. " +
-	"Fill Catcher: Fange Sterne und weiche den Stacheln aus.")
+	"Fill Catcher: Fange Sterne und weiche den Stacheln aus. " +
+	"Wimmelwelt: Suche Dinge und höre Fakten.")
 
 var _play_buttons: Dictionary = {}
 var _highscore_labels: Dictionary = {}
@@ -91,7 +103,7 @@ func _build_cards() -> void:
 	_highscore_labels.clear()
 	for game in GAMES:
 		var card := PanelContainer.new()
-		card.custom_minimum_size = Vector2(330, 474)
+		card.custom_minimum_size = Vector2(286, 438)
 		card.add_theme_stylebox_override("panel", FillTheme.card_style())
 		games_row.add_child(card)
 		var box := VBoxContainer.new()
@@ -101,30 +113,31 @@ func _build_cards() -> void:
 		var title := Label.new()
 		title.text = str(game.get("title", "Mini-Game"))
 		title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		FillTheme.style_title(title, 26, FillTheme.TEAL_DEEP)
+		FillTheme.style_title(title, 22, FillTheme.TEAL_DEEP)
 		box.add_child(title)
 		var tagline := Label.new()
 		tagline.text = str(game.get("tagline", ""))
 		tagline.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		tagline.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		FillTheme.style_label(tagline, 16, FillTheme.MUTED, false)
+		FillTheme.style_label(tagline, 14, FillTheme.MUTED, false)
 		box.add_child(tagline)
 		var highscore := Label.new()
-		highscore.text = "Bestwert: 0"
+		highscore.text = str(game.get("stat_text", "Bestwert: 0"))
 		highscore.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		FillTheme.style_title(highscore, 19, FillTheme.TEAL_DEEP)
+		FillTheme.style_title(highscore, 17, FillTheme.TEAL_DEEP)
 		box.add_child(highscore)
 		var cost := Label.new()
-		cost.text = "eine Münze pro Versuch"
+		var is_free := bool(game.get("free", false))
+		cost.text = "kostenlos" if is_free else "eine Münze pro Versuch"
 		cost.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		FillTheme.style_label(cost, 15, FillTheme.MUTED, false)
+		FillTheme.style_label(cost, 13, FillTheme.MUTED, false)
 		box.add_child(cost)
 		var spacer := Control.new()
 		spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		box.add_child(spacer)
 		var play_button := Button.new()
 		play_button.text = "Öffnen"
-		play_button.custom_minimum_size = Vector2(0, 64)
+		play_button.custom_minimum_size = Vector2(0, 58)
 		play_button.focus_mode = Control.FOCUS_ALL
 		play_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		play_button.pressed.connect(_on_play_pressed.bind(game))
@@ -136,7 +149,7 @@ func _build_cards() -> void:
 
 func _build_banner(game: Dictionary) -> Control:
 	var banner := PanelContainer.new()
-	banner.custom_minimum_size = Vector2(300, 169)
+	banner.custom_minimum_size = Vector2(258, 145)
 	banner.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	var style := FillTheme.rounded_style(Color.WHITE, 24, 0, 0)
 	style.shadow_color = Color(0.04, 0.15, 0.18, 0.16)
@@ -146,7 +159,7 @@ func _build_banner(game: Dictionary) -> Control:
 	var thumbnail := str(game.get("thumbnail", ""))
 	if not thumbnail.is_empty() and ResourceLoader.exists(thumbnail):
 		var image := TextureRect.new()
-		image.custom_minimum_size = Vector2(300, 169)
+		image.custom_minimum_size = Vector2(258, 145)
 		image.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
@@ -173,21 +186,22 @@ func _refresh() -> void:
 	if not enabled:
 		footer_label.text = ""
 	elif coins < 1:
-		footer_label.text = "Du brauchst eine Münze. Verdiene sie in einer Lektion."
+		footer_label.text = "Mini-Spiele brauchen eine Münze. Fills Wimmelwelt ist kostenlos."
 	else:
 		footer_label.text = ""
 	for game in GAMES:
 		var game_id := str(game.get("id", ""))
+		var is_free := bool(game.get("free", false))
 		var highscore := _highscore_labels.get(game_id) as Label
 		if highscore != null:
-			highscore.text = "Bestwert: %d" % SaveManager.get_highscore(game_id)
+			highscore.text = str(game.get("stat_text", "Bestwert: %d" % SaveManager.get_highscore(game_id)))
 		var button := _play_buttons.get(game_id) as Button
 		if button == null:
 			continue
-		button.disabled = not enabled or coins < 1
+		button.disabled = not enabled or (not is_free and coins < 1)
 		if not enabled:
 			button.text = "Von Eltern gesperrt"
-		elif coins < 1:
+		elif not is_free and coins < 1:
 			button.text = "Keine Münze"
 		else:
 			button.text = "Öffnen"
@@ -203,7 +217,7 @@ func _on_play_pressed(game: Dictionary) -> void:
 		SFXManager.play_error()
 		_refresh()
 		return
-	if not CoinManager.can_afford(1):
+	if not bool(game.get("free", false)) and not CoinManager.can_afford(1):
 		SFXManager.play_error()
 		_refresh()
 		return

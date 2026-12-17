@@ -49,6 +49,75 @@ Die komplette MVP-App ist umgesetzt:
   im Elternbereich und als „Starten“ im Aufgaben-Generator. Hintergrund:
   `assets/ui/lessons/lesson_room.webp` (Recraft), Kartenpapier
   `lesson_card.png` (Pillow).
+- **Eltern-Cockpit und Lernreport:** Der Elternbereich hat als ersten
+  Analytics-Tab **„Übersicht“** mit Wochenübersicht (Aufgaben, Trefferquote,
+  Lernzeit, aktive Tage), 7-Tage-Zeitverlauf, Stärken/Lücken („Was sitzt
+  schon?“, „Wo hakt es?“) und einer Kompetenz-Heatmap (Fächer ×
+  Vorschule/Klasse 1–4). Der Report lässt sich als **CSV und Markdown** nach
+  `user://reports/` exportieren (Desktop öffnet den Ordner, Web lädt herunter);
+  „Text kopieren“ legt den Markdown-Bericht in die Zwischenablage.
+  `SaveManager.daily_history` speichert bis zu 90 Tage, `grade_analytics`
+  trennt Aufgaben/Zeit/Abschnitte pro Fach und Klasse. Der **adaptive
+  Wochenplan** (`WeeklyPlanManager`) verteilt offene Wiederholungen und die
+  nächsten Lernziele auf 7 Tage; das Zeitbudget pro Tag (5/10/15/20/30 Min)
+  steht pro Kind in `daily_learning_minutes` (der Plan ist damit für jedes
+  Kind anders). Die Karte **„Aufgaben,
+  die noch haken“** listet konkrete Review-Aufgaben mit Fach, Thema, Prompt,
+  Fehlversuchen und Fälligkeit; `ReviewManager.get_pending_entries()` löst
+  auch alte Queue-Einträge über den Aufgabenindex auf. Test:
+  `check_weekly_plan.gd`.
+- **Mehrere Kinder:** Bis zu vier getrennte Spielstände pro Gerät. Jedes Kind
+  besitzt Profil, Münzen, Klasse, Fortschritt, Analysen, Sticker, Zertifikate
+  und Wiederholungsqueue; PIN, Ton und globale Einstellungen bleiben gemeinsam.
+  Das Kinder-Kärtchen oben rechts im Elternbereich wechselt das aktive Kind,
+  „Kind hinzufügen“ legt einen leeren Spielstand an und öffnet den
+  Profil-Editor; „Löschen“ entfernt das aktive Kind nach Bestätigung samt
+  Snapshot, das letzte Kind bleibt geschützt und beim Löschen des aktiven
+  Kindes wird automatisch das nächste aktiv. Die Daten der inaktiven Kinder
+  liegen als Snapshots im Save, `SaveManager.switch_child()` tauscht sie
+  atomar, `remove_child_profile()` löscht. Tests:
+  `check_multichild.gd`, `check_learning_report.gd`.
+- **Notizblatt-Modus (`scratchpad`):** Schriftliche Mathe-Aufgaben (K3/K4)
+  erhalten automatisch `scratchpad: true`; in der LessonShell öffnet der
+  Button **Notizblatt** dann ein Vollbild-Kästchenpapier
+  (`ScratchpadOverlay`/`ScratchpadCanvas`) mit Stift, Radieren, Löschen und
+  Fertig (Finger, Stylus, Maus; Zeichnung bleibt innerhalb der Aufgabe
+  erhalten). Im Eltern-Generator und HTML-Creator gibt es die Checkbox
+  **„Notizblatt anbieten“** für jede Aufgabe; ContentPacks/Validator prüfen
+  den Boolean. Test: `tools/check_scratchpad.gd`.
+- **Stellenwert-Fix (Mathe-Generator):** `place_value_100`, `place_value_1000`
+  und `place_value_million` ziehen die Zahl jetzt passend zur gefragten Stelle
+  (mindestens 4-/5-/6-stellig je nach Frage) und stellen eine Ziffer ungleich 0
+  an der gefragten Stelle sicher. Fragen wie „Wie viele Zehntausender hat
+  2445?“ sind damit ausgeschlossen; Zahlwörter bleiben erhalten. Test:
+  `tools/check_place_value.gd`.
+- **Waage-Fix:** Der „✓ Prüfen“-Knopf der `balance`-Aufgabe wurde bisher nie
+  aktiviert. Er wird jetzt nach dem ersten Gewicht freigeschaltet und bei
+  leerer Waage wieder gesperrt; Test `tools/check_balance.gd`.
+- **„Puzzle“ → „Zahlenhaus“:** Der Eltern-Generator und der HTML-Creator
+  nennen den Typ jetzt „Zahlenhaus“ und bieten für neue Aufgaben nur noch
+  Dachzahl, linkes/rechtes Fenster und fehlende Seite an. Bestehende Aufgaben
+  anderer Puzzle-Arten (Uhr, fehlende Zahl, Nachspuren, Geräusch) bleiben
+  editierbar; `LessonShell`/Mathe-Generator unterstützen weiter alle fünf
+  Arten. Test `tools/check_puzzle.gd`.
+- **`place_parts` im Eltern-Generator ausgeblendet:** „An die richtige Stelle“
+  erscheint nicht mehr in der Typauswahl für neue Aufgaben (JSON-Teile/Felder
+  zu technisch). Bestehende Aufgaben bleiben über die Typauswahl bearbeitbar;
+  HTML-Creator, Spielinhalte und `LessonShell` bleiben unverändert. Tests:
+  `check_puzzle.gd`, `check_placement.gd`.
+- **Generator-Bild-Fix:** In „Weitere Optionen“ gibt es jetzt „Entfernen“ für
+  das Aufgabebild; ausgeschaltete „Weitere Optionen“ schließen Vorlesetext,
+  Hinweis, Lesetext und Bild aus (auch beim Typwechsel), und neue Aufgaben
+  erben das Bild nicht mehr. Test `tools/check_task_image.gd`.
+- **Geld-bezahlen-Fix:** Im Eltern-Generator wurden die `CheckButton`-Münzen
+  fälschlich als `CheckBox` gelesen („mindestens eine Münze angeben“ trotz
+  Auswahl). Außerdem blieb in der LessonShell der Prüfen-Knopf nach dem Legen
+  von Münzen gesperrt. Beides behoben; `money_pay` ist damit im Mathe-Pfad K2
+  („Geld bezahlen“, `k2_s15`) und für eigene Lektionen spielbar. Ab Klasse 2
+  blendet der Mathe-Generator die laufende „Bezahlt“-Summe aus (Aufgabe:
+  `show_paid_total: false`); in K0/K1 bleibt sie als Hilfe an. Im
+  Eltern-Generator/Creator ist „Bezahlt-Summe anzeigen“ optional wählbar.
+  Test `tools/check_money_pay.gd`.
 - **Gemeinsame Aufgaben-Typdefinition:** `data/task_types.json` wird aus
   `TaskGenerator.TASK_TYPES` erzeugt; `creator/task_types.js` ist die
   Offline-Kopie für den HTML-Creator. Der Creator bietet jetzt alle Typen,
@@ -139,6 +208,79 @@ Die komplette MVP-App ist umgesetzt:
 
 ## Letzte Änderungen
 
+- **Neuer Aufgabentyp „Farben wählen“ (15.12.2026):** `color_choice` zeigt
+  große Farbfelder und antwortet direkt beim Antippen (kein Prüfen-Knopf).
+  Namen sind standardmäßig verdeckt, Tooltip/Accessibility und optionale
+  Anzeige bleiben möglich. Eigener Farb-Editor im Eltern-Generator mit
+  Palette, Richtig-Markierung, automatischer Frage „Drücke auf <Farbe>.“;
+  HTML-Creator, ContentPacks und ReviewManager unterstützen den Typ.
+  `data/task_types.json` und `creator/task_types.js` neu erzeugt (34 Typen);
+  Test `tools/check_color_choice.gd` (in `run_checks`).
+- **Bilder + Auswahl mit Zahlen (15.12.2026):** `visual_choice` nutzt im
+  Eltern-Generator jetzt eine reine Zahlenauswahl (Standard 3 + 2 mit 4/5/6,
+  Operator `+`, Frage „Wie viele sind es zusammen?“) ohne Bild-/Farbfelder;
+  die Validierung lehnt Bild-Antworten und Nicht-Zahlen ab (außer bei `?` für
+  Vergleichsaufgaben). Die LessonShell entfernt Bild-/Farb-Antworten auch bei
+  alten Aufgaben und zeigt sie als Text-/Zahl-Buttons. Beim Typwechsel im
+  Generator wird der passende Standardtext gesetzt, solange noch kein eigener
+  Text eingegeben wurde. Test: `tools/check_visual_choice.gd` (in
+  `run_checks`).
+- **Diktat-Kontext (15.12.2026):** Bei Diktaten ohne eigenes `spoken` – z. B.
+  aus dem Eltern-Generator, wo Kontextsatz und Lösung eingetragen werden –
+  liest die Sprachausgabe jetzt **Kontext + Lösung (Diktatwort)** vor. Vorher
+  fiel `_speech_text()` auf den allgemeinen Aufgabentext zurück, sodass das
+  Kontextfeld trotz Label „wird mit vorgelesen“ stumm blieb. Test:
+  `tools/check_dictation_context.gd` (in `run_checks`).
+- **Aufgaben-Audit + scene_tap-Fix (15.12.2026):** Alle 34 Aufgabentypen
+  geprüft. `tools/audit_task_types.gd` spielt 41 Interaktionsfälle in der
+  LessonShell durch (u. a. alle 64 Diktat- und 51 Tastaturaufgaben, Audio,
+  Drag, Memory, Sortieren, Story, Spot-Error, Trace per Touch, Rhythmus,
+  Experiment, Szenario, Quellencheck, Lernquiz, Zahlenstrahl, Waage, Uhr,
+  Geld); `tools/audit_task_generator.gd` prüft alle 32 wählbaren Typen plus
+  Code/Wimmel im Eltern-Generator. Puzzle, Place-Parts, Code und Wimmel
+  laufen über ihre vorhandenen Spezialtests. Dabei einen latenten Bug in der
+  `scene_tap`-Hotspot-Variante gefunden und behoben: Bühne 720×400,
+  Bild `STRETCH_SCALE`, Hotspots exakt normiert (vorher ragten sie aus dem
+  620×360-Rahmen). Beide Audit-Tools sind in `run_checks`.
+- **Zahlenstrahl-Aufgaben (14.12.2026):** Bei `number_line` zeigt die
+  LessonShell jetzt groß die **„Aktuelle Zahl“** über dem Schieberegler an
+  und aktualisiert sie beim Ziehen; darunter zeigt eine Skala Zwischenwerte.
+  Der Startwert (Minimum) ist vorbelegt, „Prüfen“ sofort aktiv. Die Aufgaben
+  existieren in Mathe K1 `k1_s12` „Am Zahlenstrahl“, K2 `k2_s13`
+  „Interaktiv: Strahl, Waage, Uhr, Geld“, in den Mix-Abschnitten sowie in K4
+  `k4_s12` „Schätzen bis 100“ (dynamisch aus `MathGenerator`, nicht als
+  statische JSON). Neuer Test `tools/check_number_line.gd` (in `run_checks`).
+- **Wimmelwelt – vier weitere 4K-Szenen (16.12.2026):** Siehe Punkt 12.
+  „Wald und Wiese“ (Klasse 2, 15 Ziele/3 Aufträge), „Unsere Stadt“
+  (Klasse 3, 13/3), „Wasser, Energie und Klima“ (Klasse 4, 13/4) und
+  „Medienwerkstatt“ (Klasse 3, 16/3) sind im Katalog. Erzeugt mit
+  `nano_banana_pro_4k` und der Hafen-Referenz (4 × 40 = 160 Credits;
+  noch 69 Credits übrig). 4K-Quellen unter
+  `docs/candidates/wimmel_{wald,stadt,klima,medien}_4k.webp`, Laufzeitfassungen
+  unter `assets/wimmel/scenes/`. Alle 78 Objekte / 18 Aufträge validiert und
+  alle Missionen headless durchgespielt; Schriften in Stadt/Klima/Medien
+  lokal retuschiert. Katalogkarten kompakter (3 + 2, alle fünf ohne Scrollen
+  sichtbar). Details in `docs/WIMMEL_PLAN.md` und
+  `docs/candidates/README.md`.
+- **Wimmelwelt – Hafen-Szene (14.12.2026):** Siehe Punkt 12. Neue Dateien:
+  `src/minigames/wimmel/*`, `src/parent_zone/WimmelEditorView.*`,
+  `WimmelEditorCanvas.gd`, `src/autoload/WimmelStore.gd`,
+  `data/wimmel/*`, `assets/wimmel/*`, `tools/check_wimmel.gd`,
+  `tools/validate_wimmel.py`, `docs/WIMMEL_QUALITY_RECIPE.md`.
+- **Audio-Standard (13.12.2026):** Musik (`settings.music_volume`) und
+  Systemtöne (`settings.sfx_volume`) starten jetzt mit **20 %**. Die Regler
+  im Elternbereich zeigen beim ersten Öffnen ebenfalls 20 %; Tierstimmen,
+  Medien und Sprache bleiben bei ihren bisherigen Werten. Bestehende
+  Spielstände behalten ihre gespeicherten Lautstärken.
+- **Touch-Scroll in Editoren + Wochenreport (13.12.2026):** Der
+  Aufgaben-Generator (Sammlungsliste, Formular, Vorschau), der Paket-Editor,
+  die Asset-Auswahl, die Content-Paket-Liste, die Analytics-Seiten und der
+  Wochenreport nutzen jetzt `TouchScrollContainer`. Damit lässt sich auch mit
+  dem Finger scrollen, wenn die Geste auf Buttons, Panels, Karten oder
+  Formularflächen beginnt – nicht mehr nur am Scrollbalken oder Rand. Slider,
+  Textfelder und verschachtelte Scroller bleiben eigenständig bedienbar.
+  Neue Tests `tools/check_task_generator_scroll.gd` und
+  `tools/check_learning_report_scroll.gd` (beide in `run_checks`).
 - **Release 1.3.0 (13.12.2026):** versionCode 10. Avatar-Editor mit 379
   Bausteinen, 40 Sammel-Sticker, Lernmusik und TV-Modus für die Minigames.
   GitHub-Tag/Release `v1.3.0`; itch.io `html5` und `android` per butler auf
@@ -149,7 +291,9 @@ Die komplette MVP-App ist umgesetzt:
   **„Fill's Lernzeit“** (72 s, 80 BPM, C-Dur, nahtlos) als
   `assets/audio/music/fill_study_loop.ogg`. Vollständig synthetisch erzeugt
   mit `tools/generate_study_music.py` (Rhodes, Bass, Marimba, Fläche, leise
-  Drums, Vinyl-Textur; keine Samples); MIT. Bearbeitbare MIDI-Quelle unter
+  Drums, Vinyl-Textur; keine Samples); MIT, Copyright (c) 2026 Fill
+  contributors, Lizenztext `LICENSES/MUSIC.md` und
+  `assets/audio/music/LICENSE`. Bearbeitbare MIDI-Quelle unter
   `music_source/fill_study_loop.mid` für Ardour. Neuer Autoload
   `MusicManager` mit Loop-Player, 2,5 s Fade-in und etwa 9 dB Abstand zu den
   Effekten. Elternbereich **Ton** hat jetzt den Regler **Musik**
@@ -565,8 +709,9 @@ Die komplette MVP-App ist umgesetzt:
   Tipp-, Szenario-, Quellen-Check- und Experiment-Aufgaben entfernt, weil sie
   zwei Antworten am Stück verlangten oder verneint waren. Lernkarten-Quiz
   (`learn_quiz`) mit seitlichem „Wissen“-Button: Quizfrage direkt im Zentrum,
-  Merksätze im Popup als separate Vorlese-Buttons; der Haupt-Vorlese-Button
-  liest nur die aktuelle Frage. Pro Abschnitt 10 gemischte Aufgaben.
+  Merksätze im Popup als separate Vorlese-Buttons und automatisch beim Öffnen
+  vorgelesen; der Haupt-Vorlese-Button liest nur die aktuelle Frage. Generator-
+  Vorschau und Creator zeigen Titel und Merksätze direkt an. Pro Abschnitt 10 gemischte Aufgaben.
   Duplikatprüfung zählt pro Abschnitt.
 - Fehlerdialog in LessonShell-Fächern: Nach einer falschen Antwort erscheint
   die Auswahl „Neuer Versuch“, „Richtige Lösung anzeigen“ (zeigt die Lösung,
@@ -783,6 +928,38 @@ ANDROID_HOME=/home/anto/Android/Sdk JAVA_HOME=/home/anto/android-studio/jbr \
     APK liegen in `dist/fill-1.1.0/`; auf einem Rechner mit itch-Zugang
     `tools/publish_itch.sh --with-apk` ausführen oder das ZIP im Dashboard
     hochladen. Die Seite steht noch auf 1.0.6.
+12. **Wimmelwelt (umgesetzt, fünf Launch-Szenen):** „Fills Wimmelwelt“ ist
+    als Mini-Spiel und Aufgabentyp `wimmel` eingebaut: Suchen, Pan/Zoom,
+    Wissenskarten mit TTS, Sterne/Münzen, Fortschritt, Fundbuch und die
+    PIN-geschützte **Wimmel-Werkstatt** für eigene Bilder (Upload, Hotspots,
+    Fakten, Test, Speichern unter „Meine Lektionen“, `.fillwimmel`-Export/
+    Import). Im Katalog stehen **fünf dichte Wasserfarben-Szenen**:
+    - **„Am Hafen“** (Klasse 2): 20 Ziele in 5 Aufträgen (inkl. „Genau
+      hinschauen“ mit sechs kleinen Dingen), 40 Credits, 14.12.2026.
+    - **„Wald und Wiese“** (Klasse 2): 15 Ziele in 3 Aufträgen
+      (Tiere im Wald; Natur entdecken; Genau hinschauen), 40 Credits.
+    - **„Unsere Stadt“** (Klasse 3): 13 Ziele in 3 Aufträgen (Sicher
+      unterwegs; Orte in der Stadt; Menschen bei der Arbeit), 40 Credits.
+    - **„Wasser, Energie und Klima“** (Klasse 4): 13 Ziele in 4 Aufträgen
+      (Erneuerbare Energie; Wasser sparen; Klimafreundlich unterwegs; Natur
+      und Klima schützen), 40 Credits.
+    - **„Medienwerkstatt“** (Klasse 3): 16 Ziele in 3 Aufträgen (Medien
+      machen; Geschichten und Bilder; Digital und sicher), 40 Credits.
+    Alle vier neuen Szenen (16.12.2026) entstanden mit `nano_banana_pro_4k`
+    und der Hafen-Szene als Referenz (je 40 Credits = 160 Credits; noch
+    **69 Credits übrig**). 4K-Quellen je 5504×3072 unter
+    `docs/candidates/wimmel_*_4k.webp`, Laufzeitfassungen 2560×1429 unter
+    `assets/wimmel/scenes/`. Geprüft: 78 Objekte (77 Ziele + 1 Nicht-Ziel) in
+    18 Aufträgen; alle Missionen headless durchgespielt; Ziel-Ausschnitte und
+    Anatomie stichprobenartig geprüft; Schrift-/Textreste in Stadt, Klima
+    und Medien lokal retuschiert. Zwei frühere Szenen („Fills bunter
+    Garten“, „Auf dem Bauernhof“) wurden verworfen und entfernt.
+    Ziele lassen sich über die Vorschauleiste groß ansehen; die Wimmelwelt
+    läuft im Vollbild statt im TV-Gehäuse. Der vollständige Plan steht in
+    `docs/WIMMEL_PLAN.md`; Rezept/Learnings in
+    `docs/WIMMEL_QUALITY_RECIPE.md`. **Offen:** Android-/Web-Dateidialog für
+    Uploads, optionale Quiz-/Statistik-Erweiterungen; weitere Szenen nur auf
+    Wunsch.
 
 ## Token-Regel für die nächste Sitzung
 

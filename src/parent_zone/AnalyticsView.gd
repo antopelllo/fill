@@ -1,6 +1,8 @@
 class_name AnalyticsView
 extends Control
 
+const LEARNING_REPORT_SCENE := preload("res://src/parent_zone/LearningReport.tscn")
+
 @onready var tabs: TabContainer = $Tabs
 
 
@@ -8,12 +10,17 @@ func _ready() -> void:
 	theme = FillTheme.get_theme()
 	SubjectRegistry.subjects_changed.connect(_rebuild)
 	SaveManager.data_reset.connect(_rebuild)
+	SaveManager.child_switched.connect(_on_child_switched)
 	AnalyticsManager.analytics_updated.connect(_on_analytics_updated)
 	_rebuild()
 
 
 func _on_analytics_updated(_subject_id: String) -> void:
 	_rebuild()
+
+
+func _on_child_switched(_child_id: String) -> void:
+	call_deferred("_rebuild")
 
 
 func _rebuild() -> void:
@@ -28,11 +35,26 @@ func _rebuild() -> void:
 		FillTheme.style_label(empty, 18, FillTheme.MUTED, false)
 		tabs.add_child(empty)
 		return
+	var report := LEARNING_REPORT_SCENE.instantiate()
+	tabs.add_child(report)
+	tabs.set_tab_title(tabs.get_tab_count() - 1, "Übersicht")
 	for subject in subjects:
 		var page := _build_subject_page(subject)
 		tabs.add_child(page)
-		tabs.set_tab_title(tabs.get_tab_count() - 1, FillTheme.subject_display_name(str(subject.get("id", "")), str(subject.get("display_name", "Fach"))))
+		tabs.set_tab_title(tabs.get_tab_count() - 1, _tab_title(str(subject.get("id", ""))))
 	tabs.current_tab = clampi(previous_tab, 0, tabs.get_tab_count() - 1)
+
+
+func _tab_title(subject_id: String) -> String:
+	var titles := {
+		"fill_math": "Mathe",
+		"fill_deutsch": "Deutsch",
+		"fill_english": "Englisch",
+		"fill_code": "Code",
+		"fill_sachunterricht": "Sach",
+		"fill_medienkompetenz": "Medien",
+	}
+	return str(titles.get(subject_id, FillTheme.subject_display_name(subject_id, subject_id)))
 
 
 func _build_subject_page(subject: Dictionary) -> Control:
@@ -41,7 +63,7 @@ func _build_subject_page(subject: Dictionary) -> Control:
 	var stats := AnalyticsManager.get_stats(subject_id)
 	var accuracy := AnalyticsManager.get_accuracy(subject_id)
 
-	var scroll := ScrollContainer.new()
+	var scroll := TouchScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
 	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL

@@ -45,9 +45,10 @@ func _build() -> void:
 	_built = true
 	var key_height := roundf(58.0 * _scale_factor)
 	var font_size := int(roundf(27.0 * _scale_factor))
+	var row_gap := 4 if _scale_factor < 0.99 else 8
 	var layout := VBoxContainer.new()
 	layout.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	layout.add_theme_constant_override("separation", 8)
+	layout.add_theme_constant_override("separation", row_gap)
 	layout.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(layout)
 	for row_values in ROWS:
@@ -75,7 +76,7 @@ func _build() -> void:
 			_compact_style(key)
 			row.add_child(key)
 			_buttons.append(key)
-	custom_minimum_size = Vector2(0, key_height * float(ROWS.size()) + 8.0 * float(ROWS.size() - 1))
+	custom_minimum_size = Vector2(0, key_height * float(ROWS.size()) + float(row_gap) * float(ROWS.size() - 1))
 
 
 func _unhandled_key_input(event: InputEvent) -> void:

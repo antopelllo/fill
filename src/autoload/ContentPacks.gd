@@ -24,12 +24,13 @@ const SUPPORTED_SUBJECTS := [
 ]
 
 const SUPPORTED_TASK_TYPES := [
-	"mixed", "numpad", "visual_numpad", "visual_choice", "drag_count", "choice", "drag", "audio",
+	"mixed", "numpad", "visual_numpad", "visual_choice", "color_choice", "drag_count", "choice", "drag", "audio",
 	"dictation", "keyboard", "order", "match_pairs", "memory", "sort_bins",
 	"size_tap", "scene_tap", "story", "spot_error", "number_line", "balance",
 	"bar_model", "clock_set", "money_pay", "trace", "tap_rhythm",
 	"teach_fill", "experiment", "scenario", "source_check", "learn_quiz",
-	"place_parts", "puzzle", "code", "parsons", "predict", "trace_path"
+	"place_parts", "puzzle", "code", "parsons", "predict", "trace_path",
+	"wimmel"
 ]
 
 var _root := ROOT
@@ -375,6 +376,8 @@ func validate_payload(payload: Dictionary) -> Dictionary:
 			var task_type := str(task.get("type", section_type)).to_lower()
 			if not SUPPORTED_TASK_TYPES.has(task_type):
 				return {"ok": false, "message": "Unbekannter Aufgabentyp: %s." % task_type}
+			if task.has("scratchpad") and typeof(task.get("scratchpad")) != TYPE_BOOL:
+				return {"ok": false, "message": "Aufgabe %s: Die Notizblatt-Option muss wahr oder falsch sein." % task_id}
 			if str(task.get("prompt", "")).strip_edges().is_empty() and str(task.get("spoken", "")).strip_edges().is_empty() and str(task.get("command", "")).strip_edges().is_empty():
 				return {"ok": false, "message": "Aufgabe %s hat keinen Text." % task_id}
 			var prompt_text := str(task.get("prompt", "")).strip_edges()
@@ -386,6 +389,8 @@ func validate_payload(payload: Dictionary) -> Dictionary:
 				"choose the correct answer.",
 				"drag the correct answer.",
 				"drag the correct picture.",
+				"drücke auf die richtige farbe.",
+				"tap the correct color.",
 			]
 			if prompt_lower in generic_prompts:
 				return {"ok": false, "message": "Aufgabe %s hat nur eine allgemeine Anweisung. Bitte die Frage ergänzen." % task_id}
@@ -403,6 +408,16 @@ func validate_payload(payload: Dictionary) -> Dictionary:
 			if task_type == "audio" and animal_id.is_empty() and audio_ref.is_empty():
 				if spoken_text.is_empty() or spoken_text.to_lower() == prompt_lower:
 					return {"ok": false, "message": "Aufgabe %s braucht ein Geräusch oder ein gesprochenes Zielwort." % task_id}
+			if task_type == "wimmel":
+				var scene_image := str(task.get("scene_image", "")).strip_edges()
+				if not scene_image.begins_with("res://"):
+					return {"ok": false, "message": "Wimmelbild %s braucht ein eingebautes res://-Bild. Eigene Bilder gehören in die Wimmel-Werkstatt." % task_id}
+				var wimmel_items: Variant = task.get("items", [])
+				var wimmel_missions: Variant = task.get("missions", [])
+				if not (wimmel_items is Array) or (wimmel_items as Array).is_empty():
+					return {"ok": false, "message": "Wimmelbild %s hat keine Objekte." % task_id}
+				if not (wimmel_missions is Array) or (wimmel_missions as Array).is_empty():
+					return {"ok": false, "message": "Wimmelbild %s hat keine Aufträge." % task_id}
 		total_tasks += tasks.size()
 		if total_tasks > MAX_TASKS_TOTAL:
 			return {"ok": false, "message": "Zu viele Aufgaben im Paket."}

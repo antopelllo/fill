@@ -38,6 +38,8 @@ FuehrerscheinManager="*res://src/autoload/FuehrerscheinManager.gd"
 BreakReminder="*res://src/autoload/BreakReminder.gd"
 SceneTransition="*res://src/autoload/SceneTransition.gd"
 LessonLaunchManager="*res://src/autoload/LessonLaunchManager.gd"
+WeeklyPlanManager="*res://src/autoload/WeeklyPlanManager.gd"
+WimmelStore="*res://src/autoload/WimmelStore.gd"
 
 [display]
 

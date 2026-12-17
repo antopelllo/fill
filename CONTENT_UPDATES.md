@@ -79,6 +79,17 @@ Regeln:
 
 Innerhalb eines Pakets müssen Abschnitts- und Aufgaben-IDs eindeutig sein.
 
+### 2.1 Wimmelbild-Aufgaben (`type: "wimmel"`)
+
+Content-Packs dürfen den Typ `wimmel` enthalten. Das Szenenbild muss aus dem
+App-Paket kommen (`res://assets/wimmel/...`); eigene Eltern-Bilder mit
+`user://`-Pfaden gehören **nicht** in ein Content-Pack. Für eigene Bilder und
+Klassen-Backups gibt es das lokale Format **`.fillwimmel`** (ZIP mit
+`manifest.json` + `scene.png`) aus der Wimmel-Werkstatt. Beim Import werden
+nur diese beiden Einträge akzeptiert, Bild und Task neu validiert und das Bild
+neu kodiert. Details und Validierung: `docs/WIMMEL_PLAN.md`,
+`src/minigames/wimmel/WimmelPack.gd`.
+
 ## 3. Autoren-Workflow
 
 ### Variante A: aus dem Repo (Builder)

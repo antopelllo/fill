@@ -4,6 +4,7 @@ extends Control
 signal answer_submitted(answer: String)
 signal feedback_finished
 signal feedback_choice(action: String)
+signal wimmel_completed
 signal back_requested
 signal restart_requested
 signal menu_requested
@@ -22,6 +23,7 @@ const CHECK_ICON := preload("res://assets/ui/icon_check.png")
 const CROSS_ICON := preload("res://assets/ui/icon_cross.png")
 const SPEAKER_ICON := preload("res://assets/ui/icon_speaker.png")
 const STICKER_UNLOCK_SCENE := preload("res://src/core_ui/StickerUnlockView.tscn")
+const WIMMEL_GAME_SCENE := preload("res://src/minigames/wimmel/WimmelGame.tscn")
 const HOME_SCENE := "res://main.tscn"
 
 const GRAMMAR_HINTS := [
@@ -169,6 +171,7 @@ var _order_slot_tiles: Array[int] = []
 var _placement_board: PlacementBoard
 var _placement_pieces: Array[PlacementPiece] = []
 var _placement_selected := ""
+var _wimmel_game: WimmelGame
 var _coin_tween: Tween
 var _match_cards: Array[Dictionary] = []
 var _match_selected: Array[Dictionary] = []
@@ -220,8 +223,10 @@ var _balance_sum := 0
 var _balance_sum_label: Label
 var _balance_flow: HFlowContainer
 var _balance_placed: Array[Dictionary] = []
+var _number_line_value_label: Label
 var _bar_selected := ""
 var _money_paid := 0
+var _show_money_total := true
 var _money_label: Label
 var _money_flow: HFlowContainer
 var _money_placed: Array[Dictionary] = []
@@ -229,6 +234,8 @@ var _knowledge_button: Button
 var _knowledge_popup: Control
 var _feedback_choice_overlay: Control
 var _hint_button: Button
+var _scratchpad_button: Button
+var _scratchpad_overlay: ScratchpadOverlay
 var _header_toggle: Button
 var _header_restore: Button
 var _header_hidden := false
@@ -309,6 +316,7 @@ func _ready() -> void:
 	TTSManager.speak_started.connect(_on_speak_started)
 	TTSManager.speak_finished.connect(_on_speak_finished)
 	_build_hint_button()
+	_build_scratchpad_button()
 	_build_header_toggle()
 	_build_goal_dots()
 	_refresh_goal()
@@ -352,6 +360,9 @@ func set_task(task: Dictionary, index: int, total: int) -> void:
 	if index == 0:
 		_session_stickers.clear()
 	_task = task.duplicate(true)
+	if is_instance_valid(_wimmel_game):
+		_wimmel_game.queue_free()
+		_wimmel_game = null
 	_current_index = index
 	_total = total
 	_selected_value = ""
@@ -369,9 +380,13 @@ func set_task(task: Dictionary, index: int, total: int) -> void:
 	if is_instance_valid(_feedback_choice_overlay):
 		_feedback_choice_overlay.queue_free()
 	_feedback_choice_overlay = null
+	_reset_scratchpad()
+	if _scratchpad_button != null:
+		_scratchpad_button.visible = _task_has_scratchpad()
 	_drop_zone = null
 	_visual_answer_label = null
 	_puzzle_blank_label = null
+	_number_line_value_label = null
 	_order_tiles.clear()
 	_order_slots.clear()
 	_order_slot_values.clear()
@@ -476,6 +491,8 @@ func set_task(task: Dictionary, index: int, total: int) -> void:
 			_build_size_tap()
 		"scene_tap":
 			_build_scene_tap()
+		"wimmel":
+			_build_wimmel()
 		"story":
 			_build_story()
 		"spot_error":
@@ -484,6 +501,8 @@ func set_task(task: Dictionary, index: int, total: int) -> void:
 			_build_choice(_get_choices(), false)
 		"number_line":
 			_build_number_line()
+		"color_choice":
+			_build_color_choice()
 		"balance":
 			_build_balance()
 		"bar_model":
@@ -514,6 +533,7 @@ func set_task(task: Dictionary, index: int, total: int) -> void:
 
 
 func show_feedback(correct: bool) -> void:
+	_hide_scratchpad()
 	_input_locked = true
 	back_button.disabled = true
 	_set_input_enabled(false)
@@ -973,7 +993,7 @@ func _build_learn_quiz() -> void:
 	_add_centered(_make_choice_box(_get_choices(), false))
 
 
-func _add_knowledge_button(label_text: String = "Wissen", tooltip: String = "Merksätze anzeigen") -> void:
+func _add_knowledge_button(label_text: String = "Wissen", tooltip: String = "Merksätze anzeigen und vorlesen") -> void:
 	if actions_column == null:
 		return
 	var button := Button.new()
@@ -989,6 +1009,29 @@ func _add_knowledge_button(label_text: String = "Wissen", tooltip: String = "Mer
 	button.pressed.connect(_open_knowledge_popup)
 	actions_column.add_child(button)
 	_knowledge_button = button
+
+
+## Merksätze für den Wissen-Kasten: info_items hat Vorrang, ersatzweise
+## werden info bzw. explanation (auch mehrzeilig) gelesen. Leere Einträge
+## werden verworfen, damit der Kasten nie ohne sichtbaren Merksatz bleibt.
+func _knowledge_facts() -> Array[String]:
+	var facts: Array[String] = []
+	var raw_items: Variant = _task.get("info_items", [])
+	if raw_items is Array:
+		for raw in (raw_items as Array):
+			for line in str(raw).split("\n", false):
+				var text := line.strip_edges()
+				if not text.is_empty() and not facts.has(text):
+					facts.append(text)
+	if facts.is_empty():
+		var fallback := str(_task.get("info", "")).strip_edges()
+		if fallback.is_empty():
+			fallback = str(_task.get("explanation", "")).strip_edges()
+		for line in fallback.split("\n", false):
+			var text := line.strip_edges()
+			if not text.is_empty() and not facts.has(text):
+				facts.append(text)
+	return facts
 
 
 func _open_knowledge_popup() -> void:
@@ -1017,37 +1060,59 @@ func _open_knowledge_popup() -> void:
 	panel.add_child(content)
 	var title := Label.new()
 	title.text = str(_task.get("info_title", "Warum ist das so?" if not str(_task.get("explanation", "")).strip_edges().is_empty() else "Wissen"))
+	if title.text.strip_edges().is_empty():
+		title.text = "Warum ist das so?" if not str(_task.get("explanation", "")).strip_edges().is_empty() else "Wissen"
 	FillTheme.style_title(title, 24, FillTheme.TEAL_DEEP)
 	content.add_child(title)
-	var facts: Array = _task.get("info_items", [])
+	var facts := _knowledge_facts()
 	if facts.is_empty():
-		var fallback := str(_task.get("info", "")).strip_edges()
-		if fallback.is_empty():
-			fallback = str(_task.get("explanation", "")).strip_edges()
-		facts = [fallback]
-	for fact in facts:
-		var fact_text := str(fact)
-		if fact_text.strip_edges().is_empty():
-			continue
-		var fact_button := _make_wide_button(fact_text, FillTheme.WHITE, FillTheme.INK)
-		fact_button.custom_minimum_size = Vector2(0, 44)
-		fact_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		fact_button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		fact_button.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		fact_button.add_theme_font_size_override("font_size", 16)
-		fact_button.tooltip_text = "Antippen zum Vorlesen"
-		fact_button.pressed.connect(_on_learn_fact.bind(fact_text))
-		content.add_child(fact_button)
+		var empty_label := Label.new()
+		empty_label.text = "Keine Merksätze hinterlegt."
+		empty_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		FillTheme.style_label(empty_label, 16, FillTheme.MUTED, false)
+		content.add_child(empty_label)
+	else:
+		if facts.size() > 1:
+			var all_button := _make_wide_button("🔊 Alle Merksätze anhören", Color("#DDF4F7"), FillTheme.TEAL_DEEP)
+			all_button.custom_minimum_size = Vector2(0, 44)
+			all_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			all_button.add_theme_font_size_override("font_size", 16)
+			all_button.tooltip_text = "Alle Merksätze nacheinander vorlesen"
+			all_button.pressed.connect(_on_learn_all_facts.bind(facts))
+			content.add_child(all_button)
+		for fact in facts:
+			var fact_text := str(fact)
+			if fact_text.strip_edges().is_empty():
+				continue
+			var fact_button := _make_wide_button(fact_text, FillTheme.WHITE, FillTheme.INK)
+			fact_button.custom_minimum_size = Vector2(0, 44)
+			fact_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			fact_button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			fact_button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+			fact_button.add_theme_font_size_override("font_size", 16)
+			fact_button.tooltip_text = "Antippen zum Vorlesen"
+			fact_button.pressed.connect(_on_learn_fact.bind(fact_text))
+			content.add_child(fact_button)
 	var close_button := _make_wide_button("Zurück zur Frage", FillTheme.TEAL_DEEP, FillTheme.WHITE)
 	close_button.pressed.connect(_close_knowledge_popup)
 	content.add_child(close_button)
 	popup.z_index = 90
 	add_child(popup)
 	_knowledge_popup = popup
+	if not facts.is_empty():
+		_on_learn_all_facts(facts)
+
+
+func _on_learn_all_facts(facts: Array[String]) -> void:
+	if _input_locked or facts.is_empty():
+		return
+	TTSManager.stop()
+	TTSManager.speak(" ".join(facts), _choice_language())
 
 
 func _close_knowledge_popup() -> void:
 	SFXManager.play_click()
+	TTSManager.stop()
 	if is_instance_valid(_knowledge_popup):
 		_knowledge_popup.queue_free()
 	_knowledge_popup = null
@@ -1374,9 +1439,8 @@ func _make_puzzle_blank_card() -> PanelContainer:
 	return panel
 
 
-func _make_puzzle_numpad() -> VBoxContainer:
+func _make_puzzle_numpad() -> HBoxContainer:
 	var pad := NUM_PAD_SCENE.instantiate() as NumpadUI
-	pad.apply_fit(190.0)
 	pad.text_changed.connect(_on_text_changed)
 	pad.submitted.connect(_on_input_submitted)
 	_text_input = pad
@@ -1475,7 +1539,23 @@ func _build_visual_numpad() -> void:
 
 
 func _build_visual_choice() -> void:
-	var options := _get_choices()
+	var raw_options := _get_choices()
+	if raw_options.is_empty():
+		_build_choice(raw_options, false)
+		return
+	# Bei „Bilder + Auswahl“ sind die Icon-Gruppen das Bild; die Antworten
+	# selbst sind Zahlen (bei Vergleichsaufgaben Wörter wie links/rechts).
+	# Bilder oder Farbfelder als Antwortoptionen ergeben hier keinen Sinn und
+	# werden deshalb auch bei alten/eigenen Aufgaben nur als Text angeboten.
+	var options: Array = []
+	for raw in raw_options:
+		var value_text := _choice_value(raw).strip_edges()
+		var label_text := _choice_label(raw).strip_edges()
+		if label_text.is_empty():
+			label_text = value_text
+		if label_text.is_empty():
+			continue
+		options.append({"value": value_text, "label": label_text})
 	if options.is_empty():
 		_build_choice(options, false)
 		return
@@ -2440,12 +2520,16 @@ func _build_scene_tap() -> void:
 		return
 	var texture := load(scene_path) as Texture2D
 	var frame := Control.new()
-	frame.custom_minimum_size = Vector2(620, 360)
+	# Hotspot-Rechtecke sind auf die Bühne 720×400 normiert. Das Bild muss
+	# dieselbe Fläche exakt ausfüllen, damit Trefferflächen und Bild deckungsgleich
+	# bleiben (nicht zentriert mit Letterbox).
+	frame.custom_minimum_size = Vector2(720, 400)
+	frame.clip_contents = true
 	var background := TextureRect.new()
 	background.texture = texture
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	background.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	background.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	background.stretch_mode = TextureRect.STRETCH_SCALE
 	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	frame.add_child(background)
 	var hotspots: Array = _task.get("hotspots", [])
@@ -2481,6 +2565,31 @@ func _build_scene_tap() -> void:
 	_add_centered(frame)
 
 
+func _build_wimmel() -> void:
+	_wimmel_game = WIMMEL_GAME_SCENE.instantiate() as WimmelGame
+	if _wimmel_game == null:
+		_build_choice(_get_choices(), false)
+		return
+	add_child(_wimmel_game)
+	_wimmel_game.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_wimmel_game.z_index = 60
+	_wimmel_game.completed.connect(_on_wimmel_completed)
+	_wimmel_game.back_requested.connect(_on_wimmel_back_requested)
+	_wimmel_game.setup(_task, false, 0, true, false)
+
+
+func _on_wimmel_completed() -> void:
+	progress_tracker.mark(_current_index, true)
+	if is_instance_valid(_wimmel_game):
+		_wimmel_game.queue_free()
+		_wimmel_game = null
+	wimmel_completed.emit()
+
+
+func _on_wimmel_back_requested() -> void:
+	_on_back_pressed()
+
+
 func _on_scene_item_pressed(value: String) -> void:
 	if _input_locked:
 		return
@@ -2494,6 +2603,16 @@ func _build_number_line() -> void:
 	if maximum <= minimum:
 		maximum = minimum + 1
 	var box := _new_box(700.0)
+	var value_caption := Label.new()
+	value_caption.text = "Aktuelle Zahl"
+	value_caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	FillTheme.style_label(value_caption, 14, FillTheme.MUTED, true)
+	box.add_child(value_caption)
+	_number_line_value_label = Label.new()
+	_number_line_value_label.text = str(minimum)
+	_number_line_value_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	FillTheme.style_title(_number_line_value_label, 44, FillTheme.TEAL_DEEP)
+	box.add_child(_number_line_value_label)
 	var line := HSlider.new()
 	line.min_value = minimum
 	line.max_value = maximum
@@ -2501,38 +2620,139 @@ func _build_number_line() -> void:
 	line.value = minimum
 	line.custom_minimum_size = Vector2(620, 48)
 	line.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	line.accessibility_name = "Zahlenstrahl von %d bis %d" % [minimum, maximum]
 	FillTheme.style_slider(line)
 	_extra_sliders.append(line)
 	box.add_child(line)
-	var ends := HBoxContainer.new()
-	ends.custom_minimum_size = Vector2(620, 0)
-	var low_label := Label.new()
-	low_label.text = str(minimum)
-	FillTheme.style_label(low_label, 18, FillTheme.MUTED, true)
-	var spacer := Control.new()
-	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var high_label := Label.new()
-	high_label.text = str(maximum)
-	FillTheme.style_label(high_label, 18, FillTheme.MUTED, true)
-	ends.add_child(low_label)
-	ends.add_child(spacer)
-	ends.add_child(high_label)
-	box.add_child(ends)
+	var scale := HBoxContainer.new()
+	scale.custom_minimum_size = Vector2(620, 0)
+	var span := maximum - minimum
+	var divisions := 4 if span % 4 == 0 else (2 if span % 2 == 0 else 1)
+	for index in range(divisions + 1):
+		var tick_label := Label.new()
+		tick_label.text = str(minimum + int(round(float(span) * float(index) / float(divisions))))
+		if index == 0:
+			tick_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		elif index == divisions:
+			tick_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		else:
+			tick_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		tick_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		FillTheme.style_label(tick_label, 18, FillTheme.MUTED, true)
+		scale.add_child(tick_label)
+	box.add_child(scale)
 	_confirm_button = _make_confirm_button()
 	var confirm_wrap := CenterContainer.new()
 	confirm_wrap.add_child(_confirm_button)
 	_action_buttons.append(_confirm_button)
 	box.add_child(confirm_wrap)
 	line.value_changed.connect(_on_number_line_changed.bind(line))
+	_on_number_line_changed(float(minimum), line)
 	_add_centered(box)
 
 
 func _on_number_line_changed(_value: float, line: HSlider) -> void:
 	if _input_locked:
 		return
-	_selected_value = str(int(round(line.value)))
+	var current := int(round(line.value))
+	_selected_value = str(current)
+	if _number_line_value_label != null and is_instance_valid(_number_line_value_label):
+		_number_line_value_label.text = str(current)
 	if _confirm_button != null:
 		_confirm_button.disabled = false
+
+
+func _build_color_choice() -> void:
+	var raw_options := _get_choices()
+	if raw_options.is_empty():
+		_build_choice(raw_options, false)
+		return
+	var box := _new_box(700.0)
+	var spoken_target := _spoken_target()
+	if not spoken_target.is_empty():
+		var audio_label := _spoken_button_label(spoken_target)
+		var audio_button := _make_wide_button(audio_label, FillTheme.TEAL_DEEP, FillTheme.WHITE)
+		audio_button.icon = SPEAKER_ICON
+		audio_button.accessibility_name = audio_label
+		audio_button.add_theme_color_override("icon_normal_color", FillTheme.WHITE)
+		audio_button.add_theme_color_override("icon_hover_color", FillTheme.WHITE)
+		audio_button.add_theme_color_override("icon_pressed_color", FillTheme.WHITE)
+		audio_button.pressed.connect(_play_task_audio)
+		_action_buttons.append(audio_button)
+		box.add_child(audio_button)
+	var grid := GridContainer.new()
+	grid.columns = clampi(raw_options.size(), 2, 4)
+	grid.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	grid.add_theme_constant_override("h_separation", 14)
+	grid.add_theme_constant_override("v_separation", 14)
+	box.add_child(grid)
+	var swatch_size := Vector2(170, 120) if raw_options.size() <= 4 else Vector2(140, 100)
+	for raw in raw_options:
+		var value_text := _choice_value(raw).strip_edges()
+		var label_text := _choice_label(raw).strip_edges()
+		if label_text.is_empty():
+			label_text = value_text
+		if value_text.is_empty():
+			value_text = label_text.to_lower()
+		var color := _color_choice_color(raw, label_text)
+		var hide_label := false
+		if raw is Dictionary:
+			hide_label = bool((raw as Dictionary).get("hide_label", true))
+		var button := Button.new()
+		button.text = "" if hide_label else label_text
+		button.custom_minimum_size = swatch_size
+		button.focus_mode = Control.FOCUS_ALL
+		button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		button.tooltip_text = label_text
+		button.accessibility_name = label_text
+		button.set_meta("value", value_text)
+		var text_color := _contrast_text_color(color)
+		FillTheme.apply_button_skin(button, color, text_color, 22)
+		FillTheme.style_button_text(button, 22, text_color)
+		var luminance := color.r * 0.299 + color.g * 0.587 + color.b * 0.114
+		if luminance > 0.82:
+			for state in ["normal", "hover", "pressed"]:
+				var style := button.get_theme_stylebox(state) as StyleBoxFlat
+				if style != null:
+					style.border_color = Color("#C7D4D8")
+					style.border_width_left = 2
+					style.border_width_right = 2
+					style.border_width_top = 2
+					style.border_width_bottom = 2
+		button.pressed.connect(_on_color_choice_pressed.bind(value_text))
+		_action_buttons.append(button)
+		grid.add_child(button)
+	_add_centered(box)
+
+
+func _color_choice_color(raw: Variant, label_text: String) -> Color:
+	var color_text := _choice_color(raw).strip_edges()
+	if not color_text.is_empty() and Color.html_is_valid(color_text):
+		return Color.from_string(color_text, Color("#DDE8EB"))
+	var key := label_text.to_lower()
+	var fallback := {
+		"rot": "#E53935", "gelb": "#FDD835", "blau": "#1E88E5",
+		"grün": "#43A047", "gruen": "#43A047", "orange": "#F28C00",
+		"lila": "#8E44AD", "rosa": "#EC407A", "braun": "#8D6E63",
+		"schwarz": "#263238", "weiß": "#FFFFFF", "weiss": "#FFFFFF",
+		"türkis": "#1FB6C9", "tuerkis": "#1FB6C9", "grau": "#9E9E9E",
+		"red": "#E53935", "yellow": "#FDD835", "blue": "#1E88E5",
+		"green": "#43A047", "purple": "#8E44AD", "pink": "#EC407A",
+		"brown": "#8D6E63", "black": "#263238", "white": "#FFFFFF",
+		"grey": "#9E9E9E", "gray": "#9E9E9E",
+	}
+	if fallback.has(key):
+		return Color.from_string(str(fallback[key]), Color("#DDE8EB"))
+	if Color.html_is_valid(label_text):
+		return Color.from_string(label_text, Color("#DDE8EB"))
+	return Color("#DDE8EB")
+
+
+func _on_color_choice_pressed(value: String) -> void:
+	if _input_locked:
+		return
+	SFXManager.play_click()
+	_submit_answer(value)
 
 
 func _clear_box(box: Container) -> void:
@@ -2883,6 +3103,7 @@ func _on_balance_weight_pressed(value: int) -> void:
 	_balance_placed.append({"value": value, "button": chip})
 	_balance_sum_label.text = str(_balance_sum)
 	_selected_value = str(_balance_sum)
+	_update_balance_confirm()
 	SFXManager.play_click()
 
 
@@ -2903,11 +3124,19 @@ func _on_balance_chip_pressed(chip: Button) -> void:
 	_balance_sum -= int(entry.get("value", 0))
 	_balance_placed.remove_at(index)
 	_balance_sum_label.text = str(_balance_sum)
-	_selected_value = str(_balance_sum)
+	_selected_value = str(_balance_sum) if _balance_sum > 0 else ""
+	_update_balance_confirm()
 	SFXManager.play_click()
 
 
+func _update_balance_confirm() -> void:
+	if _confirm_button != null:
+		_confirm_button.disabled = _balance_sum <= 0
+
+
 func _on_balance_submit() -> void:
+	if _balance_sum <= 0:
+		return
 	_submit_answer(str(_balance_sum))
 
 
@@ -2983,6 +3212,7 @@ func _build_clock_set() -> void:
 	box.add_child(row)
 	_clock_face = ClockFace.new()
 	_clock_face.custom_minimum_size = Vector2(280, 280)
+	_clock_face.set_show_24h(true)
 	_clock_face.set_time(12, 0)
 	row.add_child(_clock_face)
 	var controls := VBoxContainer.new()
@@ -2994,11 +3224,13 @@ func _build_clock_set() -> void:
 	FillTheme.style_label(_clock_hour_label, 16, FillTheme.MUTED, true)
 	controls.add_child(_clock_hour_label)
 	_clock_hour_slider = HSlider.new()
-	_clock_hour_slider.min_value = 1
-	_clock_hour_slider.max_value = 12
+	_clock_hour_slider.min_value = 0
+	_clock_hour_slider.max_value = 23
 	_clock_hour_slider.step = 1
 	_clock_hour_slider.value = 12
 	_clock_hour_slider.custom_minimum_size = Vector2(300, 40)
+	_clock_hour_slider.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	_clock_hour_slider.accessibility_name = "Stunde (0 bis 23)"
 	FillTheme.style_slider(_clock_hour_slider)
 	_extra_sliders.append(_clock_hour_slider)
 	controls.add_child(_clock_hour_slider)
@@ -3012,6 +3244,8 @@ func _build_clock_set() -> void:
 	_clock_minute_slider.step = 5
 	_clock_minute_slider.value = 0
 	_clock_minute_slider.custom_minimum_size = Vector2(300, 40)
+	_clock_minute_slider.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	_clock_minute_slider.accessibility_name = "Minute (5er-Schritte)"
 	FillTheme.style_slider(_clock_minute_slider)
 	_extra_sliders.append(_clock_minute_slider)
 	controls.add_child(_clock_minute_slider)
@@ -3033,7 +3267,7 @@ func _update_clock_face(_value: float) -> void:
 	var minute := int(round(_clock_minute_slider.value))
 	_clock_face.set_time(hour, minute)
 	if _clock_hour_label != null:
-		_clock_hour_label.text = "Stunde: %d" % hour
+		_clock_hour_label.text = "Stunde: %02d" % hour
 	if _clock_minute_label != null:
 		_clock_minute_label.text = "Minute: %02d" % minute
 	_selected_value = "%02d:%02d" % [hour, minute]
@@ -3044,6 +3278,7 @@ func _update_clock_face(_value: float) -> void:
 func _build_money_pay() -> void:
 	_money_paid = 0
 	_money_placed.clear()
+	_show_money_total = bool(_task.get("show_paid_total", true))
 	var price := int(_task.get("price_cents", 0))
 	var coins: Array = _task.get("coins", [])
 	if price <= 0 or coins.is_empty():
@@ -3058,7 +3293,7 @@ func _build_money_pay() -> void:
 	paid_panel.add_theme_stylebox_override("panel", FillTheme.rounded_style(Color("#F4F8F9"), 16, 14, 10))
 	var paid_box := VBoxContainer.new()
 	_money_label = Label.new()
-	_money_label.text = "Bezahlt: 0 €"
+	_money_label.text = "Bezahlt: 0 €" if _show_money_total else "Gelegte Münzen"
 	_money_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	FillTheme.style_label(_money_label, 18, FillTheme.INK, true)
 	paid_box.add_child(_money_label)
@@ -3117,6 +3352,7 @@ func _on_money_coin_pressed(value: int) -> void:
 	_money_placed.append({"value": value, "button": chip})
 	_update_money_label()
 	_selected_value = str(_money_paid)
+	_update_money_confirm()
 	SFXManager.play_coin()
 
 
@@ -3137,7 +3373,8 @@ func _on_money_chip_pressed(chip: Button) -> void:
 	_money_paid -= int(entry.get("value", 0))
 	_money_placed.remove_at(index)
 	_update_money_label()
-	_selected_value = str(_money_paid)
+	_selected_value = str(_money_paid) if _money_paid > 0 else ""
+	_update_money_confirm()
 	SFXManager.play_click()
 
 
@@ -3151,13 +3388,23 @@ func _reset_money_paid() -> void:
 	_money_placed.clear()
 	_money_paid = 0
 	_update_money_label()
-	_selected_value = "0"
+	_selected_value = ""
+	_update_money_confirm()
 	SFXManager.play_click()
 
 
+func _update_money_confirm() -> void:
+	if _confirm_button != null:
+		_confirm_button.disabled = _money_paid <= 0
+
+
 func _update_money_label() -> void:
-	if _money_label != null:
+	if _money_label == null:
+		return
+	if _show_money_total:
 		_money_label.text = "Bezahlt: %s" % _format_cents(_money_paid)
+	else:
+		_money_label.text = "Gelegte Münzen"
 
 
 func _format_cents(cents: int) -> String:
@@ -3690,6 +3937,7 @@ func _on_input_submitted(text: String) -> void:
 func _submit_answer(answer: String) -> void:
 	if _input_locked:
 		return
+	_hide_scratchpad()
 	var cleaned := answer.strip_edges()
 	if cleaned.is_empty():
 		SFXManager.play_error()
@@ -3803,6 +4051,66 @@ func _build_hint_button() -> void:
 	actions_column.add_child(_hint_button)
 
 
+func _task_has_scratchpad() -> bool:
+	var value: Variant = _task.get("scratchpad", false)
+	return typeof(value) == TYPE_BOOL and bool(value)
+
+
+func _build_scratchpad_button() -> void:
+	if actions_column == null:
+		return
+	_scratchpad_button = Button.new()
+	_scratchpad_button.name = "ScratchpadButton"
+	_scratchpad_button.text = "Notizblatt"
+	_scratchpad_button.tooltip_text = "Notizblatt mit Kästchenpapier öffnen"
+	_scratchpad_button.accessibility_name = "Notizblatt"
+	_scratchpad_button.custom_minimum_size = Vector2(0, 48)
+	_scratchpad_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_scratchpad_button.focus_mode = Control.FOCUS_ALL
+	_scratchpad_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	FillTheme.apply_button_skin(_scratchpad_button, Color("#FFF1C9"), FillTheme.TEAL_DEEP, 16)
+	FillTheme.style_button_text(_scratchpad_button, 17, FillTheme.TEAL_DEEP)
+	_scratchpad_button.pressed.connect(_on_scratchpad_pressed)
+	_scratchpad_button.visible = false
+	actions_column.add_child(_scratchpad_button)
+
+
+func _on_scratchpad_pressed() -> void:
+	if _input_locked or not _task_has_scratchpad():
+		return
+	SFXManager.play_click()
+	TTSManager.stop()
+	if _scratchpad_overlay == null or not is_instance_valid(_scratchpad_overlay):
+		var overlay := ScratchpadOverlay.new()
+		overlay.name = "ScratchpadOverlay"
+		add_child(overlay)
+		overlay.setup(str(_task.get("prompt", "")))
+		overlay.closed.connect(_on_scratchpad_closed)
+		_scratchpad_overlay = overlay
+	else:
+		_scratchpad_overlay.visible = true
+	_scratchpad_overlay.move_to_front()
+
+
+func _on_scratchpad_closed() -> void:
+	_hide_scratchpad()
+	if is_instance_valid(_scratchpad_button) and _scratchpad_button.visible:
+		_scratchpad_button.grab_focus()
+
+
+func _hide_scratchpad() -> void:
+	if is_instance_valid(_scratchpad_overlay):
+		_scratchpad_overlay.visible = false
+
+
+func _reset_scratchpad() -> void:
+	if is_instance_valid(_scratchpad_overlay):
+		if _scratchpad_overlay.get_parent() != null:
+			_scratchpad_overlay.get_parent().remove_child(_scratchpad_overlay)
+		_scratchpad_overlay.queue_free()
+	_scratchpad_overlay = null
+
+
 func _style_action_button(button: Button) -> void:
 	button.custom_minimum_size = Vector2(0, 52)
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -3818,7 +4126,7 @@ func _encouragement(task_type: String) -> String:
 			return "Hör genau hin!"
 		"learn_quiz":
 			return "Lies erst die Merksätze."
-		"choice", "visual_choice", "drag", "drag_count", "order", "memory", "match_pairs", "sort_bins", "size_tap":
+		"choice", "visual_choice", "color_choice", "drag", "drag_count", "order", "memory", "match_pairs", "sort_bins", "size_tap":
 			return "Schau genau hin!"
 		"story":
 			return "Bring die Bilder in Ordnung."
@@ -3905,6 +4213,8 @@ func _on_shell_resized() -> void:
 	speaker_button.custom_minimum_size = Vector2(0, 46 if compact else 52)
 	if _hint_button != null:
 		_hint_button.custom_minimum_size = Vector2(0, 44 if compact else 48)
+	if _scratchpad_button != null:
+		_scratchpad_button.custom_minimum_size = Vector2(0, 44 if compact else 48)
 	if is_instance_valid(_knowledge_button):
 		_knowledge_button.custom_minimum_size = Vector2(0, 44 if compact else 48)
 	if answer_display != null:
@@ -3921,16 +4231,30 @@ func _on_shell_resized() -> void:
 		var safe_top := LayoutManager.safe_insets(size).y
 		_header_restore.offset_top = safe_top + 8.0
 		_header_restore.offset_bottom = safe_top + 52.0
+	if is_instance_valid(_numpad):
+		_numpad.apply_fit(190.0 if compact else 230.0)
 	call_deferred("_sync_input_host_height")
 
 
-func _make_numpad_block(pad: NumpadUI) -> VBoxContainer:
-	var holder := VBoxContainer.new()
+func _make_numpad_block(pad: NumpadUI) -> HBoxContainer:
+	# Ziffernfeld links, Prüfen-Knopf rechts daneben: So liegt die Bestätigung
+	# nicht direkt unter der untersten Ziffernreihe und wird beim Tippen einer
+	# Zahl nicht versehentlich ausgelöst.
+	var compact := size.x < 1120.0 or size.y < 620.0
+	pad.apply_fit(190.0 if compact else 230.0)
+	var holder := HBoxContainer.new()
+	holder.name = "NumpadHolder"
 	holder.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	holder.add_theme_constant_override("separation", 10)
+	holder.add_theme_constant_override("separation", 18)
 	pad.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	pad.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	holder.add_child(pad)
-	holder.add_child(_make_check_button(pad.submit))
+	var check := _make_check_button(pad.submit)
+	check.name = "NumpadCheckButton"
+	check.custom_minimum_size = Vector2(176, 56)
+	check.size_flags_horizontal = Control.SIZE_SHRINK_END
+	check.size_flags_vertical = Control.SIZE_FILL
+	holder.add_child(check)
 	return holder
 
 
@@ -4048,6 +4372,8 @@ func _generated_hint() -> String:
 			return "Hör den Satz noch einmal. Suche zuerst das wichtigste Ding im Bild und tippe dann darauf."
 		"teach_fill":
 			return "Erkläre in deinen Worten, warum deine Antwort stimmt. Ein Beispiel hilft dir dabei."
+		"color_choice":
+			return "Schau dir die Farbfelder genau an und tippe die gesuchte Farbe an."
 		"choice", "visual_choice":
 			if not _spoken_target().is_empty():
 				return "Hör dir das Wort über den Lautsprecher an. Tippe dann die passende Antwort an."
@@ -4200,6 +4526,8 @@ func _grade_label(grade: int) -> String:
 
 func _schedule_autoplay() -> void:
 	_task_serial += 1
+	if str(_task.get("type", "")).to_lower() == "wimmel":
+		return
 	if not SaveManager.is_tts_autoplay() or not SaveManager.is_tts_enabled():
 		return
 	var serial := _task_serial
@@ -4279,7 +4607,7 @@ func _spoken_button_label(spoken: String) -> String:
 
 func _spoken_target() -> String:
 	var task_type := str(_task.get("type", "choice")).to_lower()
-	if task_type not in ["choice", "drag", "visual_choice"]:
+	if task_type not in ["choice", "drag", "visual_choice", "color_choice"]:
 		return ""
 	if not _prompt_is_listening():
 		return ""
@@ -4308,6 +4636,11 @@ func _speech_text() -> String:
 	var task_type := str(_task.get("type", "choice")).to_lower()
 	var spoken := str(_task.get("spoken", "")).strip_edges()
 	var text := ""
+	if task_type == "dictation" and spoken.is_empty():
+		# Im Eltern-Generator ist das Diktatwort die Lösung; ein eigener
+		# Vorlesetext ist optional. Ohne diesen Fallback würde bei solchen
+		# Aufgaben weder Kontext noch Lösung vorgelesen.
+		spoken = str(_task.get("answer", "")).strip_edges()
 	if (task_type == "dictation" or task_type == "keyboard") and not spoken.is_empty():
 		var context := str(_task.get("context", "")).strip_edges()
 		if context.is_empty():
@@ -4326,7 +4659,7 @@ func _speech_text() -> String:
 		text = spoken
 	else:
 		text = str(_task.get("prompt", spoken)).strip_edges()
-	if task_type in ["choice", "drag", "visual_choice"]:
+	if task_type in ["choice", "drag", "visual_choice", "color_choice"]:
 		var spoken_target := _spoken_target()
 		if not spoken_target.is_empty():
 			text = (text + " " + spoken_target).strip_edges()

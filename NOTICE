@@ -1,16 +1,17 @@
 # Fill – Lizenzübersicht
 
-**Stand:** 13.12.2026
+**Stand:** 14.12.2026
 
-Fill ist **kein Ein-Lizenz-Projekt**. Der Quellcode und die eigene Pixelart
-stehen unter MIT; die mit Recraft erstellten Kunst-Assets stehen unter einer
-eigenen Lizenz. Das ist Absicht: Die Recraft-AGB erlauben die kommerzielle
+Fill ist **kein Ein-Lizenz-Projekt**. Der Quellcode, die eigene Pixelart und
+die eigene Lern-Musik stehen unter MIT; die mit Recraft erstellten
+Kunst-Assets stehen unter einer eigenen Lizenz. Das ist Absicht: Die Recraft-AGB erlauben die kommerzielle
 Nutzung, untersagen aber das Training von KI-Modellen mit den Assets. Diese
 Bedingung wird mit der Fill Art License 1.0 transparent weitergegeben.
 
 | Bestandteil | Lizenz | Datei |
 |---|---|---|
-| Quellcode, eigene Pixelart, Texte, eigene Musik | **MIT** | `LICENSE` |
+| Quellcode, eigene Pixelart, Texte | **MIT** | `LICENSE` |
+| Eigene Lern-Musik „Fill's Lernzeit“ (OGG + MIDI) | **MIT** | `LICENSES/MUSIC.md`, `assets/audio/music/LICENSE` |
 | Mit Recraft erstellte Kunst-Assets | **Fill Art License 1.0** | `LICENSES/FILL-ART-LICENSE-1.0.txt` |
 | Vom Auftraggeber gelieferte Aquarelle | separate schriftliche Freigabe | `ASSET_PROVENANCE.md` |
 | Noto-Schriften | SIL OFL 1.1 | `LICENSES/OFL-1.1.txt` |
@@ -22,8 +23,9 @@ Bedingung wird mit der Fill Art License 1.0 transparent weitergegeben.
 Die vollständige Dateiliste der Kunst-Assets, inklusive Herkunft, Modellen und
 KI-Transparenzhinweisen, steht in `LICENSES/ART-ASSETS.md`.
 
-**Kurz gesagt:** Der Code ist MIT. Die App als Paket ist
-„MIT-Code + Fill Art License 1.0 für die KI-gestützten Illustrationen“.
+**Kurz gesagt:** Code, eigene Pixelart und eigene Musik sind MIT. Die App als
+Paket ist „MIT-Code + Fill Art License 1.0 für die KI-gestützten
+Illustrationen“.
 Die Fill Art License 1.0 ist keine OSI-Lizenz; der Code bleibt OSI-konform MIT.
 
 Weitere Fremdkomponenten und die genauen Lizenztexte stehen in

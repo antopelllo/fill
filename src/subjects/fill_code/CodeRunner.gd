@@ -524,8 +524,8 @@ func _start_section() -> void:
 			str(first_task.get("section_title", "")),
 			lesson_mode
 		)
-	AnalyticsManager.start_session(SUBJECT_ID)
-	AnalyticsManager.record_section_started(SUBJECT_ID)
+	AnalyticsManager.start_session(SUBJECT_ID, _grade)
+	AnalyticsManager.record_section_started(SUBJECT_ID, _grade)
 	_load_task(0)
 
 
@@ -1336,13 +1336,13 @@ func _finish_attempt(correct: bool) -> void:
 	_set_commands_enabled(false)
 	if correct:
 		_correct += 1
-		AnalyticsManager.record_answer(SUBJECT_ID, true)
+		AnalyticsManager.record_answer(SUBJECT_ID, true, _grade)
 		SFXManager.play_success()
 		feedback_badge.texture = CHECK_ICON
 		fill_image.texture = FILL_CHEER
 	else:
 		_mistakes += 1
-		AnalyticsManager.record_answer(SUBJECT_ID, false)
+		AnalyticsManager.record_answer(SUBJECT_ID, false, _grade)
 		SFXManager.play_error()
 		feedback_badge.texture = CROSS_ICON
 		fill_image.texture = FILL_SAD
@@ -1385,7 +1385,7 @@ func _finish_section() -> void:
 			if FuehrerscheinManager.finish_launch(_launch, _correct, _tasks.size()):
 				CoinManager.add_coins(1)
 		else:
-			AnalyticsManager.record_section_completed(SUBJECT_ID)
+			AnalyticsManager.record_section_completed(SUBJECT_ID, _grade)
 			RewardManager.record_section_completed(SUBJECT_ID, str(_task.get("section_id", "")), str(_task.get("section_title", "")), _grade)
 			if not is_custom:
 				var should_advance := true

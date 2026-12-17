@@ -3,7 +3,7 @@
 Zentrale Datei-Map und Modul-Übersicht. Diese Datei ist die erste Anlaufstelle für
 Entwicklung und KI-gestützte Bugfixes: nur die hier gelisteten, betroffenen Dateien lesen.
 
-**Stand:** Schritt 6 abgeschlossen (FillCode, FillEnglish, Lemon Jump, Fill Catcher, Minigame-Hub) inkl. Vorschul-Visuals (Bilder-Rechnen & Mengen-Drag) und FillCode-Stufen 1–5. Neu: Aufgabentyp **`place_parts`** („An die richtige Stelle“) mit Bildpuzzle-Boards für Schneemann, Körper, Organe, Auto und Computer. Dazu der Aufgabentyp **`puzzle`** mit Zahlenhäusern, fehlenden Zahlen, Uhrzeit lesen, Zahlen nachspuren und Geräusch-zu-Bild-Ziehen.
+**Stand:** Schritt 6 abgeschlossen (FillCode, FillEnglish, Lemon Jump, Fill Catcher, Minigame-Hub) inkl. Vorschul-Visuals (Bilder-Rechnen & Mengen-Drag) und FillCode-Stufen 1–5. Neu: Aufgabentyp **`place_parts`** („An die richtige Stelle“) mit Bildpuzzle-Boards für Schneemann, Körper, Organe, Auto und Computer, der Aufgabentyp **`puzzle`** (Zahlenhäuser, fehlende Zahlen, Uhrzeit, Nachspuren, Geräusch-zu-Bild) und die **Wimmelwelt-Testfassung** (Suchen, Fakten, TTS, Fortschritt, Eltern-Werkstatt, `.fillwimmel`-Export).
 **Engine:** Godot 4.7 (GDScript), Landscape, Basisauflösung 1280x720,
 `canvas_items`-Stretch, `gl_compatibility`, Nearest-Filter für Pixel-Art.
 
@@ -103,7 +103,17 @@ res://
 │   ├── author_place_sections.py        ✅ place_parts-Abschnitte der Sach-JSONs pflegen
 │   ├── check_placement.gd              ✅ place_parts-Board, Drag-Nutzlast, Antworten, UI
 │   ├── check_puzzle.gd                 ✅ Puzzle-Arten, Numpad/Uhr/Trace/Drag, Generator
+│   ├── check_balance.gd                ✅ Waage: Prüfen-Knopf wird nach Gewichten aktiv
+│   ├── check_money_pay.gd              ✅ Geld bezahlen: Generator-Münzen, Prüfen-Knopf, Mathe K2
+│   ├── check_task_image.gd             ✅ Generator-Bild entfernen, Optionen-Schalter, kein Erben
+│   ├── check_scratchpad.gd             ✅ Notizblatt: Mathe-Flag, Generator, Packs, Overlay, Zeichnen/Radieren
 │   ├── check_math.gd                   ✅ Math-Generator-Test (71 Abschnitte × 50 × 10 Aufgaben)
+│   ├── check_number_line.gd            ✅ Zahlenstrahl: Live-Wert, Auswahl, Layout, K1/K4
+│   ├── check_dictation_context.gd      ✅ Diktat: Kontext + Wort (auch Generator-Aufgaben)
+│   ├── check_visual_choice.gd          ✅ Bilder + Auswahl: Zahlenauswahl, Legacy-Bilder, Vergleich
+│   ├── check_color_choice.gd           ✅ Farben wählen: Felder, Generator, Validierung, Packs
+│   ├── audit_task_types.gd             ✅ 41 Interaktionsfälle aller Aufgabentypen in LessonShell
+│   ├── audit_task_generator.gd         ✅ alle 34 Typen im Eltern-Generator (Auswahl/Vorschau)
 │   ├── check_credits.gd                ✅ Credits-Screen, Lizenztexte, Elternbereich-Button
 │   ├── check_save.gd                   ✅ PIN-Hash/-Migration/-Sperre, Backup-Fallback
 │   ├── check_content_packs.gd          ✅ Import, Override, Loader, Entfernen
@@ -111,6 +121,9 @@ res://
 │   ├── check_lesson_launch.gd          ✅ Direktstart einer Eltern-Lektion
 │   ├── check_lesson_launch_code.gd     ✅ Direktstart einer Creator-Code-Lektion
 │   ├── check_task_preview.gd           ✅ Testmodus im Aufgaben-Generator
+│   ├── check_task_generator_scroll.gd  ✅ Touch-Scroll im Aufgaben-Editor
+│   ├── check_learning_report.gd        ✅ Wochenreport, Kinderwechsel, Export
+│   ├── check_learning_report_scroll.gd ✅ Touch-Scroll im Wochenreport
 │   ├── export_task_types.gd            ✅ data/task_types.json aus TaskGenerator exportieren
 │   ├── generate_creator_task_types.py  ✅ creator/task_types.js erzeugen/prüfen
 │   ├── build_content_pack.py           ✅ Content-Paket bauen/prüfen
@@ -152,7 +165,7 @@ res://
     │   ├── FuehrerscheinView.tscn / .gd ✅ Wasserfarben-Reise: Modul-Knoten, Prüfungs-Flagge, Zertifikat-Emblem
     │   ├── CertificateView.tscn / .gd   ✅ Papier-Zertifikat, Druck-/Bildansicht
     │   ├── MainMenu.tscn / .gd          ✅ klassisches Fächer-Grid (weiterhin testbar, nicht mehr Einstieg)
-    │   ├── MinigameHub.tscn / .gd       ✅ Auswahl der 3 Mini-Games, Highscores, Münz-Gate
+    │   ├── MinigameHub.tscn / .gd       ✅ Auswahl der Mini-Games, Highscores, Münz-Gate (Wimmelwelt kostenlos)
     │   ├── SubjectTile.tscn / .gd       ✅ farbige Fächer-Kachel (dynamisch aus Registry)
     │   ├── ComingSoonView.tscn / .gd    ✅ Fill mit Holzschild, Zurück-Button
     │   ├── GradeSelector.tscn / .gd     ✅ Vorschule bis Klasse 4
@@ -168,6 +181,8 @@ res://
     │   ├── PlacementBoard.gd            ✅ Bildpuzzle-Board für place_parts (Felder, Teile, Vorbelegung)
     │   ├── PlacementSlot.gd             ✅ Zielfeld mit Schattenbild, Fokus-Dimming, Tap-/Drop-Ziel
     │   ├── PlacementPiece.gd            ✅ ziehbares Puzzle-Teil mit Bild, Label und Drag-Signalen
+    │   ├── ScratchpadCanvas.gd          ✅ Kästchenpapier (7-mm-Raster), Stift, Vektor-Radierer, Touch/Maus
+    │   ├── ScratchpadOverlay.gd         ✅ Vollbild-Notizblatt mit Stift/Radieren/Löschen/Fertig
     │   ├── NumberHouse.gd               ✅ gezeichnetes Zahlenhaus für puzzle
     │   └── CreditsView.tscn / .gd       ✅ „Über Fill & Lizenzen“ (Version, Reiter, Lizenztexte)
     │
@@ -176,14 +191,17 @@ res://
     │   ├── PinDialog.tscn / .gd         ✅ PIN-Eingabe + „PIN vergessen?“
     │   ├── PinSetup.tscn / .gd          ✅ 4-stellige PIN beim ersten Elternzugang/Reset
     │   ├── AdultMathReset.tscn / .gd    ✅ 17 × 4 als Erwachsenen-Hürde
-    │   ├── ParentDashboard.tscn / .gd   ✅ Übersicht, Toggle, Reset, Fächer-Tabs
+    │   ├── ParentDashboard.tscn / .gd   ✅ Übersicht, Kinder, Toggle, Reset, Fächer-Tabs
     │   ├── ContentPacksView.tscn / .gd ✅ Zusatzinhalte importieren/entfernen/bearbeiten
     │   ├── PackEditorView.tscn / .gd   ✅ Aufgaben eines Pakets lokal bearbeiten
     │   ├── TaskGenerator.tscn / .gd     ✅ Aufgaben-Generator (Sammlungen, Aufgabeneditor,
     │   │                                   Export als Content-Paket,
     │   │                                   alle Lesson-Typen, JSON-Export)
     │   ├── AssetPicker.tscn / .gd       ✅ Bild-/Audioauswahl für generierte Aufgaben
-    │   └── AnalyticsView.tscn / .gd     ✅ dynamische Auswertung pro Fach
+    │   ├── WimmelEditorView.tscn / .gd  ✅ Wimmel-Werkstatt (Upload, Hotspots, Fakten, Export)
+    │   ├── WimmelEditorCanvas.gd        ✅ Hotspot-Editor
+    │   ├── AnalyticsView.tscn / .gd     ✅ dynamische Auswertung pro Fach
+    │   └── LearningReport.tscn / .gd    ✅ Wochenreport, Heatmap, Kinder, Export
     │
     ├── subjects/
     │   ├── fill_math/
@@ -213,9 +231,18 @@ res://
     │   ├── lemon_jump/
     │   │   ├── LemonJump.tscn / .gd     ✅ vertikaler Endless-Jumper, Kamera, Score
     │   │   └── JumpPlatform.gd          ✅ statisch/bewegt/zerbrechlich/Feder
-    │   └── fill_catcher/
-    │       ├── FillCatcher.tscn / .gd   ✅ Drop-Catcher, Timer/Leben, Score
-    │       └── FallingItem.gd           ✅ Zitrone/Stern/Münze/Hindernis
+    │   ├── fill_catcher/
+    │   │   ├── FillCatcher.tscn / .gd   ✅ Drop-Catcher, Timer/Leben, Score
+    │   │   └── FallingItem.gd           ✅ Zitrone/Stern/Münze/Hindernis
+    │   └── wimmel/
+    │       ├── WimmelWorld.tscn / .gd    ✅ Katalog, Fundbuch, eigener Spielstart
+    │       ├── WimmelGame.tscn / .gd     ✅ Suche, Faktenkarten, Sterne, Fortschritt
+    │       ├── WimmelCanvas.gd           ✅ Pan/Zoom, Hotspots, Hinweise, Tastatur
+    │       ├── WimmelSchema.gd           ✅ Task-Schema, Normalisierung, Validierung
+    │       ├── WimmelProgress.gd         ✅ child-scoped Fortschritt + Fundbuch
+    │       ├── WimmelCatalog.gd          ✅ eingebaute Szenen laden
+    │       ├── WimmelPack.gd             ✅ .fillwimmel Export/Import
+    │       └── WimmelViewMath.gd         ✅ Koordinaten-/Zoom-Mathematik
 ```
 
 ## 3. Autoloads (Reihenfolge in `project.godot`)
@@ -235,6 +262,9 @@ res://
 11. `LayoutManager` – Fenster-/Rand-Anpassung (Desktop), Safe-Area (Mobile).
 12. `ReviewManager` – Spacing-Queue für falsch beantwortete JSON-Aufgaben
     (`review_queue`), Intervall 1/3/7/14/30 Tage, tägliche Wiederholungsrunde.
+    Speichert Prompt/Abschnitt/Fach/Klasse und liefert über
+    `get_pending_entries()`/`get_weakest_entries()` die konkrete Aufgabenliste
+    für das Eltern-Cockpit.
 13. `RewardManager` – sammelt Abschnittsfortschritt, vergibt 29 Fach-Sticker,
     5 Klassen-Medaillen und 6 Meister-Sticker (einmalige Münzbelohnung),
     Wochenauftrag (3 Abschnitte → Wochen-Trophäe + Münzen), Wochenstatistik;
@@ -250,6 +280,10 @@ res://
     nutzen denselben Wipe über `run_wipe()` als Overlay-Übergang.
 17. `LessonLaunchManager` – Katalog eigener Lektionen + Direktstart über
     `section_id`.
+18. `WeeklyPlanManager` – adaptiver 7-Tage-Plan aus offenen Wiederholungen,
+    nächsten Lernzielen und dem kindbezogenen `daily_learning_minutes`.
+19. `WimmelStore` – lokaler Bildspeicher für die Wimmel-Werkstatt
+    (`user://wimmel/`), Import/Re-Encoding/Cleanup, keine Netzwerkübertragung.
 
 ### Führerschein-Schicht
 
@@ -314,7 +348,7 @@ nächsten Start liegen und `save_data()` liefert `false`.
 Laden: `save_data.json` → `.bak` → `.tmp` → Defaults. Geladene Daten werden
 rekursiv mit den Defaults gemerged (fehlende neue Felder werden ergänzt).
 
-Signale: `data_loaded`, `data_saved`, `data_reset`.
+Signale: `data_loaded`, `data_saved`, `data_reset`, `child_switched`, `children_changed`.
 
 Wichtige API:
 
@@ -346,7 +380,15 @@ SaveManager.get_sfx_volume() / set_sfx_volume(0..1)
 SaveManager.get_media_volume() / set_media_volume(0..1)   # Tierstimmen/Geräusche/Audio
 SaveManager.get_highscore(game_id) / submit_highscore(game_id, score)
 SaveManager.get_subject_stats(subject_id) / set_subject_stats(...)
+SaveManager.get_grade_stats(subject_id, grade) / set_grade_stats(...)
 SaveManager.get_completed_sections() / set_completed_sections(int)
+SaveManager.get_daily_history() / get_recent_days(n) / get_recent_totals(n)
+SaveManager.record_daily_time(seconds)
+SaveManager.get_daily_learning_minutes() / set_daily_learning_minutes(5..60)
+SaveManager.get_child_profiles() / get_active_child_id() / get_child_limit()
+SaveManager.add_child_profile(name, avatar, grade) -> child_id
+SaveManager.switch_child(child_id) -> bool
+SaveManager.remove_child_profile(child_id) -> bool   # letztes Kind bleibt geschützt
 ```
 
 ### ContentPacks
@@ -468,13 +510,28 @@ Runner-Szene geladen, sonst öffnet sich `ComingSoonView`.
 Signale: `analytics_updated(subject_id)`, `learning_time_added(subject_id, seconds)`.
 
 ```gdscript
-AnalyticsManager.record_answer(subject_id, correct)
-AnalyticsManager.record_section_started(subject_id)
-AnalyticsManager.record_section_completed(subject_id)   # erhöht auch completed_sections
-AnalyticsManager.start_session(subject_id) / end_session(subject_id)
+AnalyticsManager.record_answer(subject_id, correct, grade := -1)
+AnalyticsManager.record_section_started(subject_id, grade := -1)
+AnalyticsManager.record_section_completed(subject_id, grade := -1)   # erhöht auch completed_sections
+AnalyticsManager.start_session(subject_id, grade := -1) / end_session(subject_id)
 AnalyticsManager.get_stats(subject_id) / get_accuracy(subject_id)
+AnalyticsManager.get_grade_stats(subject_id, grade) / get_grade_accuracy(subject_id, grade)
 AnalyticsManager.get_overall_accuracy() / get_total_learning_time()
 ```
+
+### WeeklyPlanManager
+
+```gdscript
+WeeklyPlanManager.build_weekly_plan(day_count := 7) -> Dictionary
+# -> { days: [...], totals: {reviews, new_sections, minutes, open_reviews, unscheduled_reviews},
+#      daily_minutes, today }
+```
+
+Verteilt offene Wiederholungen nach Fälligkeit/Fehlversuchen und danach die
+nächsten Abschnitte je Fach auf die Plantage. Pro Tag gilt
+`daily_learning_minutes` pro Kind (5–60, UI: 5/10/15/20/30), maximal
+zwei neue Abschnitte; Restzeit wird als Puffer bzw. freier Tag ausgewiesen.
+Der Plan wird bei jedem Report-Aufbau neu berechnet und ist damit adaptiv.
 
 ### TTSManager
 
@@ -531,15 +588,17 @@ Der Autoload lädt `assets/audio/music/fill_study_loop.ogg` (72 s, 80 BPM,
 C-Dur) und spielt ihn über einen eigenen `AudioStreamPlayer` mit
 `loop = true` und 2,5 s Fade-in. Er läuft über Szenenwechsel hinweg weiter.
 
-- **Lautstärke:** `settings.music_volume`, Standard 1.0; die App mischt den
-  Loop mit `BASE_GAIN_DB = -9.0` bewusst unter die Effekte.
+- **Lautstärke:** `settings.music_volume`, Standard 0.2 (20 %); die App
+  mischt den Loop mit `BASE_GAIN_DB = -9.0` bewusst unter die Effekte.
 - **Elternbereich:** Regler **Ton → Musik** (Prozentanzeige, direkte
   Reaktion). Beim Einstellen wird `MusicManager.set_volume()` aufgerufen.
 - **Headless-Tests:** Im Headless-Modus wird der Stream geladen und geprüft,
   aber nicht abgespielt (kein Audio-Thread-Leak).
 - **Quelle:** vollständig synthetisch mit `tools/generate_study_music.py`;
-  MIDI-Arrangement unter `music_source/fill_study_loop.mid`; Lizenz MIT.
-  Details: `assets/audio/music/README.md`.
+  MIDI-Arrangement unter `music_source/fill_study_loop.mid`; Lizenz MIT,
+  Copyright (c) 2026 Fill contributors. Lizenztext:
+  `LICENSES/MUSIC.md` und `assets/audio/music/LICENSE`; Details:
+  `assets/audio/music/README.md`.
 - **Check:** `tools/check_audio.gd` prüft OGG, Loop-Flag, Länge und
   Lautstärke-Speicherung.
 
@@ -551,6 +610,20 @@ C-Dur) und spielt ihn über einen eigenen `AudioStreamPlayer` mit
   "coins": 0,
   "selected_grade": 0,
   "completed_sections": 0,
+  "daily_learning_minutes": 15,
+  "children": [
+    {"id": "child_1", "name": "Lena", "avatar": "avatar_001", "grade": 2}
+  ],
+  "active_child_id": "child_1",
+  "child_snapshots": {},
+  "daily_stats": {
+    "date": "2026-12-13",
+    "questions": 0,
+    "correct": 0,
+    "sections": 0,
+    "time_seconds": 0
+  },
+  "daily_history": {},
   "section_progress": {
     "fill_deutsch": {
       "0": 0,
@@ -568,6 +641,7 @@ C-Dur) und spielt ihn über einen eigenen `AudioStreamPlayer` mit
     "minigames_enabled": true,
     "task_generator_enabled": false
   },
+  "grade_analytics": {},
   "subject_analytics": {
     "fill_math": {
       "sections_completed": 0,
@@ -595,10 +669,10 @@ C-Dur) und spielt ihn über einen eigenen `AudioStreamPlayer` mit
     "break_reminder_minutes": 0,
     "neural_voice_enabled": false,
     "neural_voice_initialized": false,
-    "sfx_volume": 1.0,
+    "sfx_volume": 0.2,
     "tts_volume": 1.0,
     "media_volume": 1.0,
-    "music_volume": 1.0
+    "music_volume": 0.2
   }
 }
 ```
@@ -611,6 +685,24 @@ Hinweise:
 - PIN ist eine Kindersicherung, keine Kryptografie (Spec-Vorgabe).
 - Neue Save-Felder zuerst in `SaveManager._build_defaults()` ergänzen; der Merge
   versorgt bestehende Spielstände automatisch.
+- `children`/`active_child_id`/`child_snapshots` bilden bis zu vier getrennte
+  Kinder-Spielstände. Die Top-Level-Felder sind immer das aktive Kind;
+  `child_snapshots[child_id]` enthält die inaktiven Werte der Schlüssel aus
+  `SaveManager.CHILD_SCOPED_KEYS` (inkl. `daily_learning_minutes`).
+  `switch_child()` tauscht sie atomar; `remove_child_profile()` löscht ein
+  Kind samt Snapshot und schaltet bei Bedarf auf das nächste um. Das letzte
+  Kind kann nicht gelöscht werden.
+- `daily_history` speichert bis zu 90 Tageswerte; `grade_analytics` hält
+  Aufgaben, richtige Antworten, Zeit und Abschnitte pro Fach und Klasse.
+  Der Lernreport (`src/parent_zone/LearningReport.gd`) liest daraus
+  Wochenwerte, Zeitverlauf und Heatmap und exportiert CSV/Markdown nach
+  `user://reports/`. Der adaptive Wochenplan (`WeeklyPlanManager`) verteilt
+  offene Wiederholungen und nächste Abschnitte auf 7 Tage; die konkrete
+  Aufgabenliste kommt aus `ReviewManager.get_weakest_entries()`.
+- `ReviewManager.get_pending_entries(only_due, max_count)` liefert
+  `{task_id, subject, grade, prompt, section_title, due, interval, lapses}`
+  für alte und neue Queue-Einträge (alte werden über den Aufgabenindex
+  aufgelöst).
 
 ## 5. UI-Framework & Assets
 
@@ -670,13 +762,24 @@ eine Münze + Belohnungsanimation; sonst 0 Münzen und Neustart-Aufforderung.
 2. `LessonShell.set_task()` wählt anhand `task.type` den Eingabemodus:
    `numpad` (Math), `visual_numpad` (Icon-Gruppen + Numpad, auch eine einzelne
    Gruppe mit `right: 0`/`operator: ""`), `visual_choice` (Icon-Gruppen +
-   Choice), `order` (Kacheln in eine Slot-Reihe, Tippen/Drag), `dictation`
+   Zahlen-/Text-Choice, Bild-Antworten werden ignoriert), `color_choice`
+   (Farbfelder, Direktantwort per Tap, `choices` mit `color`/`hide_label`),
+   `order` (Kacheln in eine Slot-Reihe, Tippen/Drag), `dictation`
    (JSON-Diktat), `choice`, `drag`, `drag_count` (Mengen-Drag mit mehreren
    Items), `place_parts` (Teile an die richtige Stelle im Bild ziehen oder
    antippen), `puzzle` (Zahlenhaus, fehlende Zahl, Uhrzeit lesen, Zahl
    nachspuren, Geräusch zu Bild ziehen) oder `audio`. Alle Typen können
    `prompt_image` (max. ~96 px, Nearest) und `passage` (scrollbar, 22 px) tragen;
-   der Vorlese-Button liest Passage + Prompt. Choice-Objekte mit `color` werden
+   der Vorlese-Button liest Passage + Prompt. Aufgaben mit `scratchpad: true`
+   zeigen rechts den Button **Notizblatt**; er öffnet `ScratchpadOverlay`
+   (z_index 200) über der gesamten LessonShell. Die normierten Striche in
+   `ScratchpadCanvas` bleiben beim Schließen/Öffnen innerhalb der Aufgabe
+   erhalten; `LessonShell.set_task()` entfernt das Overlay und leert damit
+   die Zeichnung. Der Radierer entfernt Punktfolgen aus den Strichen, statt
+   weiß darüberzumalen, damit das Kästchenraster sichtbar bleibt. Schriftliche
+   Mathe-Aufgaben setzen `scratchpad: true` in `MathGenerator._numpad_task()`;
+   alle anderen Aufgaben können es explizit setzen.
+   Choice-Objekte mit `color` werden
    als Farbfelder dargestellt (`hide_label` blendet die Beschriftung aus, das
    Antippen liest das Label). FillCode nutzt einen eigenen Runner mit
    `task.type = code` (5x5-Grid) und den Modi `move`, `collect`, `debug` und
@@ -797,7 +900,10 @@ Farbfeld-Buttons), `drag` (Snap-in/Tap-to-place, Text oder Bild), `audio`
 (Custom-Sound oder Tierstimme + Choice; `animal: "<id>"` spielt
 `res://assets/audio/animals/<id>.ogg` aus `data/animal_sounds.json`). Vorschul-Aufgaben nutzen zusätzlich `visual_numpad`
 (Icon-Gruppen + Numpad; `right: 0` und `operator: ""` für eine Zähl-Gruppe),
-`visual_choice` (Icon-Gruppen + Choice-Buttons), `order` (gemischte Kacheln in
+`visual_choice` (Icon-Gruppen + Zahlen-/Text-Buttons; Bild-/Farb-Antworten
+werden als Text behandelt), `color_choice` (Farbfelder aus
+`choices[{value,label,color,hide_label}]`, Direktantwort ohne Prüfen-Knopf),
+`order` (gemischte Kacheln in
 eine Reihe von Slots; Tippen = nächster freier Slot, Tippen im Slot = zurück,
 Drag-and-Drop; Antwort = Slot-Werte mit `joiner` verbunden; max. 6 Kacheln) und
 `drag_count` (mehrere DragTiles in eine zählende DropZone; Antwort = Anzahl).
@@ -805,12 +911,13 @@ Drag-and-Drop; Antwort = Slot-Werte mit `joiner` verbunden; max. 6 Kacheln) und
 Neue Interaktionen (Antwort bleibt ein String über `answer_submitted`):
 `match_pairs`/`memory` (`pairs`, Antwort `links:rechts|…`),
 `sort_bins` (`bins`, `tiles`, Antwort `bin:wert,wert|…`),
-`scene_tap` (`items` oder `scene_image`+`hotspots`, `command`, Antwort = id),
+`scene_tap` (`items` oder `scene_image`+`hotspots` auf 720×400-Bühne, `command`, Antwort = id),
 `story` (`cards` + `questions`, Antwort = Kartenreihenfolge `>` + `|` + Antworten),
 `spot_error` (`tokens`, `wrong_index`, `fix_choices`, Antwort `index:fix`),
-`teach_fill` (Choice mit Begründung), `number_line` (`min/max/target/tolerance`),
+`teach_fill` (Choice mit Begründung), `number_line` (`min/max/target/tolerance`;
+Slider mit großer Live-Anzeige „Aktuelle Zahl“ und Skala mit Zwischenwerten),
 `balance` (`left/weights`), `bar_model` (`parts/total/unknown`),
-`clock_set` (`hour/minute`, Antwort `HH:MM`), `money_pay` (`price_cents/coins`),
+`clock_set` (`hour` 0–23 für 12h/24h, `minute` in 5er-Schritten, Antwort `HH:MM`; Ziffernblatt mit 24h-Innenring), `money_pay` (`price_cents/coins`),
 `trace` (`glyph/waypoints`), `tap_rhythm` (`taps`) und
 `place_parts` (`pieces`, `slots`, `prefilled`, `board_image`, `board_aspect`,
 `show_ghosts`, `explanation`; Antwort = sortierte Zuordnung
@@ -839,8 +946,10 @@ FillCode-JSONs (`code_k1`–`code_k4.json`) verwenden `type: code` mit `start`,
 (Zielfelder zum Einsammeln) und `initial_commands` (vorbelegtes, fehlerhaftes
 Programm für Debug-Aufgaben).
 `choices` dürfen Strings oder Objekte `{"value","label","image","color","hide_label"}` sein. `spoken`
-ist der Vorlesetext für Diktate; `context` ist ein optionaler Kontextsatz, den
-der Vorlese-Button zusammen mit dem Wort über TTS vorliest. `LessonLoader` übernimmt die
+ist der Vorlesetext für Diktate; fehlt er bei `dictation` (z. B. bei
+Eltern-Generator-Aufgaben), wird `answer` als Diktatwort gesprochen. `context`
+ist ein optionaler Kontextsatz, den der Vorlese-Button zusammen mit dem Wort
+über TTS vorliest. `LessonLoader` übernimmt die
 Lesson-`language` in jede Aufgabe. `spoken_language` steuert gesprochene
 Diktat-/Audio-Texte (Default: `de` bei Diktat/Mathe, Lesson-Sprache bei `audio`);
 `choice_language` steuert Choice-/Drag-Labels (Default: Lesson-Sprache).
@@ -885,21 +994,33 @@ Der Generator-Editor unterstützt alle Lesson-Typen aus `LessonShell`
 `sort_bins`, `size_tap`, `scene_tap`, `story`, `spot_error`, `teach_fill`,
 `number_line`, `balance`, `bar_model`, `clock_set`, `money_pay`, `trace`,
 `tap_rhythm`, `experiment`, `scenario`, `source_check`, `learn_quiz`,
-`place_parts`, `puzzle`) sowie `code` für FillCode. Die Typdefinitionen liegen
-gemeinsam in `data/task_types.json` (erzeugt aus `TaskGenerator.TASK_TYPES`);
-`tools/generate_creator_task_types.py` schreibt daraus
-`creator/task_types.js`. Der eigenständige HTML-Creator rendert daraus alle
-Typen: häufige Felder als echte Eingaben, komplexe Feldtypen als JSON-Editor
-mit Vorlage. `puzzle`, `place_parts` und `size_tap` haben zusätzlich eigene
-Formulare und automatische Lösungsberechnung.
+`puzzle`) sowie `code` für FillCode. **`place_parts`** ist für neue Aufgaben
+im Eltern-Generator ausgeblendet (JSON-Teile/Felder zu technisch);
+`_fill_task_form()` nimmt den eigenen Typ aber in `_available_types(task_type)`
+auf, sodass bestehende `place_parts`-Aufgaben weiter bearbeitbar bleiben.
+Die Typdefinitionen liegen gemeinsam in `data/task_types.json` (erzeugt aus
+`TaskGenerator.TASK_TYPES`); `tools/generate_creator_task_types.py` schreibt
+daraus `creator/task_types.js`. Der eigenständige HTML-Creator rendert daraus
+alle Typen: häufige Felder als echte Eingaben, komplexe Feldtypen als
+JSON-Editor mit Vorlage. `puzzle` heißt in beiden Editoren jetzt
+**„Zahlenhaus“**: Für neue Aufgaben zeigt der Eltern-Generator nur Dachzahl,
+linkes/rechtes Fenster und fehlende Seite (`PUZZLE_NUMBER_HOUSE_FIELDS`), der
+HTML-Creator blendet die Arten-Auswahl aus. Bestehende Aufgaben/Entwürfe
+anderer Puzzle-Arten bleiben editierbar; `LessonShell`, Validator und
+Mathe-Generator unterstützen weiterhin alle fünf Arten (`number_house`,
+`missing_number`, `clock_read`, `number_trace`, `sound_picture`).
+`place_parts` und `size_tap` haben zusätzlich eigene Formulare und automatische
+Lösungsberechnung. Die gemeinsame Option `scratchpad` (Wahrheitswert) ist in
+`COMMON_KEYS` und im HTML-Creator als Checkbox **„Notizblatt anbieten“**
+verfügbar, wird im Aufgabeneditor immer angezeigt, in der Vorschau als
+Notizblatt-Hinweis dargestellt und von `ContentPacks`/`validate_lessons.py`
+als Boolean geprüft.
 Der Eltern-Generator zeigt außerdem eine Live-Vorschau der aktuellen Aufgabe
 (Prompt, Antworten, Zahlenhaus, Uhr, Nachspur-Ziffer, Tierstimme) und berechnet
 die Lösung während der Eingabe. Die Masken sind klick-/listenbasiert (Körbe und Karten,
 Bilder, Paare, Fragen, Schritte, Prüfpunkte, Münzen, Start/Ziel); für
 `place_parts` werden Teile und Felder als JSON eingetragen, die Antwort wird
-automatisch aus den Feldern berechnet. Für `puzzle` wählt der Editor die
-Puzzle-Art und zeigt die passenden Felder für Zahlenhaus, Rechnung, Uhr,
-Nachspuren und Tierstimme. Ein optionaler Expertenmodus blendet
+automatisch aus den Feldern berechnet. Ein optionaler Expertenmodus blendet
 zusätzliches JSON für Sonderfälle ein. Jede Aufgabe kann
 einzeln gelöscht werden; ist die letzte Aufgabe entfernt, wird die JSON-Datei
 mit entfernt. Bilder werden über `AssetPicker` aus `data/picture_index.json`,

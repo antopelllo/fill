@@ -95,7 +95,7 @@ text = "Mini-Spiele"
 
 [node name="SubtitleLabel" type="Label" parent="RootMargin/VBox/Header/TitleBox"]
 layout_mode = 2
-text = "Wähle ein Spiel. Jeder Versuch kostet eine Münze."
+text = "Mini-Spiele kosten eine Münze. Fills Wimmelwelt ist kostenlos."
 
 [node name="Spacer" type="Control" parent="RootMargin/VBox/Header"]
 layout_mode = 2

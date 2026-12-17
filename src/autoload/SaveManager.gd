@@ -3,6 +3,8 @@ extends Node
 signal data_loaded
 signal data_saved
 signal data_reset
+signal child_switched(child_id: String)
+signal children_changed
 
 const SAVE_PATH := "user://save_data.json"
 const TMP_PATH := "user://save_data.json.tmp"
@@ -16,8 +18,26 @@ const PIN_SALT_BYTES := 16
 const PIN_MAX_ATTEMPTS := 5
 const PIN_LOCK_START_SECONDS := 30
 const PIN_LOCK_MAX_SECONDS := 300
+const CHILD_LIMIT := 4
+const DAILY_HISTORY_DAYS := 90
+const CHILD_SCOPED_KEYS := [
+	"profile", "coins", "selected_grade", "last_lesson", "completed_sections",
+	"daily_stats", "daily_history", "section_progress", "subject_analytics",
+	"grade_analytics", "highscores", "review_queue", "review_history",
+	"stickers", "certificates", "fuehrerscheine", "weekly_quest", "weekly_stats",
+	"wimmel", "daily_learning_minutes"
+]
 
 const SUBJECT_STATS_DEFAULTS := {
+	"sections_completed": 0,
+	"sections_attempted": 0,
+	"total_questions": 0,
+	"correct_answers": 0,
+	"total_time_seconds": 0,
+	"last_played": 0
+}
+
+const GRADE_STATS_DEFAULTS := {
 	"sections_completed": 0,
 	"sections_attempted": 0,
 	"total_questions": 0,
@@ -83,6 +103,7 @@ func load_data() -> void:
 			save_data()
 	else:
 		_data = _build_defaults()
+		_migrate_data()
 		save_data()
 	data_loaded.emit()
 
@@ -112,6 +133,79 @@ func _migrate_data() -> bool:
 		parent.erase("pin")
 		_data["parent_settings"] = parent
 		changed = true
+	# Mehrmand-Spielstände und neue Auswertungen für alte Saves ergänzen.
+	var legacy_parent := get_section("parent_settings")
+	if legacy_parent.has("daily_learning_minutes"):
+		_data["daily_learning_minutes"] = clampi(int(legacy_parent.get("daily_learning_minutes", 15)), 5, 60)
+		legacy_parent.erase("daily_learning_minutes")
+		_data["parent_settings"] = legacy_parent
+		changed = true
+	if not (_data.has("daily_learning_minutes")):
+		_data["daily_learning_minutes"] = 15
+		changed = true
+	if not (_data.get("daily_history", null) is Dictionary):
+		_data["daily_history"] = {}
+		changed = true
+	if (_data.get("daily_history", {}) as Dictionary).is_empty():
+		var current_day := get_section("daily_stats")
+		if str(current_day.get("date", "")) == _today_key():
+			var day_questions := int(current_day.get("questions", 0))
+			var day_time := int(current_day.get("time_seconds", 0))
+			if day_questions > 0 or day_time > 0 or int(current_day.get("sections", 0)) > 0:
+				var seeded := _daily_defaults()
+				seeded["date"] = _today_key()
+				seeded["questions"] = day_questions
+				seeded["correct"] = int(current_day.get("correct", 0))
+				seeded["sections"] = int(current_day.get("sections", 0))
+				seeded["time_seconds"] = day_time
+				_data["daily_history"] = {_today_key(): seeded}
+				changed = true
+	if not (_data.get("grade_analytics", null) is Dictionary):
+		_data["grade_analytics"] = {}
+		changed = true
+	if (_data.get("grade_analytics", {}) as Dictionary).is_empty():
+		var subject_stats := get_section("subject_analytics")
+		if not subject_stats.is_empty():
+			var seeded_grades := {}
+			for subject_id in subject_stats.keys():
+				var subject_entry: Variant = subject_stats[subject_id]
+				if subject_entry is Dictionary:
+					seeded_grades[str(subject_id)] = {str(get_selected_grade()): (subject_entry as Dictionary).duplicate(true)}
+			if not seeded_grades.is_empty():
+				_data["grade_analytics"] = seeded_grades
+				changed = true
+	if not (_data.get("child_snapshots", null) is Dictionary):
+		_data["child_snapshots"] = {}
+		changed = true
+	var children_value: Variant = _data.get("children", [])
+	if not (children_value is Array) or (children_value as Array).is_empty():
+		var active_id := _new_child_id()
+		var profile := get_section("profile")
+		var child := {
+			"id": active_id,
+			"name": str(profile.get("name", "")).strip_edges(),
+			"avatar": str(profile.get("avatar", "avatar_001")),
+			"grade": get_selected_grade(),
+			"created": int(Time.get_unix_time_from_system())
+		}
+		if str(child.get("name", "")).is_empty():
+			child["name"] = "Kind 1"
+		_data["children"] = [child]
+		_data["active_child_id"] = active_id
+		changed = true
+	else:
+		var children := children_value as Array
+		var active_id := str(_data.get("active_child_id", ""))
+		var valid_ids: Array[String] = []
+		for entry in children:
+			if entry is Dictionary:
+				var id := str((entry as Dictionary).get("id", ""))
+				if not id.is_empty():
+					valid_ids.append(id)
+		if active_id.is_empty() or not valid_ids.has(active_id):
+			_data["active_child_id"] = valid_ids[0] if not valid_ids.is_empty() else ""
+			changed = true
+	_sync_active_child_meta()
 	return changed
 
 
@@ -161,6 +255,7 @@ func request_save() -> void:
 
 func reset_data() -> void:
 	_data = _build_defaults()
+	_migrate_data()
 	save_data()
 	data_reset.emit()
 	data_loaded.emit()
@@ -172,6 +267,7 @@ func reset_progress() -> void:
 	_data["completed_sections"] = 0
 	_data["section_progress"] = {}
 	_data["subject_analytics"] = {}
+	_data["grade_analytics"] = {}
 	_data["highscores"] = {}
 	_data["review_queue"] = {}
 	_data["review_history"] = {}
@@ -180,10 +276,232 @@ func reset_progress() -> void:
 	_data["fuehrerscheine"] = {}
 	_data["weekly_quest"] = {"week": 0, "sections": 0, "rewarded": false}
 	_data["weekly_stats"] = {"week": 0, "questions": 0, "correct": 0, "sections": 0, "time_seconds": 0}
-	_data["daily_stats"] = {"date": "", "questions": 0, "correct": 0, "sections": 0}
+	_data["daily_stats"] = {"date": "", "questions": 0, "correct": 0, "sections": 0, "time_seconds": 0}
+	_data["daily_history"] = {}
+	_sync_active_child_meta()
 	save_data()
 	data_reset.emit()
 	data_loaded.emit()
+
+
+func get_child_profiles() -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	var raw: Variant = _data.get("children", [])
+	if not (raw is Array):
+		return result
+	var active_id := get_active_child_id()
+	var profile := get_profile()
+	var profile_name := str(profile.get("name", "")).strip_edges()
+	for entry in raw as Array:
+		if not (entry is Dictionary):
+			continue
+		var child := (entry as Dictionary).duplicate(true)
+		if str(child.get("id", "")) == active_id:
+			if not profile_name.is_empty():
+				child["name"] = profile_name
+			child["avatar"] = get_profile_avatar()
+			child["grade"] = get_selected_grade()
+			child["active"] = true
+		else:
+			child["active"] = false
+		result.append(child)
+	return result
+
+
+func get_active_child_id() -> String:
+	return str(_data.get("active_child_id", ""))
+
+
+func get_child_limit() -> int:
+	return CHILD_LIMIT
+
+
+func get_active_child() -> Dictionary:
+	var active_id := get_active_child_id()
+	for child in get_child_profiles():
+		if str(child.get("id", "")) == active_id:
+			return child
+	return {}
+
+
+func add_child_profile(display_name: String, avatar: String = "avatar_001", grade: int = 0) -> String:
+	var children := get_child_profiles()
+	if children.size() >= CHILD_LIMIT:
+		return ""
+	_store_active_child()
+	var id := _new_child_id()
+	var safe_name := display_name.strip_edges().substr(0, 18)
+	if safe_name.is_empty():
+		safe_name = "Kind %d" % (children.size() + 1)
+	var snapshot := _default_child_snapshot(safe_name, avatar, grade)
+	var snapshots: Dictionary = _data.get("child_snapshots", {})
+	snapshots[id] = snapshot
+	_data["child_snapshots"] = snapshots
+	var raw: Array = _data.get("children", [])
+	raw.append({
+		"id": id,
+		"name": safe_name,
+		"avatar": avatar if is_valid_avatar(avatar) and avatar != "custom" else "avatar_001",
+		"grade": clampi(grade, 0, 4),
+		"created": int(Time.get_unix_time_from_system())
+	})
+	_data["children"] = raw
+	_data["active_child_id"] = id
+	_apply_child_snapshot(snapshot)
+	save_data()
+	children_changed.emit()
+	child_switched.emit(id)
+	data_loaded.emit()
+	return id
+
+
+func switch_child(child_id: String) -> bool:
+	if child_id.is_empty() or child_id == get_active_child_id():
+		return false
+	var snapshots: Dictionary = _data.get("child_snapshots", {})
+	if not snapshots.has(child_id):
+		return false
+	_store_active_child()
+	snapshots = _data.get("child_snapshots", {})
+	var snapshot: Variant = snapshots.get(child_id, {})
+	if not (snapshot is Dictionary):
+		return false
+	_apply_child_snapshot(snapshot as Dictionary)
+	_data["active_child_id"] = child_id
+	_sync_active_child_meta()
+	save_data()
+	children_changed.emit()
+	child_switched.emit(child_id)
+	data_loaded.emit()
+	return true
+
+
+func remove_child_profile(child_id: String) -> bool:
+	if child_id.is_empty():
+		return false
+	var raw: Variant = _data.get("children", [])
+	if not (raw is Array):
+		return false
+	var children := raw as Array
+	if children.size() <= 1:
+		return false
+	var remove_index := -1
+	for index in children.size():
+		if children[index] is Dictionary and str((children[index] as Dictionary).get("id", "")) == child_id:
+			remove_index = index
+			break
+	if remove_index < 0:
+		return false
+	var was_active := child_id == get_active_child_id()
+	if not was_active:
+		_store_active_child()
+	var snapshots: Dictionary = _data.get("child_snapshots", {})
+	snapshots.erase(child_id)
+	children.remove_at(remove_index)
+	_data["children"] = children
+	_data["child_snapshots"] = snapshots
+	if was_active:
+		var next_id := ""
+		for entry in children:
+			if entry is Dictionary:
+				next_id = str((entry as Dictionary).get("id", ""))
+				if not next_id.is_empty():
+					break
+		if next_id.is_empty():
+			return false
+		_data["active_child_id"] = next_id
+		var next_snapshot_value: Variant = snapshots.get(next_id, {})
+		var next_snapshot: Dictionary = next_snapshot_value if next_snapshot_value is Dictionary else {}
+		_apply_child_snapshot(next_snapshot)
+		_sync_active_child_meta()
+		save_data()
+		children_changed.emit()
+		child_switched.emit(next_id)
+		data_loaded.emit()
+	else:
+		_sync_active_child_meta()
+		save_data()
+		children_changed.emit()
+	return true
+
+
+func _store_active_child() -> void:
+	var active_id := get_active_child_id()
+	if active_id.is_empty():
+		return
+	var snapshot: Dictionary = {}
+	for key in CHILD_SCOPED_KEYS:
+		var value: Variant = _data.get(key, null)
+		snapshot[key] = value.duplicate(true) if value is Dictionary or value is Array else value
+	var snapshots: Dictionary = _data.get("child_snapshots", {})
+	snapshots[active_id] = snapshot
+	_data["child_snapshots"] = snapshots
+	_sync_active_child_meta()
+
+
+func _apply_child_snapshot(snapshot: Dictionary) -> void:
+	var defaults := _build_defaults()
+	for key in CHILD_SCOPED_KEYS:
+		var value: Variant = snapshot.get(key, defaults.get(key, null))
+		_data[key] = value.duplicate(true) if value is Dictionary or value is Array else value
+	_data["profile"] = _merge_dicts(
+		_data.get("profile", {}) as Dictionary if _data.get("profile", {}) is Dictionary else {},
+		defaults.get("profile", {}) as Dictionary
+	)
+
+
+func _default_child_snapshot(display_name: String, avatar: String, grade: int) -> Dictionary:
+	var defaults := _build_defaults()
+	var snapshot: Dictionary = {}
+	for key in CHILD_SCOPED_KEYS:
+		var value: Variant = defaults.get(key, null)
+		snapshot[key] = value.duplicate(true) if value is Dictionary or value is Array else value
+	var safe_avatar := avatar if is_valid_avatar(avatar) and avatar != "custom" else "avatar_001"
+	snapshot["profile"] = {
+		"name": display_name.strip_edges().substr(0, 18),
+		"avatar": safe_avatar,
+		"onboarded": true
+	}
+	snapshot["selected_grade"] = clampi(grade, 0, 4)
+	return snapshot
+
+
+func _sync_active_child_meta() -> void:
+	var active_id := get_active_child_id()
+	if active_id.is_empty():
+		return
+	var raw: Variant = _data.get("children", [])
+	if not (raw is Array):
+		return
+	var children := raw as Array
+	var profile := get_profile()
+	var profile_name := str(profile.get("name", "")).strip_edges()
+	for index in children.size():
+		if not (children[index] is Dictionary):
+			continue
+		var entry := children[index] as Dictionary
+		if str(entry.get("id", "")) != active_id:
+			continue
+		if not profile_name.is_empty():
+			entry["name"] = profile_name
+		entry["avatar"] = get_profile_avatar()
+		entry["grade"] = get_selected_grade()
+		children[index] = entry
+		break
+	_data["children"] = children
+
+
+func _new_child_id() -> String:
+	var raw: Variant = _data.get("children", [])
+	var highest := 0
+	if raw is Array:
+		for entry in raw as Array:
+			if not (entry is Dictionary):
+				continue
+			var id := str((entry as Dictionary).get("id", ""))
+			if id.begins_with("child_") and id.substr(6).is_valid_int():
+				highest = maxi(highest, int(id.substr(6)))
+	return "child_%d" % (highest + 1)
 
 
 func get_data() -> Dictionary:
@@ -230,6 +548,7 @@ func get_selected_grade() -> int:
 
 func set_selected_grade(grade: int) -> void:
 	_data["selected_grade"] = clampi(grade, 0, 4)
+	_sync_active_child_meta()
 	request_save()
 
 
@@ -266,6 +585,7 @@ func get_profile_name() -> String:
 func set_profile_name(name: String) -> void:
 	var cleaned := name.strip_edges().substr(0, 18)
 	set_section_value("profile", "name", cleaned, false)
+	_sync_active_child_meta()
 
 
 func is_valid_avatar(avatar: String) -> bool:
@@ -291,6 +611,7 @@ func set_profile_avatar(avatar: String) -> void:
 		if profile is Dictionary and profile.has("avatar_config"):
 			profile.erase("avatar_config")
 			set_section_value("profile", "avatar_config", null, false)
+	_sync_active_child_meta()
 
 
 func get_profile_avatar_config() -> Dictionary:
@@ -301,6 +622,7 @@ func get_profile_avatar_config() -> Dictionary:
 
 func set_profile_avatar_config(config: Dictionary) -> void:
 	set_section_value("profile", "avatar_config", config.duplicate(true), false)
+	_sync_active_child_meta()
 
 
 func is_profile_onboarded() -> bool:
@@ -325,6 +647,7 @@ func complete_profile_setup(name: String, avatar: String, grade: int, avatar_con
 		profile_data["avatar"] = "girl"
 	_data["profile"] = profile_data
 	_data["selected_grade"] = clampi(grade, 0, 4)
+	_sync_active_child_meta()
 	save_data()
 
 
@@ -332,13 +655,42 @@ func _today_key() -> String:
 	return Time.get_date_string_from_system()
 
 
+func _daily_defaults() -> Dictionary:
+	return {"date": "", "questions": 0, "correct": 0, "sections": 0, "time_seconds": 0}
+
+
 func get_daily_stats() -> Dictionary:
 	var stats: Dictionary = get_section("daily_stats")
 	if str(stats.get("date", "")) != _today_key():
-		stats = {"date": _today_key(), "questions": 0, "correct": 0, "sections": 0}
+		stats = _daily_defaults()
+		stats["date"] = _today_key()
 		_data["daily_stats"] = stats
 		request_save()
+	for key in _daily_defaults().keys():
+		if not stats.has(key):
+			stats[key] = _daily_defaults()[key]
 	return stats.duplicate(true)
+
+
+func _daily_history_entry(history: Dictionary, date_key: String) -> Dictionary:
+	var entry: Variant = history.get(date_key, null)
+	if not (entry is Dictionary):
+		entry = _daily_defaults()
+		(entry as Dictionary)["date"] = date_key
+	return (entry as Dictionary).duplicate(true)
+
+
+func _store_daily_history(date_key: String, entry: Dictionary) -> void:
+	var history: Dictionary = get_root("daily_history", {})
+	if not (history is Dictionary):
+		history = {}
+	history[date_key] = entry.duplicate(true)
+	var keys: Array = history.keys()
+	keys.sort()
+	while keys.size() > DAILY_HISTORY_DAYS:
+		history.erase(str(keys[0]))
+		keys.pop_front()
+	_data["daily_history"] = history
 
 
 func record_daily_answer(correct: bool) -> void:
@@ -347,6 +699,15 @@ func record_daily_answer(correct: bool) -> void:
 	if correct:
 		stats["correct"] = int(stats.get("correct", 0)) + 1
 	_data["daily_stats"] = stats
+	var date_key := _today_key()
+	var history: Dictionary = get_root("daily_history", {})
+	if not (history is Dictionary):
+		history = {}
+	var day := _daily_history_entry(history, date_key)
+	day["questions"] = int(day.get("questions", 0)) + 1
+	if correct:
+		day["correct"] = int(day.get("correct", 0)) + 1
+	_store_daily_history(date_key, day)
 	request_save()
 
 
@@ -354,11 +715,82 @@ func record_daily_section() -> void:
 	var stats := get_daily_stats()
 	stats["sections"] = int(stats.get("sections", 0)) + 1
 	_data["daily_stats"] = stats
+	var date_key := _today_key()
+	var history: Dictionary = get_root("daily_history", {})
+	if not (history is Dictionary):
+		history = {}
+	var day := _daily_history_entry(history, date_key)
+	day["sections"] = int(day.get("sections", 0)) + 1
+	_store_daily_history(date_key, day)
 	request_save()
+
+
+func record_daily_time(seconds: float) -> void:
+	var rounded := maxi(0, int(round(seconds)))
+	if rounded <= 0:
+		return
+	var stats := get_daily_stats()
+	stats["time_seconds"] = int(stats.get("time_seconds", 0)) + rounded
+	_data["daily_stats"] = stats
+	var date_key := _today_key()
+	var history: Dictionary = get_root("daily_history", {})
+	if not (history is Dictionary):
+		history = {}
+	var day := _daily_history_entry(history, date_key)
+	day["time_seconds"] = int(day.get("time_seconds", 0)) + rounded
+	_store_daily_history(date_key, day)
+	request_save()
+
+
+func get_daily_history() -> Dictionary:
+	var value: Variant = get_root("daily_history", {})
+	return (value as Dictionary).duplicate(true) if value is Dictionary else {}
+
+
+func get_recent_days(day_count: int = 7) -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	var history := get_daily_history()
+	var now := int(Time.get_unix_time_from_system())
+	var zone := Time.get_time_zone_from_system()
+	var bias_seconds := int(zone.get("bias", 0)) * 60
+	var weekday_labels := ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"]
+	for offset in range(maxi(1, day_count) - 1, -1, -1):
+		var local_unix_day := now + bias_seconds - offset * 86400
+		var date_key := Time.get_date_string_from_unix_time(local_unix_day)
+		var entry := _daily_history_entry(history, date_key)
+		var datetime := Time.get_datetime_dict_from_unix_time(local_unix_day)
+		entry["date"] = date_key
+		entry["weekday"] = weekday_labels[clampi(int(datetime.get("weekday", 0)), 0, 6)]
+		result.append(entry)
+	return result
+
+
+func get_recent_totals(day_count: int = 7) -> Dictionary:
+	var totals := {"questions": 0, "correct": 0, "sections": 0, "time_seconds": 0, "active_days": 0}
+	for day in get_recent_days(day_count):
+		var questions := int(day.get("questions", 0))
+		var time_seconds := int(day.get("time_seconds", 0))
+		if questions <= 0 and time_seconds <= 0 and int(day.get("sections", 0)) <= 0:
+			continue
+		totals["questions"] += questions
+		totals["correct"] += int(day.get("correct", 0))
+		totals["sections"] += int(day.get("sections", 0))
+		totals["time_seconds"] += time_seconds
+		totals["active_days"] += 1
+	return totals
 
 
 func get_daily_goal() -> int:
 	return DAILY_GOAL_TASKS
+
+
+func get_daily_learning_minutes() -> int:
+	return clampi(int(_data.get("daily_learning_minutes", 15)), 5, 60)
+
+
+func set_daily_learning_minutes(minutes: int) -> void:
+	_data["daily_learning_minutes"] = clampi(minutes, 5, 60)
+	request_save()
 
 
 func get_completed_sections() -> int:
@@ -607,7 +1039,7 @@ func set_neural_voice_initialized() -> void:
 
 
 func get_sfx_volume() -> float:
-	return clampf(float(get_section_value("settings", "sfx_volume", 1.0)), 0.0, 1.0)
+	return clampf(float(get_section_value("settings", "sfx_volume", 0.2)), 0.0, 1.0)
 
 
 func set_sfx_volume(volume: float) -> void:
@@ -631,7 +1063,7 @@ func set_media_volume(volume: float) -> void:
 
 
 func get_music_volume() -> float:
-	return clampf(float(get_section_value("settings", "music_volume", 1.0)), 0.0, 1.0)
+	return clampf(float(get_section_value("settings", "music_volume", 0.2)), 0.0, 1.0)
 
 
 func set_music_volume(volume: float) -> void:
@@ -683,11 +1115,45 @@ func clear_subject_stats(subject_id: String) -> void:
 		request_save()
 
 
+func get_grade_stats(subject_id: String, grade: int) -> Dictionary:
+	var analytics: Dictionary = get_section("grade_analytics")
+	var subject_entry: Variant = analytics.get(subject_id, {})
+	var stored: Variant = (subject_entry as Dictionary).get(str(clampi(grade, 0, 4)), {}) if subject_entry is Dictionary else {}
+	var stats: Dictionary = GRADE_STATS_DEFAULTS.duplicate(true)
+	if stored is Dictionary:
+		for key in (stored as Dictionary).keys():
+			stats[key] = (stored as Dictionary)[key]
+	return stats
+
+
+func set_grade_stats(subject_id: String, grade: int, stats: Dictionary) -> void:
+	if subject_id.is_empty():
+		return
+	var analytics: Dictionary = get_section("grade_analytics")
+	var subject_entry: Dictionary = {}
+	var existing: Variant = analytics.get(subject_id, {})
+	if existing is Dictionary:
+		subject_entry = (existing as Dictionary).duplicate(true)
+	subject_entry[str(clampi(grade, 0, 4))] = stats.duplicate(true)
+	analytics[subject_id] = subject_entry
+	_data["grade_analytics"] = analytics
+	request_save()
+
+
+func clear_grade_stats(subject_id: String) -> void:
+	var analytics: Dictionary = get_section("grade_analytics")
+	if analytics.has(subject_id):
+		analytics.erase(subject_id)
+		_data["grade_analytics"] = analytics
+		request_save()
+
+
 func _build_defaults() -> Dictionary:
 	return {
 		"save_version": SAVE_VERSION,
 		"coins": 0,
 		"selected_grade": 0,
+		"daily_learning_minutes": 15,
 		"last_lesson": {},
 		"completed_sections": 0,
 		"profile": {
@@ -695,13 +1161,19 @@ func _build_defaults() -> Dictionary:
 			"avatar": "avatar_001",
 			"onboarded": false
 		},
+		"children": [],
+		"active_child_id": "",
+		"child_snapshots": {},
 		"daily_stats": {
 			"date": "",
 			"questions": 0,
 			"correct": 0,
-			"sections": 0
+			"sections": 0,
+			"time_seconds": 0
 		},
+		"daily_history": {},
 		"section_progress": {},
+		"grade_analytics": {},
 		"parent_settings": {
 			"pin": "",
 			"pin_hash": "",
@@ -723,6 +1195,7 @@ func _build_defaults() -> Dictionary:
 		"fuehrerscheine": {},
 		"weekly_quest": {"week": 0, "sections": 0, "rewarded": false},
 		"weekly_stats": {"week": 0, "questions": 0, "correct": 0, "sections": 0, "time_seconds": 0},
+		"wimmel": {"missions": {}, "album": {}},
 		"settings": {
 			"tts_enabled": true,
 			"tts_autoplay": false,
@@ -730,10 +1203,10 @@ func _build_defaults() -> Dictionary:
 			"break_reminder_minutes": 0,
 			"neural_voice_enabled": false,
 			"neural_voice_initialized": false,
-			"sfx_volume": 1.0,
+			"sfx_volume": 0.2,
 			"tts_volume": 1.0,
 			"media_volume": 1.0,
-			"music_volume": 1.0
+			"music_volume": 0.2
 		}
 	}
 

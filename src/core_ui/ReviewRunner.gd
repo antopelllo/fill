@@ -60,6 +60,9 @@ func _on_answer_submitted(answer: String) -> void:
 	if correct:
 		_correct += 1
 	RewardManager.record_answer(correct)
+	var review_subject := str(task.get("review_subject", ""))
+	if not review_subject.is_empty():
+		AnalyticsManager.record_answer(review_subject, correct, int(task.get("grade", -1)))
 	ReviewManager.mark_reviewed(str(task.get("review_id", "")), correct)
 	shell.show_feedback(correct)
 

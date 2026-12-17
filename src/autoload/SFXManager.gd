@@ -8,7 +8,7 @@ const SOUND_DIR := "res://assets/audio/sounds/"
 var _players: Array[AudioStreamPlayer] = []
 var _next_player := 0
 var _cache: Dictionary = {}
-var _volume := 1.0
+var _volume := 0.2
 var _media_volume := 1.0
 
 

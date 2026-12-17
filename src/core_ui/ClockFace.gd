@@ -3,6 +3,7 @@ extends Control
 
 var hour := 12
 var minute := 0
+var show_24h := false
 
 
 func _ready() -> void:
@@ -11,8 +12,13 @@ func _ready() -> void:
 
 
 func set_time(new_hour: int, new_minute: int) -> void:
-	hour = clampi(new_hour, 1, 12)
+	hour = posmod(new_hour, 24)
 	minute = clampi(new_minute, 0, 59)
+	queue_redraw()
+
+
+func set_show_24h(enabled: bool) -> void:
+	show_24h = enabled
 	queue_redraw()
 
 
@@ -41,6 +47,18 @@ func _draw() -> void:
 		var text_center := center + direction * (radius - 30.0 - radial_half)
 		var text_pos := Vector2(text_center.x - text_size.x * 0.5, text_center.y + baseline_offset)
 		draw_string(font, text_pos, number, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, FillTheme.TEAL_DEEP)
+	if show_24h:
+		var inner_font_size := 14
+		var inner_baseline_offset := (font.get_ascent(inner_font_size) - font.get_descent(inner_font_size)) * 0.5
+		for index in 12:
+			var angle := deg_to_rad(float(index) * 30.0 - 90.0)
+			var direction := Vector2(cos(angle), sin(angle))
+			var number := str(24 if index == 0 else index + 12)
+			var text_size := font.get_string_size(number, HORIZONTAL_ALIGNMENT_LEFT, -1, inner_font_size)
+			var radial_half := absf(direction.x) * text_size.x * 0.5 + absf(direction.y) * text_size.y * 0.5
+			var text_center := center + direction * (radius - 52.0 - radial_half)
+			var text_pos := Vector2(text_center.x - text_size.x * 0.5, text_center.y + inner_baseline_offset)
+			draw_string(font, text_pos, number, HORIZONTAL_ALIGNMENT_LEFT, -1, inner_font_size, FillTheme.MUTED)
 	var minute_angle := deg_to_rad(float(minute) * 6.0 - 90.0)
 	var hour_angle := deg_to_rad(float(hour % 12) * 30.0 + float(minute) * 0.5 - 90.0)
 	var hour_end := center + Vector2(cos(hour_angle), sin(hour_angle)) * radius * 0.42

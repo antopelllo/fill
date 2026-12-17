@@ -1,0 +1,527 @@
+{
+	"id": "hafen",
+	"type": "wimmel",
+	"wimmel_version": 1,
+	"title": "Am Hafen",
+	"grade": 2,
+	"subject": "fill_sachunterricht",
+	"language": "de",
+	"scene_image": "res://assets/wimmel/scenes/hafen.webp",
+	"image_size": [
+		2560,
+		1429
+	],
+	"prompt": "Entdecke den Hafen: Schiffe, Tiere, Technik und Freizeit.",
+	"spoken": "Entdecke den Hafen: Schiffe, Tiere, Technik und Freizeit.",
+	"hint": "Du kannst das Bild verschieben, zoomen und die Ziele unten groß ansehen.",
+	"answer": "wimmel",
+	"items": [
+		{
+			"id": "lighthouse",
+			"label": "der Leuchtturm",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.17,
+					0.02,
+					0.055,
+					0.24
+				]
+			},
+			"tags": [
+				"meer",
+				"technik"
+			],
+			"fact": "Ein Leuchtturm steht an der Küste. Sein Licht zeigt Schiffen den sicheren Weg.",
+			"fact_more": "Leuchttürme gibt es schon seit vielen hundert Jahren. Früher brannten darin Feuer.",
+			"wrong_hint": ""
+		},
+		{
+			"id": "fishing_boat",
+			"label": "die Fischerboote",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.18,
+					0.35,
+					0.22,
+					0.09
+				]
+			},
+			"tags": [
+				"meer",
+				"boot"
+			],
+			"fact": "Fischerboote fahren aufs Meer hinaus. Die Besatzung holt Fische aus den Netzen.",
+			"fact_more": "Fischer arbeiten oft früh am Morgen. Dann ist das Meer noch ruhig und der Fang frisch.",
+			"wrong_hint": ""
+		},
+		{
+			"id": "sailing_boat",
+			"label": "die Segelboote",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.11,
+					0.49,
+					0.24,
+					0.36
+				]
+			},
+			"tags": [
+				"meer",
+				"boot"
+			],
+			"fact": "Segelboote fahren mit der Kraft des Windes. Die Segel werden in den Wind gestellt.",
+			"fact_more": "Segler müssen den Wind genau beobachten. So können sie schnell und sicher fahren.",
+			"wrong_hint": ""
+		},
+		{
+			"id": "crane",
+			"label": "der Hafenkran",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.4,
+					0.08,
+					0.18,
+					0.39
+				]
+			},
+			"tags": [
+				"hafen",
+				"technik"
+			],
+			"fact": "Ein Hafenkran hebt schwere Kisten und Container. Mit Seilen und Haken bringt er Fracht vom Schiff an Land.",
+			"fact_more": "Kräne können mehrere Tonnen tragen. Ein Kranführer steuert sie aus einer Kabine.",
+			"wrong_hint": ""
+		},
+		{
+			"id": "ferry",
+			"label": "die Fähre",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.012,
+					0.47,
+					0.11,
+					0.1
+				]
+			},
+			"tags": [
+				"hafen",
+				"boot"
+			],
+			"fact": "Eine Fähre bringt Menschen und Fahrzeuge von einem Ufer zum anderen.",
+			"fact_more": "Fähren fahren nach einem Fahrplan. Autos und Fahrräder können mitfahren.",
+			"wrong_hint": ""
+		},
+		{
+			"id": "seal",
+			"label": "der Seehund",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.02,
+					0.78,
+					0.07,
+					0.1
+				]
+			},
+			"tags": [
+				"tier",
+				"meer"
+			],
+			"fact": "Seehunde leben an der Küste. Sie ruhen sich gern auf Felsen aus und schwimmen geschickt.",
+			"fact_more": "Seehunde haben keine Ohrmuscheln, aber sie hören sehr gut. Ihre Flossen helfen beim Schwimmen.",
+			"wrong_hint": ""
+		},
+		{
+			"id": "seagull",
+			"label": "die Möwen",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.054,
+					0.65,
+					0.04,
+					0.05
+				]
+			},
+			"tags": [
+				"tier",
+				"meer"
+			],
+			"fact": "Möwen leben am Meer. Sie kreisen über dem Wasser und suchen nach Futter.",
+			"fact_more": "Möwen können sehr weit fliegen. Mit ihren kräftigen Flügeln gleiten sie über die Wellen.",
+			"wrong_hint": ""
+		},
+		{
+			"id": "dog",
+			"label": "der Hafenhund",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.56,
+					0.73,
+					0.06,
+					0.065
+				]
+			},
+			"tags": [
+				"tier",
+				"hafen"
+			],
+			"fact": "Hunde haben eine feine Nase. Dieser Hund läuft über den Kai und bewacht den Hafen.",
+			"fact_more": "Hunde können gut hören und riechen. Mit ihrem Schwanz zeigen sie, wie sie sich fühlen.",
+			"wrong_hint": ""
+		},
+		{
+			"id": "duck",
+			"label": "die Ente",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.16,
+					0.885,
+					0.04,
+					0.045
+				]
+			},
+			"tags": [
+				"tier",
+				"wasser"
+			],
+			"fact": "Enten leben gern am Wasser. Mit ihrem breiten Schnabel filtern sie Futter aus dem Wasser.",
+			"fact_more": "Enten haben wasserabweisende Federn. Deshalb werden sie im Wasser nicht nass.",
+			"wrong_hint": ""
+		},
+		{
+			"id": "train",
+			"label": "die Dampflokomotive",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.51,
+					0.54,
+					0.16,
+					0.15
+				]
+			},
+			"tags": [
+				"hafen",
+				"technik"
+			],
+			"fact": "Eine Dampflokomotive zieht Waggons über die Gleise. Früher brachte sie Fracht in den Hafen.",
+			"fact_more": "Dampfloks werden mit Kohle und Wasser angetrieben. Der Dampf schiebt die Kolben an.",
+			"wrong_hint": ""
+		},
+		{
+			"id": "slide",
+			"label": "die Rutsche",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.671,
+					0.655,
+					0.091,
+					0.21
+				]
+			},
+			"tags": [
+				"spielplatz"
+			],
+			"fact": "Eine Rutsche bringt dich schnell nach unten. Festhalten und aufpassen!",
+			"fact_more": "Rutschen gibt es in vielen Formen. Immer unten warten, bis der Weg frei ist.",
+			"wrong_hint": ""
+		},
+		{
+			"id": "swing",
+			"label": "die Schaukel",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.762,
+					0.744,
+					0.101,
+					0.16
+				]
+			},
+			"tags": [
+				"spielplatz"
+			],
+			"fact": "Auf einer Schaukel schwingst du hin und her. Schwung holst du mit den Beinen.",
+			"fact_more": "Beim Schaukeln wechselt man zwischen hoch und schnell. Festhalten nicht vergessen!",
+			"wrong_hint": ""
+		},
+		{
+			"id": "icecream_cart",
+			"label": "der Eiswagen",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.8,
+					0.52,
+					0.06,
+					0.1
+				]
+			},
+			"tags": [
+				"hafen",
+				"spiel"
+			],
+			"fact": "Am Eiswagen gibt es Eis. Der Wagen hat Räder und kann von Ort zu Ort fahren.",
+			"fact_more": "Eis wird kalt gelagert. Deshalb bleibt es im Wagen fest und cremig.",
+			"wrong_hint": ""
+		},
+		{
+			"id": "museum",
+			"label": "das Museum",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.87,
+					0.75,
+					0.13,
+					0.24
+				]
+			},
+			"tags": [
+				"hafen",
+				"wissen"
+			],
+			"fact": "In einem Museum kann man alte Dinge anschauen. Hier geht es um das Meer und seine Tiere.",
+			"fact_more": "Museen bewahren Schätze für die Zukunft. Viele Stücke dürfen nicht berührt werden.",
+			"wrong_hint": ""
+		},
+		{
+			"id": "ball",
+			"label": "der Ball",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.719,
+					0.871,
+					0.027,
+					0.026
+				]
+			},
+			"tags": [
+				"spielplatz",
+				"spiel"
+			],
+			"fact": "Ein Ball rollt über die Wiese. Mit ihm kannst du fangen, werfen und kicken spielen.",
+			"fact_more": "Bälle gibt es aus Gummi, Leder oder Kunststoff. Dieser bunte Ball liegt im Gras unter der Rutsche.",
+			"wrong_hint": ""
+		},
+		{
+			"id": "book",
+			"label": "das Buch",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.879,
+					0.489,
+					0.027,
+					0.04
+				]
+			},
+			"tags": [
+				"wissen",
+				"lesen"
+			],
+			"fact": "In einem Buch stehen Geschichten oder schlaue Sachen. Der Bär liest vor dem Buchladen.",
+			"fact_more": "Bücher bestehen aus vielen Seiten Papier. Man kann sie aufschlagen und von vorne nach hinten lesen.",
+			"wrong_hint": ""
+		},
+		{
+			"id": "wheelbarrow",
+			"label": "die Schubkarre",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.224,
+					0.302,
+					0.032,
+					0.036
+				]
+			},
+			"tags": [
+				"garten",
+				"werkzeug"
+			],
+			"fact": "Mit einer Schubkarre kann man schwere Dinge transportieren. Sie hat ein Rad und zwei Griffe.",
+			"fact_more": "Im Garten braucht man eine Schubkarre für Erde, Pflanzen oder Steine. Geschoben wird sie an den beiden Griffen.",
+			"wrong_hint": ""
+		},
+		{
+			"id": "bucket",
+			"label": "der Eimer",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.279,
+					0.252,
+					0.021,
+					0.037
+				]
+			},
+			"tags": [
+				"garten",
+				"werkzeug"
+			],
+			"fact": "In einem Eimer kann man Wasser oder Werkzeug tragen. Der Eimer steht im Garten am Leuchtturm.",
+			"fact_more": "Eimer haben oft einen Bügel zum Tragen. Mit Werkzeug darin findet man sie im Garten schnell wieder.",
+			"wrong_hint": ""
+		},
+		{
+			"id": "handcart",
+			"label": "der Handwagen",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.788,
+					0.685,
+					0.042,
+					0.057
+				]
+			},
+			"tags": [
+				"spielplatz",
+				"transport"
+			],
+			"fact": "Ein Handwagen hat zwei Räder und wird geschoben oder gezogen. Darin kann man Dinge transportieren.",
+			"fact_more": "Dieser gelbe Handwagen steht am Spielplatz. Die Frau hat ihn mit Tieren und Sachen beladen.",
+			"wrong_hint": ""
+		},
+		{
+			"id": "seesaw",
+			"label": "die Wippe",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.639,
+					0.899,
+					0.1,
+					0.075
+				]
+			},
+			"tags": [
+				"spielplatz",
+				"spiel"
+			],
+			"fact": "Auf einer Wippe setzen sich zwei Kinder an die Enden. Einer geht hoch, der andere runter.",
+			"fact_more": "Eine Wippe heißt auch Schaukelwippe. Damit das Spiel sicher bleibt, halten sich beide gut fest.",
+			"wrong_hint": ""
+		},
+		{
+			"id": "bakery",
+			"label": "die Bäckerei",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.7,
+					0.1,
+					0.115,
+					0.21
+				]
+			},
+			"tags": [
+				"hafen"
+			],
+			"fact": "",
+			"fact_more": "",
+			"wrong_hint": "Das ist die Bäckerei. Sie ist diesmal nicht gesucht."
+		}
+	],
+	"missions": [
+		{
+			"id": "hafen",
+			"label": "Am Hafen",
+			"prompt": "Finde 4 Dinge, die zum Hafen gehören.",
+			"spoken": "Finde vier Dinge, die zum Hafen gehören.",
+			"targets": [
+				"lighthouse",
+				"fishing_boat",
+				"sailing_boat",
+				"crane"
+			],
+			"hint": "Schau links zum Leuchtturm, aufs Wasser und zum großen Kran."
+		},
+		{
+			"id": "tiere",
+			"label": "Tiere am Hafen",
+			"prompt": "Finde 4 Tiere am Hafen.",
+			"spoken": "Finde vier Tiere am Hafen.",
+			"targets": [
+				"seal",
+				"seagull",
+				"dog",
+				"duck"
+			],
+			"hint": "Tiere sind auf dem Wasser, auf einem Felsen und am Kai."
+		},
+		{
+			"id": "grosse_dinge",
+			"label": "Große Dinge",
+			"prompt": "Finde 4 große Dinge am Hafen.",
+			"spoken": "Finde vier große Dinge am Hafen.",
+			"targets": [
+				"train",
+				"ferry",
+				"crane",
+				"lighthouse"
+			],
+			"hint": "Schau zur Eisenbahn, zum Schiff links und zum großen Kran."
+		},
+		{
+			"id": "freizeit",
+			"label": "Freizeit",
+			"prompt": "Finde 4 Dinge, die Spaß machen.",
+			"spoken": "Finde vier Dinge, die Spaß machen.",
+			"targets": [
+				"slide",
+				"swing",
+				"icecream_cart",
+				"museum"
+			],
+			"hint": "Schau zum Spielplatz, zum Eiswagen und zum Museum."
+		},
+		{
+			"id": "genau_hinschauen",
+			"label": "Genau hinschauen",
+			"prompt": "Finde 6 Dinge, die man leicht übersieht.",
+			"spoken": "Finde sechs Dinge, die man leicht übersieht.",
+			"targets": [
+				"ball",
+				"book",
+				"wheelbarrow",
+				"bucket",
+				"handcart",
+				"seesaw"
+			],
+			"hint": "Schau auf den Spielplatz, zum Buchladen und in den Garten am Leuchtturm."
+		}
+	],
+	"quiz": [],
+	"rewards": {
+		"coins": 2
+	},
+	"meta": {
+		"source": "builtin",
+		"author": "Fill",
+		"license": "Fill Art License 1.0",
+		"model": "nano_banana_pro_4k",
+		"style": "Wimmelbild-Referenz des Nutzers",
+		"credits_used": 40,
+		"reviewed_at": "2026-12-14",
+		"source_resolution": [
+			5504,
+			3072
+		],
+		"runtime_resolution": [
+			2560,
+			1429
+		]
+	}
+}

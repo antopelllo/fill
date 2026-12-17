@@ -108,7 +108,10 @@ static func load_tasks_from_section(section: Dictionary, lesson_language: String
 		if not (raw_task is Dictionary):
 			continue
 		var task := (raw_task as Dictionary).duplicate(true)
-		if not task.has("prompt") or not task.has("answer"):
+		var task_type_hint := str(task.get("type", section.get("type", "choice"))).to_lower()
+		if not task.has("prompt"):
+			continue
+		if not task.has("answer") and task_type_hint != "wimmel":
 			continue
 		task["language"] = language
 		task["section_id"] = str(section.get("id", ""))
@@ -118,6 +121,8 @@ static func load_tasks_from_section(section: Dictionary, lesson_language: String
 		if not task.has("type"):
 			task["type"] = str(section.get("type", "choice"))
 		task["prompt"] = str(task.get("prompt", ""))
+		if not task.has("answer"):
+			task["answer"] = "wimmel" if task_type_hint == "wimmel" else ""
 		task["answer"] = str(task.get("answer", ""))
 		task["spoken"] = str(task.get("spoken", ""))
 		if task.has("choices") and not (task["choices"] is Array):

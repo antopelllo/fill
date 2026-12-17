@@ -6,6 +6,186 @@ Alle wichtigen Änderungen an Fill. Das Format orientiert sich an
 
 ## [Unreleased]
 
+### Lektions-UI
+
+- **Ziffernfeld mit Prüfen-Knopf rechts daneben:** Bei Numpad-Aufgaben sitzt
+  der **„✓ Prüfen“**-Button nicht mehr als volle Leiste direkt unter der
+  untersten Ziffernreihe, sondern rechts neben dem Ziffernfeld. So wird er
+  beim Tippen einer Zahl nicht versehentlich ausgelöst. Neuer Test
+  `tools/check_numpad_layout.gd` prüft Abstand, seitliche Position, Tippziele
+  und Scrollfreiheit auf 1280×720, 1024×600, 960×540 und 800×480 (in
+  `run_checks.sh`).
+
+### Aufgaben-Audit
+
+- **Neuer Aufgabentyp „Farben wählen“ (`color_choice`):** Zeigt große
+  Farbfelder; das Kind tippt die gesuchte Farbe direkt an (ohne zusätzlichen
+  Prüfen-Knopf). Namen sind standardmäßig verdeckt, Tooltip und
+  Screenreader nennen sie; optional können Namen angezeigt werden. Im
+  Eltern-Generator gibt es einen eigenen Farb-Editor mit Palette (Rot, Gelb,
+  Blau, Grün, Orange, Lila, Rosa, Braun, Schwarz, Weiß, Türkis, Grau),
+  Richtig-Markierung und optionaler Namensanzeige; beim Markieren wird die
+  Standardfrage automatisch auf „Drücke auf <Farbe>.“ gesetzt. Der HTML-Creator
+  unterstützt den Typ ebenfalls; ContentPacks und Wiederholungs-Queue sind
+  eingebunden. Neuer Test: `tools/check_color_choice.gd` (in `run_checks`).
+- **Diktat-Kontext bei eigenen Aufgaben:** Bei Diktaten aus dem
+  Eltern-Generator (ohne separaten Vorlesetext) wird jetzt der Kontextsatz
+  zusammen mit der Lösung als Diktatwort vorgelesen. Bisher fiel die
+  Sprachausgabe in diesem Fall auf den allgemeinen Aufgabentext zurück.
+  Neuer Test: `tools/check_dictation_context.gd` (in `run_checks`).
+- **„Bilder + Auswahl“ (`visual_choice`) mit Zahlenauswahl:** Im
+  Eltern-Generator werden für diesen Typ jetzt **Zahlen** als
+  Antwortmöglichkeiten bearbeitet (Standard 3 + 2 → 4, 5, 6; Rechenzeichen
+  standardmäßig `+`, Frage „Wie viele sind es zusammen?“); Bild-/Farbfelder
+  als Antworten sind dort entfernt und werden abgelehnt. Die LessonShell
+  zeigt bei `visual_choice` grundsätzlich nur Text-/Zahl-Buttons – auch bei
+  älteren Aufgaben mit Bild-Antworten. Vergleichsaufgaben (`?`, z. B.
+  links/rechts/gleich viele) bleiben erhalten. Neuer Test:
+  `tools/check_visual_choice.gd` (in `run_checks`).
+
+- **Alle 34 Aufgabentypen geprüft:** 41 LessonShell-Interaktionsfälle
+  (inkl. aller 64 Diktat- und 51 Tastaturaufgaben, Text-/Bild-/Farb-Auswahl,
+  Audio, Drag, Numpad, Order, visuelle Typen, Memory, Sortieren, Story,
+  Spot-Error, Zahlenstrahl, Waage, Uhr, Geld, Trace, Rhythmus, Experiment,
+  Szenario, Quellencheck, Lernquiz und Größen-Tipp) laufen fehlerfrei;
+  Puzzle, Place-Parts, Code und Wimmelbild sind über ihre Spezialtests
+  abgedeckt. Audit-Tools: `tools/audit_task_types.gd`,
+  `tools/audit_task_generator.gd` (beide in `run_checks`).
+- **Bugfix `scene_tap` mit Hotspots:** Die Bühne ist jetzt 720×400 und füllt
+  das Bild ohne Letterbox; Hotspot-Rechtecke liegen exakt auf dem Bild statt
+  rechts unten herauszuragen. Statische `scene_tap`-Aufgaben mit `items`
+  waren nicht betroffen.
+
+### Wimmelwelt
+
+- **Neues Spiel „Fills Wimmelwelt“:** Szenenbild mit Pan/Zoom, normalisierten
+  Hotspots, Ziel-Leiste, Tipps, Sterne, einmaligen Münzen und Fortschritt.
+  Jeder Fund öffnet eine Wissenskarte mit Bildausschnitt; der Fakt wird über
+  `TTSManager` vorgelesen. Dazu ein Fundbuch im Wimmel-Katalog.
+- **Wimmel-Aufgabentyp:** `wimmel` in `TaskGenerator`, `ContentPacks`,
+  `LessonLoader` und `LessonShell`; Aufgaben laufen als normale Lektion und
+  erscheinen unter „Meine Lektionen“.
+- **Wimmel-Werkstatt für Eltern:** PIN-geschützt, lokaler Bildimport
+  (PNG/JPG/WebP, Re-Encoding ohne EXIF), Rechteck-Hotspots, Fakten, Ziele,
+  Testmodus, Speichern/Bearbeiten/Löschen sowie `.fillwimmel`-Export/Import.
+  Eigene Wimmelbilder landen ausschließlich in `TaskLibrary`/„Meine
+  Lektionen“, nicht im frei zugänglichen Wimmel-Katalog.
+- **Launch-Szene „Am Hafen“ (Klasse 2):** dichtes Wimmelbild-Panorama mit
+  vielen parallelen Mini-Szenen, mit `nano_banana_pro_4k` aus einer
+  Nutzer-Referenz erzeugt (5504×3072, 40 Credits), als Laufzeitfassung auf
+  2560×1429 optimiert und mit 20 Zielen in 5 Aufträgen und Fakten in den
+  Katalog eingebaut. Der Zusatzauftrag „Genau hinschauen“ fordert zum Finden
+  von sechs kleinen Dingen heraus: Ball, Buch, Schubkarre, Eimer, Handwagen
+  und Wippe. Die Zielvorschauen sind antippbar und öffnen eine große
+  Bildansicht mit Vorlese-Knopf; die Wimmelwelt läuft im Vollbild statt im
+  TV-Gehäuse. Zwei zuvor getestete Szenen („Fills bunter Garten“, „Auf dem
+  Bauernhof“) wurden verworfen und entfernt.
+- **Vier weitere 4K-Szenen (16.12.2026):** „Wald und Wiese“ (Klasse 2,
+  15 Ziele / 3 Aufträge), „Unsere Stadt“ (Klasse 3, 13 Ziele / 3 Aufträge),
+  „Wasser, Energie und Klima“ (Klasse 4, 13 Ziele / 4 Aufträge) und
+  „Medienwerkstatt“ (Klasse 3, 16 Ziele / 3 Aufträge) wurden nach dem
+  Qualitätsrezept mit `nano_banana_pro_4k` und der Hafen-Szene als Referenz
+  erzeugt (je 40 Credits, Quellen 5504×3072, Laufzeitfassung 2560×1429).
+  Alle Hotspots wurden anhand von Ziel-Ausschnitten geprüft; Text-/Schrift-
+  reste in Stadt, Klima und Medien wurden lokal retuschiert. Katalog jetzt:
+  5 Szenen, 78 Objekte, 18 Aufträge, 77 Ziele; die Katalogkarten sind so
+  kompakt, dass alle fünf Szenen (3 + 2) ohne Scrollen sichtbar sind.
+- **Tests:** `check_wimmel.gd` (Katalog, Spiel, Wissenskarten, Fortschritt,
+  Münzen, Lektion, Editor, Import/Export) und `validate_wimmel.py`.
+
+### Audio
+
+- Standard-Lautstärke für **Musik** und **Systemtöne** auf **20 %** gesenkt
+  (`settings.music_volume` / `settings.sfx_volume`). Die Regler im
+  Elternbereich starten ebenfalls bei 20 %; Tierstimmen, Medien und Sprache
+  bleiben unverändert.
+
+### Notizblatt (Rechenweg)
+
+- **Vollbild-Notizblatt für schriftliches Rechnen:** Aufgaben mit
+  `scratchpad: true` zeigen in der LessonShell rechts den Button
+  **Notizblatt**. Er öffnet ein fast bildschirmfüllendes Kästchenpapier
+  (7-mm-Raster, ca. 38 px auf 1280×720) mit vier großen Touch-Knöpfen:
+  **Stift**, **Radieren**, **Löschen** und **Fertig**. Gezeichnet wird per
+  Finger, Stylus oder Maus; der Radierer entfernt Strichstücke und lässt das
+  Raster stehen. Die Zeichnung bleibt beim Schließen/erneuten Öffnen innerhalb
+  der Aufgabe erhalten und wird bei der nächsten Aufgabe geleert.
+- **Automatisch bei schriftlichen Mathe-Aufgaben:** `written_add`,
+  `written_sub` (K3), `written_add_sub`, `written_mul` und `written_div` (K4)
+  setzen die Option im Mathe-Generator automatisch.
+- **Eltern-Generator und HTML-Creator:** Die Checkbox **„Notizblatt anbieten
+  (Kästchenpapier zum Rechnen)“** speichert die Option für jede Aufgabe,
+  erscheint in der Vorschau und wird in Content-Paketen/Validator als Boolean
+  geprüft. Neuer Test: `tools/check_scratchpad.gd` (in `run_checks`).
+
+### Mathe
+
+- **Stellenwert-Aufgaben mit passender Zahl:** Bei `place_value_100`,
+  `place_value_1000` und `place_value_million` wird die Zahl jetzt passend
+  zur gefragten Stelle erzeugt. Fragen wie „Wie viele Zehntausender hat
+  2445?“ kommen nicht mehr vor: Die Zahl hat die Stelle tatsächlich, und
+  die Ziffer an dieser Stelle ist ungleich 0 (z. B. „Wie viele
+  Zehntausender hat 24450?“ → 2). Die Sprachlokalisierung (Zahlwörter)
+  bleibt erhalten. Neuer Test: `tools/check_place_value.gd` (in `run_checks`).
+- **Uhr stellen (`clock_set`) im 24-Stunden-Format:** Die Stundenauswahl
+  umfasst jetzt 0–23 statt 1–12; das Ziffernblatt zeigt zusätzlich einen
+  Innenring mit 13–24. Der Eltern-Generator, der HTML-Creator und der
+  Inhalte-Validator akzeptieren 24h-Zeiten wie `14:30` und `00:15`, und die
+  Minuten sind auf 5er-Schritte begrenzt. Neuer Test:
+  `tools/check_clock_set.gd`.
+- **Zahlenstrahl-Aufgaben (`number_line`):** Über dem Schieberegler wird
+  jetzt groß die **„Aktuelle Zahl“** angezeigt und beim Ziehen live
+  aktualisiert. Eine Skala unter dem Strahl zeigt Zwischenwerte (z. B. 0, 5,
+  10, 15, 20); der Startwert ist vorbelegt und die Aufgabe sofort prüfbar.
+  Neuer Test
+  `tools/check_number_line.gd` prüft Anzeige, Auswahl, Layout sowie die
+  echten Zahlenstrahl-Abschnitte in K1 (`k1_s12`) und K4 (`k4_s12`).
+
+### Elternbereich
+
+- **Neuer Lernreport-Tab „Übersicht“:** Wochenübersicht (Aufgaben, Trefferquote,
+  Lernzeit, aktive Tage), 7-Tage-Zeitverlauf, „Was sitzt schon?“, „Wo hakt
+  es?“, Kompetenz-Heatmap (Fächer × Vorschule/Klasse 1–4) und eine
+  Kinderauswahl direkt im Elternbereich.
+- **Bis zu vier Kinder:** getrennte Spielstände für Profil, Münzen, Klasse,
+  Fortschritt, Analysen, Sticker, Zertifikate und Wiederholungen. PIN, Ton und
+  globale Einstellungen bleiben gemeinsam. Neues Kind anlegen öffnet direkt
+  den Profil-Editor; das aktive Kind steht im Kopf des Elternbereichs.
+  Kinder lassen sich mit Bestätigungsdialog löschen (inkl. komplettem
+  Spielstand); das letzte verbleibende Kind ist geschützt. Beim Löschen des
+  aktiven Kindes wird automatisch das nächste aktiv.
+- **Adaptiver Wochenplan:** Neuer Autoload `WeeklyPlanManager` verteilt
+  offene Wiederholungen (nach Fehlversuchen/Fälligkeit) und die nächsten
+  Lernziele je Fach auf 7 Tage. Die verfügbare Zeit pro Tag ist im Plan
+  wählbar (5/10/15/20/30 Min) und **pro Kind** in `daily_learning_minutes`
+  gespeichert; freie Tage und Zeitpuffer werden angezeigt. Der Plan wird für
+  jedes Kind aus dessen eigenem Fortschritt, Wiederholungen und Zeitbudget
+  berechnet.
+- **„Aufgaben, die noch haken“:** Konkrete Aufgabenliste aus der
+  Wiederholungs-Queue mit Fach, Thema, Aufgabentext, Fehlversuchen und
+  Fälligkeit; die schwächsten sechs Aufgaben sind sichtbar, der Rest
+  lässt sich aufklappen. Die Review-Queue speichert dafür Prompt, Abschnitt
+  und Typ; bestehende Einträge werden über den Aufgabenindex aufgelöst.
+- **Bericht-Export:** CSV + Markdown mit Wochenwerten, Wochenplan, Tagesverlauf,
+  offenen Aufgaben und Heatmap unter `user://reports/`; auf Desktop mit
+  Ordner-Öffnen, auf Web als Download; zusätzlich „Text kopieren“. Die
+  Tageshistorie speichert bis zu 90 Tage, `grade_analytics` trennt die Werte
+  pro Fach und Klasse.
+- **Neue Tests:** `check_multichild.gd` (Anlegen, Wechsel, Isolation,
+  Obergrenze, Persistenz), `check_learning_report.gd` (Übersicht,
+  Kinderwechsel, Historie, CSV/MD-Export) und `check_weekly_plan.gd`
+  (Wiederholungen, neue Ziele, Zeitbudget, Aufgabenauflösung), alle in
+  `run_checks.sh`.
+- **Touch-Scrollen im Aufgaben-Editor und Wochenreport:** Aufgaben-Generator
+  (Sammlungsliste, Formular, Vorschau), Paket-Editor, Asset-Auswahl,
+  Content-Paket-Liste, Analytics-Seiten und der Lernreport nutzen jetzt
+  `TouchScrollContainer`. Scroll-Gesten dürfen auf Buttons, Panels, Karten
+  und Formularflächen beginnen; Slider, Textfelder und verschachtelte
+  Scroller bleiben eigenständig bedienbar.
+- Neue Regressionstests `tools/check_task_generator_scroll.gd` und
+  `tools/check_learning_report_scroll.gd`, eingebunden in
+  `tools/run_checks.sh`.
+
 ## [1.3.0] – 2026-12-13
 
 ### Lern-Musik
@@ -13,7 +193,9 @@ Alle wichtigen Änderungen an Fill. Das Format orientiert sich an
 - Neuer ruhiger Hintergrund-Loop **„Fill's Lernzeit“** für die App:
   72 s, 80 BPM, C-Dur, nahtlos loopbar. Vollständig synthetisch erzeugt
   (Rhodes, Bass, Marimba, Fläche, leise Drums, Vinyl-Textur) – keine fremden
-  Samples. Datei: `assets/audio/music/fill_study_loop.ogg`, Lizenz MIT.
+  Samples. Datei: `assets/audio/music/fill_study_loop.ogg`, Lizenz **MIT**
+  (Copyright (c) 2026 Fill contributors, Lizenztext `LICENSES/MUSIC.md` und
+  `assets/audio/music/LICENSE`).
 - Neuer Autoload `MusicManager`: eigener Loop-Player, 2,5 s Fade-in,
   szenenübergreifend, etwa 9 dB unter den Effekten.
 - Elternbereich **Ton** hat jetzt einen Regler **Musik** für
@@ -246,6 +428,67 @@ Alle wichtigen Änderungen an Fill. Das Format orientiert sich an
   Creator-Pakete, Shine), `check_lesson_launch.gd` (Direktstart) und
   `check_task_preview.gd` (Testmodus).
 
+### Eltern-Aufgabengenerator: „Puzzle“ wird „Zahlenhaus“
+
+- Der Aufgabentyp `puzzle` heißt im Eltern-Generator und im HTML-Creator jetzt
+  **„Zahlenhaus“**.
+- Für neue Aufgaben werden nur noch die Zahlenhaus-Optionen angeboten:
+  Dachzahl, linkes Fenster, rechtes Fenster und fehlende Seite. Die Auswahl
+  anderer Puzzle-Arten ist ausgeblendet.
+- Bestehende Aufgaben und Entwürfe anderer Puzzle-Arten (fehlende Zahl, Uhr,
+  Nachspuren, Geräusch zu Bild) bleiben in der App und im HTML-Creator
+  bearbeitbar; `LessonShell` und der Mathe-Generator unterstützen weiterhin
+  alle fünf Puzzle-Arten. Test `check_puzzle.gd` entsprechend erweitert.
+
+### Eltern-Aufgabengenerator: „An die richtige Stelle“ ausgeblendet
+
+- Der Aufgabentyp **`place_parts`** („An die richtige Stelle“) ist nicht mehr
+  in der Typauswahl für neue Aufgaben im Eltern-Generator, weil die JSON-Eingabe
+  für Teile/Felder zu technisch ist.
+- Bestehende `place_parts`-Aufgaben in Eltern-Sammlungen bleiben vollständig
+  bearbeitbar, spielbar und in „Meine Lektionen“ verfügbar.
+- Der HTML-Creator und alle eingebauten Bildpuzzle-Aufgaben (Schneemann,
+  Körper, Organe, Auto, Computer) bleiben unverändert.
+
+### Eltern-Aufgabengenerator: Bild in „Weitere Optionen“
+
+- **Bild entfernen:** Neben „Asset wählen“ gibt es jetzt **„Entfernen“**;
+  auch manuelles Leeren des Pfads aktualisiert Vorschau und Aufgabe.
+  Dynamische Bild-/Audio-Felder anderer Aufgabentypen haben ebenfalls einen
+  Entfernen-Knopf.
+- **Schalter gilt wirklich:** Ist „Weitere Optionen“ ausgeschaltet, werden
+  Vorlesetext, Hinweis, Lesetext und Bild nicht mehr in die Aufgabe übernommen
+  – auch nicht beim Typwechsel. Beim Speichern und beim Testen fehlt das Bild.
+- **Kein Erben:** Neue Aufgaben starten ohne Bild und mit geschlossenen
+  optionalen Feldern; beim Schließen des Editors werden Bildpfad und Vorschau
+  geleert. Neuer Test `check_task_image.gd`.
+
+### Geld bezahlen
+
+- **Eltern-Generator:** Die Münz-Auswahl (`coins`) wurde beim Einsammeln fälschlich
+  als `CheckBox` gelesen, obwohl die Schalter `CheckButton` sind. Dadurch kam
+  immer die Meldung „Bitte mindestens eine Münze angeben“, obwohl alle Münzen
+  ausgewählt waren. Behoben.
+- **Im Spiel spielbar:** Bei `money_pay` blieb der „✓ Prüfen“-Knopf nach dem
+  Legen von Münzen deaktiviert. Er wird jetzt nach der ersten Münze aktiv,
+  beim Entfernen/Zurücksetzen wieder gesperrt. Der Mathe-Abschnitt
+  „Geld bezahlen“ (K2, `k2_s15`) ist damit vollständig spielbar; auch eigene
+  `money_pay`-Lektionen funktionieren in „Meine Lektionen“ und im Testmodus.
+- **Schwerer ab Klasse 2:** Der Mathe-Generator blendet in K2+ die laufende
+  „Bezahlt“-Summe aus; die gelegten Münzen bleiben sichtbar. In K0/K1 bleibt
+  die Summe als Hilfe eingeschaltet. Im Eltern-Generator und im Creator ist
+  das über die Option **„Bezahlt-Summe anzeigen“** frei wählbar
+  (`show_paid_total`).
+- Neuer Test `check_money_pay.gd` (Generator-Münzen, Prüfen-Knopf,
+  Zurücksetzen, Antwort, K2-Abschnitt und ausgeblendete Bezahlt-Summe).
+
+### Waage-Aufgabe
+
+- **Prüfen-Knopf repariert:** Bei `balance` blieb „✓ Prüfen“ nach dem Legen
+  von Gewichten dauerhaft deaktiviert. Der Knopf wird jetzt aktiv, sobald
+  mindestens ein Gewicht liegt, und wieder gesperrt, wenn alle entfernt
+  werden. Neuer Test `check_balance.gd`.
+
 ### An-die-richtige-Stelle
 
 - **Zielfeld-Fokus:** Sobald ein Teil ausgewählt oder gezogen wird, sind nur
@@ -289,10 +532,30 @@ Alle wichtigen Änderungen an Fill. Das Format orientiert sich an
 
 ### Bugfixes
 
+- **Lernkarten-Quiz (`learn_quiz`):** Merksätze werden jetzt im
+  Aufgaben-Generator als Wissen-Kasten in der Vorschau angezeigt und können
+  dort angehört werden. Der Wissen-Kasten in der Lernansicht filtert leere
+  Einträge, fällt sauber auf `info` zurück, liest die Merksätze beim Öffnen
+  automatisch vor und bietet „Alle Merksätze anhören“. Creator-Vorschau und
+  Testmodus zeigen die Merksätze samt Browser-Vorlesen; leere Merksätze werden
+  in Generator, Creator und Validator abgelehnt, und `info` wird beim Speichern
+  aus `info_items` ergänzt. Neuer Test `tools/check_learn_quiz.gd`.
+- **Fehler finden (`spot_error`):** Die Lösungsanzeige im Aufgaben-Generator
+  zählt jetzt wie das Dropdown ab 1 („4: Fehler“ statt „3: Fehler“); intern
+  bleibt das kompatible 0-basierte Format für bestehende Lektionen und
+  Content-Pakete erhalten. Bestehende Aufgaben ohne `fix_answer` laden ihre
+  Korrektur wieder aus `answer`, und die Satz-Tokenisierung erhält Wortnummern
+  auch bei Satzzeichen und Anführungszeichen. Neuer Test
+  `tools/check_spot_error.gd` prüft alle bestehenden Aufgaben, den
+  Screenshot-Fall und die Vorbelegung im Editor.
 - Story-/Reihenfolge-Aufgaben ordnen Karten jetzt über den tatsächlichen
   Anzeigeindex zu. Nach dem Mischen führte ein Klick auf eine Karte
   (z. B. „Hut“) vorher zur Auswahl einer anderen Karte (z. B. „Jacke“).
   Regressionstest in `tools/check_lesson_ui.gd`.
+- Tages-/Wochenstatistik nutzt jetzt durchgängig die lokale Zeitzone. Rund um
+  Mitternacht (wenn UTC noch der Vortag ist) zählte `get_recent_totals()`
+  frische Antworten sonst als 0. Betroffen waren u. a. der Lernreport und
+  `check_multichild.gd`.
 
 ### Aufgaben-Qualität
 

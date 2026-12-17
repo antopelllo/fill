@@ -304,7 +304,7 @@ static func _task_for_topic(topic: String, grade: int, rng: RandomNumberGenerato
 		"clock_set":
 			return _clock_set_task(rng)
 		"money_pay":
-			return _money_pay_task(rng)
+			return _money_pay_task(rng, grade)
 		"number_house":
 			return _number_house_task(rng, grade)
 		"missing_number_10":
@@ -1256,11 +1256,13 @@ static func _word_problem_task(level: int, rng: RandomNumberGenerator) -> Dictio
 
 
 static func _place_value_task(scale: int, rng: RandomNumberGenerator) -> Dictionary:
+	# Die gefragte Stelle muss in der Zahl tatsächlich vorkommen und soll
+	# ungleich 0 sein, damit keine sinnlosen/tückischen „0“-Fragen entstehen.
 	if scale == 100:
-		var value := rng.randi_range(10, 99)
-		var tens := int(value / 10)
-		var ones := value % 10
 		var mode := rng.randi_range(0, 2)
+		var tens := rng.randi_range(1, 9)
+		var ones := rng.randi_range(1 if mode > 0 else 0, 9)
+		var value := tens * 10 + ones
 		if mode == 0:
 			var prompt := "Wie viele Zehner hat %d?" % value
 			return _numpad_task(prompt, prompt, tens)
@@ -1270,11 +1272,11 @@ static func _place_value_task(scale: int, rng: RandomNumberGenerator) -> Diction
 		var prompt := "Welche Zahl hat %s und %s?" % [_place_count(tens, "Zehner"), _place_count(ones, "Einer")]
 		return _numpad_task(prompt, prompt, value)
 	if scale == 1000:
-		var value := rng.randi_range(100, 999)
-		var hundreds := int(value / 100)
-		var tens := int(value / 10) % 10
-		var ones := value % 10
 		var mode := rng.randi_range(0, 3)
+		var hundreds := rng.randi_range(1, 9)
+		var tens := rng.randi_range(1 if mode == 1 or mode == 3 else 0, 9)
+		var ones := rng.randi_range(1 if mode == 2 or mode == 3 else 0, 9)
+		var value := hundreds * 100 + tens * 10 + ones
 		if mode == 0:
 			var prompt := "Wie viele Hunderter hat %d?" % value
 			return _numpad_task(prompt, prompt, hundreds)
@@ -1286,11 +1288,32 @@ static func _place_value_task(scale: int, rng: RandomNumberGenerator) -> Diction
 			return _numpad_task(prompt, prompt, ones)
 		var prompt := "Welche Zahl hat %s, %s und %s?" % [_place_count(hundreds, "Hunderter"), _place_count(tens, "Zehner"), _place_count(ones, "Einer")]
 		return _numpad_task(prompt, prompt, value)
-	var value := rng.randi_range(1000, 999999)
-	var hundred_thousands := int(value / 100000)
-	var ten_thousands := int(value / 10000) % 10
-	var thousands := int(value / 1000) % 10
 	var mode := rng.randi_range(0, 3)
+	var hundred_thousands := 0
+	var ten_thousands := 0
+	var thousands := 0
+	match mode:
+		0:
+			# Hunderttausender-Frage: mindestens sechsstellig.
+			hundred_thousands = rng.randi_range(1, 9)
+			ten_thousands = rng.randi_range(0, 9)
+			thousands = rng.randi_range(0, 9)
+		1:
+			# Zehntausender-Frage: mindestens fünfstellig, Zehntausender-Ziffer > 0.
+			hundred_thousands = rng.randi_range(0, 9)
+			ten_thousands = rng.randi_range(1, 9)
+			thousands = rng.randi_range(0, 9)
+		2:
+			# Tausender-Frage: mindestens vierstellig, Tausender-Ziffer > 0.
+			hundred_thousands = rng.randi_range(0, 9)
+			ten_thousands = rng.randi_range(0, 9)
+			thousands = rng.randi_range(1, 9)
+		_:
+			# „Welche Zahl hat …“ mit sechsstelligen, gut lesbaren Anteilen.
+			hundred_thousands = rng.randi_range(1, 9)
+			ten_thousands = rng.randi_range(1, 9)
+			thousands = rng.randi_range(1, 9)
+	var value := hundred_thousands * 100000 + ten_thousands * 10000 + thousands * 1000 + rng.randi_range(0, 999)
 	if mode == 0:
 		var prompt := "Wie viele Hunderttausender hat %d?" % value
 		return _numpad_task(prompt, prompt, hundred_thousands)
@@ -1384,14 +1407,14 @@ static func _written_add_task(rng: RandomNumberGenerator) -> Dictionary:
 	var a := rng.randi_range(100, 899)
 	var b := rng.randi_range(100, 899)
 	var prompt := "Rechne schriftlich: %d + %d = ?" % [a, b]
-	return _numpad_task(prompt, "Rechne schriftlich: %d plus %d." % [a, b], a + b)
+	return _numpad_task(prompt, "Rechne schriftlich: %d plus %d." % [a, b], a + b, true)
 
 
 static func _written_sub_task(rng: RandomNumberGenerator) -> Dictionary:
 	var a := rng.randi_range(200, 999)
 	var b := rng.randi_range(100, a - 1)
 	var prompt := "Rechne schriftlich: %d - %d = ?" % [a, b]
-	return _numpad_task(prompt, "Rechne schriftlich: %d minus %d." % [a, b], a - b)
+	return _numpad_task(prompt, "Rechne schriftlich: %d minus %d." % [a, b], a - b, true)
 
 
 static func _times_pro_task(rng: RandomNumberGenerator) -> Dictionary:
@@ -1515,18 +1538,18 @@ static func _written_add_sub_task(rng: RandomNumberGenerator) -> Dictionary:
 		var a := rng.randi_range(1000, 99999)
 		var b := rng.randi_range(1000, 99999)
 		var prompt := "Rechne schriftlich: %d + %d = ?" % [a, b]
-		return _numpad_task(prompt, "Rechne schriftlich: %d plus %d." % [a, b], a + b)
+		return _numpad_task(prompt, "Rechne schriftlich: %d plus %d." % [a, b], a + b, true)
 	var a := rng.randi_range(2000, 99999)
 	var b := rng.randi_range(1000, a - 1)
 	var prompt := "Rechne schriftlich: %d - %d = ?" % [a, b]
-	return _numpad_task(prompt, "Rechne schriftlich: %d minus %d." % [a, b], a - b)
+	return _numpad_task(prompt, "Rechne schriftlich: %d minus %d." % [a, b], a - b, true)
 
 
 static func _written_mul_task(rng: RandomNumberGenerator) -> Dictionary:
 	var a := rng.randi_range(12, 99)
 	var b := rng.randi_range(2, 9)
 	var prompt := "Rechne schriftlich: %d × %d = ?" % [a, b]
-	return _numpad_task(prompt, "Rechne schriftlich: %d mal %d." % [a, b], a * b)
+	return _numpad_task(prompt, "Rechne schriftlich: %d mal %d." % [a, b], a * b, true)
 
 
 static func _written_div_task(rng: RandomNumberGenerator) -> Dictionary:
@@ -1534,7 +1557,7 @@ static func _written_div_task(rng: RandomNumberGenerator) -> Dictionary:
 	var quotient := rng.randi_range(12, 99)
 	var dividend := divisor * quotient
 	var prompt := "Rechne schriftlich: %d ÷ %d = ?" % [dividend, divisor]
-	return _numpad_task(prompt, "Rechne schriftlich: %d geteilt durch %d." % [dividend, divisor], quotient)
+	return _numpad_task(prompt, "Rechne schriftlich: %d geteilt durch %d." % [dividend, divisor], quotient, true)
 
 
 static func _units_convert_task(rng: RandomNumberGenerator) -> Dictionary:
@@ -1866,7 +1889,7 @@ static func _clock_set_task(rng: RandomNumberGenerator) -> Dictionary:
 	}
 
 
-static func _money_pay_task(rng: RandomNumberGenerator) -> Dictionary:
+static func _money_pay_task(rng: RandomNumberGenerator, grade: int = 2) -> Dictionary:
 	var price := rng.randi_range(1, 12 if difficulty >= 0.95 else 6) * 50
 	var coins: Array[int] = [10, 20, 50, 100, 200]
 	return {
@@ -1875,7 +1898,9 @@ static func _money_pay_task(rng: RandomNumberGenerator) -> Dictionary:
 		"spoken": "Bezahle %d Euro %d Cent passend." % [price / 100, price % 100],
 		"answer": str(price),
 		"price_cents": price,
-		"coins": coins
+		"coins": coins,
+		# Ab Klasse 2 müssen Kinder die Summe selbst im Kopf behalten.
+		"show_paid_total": grade < 2
 	}
 
 
@@ -1951,13 +1976,16 @@ static func _subtraction_limit(grade: int) -> int:
 			return 10000
 
 
-static func _numpad_task(prompt: String, spoken: String, answer: int) -> Dictionary:
-	return {
+static func _numpad_task(prompt: String, spoken: String, answer: int, scratchpad: bool = false) -> Dictionary:
+	var task := {
 		"type": "numpad",
 		"prompt": prompt,
 		"spoken": spoken,
 		"answer": str(answer)
 	}
+	if scratchpad:
+		task["scratchpad"] = true
+	return task
 
 
 static func _choice_task(prompt: String, spoken: String, answer: String, choices: Array[String]) -> Dictionary:

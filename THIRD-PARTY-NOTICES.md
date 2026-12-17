@@ -25,13 +25,19 @@ Die folgenden Bestandteile gehören Dritten und stehen unter eigenen Lizenzen.
 | fill_tts.js (gebündelte Browser-Brücke) | `assets/tts/web/` | MIT | ONNX Runtime Web, piper-tts-web, piper-wasm, Piper; Hinweise am Datei-Ende, `LICENSES/MIT-WebTTS.txt` |
 | Tierstimmen | `assets/audio/animals/` | CC0 1.0, Public Domain, CC BY 3.0, CC BY 4.0 | Quellen, Urheber und Lizenzen: `LICENSES/ANIMAL-SOUNDS.md`, maschinenlesbar: `data/animal_sounds.json` |
 | Geräusche | `assets/audio/sounds/` | CC0 1.0 | Quellen und Lizenzen: `LICENSES/SOUNDS.md`, maschinenlesbar: `data/animal_sounds.json` |
-| Recraft-basierte Kunst-Assets | `assets/mascot/`, `assets/ui/home/`, `assets/ui/fuehrerschein/`, `assets/ui/minigames/` | Fill Art License 1.0 | Dateiliste: `LICENSES/ART-ASSETS.md`; Nutzung/Weitergabe erlaubt, kein KI-Training |
+| Recraft-basierte Kunst-Assets | `assets/mascot/`, `assets/ui/home/`, `assets/ui/fuehrerschein/`, `assets/ui/minigames/`, `assets/wimmel/` | Fill Art License 1.0 | Dateiliste: `LICENSES/ART-ASSETS.md`; Nutzung/Weitergabe erlaubt, kein KI-Training |
+
+Die eigene Lern-Musik „Fill's Lernzeit“ ist keine Fremdkomponente. Sie ist
+eine vollständig synthetische Eigenproduktion und steht unter **MIT**
+(`LICENSES/MUSIC.md`, `assets/audio/music/LICENSE`).
 
 ## Recraft-basierte Kunst-Assets
 
 Die Fill-Posen, Home-Bühnen, Führerschein- und Zertifikatsbilder, die
-Welt-Requisiten sowie die drei Mini-Game-Hintergründe wurden im Dezember 2026
-mit **Recraft** auf einem **Basic-/Paid-Plan** erstellt. Die zusätzlichen
+Welt-Requisiten, die drei Mini-Game-Hintergründe sowie die fünf Wimmel-Szenen
+(„Am Hafen“, „Wald und Wiese“, „Unsere Stadt“, „Wasser, Energie und Klima“,
+„Medienwerkstatt“; Recraft `image_edit` mit `nano_banana_pro_4k`) wurden im
+Dezember 2026 mit **Recraft** auf einem **Basic-/Paid-Plan** erstellt. Die zusätzlichen
 Fill-Posen für Fill Flight und Lemon Jump sind Recraft-`image_edit`-Ableitungen
 der bestehenden Fill-Serie. Nach den Recraft-Bedingungen besitzt das
 Projekt die damit erzeugten Assets und darf sie kommerziell nutzen; die

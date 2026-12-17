@@ -63,7 +63,8 @@ Lernen für Vorschule bis Klasse 4 – offline, werbefrei, ohne Tracking.
 > Beschäftigung zu Hause. Querformat, große Schaltflächen, Vorlesefunktion.
 >
 > **Lizenz und KI-Transparenz**
-> Der Quellcode ist freie Software unter der MIT-Lizenz. Ein Teil der
+> Der Quellcode und die eigene Lern-Musik sind freie Software unter der
+> MIT-Lizenz. Ein Teil der
 > Illustrationen (Fill-Posen, Home-Bühnen, Führerschein, Zertifikat) wurde mit
 > KI-Unterstützung (Recraft) erstellt und steht unter der Fill Art License 1.0:
 > Nutzung, Bearbeitung, Weitergabe und kommerzielle Nutzung sind erlaubt;
@@ -84,9 +85,11 @@ Englisch, Programmieren, Kinder, offline, werbefrei
 4. Medien-Führerschein: Wasserfarben-Reise mit Modulen und Prüfungsflagge
 5. Ausgestelltes Zertifikat
 6. Fill Flight, Lemon Jump oder Fill Catcher
-7. Elternbereich mit Fortschritt und Lautstärke (bei Bedarf ergänzen)
+7. Eltern-Cockpit: adaptiver Wochenplan, Zeitbudget, Kinderauswahl und Export
+8. Lernreport: Kompetenz-Heatmap pro Fach und Klasse
+9. „Aufgaben, die noch haken“: konkrete Aufgaben mit Fehlversuchen und Fälligkeit
 
-Die Dateien 01–06 liegen in `store/screenshots/` (1280 × 720).
+Die Dateien 01–09 liegen in `store/screenshots/` (1280 × 720).
 
 **Feature-Grafik:** `store/feature-graphic-1024x500.png`
 **Icon:** `store/icon-512.png`
@@ -113,13 +116,14 @@ Die Dateien 01–06 liegen in `store/screenshots/` (1280 × 720).
 > System-Sprachausgabe verwendet; das optionale Piper-Stimmenpaket ist nicht
 > Teil der APK.
 >
-> Der Quellcode ist freie Software unter der MIT-Lizenz. Ein Teil der
+> Der Quellcode und die eigene Lern-Musik sind freie Software unter der
+> MIT-Lizenz. Ein Teil der
 > Illustrationen wurde mit KI-Unterstützung (Recraft) erstellt und steht unter
 > der Fill Art License 1.0 (Nutzung/Weitergabe erlaubt, kein KI-Training).
 > Der Quellcode ist im Repository verfügbar.
 
 **Kategorie:** Education
-**Lizenz:** Quellcode MIT; Recraft-Kunst-Assets Fill Art License 1.0; gelieferte Aquarelle mit separater Freigabe
+**Lizenz:** Quellcode und eigene Lern-Musik MIT; Recraft-Kunst-Assets Fill Art License 1.0; gelieferte Aquarelle mit separater Freigabe
 **Anti-Features:** keine Tracking-/Werbefeatures; die FAL ist eine eigene Kunst-Lizenz (kein KI-Training)
 
 ## itch.io
@@ -132,8 +136,8 @@ Die Dateien 01–06 liegen in `store/screenshots/` (1280 × 720).
 
 > Offline-Lern-App für Vorschule bis Klasse 4: Mathe, Deutsch, Englisch, Code,
 > Sachunterricht und Medien – mit Tierstimmen, Minigames und Vorlesen.
-> Werbefrei, ohne Tracking, MIT-Quellcode; Kunst-Assets unter Fill Art
-> License 1.0 (kein KI-Training).
+> Werbefrei, ohne Tracking, MIT-Quellcode und eigene Lern-Musik; Kunst-Assets
+> unter Fill Art License 1.0 (kein KI-Training).
 
 **Tags:** education, kids, learning, offline, godot, german, elementary-school
 
@@ -162,7 +166,7 @@ Vorlesefunktion.</p>
       Bildschirmzeit-Erinnerung</li>
   <li>Eigene Aufgaben und Offline-Content-Pakete</li>
   <li>Werbefrei, kein Tracking, keine Internet-Berechtigung auf Android</li>
-  <li>Quellcode MIT; Kunst-Assets unter Fill Art License 1.0
+  <li>Quellcode und eigene Lern-Musik MIT; Kunst-Assets unter Fill Art License 1.0
       (Nutzung/Weitergabe erlaubt, kein KI-Training)</li>
 </ul>
 <p>Android-APK als zusätzlicher Download. Datenschutz:

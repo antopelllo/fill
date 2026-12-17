@@ -1,0 +1,353 @@
+{
+	"id": "klima",
+	"type": "wimmel",
+	"wimmel_version": 1,
+	"title": "Wasser, Energie und Klima",
+	"grade": 4,
+	"subject": "fill_sachunterricht",
+	"language": "de",
+	"scene_image": "res://assets/wimmel/scenes/klima.webp",
+	"image_size": [
+		2560,
+		1429
+	],
+	"prompt": "Entdecke Wasser, Energie und Klima in der Stadt.",
+	"spoken": "Entdecke Wasser, Energie und Klima in der Stadt.",
+	"hint": "Du kannst das Bild verschieben, zoomen und die Ziele unten groß ansehen.",
+	"answer": "wimmel",
+	"items": [
+		{
+			"id": "wind_turbines",
+			"label": "die Windräder",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.03089,
+					0.00977,
+					0.20712,
+					0.2474
+				]
+			},
+			"tags": [
+				"energie",
+				"klima"
+			],
+			"fact": "Windräder machen aus Wind Strom. Ihre großen Rotorblätter drehen sich, wenn Wind weht.",
+			"fact_more": "Wind ist erneuerbare Energie: Er geht nicht aus. Windräder stehen oft auf Hügeln oder im Meer, wo der Wind kräftig weht.",
+			"wrong_hint": ""
+		},
+		{
+			"id": "solar_panels",
+			"label": "die Solaranlage",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.80487,
+					0.34505,
+					0.14353,
+					0.12695
+				]
+			},
+			"tags": [
+				"energie",
+				"klima"
+			],
+			"fact": "Eine Solaranlage macht aus Sonnenlicht Strom. Die blauen Platten heißen Solarzellen.",
+			"fact_more": "Solaranlagen stehen auf Dächern oder auf der Wiese. Sie erzeugen Strom ohne Abgase.",
+			"wrong_hint": ""
+		},
+		{
+			"id": "waterwheel",
+			"label": "das Wasserrad",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.34157,
+					0.41016,
+					0.08721,
+					0.16927
+				]
+			},
+			"tags": [
+				"energie",
+				"wasser"
+			],
+			"fact": "Ein Wasserrad wird von fließendem Wasser angetrieben. Im Mühlenhaus wurde früher damit Getreide gemahlen.",
+			"fact_more": "Die Wasserkraft ist erneuerbar. Heute erzeugen moderne Wasserkraftwerke mit Turbinen Strom.",
+			"wrong_hint": ""
+		},
+		{
+			"id": "rain_barrel",
+			"label": "die Regentonne",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.02544,
+					0.49479,
+					0.05451,
+					0.17253
+				]
+			},
+			"tags": [
+				"wasser",
+				"garten"
+			],
+			"fact": "In einer Regentonne wird Regenwasser aufgefangen. Damit kann man im Garten Blumen und Gemüse gießen.",
+			"fact_more": "Regenwasser ist weich und kostenlos. So spart die Regentonne Trinkwasser.",
+			"wrong_hint": ""
+		},
+		{
+			"id": "greenhouse",
+			"label": "das Gewächshaus",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.16352,
+					0.42969,
+					0.12355,
+					0.18555
+				]
+			},
+			"tags": [
+				"garten",
+				"natur"
+			],
+			"fact": "In einem Gewächshaus wachsen Pflanzen geschützt vor Kälte und Wind. Das Glas lässt Sonnenlicht hinein.",
+			"fact_more": "Im Gewächshaus ist es wärmer als draußen. Gießen und Lüften sind dort besonders wichtig.",
+			"wrong_hint": ""
+		},
+		{
+			"id": "insect_hotel",
+			"label": "das Insektenhotel",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.10538,
+					0.47201,
+					0.0436,
+					0.09766
+				]
+			},
+			"tags": [
+				"natur",
+				"garten"
+			],
+			"fact": "Ein Insektenhotel bietet Wildbienen und anderen Insekten Nistplätze. Die Röhren und Löcher schützen ihren Nachwuchs.",
+			"fact_more": "Insekten bestäuben viele Blumen und Obstbäume. Ein Insektenhotel hilft ihnen in Gärten und Parks.",
+			"wrong_hint": ""
+		},
+		{
+			"id": "watering_can",
+			"label": "die bunte Gießkanne",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.1508,
+					0.74707,
+					0.04088,
+					0.06348
+				]
+			},
+			"tags": [
+				"wasser",
+				"garten"
+			],
+			"fact": "Mit einer Gießkanne gießt man Pflanzen mit Wasser. Der Ausguss mit den kleinen Löchern verteilt es wie feinen Regen.",
+			"fact_more": "Gieße am besten morgens oder abends, dann verdunstet weniger Wasser. Regenwasser aus der Tonne ist ideal.",
+			"wrong_hint": ""
+		},
+		{
+			"id": "water_tap",
+			"label": "der Wasserhahn",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.23438,
+					0.68359,
+					0.04179,
+					0.09766
+				]
+			},
+			"tags": [
+				"wasser",
+				"garten"
+			],
+			"fact": "Aus dem Wasserhahn kommt Trinkwasser. Dreh ihn nach dem Benutzen wieder zu, damit kein Wasser tropft.",
+			"fact_more": "Trinkwasser wird gereinigt und kommt durch Rohre in die Häuser. Sauberes Wasser ist wertvoll – gehe sparsam damit um.",
+			"wrong_hint": ""
+		},
+		{
+			"id": "fountain",
+			"label": "der Brunnen",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.51599,
+					0.39714,
+					0.11083,
+					0.18229
+				]
+			},
+			"tags": [
+				"wasser",
+				"stadt"
+			],
+			"fact": "Aus einem Brunnen kommt Wasser. Früher holten die Menschen dort ihr Trinkwasser mit Eimern.",
+			"fact_more": "Heute sind viele Brunnen auf Plätzen Zierbrunnen. Sie kühlen die Luft und sind Treffpunkte für Menschen.",
+			"wrong_hint": ""
+		},
+		{
+			"id": "big_tree",
+			"label": "der große Baum",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.62863,
+					0.23438,
+					0.12355,
+					0.27995
+				]
+			},
+			"tags": [
+				"natur",
+				"klima"
+			],
+			"fact": "Der große Baum spendet Schatten und macht Sauerstoff. Viele Tiere finden in seinen Ästen ein Zuhause.",
+			"fact_more": "Bäume nehmen das Treibhausgas Kohlendioxid auf. Rund um den Stamm kann man auf der Bank ausruhen.",
+			"wrong_hint": ""
+		},
+		{
+			"id": "recycling_bins",
+			"label": "die Mülltrennung",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.50509,
+					0.60221,
+					0.15988,
+					0.13672
+				]
+			},
+			"tags": [
+				"klima",
+				"abfall"
+			],
+			"fact": "Bei der Mülltrennung kommt jeder Abfall in die richtige Tonne. So können Glas, Papier und Plastik wiederverwertet werden.",
+			"fact_more": "Bioabfall wird zu Kompost oder Energie. Wertstoffe sparen neue Rohstoffe und schützen das Klima.",
+			"wrong_hint": ""
+		},
+		{
+			"id": "cargo_bike",
+			"label": "das Lastenfahrrad",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.62682,
+					0.7487,
+					0.1181,
+					0.20182
+				]
+			},
+			"tags": [
+				"verkehr",
+				"klima"
+			],
+			"fact": "Ein Lastenfahrrad hat eine große Kiste für Einkäufe oder Kinder. Es fährt mit Muskelkraft und braucht keinen Sprit.",
+			"fact_more": "Lastenräder sind umweltfreundlich und brauchen kaum Platz. Für schwere Lasten gibt es oft elektrische Unterstützung.",
+			"wrong_hint": ""
+		},
+		{
+			"id": "electric_bus",
+			"label": "der Elektrobus",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.72493,
+					0.51758,
+					0.22711,
+					0.2181
+				]
+			},
+			"tags": [
+				"verkehr",
+				"klima"
+			],
+			"fact": "Der Elektrobus fährt mit Strom statt mit Diesel. Er stößt keine Abgase aus und ist leiser als ein normaler Bus.",
+			"fact_more": "Der Strom für den Bus kann aus erneuerbaren Energien kommen. Viele Busse laden nachts an der Haltestelle oder im Depot.",
+			"wrong_hint": ""
+		}
+	],
+	"missions": [
+		{
+			"id": "energie",
+			"label": "Erneuerbare Energie",
+			"prompt": "Finde 3 Anlagen, die Strom aus der Natur machen.",
+			"spoken": "Finde drei Anlagen, die Strom aus der Natur machen.",
+			"targets": [
+				"wind_turbines",
+				"solar_panels",
+				"waterwheel"
+			],
+			"hint": "Schau auf die Hügel, auf das Dach und zum Fluss."
+		},
+		{
+			"id": "wasser",
+			"label": "Wasser sparen",
+			"prompt": "Finde 4 Dinge, mit denen man Wasser nutzt oder spart.",
+			"spoken": "Finde vier Dinge, mit denen man Wasser nutzt oder spart.",
+			"targets": [
+				"rain_barrel",
+				"watering_can",
+				"water_tap",
+				"fountain"
+			],
+			"hint": "Schau in den Garten, an die Hauswand und auf den Platz."
+		},
+		{
+			"id": "unterwegs",
+			"label": "Klimafreundlich unterwegs",
+			"prompt": "Finde 2 Fahrzeuge, die ohne Benzin fahren.",
+			"spoken": "Finde zwei Fahrzeuge, die ohne Benzin fahren.",
+			"targets": [
+				"cargo_bike",
+				"electric_bus"
+			],
+			"hint": "Schau auf die Straße – ein Fahrzeug hat eine große Kiste."
+		},
+		{
+			"id": "schuetzen",
+			"label": "Natur und Klima schützen",
+			"prompt": "Finde 4 Dinge, die der Natur und dem Klima helfen.",
+			"spoken": "Finde vier Dinge, die der Natur und dem Klima helfen.",
+			"targets": [
+				"recycling_bins",
+				"big_tree",
+				"greenhouse",
+				"insect_hotel"
+			],
+			"hint": "Schau zu den Tonnen, zum großen Baum, zum Gewächshaus und zum Insektenhotel."
+		}
+	],
+	"quiz": [],
+	"rewards": {
+		"coins": 2
+	},
+	"meta": {
+		"source": "builtin",
+		"author": "Fill",
+		"license": "Fill Art License 1.0",
+		"model": "nano_banana_pro_4k",
+		"style": "Wimmelbild-Referenz des Nutzers",
+		"credits_used": 40,
+		"reviewed_at": "2026-12-16",
+		"source_resolution": [
+			5504,
+			3072
+		],
+		"runtime_resolution": [
+			2560,
+			1429
+		],
+		"retouch_note": "Anzeige der Busscheibe lokal geleert."
+	}
+}

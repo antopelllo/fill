@@ -1,0 +1,388 @@
+{
+	"id": "wald",
+	"type": "wimmel",
+	"wimmel_version": 1,
+	"title": "Wald und Wiese",
+	"grade": 2,
+	"subject": "fill_sachunterricht",
+	"language": "de",
+	"scene_image": "res://assets/wimmel/scenes/wald.webp",
+	"image_size": [
+		2560,
+		1429
+	],
+	"prompt": "Entdecke den Wald: Tiere, Pflanzen, Bach und Wiese.",
+	"spoken": "Entdecke den Wald: Tiere, Pflanzen, Bach und Wiese.",
+	"hint": "Du kannst das Bild verschieben, zoomen und die Ziele unten groß ansehen.",
+	"answer": "wimmel",
+	"items": [
+		{
+			"id": "woodpecker",
+			"label": "der Buntspecht",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.64589,
+					0.29134,
+					0.04451,
+					0.14811
+				]
+			},
+			"tags": [
+				"tier",
+				"wald"
+			],
+			"fact": "Ein Buntspecht hat schwarz-weißes Gefieder und rote Federn. Mit seinem Schnabel klopft er an Baumstämme.",
+			"fact_more": "Spechte trommeln mit dem Schnabel, um Reviere zu markieren und Insekten unter der Rinde zu finden. Ihre Zunge ist lang und klebrig.",
+			"wrong_hint": ""
+		},
+		{
+			"id": "owl",
+			"label": "die Eule",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.72129,
+					0.24251,
+					0.05269,
+					0.13021
+				]
+			},
+			"tags": [
+				"tier",
+				"wald"
+			],
+			"fact": "Eulen jagen in der Nacht und hören sehr gut. Am Tag schlafen sie versteckt in Baumhöhlen.",
+			"fact_more": "Eulen können ihren Kopf weit drehen. Ihre weichen Federn machen den Flug fast lautlos.",
+			"wrong_hint": ""
+		},
+		{
+			"id": "deer",
+			"label": "die Rehe",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.46512,
+					0.36458,
+					0.13626,
+					0.21159
+				]
+			},
+			"tags": [
+				"tier",
+				"wald"
+			],
+			"fact": "Rehe leben im Wald und am Waldrand. Sie fressen Gräser, Blätter und Knospen.",
+			"fact_more": "Ein junges Reh heißt Kitz. Es hat weiße Punkte im Fell und bleibt in den ersten Wochen gut versteckt.",
+			"wrong_hint": ""
+		},
+		{
+			"id": "hedgehog",
+			"label": "der Igel",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.3016,
+					0.44759,
+					0.10084,
+					0.09603
+				]
+			},
+			"tags": [
+				"tier",
+				"wald"
+			],
+			"fact": "Igel suchen nachts nach Würmern, Schnecken und Insekten. Bei Gefahr rollen sie sich zu einer Kugel zusammen.",
+			"fact_more": "Im Herbst fressen sich Igel eine Fettschicht an. Dann suchen sie ein Laubnest für den Winterschlaf.",
+			"wrong_hint": ""
+		},
+		{
+			"id": "beaver",
+			"label": "der Biber",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.6577,
+					0.67871,
+					0.11719,
+					0.15137
+				]
+			},
+			"tags": [
+				"tier",
+				"wasser",
+				"wald"
+			],
+			"fact": "Biber bauen Dämme und Burgen aus Ästen. Mit ihren Zähnen fällen sie sogar kleine Bäume.",
+			"fact_more": "Der breite, schuppige Schwanz heißt Kelle. Biber sind Nagetiere und leben am Wasser.",
+			"wrong_hint": ""
+		},
+		{
+			"id": "butterfly",
+			"label": "der Schmetterling",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.01635,
+					0.49805,
+					0.11265,
+					0.18229
+				]
+			},
+			"tags": [
+				"tier",
+				"wiese"
+			],
+			"fact": "Schmetterlinge trinken Nektar aus Blüten. Aus ihren Eiern werden Raupen, die sich später verpuppen.",
+			"fact_more": "Die bunten Flügel bestehen aus vielen kleinen Schuppen. Viele Schmetterlinge schmecken mit ihren Füßen.",
+			"wrong_hint": ""
+		},
+		{
+			"id": "dragonfly",
+			"label": "die Libelle",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.5814,
+					0.71126,
+					0.06904,
+					0.08626
+				]
+			},
+			"tags": [
+				"tier",
+				"wasser"
+			],
+			"fact": "Libellen fliegen über Bäche und Teiche. Mit ihren großen Augen entdecken sie kleine Insekten.",
+			"fact_more": "Libellen können in der Luft stehen bleiben. Ihre Larven leben im Wasser.",
+			"wrong_hint": ""
+		},
+		{
+			"id": "anthill",
+			"label": "der Ameisenhaufen",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.77671,
+					0.76823,
+					0.2153,
+					0.22949
+				]
+			},
+			"tags": [
+				"tier",
+				"wald"
+			],
+			"fact": "Ameisen leben in großen Staaten. Im Ameisenhaufen aus Nadeln und Erde ziehen sie ihre Jungen groß.",
+			"fact_more": "Ameisen tragen schwere Lasten gemeinsam. Sie hinterlassen Duftspuren, damit die anderen den Weg finden.",
+			"wrong_hint": ""
+		},
+		{
+			"id": "log",
+			"label": "der morsche Baumstamm",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.25981,
+					0.70964,
+					0.28525,
+					0.19857
+				]
+			},
+			"tags": [
+				"wald",
+				"natur"
+			],
+			"fact": "Ein morscher Baumstamm ist Totholz. Käfer, Würmer und Pilze finden darin Nahrung und Unterschlupf.",
+			"fact_more": "Totholz bleibt im Wald liegen. Es speichert Feuchtigkeit und wird langsam zu neuer Erde.",
+			"wrong_hint": ""
+		},
+		{
+			"id": "fern",
+			"label": "der Farn",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.00363,
+					0.7194,
+					0.19985,
+					0.27832
+				]
+			},
+			"tags": [
+				"wald",
+				"pflanze"
+			],
+			"fact": "Farne wachsen gern im Schatten des Waldes. Ihre Blätter rollen sich beim Austreiben wie kleine Schnecken auf.",
+			"fact_more": "Farne vermehren sich nicht durch Blüten, sondern durch Sporen. Sie brauchen feuchte Erde.",
+			"wrong_hint": ""
+		},
+		{
+			"id": "oak_crown",
+			"label": "die Baumkrone",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.5814,
+					0.00326,
+					0.41424,
+					0.22135
+				]
+			},
+			"tags": [
+				"wald",
+				"pflanze",
+				"baum"
+			],
+			"fact": "Die Baumkrone ist das Blätterdach eines Baumes. Viele Vögel und Eichhörnchen bauen dort ihre Nester.",
+			"fact_more": "Blätter nehmen Sonnenlicht auf und machen daraus Nährstoffe. Dabei geben sie Sauerstoff an die Luft ab.",
+			"wrong_hint": ""
+		},
+		{
+			"id": "bridge",
+			"label": "die Brücke",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.43423,
+					0.59245,
+					0.22166,
+					0.11393
+				]
+			},
+			"tags": [
+				"wald",
+				"bach"
+			],
+			"fact": "Die kleine Holzbrücke führt über den Bach. Menschen und Tiere können dort trockenen Fußes hinübergehen.",
+			"fact_more": "Brücken verteilen das Gewicht auf ihre Stützen. So können sie auch schwere Lasten tragen.",
+			"wrong_hint": ""
+		},
+		{
+			"id": "brook",
+			"label": "der Bach",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.55051,
+					0.80078,
+					0.10356,
+					0.19694
+				]
+			},
+			"tags": [
+				"wasser",
+				"wald"
+			],
+			"fact": "Ein Bach ist ein kleines fließendes Gewässer. Sein Wasser kommt aus Quellen und vom Regen.",
+			"fact_more": "Bäche fließen oft zum Fluss. Tiere wie Fische, Libellen und Frösche leben im und am Bach.",
+			"wrong_hint": ""
+		},
+		{
+			"id": "ranger",
+			"label": "der Förster",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.71948,
+					0.41667,
+					0.09629,
+					0.25553
+				]
+			},
+			"tags": [
+				"mensch",
+				"beruf",
+				"wald"
+			],
+			"fact": "Ein Förster kümmert sich um den Wald. Er beobachtet Bäume und Tiere und achtet auf gesunde Wälder.",
+			"fact_more": "Förster pflanzen neue Bäume und schützen den Wald vor Schädlingen und Feuer. Immer mehr Försterinnen arbeiten im Wald.",
+			"wrong_hint": ""
+		},
+		{
+			"id": "picnic_basket",
+			"label": "der Picknickkorb",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.87936,
+					0.60872,
+					0.06086,
+					0.10254
+				]
+			},
+			"tags": [
+				"wald",
+				"essen"
+			],
+			"fact": "Im Picknickkorb liegen Brot, Obst und etwas zu trinken. Der Korb schützt das Essen beim Transport.",
+			"fact_more": "Für ein Picknick im Wald nimmt man am besten wiederverwendbare Becher und Teller mit und nimmt den Müll wieder mit.",
+			"wrong_hint": ""
+		}
+	],
+	"missions": [
+		{
+			"id": "tiere",
+			"label": "Tiere im Wald",
+			"prompt": "Finde 5 Tiere im Wald.",
+			"spoken": "Finde fünf Tiere im Wald.",
+			"targets": [
+				"woodpecker",
+				"owl",
+				"deer",
+				"hedgehog",
+				"beaver"
+			],
+			"hint": "Schau am Baumstamm, in der Höhle, am Bach und auf der Wiese."
+		},
+		{
+			"id": "natur",
+			"label": "Natur entdecken",
+			"prompt": "Finde 6 Dinge in der Natur.",
+			"spoken": "Finde sechs Dinge in der Natur.",
+			"targets": [
+				"fern",
+				"oak_crown",
+				"log",
+				"brook",
+				"butterfly",
+				"dragonfly"
+			],
+			"hint": "Schau zum Bach, in die Baumkrone, zum Farn und zu den Insekten."
+		},
+		{
+			"id": "genau",
+			"label": "Genau hinschauen",
+			"prompt": "Finde 4 besondere Dinge im Wald.",
+			"spoken": "Finde vier besondere Dinge im Wald.",
+			"targets": [
+				"bridge",
+				"anthill",
+				"ranger",
+				"picnic_basket"
+			],
+			"hint": "Schau zur Brücke, zum Ameisenhaufen, zum Förster und zum Picknick."
+		}
+	],
+	"quiz": [],
+	"rewards": {
+		"coins": 2
+	},
+	"meta": {
+		"source": "builtin",
+		"author": "Fill",
+		"license": "Fill Art License 1.0",
+		"model": "nano_banana_pro_4k",
+		"style": "Wimmelbild-Referenz des Nutzers",
+		"credits_used": 40,
+		"reviewed_at": "2026-12-16",
+		"source_resolution": [
+			5504,
+			3072
+		],
+		"runtime_resolution": [
+			2560,
+			1429
+		]
+	}
+}

@@ -22,9 +22,14 @@ func _on_back_requested() -> void:
 	SceneTransition.change_scene("res://main.tscn")
 
 
-func _on_game_selected(_game_id: String, scene_path: String) -> void:
+func _on_game_selected(game_id: String, scene_path: String) -> void:
 	TTSManager.stop()
 	if scene_path.is_empty() or not ResourceLoader.exists(scene_path):
+		return
+	# Die Wimmelwelt braucht den ganzen Bildschirm und läuft deshalb
+	# bewusst nicht im Retro-TV-Gehäuse des MinigameCabinet.
+	if game_id == "wimmelwelt":
+		SceneTransition.change_scene(scene_path)
 		return
 	MinigameCabinet.pending_game_path = scene_path
 	SceneTransition.change_scene("res://src/core_ui/MinigameCabinet.tscn")

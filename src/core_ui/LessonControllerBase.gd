@@ -30,6 +30,7 @@ func _ready() -> void:
 	shell.answer_submitted.connect(_on_answer_submitted)
 	shell.feedback_finished.connect(_on_feedback_finished)
 	shell.feedback_choice.connect(_on_feedback_choice)
+	shell.wimmel_completed.connect(_on_wimmel_completed)
 	shell.restart_requested.connect(_on_restart_requested)
 	shell.menu_requested.connect(_on_menu_requested)
 	shell.exit_confirmed.connect(_leave_lesson)
@@ -83,8 +84,8 @@ func _start_session() -> void:
 			str(first_task.get("section_title", "")),
 			lesson_mode
 		)
-	AnalyticsManager.start_session(_subject_id)
-	AnalyticsManager.record_section_started(_subject_id)
+	AnalyticsManager.start_session(_subject_id, _grade)
+	AnalyticsManager.record_section_started(_subject_id, _grade)
 	shell.set_task(_tasks[0], 0, _tasks.size())
 	_accepting = true
 
@@ -104,7 +105,7 @@ func _on_answer_submitted(answer: String) -> void:
 		_correct += 1
 	else:
 		_mistakes += 1
-	AnalyticsManager.record_answer(_subject_id, correct)
+	AnalyticsManager.record_answer(_subject_id, correct, _grade)
 	ReviewManager.record_result(_subject_id, _grade, task, correct)
 	shell.show_feedback(correct)
 
@@ -125,6 +126,17 @@ func _on_feedback_finished() -> void:
 	if not _session_active:
 		return
 	_retry_active = false
+	_advance()
+
+
+func _on_wimmel_completed() -> void:
+	if not _session_active or not _accepting:
+		return
+	if _index < 0 or _index >= _tasks.size():
+		return
+	_accepting = false
+	_correct += 1
+	AnalyticsManager.record_answer(_subject_id, true, _grade)
 	_advance()
 
 
@@ -157,7 +169,7 @@ func _finish_session() -> void:
 			if exam_passed:
 				CoinManager.add_coins(1)
 		else:
-			AnalyticsManager.record_section_completed(_subject_id)
+			AnalyticsManager.record_section_completed(_subject_id, _grade)
 			if not _tasks.is_empty():
 				RewardManager.record_section_completed(_subject_id, str(_tasks[0].get("section_id", "")), str(_tasks[0].get("section_title", "")), _grade)
 			if not is_custom:

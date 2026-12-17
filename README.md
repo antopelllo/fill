@@ -13,6 +13,14 @@ Android (APK/AAB), Web (HTML5/itch.io) und F-Droid gedacht.
   Medaillen, Sammelobjekten, Combos/Fieber-Modus, Partikeln und Screenshake;
   neue Wasserfarben-Bühnen und animierter Fill, auf Desktop im Retro-TV-Gehäuse;
   Lemon Jump und Fill Catcher steuern auf Android zusätzlich per Neigungssensor
+- **Fills Wimmelwelt:** Suchen, finden, Fakten hören, Sterne sammeln; dazu die
+  PIN-geschützte **Wimmel-Werkstatt** für eigene Bilder. Eigene Wimmelbilder
+  werden als Lektionen gespeichert und erscheinen ausschließlich unter
+  „Meine Lektionen“. Enthält fünf dichte Wasserfarben-Szenen aus Recraft:
+  **„Am Hafen“**, **„Wald und Wiese“**, **„Unsere Stadt“**,
+  **„Wasser, Energie und Klima“** und **„Medienwerkstatt“**. Ziele lassen
+  sich in einer Großansicht öffnen; die Wimmelwelt läuft ohne TV-Gehäuse im
+  Vollbild.
 - Keine Werbung, keine In-App-Käufe, keine Netzwerk-/Tracking-Dienste
 - Sprache der Oberfläche: Deutsch
 
@@ -61,6 +69,19 @@ Echte Aufnahmen aus Fill 1.3.0 (1280 × 720):
 
 **Geschafft!** Das Zertifikat lässt sich direkt als Bild speichern – ohne Konto, ohne Cloud.
 
+**Neu: Eltern-Cockpit mit Lernreport** – adaptiver Wochenplan, Wochenübersicht, Zeitverlauf, „Was sitzt schon?“, „Wo hakt es?“, konkrete Aufgabenliste, Kompetenz-Heatmap, Bericht-Export und mehrere Kinder mit getrennten Spielständen.
+
+<table>
+  <tr>
+    <td width="50%"><img src="store/screenshots/07-elternbereich.png" alt="Elternbereich mit adaptivem Wochenplan, Zeitbudget, Kinderauswahl und Einstellungen." width="100%"><br><sub>Adaptiver Wochenplan: Wiederholungen zuerst, dann das nächste Lernziel.</sub></td>
+    <td width="50%"><img src="store/screenshots/08-lernreport-heatmap.png" alt="Lernreport mit Kompetenz-Heatmap pro Fach und Klasse." width="100%"><br><sub>Kompetenz-Heatmap pro Fach und Klasse.</sub></td>
+  </tr>
+</table>
+
+<img src="store/screenshots/09-lernreport-aufgaben.png" alt="Aufgaben, die noch haken: konkrete Aufgaben mit Fach, Thema, Fehlversuchen und Fälligkeit." width="100%">
+
+**Aufgaben, die noch haken:** Eltern sehen konkret, welche Aufgaben noch nicht sitzen – mit Fach, Thema, Aufgabentext, Fehlversuchen und Fälligkeit.
+
 Im Browser spielen: [fill-a-gab-games.itch.io/fill-lernabenteuer](https://fill-a-gab-games.itch.io/fill-lernabenteuer)
 
 ---
@@ -105,9 +126,9 @@ godot --path .
 res://
 ├── ARCHITECTURE.md        Datei-Map, APIs, Save-Schema, Fahrplan
 ├── README.md              diese Anleitung
-├── LICENSE                MIT-Lizenz (Code + eigene Pixelart)
-├── NOTICE                 Lizenzübersicht: Code MIT, Kunst-Assets FAL
-├── LICENSES/              Volltexte (MIT, OFL, GPL-3.0, Fill Art License) + ART-ASSETS.md
+├── LICENSE                MIT-Lizenz (Code + eigene Pixelart + eigene Musik)
+├── NOTICE                 Lizenzübersicht: Code/Musik MIT, Kunst-Assets FAL
+├── LICENSES/              Volltexte (MIT, OFL, GPL-3.0, Fill Art License) + ART-ASSETS.md + MUSIC.md
 ├── THIRD-PARTY-NOTICES.md Fremdlizenzen und optionale Pakete
 ├── LICENSE_AUDIT.md       Lizenz-, Marken- und TTS-Audit
 ├── ASSET_PROVENANCE.md    Herkunftsnachweis für Grafiken, Texte und Töne
@@ -140,6 +161,8 @@ res://
 ├── tools/check_save.gd    PIN/Save-Tests (isoliertes Test-Verzeichnis)
 ├── tools/check_scenes.gd  Szenen-Rauchtest (31 Szenen)
 ├── tools/check_lemon_jump.gd Android-Neigung, Deadzone und Sensor-Fallback
+├── tools/check_spot_error.gd „Fehler finden“: Editor, Anzeige und Altaufgaben
+├── tools/check_learn_quiz.gd Lernkarten-Quiz: Merksätze in Vorschau/Popup
 ├── tools/test_minigame_animations.gd Posen, Schatten und Gyro-Steuerung
 ├── tools/check_lesson_ui.gd Kopfzeile + Memory-Barrierefreiheit
 ├── tools/check_content_packs.gd Paket-Import/-Override/-Loader-Test
@@ -269,7 +292,8 @@ Siehe [`ARCHITECTURE.md`](ARCHITECTURE.md#4-speicherschema). Kurz:
   "highscores": {},
   "settings": {
     "tts_enabled": true, "tts_autoplay": false, "reduced_motion": false,
-    "break_reminder_minutes": 0, "sfx_volume": 1.0, "media_volume": 1.0
+    "break_reminder_minutes": 0, "sfx_volume": 0.2, "media_volume": 1.0,
+    "music_volume": 0.2
   }
 }
 ```
@@ -303,6 +327,12 @@ gilt eine Sperre (30 s, danach verdoppelt bis 5 min).
 - **Puzzle** (`puzzle`): Zahlenhäuser, fehlende Zahlen („4 + ? = 10“),
   Uhrzeit lesen am Ziffernblatt, Zahlen 0–9 nachspuren und Geräusch zu Bild
   ziehen (Tierstimme hören, passendes Bild in den Rahmen legen).
+- **Notizblatt** (`scratchpad: true`): Bei schriftlichen Rechenaufgaben und
+  allen Aufgaben mit aktivierter Option öffnet der Button **Notizblatt** ein
+  Vollbild-Kästchenpapier mit Stift, Radieren, Löschen und Fertig – für
+  Rechenwege und Überträge per Finger, Stylus oder Maus. Die Zeichnung bleibt
+  innerhalb der Aufgabe erhalten. Im Eltern-Generator und HTML-Creator lässt
+  sich die Option pro Aufgabe ein- und ausschalten.
 - eine Münze = ein Versuch in **Fill Flight** (Permadeath). Ein Screen-Tap lässt Fill
   hüpfen; 1 Punkt pro Lücke. Lücken werden schmaler, Röhren schneller und bewegen
   sich vertikal. Der Highscore wird gespeichert; „Nochmal“ kostet wieder eine Münze.
@@ -513,8 +543,9 @@ In den Presets für Release zusätzlich setzen:
 F-Droid verlangt freie Software; für Artwork sind „less restrictive“ Lizenzen
 möglich, solange die Weitergabe erlaubt ist. Voraussetzungen:
 
-1. **Lizenz:** Der Quellcode und die eigene Pixelart stehen unter der
-   MIT-Lizenz (`LICENSE`). Die mit Recraft erstellten Kunst-Assets stehen
+1. **Lizenz:** Der Quellcode, die eigene Pixelart und die eigene Lern-Musik
+   stehen unter der MIT-Lizenz (`LICENSE`, `LICENSES/MUSIC.md`). Die mit
+   Recraft erstellten Kunst-Assets stehen
    unter der Fill Art License 1.0 (`LICENSES/FILL-ART-LICENSE-1.0.txt`):
    Nutzung, Bearbeitung, Weitergabe und kommerzielle Nutzung sind erlaubt;
    das Training von KI-Modellen mit den Assets ist untersagt. Dateiliste:
@@ -599,8 +630,12 @@ vollständig lokal. Ein Fortschritts-Reset ist im Elternbereich möglich.
 
 ## 9. Lizenz & Credits
 
-Der **Quellcode und die eigene Pixelart** stehen unter der **MIT-Lizenz**
-(siehe `LICENSE`), soweit in `LICENSES/ART-ASSETS.md` nicht anders angegeben.
+Der **Quellcode, die eigene Pixelart und die eigene Lern-Musik** stehen unter
+der **MIT-Lizenz** (siehe `LICENSE`), soweit in `LICENSES/ART-ASSETS.md` nicht
+anders angegeben. Die Lern-Musik „Fill's Lernzeit“ ist zusätzlich in
+`LICENSES/MUSIC.md` und `assets/audio/music/LICENSE` ausdrücklich als
+MIT-lizenziert eingetragen (Copyright (c) 2026 Fill contributors); das gilt
+auch für die MIDI-Quelle `music_source/fill_study_loop.mid`.
 Die mit **Recraft** erstellten Kunst-Assets (Fill-Posen,
 Home-Bühnen, Führerschein- und Zertifikatsbilder, Welt-Requisiten) stehen
 unter der **Fill Art License 1.0** (`LICENSES/FILL-ART-LICENSE-1.0.txt`):
@@ -618,11 +653,14 @@ Lizenztexte liegen unter `LICENSES/` und werden in die Builds kopiert. In der
 App sind sie unter **Elternbereich → Über Fill & Lizenzen** einsehbar; der
 Herkunftsnachweis für die Medien steht in `ASSET_PROVENANCE.md`.
 
-**Die App ist damit „MIT-Code + Fill Art License 1.0 für die KI-gestützten
-Illustrationen“ – nicht mehr komplett MIT.** Die FAL ist keine OSI-Lizenz;
-der Code bleibt OSI-konform MIT.
+**Die App ist damit „MIT-Code + MIT-Musik + Fill Art License 1.0 für die
+KI-gestützten Illustrationen“ – nicht komplett MIT, weil die Kunst-Assets
+unter der FAL stehen.** Die FAL ist keine OSI-Lizenz; Code und Musik bleiben
+OSI-konform MIT.
 
 **Enthalten:**
+- MIT-Lizenz für Code, eigene Pixelart und die Lern-Musik
+  (`LICENSE`, `LICENSES/MUSIC.md`, `assets/audio/music/LICENSE`).
 - Fill Art License 1.0 für die Recraft-Kunst-Assets
   (`LICENSES/FILL-ART-LICENSE-1.0.txt`) und die Dateiliste
   `LICENSES/ART-ASSETS.md`.

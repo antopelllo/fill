@@ -75,14 +75,23 @@ func _run() -> void:
 
 func _find_visible_button(node: Node, area: Rect2) -> Button:
 	for child in node.get_children():
-		if child is Button and (child as Button).visible:
+		if child is Button and not (child is OptionButton) and (child as Button).visible:
 			var button := child as Button
-			if area.encloses(button.get_global_rect()):
+			if not _inside_named(button, "ChildrenCard") and area.encloses(button.get_global_rect()):
 				return button
 		var found := _find_visible_button(child, area)
 		if found != null:
 			return found
 	return null
+
+
+func _inside_named(node: Node, parent_name: String) -> bool:
+	var current := node.get_parent()
+	while current != null:
+		if str(current.name) == parent_name:
+			return true
+		current = current.get_parent()
+	return false
 
 
 func _drag(start: Vector2, delta: Vector2) -> void:

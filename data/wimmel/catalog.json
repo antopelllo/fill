@@ -1,0 +1,31 @@
+{
+	"format": "fill.wimmel.catalog",
+	"version": 1,
+	"scenes": [
+		{
+			"id": "hafen",
+			"path": "res://data/wimmel/scenes/hafen.json",
+			"thumbnail": "res://assets/wimmel/thumbs/hafen.webp"
+		},
+		{
+			"id": "wald",
+			"path": "res://data/wimmel/scenes/wald.json",
+			"thumbnail": "res://assets/wimmel/thumbs/wald.webp"
+		},
+		{
+			"id": "stadt",
+			"path": "res://data/wimmel/scenes/stadt.json",
+			"thumbnail": "res://assets/wimmel/thumbs/stadt.webp"
+		},
+		{
+			"id": "klima",
+			"path": "res://data/wimmel/scenes/klima.json",
+			"thumbnail": "res://assets/wimmel/thumbs/klima.webp"
+		},
+		{
+			"id": "medien",
+			"path": "res://data/wimmel/scenes/medien.json",
+			"thumbnail": "res://assets/wimmel/thumbs/medien.webp"
+		}
+	]
+}

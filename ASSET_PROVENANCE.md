@@ -4,7 +4,7 @@ Dieses Dokument belegt die Herkunft aller in Fill enthaltenen Grafiken, Texte
 und Klänge und ordnet sie den jeweiligen Lizenzen zu. Es ergänzt `LICENSE`,
 `NOTICE`, `LICENSE_AUDIT.md` und `LICENSES/ART-ASSETS.md`.
 
-**Stand:** 13.12.2026
+**Stand:** 14.12.2026
 
 ## 1. Übersicht
 
@@ -12,6 +12,7 @@ und Klänge und ordnet sie den jeweiligen Lizenzen zu. Es ergänzt `LICENSE`,
 |---|---|---|---|
 | Maskottchen „Fill“ | `assets/mascot/` | aktuelle Wasserfarben-Serie, mit Recraft aus der gelieferten Fill-Referenz erzeugt | 7 Posen als 256-/512-px-PNG mit Transparenz; `.aseprite`-Arbeitsquellen der Serie ebenfalls FAL; Client-Freigabe erforderlich; Herkunft unten |
 | UI-Symbole | `assets/ui/*.png` | eigene Pixelart | `.aseprite`-Quelldateien |
+| Gezeichnetes Herz-Icon | `assets/ui/icon_herz_gezeichnet.png` | handgezeichnet von Antonino Filippello | eigene Zeichnung (MIT); auf 96×136 px verkleinert, transparent |
 | Profil-Avatare (Baukasten + 300 Presets) | `assets/ui/profile/avatars/` | eigene, deterministisch mit Aseprite/Lua erzeugte Pixelart | 379 Bausteine + 300× PNG + 300× `.aseprite`, `manifest.json`, Generator `tools/generate_avatars.lua`; keine Fremdmaterialien |
 | Mini-Game-Hintergründe | `assets/ui/minigames/backgrounds/` | mit Recraft `recraftv4_1_raster` im Stil `Fill Watercolor Storybook` erzeugt | 3× WebP 1344×756 (16:9), ohne Figuren/Text; `catcher` nach einem leeren Neuentwurf; 8 Credits |
 | Fill-Animationen | `assets/mascot/fill_flight.png`, `fill_run_side.png`, `fill_jump_side.png` | mit Recraft `image_edit` (`nano_banana_2p1`) aus der Fill-Serie abgeleitet, per `remove_background` freigestellt | je 256×256, transparent; 38 Credits; Flamme/Rauch/Flip/Squash zur Laufzeit |
@@ -50,7 +51,7 @@ und Klänge und ordnet sie den jeweiligen Lizenzen zu. Es ergänzt `LICENSE`,
 | Soundeffekte | `src/autoload/SFXManager.gd` | prozedural erzeugt | Quellcode, keine Samples |
 | Tierstimmen | `assets/audio/animals/` | BigSoundBank (12× CC0), Wikimedia Commons (2× CC0, 1× Public Domain, 1× CC BY 3.0, 1× CC BY 4.0) | Quell-URL, Urheber und Lizenz pro Datei in `LICENSES/ANIMAL-SOUNDS.md` und `data/animal_sounds.json` |
 | Geräusche | `assets/audio/sounds/` | BigSoundBank (18× CC0) | Quell-URL, Titel und Lizenz pro Datei in `LICENSES/SOUNDS.md` und `data/animal_sounds.json` |
-| Lern-Musik | `assets/audio/music/fill_study_loop.ogg` | eigene, vollständig synthetische Produktion (Rhodes, Bass, Marimba, Fläche, Drums, Vinyl-Textur); keine Samples | `tools/generate_study_music.py`; 72-s-Loop, 80 BPM, C-Dur; MIDI-Quelle unter `music_source/`; MIT |
+| Lern-Musik | `assets/audio/music/fill_study_loop.ogg` | eigene, vollständig synthetische Produktion (Rhodes, Bass, Marimba, Fläche, Drums, Vinyl-Textur); keine Samples | `tools/generate_study_music.py`; 72-s-Loop, 80 BPM, C-Dur; MIDI-Quelle unter `music_source/`; **MIT**, Copyright (c) 2026 Fill contributors, Lizenztext `LICENSES/MUSIC.md` |
 | Sprachausgabe | `assets/tts/web/`, `tools/fetch_piper.sh` | Fremdkomponenten | `LICENSES/`, `THIRD-PARTY-NOTICES.md` |
 | Referenzbilder | `beispiel bilder/`, `bug screenshots/` | Moodboards/Screenshots | **nicht** Teil der App, per `.gitignore` und Exportfilter ausgeschlossen |
 
@@ -58,7 +59,7 @@ und Klänge und ordnet sie den jeweiligen Lizenzen zu. Es ergänzt `LICENSE`,
 
 | Gruppe | Lizenz | Nachweis |
 |---|---|---|
-| Quellcode, eigene Pixelart, Texte, eigene Musik | **MIT** | `LICENSE` |
+| Quellcode, eigene Pixelart, Texte, eigene Musik | **MIT** | `LICENSE`; für die Musik zusätzlich `LICENSES/MUSIC.md` |
 | Mit Recraft erstellte Kunst-Assets | **Fill Art License 1.0** | `LICENSES/FILL-ART-LICENSE-1.0.txt`, Dateiliste `LICENSES/ART-ASSETS.md` |
 | Vom Auftraggeber gelieferte Aquarelle | separate schriftliche Freigabe | Abschnitt 2 dieses Dokuments |
 | Noto-Schriften | SIL OFL 1.1 | `LICENSES/OFL-1.1.txt` |
@@ -334,10 +335,69 @@ bleibt MIT.
   ruhiges Lernen gemischt. Die bearbeitbare MIDI-Quelle liegt unter
   `music_source/fill_study_loop.mid`.
 - Reproduktion und Sounddesign: `tools/generate_study_music.py`; Details:
-  `assets/audio/music/README.md`. Lizenz: **MIT**.
+  `assets/audio/music/README.md`.
+- **Lizenz:** MIT, Copyright (c) 2026 Fill contributors. Der vollständige
+  Lizenztext steht in `LICENSES/MUSIC.md` und `assets/audio/music/LICENSE`
+  und gilt auch für `music_source/fill_study_loop.mid`.
 - Die App spielt ihn über `MusicManager` mit etwa 9 dB Abstand zu den
   Systemtönen; der Eltern-Regler **Ton → Musik** steuert
   `settings.music_volume`.
+
+### 1.4 Wimmelwelt-Szene Hafen
+
+- Laufzeit: `assets/wimmel/scenes/hafen.webp` (2560×1429)
+- Vorschau: `assets/wimmel/thumbs/hafen.webp`
+- 4K-Quelle: `docs/candidates/wimmel_hafen_4k.webp` (5504×3072, nur Doku)
+- Erzeugt mit Recraft `image_edit` (`nano_banana_pro_4k`), 40 Credits,
+  Dezember 2026. Referenz: vom Nutzer bereitgestelltes Wimmelbild
+  (Gemini-Bild, nicht im Repo); diente als Stil-/Dichtereferenz.
+- Neue Hafenszene mit Leuchtturm, Booten, Markt, Bäckerei, Buchladen, Zug,
+  Spielplatz und Museum. Anatomie-Vorgaben im Prompt; Stichprobenprüfung in
+  vier Ausschnitten ohne sichtbare zusätzliche Gliedmaßen.
+- 20 Ziele in 5 Aufträgen und Fakten sind im Katalog; der Auftrag „Genau
+  hinschauen“ enthält sechs kleine Dinge (Ball, Buch, Schubkarre, Eimer,
+  Handwagen, Wippe). Zwei zuvor getestete Szenen (Garten, Bauernhof) wurden
+  verworfen und entfernt. Lizenz: Fill Art License 1.0, Dateiliste:
+  `LICENSES/ART-ASSETS.md` 2.9. Einzelne englische Schilder sind im Bild,
+  aber keine Suchziele.
+
+### 1.5 Wimmelwelt-Szenen Wald, Stadt, Klima und Medien
+
+- Laufzeit: `assets/wimmel/scenes/{wald,stadt,klima,medien}.webp`
+  (je 2560×1429); Vorschauen: `assets/wimmel/thumbs/{wald,stadt,klima,medien}.webp`
+- 4K-Quellen: `docs/candidates/wimmel_{wald,stadt,klima,medien}_4k.webp`
+  (je 5504×3072, nur Dokumentation)
+- Erzeugt am 16.12.2026 mit Recraft `image_edit` (`nano_banana_pro_4k`),
+  je 40 Credits (zusammen 160 Credits; noch 69 Credits übrig). Referenz war
+  die Hafen-Szene als Dichte- und Stilvorlage; jede Ausgabe ist eine neue
+  Szene.
+- **Wald und Wiese** (Klasse 2): 15 Ziele in 3 Aufträgen (Buntspecht, Eule,
+  Rehe, Igel, Biber, Schmetterling, Libelle, Ameisenhaufen, morscher
+  Baumstamm, Farn, Baumkrone, Brücke, Bach, Förster, Picknickkorb).
+- **Unsere Stadt** (Klasse 3): 13 Ziele in 3 Aufträgen (Rathaus, Bücherei,
+  Bäckerei, Feuerwehr, Schule, Bus, Arztpraxis, Markt, Ampel, Zebrastreifen,
+  Polizist am Zebrastreifen, blauer Fahrradhelm, Baustelle).
+- **Wasser, Energie und Klima** (Klasse 4): 13 Ziele in 4 Aufträgen
+  (Windräder, Solaranlage, Wasserrad, Regentonne, Gewächshaus,
+  Insektenhotel, bunte Gießkanne, Wasserhahn, Brunnen, großer Baum,
+  Mülltrennung, Lastenfahrrad, Elektrobus).
+- **Medienwerkstatt** (Klasse 3): 16 Ziele in 3 Aufträgen (Filmkamera,
+  Filmklappe, Puppentheater, Studiomikrofon, Radio, Bücherregal,
+  Bilderbuch, Maltablet, Laptop, aufgeschlagene Zeitung, Druckerpresse,
+  Plakat, Fernseher, Vorhängeschloss, Router, Kopfhörer).
+- Anatomie-QA: Prompts mit expliziten Regeln (ein Kopf, zwei Arme, zwei
+  Beine, fünf Finger/Zehen; Vierbeiner vier Beine; Vögel zwei Flügel und
+  zwei Beine; keine zusätzlichen/verschmolzenen Gliedmaßen, keine schwebenden
+  Figuren). Stichproben in hochauflösenden Ausschnitten zeigten keine
+  sichtbaren zusätzlichen oder fehlenden Gliedmaßen.
+- Retusche: In „Unsere Stadt“ wurden Schriftzüge auf Bäckerei-Schild und
+  -Fenster, Busanzeige, Feuerwehrfront und Nummernschild lokal entfernt;
+  in „Wasser, Energie und Klima“ die Anzeige der Busscheibe; in
+  „Medienwerkstatt“ die Bildunterschrift im Bilderbuch und eine Kleingrafik
+  im Zeitungskasten geglättet. Die 4K-Quellen und Laufzeitfassungen
+  entsprechen diesem Stand.
+- Lizenz: Fill Art License 1.0. Dateiliste: `LICENSES/ART-ASSETS.md`
+  2.9 und 2.10. Dokumentation der Prompts/QA: `docs/candidates/README.md`.
 
 ## 2. Erklärung
 

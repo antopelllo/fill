@@ -10,7 +10,9 @@
 - **Instrumente:** Rhodes, E-Bass, Marimba, warme Fläche, leise Kick/Snare/
   Hi-Hats/Shaker, dezente Vinyl-Textur und synthetischer Raum
 - **Lizenz:** MIT (eigene, vollständig synthetische Produktion; keine fremden
-  Samples)
+  Samples). Lizenztext: `LICENSES/MUSIC.md` und `assets/audio/music/LICENSE`;
+  Copyright (c) 2026 Fill contributors. Die OGG-Datei trägt zusätzlich
+  `title`, `artist`, `license=MIT` und `copyright` als Vorbis-Kommentare.
 - **Lautstärke:** −16,7 LUFS integriert, −1,1 dBFS True Peak (OGG-Messung)
 
 Der Loop wird über `src/autoload/MusicManager.gd` gestartet und über

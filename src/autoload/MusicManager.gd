@@ -13,7 +13,7 @@ const SILENCE_DB := -80.0
 const FADE_IN_SECONDS := 2.5
 
 var _player: AudioStreamPlayer
-var _volume := 1.0
+var _volume := 0.2
 var _fade_tween: Tween
 var _headless := false
 

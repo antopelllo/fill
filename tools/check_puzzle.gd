@@ -203,9 +203,10 @@ func _check_parent_generator() -> void:
 	root.add_child(generator)
 	await process_frame
 	var types: Array = generator.call("_available_types")
-	for type_id in ["puzzle", "place_parts"]:
-		if not types.has(type_id):
-			_fail("Eltern-Generator bietet %s nicht an." % type_id)
+	if not types.has("puzzle"):
+		_fail("Eltern-Generator bietet puzzle nicht an.")
+	if types.has("place_parts"):
+		_fail("Eltern-Generator blendet place_parts nicht aus.")
 	var puzzle_task: Dictionary = generator.call("_default_task", "puzzle")
 	if str(puzzle_task.get("puzzle_kind", "")) != "number_house":
 		_fail("Eltern-Generator: Puzzle-Vorlage hat keine Puzzle-Art.")
@@ -260,39 +261,40 @@ func _check_parent_preview(generator: Node) -> void:
 	if solution == null or not solution.text.contains("6"):
 		_fail("Eltern-Generator: Vorschau zeigt die berechnete Lösung nicht.")
 
-	if controls.get("puzzle_kind") is OptionButton:
-		(controls["puzzle_kind"] as OptionButton).select(2)
-	if controls.get("clock_hour") is SpinBox:
-		(controls["clock_hour"] as SpinBox).value = 7
-	if controls.get("clock_minute") is SpinBox:
-		(controls["clock_minute"] as SpinBox).value = 30
-	generator.call("_on_auto_answer_pressed")
-	await process_frame
-	generator.call("_refresh_preview")
-	await process_frame
-	host = generator.get("_preview_host") as Node
-	solution = generator.get("_preview_solution") as Label
-	if host == null or host.find_children("*", "ClockFace", true, false).is_empty():
-		_fail("Eltern-Generator: Uhr fehlt in der Vorschau.")
-	if solution == null or not solution.text.contains("07:30"):
-		_fail("Eltern-Generator: Uhr-Lösung fehlt in der Vorschau.")
-
-	controls = generator.get("_field_controls")
-	if controls.get("puzzle_kind") is OptionButton:
-		(controls["puzzle_kind"] as OptionButton).select(1)
-	if controls.get("equation") is LineEdit:
-		(controls["equation"] as LineEdit).text = "4 + ? = 10"
-	generator.call("_on_auto_answer_pressed")
-	await process_frame
-	generator.call("_refresh_preview")
-	await process_frame
-	solution = generator.get("_preview_solution") as Label
-	if solution == null or not solution.text.contains("6"):
-		_fail("Eltern-Generator: Rechen-Puzzle-Lösung fehlt in der Vorschau.")
+	if controls.has("puzzle_kind") or controls.has("clock_hour") or controls.has("equation") or controls.has("waypoints"):
+		_fail("Eltern-Generator: Zahlenhaus zeigt noch Felder anderer Puzzle-Arten.")
+	if str(generator.call("_selected_type")) != "puzzle":
+		_fail("Eltern-Generator: Zahlenhaus-Typ ist nicht ausgewählt.")
+	if str(generator.call("_type_label", "puzzle")) != "Zahlenhaus":
+		_fail("Eltern-Generator: Puzzle-Typ heißt nicht „Zahlenhaus“.")
 	var current_task: Dictionary = generator.call("_collect_current_task")
-	var equation_value: Variant = current_task.get("equation", [])
-	if not (equation_value is Array) or (equation_value as Array).size() != 5:
-		_fail("Eltern-Generator: Rechen-Puzzle speichert die Gleichung nicht als Array.")
+	if str(current_task.get("puzzle_kind", "")) != "number_house":
+		_fail("Eltern-Generator: Zahlenhaus speichert nicht puzzle_kind=number_house.")
+	await _check_legacy_puzzle_editable(generator)
+
+
+func _check_legacy_puzzle_editable(generator: Node) -> void:
+	# Bestehende Aufgaben anderer Puzzle-Arten bleiben editierbar, obwohl neue
+	# Aufgaben im Eltern-Generator nur noch das Zahlenhaus anbieten.
+	var legacy := {
+		"type": "puzzle",
+		"puzzle_kind": "clock_read",
+		"prompt": "Wie viel Uhr ist es?",
+		"answer": "07:30",
+		"clock_hour": 7,
+		"clock_minute": 30,
+		"choices": ["07:30", "08:30", "06:30"]
+	}
+	generator.call("_on_new_collection_pressed")
+	await process_frame
+	generator.set("_draft", legacy.duplicate(true))
+	generator.call("_fill_task_form")
+	await process_frame
+	if str(generator.call("_selected_type")) != "puzzle":
+		_fail("Bestehende Puzzle-Aufgabe ist im Generator nicht mehr editierbar.")
+	var controls: Dictionary = generator.get("_field_controls")
+	if not controls.has("puzzle_kind") or not controls.has("clock_hour"):
+		_fail("Bestehende Uhr-Puzzle-Aufgabe verliert ihre Felder im Generator.")
 
 
 func _check_layout(shell: Node, label: String) -> void:

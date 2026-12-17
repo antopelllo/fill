@@ -32,12 +32,17 @@ kein Build, keine Netzwerkverbindung. Alles läuft im Browser.
    **Geräusch:** Typ „Geräusch (Hören → Bild)“ wählen, Tier oder Geräusch aus
    der nach Kategorien sortierten Liste suchen, „🔊 Anhören“ testen und
    „4 Bilder einsetzen“ klicken.
-   **Puzzle:** Typ „Puzzle“ wählen und die Art festlegen: Zahlenhaus,
-   fehlende Zahl, Uhrzeit lesen, Zahl nachspuren oder Geräusch zu Bild.
-   Die Lösung wird aus den Feldern berechnet; bei Uhr und Geräusch werden
-   die Antwortmöglichkeiten automatisch erzeugt.
+   **Zahlenhaus:** Typ „Zahlenhaus“ wählen, Dachzahl, linkes und rechtes
+   Fenster eintragen und die fehlende Seite auswählen. Die Lösung wird
+   automatisch berechnet. Bestehende Entwürfe mit anderen Puzzle-Arten
+   (fehlende Zahl, Uhr, Nachspuren, Geräusch) bleiben bearbeitbar, neue
+   Aufgaben werden nur noch als Zahlenhaus angeboten.
    **An die richtige Stelle:** Typ „An die richtige Stelle“ wählen, Teile und
    Felder als JSON eintragen; die Lösung wird automatisch berechnet.
+   **Notizblatt:** Die Checkbox „Notizblatt anbieten (Kästchenpapier zum
+   Rechnen)“ gilt für jeden Aufgabentyp und exportiert `scratchpad: true`.
+   Im Kinderbereich erscheint dann der Button „Notizblatt“ mit Vollbild-
+   Kästchenpapier, Stift, Radieren, Löschen und Fertig.
 2. **Vorschau prüfen** (Mitte): so sieht es auf dem Kinder-Display aus.
    Mit **„Testen“** öffnet sich die aktuelle Aufgabe in einer interaktiven
    Testansicht; „Zurück zum Bearbeiten“ bringt dich ohne Datenverlust in das
@@ -82,9 +87,12 @@ ohne erneuten Creator-Export).
   `scenario_steps`, `criteria`, `code`-Sonderfelder) nutzt er einen
   JSON-Editor mit Vorlage; der Eltern-Generator bleibt für diese Fälle der
   komfortablere Editor.
-- `puzzle`, `place_parts` und `size_tap` haben eigene Formulare und berechnen
-  die Lösung automatisch. Bei `place_parts` werden Teile und Felder als JSON
-  eingetragen.
+- `puzzle` (Zahlenhaus), `place_parts` und `size_tap` haben eigene Formulare
+  und berechnen die Lösung automatisch. Bei `place_parts` werden Teile und
+  Felder als JSON eingetragen; im Eltern-Generator ist `place_parts` für neue
+  Aufgaben ausgeblendet, bestehende Aufgaben bleiben bearbeitbar.
+- Die Notizblatt-Option (`scratchpad`) ist eine gemeinsame Checkbox außerhalb
+  der Typparameter und wird in Vorschau, Testmodus und Export berücksichtigt.
 - Nach Änderungen an der Typdefinition:
   `godot --headless --path . --script res://tools/export_task_types.gd` und
   `python3 tools/generate_creator_task_types.py`.
@@ -105,9 +113,9 @@ ohne erneuten Creator-Export).
   „Mindest-App-Version“ auf die App-Version setzen, die die Bilder enthält.
 - Für mehrere Abschnitte, Drag-and-Drop, Memory, Sortieren usw. den
   Aufgaben-Generator in der Haupt-App oder den Builder
-  (`tools/build_content_pack.py`) nutzen. `puzzle` und `place_parts` sind im
-  Creator als eigene Formulare verfügbar; für sehr große Bildpuzzles bleibt der
-  Aufgaben-Generator in der Haupt-App komfortabler.
+  (`tools/build_content_pack.py`) nutzen. `place_parts` ist im Creator als
+  eigenes Formular verfügbar; im Eltern-Generator werden neue `place_parts`-
+  Aufgaben nicht mehr angeboten.
 - Die App prüft Pakete beim Import. Es wird nichts automatisch hochgeladen.
 
 ## Update-Benachrichtigung

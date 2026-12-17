@@ -144,6 +144,11 @@ und Analytics-Tabs entstehen automatisch aus der Registry.
   sowie Uhrzeit lesen (K1/K2).
 - **Geldwerte:** Euro-/Cent-Beträge addieren und subtrahieren, Wechselgeld
   berechnen, Cent-Umrechnung (z. B. „3 € und 50 Cent“).
+- **Geld bezahlen (`money_pay`):** Münzen passend legen. Ab Klasse 2 blendet
+  der Mathe-Lehrpfad die laufende „Bezahlt“-Summe aus, damit die Kinder die
+  Münzen selbst zusammenzählen; in K0/K1 bleibt sie als Hilfe sichtbar. In
+  selbst erstellten Aufgaben ist die Summe über „Bezahlt-Summe anzeigen“
+  optional wählbar.
 - **Einmaleins-Trainer:** 1er- bis 10er-Reihe, gezielte Reihenauswahl über
   `MathGenerator.generate_times_table(row, level)`; Niveau 1–3 steuert den
   Multiplikatorbereich, zusätzlich Divisions- und Lückenaufgaben.
@@ -156,6 +161,14 @@ und Analytics-Tabs entstehen automatisch aus der Registry.
   validierte Task-Dictionaries mit `type` (u. a. `numpad`, `choice`,
   `number_line`, `balance`, `clock_set`, `money_pay`, `bar_model`, `puzzle`),
   `prompt`, `spoken`, `answer` und typspezifischen Feldern.
+- **Zahlenstrahl:** Bei `number_line` stellt das Kind die gesuchte Zahl per
+  Schieberegler ein. Über dem Strahl steht groß die **„Aktuelle Zahl“**, die
+  beim Ziehen live mitläuft; darunter zeigt eine Skala Zwischenwerte
+  (z. B. 0, 5, 10, 15, 20). Die Aufgabe ist sofort prüfbar
+  (Startwert = Minimum). Zahlenstrahl-
+  Aufgaben erscheinen in Mathe K1 „Am Zahlenstrahl“ (`k1_s12`), K2
+  „Interaktiv: Strahl, Waage, Uhr, Geld“ (`k2_s13`), in den Mix-Abschnitten
+  sowie in K4 „Schätzen bis 100“ (`k4_s12`).
 
 ### FillDeutsch (`fill_deutsch`) – aktiv, Klassen 0–4
 
@@ -165,7 +178,8 @@ und Analytics-Tabs entstehen automatisch aus der Registry.
   finden, „Erklär es Fill“ und der Puzzle-Abschnitt „Tierstimmen ziehen“
   (Geräusch hören, passendes Tierbild in den Rahmen ziehen).
 - Phonologische Bewusstheit (Anlaute, Silben, Reime), Bild-Wort-Zuordnung,
-  Hörverstehen, Diktate **mit Kontextsatz** (Vorlesen = Kontext + Wort),
+  Hörverstehen, Diktate **mit Kontextsatz** (Vorlesen = Kontext + Wort,
+  auch bei eigenen Generator-Diktaten ohne separaten Vorlesetext),
   Drag-and-Drop-Satzbausteine, Wortarten/Wortfamilien, Rechtschreibung,
   Leseverstehen.
 - Abschnittsauswahl über die Anzahl abgeschlossener Abschnitte.
@@ -203,8 +217,10 @@ und Analytics-Tabs entstehen automatisch aus der Registry.
   Eingaben. Dadurch bleibt auch der Schneemann-Kopf erreichbar, obwohl Hut und
   Nase direkt daneben liegen.
 - **Lernkarten-Quiz** (`learn_quiz`): Quizfrage direkt im Zentrum; seitlicher
-  „Wissen“-Button öffnet die Merksätze als separate Vorlese-Buttons. Der
-  Vorlese-Button liest nur die aktuelle Frage. In K0/K1 zusätzlich
+  „Wissen“-Button öffnet die Merksätze als separate Vorlese-Buttons. Beim
+  Öffnen werden alle Merksätze automatisch vorgelesen, zusätzlich gibt es
+  „Alle Merksätze anhören“. Generator-Vorschau und Creator zeigen Titel und
+  Merksätze direkt an. Der Vorlese-Button liest nur die aktuelle Frage. In K0/K1 zusätzlich
   bildgestützte Wortschatz-Choice; ab K2 nur Lernkarten-Quiz, keine
   Memory-/Tipp-/Zwei-Antwort-Aufgaben.
 
@@ -275,9 +291,11 @@ vorgesehen, weil sie für die 5×5-Befehlsleiste eigene UI-Konzepte brauchen.
 | `numpad` | Ziffernblock + ✓ | FillMath, Zahlenantworten |
 | `dictation` / `keyboard` | QWERTZ-Kinder-Tastatur | FillDeutsch-Diktate |
 | `choice` | Text- oder Bild-Buttons | FillDeutsch, FillEnglish, FillMath |
+| `color_choice` | Große Farbfelder, Direktantwort per Tap (Namen optional sichtbar) | Farben erkennen, eigene Aufgaben |
 | `drag` | Drag-and-Drop oder Tap-to-place | FillDeutsch-Satzbau, Bildzuordnung |
 | `audio` | Soundbutton + Choice | Hörverstehen |
 | `visual_numpad` | Icon-Gruppen + Ziffernblock | Vorschul-Bilder-Rechnen |
+| `visual_choice` | Icon-Gruppen + Zahlenauswahl (Text-Buttons, keine Bild-Antworten; bei `?` auch links/rechts/gleich viele) | Vorschul-Bilder-Rechnen, Mengenvergleich |
 | `drag_count` | Mehrere DragTiles → zählende DropZone | Vorschul-Mengenaufgaben |
 | `code` | Befehlsleiste + Code-Grid, Stufe 1–5 | FillCode (Sequenz, Sammeln, Debug, Schleife) |
 | `code: parsons` | Befehlsteile antippen | Programm aus Teilen bauen |
@@ -288,8 +306,8 @@ vorgesehen, weil sie für die 5×5-Befehlsleiste eigene UI-Konzepte brauchen.
 | `scene_tap` | Hörbefehl → Bild/Hotspot antippen | TPR, Hörverstehen (EN/DE) |
 | `story` | Bild-/Textkarten ordnen + Fragen | Dialogisches Lesen, Erzählen |
 | `spot_error` | Fehler-Token + Korrektur wählen | Rechtschreibung, Grammatik, Code |
-| `number_line` / `balance` / `bar_model` | Schätzen, Waage, Streifen | Mathe-CPA |
-| `clock_set` / `money_pay` | Zeiger/Münzen einstellen | Uhr und Geld |
+| `number_line` / `balance` / `bar_model` | Zahl am Strahl einstellen (aktueller Wert sichtbar), Waage, Streifen | Mathe-CPA |
+| `clock_set` / `money_pay` | Zeiger (12h/24h) oder Münzen einstellen | Uhr und Geld |
 | `trace` / `tap_rhythm` | Nachspuren, Silben klopfen | Motorik, Phonologie |
 | `teach_fill` | Begründung wählen | Elaboration/„Erklär es Fill“ |
 | `experiment` | Vermutung → Beobachtung → Erklärung | Sachunterricht |
@@ -313,8 +331,10 @@ Zahlen numerisch (führende Nullen erlaubt).
 - Kopfzeile: großer **Start**-Button mit Haus-Icon, Fach-Pille mit Symbol und
   Klassenstufe, Fortschritt **x/y** mit Balken sowie Münzstand.
 - Zentrale Aufgabenkarte: große Frage, Antwortfeld, darunter die Eingabe.
-  Numpad-Aufgaben nutzen ein 5-spaltiges Ziffernfeld (zwei Reihen) mit großem
-  **Prüfen**-Button; Diktate eine kompakte Kinder-Tastatur mit **Prüfen**;
+  Numpad-Aufgaben nutzen ein 5-spaltiges Ziffernfeld (zwei Reihen); der große
+  **Prüfen**-Button sitzt rechts daneben, damit er beim Tippen einer Ziffer
+  nicht versehentlich ausgelöst wird; Diktate eine kompakte Kinder-Tastatur
+  mit **Prüfen**;
   Choice/Drag/Story usw. bleiben im selben Kartenbereich und scrollen bei
   kleinen Auflösungen innerhalb der Karte.
 - Rechts: Fill mit Sprechblase („Du schaffst das!“, „Hör gut zu!“ usw.),
@@ -323,6 +343,16 @@ Zahlen numerisch (führende Nullen erlaubt).
   Lösung zu nennen (z. B. Stellenwerte, Rechenweg, Silben, Ausschlussverfahren).
   Fehlt in einer Aufgabe ein hinterlegter Hinweis, wird automatisch ein
   passender Tipp aus Aufgabentyp und Fach erzeugt.
+- **Notizblatt:** Aufgaben mit `scratchpad: true` zeigen rechts den Button
+  **Notizblatt**. Er öffnet ein fast bildschirmfüllendes Kästchenpapier
+  (7-mm-Kästchen, ca. 38 px auf 1280×720) mit Stift, Radierer, Löschen und
+  Fertig. Gezeichnet wird per Finger, Stylus oder Maus; der Radierer entfernt
+  Teilstücke, das Raster bleibt sichtbar. Die Zeichnung bleibt beim Schließen
+  und erneuten Öffnen innerhalb derselben Aufgabe erhalten (normalisiert, also
+  auch nach Drehen/Skalieren) und wird bei der nächsten Aufgabe geleert.
+  Schriftliche Mathe-Aufgaben (`Rechne schriftlich: …` in K3/K4) erhalten die
+  Option automatisch; im Eltern-Generator und HTML-Creator lässt sie sich per
+  **„Notizblatt anbieten“** für jede Aufgabe aktivieren.
 - **Zählhilfe:** In Bild-Zählaufgaben lassen sich die Dinge antippen und
   abstreichen; der Mathe-Tipp verweist nur dann darauf, wenn diese Bilder
   tatsächlich sichtbar sind.
@@ -342,7 +372,8 @@ Zahlen numerisch (führende Nullen erlaubt).
 ## 3. Mini-Games
 
 Start nur mit mindestens eine Münze; jeder Versuch (auch „Nochmal“) kostet
-`CoinManager.spend_coins(1)`. Der Eltern-Toggle blockiert Start und Retry.
+`CoinManager.spend_coins(1)`. **Ausnahme:** Fills Wimmelwelt ist kostenlos und
+braucht keine Münze. Der Eltern-Toggle blockiert Start und Retry.
 
 - **Gemeinsame Mini-Game-Schicht:** Start-Overlay mit „So geht's“-Karte,
   animierter Touch-Geste (Tippen, Halten, Ziehen) und Vorlesen-Button
@@ -360,6 +391,37 @@ Start nur mit mindestens eine Münze; jeder Versuch (auch „Nochmal“) kostet
 - **Sicherheitsnetz:** kurzer In-Game-Hinweis beim ersten Start („Tippe immer
   wieder!“, „Halte links oder rechts!“, „Ziehe Fill mit dem Finger!“) und
   automatisches Ausblenden; der Hinweis wird beim Game-Over entfernt.
+
+### Fills Wimmelwelt
+
+- **Eigenständiges Suchspiel** im Mini-Spiele-Hub (`WimmelWorld.tscn`) und als
+  Aufgabentyp `wimmel` in Lektionen. Kein Münz-Gate im Wimmel-Katalog.
+- **Szenenbild mit Pan/Zoom**, normalisierten Hotspots, Ziel-Leiste,
+  freundlichem Fehl-Tipp, Tipp-System und Tastatur-Fadenkreuz.
+- **Großansicht der Ziele:** Jedes Vorschaubild ist antippbar; es öffnet
+  Bildausschnitt, Namen, optional den Fakt und einen Vorlese-Knopf.
+- **Vollbild statt TV:** Die Wimmelwelt umgeht bewusst das Retro-TV-Gehäuse
+  der Mini-Spiele und nutzt die gesamte Bildschirmfläche.
+- **Wissenskarten:** Jeder Fund öffnet einen Bildausschnitt und einen kurzen,
+  automatisch vorgelesenen Fakt. „Nochmal hören“ und optional „Mehr erfahren“.
+- **Fortschritt:** Sterne (3/2/1 nach Tipps), einmalige Münzen, Resume,
+  child-scoped Save-Bereich `wimmel`, Fundbuch.
+- **Eltern-Wimmel-Werkstatt:** Bildimport (PNG/JPG/WebP, lokal, EXIF-Strip),
+  Hotspots zeichnen, Fakten und Ziele hinterlegen, testen, speichern,
+  bearbeiten, löschen, als `.fillwimmel` exportieren/importieren. Eigene
+  Wimmelbilder landen ausschließlich in `TaskLibrary` und damit unter
+  „Meine Lektionen“. Der Upload ist für Desktop/Android vorgesehen; im
+  Web-Build wird er bewusst mit einem Hinweis blockiert, bis eine
+  Browser-Dateibrücke getestet ist.
+- **Fünf Launch-Szenen:** alle mit `nano_banana_pro_4k` aus der Hafen-Referenz
+  erzeugt (Quelle je 5504×3072, 40 Credits; Laufzeitfassung 2560×1429):
+  „Am Hafen“ (Klasse 2, 20 Ziele / 5 Aufträge, inkl. „Genau hinschauen“ mit
+  sechs kleinen Dingen), „Wald und Wiese“ (Klasse 2, 15 Ziele / 3 Aufträge),
+  „Unsere Stadt“ (Klasse 3, 13 Ziele / 3 Aufträge), „Wasser, Energie und
+  Klima“ (Klasse 4, 13 Ziele / 4 Aufträge) und „Medienwerkstatt“ (Klasse 3,
+  16 Ziele / 3 Aufträge). Alle 18 Aufträge und 77 Ziele sind mit Fakten,
+  Hotspots und Zielvorschauen im Katalog. Zwei zuvor getestete Szenen
+  („Fills bunter Garten“, „Auf dem Bauernhof“) wurden verworfen und entfernt.
 
 ### Fill Flight (`highscores.fill_flight`)
 
@@ -447,18 +509,54 @@ Start nur mit mindestens eine Münze; jeder Versuch (auch „Nochmal“) kostet
 - **PIN vergessen:** Rechen-Hürde 17 × 4 = 68 (`AdultMathReset`), danach neue
   PIN setzen.
 - **Dashboard:** Münzstand, abgeschlossene Abschnitte, Lernzeit,
-  Gesamt-Erfolgsquote, PIN-Status.
-- **Touch-Scrollen:** `TouchScrollContainer` macht die Seitenleiste und die
-  Info-Ansicht auch auf Touchscreens scrollbar, wenn der Finger auf einem
-  Button oder Panel beginnt. Eine Deadzone von 12 px trennt Tipp und Drag;
+  Gesamt-Erfolgsquote, PIN-Status und aktives Kind.
+- **Wochenreport:** Der erste Analytics-Tab „Übersicht“ zeigt die letzten
+  7 Tage mit Aufgaben, Trefferquote, Lernzeit, aktiven Tagen und einem
+  Zeitverlauf pro Tag. Darunter stehen „Was sitzt schon?“ (sichere Fächer)
+  und „Wo hakt es?“ (niedrige Trefferquote oder offene Wiederholungen).
+- **Adaptiver Wochenplan:** `WeeklyPlanManager` verteilt offene
+  Wiederholungen zuerst und danach die nächsten Lernziele je Fach auf die
+  kommenden 7 Tage. Die verfügbare Zeit pro Tag ist im Plan wählbar (5, 10,
+  15, 20 oder 30 Minuten, kindbezogen in `daily_learning_minutes`); der Plan
+  hält das Budget ein, plant höchstens zwei neue Abschnitte pro Tag und
+  markiert freie Tage. Wiederholungen werden nach Fehlversuchen und
+  Fälligkeit priorisiert.
+- **Aufgaben, die noch haken:** eigene Karte mit konkreten Aufgaben aus der
+  Wiederholungs-Queue: Fach, Thema/Abschnitt, Aufgabentext, Fehlversuche und
+  Fälligkeit. Die schwächsten sechs werden gezeigt, der Rest ist per
+  „Alle … anzeigen“ aufklappbar. Die Liste steckt auch im CSV-/Markdown-Export.
+  Der Report scrollt per `TouchScrollContainer` auch mit dem Finger, wenn die
+  Geste auf einer Karte beginnt.
+- **Kompetenz-Heatmap:** sechs Fächer × Vorschule/Klasse 1–4 mit
+  abgeschlossenen Abschnitten, Trefferquote und Lernzeit; die aktuelle Klasse
+  ist hervorgehoben, nicht unterstützte Klassen bleiben neutral.
+- **Mehrere Kinder:** bis zu vier getrennte Spielstände pro Gerät. Jedes Kind
+  hat Profil, Münzen, Klasse, Fortschritt, Analysen, Sticker, Zertifikate,
+  Wiederholungen und ein eigenes Zeitbudget für den Wochenplan; PIN, Ton und
+  App-Einstellungen bleiben gemeinsam. Wechsel, Anlegen und **Löschen mit
+  Bestätigung** direkt im Elternbereich; das neue Kind öffnet den
+  Profil-Editor. Das letzte verbleibende Kind ist vor dem Löschen geschützt.
+- **Bericht-Export:** CSV und Markdown mit Wochenwerten, Wochenplan,
+  Tagesverlauf, Stärken/Lücken, offenen Aufgaben und Heatmap unter
+  `user://reports/`; auf Desktop öffnet sich der Ordner, auf Web startet ein
+  Download, zusätzlich „Text kopieren“.
+- **Tageshistorie:** `daily_history` speichert bis zu 90 Tage
+  Aufgaben/Abschnitte/Lernzeit; `grade_analytics` hält die Werte pro Fach und
+  Klasse getrennt.
+- **Touch-Scrollen:** `TouchScrollContainer` macht die Seitenleiste, die
+  Info-Ansicht, den Wochenreport und die Eltern-Editoren auch auf Touchscreens
+  scrollbar, wenn der Finger auf einem Button, Panel oder Formularelement
+  beginnt. Das gilt u. a. für Sammlungsliste, Aufgaben-Formular und Vorschau
+  im Aufgaben-Generator, den Paket-Editor, die Asset-Auswahl, Content-Pakete
+  und die Analytics-Seiten. Eine Deadzone trennt Tipp und Drag;
   Slider/Textfelder bleiben eigenständig bedienbar.
 - **Toggles:** Mini-Games an/aus (`SaveManager.is_minigames_enabled()` /
   `set_minigames_enabled()`); bei „Aus“ zeigen Hauptmenü und Minigame-Hub
   „Von Eltern gesperrt“.
-- **Lautstärke:** getrennte Regler für **Musik** (`settings.music_volume`),
-  Systemtöne (`settings.sfx_volume`), **Medien** (`settings.media_volume`:
-  Tierstimmen, Geräusche und Audio-Aufgaben) und Sprache
-  (`settings.tts_volume`) mit Prozentanzeige. Beim Loslassen gibt es eine
+- **Lautstärke:** getrennte Regler für **Musik** (`settings.music_volume`,
+  Standard 20 %), Systemtöne (`settings.sfx_volume`, Standard 20 %),
+  **Medien** (`settings.media_volume`: Tierstimmen, Geräusche und
+  Audio-Aufgaben) und Sprache (`settings.tts_volume`) mit Prozentanzeige. Beim Loslassen gibt es eine
   kurze Probe: ein SFX-Klick, eine Tierstimme bzw. „Hallo! Ich bin Fill.“
   über die jeweilige Lautstärke. Die Musik reagiert direkt beim Ziehen.
 - **Getrennte Regelung:** SFX und Sprache werden getrennt geregelt; die Sprachlautstärke
@@ -487,16 +585,22 @@ Start nur mit mindestens eine Münze; jeder Versuch (auch „Nochmal“) kostet
 - **Aufgaben-Generator:** eigener Unterpunkt im Elternbereich mit An/Aus-Schalter.
   Sammlungen werden pro Fach und Klasse angelegt, als eigene JSON-Datei unter
   `user://generated_lessons/` gespeichert und dem Fach angehängt. Der Editor
-  unterstützt alle Lesson-Typen von `LessonShell` (Auswahl, Diktat, Tastatur,
-  Audio, Drag, Numpad, Reihenfolge, Bilder-Rechnen, Mengen-Drag, Paare/Memory,
+  unterstützt die Lesson-Typen von `LessonShell` (Auswahl, Farben wählen,
+  Diktat, Tastatur, Audio, Drag, Numpad, Reihenfolge, Bilder-Rechnen,
+  Mengen-Drag, Paare/Memory,
   Sortieren, Größen tippen (groß/klein/dick/dünn), Bild antippen, Geschichte,
   Fehler finden, Erklärfragen, Zahlenstrahl, Waage, Streifenmodell, Uhr, Geld,
   Nachspuren, Rhythmus, Experiment, Szenario, Quellencheck, Lernkarten-Quiz,
-  An die richtige Stelle, Puzzle) sowie FillCode-Aufgaben. Die gemeinsame
+  **Zahlenhaus** statt des früheren Puzzle-Menüs) sowie FillCode-Aufgaben.
+  Beim Typ **Zahlenhaus** werden nur noch Dachzahl, linke/rechte Kugel und die
+  fehlende Seite angeboten; bestehende Aufgaben anderer Puzzle-Arten bleiben
+  editierbar. **„An die richtige Stelle“ (`place_parts`)**
+  ist im Eltern-Generator ausgeblendet, weil Teile/Felder als JSON zu technisch
+  sind; bestehende `place_parts`-Aufgaben bleiben bearbeitbar und spielbar,
+  und der HTML-Creator bietet den Typ weiterhin an. Die gemeinsame
   Typdefinition liegt in `data/task_types.json`; der HTML-Creator rendert
   daraus alle Typen (häufige Felder als Formular, komplexe als JSON-Vorlage).
-  Für `place_parts` werden Teile/Felder als JSON eingetragen; die Antwort wird
-  automatisch aus den Feldern berechnet. Die Eingaben sind
+  Die Eingaben sind
   klick- und listenbasiert (Körbe, Karten, Paare, Bilder, Fragen, Münzen,
   Start/Ziel) – JSON ist nur ein optionaler Expertenmodus für Sonderfälle.
   Eine Live-Vorschau zeigt Prompt, Antworten und Puzzle-Grafiken direkt beim
@@ -504,8 +608,14 @@ Start nur mit mindestens eine Münze; jeder Versuch (auch „Nochmal“) kostet
   die aktuelle Aufgabe einmal in der LessonShell; nach dem Test geht es zurück
   ins Bearbeiten-Fenster. Der HTML-Creator hat denselben Test-Knopf mit
   interaktiver Testansicht für die häufigen Typen und Lösungsansicht für
-  komplexe Typen.
-  Aufgaben lassen sich anlegen, bearbeiten, duplizieren und einzeln löschen;
+  komplexe Typen. Bilder in „Weitere Optionen“ lassen sich per „Entfernen“
+  löschen; ist der Schalter aus, werden optionale Felder (Vorlesetext, Hinweis,
+  Lesetext, Bild) nicht übernommen und nicht an neue Aufgaben vererbt.
+  Die Checkbox **„Notizblatt anbieten (Kästchenpapier zum Rechnen)“** speichert
+  `scratchpad: true` in der Aufgabe und zeigt sie im Kinderbereich als
+  Notizblatt-Knopf; die Option wird auch in Vorschau, Testmodus, HTML-Creator
+  und Content-Paketen unterstützt. Aufgaben lassen sich anlegen, bearbeiten,
+  duplizieren und einzeln löschen;
   die letzte Aufgabe löscht auch die JSON-Datei. **„Als Paket exportieren“**
   schreibt die Sammlung als `.fillpack.json` (Content-Paket v1) inkl.
   Prüfsumme – für Repo, GitHub-Release oder direkten Import. Der Asset-Picker
@@ -574,7 +684,9 @@ Start nur mit mindestens eine Münze; jeder Versuch (auch „Nochmal“) kostet
   als die Effekt-Spur.
 - Bearbeitbare MIDI-Quelle: `music_source/fill_study_loop.mid` (u. a. für
   Ardour). Reproduktion: `tools/generate_study_music.py`; Details:
-  `assets/audio/music/README.md`. Lizenz: MIT.
+  `assets/audio/music/README.md`. Lizenz: MIT, Copyright (c) 2026 Fill
+  contributors; Lizenztext `LICENSES/MUSIC.md` und
+  `assets/audio/music/LICENSE`.
 - Test: `tools/check_audio.gd` prüft Datei, Loop-Flag, Länge und Regler.
 
 ## 7. Minigame-Hub
