@@ -1,0 +1,2612 @@
+class_name TaskFormEditor
+extends VBoxContainer
+
+const COMMON_KEYS := TaskTypeConfig.COMMON_KEYS
+const PUZZLE_NUMBER_HOUSE_FIELDS := TaskTypeConfig.PUZZLE_NUMBER_HOUSE_FIELDS
+const COLOR_PALETTE := TaskTypeConfig.COLOR_PALETTE
+const TASK_TYPES := TaskTypeConfig.TASK_TYPES
+
+## Dynamischer Aufgaben-Editor des Eltern-Generators. Besitzt alle Formular-
+## Widgets und Zeilen-Listen; der TaskGenerator orchestriert Sammlung, Vorschau,
+## Testmodus und Speichern über die Host-Referenz.
+
+var _host: Variant = null
+var _task_editor_title: Label
+var _task_type_option: OptionButton
+var _task_prompt_edit: TextEdit
+var _task_spoken_edit: LineEdit
+var _task_hint_edit: LineEdit
+var _task_passage_edit: TextEdit
+var _prompt_image_edit: LineEdit
+var _prompt_image_preview: TextureRect
+var _task_answer_edit: LineEdit
+var _task_scratchpad_check: CheckBox
+var _task_case_check: CheckBox
+var _task_shuffle_check: CheckBox
+var _type_fields_host: VBoxContainer
+var _optional_toggle: CheckButton
+var _optional_box: VBoxContainer
+var _advanced_edit: TextEdit
+var _advanced_toggle: CheckButton
+var _advanced_box: VBoxContainer
+var _task_save_button: Button
+var _task_cancel_button: Button
+var _test_task_button: Button
+var _editing_task_index := -1
+var _draft: Dictionary = {}
+var _type_ids: Array[String] = []
+var _suppress_type_signal := false
+var _field_controls: Dictionary = {}
+var _asset_controls: Dictionary = {}
+var _choice_rows: Array[Dictionary] = []
+var _color_choice_rows: Array[Dictionary] = []
+var _pair_rows: Array[Dictionary] = []
+var _sort_bin_rows: Array[Dictionary] = []
+var _sort_tile_rows: Array[Dictionary] = []
+var _scene_item_rows: Array[Dictionary] = []
+var _story_card_rows: Array[Dictionary] = []
+var _story_question_rows: Array[Dictionary] = []
+var _scenario_step_rows: Array[Dictionary] = []
+var _criteria_rows: Array[Dictionary] = []
+var _point_rows: Array[Dictionary] = []
+var _spot_sentence_edit: LineEdit
+var _spot_wrong_option: OptionButton
+var _spot_correction_edit: LineEdit
+var _spot_extra_fixes_edit: LineEdit
+var _form_error := ""
+
+
+func build(host: Variant) -> void:
+	_host = host
+	add_theme_constant_override("separation", 8)
+	var box: VBoxContainer = self
+	_task_editor_title = Label.new()
+	_task_editor_title.text = "Neue Aufgabe"
+	FillTheme.style_title(_task_editor_title, 19, FillTheme.TEAL_DEEP)
+	box.add_child(_task_editor_title)
+	var type_row := HBoxContainer.new()
+	type_row.add_theme_constant_override("separation", 8)
+	box.add_child(type_row)
+	var type_label := Label.new()
+	type_label.text = "Art der Aufgabe"
+	type_label.custom_minimum_size = Vector2(120, 0)
+	type_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	FillTheme.style_label(type_label, 14, FillTheme.MUTED, true)
+	type_row.add_child(type_label)
+	_task_type_option = OptionButton.new()
+	_task_type_option.custom_minimum_size = Vector2(0, 42)
+	_task_type_option.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_task_type_option.focus_mode = Control.FOCUS_ALL
+	_task_type_option.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	FillTheme.apply_button_skin(_task_type_option, FillTheme.WHITE, FillTheme.TEAL_DEEP, 14)
+	FillTheme.style_button_text(_task_type_option, 15, FillTheme.TEAL_DEEP)
+	_task_type_option.item_selected.connect(_on_task_type_selected)
+	type_row.add_child(_task_type_option)
+	_add_section_label(box, "Aufgabe / Frage")
+	_task_prompt_edit = _make_text_edit(64)
+	box.add_child(_task_prompt_edit)
+	_type_fields_host = VBoxContainer.new()
+	_type_fields_host.add_theme_constant_override("separation", 6)
+	box.add_child(_type_fields_host)
+	var answer_row := HBoxContainer.new()
+	answer_row.add_theme_constant_override("separation", 6)
+	box.add_child(answer_row)
+	var answer_box := VBoxContainer.new()
+	answer_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	answer_box.add_theme_constant_override("separation", 2)
+	answer_row.add_child(answer_box)
+	_add_section_label(answer_box, "Lösung / richtige Antwort")
+	_task_answer_edit = _make_line_edit("Lösung")
+	answer_box.add_child(_task_answer_edit)
+	var auto_button := Button.new()
+	auto_button.text = "Automatisch"
+	auto_button.custom_minimum_size = Vector2(120, 40)
+	auto_button.size_flags_vertical = Control.SIZE_SHRINK_END
+	auto_button.tooltip_text = "Antwort aus den Feldern berechnen"
+	auto_button.focus_mode = Control.FOCUS_ALL
+	auto_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	FillTheme.apply_button_skin(auto_button, Color("#DDF4F7"), FillTheme.TEAL_DEEP, 14)
+	FillTheme.style_button_text(auto_button, 14, FillTheme.TEAL_DEEP)
+	auto_button.pressed.connect(_host._on_auto_answer_pressed)
+	answer_row.add_child(auto_button)
+	_task_scratchpad_check = CheckBox.new()
+	_task_scratchpad_check.name = "ScratchpadCheck"
+	_task_scratchpad_check.text = "Notizblatt anbieten (Kästchenpapier zum Rechnen)"
+	_task_scratchpad_check.tooltip_text = "Öffnet im Kinderbereich ein Vollbild-Notizblatt mit Karo-Raster, Stift, Radierer und Löschen – zum Beispiel für schriftliches Rechnen oder Sachaufgaben."
+	_task_scratchpad_check.add_theme_font_size_override("font_size", 14)
+	_task_scratchpad_check.toggled.connect(_on_scratchpad_toggled)
+	box.add_child(_task_scratchpad_check)
+	_optional_toggle = CheckButton.new()
+	_optional_toggle.text = "Weitere Optionen (Vorlesen, Bild, Tipp)"
+	_optional_toggle.add_theme_font_size_override("font_size", 14)
+	_optional_toggle.toggled.connect(_on_optional_toggled)
+	box.add_child(_optional_toggle)
+	_optional_box = VBoxContainer.new()
+	_optional_box.visible = false
+	_optional_box.add_theme_constant_override("separation", 6)
+	box.add_child(_optional_box)
+	var optional_hint := Label.new()
+	optional_hint.text = "Diese Felder sind optional. Für die meisten Aufgaben reichen Frage, Lösung und die Felder oben."
+	optional_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	FillTheme.style_label(optional_hint, 12, FillTheme.MUTED, false)
+	_optional_box.add_child(optional_hint)
+	var row1 := HBoxContainer.new()
+	row1.add_theme_constant_override("separation", 8)
+	_optional_box.add_child(row1)
+	var spoken_box := VBoxContainer.new()
+	spoken_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	spoken_box.add_theme_constant_override("separation", 2)
+	row1.add_child(spoken_box)
+	_add_section_label(spoken_box, "Text zum Vorlesen (optional)")
+	_task_spoken_edit = _make_line_edit("Wird statt des Aufgabentexts vorgelesen")
+	spoken_box.add_child(_task_spoken_edit)
+	var hint_box := VBoxContainer.new()
+	hint_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hint_box.add_theme_constant_override("separation", 2)
+	row1.add_child(hint_box)
+	_add_section_label(hint_box, "Hilfestellung (optional)")
+	_task_hint_edit = _make_line_edit("Kurzer Denkanstoß")
+	hint_box.add_child(_task_hint_edit)
+	_add_section_label(_optional_box, "Text zum Lesen (optional)")
+	_task_passage_edit = _make_text_edit(48)
+	_optional_box.add_child(_task_passage_edit)
+	_add_section_label(_optional_box, "Bild zur Aufgabe (optional)")
+	var image_row := HBoxContainer.new()
+	image_row.add_theme_constant_override("separation", 6)
+	_optional_box.add_child(image_row)
+	_prompt_image_edit = _make_line_edit("res://assets/...")
+	_prompt_image_edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	image_row.add_child(_prompt_image_edit)
+	var image_button := Button.new()
+	image_button.text = "Asset wählen"
+	image_button.custom_minimum_size = Vector2(140, 40)
+	image_button.focus_mode = Control.FOCUS_ALL
+	image_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	FillTheme.apply_button_skin(image_button, FillTheme.WHITE, FillTheme.TEAL_DEEP, 14)
+	FillTheme.style_button_text(image_button, 14, FillTheme.TEAL_DEEP)
+	image_button.pressed.connect(_host._open_asset_picker.bind("image", {"kind": "prompt_image"}))
+	image_row.add_child(image_button)
+	var image_clear := Button.new()
+	image_clear.text = "Entfernen"
+	image_clear.custom_minimum_size = Vector2(110, 40)
+	image_clear.focus_mode = Control.FOCUS_ALL
+	image_clear.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	FillTheme.apply_button_skin(image_clear, Color("#E4E9EC"), FillTheme.INK, 14)
+	FillTheme.style_button_text(image_clear, 14, FillTheme.INK)
+	image_clear.pressed.connect(_on_clear_prompt_image_pressed)
+	image_row.add_child(image_clear)
+	_prompt_image_preview = TextureRect.new()
+	_prompt_image_preview.custom_minimum_size = Vector2(54, 54)
+	_prompt_image_preview.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_prompt_image_preview.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_prompt_image_preview.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	image_row.add_child(_prompt_image_preview)
+	_prompt_image_edit.text_changed.connect(_on_prompt_image_text_changed)
+	var flags := HBoxContainer.new()
+	flags.add_theme_constant_override("separation", 18)
+	_optional_box.add_child(flags)
+	_task_case_check = CheckBox.new()
+	_task_case_check.text = "Groß/klein beachten"
+	_task_case_check.add_theme_font_size_override("font_size", 14)
+	flags.add_child(_task_case_check)
+	_task_shuffle_check = CheckBox.new()
+	_task_shuffle_check.text = "Antworten mischen"
+	_task_shuffle_check.add_theme_font_size_override("font_size", 14)
+	_task_shuffle_check.button_pressed = true
+	flags.add_child(_task_shuffle_check)
+	_advanced_toggle = CheckButton.new()
+	_advanced_toggle.text = "Erweiterte Einstellungen (für Profis)"
+	_advanced_toggle.add_theme_font_size_override("font_size", 14)
+	_advanced_toggle.tooltip_text = "Nur nötig, wenn du zusätzliche Spezialfelder brauchst."
+	_advanced_toggle.toggled.connect(_on_advanced_toggled)
+	box.add_child(_advanced_toggle)
+	_advanced_box = VBoxContainer.new()
+	_advanced_box.visible = false
+	_advanced_box.add_theme_constant_override("separation", 4)
+	box.add_child(_advanced_box)
+	var advanced_hint := Label.new()
+	advanced_hint.text = "Diese Felder sind nur für besondere Aufgaben nötig. Normale Aufgaben funktionieren ohne."
+	advanced_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	FillTheme.style_label(advanced_hint, 12, FillTheme.MUTED, false)
+	_advanced_box.add_child(advanced_hint)
+	_advanced_edit = _make_text_edit(84)
+	_advanced_edit.add_theme_font_override("font", FillTheme.regular_font())
+	_advanced_edit.add_theme_font_size_override("font_size", 13)
+	_advanced_edit.text = "{}"
+	_advanced_box.add_child(_advanced_edit)
+	var buttons := HBoxContainer.new()
+	buttons.alignment = BoxContainer.ALIGNMENT_END
+	buttons.add_theme_constant_override("separation", 8)
+	box.add_child(buttons)
+	_task_cancel_button = Button.new()
+	_task_cancel_button.text = "Abbrechen"
+	_task_cancel_button.custom_minimum_size = Vector2(130, 42)
+	_task_cancel_button.focus_mode = Control.FOCUS_ALL
+	_task_cancel_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	FillTheme.apply_button_skin(_task_cancel_button, Color("#E4E9EC"), FillTheme.INK, 14)
+	FillTheme.style_button_text(_task_cancel_button, 15, FillTheme.INK)
+	_task_cancel_button.pressed.connect(_host._close_task_editor)
+	buttons.add_child(_task_cancel_button)
+	_test_task_button = Button.new()
+	_test_task_button.text = "Testen"
+	_test_task_button.tooltip_text = "Diese Aufgabe einmal im Kinderbereich testen; danach geht es zurück ins Bearbeiten-Fenster"
+	_test_task_button.custom_minimum_size = Vector2(120, 42)
+	_test_task_button.focus_mode = Control.FOCUS_ALL
+	_test_task_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	FillTheme.apply_button_skin(_test_task_button, FillTheme.TEAL_STRONG, FillTheme.WHITE, 14)
+	FillTheme.style_button_text(_test_task_button, 15, FillTheme.WHITE)
+	_test_task_button.pressed.connect(_host._on_test_task_pressed)
+	buttons.add_child(_test_task_button)
+	_task_save_button = Button.new()
+	_task_save_button.text = "Aufgabe übernehmen"
+	_task_save_button.custom_minimum_size = Vector2(210, 42)
+	_task_save_button.focus_mode = Control.FOCUS_ALL
+	_task_save_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	FillTheme.apply_button_skin(_task_save_button, FillTheme.TEAL_STRONG, FillTheme.WHITE, 14)
+	FillTheme.style_button_text(_task_save_button, 15, FillTheme.WHITE)
+	_task_save_button.pressed.connect(_host._on_save_task_pressed)
+	buttons.add_child(_task_save_button)
+
+
+func _input_focus_style(radius: int) -> StyleBoxFlat:
+	var style := FillTheme.rounded_style(FillTheme.WHITE, radius, 14, 8)
+	style.border_color = FillTheme.TEAL_STRONG
+	style.border_width_left = 2
+	style.border_width_right = 2
+	style.border_width_top = 2
+	style.border_width_bottom = 2
+	return style
+
+
+func _make_small_button(text: String, color: Color, text_color: Color) -> Button:
+	var button := Button.new()
+	button.text = text
+	button.custom_minimum_size = Vector2(86, 34)
+	button.focus_mode = Control.FOCUS_ALL
+	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	FillTheme.apply_button_skin(button, color, text_color, 12)
+	FillTheme.style_button_text(button, 13, text_color)
+	return button
+
+
+func _add_section_label(parent: VBoxContainer, text: String) -> void:
+	var label := Label.new()
+	label.text = text
+	FillTheme.style_label(label, 14, FillTheme.MUTED, true)
+	parent.add_child(label)
+
+
+func _make_text_edit(min_height: int) -> TextEdit:
+	var edit := TextEdit.new()
+	edit.custom_minimum_size = Vector2(0, min_height)
+	edit.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
+	edit.add_theme_font_size_override("font_size", 15)
+	edit.add_theme_color_override("font_color", FillTheme.INK)
+	edit.add_theme_color_override("caret_color", FillTheme.TEAL_DEEP)
+	edit.add_theme_color_override("selection_color", Color("#BDEAF2"))
+	edit.add_theme_stylebox_override("normal", FillTheme.rounded_style(Color("#FFFFFF"), 12, 10, 6))
+	edit.add_theme_stylebox_override("focus", _input_focus_style(12))
+	return edit
+
+
+func _make_line_edit(placeholder: String) -> LineEdit:
+	var edit := LineEdit.new()
+	edit.placeholder_text = placeholder
+	edit.custom_minimum_size = Vector2(0, 38)
+	edit.add_theme_font_size_override("font_size", 15)
+	edit.add_theme_color_override("font_color", FillTheme.INK)
+	edit.add_theme_stylebox_override("normal", FillTheme.rounded_style(Color("#FFFFFF"), 12, 10, 6))
+	edit.add_theme_stylebox_override("focus", _input_focus_style(12))
+	return edit
+
+
+func _make_spinbox(minimum: float, maximum: float, step: float, value: float) -> SpinBox:
+	var spin := SpinBox.new()
+	spin.custom_minimum_size = Vector2(110, 36)
+	spin.min_value = minimum
+	spin.max_value = maximum
+	spin.step = step
+	spin.value = value
+	spin.add_theme_font_size_override("font_size", 15)
+	return spin
+
+
+func _make_remove_button(callback: Callable) -> Button:
+	var remove := _make_small_button("×", FillTheme.ERROR, FillTheme.WHITE)
+	remove.custom_minimum_size = Vector2(38, 34)
+	remove.pressed.connect(callback)
+	return remove
+
+
+func _make_asset_controls(path: String, mode: String, target: Dictionary) -> Dictionary:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 6)
+	var path_edit := _make_line_edit("Bild wählen…")
+	path_edit.text = path
+	path_edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(path_edit)
+	var choose := _make_small_button("Bild wählen", FillTheme.WHITE, FillTheme.TEAL_DEEP)
+	choose.custom_minimum_size = Vector2(96, 36)
+	choose.pressed.connect(_host._open_asset_picker.bind(mode, target))
+	row.add_child(choose)
+	var preview := TextureRect.new()
+	preview.custom_minimum_size = Vector2(42, 42)
+	preview.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	preview.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	preview.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(preview)
+	_update_texture_preview(preview, path)
+	path_edit.text_changed.connect(func(text: String) -> void: _update_texture_preview(preview, text))
+	return {"row": row, "path": path_edit, "preview": preview, "button": choose}
+
+
+func _next_stable_id(prefix: String, rows: Array[Dictionary], key: String = "id") -> String:
+	var highest := 0
+	for row in rows:
+		var value := str(row.get(key, ""))
+		if value.begins_with(prefix):
+			var number := value.substr(prefix.length())
+			if number.is_valid_int():
+				highest = maxi(highest, int(number))
+	return "%s%d" % [prefix, highest + 1]
+
+
+func _build_sort_bins_editor(value: Variant) -> void:
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 6)
+	_type_fields_host.add_child(box)
+	var bins_title := Label.new()
+	bins_title.text = "Körbe"
+	FillTheme.style_label(bins_title, 13, FillTheme.INK, true)
+	box.add_child(bins_title)
+	var bins_box := VBoxContainer.new()
+	bins_box.add_theme_constant_override("separation", 4)
+	box.add_child(bins_box)
+	var bins: Array = value as Array if value is Array else []
+	if bins.is_empty():
+		bins = [{"id": "b1", "label": "Korb 1"}, {"id": "b2", "label": "Korb 2"}]
+	for raw_bin in bins:
+		if raw_bin is Dictionary:
+			_add_sort_bin_row(bins_box, str((raw_bin as Dictionary).get("label", "")), str((raw_bin as Dictionary).get("id", "")))
+		else:
+			_add_sort_bin_row(bins_box, str(raw_bin), "")
+	var add_bin := _make_small_button("+ Korb", Color("#DDF4F7"), FillTheme.TEAL_DEEP)
+	add_bin.pressed.connect(_on_add_sort_bin_pressed.bind(bins_box))
+	box.add_child(add_bin)
+	var tiles_title := Label.new()
+	tiles_title.text = "Karten"
+	FillTheme.style_label(tiles_title, 13, FillTheme.INK, true)
+	box.add_child(tiles_title)
+	var tiles_box := VBoxContainer.new()
+	tiles_box.add_theme_constant_override("separation", 4)
+	box.add_child(tiles_box)
+	var tiles: Variant = _draft.get("tiles", [])
+	if not (tiles is Array) or (tiles as Array).is_empty():
+		tiles = [{"value": "", "label": "", "bin": ""}]
+	for raw_tile in (tiles as Array):
+		if raw_tile is Dictionary:
+			var tile := raw_tile as Dictionary
+			_add_sort_tile_row(tiles_box, str(tile.get("label", tile.get("value", ""))), str(tile.get("image", "")), str(tile.get("bin", "")))
+		else:
+			_add_sort_tile_row(tiles_box, str(raw_tile), "", "")
+	var add_tile := _make_small_button("+ Karte", Color("#DDF4F7"), FillTheme.TEAL_DEEP)
+	add_tile.pressed.connect(_on_add_sort_tile_pressed.bind(tiles_box))
+	box.add_child(add_tile)
+	_refresh_sort_bin_options()
+
+
+func _add_sort_bin_row(box: VBoxContainer, label_text: String, id_text: String) -> void:
+	var id := id_text
+	if id.is_empty():
+		id = _next_stable_id("b", _sort_bin_rows)
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", FillTheme.rounded_style(FillTheme.WHITE, 12, 8, 5))
+	box.add_child(panel)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 6)
+	panel.add_child(row)
+	var label_edit := _make_line_edit("Korbname")
+	label_edit.text = label_text
+	label_edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	label_edit.text_changed.connect(func(_text: String) -> void: _refresh_sort_bin_options())
+	row.add_child(label_edit)
+	var remove := _make_remove_button(_on_remove_sort_bin_pressed.bind(_sort_bin_rows.size()))
+	row.add_child(remove)
+	_sort_bin_rows.append({
+		"panel": panel,
+		"label": label_edit,
+		"id": id,
+		"removed": false
+	})
+
+
+func _on_add_sort_bin_pressed(box: VBoxContainer) -> void:
+	SFXManager.play_click()
+	_add_sort_bin_row(box, "", "")
+	_refresh_sort_bin_options()
+
+
+func _on_remove_sort_bin_pressed(index: int) -> void:
+	if index < 0 or index >= _sort_bin_rows.size():
+		return
+	SFXManager.play_click()
+	_sort_bin_rows[index]["removed"] = true
+	var panel := _sort_bin_rows[index].get("panel") as Control
+	if panel != null:
+		panel.visible = false
+	_refresh_sort_bin_options()
+
+
+func _add_sort_tile_row(box: VBoxContainer, label_text: String, image: String, bin_id: String) -> void:
+	var index := _sort_tile_rows.size()
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", FillTheme.rounded_style(FillTheme.WHITE, 12, 8, 5))
+	box.add_child(panel)
+	var content := VBoxContainer.new()
+	content.add_theme_constant_override("separation", 4)
+	panel.add_child(content)
+	var top := HBoxContainer.new()
+	top.add_theme_constant_override("separation", 6)
+	content.add_child(top)
+	var label_edit := _make_line_edit("Karte / Wort")
+	label_edit.text = label_text
+	label_edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	top.add_child(label_edit)
+	var bin_option := OptionButton.new()
+	bin_option.custom_minimum_size = Vector2(150, 36)
+	bin_option.focus_mode = Control.FOCUS_ALL
+	bin_option.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	FillTheme.apply_button_skin(bin_option, FillTheme.WHITE, FillTheme.TEAL_DEEP, 12)
+	FillTheme.style_button_text(bin_option, 14, FillTheme.TEAL_DEEP)
+	top.add_child(bin_option)
+	var remove := _make_remove_button(_on_remove_sort_tile_pressed.bind(index))
+	top.add_child(remove)
+	var asset := _make_asset_controls(image, "image", {"kind": "sort_tile", "index": index})
+	content.add_child(asset.get("row") as Control)
+	_sort_tile_rows.append({
+		"panel": panel,
+		"label": label_edit,
+		"bin": bin_option,
+		"image": asset.get("path"),
+		"preview": asset.get("preview"),
+		"removed": false,
+		"bin_id": bin_id
+	})
+	_refresh_sort_bin_options()
+
+
+func _on_add_sort_tile_pressed(box: VBoxContainer) -> void:
+	SFXManager.play_click()
+	_add_sort_tile_row(box, "", "", "")
+
+
+func _on_remove_sort_tile_pressed(index: int) -> void:
+	if index < 0 or index >= _sort_tile_rows.size():
+		return
+	SFXManager.play_click()
+	_sort_tile_rows[index]["removed"] = true
+	var panel := _sort_tile_rows[index].get("panel") as Control
+	if panel != null:
+		panel.visible = false
+
+
+func _current_sort_bins() -> Array:
+	var bins: Array = []
+	for row in _sort_bin_rows:
+		if bool(row.get("removed", false)):
+			continue
+		var label_edit := row.get("label") as LineEdit
+		var label := label_edit.text.strip_edges() if label_edit != null else ""
+		if label.is_empty():
+			label = "Korb %d" % (bins.size() + 1)
+		bins.append({"id": str(row.get("id", "")), "label": label})
+	return bins
+
+
+func _refresh_sort_bin_options() -> void:
+	var bins := _current_sort_bins()
+	for row in _sort_tile_rows:
+		if bool(row.get("removed", false)):
+			continue
+		var option := row.get("bin") as OptionButton
+		if option == null:
+			continue
+		var previous := str(row.get("bin_id", ""))
+		if option.selected >= 0 and option.selected < option.item_count:
+			previous = str(option.get_item_metadata(option.selected))
+		option.clear()
+		var selected := 0
+		for bin_index in bins.size():
+			var bin: Dictionary = bins[bin_index]
+			option.add_item(str(bin.get("label", "")))
+			option.set_item_metadata(bin_index, str(bin.get("id", "")))
+			if str(bin.get("id", "")) == previous:
+				selected = bin_index
+		if option.item_count > 0:
+			option.select(selected)
+		else:
+			option.add_item("Erst Korb anlegen")
+			option.set_item_metadata(0, "")
+			option.select(0)
+
+
+func _collect_sort_bins() -> Dictionary:
+	var bins := _current_sort_bins()
+	var tiles: Array = []
+	for row in _sort_tile_rows:
+		if bool(row.get("removed", false)):
+			continue
+		var label_edit := row.get("label") as LineEdit
+		var image_edit := row.get("image") as LineEdit
+		var option := row.get("bin") as OptionButton
+		var label := label_edit.text.strip_edges() if label_edit != null else ""
+		var image := image_edit.text.strip_edges() if image_edit != null else ""
+		if label.is_empty() and image.is_empty():
+			continue
+		var bin_id := str(option.get_item_metadata(option.selected)) if option != null and option.selected >= 0 and option.item_count > 0 else ""
+		var valid_bin := false
+		for bin in bins:
+			if str(bin.get("id", "")) == bin_id:
+				valid_bin = true
+				break
+		if not valid_bin and not bins.is_empty():
+			bin_id = str(bins[0].get("id", ""))
+		var value := label
+		if value.is_empty():
+			value = image.get_file().get_basename()
+		var tile := {"value": value, "label": label if not label.is_empty() else value, "bin": bin_id}
+		if not image.is_empty():
+			tile["image"] = image
+		tiles.append(tile)
+	return {"bins": bins, "tiles": tiles}
+
+
+func _build_scene_items_editor(value: Variant) -> void:
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 6)
+	_type_fields_host.add_child(box)
+	var hint := Label.new()
+	hint.text = "Füge Bilder hinzu und markiere das richtige Bild mit „richtig“."
+	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	FillTheme.style_label(hint, 12, FillTheme.MUTED, false)
+	box.add_child(hint)
+	var items: Array = value as Array if value is Array else []
+	if items.is_empty():
+		items = [{"id": "", "label": "", "image": "", "correct": false}, {"id": "", "label": "", "image": "", "correct": false}]
+	for raw_item in items:
+		var item := raw_item as Dictionary if raw_item is Dictionary else {}
+		_add_scene_item_row(box, str(item.get("id", "")), str(item.get("label", "")), str(item.get("image", "")), bool(item.get("correct", false)))
+	var add := _make_small_button("+ Bild", Color("#DDF4F7"), FillTheme.TEAL_DEEP)
+	add.pressed.connect(_on_add_scene_item_pressed.bind(box))
+	box.add_child(add)
+
+
+func _add_scene_item_row(box: VBoxContainer, id_text: String, label_text: String, image: String, correct: bool) -> void:
+	var id := id_text
+	if id.is_empty():
+		id = _next_stable_id("item_", _scene_item_rows)
+	var index := _scene_item_rows.size()
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", FillTheme.rounded_style(FillTheme.WHITE, 12, 8, 5))
+	box.add_child(panel)
+	var content := VBoxContainer.new()
+	content.add_theme_constant_override("separation", 4)
+	panel.add_child(content)
+	var top := HBoxContainer.new()
+	top.add_theme_constant_override("separation", 6)
+	content.add_child(top)
+	var label_edit := _make_line_edit("Bildname / Begriff")
+	label_edit.text = label_text
+	label_edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	top.add_child(label_edit)
+	var correct_check := CheckBox.new()
+	correct_check.text = "richtig"
+	correct_check.add_theme_font_size_override("font_size", 13)
+	correct_check.button_pressed = correct
+	top.add_child(correct_check)
+	var remove := _make_remove_button(_on_remove_scene_item_pressed.bind(index))
+	top.add_child(remove)
+	var asset := _make_asset_controls(image, "image", {"kind": "scene_item", "index": index})
+	content.add_child(asset.get("row") as Control)
+	_scene_item_rows.append({
+		"panel": panel,
+		"id": id,
+		"label": label_edit,
+		"image": asset.get("path"),
+		"preview": asset.get("preview"),
+		"correct": correct_check,
+		"removed": false
+	})
+	correct_check.toggled.connect(_on_scene_item_correct_toggled.bind(index))
+
+
+func _on_add_scene_item_pressed(box: VBoxContainer) -> void:
+	SFXManager.play_click()
+	_add_scene_item_row(box, "", "", "", false)
+
+
+func _on_remove_scene_item_pressed(index: int) -> void:
+	if index < 0 or index >= _scene_item_rows.size():
+		return
+	SFXManager.play_click()
+	_scene_item_rows[index]["removed"] = true
+	var panel := _scene_item_rows[index].get("panel") as Control
+	if panel != null:
+		panel.visible = false
+
+
+func _on_scene_item_correct_toggled(pressed: bool, index: int) -> void:
+	if not pressed or index < 0 or index >= _scene_item_rows.size():
+		return
+	for other_index in _scene_item_rows.size():
+		if other_index == index:
+			continue
+		var other := _scene_item_rows[other_index].get("correct") as CheckBox
+		if other != null:
+			other.set_pressed_no_signal(false)
+	_task_answer_edit.text = str(_scene_item_rows[index].get("id", ""))
+
+
+func _collect_scene_items() -> Dictionary:
+	var items: Array = []
+	var correct_id := ""
+	for row in _scene_item_rows:
+		if bool(row.get("removed", false)):
+			continue
+		var label_edit := row.get("label") as LineEdit
+		var image_edit := row.get("image") as LineEdit
+		var correct := row.get("correct") as CheckBox
+		var label := label_edit.text.strip_edges() if label_edit != null else ""
+		var image := image_edit.text.strip_edges() if image_edit != null else ""
+		if label.is_empty() and not image.is_empty():
+			label = image.get_file().get_basename().replace("_", " ").capitalize()
+		if label.is_empty() and image.is_empty():
+			continue
+		var id := str(row.get("id", ""))
+		var item := {"id": id, "label": label, "image": image}
+		items.append(item)
+		if correct != null and correct.button_pressed:
+			correct_id = id
+	return {"items": items, "answer": correct_id}
+
+
+func _build_story_cards_editor(value: Variant) -> void:
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 6)
+	_type_fields_host.add_child(box)
+	var hint := Label.new()
+	hint.text = "Die Karten werden in der Reihenfolge angelegt, in der sie richtig sind."
+	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	FillTheme.style_label(hint, 12, FillTheme.MUTED, false)
+	box.add_child(hint)
+	var cards: Array = value as Array if value is Array else []
+	if cards.is_empty():
+		cards = [{"value": "", "label": "", "image": ""}]
+	for raw_card in cards:
+		var card := raw_card as Dictionary if raw_card is Dictionary else {}
+		_add_story_card_row(box, str(card.get("label", card.get("value", ""))), str(card.get("image", "")))
+	var add := _make_small_button("+ Karte", Color("#DDF4F7"), FillTheme.TEAL_DEEP)
+	add.pressed.connect(_on_add_story_card_pressed.bind(box))
+	box.add_child(add)
+
+
+func _add_story_card_row(box: VBoxContainer, label_text: String, image: String) -> void:
+	var index := _story_card_rows.size()
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", FillTheme.rounded_style(FillTheme.WHITE, 12, 8, 5))
+	box.add_child(panel)
+	var content := VBoxContainer.new()
+	content.add_theme_constant_override("separation", 4)
+	panel.add_child(content)
+	var top := HBoxContainer.new()
+	top.add_theme_constant_override("separation", 6)
+	content.add_child(top)
+	var label_edit := _make_line_edit("Text der Karte")
+	label_edit.text = label_text
+	label_edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	top.add_child(label_edit)
+	var remove := _make_remove_button(_on_remove_story_card_pressed.bind(index))
+	top.add_child(remove)
+	var asset := _make_asset_controls(image, "image", {"kind": "story_card", "index": index})
+	content.add_child(asset.get("row") as Control)
+	_story_card_rows.append({
+		"panel": panel,
+		"label": label_edit,
+		"image": asset.get("path"),
+		"preview": asset.get("preview"),
+		"removed": false
+	})
+
+
+func _on_add_story_card_pressed(box: VBoxContainer) -> void:
+	SFXManager.play_click()
+	_add_story_card_row(box, "", "")
+
+
+func _on_remove_story_card_pressed(index: int) -> void:
+	if index < 0 or index >= _story_card_rows.size():
+		return
+	SFXManager.play_click()
+	_story_card_rows[index]["removed"] = true
+	var panel := _story_card_rows[index].get("panel") as Control
+	if panel != null:
+		panel.visible = false
+
+
+func _collect_story_cards() -> Array:
+	var cards: Array = []
+	for row in _story_card_rows:
+		if bool(row.get("removed", false)):
+			continue
+		var label_edit := row.get("label") as LineEdit
+		var image_edit := row.get("image") as LineEdit
+		var label := label_edit.text.strip_edges() if label_edit != null else ""
+		var image := image_edit.text.strip_edges() if image_edit != null else ""
+		if label.is_empty() and image.is_empty():
+			continue
+		if label.is_empty():
+			label = image.get_file().get_basename().replace("_", " ").capitalize()
+		var card := {"value": label, "label": label}
+		if not image.is_empty():
+			card["image"] = image
+		cards.append(card)
+	return cards
+
+
+func _build_story_questions_editor(value: Variant) -> void:
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 6)
+	_type_fields_host.add_child(box)
+	var hint := Label.new()
+	hint.text = "Optional: Fragen zur Geschichte. Antworten mit Komma trennen."
+	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	FillTheme.style_label(hint, 12, FillTheme.MUTED, false)
+	box.add_child(hint)
+	var questions: Array = value as Array if value is Array else []
+	for raw_question in questions:
+		var question := raw_question as Dictionary if raw_question is Dictionary else {}
+		var choices: Array = question.get("choices", []) as Array if question.get("choices", []) is Array else []
+		_add_story_question_row(box, str(question.get("prompt", "")), _host._items_to_csv(choices), str(question.get("answer", "")))
+	var add := _make_small_button("+ Frage", Color("#DDF4F7"), FillTheme.TEAL_DEEP)
+	add.pressed.connect(_on_add_story_question_pressed.bind(box))
+	box.add_child(add)
+
+
+func _add_story_question_row(box: VBoxContainer, prompt: String, choices: String, answer: String) -> void:
+	var index := _story_question_rows.size()
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", FillTheme.rounded_style(FillTheme.WHITE, 12, 8, 5))
+	box.add_child(panel)
+	var content := VBoxContainer.new()
+	content.add_theme_constant_override("separation", 4)
+	panel.add_child(content)
+	var top := HBoxContainer.new()
+	top.add_theme_constant_override("separation", 6)
+	content.add_child(top)
+	var prompt_edit := _make_line_edit("Frage")
+	prompt_edit.text = prompt
+	prompt_edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	top.add_child(prompt_edit)
+	var remove := _make_remove_button(_on_remove_story_question_pressed.bind(index))
+	top.add_child(remove)
+	var choices_edit := _make_line_edit("Antworten, mit Komma getrennt")
+	choices_edit.text = choices
+	content.add_child(choices_edit)
+	var answer_edit := _make_line_edit("Richtige Antwort")
+	answer_edit.text = answer
+	content.add_child(answer_edit)
+	_story_question_rows.append({
+		"panel": panel,
+		"prompt": prompt_edit,
+		"choices": choices_edit,
+		"answer": answer_edit,
+		"removed": false
+	})
+
+
+func _on_add_story_question_pressed(box: VBoxContainer) -> void:
+	SFXManager.play_click()
+	_add_story_question_row(box, "", "", "")
+
+
+func _on_remove_story_question_pressed(index: int) -> void:
+	if index < 0 or index >= _story_question_rows.size():
+		return
+	SFXManager.play_click()
+	_story_question_rows[index]["removed"] = true
+	var panel := _story_question_rows[index].get("panel") as Control
+	if panel != null:
+		panel.visible = false
+
+
+func _collect_story_questions() -> Array:
+	var questions: Array = []
+	for row in _story_question_rows:
+		if bool(row.get("removed", false)):
+			continue
+		var prompt_edit := row.get("prompt") as LineEdit
+		var choices_edit := row.get("choices") as LineEdit
+		var answer_edit := row.get("answer") as LineEdit
+		var prompt := prompt_edit.text.strip_edges() if prompt_edit != null else ""
+		if prompt.is_empty():
+			continue
+		var choices: Array = []
+		if choices_edit != null:
+			for part in choices_edit.text.split(","):
+				var cleaned := part.strip_edges()
+				if not cleaned.is_empty():
+					choices.append(cleaned)
+		questions.append({
+			"prompt": prompt,
+			"choices": choices,
+			"answer": answer_edit.text.strip_edges() if answer_edit != null else ""
+		})
+	return questions
+
+
+func _build_scenario_steps_editor(value: Variant) -> void:
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 6)
+	_type_fields_host.add_child(box)
+	var hint := Label.new()
+	hint.text = "Lege die Schritte nacheinander an. Antworten mit Komma trennen."
+	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	FillTheme.style_label(hint, 12, FillTheme.MUTED, false)
+	box.add_child(hint)
+	var steps: Array = value as Array if value is Array else []
+	if steps.is_empty():
+		steps = [{"prompt": "", "choices": [], "answer": ""}]
+	for raw_step in steps:
+		var step := raw_step as Dictionary if raw_step is Dictionary else {}
+		var choices: Array = step.get("choices", []) as Array if step.get("choices", []) is Array else []
+		_add_scenario_step_row(box, str(step.get("prompt", "")), _host._items_to_csv(choices), str(step.get("answer", "")))
+	var add := _make_small_button("+ Schritt", Color("#DDF4F7"), FillTheme.TEAL_DEEP)
+	add.pressed.connect(_on_add_scenario_step_pressed.bind(box))
+	box.add_child(add)
+
+
+func _add_scenario_step_row(box: VBoxContainer, prompt: String, choices: String, answer: String) -> void:
+	var index := _scenario_step_rows.size()
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", FillTheme.rounded_style(FillTheme.WHITE, 12, 8, 5))
+	box.add_child(panel)
+	var content := VBoxContainer.new()
+	content.add_theme_constant_override("separation", 4)
+	panel.add_child(content)
+	var top := HBoxContainer.new()
+	top.add_theme_constant_override("separation", 6)
+	content.add_child(top)
+	var prompt_edit := _make_line_edit("Was passiert? / Frage")
+	prompt_edit.text = prompt
+	prompt_edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	top.add_child(prompt_edit)
+	var remove := _make_remove_button(_on_remove_scenario_step_pressed.bind(index))
+	top.add_child(remove)
+	var choices_edit := _make_line_edit("Antworten, mit Komma getrennt")
+	choices_edit.text = choices
+	content.add_child(choices_edit)
+	var answer_edit := _make_line_edit("Richtige Antwort")
+	answer_edit.text = answer
+	content.add_child(answer_edit)
+	_scenario_step_rows.append({
+		"panel": panel,
+		"prompt": prompt_edit,
+		"choices": choices_edit,
+		"answer": answer_edit,
+		"removed": false
+	})
+
+
+func _on_add_scenario_step_pressed(box: VBoxContainer) -> void:
+	SFXManager.play_click()
+	_add_scenario_step_row(box, "", "", "")
+
+
+func _on_remove_scenario_step_pressed(index: int) -> void:
+	if index < 0 or index >= _scenario_step_rows.size():
+		return
+	SFXManager.play_click()
+	_scenario_step_rows[index]["removed"] = true
+	var panel := _scenario_step_rows[index].get("panel") as Control
+	if panel != null:
+		panel.visible = false
+
+
+func _collect_scenario_steps() -> Array:
+	var steps: Array = []
+	for row in _scenario_step_rows:
+		if bool(row.get("removed", false)):
+			continue
+		var prompt_edit := row.get("prompt") as LineEdit
+		var choices_edit := row.get("choices") as LineEdit
+		var answer_edit := row.get("answer") as LineEdit
+		var prompt := prompt_edit.text.strip_edges() if prompt_edit != null else ""
+		if prompt.is_empty():
+			continue
+		var choices: Array = []
+		if choices_edit != null:
+			for part in choices_edit.text.split(","):
+				var cleaned := part.strip_edges()
+				if not cleaned.is_empty():
+					choices.append(cleaned)
+		steps.append({
+			"prompt": prompt,
+			"choices": choices,
+			"answer": answer_edit.text.strip_edges() if answer_edit != null else ""
+		})
+	return steps
+
+
+func _build_criteria_editor(value: Variant) -> void:
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 6)
+	_type_fields_host.add_child(box)
+	var hint := Label.new()
+	hint.text = "Wähle aus, welche Punkte man bei dieser Quelle prüfen muss."
+	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	FillTheme.style_label(hint, 12, FillTheme.MUTED, false)
+	box.add_child(hint)
+	var criteria: Array = value as Array if value is Array else []
+	if criteria.is_empty():
+		criteria = [{"label": "", "correct": false}, {"label": "", "correct": false}]
+	for raw_criterion in criteria:
+		var criterion := raw_criterion as Dictionary if raw_criterion is Dictionary else {}
+		_add_criterion_row(box, str(criterion.get("id", "")), str(criterion.get("label", "")), bool(criterion.get("correct", false)))
+	var add := _make_small_button("+ Prüfpunkt", Color("#DDF4F7"), FillTheme.TEAL_DEEP)
+	add.pressed.connect(_on_add_criterion_pressed.bind(box))
+	box.add_child(add)
+
+
+func _add_criterion_row(box: VBoxContainer, id_text: String, label_text: String, correct: bool) -> void:
+	var id := id_text
+	if id.is_empty():
+		id = _next_stable_id("crit_", _criteria_rows)
+	var index := _criteria_rows.size()
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", FillTheme.rounded_style(FillTheme.WHITE, 12, 8, 5))
+	box.add_child(panel)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 6)
+	panel.add_child(row)
+	var label_edit := _make_line_edit("Prüfpunkt")
+	label_edit.text = label_text
+	label_edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(label_edit)
+	var correct_check := CheckBox.new()
+	correct_check.text = "muss geprüft werden"
+	correct_check.add_theme_font_size_override("font_size", 13)
+	correct_check.button_pressed = correct
+	row.add_child(correct_check)
+	var remove := _make_remove_button(_on_remove_criterion_pressed.bind(index))
+	row.add_child(remove)
+	_criteria_rows.append({
+		"panel": panel,
+		"id": id,
+		"label": label_edit,
+		"correct": correct_check,
+		"removed": false
+	})
+
+
+func _on_add_criterion_pressed(box: VBoxContainer) -> void:
+	SFXManager.play_click()
+	_add_criterion_row(box, "", "", false)
+
+
+func _on_remove_criterion_pressed(index: int) -> void:
+	if index < 0 or index >= _criteria_rows.size():
+		return
+	SFXManager.play_click()
+	_criteria_rows[index]["removed"] = true
+	var panel := _criteria_rows[index].get("panel") as Control
+	if panel != null:
+		panel.visible = false
+
+
+func _collect_criteria() -> Array:
+	var criteria: Array = []
+	for row in _criteria_rows:
+		if bool(row.get("removed", false)):
+			continue
+		var label_edit := row.get("label") as LineEdit
+		var label := label_edit.text.strip_edges() if label_edit != null else ""
+		if label.is_empty():
+			continue
+		var correct := row.get("correct") as CheckBox
+		criteria.append({
+			"id": str(row.get("id", "")),
+			"label": label,
+			"correct": correct != null and correct.button_pressed
+		})
+	return criteria
+
+
+func _build_points_editor(value: Variant) -> void:
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 6)
+	_type_fields_host.add_child(box)
+	var hint := Label.new()
+	hint.text = "Wegpunkte von 0 bis 1: 0 ist links/oben, 1 ist rechts/unten. Die Reihenfolge ist der Weg."
+	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	FillTheme.style_label(hint, 12, FillTheme.MUTED, false)
+	box.add_child(hint)
+	var points: Array = value as Array if value is Array else []
+	if points.is_empty():
+		points = [[0.3, 0.8], [0.5, 0.2]]
+	for raw_point in points:
+		var point := raw_point as Array if raw_point is Array else [0.5, 0.5]
+		_add_point_row(box, float(point[0]) if point.size() > 0 else 0.5, float(point[1]) if point.size() > 1 else 0.5)
+	var add := _make_small_button("+ Punkt", Color("#DDF4F7"), FillTheme.TEAL_DEEP)
+	add.pressed.connect(_on_add_point_pressed.bind(box))
+	box.add_child(add)
+
+
+func _add_point_row(box: VBoxContainer, x: float, y: float) -> void:
+	var index := _point_rows.size()
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", FillTheme.rounded_style(FillTheme.WHITE, 12, 8, 5))
+	box.add_child(panel)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 6)
+	panel.add_child(row)
+	var number := Label.new()
+	number.text = "Punkt %d" % (index + 1)
+	number.custom_minimum_size = Vector2(90, 0)
+	number.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	FillTheme.style_label(number, 13, FillTheme.MUTED, true)
+	row.add_child(number)
+	var x_label := Label.new()
+	x_label.text = "X"
+	FillTheme.style_label(x_label, 13, FillTheme.MUTED, true)
+	row.add_child(x_label)
+	var x_spin := _make_spinbox(0.0, 1.0, 0.01, x)
+	row.add_child(x_spin)
+	var y_label := Label.new()
+	y_label.text = "Y"
+	FillTheme.style_label(y_label, 13, FillTheme.MUTED, true)
+	row.add_child(y_label)
+	var y_spin := _make_spinbox(0.0, 1.0, 0.01, y)
+	row.add_child(y_spin)
+	var remove := _make_remove_button(_on_remove_point_pressed.bind(index))
+	row.add_child(remove)
+	_point_rows.append({
+		"panel": panel,
+		"x": x_spin,
+		"y": y_spin,
+		"removed": false
+	})
+
+
+func _on_add_point_pressed(box: VBoxContainer) -> void:
+	SFXManager.play_click()
+	_add_point_row(box, 0.5, 0.5)
+
+
+func _on_remove_point_pressed(index: int) -> void:
+	if index < 0 or index >= _point_rows.size():
+		return
+	SFXManager.play_click()
+	_point_rows[index]["removed"] = true
+	var panel := _point_rows[index].get("panel") as Control
+	if panel != null:
+		panel.visible = false
+
+
+func _collect_points() -> Array:
+	var points: Array = []
+	for row in _point_rows:
+		if bool(row.get("removed", false)):
+			continue
+		var x_spin := row.get("x") as SpinBox
+		var y_spin := row.get("y") as SpinBox
+		points.append([x_spin.value if x_spin != null else 0.5, y_spin.value if y_spin != null else 0.5])
+	return points
+
+
+func _build_coins_editor(key: String, value: Variant) -> void:
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 4)
+	_type_fields_host.add_child(box)
+	var hint := Label.new()
+	hint.text = "Wähle die Münzen aus, die das Kind zum Bezahlen benutzen darf."
+	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	FillTheme.style_label(hint, 12, FillTheme.MUTED, false)
+	box.add_child(hint)
+	var flow := HFlowContainer.new()
+	flow.add_theme_constant_override("h_separation", 12)
+	flow.add_theme_constant_override("v_separation", 4)
+	box.add_child(flow)
+	var selected: Array = value as Array if value is Array else []
+	var controls: Array = []
+	var coin_values := [5, 10, 20, 50, 100, 200]
+	for coin in coin_values:
+		var check := CheckButton.new()
+		check.text = _format_coin_label(int(coin))
+		check.button_pressed = selected.has(coin) or selected.has(float(coin)) or selected.has(str(coin))
+		check.add_theme_font_size_override("font_size", 14)
+		flow.add_child(check)
+		controls.append({"value": int(coin), "check": check})
+	_field_controls[key] = controls
+
+
+func _format_coin_label(cents: int) -> String:
+	if cents >= 100:
+		return "%d Euro" % int(cents / 100)
+	return "%d Cent" % cents
+
+
+func _collect_coins(key: String) -> Array:
+	var values: Array = []
+	var controls: Variant = _field_controls.get(key, [])
+	if controls is Array:
+		for entry in (controls as Array):
+			if not (entry is Dictionary):
+				continue
+			var check := (entry as Dictionary).get("check") as BaseButton
+			if check != null and check.button_pressed:
+				values.append(int((entry as Dictionary).get("value", 0)))
+	return values
+
+
+func _build_spot_error_editor(value: Variant) -> void:
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 6)
+	_type_fields_host.add_child(box)
+	var hint := Label.new()
+	hint.text = "Schreibe den ganzen Satz. Wähle dann das falsche Wort und trage die richtige Korrektur ein."
+	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	FillTheme.style_label(hint, 12, FillTheme.MUTED, false)
+	box.add_child(hint)
+	var tokens: Array = value as Array if value is Array else ["Das", "ist", "ein", "Fehler", "."]
+	_spot_sentence_edit = _make_line_edit("Ganzer Satz")
+	_spot_sentence_edit.text = _host._tokens_to_sentence(tokens)
+	box.add_child(_spot_sentence_edit)
+	var wrong_row := HBoxContainer.new()
+	wrong_row.add_theme_constant_override("separation", 8)
+	box.add_child(wrong_row)
+	var wrong_label := Label.new()
+	wrong_label.text = "Falsches Wort"
+	wrong_label.custom_minimum_size = Vector2(110, 0)
+	wrong_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	FillTheme.style_label(wrong_label, 13, FillTheme.MUTED, true)
+	wrong_row.add_child(wrong_label)
+	_spot_wrong_option = OptionButton.new()
+	_spot_wrong_option.custom_minimum_size = Vector2(0, 38)
+	_spot_wrong_option.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_spot_wrong_option.focus_mode = Control.FOCUS_ALL
+	_spot_wrong_option.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	FillTheme.apply_button_skin(_spot_wrong_option, FillTheme.WHITE, FillTheme.TEAL_DEEP, 12)
+	FillTheme.style_button_text(_spot_wrong_option, 14, FillTheme.TEAL_DEEP)
+	wrong_row.add_child(_spot_wrong_option)
+	var correction_label := Label.new()
+	correction_label.text = "Richtige Korrektur"
+	FillTheme.style_label(correction_label, 13, FillTheme.MUTED, true)
+	box.add_child(correction_label)
+	_spot_correction_edit = _make_line_edit("z. B. richtig")
+	_spot_correction_edit.text = _host._spot_fix_answer(_draft)
+	box.add_child(_spot_correction_edit)
+	var extras_label := Label.new()
+	extras_label.text = "Weitere falsche Vorschläge (optional, mit Komma)"
+	FillTheme.style_label(extras_label, 13, FillTheme.MUTED, true)
+	box.add_child(extras_label)
+	_spot_extra_fixes_edit = _make_line_edit("z. B. fliegt, schläft")
+	var fix_choices: Variant = _draft.get("fix_choices", [])
+	if fix_choices is Array:
+		var extras: Array[String] = []
+		var correct_fix := _spot_correction_edit.text.strip_edges()
+		for raw_fix in (fix_choices as Array):
+			var fix := str(raw_fix)
+			if fix != correct_fix and not extras.has(fix):
+				extras.append(fix)
+		_spot_extra_fixes_edit.text = ", ".join(extras)
+	box.add_child(_spot_extra_fixes_edit)
+	_refresh_spot_wrong_options()
+	var wrong_index := int(_draft.get("wrong_index", 0))
+	if _spot_wrong_option.item_count > 0:
+		_spot_wrong_option.select(clampi(wrong_index, 0, _spot_wrong_option.item_count - 1))
+	_spot_sentence_edit.text_changed.connect(_on_spot_sentence_changed)
+
+
+func _refresh_spot_wrong_options() -> void:
+	if _spot_wrong_option == null or _spot_sentence_edit == null:
+		return
+	var tokens: Array = _host._sentence_to_tokens(_spot_sentence_edit.text)
+	var previous := int(_spot_wrong_option.get_item_metadata(_spot_wrong_option.selected)) if _spot_wrong_option.selected >= 0 and _spot_wrong_option.item_count > 0 else 0
+	_spot_wrong_option.clear()
+	for index in tokens.size():
+		_spot_wrong_option.add_item("%d: %s" % [index + 1, tokens[index]])
+		_spot_wrong_option.set_item_metadata(index, index)
+	if _spot_wrong_option.item_count > 0:
+		_spot_wrong_option.select(clampi(previous, 0, _spot_wrong_option.item_count - 1))
+
+
+func _on_spot_sentence_changed(_text: String) -> void:
+	_refresh_spot_wrong_options()
+
+
+func _collect_spot_error() -> Dictionary:
+	var tokens: Array = _host._sentence_to_tokens(_spot_sentence_edit.text if _spot_sentence_edit != null else "")
+	var wrong_index := 0
+	if _spot_wrong_option != null and _spot_wrong_option.selected >= 0 and _spot_wrong_option.item_count > 0:
+		wrong_index = int(_spot_wrong_option.get_item_metadata(_spot_wrong_option.selected))
+	var correction := _spot_correction_edit.text.strip_edges() if _spot_correction_edit != null else ""
+	var fixes: Array = []
+	if not correction.is_empty():
+		fixes.append(correction)
+	if _spot_extra_fixes_edit != null:
+		for part in _spot_extra_fixes_edit.text.split(","):
+			var cleaned := part.strip_edges()
+			if not cleaned.is_empty() and not fixes.has(cleaned):
+				fixes.append(cleaned)
+	return {"tokens": tokens, "wrong_index": wrong_index, "fix_choices": fixes, "fix_answer": correction}
+
+
+func _build_cell_editor(key: String, value: Variant) -> Control:
+	var data: Dictionary = value as Dictionary if value is Dictionary else {}
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	var x_label := Label.new()
+	x_label.text = "Spalte (0 = links, 4 = rechts)"
+	x_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	FillTheme.style_label(x_label, 13, FillTheme.MUTED, true)
+	row.add_child(x_label)
+	var x_spin := _make_spinbox(0.0, 4.0, 1.0, float(data.get("x", 0)))
+	row.add_child(x_spin)
+	var y_label := Label.new()
+	y_label.text = "Zeile (0 = oben, 4 = unten)"
+	y_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	FillTheme.style_label(y_label, 13, FillTheme.MUTED, true)
+	row.add_child(y_label)
+	var y_spin := _make_spinbox(0.0, 4.0, 1.0, float(data.get("y", 0)))
+	row.add_child(y_spin)
+	_field_controls[key] = {"x": x_spin, "y": y_spin}
+	return row
+
+
+func _format_euro_cents(cents: int) -> String:
+	return "%d,%02d" % [int(cents / 100), posmod(cents, 100)]
+
+
+func _parse_euro_cents(text: String) -> int:
+	var cleaned := text.strip_edges().replace("€", "").replace(" ", "")
+	cleaned = cleaned.replace(",", ".")
+	if cleaned.is_valid_float():
+		return maxi(0, int(round(cleaned.to_float() * 100.0)))
+	if cleaned.is_valid_int():
+		return maxi(0, int(cleaned) * 100)
+	return 0
+
+
+func _fill_task_form() -> void:
+	var task_type := str(_draft.get("type", _host._first_available_type())).to_lower()
+	if _advanced_toggle != null:
+		_advanced_toggle.set_pressed_no_signal(false)
+	if _advanced_box != null:
+		_advanced_box.visible = false
+	_type_ids = _host._available_types(task_type)
+	var selected := _type_ids.find(task_type)
+	if selected < 0:
+		task_type = _host._first_available_type()
+		selected = _type_ids.find(task_type)
+	_suppress_type_signal = true
+	_task_type_option.clear()
+	for type_id in _type_ids:
+		_task_type_option.add_item(_host._type_label(type_id))
+	_task_type_option.select(maxi(0, selected))
+	_suppress_type_signal = false
+	_task_prompt_edit.text = str(_draft.get("prompt", ""))
+	_task_spoken_edit.text = str(_draft.get("spoken", ""))
+	_task_hint_edit.text = str(_draft.get("hint", ""))
+	_task_passage_edit.text = str(_draft.get("passage", ""))
+	_prompt_image_edit.text = str(_draft.get("prompt_image", ""))
+	_update_texture_preview(_prompt_image_preview, _prompt_image_edit.text)
+	var answer_text := str(_draft.get("answer", ""))
+	if task_type == "spot_error":
+		answer_text = _host._spot_answer_display(answer_text)
+	_task_answer_edit.text = answer_text
+	if _task_scratchpad_check != null:
+		_task_scratchpad_check.set_pressed_no_signal(bool(_draft.get("scratchpad", false)))
+	_task_case_check.button_pressed = bool(_draft.get("case_sensitive", false))
+	_task_shuffle_check.button_pressed = bool(_draft.get("shuffle", true))
+	var has_optional := not str(_draft.get("spoken", "")).strip_edges().is_empty() \
+		or not str(_draft.get("hint", "")).strip_edges().is_empty() \
+		or not str(_draft.get("passage", "")).strip_edges().is_empty() \
+		or not str(_draft.get("prompt_image", "")).strip_edges().is_empty()
+	if _optional_toggle != null:
+		_optional_toggle.set_pressed_no_signal(has_optional)
+	if _optional_box != null:
+		_optional_box.visible = has_optional
+	_rebuild_type_fields()
+	_update_advanced_text()
+	_host._set_status("", false)
+	_host._invalidate_preview()
+	_host._refresh_preview()
+
+
+func _on_task_type_selected(_index: int) -> void:
+	if _suppress_type_signal:
+		return
+	var type_id: String = _type_ids[_task_type_option.selected] if _task_type_option.selected >= 0 and _task_type_option.selected < _type_ids.size() else _host._first_available_type()
+	var common := _collect_common_fields()
+	# Beim Wechsel der Aufgabenart den passenden Standardtext setzen, solange
+	# der Elternbereich noch keinen eigenen Aufgabentext eingegeben hat.
+	var previous_type := str(_draft.get("type", ""))
+	var previous_default := str(TASK_TYPES.get(previous_type, {}).get("default_prompt", "")).strip_edges()
+	var current_prompt := str(common.get("prompt", "")).strip_edges()
+	if current_prompt.is_empty() or current_prompt == previous_default:
+		common["prompt"] = str(TASK_TYPES.get(type_id, {}).get("default_prompt", ""))
+		if _task_prompt_edit != null:
+			_task_prompt_edit.text = str(common["prompt"])
+	_draft = _host._default_task(type_id, common)
+	_rebuild_type_fields()
+	_update_advanced_text()
+	_host._set_status(str(TASK_TYPES.get(type_id, {}).get("description", "")), false)
+	_host._invalidate_preview()
+	_host._refresh_preview()
+
+
+func _collect_common_fields() -> Dictionary:
+	var optional_active := _optional_fields_active()
+	return {
+		"type": _selected_type(),
+		"prompt": _task_prompt_edit.text if _task_prompt_edit != null else "",
+		"spoken": _task_spoken_edit.text if _task_spoken_edit != null and optional_active else "",
+		"hint": _task_hint_edit.text if _task_hint_edit != null and optional_active else "",
+		"passage": _task_passage_edit.text if _task_passage_edit != null and optional_active else "",
+		"prompt_image": _prompt_image_edit.text if _prompt_image_edit != null and optional_active else "",
+		"answer": _task_answer_edit.text if _task_answer_edit != null else "",
+		"scratchpad": _task_scratchpad_check.button_pressed if _task_scratchpad_check != null else false,
+		"case_sensitive": _task_case_check.button_pressed if _task_case_check != null else false,
+		"shuffle": _task_shuffle_check.button_pressed if _task_shuffle_check != null else true
+	}
+
+
+func _selected_type() -> String:
+	if _task_type_option == null or _task_type_option.selected < 0:
+		return _host._first_available_type()
+	var index := _task_type_option.selected
+	if index >= 0 and index < _type_ids.size():
+		return _type_ids[index]
+	return _host._first_available_type()
+
+
+func _on_advanced_toggled(pressed: bool) -> void:
+	if _advanced_box != null:
+		_advanced_box.visible = pressed
+
+
+func _on_optional_toggled(pressed: bool) -> void:
+	if _optional_box != null:
+		_optional_box.visible = pressed
+	_host._invalidate_preview()
+	_host._refresh_preview()
+
+
+func _on_scratchpad_toggled(pressed: bool) -> void:
+	_draft["scratchpad"] = pressed
+	_host._invalidate_preview()
+	_host._refresh_preview()
+
+
+func _optional_fields_active() -> bool:
+	return _optional_toggle == null or _optional_toggle.button_pressed
+
+
+func _puzzle_uses_number_house_ui() -> bool:
+	return str(_draft.get("puzzle_kind", "number_house")).to_lower() == "number_house"
+
+
+func _rebuild_type_fields() -> void:
+	for child in _type_fields_host.get_children():
+		_type_fields_host.remove_child(child)
+		child.queue_free()
+	_field_controls.clear()
+	_asset_controls.clear()
+	_choice_rows.clear()
+	_color_choice_rows.clear()
+	_pair_rows.clear()
+	_sort_bin_rows.clear()
+	_sort_tile_rows.clear()
+	_scene_item_rows.clear()
+	_story_card_rows.clear()
+	_story_question_rows.clear()
+	_scenario_step_rows.clear()
+	_criteria_rows.clear()
+	_point_rows.clear()
+	_spot_sentence_edit = null
+	_spot_wrong_option = null
+	_spot_correction_edit = null
+	_spot_extra_fixes_edit = null
+	var type_id := _selected_type()
+	var description := str(TASK_TYPES.get(type_id, {}).get("description", ""))
+	if not description.is_empty():
+		var info := Label.new()
+		info.text = description
+		info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		FillTheme.style_label(info, 13, FillTheme.MUTED, false)
+		_type_fields_host.add_child(info)
+	var puzzle_number_house := type_id == "puzzle" and _puzzle_uses_number_house_ui()
+	for raw_field in _host._type_fields(type_id):
+		if not (raw_field is Dictionary):
+			continue
+		var field := raw_field as Dictionary
+		var key := str(field.get("key", ""))
+		if puzzle_number_house and not PUZZLE_NUMBER_HOUSE_FIELDS.has(key):
+			continue
+		var label := str(field.get("label", key))
+		var kind := str(field.get("kind", "text"))
+		var value: Variant = _draft.get(key, field.get("default", _host._empty_for_kind(kind)))
+		var label_node := Label.new()
+		label_node.text = label
+		FillTheme.style_label(label_node, 13, FillTheme.MUTED, true)
+		_type_fields_host.add_child(label_node)
+		match kind:
+			"text":
+				var edit := _make_line_edit(str(field.get("hint", "")))
+				edit.text = str(value)
+				_type_fields_host.add_child(edit)
+				_field_controls[key] = edit
+			"multiline":
+				var edit := _make_text_edit(64)
+				edit.text = str(value)
+				_type_fields_host.add_child(edit)
+				_field_controls[key] = edit
+			"int", "float":
+				var spin := SpinBox.new()
+				spin.custom_minimum_size = Vector2(0, 38)
+				spin.min_value = float(field.get("min", -9999))
+				spin.max_value = float(field.get("max", 9999))
+				spin.step = 1.0 if kind == "int" else 0.05
+				spin.value = float(value)
+				spin.add_theme_font_size_override("font_size", 15)
+				_type_fields_host.add_child(spin)
+				_field_controls[key] = spin
+			"index1":
+				var spin := SpinBox.new()
+				spin.custom_minimum_size = Vector2(0, 38)
+				spin.min_value = 1
+				spin.max_value = float(field.get("max", 20))
+				spin.step = 1.0
+				spin.value = float(int(value) + 1)
+				spin.add_theme_font_size_override("font_size", 15)
+				_type_fields_host.add_child(spin)
+				_field_controls[key] = spin
+			"euro":
+				var edit := _make_line_edit("z. B. 3,50")
+				edit.text = _format_euro_cents(int(value))
+				_type_fields_host.add_child(edit)
+				_field_controls[key] = edit
+			"dropdown":
+				var option := OptionButton.new()
+				option.custom_minimum_size = Vector2(0, 40)
+				option.focus_mode = Control.FOCUS_ALL
+				option.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+				FillTheme.apply_button_skin(option, FillTheme.WHITE, FillTheme.TEAL_DEEP, 14)
+				FillTheme.style_button_text(option, 15, FillTheme.TEAL_DEEP)
+				var options: Variant = field.get("options", [])
+				var selected := 0
+				var option_index := 0
+				if options is Array:
+					for raw_option in (options as Array):
+						if raw_option is Dictionary:
+							var option_data := raw_option as Dictionary
+							var option_value := str(option_data.get("value", ""))
+							option.add_item(str(option_data.get("label", option_value)))
+							option.set_item_metadata(option_index, option_value)
+							if option_value == str(value):
+								selected = option_index
+						else:
+							option.add_item(str(raw_option))
+							option.set_item_metadata(option_index, str(raw_option))
+							if str(raw_option) == str(value):
+								selected = option_index
+						option_index += 1
+				option.select(selected)
+				option.item_selected.connect(func(index: int) -> void:
+					_draft[key] = str(option.get_item_metadata(index))
+				)
+				_type_fields_host.add_child(option)
+				_field_controls[key] = option
+			"cell":
+				_type_fields_host.add_child(_build_cell_editor(key, value))
+			"sort_bins":
+				_build_sort_bins_editor(value)
+			"scene_items":
+				_build_scene_items_editor(value)
+			"story_cards":
+				_build_story_cards_editor(value)
+			"story_questions":
+				_build_story_questions_editor(value)
+			"scenario_steps":
+				_build_scenario_steps_editor(value)
+			"criteria":
+				_build_criteria_editor(value)
+			"points":
+				_build_points_editor(value)
+			"spot_error":
+				_build_spot_error_editor(value)
+			"coins":
+				_build_coins_editor(key, value)
+			"bool":
+				var check := CheckBox.new()
+				check.button_pressed = bool(value)
+				check.add_theme_font_size_override("font_size", 14)
+				_type_fields_host.add_child(check)
+				_field_controls[key] = check
+			"lines":
+				var edit := _make_text_edit(74)
+				edit.text = _host._items_to_lines(value)
+				_type_fields_host.add_child(edit)
+				_field_controls[key] = edit
+			"csv":
+				var edit := _make_line_edit("Mit Komma trennen")
+				edit.text = _host._items_to_csv(value)
+				_type_fields_host.add_child(edit)
+				_field_controls[key] = edit
+			"asset":
+				_type_fields_host.add_child(_make_asset_field(key, value, str(field.get("asset_mode", "image"))))
+			"animal":
+				_type_fields_host.add_child(_make_animal_field(key, str(value)))
+			"json":
+				var edit := _make_text_edit(90)
+				edit.add_theme_font_override("font", FillTheme.regular_font())
+				edit.add_theme_font_size_override("font_size", 13)
+				edit.text = JSON.stringify(value, "\t", false) if not (value == null) else "{}"
+				_type_fields_host.add_child(edit)
+				_field_controls[key] = edit
+			"choices":
+				_build_choices_editor(value)
+			"color_choices":
+				_build_color_choices_editor(value)
+			"pairs":
+				_build_pairs_editor(value)
+			_:
+				var edit := _make_line_edit("")
+				edit.text = str(value)
+				_type_fields_host.add_child(edit)
+				_field_controls[key] = edit
+
+
+func _make_asset_field(key: String, value: Variant, mode: String) -> Control:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 6)
+	var path_edit := _make_line_edit("res://assets/...")
+	path_edit.text = str(value)
+	path_edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(path_edit)
+	var choose := Button.new()
+	choose.text = "Asset wählen"
+	choose.custom_minimum_size = Vector2(130, 38)
+	choose.focus_mode = Control.FOCUS_ALL
+	choose.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	FillTheme.apply_button_skin(choose, FillTheme.WHITE, FillTheme.TEAL_DEEP, 12)
+	FillTheme.style_button_text(choose, 13, FillTheme.TEAL_DEEP)
+	choose.pressed.connect(_host._open_asset_picker.bind(mode, {"kind": "dynamic", "key": key}))
+	row.add_child(choose)
+	var preview := TextureRect.new()
+	preview.custom_minimum_size = Vector2(46, 46)
+	preview.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	preview.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	preview.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(preview)
+	if mode == "image":
+		_update_texture_preview(preview, path_edit.text)
+	else:
+		var audio_badge := Label.new()
+		audio_badge.text = "♪"
+		audio_badge.custom_minimum_size = Vector2(46, 46)
+		audio_badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		audio_badge.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		FillTheme.style_title(audio_badge, 24, FillTheme.TEAL_DEEP)
+		row.add_child(audio_badge)
+		preview = null
+	var clear := Button.new()
+	clear.text = "Entfernen"
+	clear.custom_minimum_size = Vector2(110, 38)
+	clear.focus_mode = Control.FOCUS_ALL
+	clear.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	FillTheme.apply_button_skin(clear, Color("#E4E9EC"), FillTheme.INK, 12)
+	FillTheme.style_button_text(clear, 13, FillTheme.INK)
+	clear.pressed.connect(func() -> void:
+		path_edit.text = ""
+		if preview != null:
+			_update_texture_preview(preview, "")
+		_host._invalidate_preview()
+		_host._refresh_preview()
+	)
+	row.add_child(clear)
+	if mode == "image" and preview != null:
+		path_edit.text_changed.connect(func(text: String) -> void: _update_texture_preview(preview, text))
+	_asset_controls[key] = {"path": path_edit, "preview": preview, "mode": mode}
+	return row
+
+
+func _make_animal_field(key: String, value: String) -> Control:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 6)
+	var option := OptionButton.new()
+	option.custom_minimum_size = Vector2(0, 40)
+	option.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	option.focus_mode = Control.FOCUS_ALL
+	option.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	FillTheme.apply_button_skin(option, FillTheme.WHITE, FillTheme.TEAL_DEEP, 14)
+	FillTheme.style_button_text(option, 15, FillTheme.TEAL_DEEP)
+	option.add_item("— kein Geräusch —")
+	option.set_item_metadata(0, "")
+	var selected := 0
+	for animal in AnimalSounds.all():
+		var animal_id := str(animal.get("id", ""))
+		var index := option.item_count
+		option.add_item(AnimalSounds.menu_label(animal_id, "en" if _host._subject_id == "fill_english" else "de"))
+		option.set_item_metadata(index, animal_id)
+		if animal_id == value:
+			selected = index
+	if option.item_count > 0:
+		option.select(selected)
+	row.add_child(option)
+	var play := Button.new()
+	play.text = "🔊 Anhören"
+	play.custom_minimum_size = Vector2(130, 40)
+	play.focus_mode = Control.FOCUS_ALL
+	play.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	FillTheme.apply_button_skin(play, Color("#DDF4F7"), FillTheme.TEAL_DEEP, 14)
+	FillTheme.style_button_text(play, 14, FillTheme.TEAL_DEEP)
+	play.disabled = _animal_id_at(option, option.selected).is_empty()
+	row.add_child(play)
+	var fill := Button.new()
+	fill.text = "4 Bilder einsetzen"
+	fill.custom_minimum_size = Vector2(190, 40)
+	fill.focus_mode = Control.FOCUS_ALL
+	fill.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	FillTheme.apply_button_skin(fill, FillTheme.WHITE, FillTheme.TEAL_DEEP, 14)
+	FillTheme.style_button_text(fill, 14, FillTheme.TEAL_DEEP)
+	fill.disabled = play.disabled
+	row.add_child(fill)
+	option.item_selected.connect(func(index: int) -> void:
+		var animal_id := _animal_id_at(option, index)
+		play.disabled = animal_id.is_empty()
+		fill.disabled = animal_id.is_empty()
+	)
+	play.pressed.connect(func() -> void:
+		var animal_id := _animal_id_at(option, option.selected)
+		if not animal_id.is_empty():
+			AnimalSounds.play(animal_id)
+	)
+	fill.pressed.connect(func() -> void:
+		var animal_id := _animal_id_at(option, option.selected)
+		if not animal_id.is_empty():
+			_fill_animal_choices(animal_id)
+	)
+	_field_controls[key] = option
+	return row
+
+
+func _animal_id_at(option: OptionButton, index: int) -> String:
+	if option == null or index < 0 or index >= option.item_count:
+		return ""
+	return str(option.get_item_metadata(index))
+
+
+func _fill_animal_choices(animal_id: String) -> void:
+	if not AnimalSounds.has_sound(animal_id):
+		return
+	var language := "en" if _host._subject_id == "fill_english" else "de"
+	var others: Array[Dictionary] = []
+	for animal in AnimalSounds.all():
+		if str(animal.get("id", "")) != animal_id:
+			others.append(animal)
+	others.shuffle()
+	var wanted := AnimalSounds.label(animal_id, language)
+	var choices: Array = [{"value": wanted, "label": wanted, "image": AnimalSounds.image_path(animal_id)}]
+	for index in mini(3, others.size()):
+		var other := others[index]
+		var text := str(other.get(language, other.get("de", other.get("id", ""))))
+		var choice := {"value": text, "label": text}
+		var image := str(other.get("image", ""))
+		if not image.is_empty():
+			choice["image"] = image
+		choices.append(choice)
+	choices.shuffle()
+	_draft["animal"] = animal_id
+	_draft["choices"] = choices
+	_task_answer_edit.text = wanted
+	_draft["answer"] = wanted
+	_rebuild_type_fields()
+	_host._set_status("Geräusch %s eingesetzt. Antworten kannst du oben anpassen." % wanted, false)
+
+
+func _fill_clock_choices(hour: int, minute: int) -> void:
+	var base := "%02d:%02d" % [_wrap_clock_hour(hour), posmod(minute, 60)]
+	var options: Array[String] = [base]
+	var candidates: Array[String] = [
+		"%02d:%02d" % [_wrap_clock_hour(hour + 1), posmod(minute, 60)],
+		"%02d:%02d" % [_wrap_clock_hour(hour - 1), posmod(minute, 60)],
+		"%02d:%02d" % [_wrap_clock_hour(hour), posmod(minute + 15, 60)],
+		"%02d:%02d" % [_wrap_clock_hour(hour), posmod(minute - 15, 60)],
+		"%02d:%02d" % [_wrap_clock_hour(hour + 2), posmod(minute, 60)],
+		"%02d:%02d" % [_wrap_clock_hour(hour - 2), posmod(minute, 60)]
+	]
+	for candidate in candidates:
+		if not options.has(candidate):
+			options.append(candidate)
+		if options.size() >= 4:
+			break
+	var choices: Array = []
+	for option in options:
+		choices.append({"value": option, "label": option})
+	choices.shuffle()
+	_draft["puzzle_kind"] = "clock_read"
+	_draft["choices"] = choices
+	_draft["clock_hour"] = hour
+	_draft["clock_minute"] = minute
+	_task_answer_edit.text = base
+	_draft["answer"] = base
+	_rebuild_type_fields()
+	_host._set_status("Zeitangaben eingesetzt. Du kannst sie oben anpassen.", false)
+
+
+func _wrap_clock_hour(hour: int) -> int:
+	return posmod(hour - 1, 12) + 1
+
+
+func _build_choices_editor(value: Variant) -> void:
+	if _selected_type() == "visual_choice":
+		_build_visual_choice_number_editor(value)
+		return
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 6)
+	_type_fields_host.add_child(box)
+	var header := HBoxContainer.new()
+	header.add_theme_constant_override("separation", 6)
+	box.add_child(header)
+	var hint := Label.new()
+	hint.text = "Richtige Antwort markieren, Bilder wählen, Farbfelder optional."
+	hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	FillTheme.style_label(hint, 12, FillTheme.MUTED, false)
+	header.add_child(hint)
+	var add := _make_small_button("+ Auswahl", Color("#DDF4F7"), FillTheme.TEAL_DEEP)
+	add.pressed.connect(_add_choice_row.bind(box, "", "", "", false))
+	header.add_child(add)
+	var choices: Array = []
+	if value is Array:
+		choices = value as Array
+	if choices.is_empty():
+		choices = [{"value": "", "label": ""}, {"value": "", "label": ""}]
+	for raw_choice in choices:
+		var choice: Dictionary = {}
+		if raw_choice is Dictionary:
+			choice = raw_choice as Dictionary
+		else:
+			choice = {"value": str(raw_choice), "label": str(raw_choice)}
+		_add_choice_row(
+			box,
+			str(choice.get("label", choice.get("value", ""))),
+			str(choice.get("value", choice.get("label", ""))),
+			str(choice.get("image", "")),
+			bool(choice.get("hide_label", false)),
+			str(choice.get("color", ""))
+		)
+
+
+func _color_palette_index_for(choice: Dictionary) -> int:
+	var color_hex := str(choice.get("color", "")).strip_edges().to_upper()
+	if not color_hex.is_empty():
+		for index in COLOR_PALETTE.size():
+			var entry := COLOR_PALETTE[index] as Dictionary
+			if str(entry.get("color", "")).to_upper() == color_hex:
+				return index
+	var label_key := str(choice.get("label", choice.get("value", ""))).strip_edges().to_lower()
+	if not label_key.is_empty():
+		for index in COLOR_PALETTE.size():
+			var entry := COLOR_PALETTE[index] as Dictionary
+			if str(entry.get("value", "")).to_lower() == label_key or str(entry.get("label", "")).to_lower() == label_key:
+				return index
+	return 0
+
+
+func _next_color_palette_index() -> int:
+	var used: Dictionary = {}
+	for row in _color_choice_rows:
+		if bool(row.get("removed", false)):
+			continue
+		var option := row.get("color_option") as OptionButton
+		if option != null and option.selected >= 0:
+			used[option.selected] = true
+	for index in COLOR_PALETTE.size():
+		if not used.has(index):
+			return index
+	return maxi(0, COLOR_PALETTE.size() - 1)
+
+
+func _build_color_choices_editor(value: Variant) -> void:
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 6)
+	_type_fields_host.add_child(box)
+	var header := HBoxContainer.new()
+	header.add_theme_constant_override("separation", 6)
+	box.add_child(header)
+	var hint := Label.new()
+	hint.text = "Farbfelder für die Antworten. Eine Farbe als richtig markieren; Namen können optional angezeigt werden."
+	hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	FillTheme.style_label(hint, 12, FillTheme.MUTED, false)
+	header.add_child(hint)
+	var add := _make_small_button("+ Farbe", Color("#DDF4F7"), FillTheme.TEAL_DEEP)
+	add.pressed.connect(_add_color_choice_row.bind(box, -1, "", false))
+	header.add_child(add)
+	var choices: Array = []
+	if value is Array:
+		choices = value as Array
+	if choices.is_empty():
+		for index in 3:
+			choices.append(COLOR_PALETTE[index])
+	for raw_choice in choices:
+		var choice: Dictionary = raw_choice as Dictionary if raw_choice is Dictionary else {}
+		var palette_index := _color_palette_index_for(choice)
+		var palette := COLOR_PALETTE[palette_index] as Dictionary
+		var label_text := str(choice.get("label", palette.get("label", ""))).strip_edges()
+		var show_name := not bool(choice.get("hide_label", true))
+		_add_color_choice_row(box, palette_index, label_text, show_name)
+
+
+func _add_color_choice_row(box: VBoxContainer, palette_index: int, label_text: String, show_name: bool) -> void:
+	var safe_index := palette_index
+	if safe_index < 0:
+		safe_index = _next_color_palette_index()
+	safe_index = clampi(safe_index, 0, COLOR_PALETTE.size() - 1)
+	var palette := COLOR_PALETTE[safe_index] as Dictionary
+	if label_text.strip_edges().is_empty():
+		label_text = str(palette.get("label", ""))
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", FillTheme.rounded_style(FillTheme.WHITE, 12, 8, 5))
+	box.add_child(panel)
+	var content := VBoxContainer.new()
+	content.add_theme_constant_override("separation", 4)
+	panel.add_child(content)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 6)
+	content.add_child(row)
+	var swatch := ColorRect.new()
+	swatch.custom_minimum_size = Vector2(34, 34)
+	swatch.color = Color.from_string(str(palette.get("color", "#E53935")), Color("#E53935"))
+	swatch.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(swatch)
+	var color_option := OptionButton.new()
+	color_option.custom_minimum_size = Vector2(118, 36)
+	color_option.focus_mode = Control.FOCUS_ALL
+	color_option.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	FillTheme.apply_button_skin(color_option, FillTheme.WHITE, FillTheme.TEAL_DEEP, 12)
+	FillTheme.style_button_text(color_option, 14, FillTheme.TEAL_DEEP)
+	for index in COLOR_PALETTE.size():
+		var entry := COLOR_PALETTE[index] as Dictionary
+		color_option.add_item(str(entry.get("label", "")))
+		color_option.set_item_metadata(index, index)
+	color_option.select(safe_index)
+	row.add_child(color_option)
+	var label_edit := _make_line_edit("Name (z. B. Rot)")
+	label_edit.text = label_text
+	label_edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(label_edit)
+	var correct := CheckBox.new()
+	correct.text = "richtig"
+	correct.add_theme_font_size_override("font_size", 13)
+	row.add_child(correct)
+	var remove := _make_small_button("×", FillTheme.ERROR, FillTheme.WHITE)
+	remove.custom_minimum_size = Vector2(40, 34)
+	row.add_child(remove)
+	var show_check := CheckBox.new()
+	show_check.text = "Name auf dem Farbfeld anzeigen"
+	show_check.button_pressed = show_name
+	show_check.add_theme_font_size_override("font_size", 12)
+	content.add_child(show_check)
+	_color_choice_rows.append({
+		"panel": panel,
+		"swatch": swatch,
+		"color_option": color_option,
+		"label": label_edit,
+		"show_name": show_check,
+		"correct": correct,
+		"remove": remove,
+		"removed": false,
+		"box": box
+	})
+	var row_index := _color_choice_rows.size() - 1
+	color_option.item_selected.connect(_on_color_choice_palette_selected.bind(row_index))
+	label_edit.text_changed.connect(_on_color_choice_label_changed.bind(row_index))
+	correct.toggled.connect(_on_color_choice_correct_toggled.bind(row_index))
+	remove.pressed.connect(_on_remove_color_choice_pressed.bind(row_index))
+	var answer := _task_answer_edit.text.strip_edges().to_lower() if _task_answer_edit != null else ""
+	correct.set_pressed_no_signal(not answer.is_empty() and label_text.strip_edges().to_lower() == answer)
+
+
+func _on_color_choice_palette_selected(index: int, row_index: int) -> void:
+	if row_index < 0 or row_index >= _color_choice_rows.size():
+		return
+	var row := _color_choice_rows[row_index] as Dictionary
+	if bool(row.get("removed", false)):
+		return
+	var safe_index := clampi(index, 0, COLOR_PALETTE.size() - 1)
+	var palette := COLOR_PALETTE[safe_index] as Dictionary
+	var label := str(palette.get("label", ""))
+	var label_edit := row.get("label") as LineEdit
+	if label_edit != null:
+		label_edit.text = label
+	var swatch := row.get("swatch") as ColorRect
+	if swatch != null:
+		swatch.color = Color.from_string(str(palette.get("color", "#E53935")), Color("#E53935"))
+	var correct := row.get("correct") as CheckBox
+	if correct != null and correct.button_pressed and _task_answer_edit != null:
+		_task_answer_edit.text = label.to_lower()
+
+
+func _on_color_choice_label_changed(text: String, row_index: int) -> void:
+	if row_index < 0 or row_index >= _color_choice_rows.size():
+		return
+	var row := _color_choice_rows[row_index] as Dictionary
+	var correct := row.get("correct") as CheckBox
+	if correct == null or not correct.button_pressed:
+		return
+	if _task_answer_edit != null:
+		_task_answer_edit.text = text.strip_edges().to_lower()
+
+
+func _on_color_choice_correct_toggled(pressed: bool, row_index: int) -> void:
+	if not pressed or row_index < 0 or row_index >= _color_choice_rows.size():
+		return
+	for index in _color_choice_rows.size():
+		if index == row_index:
+			continue
+		var other := _color_choice_rows[index].get("correct") as CheckBox
+		if other != null:
+			other.set_pressed_no_signal(false)
+	var row := _color_choice_rows[row_index] as Dictionary
+	var label_edit := row.get("label") as LineEdit
+	if label_edit != null and _task_answer_edit != null:
+		var label_text := label_edit.text.strip_edges()
+		_task_answer_edit.text = label_text.to_lower()
+		var default_prompt := str(TASK_TYPES.get("color_choice", {}).get("default_prompt", ""))
+		if _task_prompt_edit != null:
+			var current_prompt := _task_prompt_edit.text.strip_edges()
+			if current_prompt.is_empty() or current_prompt == default_prompt:
+				_task_prompt_edit.text = "Drücke auf %s." % label_text
+
+
+func _on_remove_color_choice_pressed(row_index: int) -> void:
+	if row_index < 0 or row_index >= _color_choice_rows.size():
+		return
+	SFXManager.play_click()
+	var row := _color_choice_rows[row_index] as Dictionary
+	row["removed"] = true
+	var panel := row.get("panel") as Control
+	if panel != null:
+		panel.visible = false
+
+
+func _serialize_color_choices() -> Array:
+	var choices: Array = []
+	for row in _color_choice_rows:
+		if bool(row.get("removed", false)):
+			continue
+		var option := row.get("color_option") as OptionButton
+		var palette_index := 0
+		if option != null and option.selected >= 0:
+			palette_index = clampi(option.selected, 0, COLOR_PALETTE.size() - 1)
+		var palette := COLOR_PALETTE[palette_index] as Dictionary
+		var label_edit := row.get("label") as LineEdit
+		var label := label_edit.text.strip_edges() if label_edit != null else ""
+		if label.is_empty():
+			label = str(palette.get("label", ""))
+		var show_check := row.get("show_name") as BaseButton
+		choices.append({
+			"value": label.to_lower(),
+			"label": label,
+			"color": str(palette.get("color", "#E53935")),
+			"hide_label": not (show_check.button_pressed if show_check != null else false)
+		})
+	return choices
+
+
+func _build_visual_choice_number_editor(value: Variant) -> void:
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 6)
+	_type_fields_host.add_child(box)
+	var header := HBoxContainer.new()
+	header.add_theme_constant_override("separation", 6)
+	box.add_child(header)
+	var hint := Label.new()
+	hint.text = "Zahlen zur Auswahl – eine Zahl pro Möglichkeit, keine Bilder. Die richtige Zahl markieren."
+	hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	FillTheme.style_label(hint, 12, FillTheme.MUTED, false)
+	header.add_child(hint)
+	var add := _make_small_button("+ Zahl", Color("#DDF4F7"), FillTheme.TEAL_DEEP)
+	add.pressed.connect(_add_visual_choice_number_row.bind(box, ""))
+	header.add_child(add)
+	var choices: Array = []
+	if value is Array:
+		choices = value as Array
+	if choices.is_empty():
+		choices = ["4", "5", "6"]
+	for raw_choice in choices:
+		var text := ""
+		if raw_choice is Dictionary:
+			var choice := raw_choice as Dictionary
+			text = str(choice.get("label", choice.get("value", "")))
+		else:
+			text = str(raw_choice)
+		_add_visual_choice_number_row(box, text)
+
+
+func _add_visual_choice_number_row(box: VBoxContainer, text: String) -> void:
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", FillTheme.rounded_style(FillTheme.WHITE, 12, 8, 5))
+	box.add_child(panel)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 6)
+	panel.add_child(row)
+	var number_edit := _make_line_edit("Zahl")
+	number_edit.text = text
+	number_edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(number_edit)
+	var correct := CheckBox.new()
+	correct.text = "richtig"
+	correct.add_theme_font_size_override("font_size", 13)
+	row.add_child(correct)
+	var remove := _make_small_button("×", FillTheme.ERROR, FillTheme.WHITE)
+	remove.custom_minimum_size = Vector2(40, 34)
+	row.add_child(remove)
+	_choice_rows.append({
+		"panel": panel,
+		"label": number_edit,
+		"value": number_edit,
+		"image": null,
+		"preview": null,
+		"color": null,
+		"hide": null,
+		"correct": correct,
+		"asset_button": null,
+		"remove_button": remove,
+		"removed": false,
+		"box": box
+	})
+	var row_index := _choice_rows.size() - 1
+	number_edit.text_changed.connect(_on_choice_text_changed.bind(row_index))
+	correct.toggled.connect(_on_choice_correct_toggled.bind(row_index))
+	remove.pressed.connect(_on_remove_choice_pressed.bind(row_index))
+	var answer := _task_answer_edit.text.strip_edges()
+	correct.set_pressed_no_signal(not answer.is_empty() and text.strip_edges() == answer)
+
+
+func _add_choice_row(box: VBoxContainer, label: String, value: String, image: String, hide_label: bool, color: String = "") -> void:
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", FillTheme.rounded_style(FillTheme.WHITE, 12, 8, 5))
+	box.add_child(panel)
+	var content := VBoxContainer.new()
+	content.add_theme_constant_override("separation", 4)
+	panel.add_child(content)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 6)
+	content.add_child(row)
+	var label_edit := _make_line_edit("Text")
+	label_edit.text = label
+	label_edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(label_edit)
+	var value_edit := _make_line_edit("Wert (optional)")
+	value_edit.text = value
+	value_edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(value_edit)
+	var correct := CheckBox.new()
+	correct.text = "richtig"
+	correct.add_theme_font_size_override("font_size", 13)
+	row.add_child(correct)
+	var remove := _make_small_button("×", FillTheme.ERROR, FillTheme.WHITE)
+	remove.custom_minimum_size = Vector2(40, 34)
+	row.add_child(remove)
+	var details := HBoxContainer.new()
+	details.add_theme_constant_override("separation", 6)
+	content.add_child(details)
+	var image_edit := _make_line_edit("Bildpfad (optional)")
+	image_edit.text = image
+	image_edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	details.add_child(image_edit)
+	var asset := _make_small_button("Bild", FillTheme.WHITE, FillTheme.TEAL_DEEP)
+	details.add_child(asset)
+	var preview := TextureRect.new()
+	preview.custom_minimum_size = Vector2(38, 38)
+	preview.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	preview.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	preview.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	details.add_child(preview)
+	_update_texture_preview(preview, image)
+	var color_edit := _make_line_edit("#FF0000 (optional)")
+	color_edit.text = color
+	color_edit.custom_minimum_size = Vector2(140, 34)
+	details.add_child(color_edit)
+	var hide := CheckBox.new()
+	hide.text = "Label aus"
+	hide.button_pressed = hide_label
+	hide.add_theme_font_size_override("font_size", 12)
+	details.add_child(hide)
+	var row_data := {
+		"panel": panel,
+		"label": label_edit,
+		"value": value_edit,
+		"image": image_edit,
+		"preview": preview,
+		"color": color_edit,
+		"hide": hide,
+		"correct": correct,
+		"asset_button": asset,
+		"remove_button": remove,
+		"removed": false,
+		"box": box
+	}
+	_choice_rows.append(row_data)
+	var row_index := _choice_rows.size() - 1
+	image_edit.text_changed.connect(_on_choice_image_changed.bind(row_index))
+	label_edit.text_changed.connect(_on_choice_text_changed.bind(row_index))
+	value_edit.text_changed.connect(_on_choice_text_changed.bind(row_index))
+	correct.toggled.connect(_on_choice_correct_toggled.bind(row_index))
+	asset.pressed.connect(_host._open_asset_picker.bind("image", {"kind": "choice", "index": row_index}))
+	remove.pressed.connect(_on_remove_choice_pressed.bind(row_index))
+	var answer := _task_answer_edit.text.strip_edges()
+	if not answer.is_empty() and (value == answer or label == answer):
+		correct.button_pressed = true
+	else:
+		correct.button_pressed = false
+
+
+func _on_choice_image_changed(path: String, row_index: int) -> void:
+	if row_index < 0 or row_index >= _choice_rows.size():
+		return
+	var preview := _choice_rows[row_index].get("preview") as TextureRect
+	_update_texture_preview(preview, path)
+
+
+func _on_choice_correct_toggled(pressed: bool, row_index: int) -> void:
+	if not pressed or row_index < 0 or row_index >= _choice_rows.size():
+		return
+	for index in _choice_rows.size():
+		if index == row_index:
+			continue
+		var other := _choice_rows[index].get("correct") as CheckBox
+		if other != null:
+			other.set_pressed_no_signal(false)
+	var label_edit := _choice_rows[row_index].get("label") as LineEdit
+	var value_edit := _choice_rows[row_index].get("value") as LineEdit
+	var value := value_edit.text.strip_edges() if value_edit != null else ""
+	if value.is_empty() and label_edit != null:
+		value = label_edit.text.strip_edges()
+	_task_answer_edit.text = value
+
+
+func _on_choice_text_changed(_text: String, row_index: int) -> void:
+	if row_index < 0 or row_index >= _choice_rows.size():
+		return
+	var correct := _choice_rows[row_index].get("correct") as CheckBox
+	if correct == null or not correct.button_pressed:
+		return
+	var label_edit := _choice_rows[row_index].get("label") as LineEdit
+	var value_edit := _choice_rows[row_index].get("value") as LineEdit
+	var value := value_edit.text.strip_edges() if value_edit != null else ""
+	if value.is_empty() and label_edit != null:
+		value = label_edit.text.strip_edges()
+	_task_answer_edit.text = value
+
+
+func _on_remove_choice_pressed(row_index: int) -> void:
+	if row_index < 0 or row_index >= _choice_rows.size():
+		return
+	SFXManager.play_click()
+	var row := _choice_rows[row_index]
+	row["removed"] = true
+	var panel := row.get("panel") as Control
+	if panel != null:
+		panel.visible = false
+
+
+func _build_pairs_editor(value: Variant) -> void:
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 6)
+	_type_fields_host.add_child(box)
+	var header := HBoxContainer.new()
+	header.add_theme_constant_override("separation", 6)
+	box.add_child(header)
+	var hint := Label.new()
+	hint.text = "Jedes Paar: links und rechts. Optional ein Bild rechts."
+	hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	FillTheme.style_label(hint, 12, FillTheme.MUTED, false)
+	header.add_child(hint)
+	var add := _make_small_button("+ Paar", Color("#DDF4F7"), FillTheme.TEAL_DEEP)
+	add.pressed.connect(_add_pair_row.bind(box, "", "", ""))
+	header.add_child(add)
+	var pairs: Array = []
+	if value is Array:
+		pairs = value as Array
+	if pairs.is_empty():
+		pairs = [{"left": {"value": "", "label": ""}, "right": {"value": "", "label": "", "image": ""}}]
+	for raw_pair in pairs:
+		var pair: Dictionary = raw_pair as Dictionary if raw_pair is Dictionary else {}
+		var left: Dictionary = pair.get("left", {}) as Dictionary if pair.get("left", {}) is Dictionary else {}
+		var right: Dictionary = pair.get("right", {}) as Dictionary if pair.get("right", {}) is Dictionary else {}
+		_add_pair_row(
+			box,
+			str(left.get("label", left.get("value", ""))),
+			str(right.get("label", right.get("value", ""))),
+			str(right.get("image", ""))
+		)
+
+
+func _add_pair_row(box: VBoxContainer, left_text: String, right_text: String, right_image: String) -> void:
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", FillTheme.rounded_style(FillTheme.WHITE, 12, 8, 5))
+	box.add_child(panel)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 6)
+	panel.add_child(row)
+	var left_edit := _make_line_edit("Links")
+	left_edit.text = left_text
+	left_edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(left_edit)
+	var right_edit := _make_line_edit("Rechts")
+	right_edit.text = right_text
+	right_edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(right_edit)
+	var image_edit := _make_line_edit("Bild rechts (optional)")
+	image_edit.text = right_image
+	image_edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(image_edit)
+	var asset := _make_small_button("Bild", FillTheme.WHITE, FillTheme.TEAL_DEEP)
+	row.add_child(asset)
+	var preview := TextureRect.new()
+	preview.custom_minimum_size = Vector2(38, 38)
+	preview.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	preview.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	preview.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(preview)
+	_update_texture_preview(preview, right_image)
+	var remove := _make_small_button("×", FillTheme.ERROR, FillTheme.WHITE)
+	remove.custom_minimum_size = Vector2(40, 34)
+	row.add_child(remove)
+	var data := {
+		"panel": panel,
+		"left": left_edit,
+		"right": right_edit,
+		"image": image_edit,
+		"preview": preview,
+		"asset_button": asset,
+		"remove_button": remove,
+		"removed": false,
+		"box": box
+	}
+	_pair_rows.append(data)
+	var row_index := _pair_rows.size() - 1
+	image_edit.text_changed.connect(_on_pair_image_changed.bind(row_index))
+	asset.pressed.connect(_host._open_asset_picker.bind("image", {"kind": "pair", "index": row_index}))
+	remove.pressed.connect(_on_remove_pair_pressed.bind(row_index))
+
+
+func _on_pair_image_changed(path: String, row_index: int) -> void:
+	if row_index < 0 or row_index >= _pair_rows.size():
+		return
+	_update_texture_preview(_pair_rows[row_index].get("preview") as TextureRect, path)
+
+
+func _on_remove_pair_pressed(row_index: int) -> void:
+	if row_index < 0 or row_index >= _pair_rows.size():
+		return
+	SFXManager.play_click()
+	var row := _pair_rows[row_index]
+	row["removed"] = true
+	var panel := row.get("panel") as Control
+	if panel != null:
+		panel.visible = false
+
+
+func _serialize_choices() -> Array:
+	var choices: Array = []
+	for row in _choice_rows:
+		if bool(row.get("removed", false)):
+			continue
+		var label_edit := row.get("label") as LineEdit
+		var value_edit := row.get("value") as LineEdit
+		var image_edit := row.get("image") as LineEdit
+		var color_edit := row.get("color") as LineEdit
+		var hide_check := row.get("hide") as CheckBox
+		var label := label_edit.text.strip_edges() if label_edit != null else ""
+		var value := value_edit.text.strip_edges() if value_edit != null else ""
+		if value.is_empty():
+			value = label
+		if label.is_empty() and not value.is_empty():
+			label = value
+		if label.is_empty() and value.is_empty():
+			continue
+		var choice := {"value": value, "label": label}
+		var image := image_edit.text.strip_edges() if image_edit != null else ""
+		if not image.is_empty():
+			choice["image"] = image
+		var color := color_edit.text.strip_edges() if color_edit != null else ""
+		if not color.is_empty():
+			choice["color"] = color
+		if hide_check != null and hide_check.button_pressed:
+			choice["hide_label"] = true
+		choices.append(choice)
+	return choices
+
+
+func _serialize_pairs() -> Array:
+	var pairs: Array = []
+	for row in _pair_rows:
+		if bool(row.get("removed", false)):
+			continue
+		var left_edit := row.get("left") as LineEdit
+		var right_edit := row.get("right") as LineEdit
+		var image_edit := row.get("image") as LineEdit
+		var left := left_edit.text.strip_edges() if left_edit != null else ""
+		var right := right_edit.text.strip_edges() if right_edit != null else ""
+		if left.is_empty() or right.is_empty():
+			continue
+		var pair := {
+			"left": {"value": left, "label": left},
+			"right": {"value": right, "label": right}
+		}
+		var image := image_edit.text.strip_edges() if image_edit != null else ""
+		if not image.is_empty():
+			pair["right"]["image"] = image
+		pairs.append(pair)
+	return pairs
+
+
+func _collect_dynamic_fields() -> Dictionary:
+	_form_error = ""
+	var result: Dictionary = {}
+	var type_id := _selected_type()
+	for raw_field in _host._type_fields(type_id):
+		if not (raw_field is Dictionary):
+			continue
+		var field := raw_field as Dictionary
+		var key := str(field.get("key", ""))
+		var kind := str(field.get("kind", "text"))
+		if key.is_empty():
+			continue
+		match kind:
+			"choices":
+				result[key] = _serialize_choices()
+			"color_choices":
+				result[key] = _serialize_color_choices()
+			"pairs":
+				result[key] = _serialize_pairs()
+			"json":
+				var edit := _field_controls.get(key) as TextEdit
+				var text := edit.text.strip_edges() if edit != null else ""
+				if text.is_empty():
+					result[key] = _host._deep_copy(field.get("default", []))
+				else:
+					var parsed: Variant = JSON.parse_string(text)
+					if parsed == null and text != "null":
+						_form_error = "Feld „%s“ enthält ungültiges JSON." % str(field.get("label", key))
+						return {}
+					result[key] = parsed
+			"lines":
+				var edit := _field_controls.get(key) as TextEdit
+				var lines: Array[String] = []
+				if edit != null:
+					for line in edit.text.split("\n"):
+						var cleaned := str(line).strip_edges()
+						if not cleaned.is_empty():
+							lines.append(cleaned)
+				result[key] = lines
+			"csv":
+				var edit := _field_controls.get(key) as LineEdit
+				var values: Array = []
+				if edit != null:
+					var value_type := str(field.get("value_type", "string"))
+					for part in edit.text.split(","):
+						var cleaned := part.strip_edges()
+						if cleaned.is_empty():
+							continue
+						if value_type == "int":
+							if not cleaned.is_valid_int():
+								_form_error = "Feld „%s“ braucht Zahlen." % str(field.get("label", key))
+								return {}
+							values.append(int(cleaned))
+						elif value_type == "float":
+							if not cleaned.is_valid_float():
+								_form_error = "Feld „%s“ braucht Zahlen." % str(field.get("label", key))
+								return {}
+							values.append(float(cleaned))
+						else:
+							values.append(cleaned)
+				result[key] = values
+			"index1":
+				var spin := _field_controls.get(key) as SpinBox
+				result[key] = maxi(0, int(spin.value) - 1) if spin != null else int(field.get("default", 0))
+			"euro":
+				var edit := _field_controls.get(key) as LineEdit
+				result[key] = _parse_euro_cents(edit.text if edit != null else "")
+			"dropdown":
+				var option := _field_controls.get(key) as OptionButton
+				if option != null and option.selected >= 0 and option.item_count > 0:
+					result[key] = str(option.get_item_metadata(option.selected))
+				else:
+					result[key] = str(field.get("default", ""))
+			"animal":
+				var animal_option := _field_controls.get(key) as OptionButton
+				var animal_id := _animal_id_at(animal_option, animal_option.selected if animal_option != null else -1)
+				if not animal_id.is_empty():
+					result[key] = animal_id
+			"cell":
+				var controls: Variant = _field_controls.get(key, null)
+				if controls is Dictionary:
+					var x_spin := (controls as Dictionary).get("x") as SpinBox
+					var y_spin := (controls as Dictionary).get("y") as SpinBox
+					result[key] = {
+						"x": int(x_spin.value) if x_spin != null else 0,
+						"y": int(y_spin.value) if y_spin != null else 0
+					}
+				else:
+					result[key] = _host._deep_copy(field.get("default", {"x": 0, "y": 0}))
+			"sort_bins":
+				var sort_data := _collect_sort_bins()
+				result["bins"] = sort_data.get("bins", [])
+				result["tiles"] = sort_data.get("tiles", [])
+			"scene_items":
+				var scene_data := _collect_scene_items()
+				result["items"] = scene_data.get("items", [])
+				var correct_id := str(scene_data.get("answer", ""))
+				if not correct_id.is_empty():
+					result["answer"] = correct_id
+			"story_cards":
+				result[key] = _collect_story_cards()
+			"story_questions":
+				result[key] = _collect_story_questions()
+			"scenario_steps":
+				result[key] = _collect_scenario_steps()
+			"criteria":
+				result[key] = _collect_criteria()
+			"points":
+				result[key] = _collect_points()
+			"coins":
+				result[key] = _collect_coins(key)
+			"spot_error":
+				var spot_data := _collect_spot_error()
+				for spot_key in spot_data.keys():
+					result[spot_key] = spot_data[spot_key]
+			"int":
+				var spin := _field_controls.get(key) as SpinBox
+				result[key] = int(spin.value) if spin != null else int(field.get("default", 0))
+			"float":
+				var spin := _field_controls.get(key) as SpinBox
+				result[key] = float(spin.value) if spin != null else float(field.get("default", 0.0))
+			"bool":
+				var check := _field_controls.get(key) as CheckBox
+				result[key] = check.button_pressed if check != null else false
+			"asset":
+				var asset_controls: Dictionary = _asset_controls.get(key, {})
+				var path_edit := asset_controls.get("path") as LineEdit
+				result[key] = path_edit.text.strip_edges() if path_edit != null else str(field.get("default", ""))
+			"multiline":
+				var edit := _field_controls.get(key) as TextEdit
+				result[key] = edit.text if edit != null else str(field.get("default", ""))
+			_:
+				var edit := _field_controls.get(key) as LineEdit
+				result[key] = edit.text if edit != null else str(field.get("default", ""))
+	return result
+
+
+func _collect_current_task() -> Dictionary:
+	var result := _collect_common_fields()
+	var dynamic := _collect_dynamic_fields()
+	if not _form_error.is_empty():
+		return {}
+	for key in dynamic.keys():
+		result[key] = dynamic[key]
+	result["type"] = _selected_type()
+	if str(result.get("type", "")) == "learn_quiz":
+		var facts: Array[String] = _host._learn_quiz_facts(result)
+		if not facts.is_empty():
+			if str(result.get("info", "")).strip_edges().is_empty():
+				result["info"] = " ".join(facts)
+			if not (result.get("info_items", []) is Array) or (result.get("info_items", []) as Array).is_empty():
+				result["info_items"] = facts
+	if str(result.get("type", "")) == "size_tap":
+		result["items"] = _host._make_size_tap_items(
+			str(result.get("shape", "dot")),
+			str(result.get("target", "largest")),
+			int(result.get("count", 6)),
+			str(result.get("image", ""))
+		)
+		result["answer"] = _host._size_tap_answer(result)
+	result["prompt"] = str(result.get("prompt", "")).strip_edges()
+	result["spoken"] = str(result.get("spoken", "")).strip_edges()
+	result["hint"] = str(result.get("hint", "")).strip_edges()
+	result["prompt_image"] = str(result.get("prompt_image", "")).strip_edges()
+	result["answer"] = str(result.get("answer", "")).strip_edges()
+	if str(result.get("type", "")) == "spot_error":
+		var spot_answer: String = _host._compute_answer(result)
+		if not spot_answer.is_empty():
+			result["answer"] = spot_answer
+			if _task_answer_edit != null:
+				_task_answer_edit.text = _host._spot_answer_display(spot_answer)
+	if str(result.get("type", "")) == "puzzle" and str(result.get("puzzle_kind", "")) == "missing_number":
+		var raw_equation: Variant = result.get("equation", [])
+		if raw_equation is String:
+			result["equation"] = _host._split_equation_text(str(raw_equation))
+	# Zusatz-JSON übernehmen
+	var extra_text := _advanced_edit.text.strip_edges()
+	if not extra_text.is_empty() and extra_text != "{}":
+		var parsed: Variant = JSON.parse_string(extra_text)
+		if not (parsed is Dictionary):
+			_form_error = "Die Zusatzfelder enthalten kein gültiges JSON-Objekt."
+			return {}
+		for key in (parsed as Dictionary).keys():
+			if _is_allowed_extra_key(_selected_type(), str(key)):
+				result[key] = (parsed as Dictionary)[key]
+	result.erase("id")
+	return result
+
+
+func _update_advanced_text() -> void:
+	var extras: Dictionary = {}
+	var type_id := _selected_type()
+	var allowed := _extra_keys_for_type(type_id)
+	for key in _draft.keys():
+		if allowed.has(key):
+			extras[key] = _host._deep_copy(_draft[key])
+	_advanced_edit.text = JSON.stringify(extras, "\t", false) if not extras.is_empty() else "{}"
+
+
+func _extra_keys_for_type(type_id: String) -> Array:
+	var allowed: Array = []
+	for key in _draft.keys():
+		var key_text := str(key)
+		if _is_allowed_extra_key(type_id, key_text):
+			allowed.append(key_text)
+	return allowed
+
+
+func _is_allowed_extra_key(type_id: String, key: String) -> bool:
+	if key.begins_with("_"):
+		return false
+	if COMMON_KEYS.has(key):
+		return false
+	for raw_field in _host._type_fields(type_id):
+		if raw_field is Dictionary and str((raw_field as Dictionary).get("key", "")) == key:
+			return false
+	var type_data: Dictionary = TASK_TYPES.get(type_id, {})
+	var structured: Variant = type_data.get("structured_keys", [])
+	if structured is Array and (structured as Array).has(key):
+		return false
+	return true
+
+
+func _update_texture_preview(preview: TextureRect, path: String) -> void:
+	if preview == null:
+		return
+	preview.texture = null
+	var cleaned := path.strip_edges()
+	if not cleaned.is_empty() and ResourceLoader.exists(cleaned):
+		var texture := load(cleaned)
+		if texture is Texture2D:
+			preview.texture = texture as Texture2D
+
+
+func _on_prompt_image_text_changed(text: String) -> void:
+	_update_texture_preview(_prompt_image_preview, text)
+	if _draft is Dictionary:
+		_draft["prompt_image"] = text.strip_edges()
+	_host._invalidate_preview()
+	_host._refresh_preview()
+
+
+func _on_clear_prompt_image_pressed() -> void:
+	SFXManager.play_click()
+	if _prompt_image_edit == null:
+		return
+	_prompt_image_edit.text = ""
+	_update_texture_preview(_prompt_image_preview, "")
+	if _draft is Dictionary:
+		_draft["prompt_image"] = ""
+	_host._invalidate_preview()
+	_host._refresh_preview()
