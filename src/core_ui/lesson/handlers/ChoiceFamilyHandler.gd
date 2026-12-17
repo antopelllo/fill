@@ -268,7 +268,7 @@ func _build_color_choice() -> void:
 func _color_choice_color(raw: Variant, label_text: String) -> Color:
 	var color_text = shell._choice_color(raw).strip_edges()
 	if not color_text.is_empty() and Color.html_is_valid(color_text):
-		return Color.from_string(color_text, Color("#DDE8EB"))
+		return Color.from_string(color_text, FillTheme.PALE_TEAL)
 	var key = label_text.to_lower()
 	var fallback = {
 		"rot": "#E53935", "gelb": "#FDD835", "blau": "#1E88E5",
@@ -282,10 +282,10 @@ func _color_choice_color(raw: Variant, label_text: String) -> Color:
 		"grey": "#9E9E9E", "gray": "#9E9E9E",
 	}
 	if fallback.has(key):
-		return Color.from_string(str(fallback[key]), Color("#DDE8EB"))
+		return Color.from_string(str(fallback[key]), FillTheme.PALE_TEAL)
 	if Color.html_is_valid(label_text):
-		return Color.from_string(label_text, Color("#DDE8EB"))
-	return Color("#DDE8EB")
+		return Color.from_string(label_text, FillTheme.PALE_TEAL)
+	return FillTheme.PALE_TEAL
 
 
 func _on_color_choice_pressed(value: String) -> void:

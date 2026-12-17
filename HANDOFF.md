@@ -208,6 +208,20 @@ Die komplette MVP-App ist umgesetzt:
 
 ## Letzte Änderungen
 
+- **Refactoring der Monolithen (17.12.2026):** Reine Aufgaben-Domänenlogik
+  liegt in `src/domain/tasks/` (`TaskTypeConfig`, `TaskDefaults`,
+  `TaskValidator`, `TaskAnswerCalculator`). `TaskGenerator.gd` ist eine
+  Fassade; Formular, Vorschau und Sammlungs-Sidebar liegen in
+  `src/parent_zone/task_generator/`. `LessonShell.gd` delegiert Aufgaben-UI
+  an Handler-Familien in `src/core_ui/lesson/handlers/` (Registry:
+  `LessonTaskRegistry`); Hinweis-/Text-/Sprachhelfer liegen in
+  `src/core_ui/lesson/`. Persistenz: `src/autoload/storage/JsonFileStore.gd`
+  und `src/autoload/save/` (`SaveStore`, `PinService`, `ProfileStore`,
+  `DailyStatsStore`), `SaveManager.gd` bleibt Autoload-Fassade mit
+  unverändertem Dateiformat und Test-Seams. Neue Golden-Master- und
+  Vertragstests: `check_internal_contract.py`, `check_task_domain.gd`,
+  `check_lesson_logic.gd`, `check_save_roundtrip.gd` (Fixtures unter
+  `tools/fixtures/`). Alle bestehenden Tests blieben unverändert grün.
 - **Neuer Aufgabentyp „Farben wählen“ (15.12.2026):** `color_choice` zeigt
   große Farbfelder und antwortet direkt beim Antippen (kein Prüfen-Knopf).
   Namen sind standardmäßig verdeckt, Tooltip/Accessibility und optionale

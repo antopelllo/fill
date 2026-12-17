@@ -112,7 +112,7 @@ func _build_clock_read() -> void:
 	var clock_card = PanelContainer.new()
 	clock_card.custom_minimum_size = Vector2(306, 306)
 	var clock_style = FillTheme.rounded_style(Color.WHITE, 26, 0, 0)
-	clock_style.border_color = Color("#D3DDE2")
+	clock_style.border_color = FillTheme.BORDER_MUTED
 	clock_style.border_width_left = 2
 	clock_style.border_width_right = 2
 	clock_style.border_width_top = 2

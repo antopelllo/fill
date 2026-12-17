@@ -130,13 +130,20 @@ res://
 │   ├── release_content_pack.sh          ✅ Content-Release bauen/taggen
 │   ├── bump_app_version.sh              ✅ App-Version + Android-versionCode
 │   ├── check_fuehrerschein.gd          ✅ Metadaten, Fortschritt, Prüfung, Zertifikat, Pfad-UI
-│   ├── check_scenes.gd                 ✅ 30 Szenen instanziieren
+│   ├── check_scenes.gd                 ✅ 33 Szenen instanziieren
+│   ├── check_internal_contract.py      ✅ Vertrag zwischen Tools und Fassaden (TaskGenerator/LessonShell)
+│   ├── check_task_domain.gd            ✅ Golden-Master: Typen, Defaults, Validierung, Antwortberechnung
+│   ├── check_lesson_logic.gd           ✅ Golden-Master: Hinweise, Texte, Sprach-/Lösungshelfer
+│   ├── check_save_roundtrip.gd         ✅ Golden-Master: SaveManager-Ablauf und Neuladen
+│   ├── fixtures/                       ✅ Golden-Snapshots der Golden-Master-Tests
 │   ├── run_checks.sh                   ✅ alle Prüfungen in einem Lauf
 │   └── validate_lessons.py             ✅ Lesson-/Code-Inhaltsprüfung (JSON, IDs, Pfade, BFS)
 │
 └── src/
     ├── autoload/
-    │   ├── SaveManager.gd              ✅ atomares Speichern, Backup, PIN, Settings
+    │   ├── SaveManager.gd              ✅ Fassade: atomares Speichern, Backup, PIN, Settings
+    │   ├── save/                       ✅ SaveStore, PinService, ProfileStore, DailyStatsStore
+    │   ├── storage/                    ✅ JsonFileStore (atomarer JSON-Helfer)
     │   ├── CoinManager.gd              ✅ Münzstand & Transaktionen
     │   ├── TaskLibrary.gd              ✅ eigene JSON-Sammlungen (`user://generated_lessons/`)
     │   ├── ContentPacks.gd            ✅ Offline-Pakete (`user://content_packs/`)
@@ -169,7 +176,8 @@ res://
     │   ├── SubjectTile.tscn / .gd       ✅ farbige Fächer-Kachel (dynamisch aus Registry)
     │   ├── ComingSoonView.tscn / .gd    ✅ Fill mit Holzschild, Zurück-Button
     │   ├── GradeSelector.tscn / .gd     ✅ Vorschule bis Klasse 4
-    │   ├── LessonShell.tscn / .gd       ✅ Lektions-UI, Bild-/Drag-/Kontextaufgaben
+    │   ├── LessonShell.tscn / .gd       ✅ Lektions-UI-Fassade, Aufgaben-Handler-Dispatch
+    │   ├── lesson/                       ✅ TaskHintBuilder, TaskCopy, TaskSpeech, LessonTaskHandler/-Registry, handlers/
     │   ├── LessonControllerBase.gd      ✅ gemeinsame 10-Aufgaben-/60-%-Logik
     │   ├── NumpadUI.tscn / .gd          ✅ Ziffern + Bestätigen (✓)
     │   ├── FullKeyboardUI.tscn / .gd    ✅ QWERTZ-Kinder-Tastatur
@@ -194,14 +202,17 @@ res://
     │   ├── ParentDashboard.tscn / .gd   ✅ Übersicht, Kinder, Toggle, Reset, Fächer-Tabs
     │   ├── ContentPacksView.tscn / .gd ✅ Zusatzinhalte importieren/entfernen/bearbeiten
     │   ├── PackEditorView.tscn / .gd   ✅ Aufgaben eines Pakets lokal bearbeiten
-    │   ├── TaskGenerator.tscn / .gd     ✅ Aufgaben-Generator (Sammlungen, Aufgabeneditor,
-    │   │                                   Export als Content-Paket,
-    │   │                                   alle Lesson-Typen, JSON-Export)
+    │   ├── TaskGenerator.tscn / .gd     ✅ Aufgaben-Generator-Fassade (Sammlungen, Editor,
+    │   │                                   Vorschau, Export; delegiert an task_generator/)
+    │   ├── task_generator/               ✅ TaskFormEditor, TaskPreviewPanel, CollectionBrowser, CollectionStore
     │   ├── AssetPicker.tscn / .gd       ✅ Bild-/Audioauswahl für generierte Aufgaben
     │   ├── WimmelEditorView.tscn / .gd  ✅ Wimmel-Werkstatt (Upload, Hotspots, Fakten, Export)
     │   ├── WimmelEditorCanvas.gd        ✅ Hotspot-Editor
     │   ├── AnalyticsView.tscn / .gd     ✅ dynamische Auswertung pro Fach
     │   └── LearningReport.tscn / .gd    ✅ Wochenreport, Heatmap, Kinder, Export
+    │
+    ├── domain/
+    │   └── tasks/                        ✅ TaskTypeConfig, TaskDefaults, TaskValidator, TaskAnswerCalculator
     │
     ├── subjects/
     │   ├── fill_math/
@@ -1034,12 +1045,16 @@ ein `fill.contentpack`-JSON (v1) mit Prüfsumme umwandeln; der Export nutzt
 
 `data/task_types.json` ist die gemeinsame Quelle für Typ-ID, Label,
 Beschreibung, Felder und Defaults. Sie wird aus den Konstanten in
-`src/parent_zone/TaskGenerator.gd` erzeugt:
+`src/domain/tasks/TaskTypeConfig.gd` erzeugt (in `TaskGenerator.gd` als
+`TASK_TYPES`/`TYPE_ORDER` weitergereicht, damit Tools und Export unverändert
+bleiben):
 
 ```bash
 godot --headless --path . --script res://tools/export_task_types.gd
 python3 tools/generate_creator_task_types.py
 ```
+
+Neue Aufgabentypen: Checkliste in `docs/ADDING_TASK_TYPES.md`.
 
 `creator/task_types.js` ist die Offline-Kopie für den HTML-Creator;
 `tools/generate_creator_task_types.py --check` und

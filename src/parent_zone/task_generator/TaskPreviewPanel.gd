@@ -29,7 +29,7 @@ func _init() -> void:
 	hide.custom_minimum_size = Vector2(0, 34)
 	hide.focus_mode = Control.FOCUS_ALL
 	hide.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	FillTheme.apply_button_skin(hide, Color("#DDF4F7"), FillTheme.TEAL_DEEP, 12)
+	FillTheme.apply_button_skin(hide, FillTheme.SOFT_TEAL, FillTheme.TEAL_DEEP, 12)
 	FillTheme.style_button_text(hide, 13, FillTheme.TEAL_DEEP)
 	hide.pressed.connect(func() -> void: hide_requested.emit())
 	head.add_child(hide)
@@ -191,7 +191,7 @@ func preview_learn_quiz(task: Dictionary) -> void:
 		listen.focus_mode = Control.FOCUS_ALL
 		listen.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		listen.tooltip_text = "Merksätze vorlesen"
-		FillTheme.apply_button_skin(listen, Color("#DDF4F7"), FillTheme.TEAL_DEEP, 12)
+		FillTheme.apply_button_skin(listen, FillTheme.SOFT_TEAL, FillTheme.TEAL_DEEP, 12)
 		FillTheme.style_button_text(listen, 14, FillTheme.TEAL_DEEP)
 		listen.pressed.connect(func() -> void:
 			TTSManager.speak(" ".join(facts), "en" if _subject_id == "fill_english" else "de")
@@ -275,7 +275,7 @@ func color_choices(task: Dictionary) -> void:
 		var choice := raw_choice as Dictionary
 		var label := str(choice.get("label", choice.get("value", "")))
 		var color_text := str(choice.get("color", "")).strip_edges()
-		var color: Color = Color.from_string(color_text, Color("#DDE8EB")) if Color.html_is_valid(color_text) else Color("#DDE8EB")
+		var color: Color = Color.from_string(color_text, FillTheme.PALE_TEAL) if Color.html_is_valid(color_text) else FillTheme.PALE_TEAL
 		var swatch := PanelContainer.new()
 		swatch.custom_minimum_size = Vector2(76, 52)
 		swatch.tooltip_text = label
@@ -382,7 +382,7 @@ func preview_puzzle(task: Dictionary) -> void:
 			var label := Label.new()
 			label.text = glyph
 			label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			FillTheme.style_title(label, 64, Color("#DDE8EB"))
+			FillTheme.style_title(label, 64, FillTheme.PALE_TEAL)
 			host.add_child(label)
 			add_text("Mit dem Finger nachspuren")
 		"sound_picture":
@@ -422,7 +422,7 @@ func preview_trace(task: Dictionary) -> void:
 	var label := Label.new()
 	label.text = glyph if not glyph.is_empty() else "?"
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	FillTheme.style_title(label, 64, Color("#DDE8EB"))
+	FillTheme.style_title(label, 64, FillTheme.PALE_TEAL)
 	host.add_child(label)
 	add_text("Nachspuren")
 

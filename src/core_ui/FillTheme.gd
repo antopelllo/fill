@@ -32,6 +32,12 @@ const MATH_TEAL := Color("#0E8C99")
 const DEUTSCH_AMBER := Color("#B85C00")
 const ENGLISH_BLUE := Color("#2457C5")
 const SACH_GREEN := Color("#26703F")
+const SOFT_TEAL := Color("#DDF4F7")
+const NEUTRAL_BG := Color("#E4E9EC")
+const BORDER_MUTED := Color("#D3DDE2")
+const PANEL_SOFT := Color("#F4F8F9")
+const PANEL_LIGHT := Color("#F7FBFC")
+const PALE_TEAL := Color("#DDE8EB")
 
 const SUBJECT_STYLES := {
 	"fill_math": {

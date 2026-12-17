@@ -296,7 +296,7 @@ func _build_money_pay() -> void:
 	FillTheme.style_title(price_label, 26, FillTheme.TEAL_DEEP)
 	box.add_child(price_label)
 	var paid_panel = PanelContainer.new()
-	paid_panel.add_theme_stylebox_override("panel", FillTheme.rounded_style(Color("#F4F8F9"), 16, 14, 10))
+	paid_panel.add_theme_stylebox_override("panel", FillTheme.rounded_style(FillTheme.PANEL_SOFT, 16, 14, 10))
 	var paid_box = VBoxContainer.new()
 	shell._money_label = Label.new()
 	shell._money_label.text = "Bezahlt: 0 €" if shell._show_money_total else "Gelegte Münzen"
@@ -329,7 +329,7 @@ func _build_money_pay() -> void:
 	reset_button.custom_minimum_size = Vector2(180, 50)
 	reset_button.focus_mode = Control.FOCUS_ALL
 	reset_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	FillTheme.apply_button_skin(reset_button, Color("#E4E9EC"), FillTheme.INK, 16)
+	FillTheme.apply_button_skin(reset_button, FillTheme.NEUTRAL_BG, FillTheme.INK, 16)
 	FillTheme.style_button_text(reset_button, 16, FillTheme.INK)
 	reset_button.pressed.connect(shell._reset_money_paid)
 	shell._confirm_button = shell._make_confirm_button()
@@ -435,7 +435,7 @@ func _build_trace() -> void:
 	guide.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	guide.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	guide.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	FillTheme.style_title(guide, 210, Color("#DDE8EB"))
+	FillTheme.style_title(guide, 210, FillTheme.PALE_TEAL)
 	frame.add_child(guide)
 	var canvas = TraceCanvas.new()
 	canvas.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -444,7 +444,7 @@ func _build_trace() -> void:
 	shell._trace_canvas = canvas
 	var trace_panel = PanelContainer.new()
 	var trace_style = FillTheme.rounded_style(Color("#FFFFFF"), 22, 12, 12)
-	trace_style.border_color = Color("#D3DDE2")
+	trace_style.border_color = FillTheme.BORDER_MUTED
 	trace_style.border_width_left = 2
 	trace_style.border_width_right = 2
 	trace_style.border_width_top = 2
@@ -467,7 +467,7 @@ func _build_trace() -> void:
 	clear_button.custom_minimum_size = Vector2(160, 50)
 	clear_button.focus_mode = Control.FOCUS_ALL
 	clear_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	FillTheme.apply_button_skin(clear_button, Color("#E4E9EC"), FillTheme.INK, 16)
+	FillTheme.apply_button_skin(clear_button, FillTheme.NEUTRAL_BG, FillTheme.INK, 16)
 	FillTheme.style_button_text(clear_button, 16, FillTheme.INK)
 	clear_button.pressed.connect(shell._on_trace_clear)
 	var done_button = Button.new()

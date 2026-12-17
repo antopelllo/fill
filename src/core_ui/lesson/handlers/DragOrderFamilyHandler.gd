@@ -104,7 +104,7 @@ func _build_drag_count() -> void:
 	clear_button.custom_minimum_size = Vector2(150, 52)
 	clear_button.focus_mode = Control.FOCUS_ALL
 	clear_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	FillTheme.apply_button_skin(clear_button, Color("#E4E9EC"), FillTheme.INK, 18)
+	FillTheme.apply_button_skin(clear_button, FillTheme.NEUTRAL_BG, FillTheme.INK, 18)
 	FillTheme.style_button_text(clear_button, 18, FillTheme.INK)
 	clear_button.pressed.connect(shell._on_clear_count_pressed)
 	actions.add_child(clear_button)

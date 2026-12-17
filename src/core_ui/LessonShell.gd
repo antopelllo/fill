@@ -401,7 +401,7 @@ func _show_feedback_choice() -> void:
 	overlay.add_child(center)
 	var panel := PanelContainer.new()
 	panel.custom_minimum_size = Vector2(600, 0)
-	panel.add_theme_stylebox_override("panel", FillTheme.rounded_style(Color("#F7FBFC"), 24, 22, 16))
+	panel.add_theme_stylebox_override("panel", FillTheme.rounded_style(FillTheme.PANEL_LIGHT, 24, 22, 16))
 	center.add_child(panel)
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 10)
@@ -465,7 +465,7 @@ func _show_solution() -> void:
 	overlay.add_child(center)
 	var panel := PanelContainer.new()
 	panel.custom_minimum_size = Vector2(680, 0)
-	panel.add_theme_stylebox_override("panel", FillTheme.rounded_style(Color("#F7FBFC"), 24, 22, 16))
+	panel.add_theme_stylebox_override("panel", FillTheme.rounded_style(FillTheme.PANEL_LIGHT, 24, 22, 16))
 	center.add_child(panel)
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 12)
@@ -512,7 +512,7 @@ func _show_placement_solution() -> void:
 	overlay.add_child(center)
 	var panel := PanelContainer.new()
 	panel.custom_minimum_size = Vector2(700, 0)
-	panel.add_theme_stylebox_override("panel", FillTheme.rounded_style(Color("#F7FBFC"), 24, 20, 14))
+	panel.add_theme_stylebox_override("panel", FillTheme.rounded_style(FillTheme.PANEL_LIGHT, 24, 20, 14))
 	center.add_child(panel)
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 8)
@@ -581,7 +581,7 @@ func show_exit_confirm() -> void:
 	overlay.add_child(center)
 	var panel := PanelContainer.new()
 	panel.custom_minimum_size = Vector2(560, 0)
-	panel.add_theme_stylebox_override("panel", FillTheme.rounded_style(Color("#F7FBFC"), 24, 22, 16))
+	panel.add_theme_stylebox_override("panel", FillTheme.rounded_style(FillTheme.PANEL_LIGHT, 24, 22, 16))
 	center.add_child(panel)
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 12)
@@ -649,7 +649,7 @@ func show_result(correct_count: int, total: int, success: bool) -> void:
 	var text_color := FillTheme.WHITE if success else FillTheme.TEAL_DEEP
 	FillTheme.apply_button_skin(restart_button, accent, text_color, 24)
 	FillTheme.style_button_text(restart_button, 22, text_color)
-	FillTheme.apply_button_skin(menu_button, Color("#E4E9EC"), FillTheme.INK, 24)
+	FillTheme.apply_button_skin(menu_button, FillTheme.NEUTRAL_BG, FillTheme.INK, 24)
 	FillTheme.style_button_text(menu_button, 20, FillTheme.INK)
 	TTSManager.stop()
 	result_overlay.visible = true
@@ -717,7 +717,7 @@ func show_unavailable(message: String) -> void:
 	result_stats.text = ""
 	result_message.text = message
 	restart_button.visible = false
-	FillTheme.apply_button_skin(menu_button, Color("#E4E9EC"), FillTheme.INK, 24)
+	FillTheme.apply_button_skin(menu_button, FillTheme.NEUTRAL_BG, FillTheme.INK, 24)
 	FillTheme.style_button_text(menu_button, 20, FillTheme.INK)
 	result_overlay.visible = true
 	result_overlay.modulate.a = 1.0
@@ -756,7 +756,7 @@ func _add_knowledge_button(label_text: String = "Wissen", tooltip: String = "Mer
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	button.focus_mode = Control.FOCUS_ALL
 	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	FillTheme.apply_button_skin(button, Color("#DDF4F7"), FillTheme.TEAL_DEEP, 16)
+	FillTheme.apply_button_skin(button, FillTheme.SOFT_TEAL, FillTheme.TEAL_DEEP, 16)
 	FillTheme.style_button_text(button, 17, FillTheme.TEAL_DEEP)
 	button.pressed.connect(_open_knowledge_popup)
 	actions_column.add_child(button)
@@ -804,7 +804,7 @@ func _open_knowledge_popup() -> void:
 	var panel := PanelContainer.new()
 	var popup_width := clampf(get_viewport_rect().size.x - 80.0, 520.0, 760.0)
 	panel.custom_minimum_size = Vector2(popup_width, 0)
-	panel.add_theme_stylebox_override("panel", FillTheme.rounded_style(Color("#F7FBFC"), 24, 20, 14))
+	panel.add_theme_stylebox_override("panel", FillTheme.rounded_style(FillTheme.PANEL_LIGHT, 24, 20, 14))
 	center.add_child(panel)
 	var content := VBoxContainer.new()
 	content.add_theme_constant_override("separation", 8)
@@ -825,7 +825,7 @@ func _open_knowledge_popup() -> void:
 		content.add_child(empty_label)
 	else:
 		if facts.size() > 1:
-			var all_button := _make_wide_button("🔊 Alle Merksätze anhören", Color("#DDF4F7"), FillTheme.TEAL_DEEP)
+			var all_button := _make_wide_button("🔊 Alle Merksätze anhören", FillTheme.SOFT_TEAL, FillTheme.TEAL_DEEP)
 			all_button.custom_minimum_size = Vector2(0, 44)
 			all_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			all_button.add_theme_font_size_override("font_size", 16)
@@ -1426,7 +1426,7 @@ func _make_confirm_button() -> Button:
 	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	FillTheme.apply_button_skin(button, FillTheme.TEAL_STRONG, FillTheme.WHITE, 18)
 	FillTheme.style_button_text(button, 22, FillTheme.WHITE)
-	button.add_theme_stylebox_override("disabled", FillTheme.rounded_style(Color("#DDE8EB"), 18, 18, 12))
+	button.add_theme_stylebox_override("disabled", FillTheme.rounded_style(FillTheme.PALE_TEAL, 18, 18, 12))
 	button.add_theme_color_override("font_disabled_color", FillTheme.MUTED)
 	button.disabled = true
 	button.pressed.connect(_on_confirm_pressed)
@@ -1462,7 +1462,7 @@ func _refresh_choice_styles() -> void:
 			for state in ["normal", "hover", "pressed"]:
 				var style := button.get_theme_stylebox(state) as StyleBoxFlat
 				if style != null:
-					style.border_color = FillTheme.TEAL_DEEP if selected else Color("#D3DDE2")
+					style.border_color = FillTheme.TEAL_DEEP if selected else FillTheme.BORDER_MUTED
 					var width := 4 if selected else 2
 					style.border_width_left = width
 					style.border_width_right = width
@@ -1476,7 +1476,7 @@ func _refresh_choice_styles() -> void:
 		for state in ["normal", "hover", "pressed"]:
 			var style := button.get_theme_stylebox(state) as StyleBoxFlat
 			if style != null:
-				style.border_color = FillTheme.TEAL_DEEP if selected else Color("#D3DDE2")
+				style.border_color = FillTheme.TEAL_DEEP if selected else FillTheme.BORDER_MUTED
 				var width := 3 if selected else 2
 				style.border_width_left = width
 				style.border_width_right = width
@@ -1658,7 +1658,7 @@ func _build_hint_button() -> void:
 	_hint_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_hint_button.focus_mode = Control.FOCUS_ALL
 	_hint_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	FillTheme.apply_button_skin(_hint_button, Color("#DDF4F7"), FillTheme.TEAL_DEEP, 16)
+	FillTheme.apply_button_skin(_hint_button, FillTheme.SOFT_TEAL, FillTheme.TEAL_DEEP, 16)
 	FillTheme.style_button_text(_hint_button, 17, FillTheme.TEAL_DEEP)
 	_hint_button.pressed.connect(_on_hint_pressed)
 	_hint_button.visible = true
@@ -1727,7 +1727,7 @@ func _reset_scratchpad() -> void:
 func _style_action_button(button: Button) -> void:
 	button.custom_minimum_size = Vector2(0, 52)
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	FillTheme.apply_button_skin(button, Color("#DDF4F7"), FillTheme.TEAL_DEEP, 16)
+	FillTheme.apply_button_skin(button, FillTheme.SOFT_TEAL, FillTheme.TEAL_DEEP, 16)
 	FillTheme.style_button_text(button, 17, FillTheme.TEAL_DEEP)
 
 
@@ -1761,7 +1761,7 @@ func _refresh_goal() -> void:
 		if dot == null:
 			continue
 		var filled := index < done
-		var style := FillTheme.rounded_style(FillTheme.TEAL_STRONG if filled else Color("#F7FBFC"), 9, 0, 0)
+		var style := FillTheme.rounded_style(FillTheme.TEAL_STRONG if filled else FillTheme.PANEL_LIGHT, 9, 0, 0)
 		style.border_color = FillTheme.TEAL_STRONG if filled else Color("#9CC9CF")
 		style.border_width_left = 0 if filled else 2
 		style.border_width_right = 0 if filled else 2

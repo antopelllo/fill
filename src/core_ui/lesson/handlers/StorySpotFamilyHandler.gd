@@ -118,7 +118,7 @@ func _story_show_questions() -> void:
 	for q_index in shell._story_questions.size():
 		var question: Dictionary = shell._story_questions[q_index]
 		var panel = PanelContainer.new()
-		panel.add_theme_stylebox_override("panel", FillTheme.rounded_style(Color("#F4F8F9"), 16, 12, 8))
+		panel.add_theme_stylebox_override("panel", FillTheme.rounded_style(FillTheme.PANEL_SOFT, 16, 12, 8))
 		var content = VBoxContainer.new()
 		content.add_theme_constant_override("separation", 6)
 		panel.add_child(content)

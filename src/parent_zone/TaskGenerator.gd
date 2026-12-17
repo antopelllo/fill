@@ -278,7 +278,6 @@ var _preview_toggle: CheckButton
 var _preview_timer: Timer
 
 
-
 func _ready() -> void:
 	theme = FillTheme.get_theme()
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -462,7 +461,7 @@ func _build_editor_header() -> void:
 	_collection_title_edit.add_theme_font_override("font", FillTheme.bold_font())
 	_collection_title_edit.add_theme_font_size_override("font_size", 20)
 	_collection_title_edit.add_theme_color_override("font_color", FillTheme.TEAL_DEEP)
-	_collection_title_edit.add_theme_stylebox_override("normal", FillTheme.rounded_style(Color("#F4F8F9"), 14, 14, 8))
+	_collection_title_edit.add_theme_stylebox_override("normal", FillTheme.rounded_style(FillTheme.PANEL_SOFT, 14, 14, 8))
 	_collection_title_edit.add_theme_stylebox_override("focus", _input_focus_style(14))
 	title_box.add_child(_collection_title_edit)
 	_collection_instruction_edit = LineEdit.new()
@@ -621,7 +620,7 @@ func _build_editor_body() -> void:
 	content.add_child(_task_list)
 	_task_editor = PanelContainer.new()
 	_task_editor.visible = false
-	_task_editor.add_theme_stylebox_override("panel", FillTheme.rounded_style(Color("#F4F8F9"), 18, 14, 10))
+	_task_editor.add_theme_stylebox_override("panel", FillTheme.rounded_style(FillTheme.PANEL_SOFT, 18, 14, 10))
 	content.add_child(_task_editor)
 	_build_task_editor(_task_editor)
 	_status_label = Label.new()
@@ -663,12 +662,6 @@ func _input_focus_style(radius: int) -> StyleBoxFlat:
 	return style
 
 
-
-
-
-
-
-
 func _make_small_button(text: String, color: Color, text_color: Color) -> Button:
 	var button := Button.new()
 	button.text = text
@@ -678,108 +671,6 @@ func _make_small_button(text: String, color: Color, text_color: Color) -> Button
 	FillTheme.apply_button_skin(button, color, text_color, 12)
 	FillTheme.style_button_text(button, 13, text_color)
 	return button
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 func _tokens_to_sentence(tokens: Array) -> String:
@@ -801,14 +692,6 @@ func _spot_fix_answer(task: Dictionary) -> String:
 ## Anzeige im Generator und im Dropdown zählen Wörter ab 1 ("4:Fehler").
 func _spot_answer_display(answer: String) -> String:
 	return TaskAnswerCalculator.spot_answer_display(answer)
-
-
-
-
-
-
-
-
 
 
 func _rebuild_subject_option() -> void:
@@ -1093,7 +976,7 @@ func _make_task_row(task: Dictionary, index: int) -> Control:
 	var edit := _make_small_button("Bearbeiten", FillTheme.TEAL_STRONG, FillTheme.WHITE)
 	edit.pressed.connect(_on_edit_task_pressed.bind(index))
 	row.add_child(edit)
-	var duplicate := _make_small_button("Kopie", Color("#E4E9EC"), FillTheme.INK)
+	var duplicate := _make_small_button("Kopie", FillTheme.NEUTRAL_BG, FillTheme.INK)
 	duplicate.pressed.connect(_on_duplicate_task_pressed.bind(index))
 	row.add_child(duplicate)
 	var delete := _make_small_button("Löschen", FillTheme.ERROR, FillTheme.WHITE)
@@ -1296,44 +1179,12 @@ func _learn_quiz_facts(task: Dictionary) -> Array[String]:
 	return TaskDefaults.learn_quiz_facts(task)
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 func _puzzle_equation_tokens(task: Dictionary) -> Array[String]:
 	return TaskAnswerCalculator.puzzle_equation_tokens(task)
 
 
 func _split_equation_text(text: String) -> Array[String]:
 	return TaskAnswerCalculator.split_equation_text(text)
-
-
-
-
-
-
-
-
 
 
 func _available_types(include_type: String = "") -> Array[String]:
@@ -1384,86 +1235,6 @@ func _deep_copy(value: Variant) -> Variant:
 	return TaskDefaults.deep_copy(value)
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 func _on_auto_answer_pressed() -> void:
 	var current := _collect_current_task()
 	if current.is_empty():
@@ -1505,8 +1276,6 @@ func _parse_puzzle_equation(tokens: Array[String]) -> Variant:
 
 func _compute_answer(task: Dictionary) -> String:
 	return TaskAnswerCalculator.compute_answer(task, _subject_id)
-
-
 
 
 func _on_test_task_pressed() -> void:
@@ -1631,10 +1400,6 @@ func _open_asset_picker(mode: String, target: Dictionary) -> void:
 	_asset_picker = picker
 
 
-
-
-
-
 func _on_asset_selected(path: String) -> void:
 	var target := _asset_target.duplicate()
 	_asset_target = {}
@@ -1737,7 +1502,7 @@ func _show_confirm(title: String, message: String, confirm_text: String, accent:
 	cancel.custom_minimum_size = Vector2(140, 46)
 	cancel.focus_mode = Control.FOCUS_ALL
 	cancel.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	FillTheme.apply_button_skin(cancel, Color("#E4E9EC"), FillTheme.INK, 16)
+	FillTheme.apply_button_skin(cancel, FillTheme.NEUTRAL_BG, FillTheme.INK, 16)
 	FillTheme.style_button_text(cancel, 16, FillTheme.INK)
 	cancel.pressed.connect(func() -> void: overlay.queue_free())
 	buttons.add_child(cancel)

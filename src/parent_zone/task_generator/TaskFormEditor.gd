@@ -105,7 +105,7 @@ func build(host: Variant) -> void:
 	auto_button.tooltip_text = "Antwort aus den Feldern berechnen"
 	auto_button.focus_mode = Control.FOCUS_ALL
 	auto_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	FillTheme.apply_button_skin(auto_button, Color("#DDF4F7"), FillTheme.TEAL_DEEP, 14)
+	FillTheme.apply_button_skin(auto_button, FillTheme.SOFT_TEAL, FillTheme.TEAL_DEEP, 14)
 	FillTheme.style_button_text(auto_button, 14, FillTheme.TEAL_DEEP)
 	auto_button.pressed.connect(_host._on_auto_answer_pressed)
 	answer_row.add_child(auto_button)
@@ -171,7 +171,7 @@ func build(host: Variant) -> void:
 	image_clear.custom_minimum_size = Vector2(110, 40)
 	image_clear.focus_mode = Control.FOCUS_ALL
 	image_clear.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	FillTheme.apply_button_skin(image_clear, Color("#E4E9EC"), FillTheme.INK, 14)
+	FillTheme.apply_button_skin(image_clear, FillTheme.NEUTRAL_BG, FillTheme.INK, 14)
 	FillTheme.style_button_text(image_clear, 14, FillTheme.INK)
 	image_clear.pressed.connect(_on_clear_prompt_image_pressed)
 	image_row.add_child(image_clear)
@@ -223,7 +223,7 @@ func build(host: Variant) -> void:
 	_task_cancel_button.custom_minimum_size = Vector2(130, 42)
 	_task_cancel_button.focus_mode = Control.FOCUS_ALL
 	_task_cancel_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	FillTheme.apply_button_skin(_task_cancel_button, Color("#E4E9EC"), FillTheme.INK, 14)
+	FillTheme.apply_button_skin(_task_cancel_button, FillTheme.NEUTRAL_BG, FillTheme.INK, 14)
 	FillTheme.style_button_text(_task_cancel_button, 15, FillTheme.INK)
 	_task_cancel_button.pressed.connect(_host._close_task_editor)
 	buttons.add_child(_task_cancel_button)
@@ -370,7 +370,7 @@ func _build_sort_bins_editor(value: Variant) -> void:
 			_add_sort_bin_row(bins_box, str((raw_bin as Dictionary).get("label", "")), str((raw_bin as Dictionary).get("id", "")))
 		else:
 			_add_sort_bin_row(bins_box, str(raw_bin), "")
-	var add_bin := _make_small_button("+ Korb", Color("#DDF4F7"), FillTheme.TEAL_DEEP)
+	var add_bin := _make_small_button("+ Korb", FillTheme.SOFT_TEAL, FillTheme.TEAL_DEEP)
 	add_bin.pressed.connect(_on_add_sort_bin_pressed.bind(bins_box))
 	box.add_child(add_bin)
 	var tiles_title := Label.new()
@@ -389,7 +389,7 @@ func _build_sort_bins_editor(value: Variant) -> void:
 			_add_sort_tile_row(tiles_box, str(tile.get("label", tile.get("value", ""))), str(tile.get("image", "")), str(tile.get("bin", "")))
 		else:
 			_add_sort_tile_row(tiles_box, str(raw_tile), "", "")
-	var add_tile := _make_small_button("+ Karte", Color("#DDF4F7"), FillTheme.TEAL_DEEP)
+	var add_tile := _make_small_button("+ Karte", FillTheme.SOFT_TEAL, FillTheme.TEAL_DEEP)
 	add_tile.pressed.connect(_on_add_sort_tile_pressed.bind(tiles_box))
 	box.add_child(add_tile)
 	_refresh_sort_bin_options()
@@ -576,7 +576,7 @@ func _build_scene_items_editor(value: Variant) -> void:
 	for raw_item in items:
 		var item := raw_item as Dictionary if raw_item is Dictionary else {}
 		_add_scene_item_row(box, str(item.get("id", "")), str(item.get("label", "")), str(item.get("image", "")), bool(item.get("correct", false)))
-	var add := _make_small_button("+ Bild", Color("#DDF4F7"), FillTheme.TEAL_DEEP)
+	var add := _make_small_button("+ Bild", FillTheme.SOFT_TEAL, FillTheme.TEAL_DEEP)
 	add.pressed.connect(_on_add_scene_item_pressed.bind(box))
 	box.add_child(add)
 
@@ -685,7 +685,7 @@ func _build_story_cards_editor(value: Variant) -> void:
 	for raw_card in cards:
 		var card := raw_card as Dictionary if raw_card is Dictionary else {}
 		_add_story_card_row(box, str(card.get("label", card.get("value", ""))), str(card.get("image", "")))
-	var add := _make_small_button("+ Karte", Color("#DDF4F7"), FillTheme.TEAL_DEEP)
+	var add := _make_small_button("+ Karte", FillTheme.SOFT_TEAL, FillTheme.TEAL_DEEP)
 	add.pressed.connect(_on_add_story_card_pressed.bind(box))
 	box.add_child(add)
 
@@ -767,7 +767,7 @@ func _build_story_questions_editor(value: Variant) -> void:
 		var question := raw_question as Dictionary if raw_question is Dictionary else {}
 		var choices: Array = question.get("choices", []) as Array if question.get("choices", []) is Array else []
 		_add_story_question_row(box, str(question.get("prompt", "")), _host._items_to_csv(choices), str(question.get("answer", "")))
-	var add := _make_small_button("+ Frage", Color("#DDF4F7"), FillTheme.TEAL_DEEP)
+	var add := _make_small_button("+ Frage", FillTheme.SOFT_TEAL, FillTheme.TEAL_DEEP)
 	add.pressed.connect(_on_add_story_question_pressed.bind(box))
 	box.add_child(add)
 
@@ -860,7 +860,7 @@ func _build_scenario_steps_editor(value: Variant) -> void:
 		var step := raw_step as Dictionary if raw_step is Dictionary else {}
 		var choices: Array = step.get("choices", []) as Array if step.get("choices", []) is Array else []
 		_add_scenario_step_row(box, str(step.get("prompt", "")), _host._items_to_csv(choices), str(step.get("answer", "")))
-	var add := _make_small_button("+ Schritt", Color("#DDF4F7"), FillTheme.TEAL_DEEP)
+	var add := _make_small_button("+ Schritt", FillTheme.SOFT_TEAL, FillTheme.TEAL_DEEP)
 	add.pressed.connect(_on_add_scenario_step_pressed.bind(box))
 	box.add_child(add)
 
@@ -952,7 +952,7 @@ func _build_criteria_editor(value: Variant) -> void:
 	for raw_criterion in criteria:
 		var criterion := raw_criterion as Dictionary if raw_criterion is Dictionary else {}
 		_add_criterion_row(box, str(criterion.get("id", "")), str(criterion.get("label", "")), bool(criterion.get("correct", false)))
-	var add := _make_small_button("+ Prüfpunkt", Color("#DDF4F7"), FillTheme.TEAL_DEEP)
+	var add := _make_small_button("+ Prüfpunkt", FillTheme.SOFT_TEAL, FillTheme.TEAL_DEEP)
 	add.pressed.connect(_on_add_criterion_pressed.bind(box))
 	box.add_child(add)
 
@@ -1036,7 +1036,7 @@ func _build_points_editor(value: Variant) -> void:
 	for raw_point in points:
 		var point := raw_point as Array if raw_point is Array else [0.5, 0.5]
 		_add_point_row(box, float(point[0]) if point.size() > 0 else 0.5, float(point[1]) if point.size() > 1 else 0.5)
-	var add := _make_small_button("+ Punkt", Color("#DDF4F7"), FillTheme.TEAL_DEEP)
+	var add := _make_small_button("+ Punkt", FillTheme.SOFT_TEAL, FillTheme.TEAL_DEEP)
 	add.pressed.connect(_on_add_point_pressed.bind(box))
 	box.add_child(add)
 
@@ -1605,7 +1605,7 @@ func _make_asset_field(key: String, value: Variant, mode: String) -> Control:
 	clear.custom_minimum_size = Vector2(110, 38)
 	clear.focus_mode = Control.FOCUS_ALL
 	clear.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	FillTheme.apply_button_skin(clear, Color("#E4E9EC"), FillTheme.INK, 12)
+	FillTheme.apply_button_skin(clear, FillTheme.NEUTRAL_BG, FillTheme.INK, 12)
 	FillTheme.style_button_text(clear, 13, FillTheme.INK)
 	clear.pressed.connect(func() -> void:
 		path_edit.text = ""
@@ -1649,7 +1649,7 @@ func _make_animal_field(key: String, value: String) -> Control:
 	play.custom_minimum_size = Vector2(130, 40)
 	play.focus_mode = Control.FOCUS_ALL
 	play.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	FillTheme.apply_button_skin(play, Color("#DDF4F7"), FillTheme.TEAL_DEEP, 14)
+	FillTheme.apply_button_skin(play, FillTheme.SOFT_TEAL, FillTheme.TEAL_DEEP, 14)
 	FillTheme.style_button_text(play, 14, FillTheme.TEAL_DEEP)
 	play.disabled = _animal_id_at(option, option.selected).is_empty()
 	row.add_child(play)
@@ -1765,7 +1765,7 @@ func _build_choices_editor(value: Variant) -> void:
 	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	FillTheme.style_label(hint, 12, FillTheme.MUTED, false)
 	header.add_child(hint)
-	var add := _make_small_button("+ Auswahl", Color("#DDF4F7"), FillTheme.TEAL_DEEP)
+	var add := _make_small_button("+ Auswahl", FillTheme.SOFT_TEAL, FillTheme.TEAL_DEEP)
 	add.pressed.connect(_add_choice_row.bind(box, "", "", "", false))
 	header.add_child(add)
 	var choices: Array = []
@@ -1832,7 +1832,7 @@ func _build_color_choices_editor(value: Variant) -> void:
 	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	FillTheme.style_label(hint, 12, FillTheme.MUTED, false)
 	header.add_child(hint)
-	var add := _make_small_button("+ Farbe", Color("#DDF4F7"), FillTheme.TEAL_DEEP)
+	var add := _make_small_button("+ Farbe", FillTheme.SOFT_TEAL, FillTheme.TEAL_DEEP)
 	add.pressed.connect(_add_color_choice_row.bind(box, -1, "", false))
 	header.add_child(add)
 	var choices: Array = []
@@ -2020,7 +2020,7 @@ func _build_visual_choice_number_editor(value: Variant) -> void:
 	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	FillTheme.style_label(hint, 12, FillTheme.MUTED, false)
 	header.add_child(hint)
-	var add := _make_small_button("+ Zahl", Color("#DDF4F7"), FillTheme.TEAL_DEEP)
+	var add := _make_small_button("+ Zahl", FillTheme.SOFT_TEAL, FillTheme.TEAL_DEEP)
 	add.pressed.connect(_add_visual_choice_number_row.bind(box, ""))
 	header.add_child(add)
 	var choices: Array = []
@@ -2218,7 +2218,7 @@ func _build_pairs_editor(value: Variant) -> void:
 	hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	FillTheme.style_label(hint, 12, FillTheme.MUTED, false)
 	header.add_child(hint)
-	var add := _make_small_button("+ Paar", Color("#DDF4F7"), FillTheme.TEAL_DEEP)
+	var add := _make_small_button("+ Paar", FillTheme.SOFT_TEAL, FillTheme.TEAL_DEEP)
 	add.pressed.connect(_add_pair_row.bind(box, "", "", ""))
 	header.add_child(add)
 	var pairs: Array = []
