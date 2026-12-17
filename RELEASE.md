@@ -1,30 +1,29 @@
 # Release-Vorbereitung (P0)
 
-Diese Datei ist die Abhakliste für die Veröffentlichung. Stand: 13.12.2026.
+Diese Datei ist die Abhakliste für die Veröffentlichung. Stand: 17.12.2026.
 
 ## Status
 
 | Punkt | Status | Nachweis / nächster Schritt |
 |---|---|---|
-| Git-Repository | **erledigt** | `origin` = GitHub; 1.3.0 veröffentlicht (Tag `v1.3.0`) |
-| GitHub-Release | **erledigt** | <https://github.com/antopelllo/fill/releases/tag/v1.3.0> mit APK, AAB, itch-ZIP und SHA256 |
+| Git-Repository | **erledigt** | `origin` = GitHub; 1.3.1 veröffentlicht (Tag `v1.3.1`) |
+| GitHub-Release | **erledigt** | <https://github.com/antopelllo/fill/releases/tag/v1.3.1> mit APK, AAB, itch-ZIP und SHA256 |
 | Web-Export-Hänger | **erledigt** | Export nach `/tmp` und `build/web/` je 2–3 s, Exit 0; Bauskript prüft jetzt zusätzlich die Artefakte |
-| Web-Build mit Piper | **gebaut** | 259 MB (1.3.0), Piper-Medium DE/EN, Quellenangebot liegt bei |
-| Web-Build ohne Piper | **im Browser geprüft** | 92 MB (1.3.0), Avatar-Editor, Garten und Sticker-Album laden, keine Konsolenfehler |
+| Web-Build | **erledigt** | 113 MB permissiv (1.3.1, Browser-TTS), itch-ZIP 82 MB; Piper-Medium optional über `tools/build_web.sh` (GPLv3-Quellenangebot) |
 | Lizenz-/Credits-Bildschirm | **erledigt** | Elternbereich → „Über Fill & Lizenzen“, `tools/check_credits.gd` grün |
-| Versionsnummer | **erledigt** | `application/config/version="1.3.0"`, versionCode 10, im Credits-Screen sichtbar |
+| Versionsnummer | **erledigt** | `application/config/version="1.3.1"`, versionCode 11, im Credits-Screen sichtbar |
 | Herkunfts-/Lizenznachweis | **aktualisiert** | `ASSET_PROVENANCE.md` und `LICENSES/ART-ASSETS.md` auf FAL 1.0; separate Client-Freigabe für die gelieferten Aquarelle weiterhin einholen |
 | Android-Gerätetest | **offen** | Checkliste unten, Gerät per `adb` anschließen |
 | Android-Gradle-Vorlage | **erledigt** | `tools/install_android_template.sh` (entpackt `android_source.zip`, setzt `android/.build_version`) |
 | Release-Keystore | **erledigt (lokal)** | `~/.config/fill/fill-release.keystore`, Alias `fill`, Passwort separat; **sichern** |
-| Release-APK | **erledigt** | `dist/fill-1.3.0/fill-1.3.0-release.apk` (77 MB), `apksigner` gültig |
-| Play-AAB | **gebaut, wartet auf Upload** | `dist/fill-1.3.0/fill-1.3.0-play.aab` (77 MB), `jarsigner` gültig; Upload im Play-Login |
-| F-Droid-APK | **erledigt** | `dist/fill-1.3.0/fill-1.3.0-fdroid-unsigned.apk` (77 MB) |
-| itch.io-Web-ZIP | **erledigt** | `dist/fill-1.3.0/fill-1.3.0-itch-web.zip` (61 MB, `index.html` im Root) |
+| Release-APK | **erledigt** | `dist/fill-1.3.1/fill-1.3.1-release.apk` (98 MB), `apksigner` gültig |
+| Play-AAB | **gebaut, wartet auf Upload** | `dist/fill-1.3.1/fill-1.3.1-play.aab` (98 MB), `jarsigner` gültig; Upload im Play-Login |
+| F-Droid-APK | **erledigt** | `dist/fill-1.3.1/fill-1.3.1-fdroid-unsigned.apk` (98 MB) |
+| itch.io-Web-ZIP | **erledigt** | `dist/fill-1.3.1/fill-1.3.1-itch-web.zip` (82 MB, `index.html` im Root) |
 | itch.io-Seite | **veröffentlicht** | https://fill-a-gab-games.itch.io/fill-lernabenteuer |
-| itch.io 1.3.0 | **erledigt** | butler: `html5` und `android` auf 1.3.0 (Builds #2698905/#2698908) |
-| Store-Metadaten | **aktualisiert** | Texte in `docs/STORE_LISTING.md`, Icon/Feature-Grafik in `store/`; Minigames-Screenshot 04 mit den drei neuen Covern; Versionsangaben auf 1.3.0 |
-| F-Droid-Metadaten | **aktualisiert, Einreichung offen** | `fdroid/org.fill.learning.yml` auf 1.3.0/`v1.3.0`; RFP #4891 kommentieren bzw. fdroiddata-MR stellen (GitLab-Login); Text in `docs/FDROID_SUBMISSION.md` |
+| itch.io 1.3.1 | **erledigt** | butler: `html5` und `android` auf 1.3.1 (Builds #2755350/#2755354) |
+| Store-Metadaten | **aktualisiert** | 15 neue Produkt-Screenshots (1280×720) in `store/` + `docs/`, Texte in `docs/STORE_LISTING.md`, Icon/Feature-Grafik vorhanden; Versionsangaben auf 1.3.1 |
+| F-Droid-Metadaten | **aktualisiert, Einreichung offen** | `fdroid/org.fill.learning.yml` auf 1.3.1/`v1.3.1`, versionCode 11; RFP #4891 kommentieren bzw. fdroiddata-MR stellen (GitLab-Login); Text in `docs/FDROID_SUBMISSION.md` |
 | Markenrecherche „Fill“ | **offen** | Recherche links unten, vor kommerzieller Veröffentlichung |
 | Content-Updates | **erledigt** | Offline-Pakete, Import im Elternbereich; `CONTENT_UPDATES.md` |
 
@@ -67,7 +66,7 @@ tools/build_android_release.sh
 
 # Alle Upload-Dateien auf einmal:
 GODOT_BIN=/pfad/zu/godot tools/package_releases.sh
-# → dist/fill-1.3.0/ (APK, AAB, F-Droid-APK, itch-ZIP, SHA256)
+# → dist/fill-1.3.1/ (APK, AAB, F-Droid-APK, itch-ZIP, SHA256)
 ```
 
 Das Skript übergibt die Zugangsdaten nur über die von Godot unterstützten
@@ -91,18 +90,18 @@ jarsigner -verify -verbose build/android/fill-release.aab | head
 keytool -printcert -jarfile build/android/fill-release.aab
 ```
 
-### Getestet am 13.12.2026
+### Getestet am 17.12.2026
 
 - Vorlage installiert, `android/.build_version` = `4.7.2.stable`.
-- Signiertes AAB mit Release-Keystore gebaut (`fill-release.aab`, 29 MB).
+- Signiertes AAB mit Release-Keystore gebaut (`fill-1.3.1-play.aab`, 98 MB).
 - `jarsigner -verify`: gültig; `apksigner verify` für die Release-APK: gültig.
-- Package `org.fill.learning`, versionCode 10, versionName 1.3.0,
+- Package `org.fill.learning`, versionCode 11, versionName 1.3.1,
   minSdk 24, targetSdk 36.
 
 ## 3. Google-Play-Pflichten
 
 - [ ] `version/code` erhöht, `version/name` gesetzt
-      (`tools/bump_app_version.sh 1.3.0 10`).
+      (`tools/bump_app_version.sh 1.3.1 11`).
 - [ ] Content-Pakete für dieses Release geprüft (`CONTENT_UPDATES.md` §5).
 - [ ] Datenschutzerklärung: keine Datenerhebung, keine Netzwerkberechtigung,
       Daten bleiben lokal (`user://save_data.json`).

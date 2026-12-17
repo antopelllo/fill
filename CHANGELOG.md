@@ -4,7 +4,39 @@ Alle wichtigen Änderungen an Fill. Das Format orientiert sich an
 [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), die Versionen an
 [Semantic Versioning](https://semver.org/lang/de/).
 
-## [Unreleased]
+## [1.3.1] – 2026-12-17
+
+### Architektur, Wartbarkeit & Tests
+
+- **Große Monolithen in wartbare Module aufgeteilt:** Reine Aufgabenlogik
+  liegt in `src/domain/tasks/` (`TaskTypeConfig`, `TaskDefaults`,
+  `TaskValidator`, `TaskAnswerCalculator`). `TaskGenerator.gd` delegiert
+  Formular, Vorschau und Sammlungs-Sidebar an `src/parent_zone/task_generator/`
+  (`TaskFormEditor`, `TaskPreviewPanel`, `CollectionBrowser`, `CollectionStore`).
+  `LessonShell.gd` nutzt Handler-Familien in `src/core_ui/lesson/handlers/`
+  mit zentraler `LessonTaskRegistry`; Hinweis-, Text- und Sprachhelfer liegen
+  in `src/core_ui/lesson/`. `SaveManager.gd` bleibt Autoload-Fassade für
+  `SaveStore`, `PinService`, `ProfileStore`, `DailyStatsStore` und den
+  gemeinsamen `JsonFileStore`. Save-Format, Migrationen, Test-Seams und
+  Verhalten bleiben unverändert.
+- **Neue Golden-Master- und Vertragstests:** `check_internal_contract.py`,
+  `check_task_domain.gd`, `check_lesson_logic.gd`, `check_save_roundtrip.gd`
+  mit Fixtures unter `tools/fixtures/`; alle in `tools/run_checks.sh`
+  eingebunden. Erweiterungshilfe: `docs/ADDING_TASK_TYPES.md`.
+- **Theme-Tokens & Aufräumen:** wiederkehrende UI-Farben als Konstanten in
+  `FillTheme` (`SOFT_TEAL`, `NEUTRAL_BG`, `BORDER_MUTED`, `PANEL_SOFT`,
+  `PANEL_LIGHT`, `PALE_TEAL`), Leerzeilen bereinigt, Dokumentation aktualisiert.
+
+### Produkt-Screenshots & Store
+
+- **15 komplett neue Screenshots (1280 × 720):** Hauptmenü, Mathe, Deutsch,
+  Englisch, Tierstimme, FillCode, Wimmelwelt, Minigames, Führerschein,
+  Zertifikat, Avatar-Editor, Sticker-Album, Elternbereich (adaptiver
+  Wochenplan), Lernreport-Heatmap und „Aufgaben, die noch haken“. Reproduzierbar
+  über `tools/_shot_product.gd`; synchron in `store/screenshots/` und
+  `docs/screenshots/`, eingebunden in README, Website und Store-Texte.
+- Release 1.3.1 (versionCode 11): GitHub-Release mit APK/AAB/itch-Web-ZIP/
+  SHA256, itch.io-Update und aktualisierte F-Droid-Metadaten.
 
 ### Lektions-UI
 

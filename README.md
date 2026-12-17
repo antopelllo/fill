@@ -24,7 +24,7 @@ Android (APK/AAB), Web (HTML5/itch.io) und F-Droid gedacht.
 - Keine Werbung, keine In-App-Käufe, keine Netzwerk-/Tracking-Dienste
 - Sprache der Oberfläche: Deutsch
 
-<img src="store/feature-graphic-1024x500.png" alt="Fill 1.3.0 – Fills Limonaden-Garten und Medien-Führerschein im Wasserfarben-Stil." width="100%">
+<img src="store/feature-graphic-1024x500.png" alt="Fill 1.3.1 – Fills Limonaden-Garten, Wimmelwelt und Medien-Führerschein im Wasserfarben-Stil." width="100%">
 
 Die verbindliche Modul- und Pfadübersicht steht in [`ARCHITECTURE.md`](ARCHITECTURE.md).
 Der aktuelle Arbeitsstand, Builds und nächste Schritte stehen in
@@ -38,49 +38,71 @@ Der aktuelle Arbeitsstand, Builds und nächste Schritte stehen in
 
 ---
 
-## Neu in 1.3.0
+## Neu in 1.3.1
 
-- **Avatar-Editor** mit 379 Bausteinen, Live-Vorschau und 300 Presets
-- **40 Sammel-Sticker** mit Gold-Glanz, Freischalt-Screen und Münzbelohnung
-- **TV-Modus** für die Minigames, neue Cover und Gyro-Steuerung auf Android
-- **Lernmusik**, 35 Tierstimmen und Alltagsgeräusche
-- Viele Lesson-Flow-, Layout- und Bugfix-Verbesserungen
+- **Fills Wimmelwelt:** fünf dichte Wasserfarben-Szenen („Am Hafen“, „Wald und
+  Wiese“, „Unsere Stadt“, „Wasser, Energie und Klima“, „Medienwerkstatt“) zum
+  Suchen, Finden, Faktenhören und Sterne sammeln – inklusive Wimmel-Werkstatt
+  für eigene Bilder
+- **Notizblatt fürs Rechnen:** Vollbild-Kästchenpapier mit Stift, Radieren und
+  Löschen für schriftliche Rechenwege
+- **Lernreport & adaptiver Wochenplan:** Wochenübersicht, Kompetenz-Heatmap,
+  „Aufgaben, die noch haken“, CSV-/Markdown-Export und bis zu vier Kinder mit
+  getrennten Spielständen
+- **Mehr Aufgabenvielfalt:** Farben wählen, Zahlenstrahl, Uhr stellen, Waage,
+  Bezahlen, Lernkarten-Quiz und Größen tippen
+- **15 neue Produkt-Screenshots** und ein aufgeräumtes, modulares Code-Fundament
+  mit zusätzlichen Golden-Master-Tests
 
 ## Screenshots
 
-Echte Aufnahmen aus Fill 1.3.0 (1280 × 720):
+Echte Aufnahmen aus Fill 1.3.1 (1280 × 720), aufgenommen mit
+`tools/_shot_product.gd`:
 
-<img src="store/screenshots/05-fuehrerschein.png" alt="Medien-Führerschein: Wasserfarben-Reise mit Modul-Knoten, Prüfungsflagge und Zertifikat-Emblem." width="100%">
+<img src="store/screenshots/01-hauptmenue.png" alt="Fills Limonaden-Garten: Startbildschirm mit sechs Fächer-Schildern, Tagesziel, Münzen und Elternbereich." width="100%">
+
+**Fills Limonaden-Garten** – der Startbildschirm mit sechs Fächer-Schildern, Tagesziel, Münzen, Sticker-Album und Elternbereich.
+
+<table>
+  <tr>
+    <td width="50%"><img src="store/screenshots/02-mathe.png" alt="FillMath: Aufgabe 7 + 5 mit dem Zahlenblock und eingegebener Antwort 12." width="100%"><br><sub>FillMath: Plus und Minus mit dem großen Zahlenblock.</sub></td>
+    <td width="50%"><img src="store/screenshots/03-deutsch.png" alt="FillDeutsch: Bild zum Wort Ente aus vier Tierbildern auswählen." width="100%"><br><sub>FillDeutsch: Bilder erkennen und Wörter zuordnen.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="store/screenshots/04-englisch.png" alt="FillEnglish: Listen and drag the correct picture mit Schuh, Hut und Hose." width="100%"><br><sub>FillEnglish: Hören, verstehen und Bilder ziehen.</sub></td>
+    <td width="50%"><img src="store/screenshots/05-tierstimme.png" alt="Sachunterricht: Tierstimme anhören und das richtige Tier auswählen." width="100%"><br><sub>FillSach: echte Tierstimmen hören und Tiere erkennen.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="store/screenshots/06-code.png" alt="FillCode: 5x5-Raster mit Start, Ziel, Wänden und Programmbefehlen." width="100%"><br><sub>FillCode: Wege programmieren mit Vorwärts, Links, Rechts und Schleifen.</sub></td>
+    <td width="50%"><img src="store/screenshots/08-minigames.png" alt="Minigame-Auswahl mit Fill Flight, Lemon Jump, Fill Catcher und Fills Wimmelwelt." width="100%"><br><sub>Minigames und Wimmelwelt im Spielplatz.</sub></td>
+  </tr>
+</table>
+
+<img src="store/screenshots/07-wimmelwelt.png" alt="Fills Wimmelwelt: Am Hafen mit Suchauftrag, Zielbildern und Fortschritt." width="100%">
+
+**Fills Wimmelwelt** – „Am Hafen“: Suchen, finden, Fakten anhören und Sterne sammeln.
+
+<img src="store/screenshots/09-fuehrerschein.png" alt="Medien-Führerschein: Wasserfarben-Reise mit Modul-Knoten, Prüfungsflagge und Zertifikat-Emblem." width="100%">
 
 **Medien- und Code-Führerschein** – fünf Stufen auf einer ruhigen Wasserfarben-Reise, Prüfungen mit Stempeln und ein Zertifikat zum Speichern.
 
 <table>
   <tr>
-    <td width="50%"><img src="store/screenshots/01-hauptmenue.png" alt="Fills Limonaden-Garten: Startbildschirm mit sechs Fächer-Schildern, Tagesziel und Elternbereich." width="100%"><br><sub>Fills Limonaden-Garten: der neue Startbildschirm mit sechs Fächer-Schildern.</sub></td>
-    <td width="50%"><img src="store/screenshots/02-mathe.png" alt="Mathe-Aufgabe: Wie viel ist 7 plus 5?" width="100%"><br><sub>FillMath: Plus und Minus mit Übergang, Klasse 2.</sub></td>
+    <td width="50%"><img src="store/screenshots/10-zertifikat.png" alt="Ausgestelltes Medien-Führerschein-Zertifikat mit Modulen und Stempel." width="100%"><br><sub>Geschafft: Das Zertifikat lässt sich direkt als Bild speichern.</sub></td>
+    <td width="50%"><img src="store/screenshots/11-avatar-editor.png" alt="Avatar-Editor: Dein Profil mit Live-Vorschau, Klasse und Kleidungsauswahl." width="100%"><br><sub>Avatar-Editor: 379 Bausteine, Live-Vorschau und 300 Presets.</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="store/screenshots/03-tierstimme.png" alt="Sachunterricht: Tierstimme hören und Tier erkennen." width="100%"><br><sub>Sachunterricht: Tierstimme hören und Tier erkennen.</sub></td>
-    <td width="50%"><img src="store/screenshots/04-minigames.png" alt="Minigames Fill Flight, Lemon Jump und Fill Catcher." width="100%"><br><sub>Fill Flight, Lemon Jump und Fill Catcher mit Medaillen und Combos.</sub></td>
+    <td width="50%"><img src="store/screenshots/12-sticker-album.png" alt="Sticker-Album mit goldenen Sammel-Stickern, NEU-Badges und Fortschritt 13 von 40." width="100%"><br><sub>40 Sammel-Sticker mit Gold-Glanz, NEU-Badges und Münzbelohnung.</sub></td>
+    <td width="50%"><img src="store/screenshots/13-elternbereich.png" alt="Elternbereich mit adaptivem Wochenplan, Zeitbudget, Kinderauswahl und Einstellungen." width="100%"><br><sub>Adaptiver Wochenplan: Wiederholungen zuerst, dann das nächste Lernziel.</sub></td>
   </tr>
 </table>
-
-<img src="store/screenshots/06-zertifikat.png" alt="Ausgestelltes Medien-Führerschein-Zertifikat mit Modulen und Stempel." width="100%">
-
-**Geschafft!** Das Zertifikat lässt sich direkt als Bild speichern – ohne Konto, ohne Cloud.
-
-**Neu: Eltern-Cockpit mit Lernreport** – adaptiver Wochenplan, Wochenübersicht, Zeitverlauf, „Was sitzt schon?“, „Wo hakt es?“, konkrete Aufgabenliste, Kompetenz-Heatmap, Bericht-Export und mehrere Kinder mit getrennten Spielständen.
 
 <table>
   <tr>
-    <td width="50%"><img src="store/screenshots/07-elternbereich.png" alt="Elternbereich mit adaptivem Wochenplan, Zeitbudget, Kinderauswahl und Einstellungen." width="100%"><br><sub>Adaptiver Wochenplan: Wiederholungen zuerst, dann das nächste Lernziel.</sub></td>
-    <td width="50%"><img src="store/screenshots/08-lernreport-heatmap.png" alt="Lernreport mit Kompetenz-Heatmap pro Fach und Klasse." width="100%"><br><sub>Kompetenz-Heatmap pro Fach und Klasse.</sub></td>
+    <td width="50%"><img src="store/screenshots/14-lernreport-heatmap.png" alt="Lernreport mit Kompetenz-Heatmap pro Fach und Klasse." width="100%"><br><sub>Kompetenz-Heatmap pro Fach und Klasse.</sub></td>
+    <td width="50%"><img src="store/screenshots/15-lernreport-aufgaben.png" alt="Aufgaben, die noch haken: konkrete Aufgaben mit Fach, Thema, Fehlversuchen und Fälligkeit." width="100%"><br><sub>Aufgaben, die noch haken: mit Fach, Thema und Fehlversuchen.</sub></td>
   </tr>
 </table>
-
-<img src="store/screenshots/09-lernreport-aufgaben.png" alt="Aufgaben, die noch haken: konkrete Aufgaben mit Fach, Thema, Fehlversuchen und Fälligkeit." width="100%">
-
-**Aufgaben, die noch haken:** Eltern sehen konkret, welche Aufgaben noch nicht sitzen – mit Fach, Thema, Aufgabentext, Fehlversuchen und Fälligkeit.
 
 Im Browser spielen: [fill-a-gab-games.itch.io/fill-lernabenteuer](https://fill-a-gab-games.itch.io/fill-lernabenteuer)
 
@@ -404,7 +426,7 @@ Checkliste:
 > FILL_KEYSTORE="$HOME/.config/fill/fill-release.keystore" \
 > FILL_KEYSTORE_PASSWORD="$(cat "$HOME/.config/fill/keystore-password.txt")" \
 > GODOT_BIN=/pfad/zu/godot tools/package_releases.sh --with-piper
-> # → dist/fill-1.3.0/ (GitHub-APK, Play-AAB, F-Droid-APK, itch-ZIP, SHA256)
+> # → dist/fill-1.3.1/ (GitHub-APK, Play-AAB, F-Droid-APK, itch-ZIP, SHA256)
 > ```
 >
 > Der itch.io-Web-Build enthält das Piper-Paket mit den beiden
@@ -529,7 +551,7 @@ In den Presets für Release zusätzlich setzen:
 1. Kostenlosen itch.io-Account erstellen → **Dashboard → Create new project**.
 2. Titel, Beschreibung, Screenshots und Cover hochladen.
 3. **Kind of project:** HTML (für den Web-Build) oder Download (APK).
-4. Web-Build: `fill-1.3.0-itch-web.zip` aus `dist/` im Dashboard hochladen
+4. Web-Build: `fill-1.3.1-itch-web.zip` aus `dist/` im Dashboard hochladen
    („This file will be played in the browser“, Viewport 1280×720) – oder direkt
    per butler: `tools/install_butler.sh`, einmalig `butler login`, dann
    `tools/publish_itch.sh --build --with-apk`. Beim ersten Push die Channels
@@ -588,7 +610,7 @@ abhängige Binärblobs (z. B. Audio) nur mit freier Lizenz aufnehmen.
    - Keine Werbung, keine In-App-Käufe
    - Datensicherheit: „Es werden keine Daten erhoben/übertragen“
    - Inhaltsbewertung: Fragebogen ausfüllen
-5. **Signierung:** AAB aus `dist/fill-1.3.0/fill-1.3.0-play.aab` (oder
+5. **Signierung:** AAB aus `dist/fill-1.3.1/fill-1.3.1-play.aab` (oder
    `tools/package_releases.sh`) in der Play Console unter **App-Bundle**
    hochladen. Der Keystore liegt außerhalb des Repos; Backup nicht vergessen.
 6. **Test:** Interner Testtrack → Tester einladen → Feedback abwarten.

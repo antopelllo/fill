@@ -1,4 +1,4 @@
-# HANDOFF – Fill (Stand 13.12.2026)
+# HANDOFF – Fill (Stand 17.12.2026)
 
 Diese Datei ist der Einstieg für eine neue Sitzung. Für Details nur zusätzlich
 `ARCHITECTURE.md` lesen; nicht den gesamten Quellbaum scannen.
@@ -184,30 +184,36 @@ Die komplette MVP-App ist umgesetzt:
 
 ## Builds
 
-- Web: `build/web/` – itch.io-Build 1.3.0 **259 MB** mit Piper-Medium
-  (WASM, ONNX Runtime, Thorsten + Cori); GPLv3-Quellenangebot
-  `SOURCE-OFFER.md`, Lizenzen in `LICENSES/`. Permissiver Build **92 MB**
-  über `FILL_NO_PIPER=1` (nur Browser-TTS).
-  Browser-Smoke-Test am 13.12.2026: Avatar-Editor, Garten und Sticker-Album
-  laden, keine Konsolenfehler. Der Piper-Build wurde mit 1.2.0 im
-  Desktop-Chromium getestet (DE/EN-Synthese).
+- Web: `build/web/` – itch.io-Build 1.3.1 **113 MB** permissiv (nur
+  Browser-TTS), ZIP 82 MB; Quellenangebot `SOURCE-OFFER.md`, Lizenzen in
+  `LICENSES/`. Piper-Medium-Build (259 MB, GPLv3) weiterhin über
+  `tools/build_web.sh` ohne `FILL_NO_PIPER=1` reproduzierbar.
 - Android Debug: `build/android/fill-debug.apk` – **30 MB** (Stand 1.1.0; ohne TTS-Paket,
   mit `LICENSES/`, Credits-Screen), Debug-signiert, arm64, System-TTS,
   Package `org.fill.learning`, targetSdk 36, keine Internet-Berechtigung.
-- F-Droid: `build/android/fill-unsigned.apk` – **77 MB**, unsigniert (F-Droid
+- F-Droid: `build/android/fill-unsigned.apk` – **98 MB**, unsigniert (F-Droid
   signiert), keine GPL-Binaries, System-TTS; Preset `Android F-Droid`,
   Metadaten/Build-Skripte unter `fdroid/`.
 - AAB/APK: Gradle-Buildvorlage installiert (`android/build/`, per `.gitignore`
   ausgeschlossen); Release-Keystore liegt unter
   `~/.config/fill/fill-release.keystore` (Alias `fill`, Passwort separat).
-  1.3.0 signiert gebaut und geprüft (`apksigner`/`jarsigner`), siehe
-  `dist/fill-1.3.0/` und `RELEASE.md`; APK/AAB je 77 MB.
+  1.3.1 signiert gebaut und geprüft (`apksigner`/`jarsigner`), siehe
+  `dist/fill-1.3.1/` und `RELEASE.md`; APK/AAB/F-Droid je 98 MB, itch-ZIP
+  82 MB, Web 113 MB.
 - Export-Templates installiert unter `~/.local/share/godot/export_templates/4.7.2.stable`
 - Java-SDK in Godot: `/home/anto/android-studio/jbr`
 - Debug-Keystore: `~/.local/share/godot/keystores/debug.keystore`
 
 ## Letzte Änderungen
 
+- **Release 1.3.1 (17.12.2026):** versionCode 11. Enthält das Monolithen-
+  Refactoring, die neuen Golden-Master-Tests, Fills Wimmelwelt, Notizblatt,
+  adaptiven Wochenplan/Lernreport, bis zu vier Kinder und 15 komplett neue
+  Produkt-Screenshots (1280×720, `tools/_shot_product.gd`). Builds: Web 113 MB
+  permissiv (ZIP 82 MB), APK/AAB/F-Droid je 98 MB, SHA256 im dist-Ordner.
+  GitHub-Tag/Release `v1.3.1`; itch.io `html5` und `android` per butler auf
+  1.3.1 (Builds #2755350/#2755354); F-Droid-Metadaten auf 1.3.1/`v1.3.1`
+  vorbereitet (MR/Kommentar #4891 braucht GitLab-Login).
 - **Refactoring der Monolithen (17.12.2026):** Reine Aufgaben-Domänenlogik
   liegt in `src/domain/tasks/` (`TaskTypeConfig`, `TaskDefaults`,
   `TaskValidator`, `TaskAnswerCalculator`). `TaskGenerator.gd` ist eine

@@ -100,11 +100,15 @@ Danach in dieser Reihenfolge:
 7. `PRIVACY.md`/`docs/privacy.html` nur bei inhaltlicher Änderung.
 8. Screenshots nur bei sichtbaren UI-Änderungen: neu aufnehmen, nach
    `store/screenshots/`, byte-identisch nach `docs/screenshots/` kopieren.
-   Einzelne Szenen lassen sich mit `tools/_shot_store.gd` aufnehmen (Modi
-   `home`, `math`, `audio`, `minigames`, `certificate`); die Führerschein-Reise
-   mit `tools/_shot_fuehrerschein.gd`. Beispiel:
-   `FILL_SHOT_MODE=home FILL_SHOT_PATH=/tmp/01-hauptmenue.png DISPLAY=:0
-   "$GODOT_BIN" --path . --script res://tools/_shot_store.gd`.
+   Der komplette Produkt-Screenshot-Satz lässt sich mit `tools/_shot_product.gd`
+   reproduzierbar aufnehmen (Modi `home`, `math`, `deutsch`, `english`, `audio`,
+   `code`, `wimmel_world`, `wimmel_game`, `minigames`, `fuehrerschein`,
+   `certificate`, `avatar`, `stickers`, `parent_plan`, `parent_heatmap`,
+   `parent_weak`). Legacy-Einzelshots: `tools/_shot_store.gd`,
+   `tools/_shot_fuehrerschein.gd`. Beispiel:
+   `FILL_SAVE_DIR=$(mktemp -d) FILL_SHOT_MODE=home \
+   FILL_SHOT_PATH=/tmp/01-hauptmenue.png DISPLAY=:0 \
+   "$GODOT_BIN" --path . --script res://tools/_shot_product.gd`.
    Wichtig: Godot braucht für echte Bildinhalte ein Display (kein
    `--headless`).
 

@@ -1,6 +1,6 @@
 # Store-Texte (Play Store, F-Droid, itch.io)
 
-Stand: 13.12.2026 · Version 1.3.0
+Stand: 17.12.2026 · Version 1.3.1
 
 ## Google Play
 
@@ -79,17 +79,26 @@ Englisch, Programmieren, Kinder, offline, werbefrei
 
 **Screenshots (Empfehlung):**
 
-1. Limonaden-Garten (Startbildschirm mit sechs Fächer-Schildern)
-2. Mathe-Aufgabe mit Zahlenblock
-3. Tierstimmen-Aufgabe (Hör zu → Bild wählen)
-4. Medien-Führerschein: Wasserfarben-Reise mit Modulen und Prüfungsflagge
-5. Ausgestelltes Zertifikat
-6. Fill Flight, Lemon Jump oder Fill Catcher
-7. Eltern-Cockpit: adaptiver Wochenplan, Zeitbudget, Kinderauswahl und Export
-8. Lernreport: Kompetenz-Heatmap pro Fach und Klasse
-9. „Aufgaben, die noch haken“: konkrete Aufgaben mit Fehlversuchen und Fälligkeit
+15 neue Aufnahmen (1280 × 720) in `store/screenshots/`:
 
-Die Dateien 01–09 liegen in `store/screenshots/` (1280 × 720).
+1. `01-hauptmenue.png` – Fills Limonaden-Garten (Startbildschirm mit sechs Fächer-Schildern)
+2. `02-mathe.png` – FillMath: „Wie viel ist 7 + 5?“ mit Zahlenblock
+3. `03-deutsch.png` – FillDeutsch: Bild zum Wort „Ente“ auswählen
+4. `04-englisch.png` – FillEnglish: „Listen and drag the correct picture“
+5. `05-tierstimme.png` – Sachunterricht: Tierstimme hören und Tier erkennen
+6. `06-code.png` – FillCode: 5×5-Raster mit Programmbefehlen
+7. `07-wimmelwelt.png` – Fills Wimmelwelt: „Am Hafen“ mit Suchauftrag
+8. `08-minigames.png` – Fill Flight, Lemon Jump, Fill Catcher und Wimmelwelt
+9. `09-fuehrerschein.png` – Medien-Führerschein: Wasserfarben-Reise mit Modulen
+10. `10-zertifikat.png` – Ausgestelltes Medien-Führerschein-Zertifikat
+11. `11-avatar-editor.png` – Avatar-Editor „Dein Profil“ mit Live-Vorschau
+12. `12-sticker-album.png` – Sticker-Album mit goldenen Sammel-Stickern
+13. `13-elternbereich.png` – Eltern-Cockpit: adaptiver Wochenplan und Kinderauswahl
+14. `14-lernreport-heatmap.png` – Lernreport: Kompetenz-Heatmap pro Fach und Klasse
+15. `15-lernreport-aufgaben.png` – „Aufgaben, die noch haken“ mit Fehlversuchen
+
+Für Play (maximal 8 pro Gerätetyp) empfiehlt sich die Auswahl 01, 07, 02, 03,
+05, 09, 12 und 13; die übrigen ergänzen Website und itch.io-Galerie.
 
 **Feature-Grafik:** `store/feature-graphic-1024x500.png`
 **Icon:** `store/icon-512.png`
@@ -141,8 +150,8 @@ Die Dateien 01–09 liegen in `store/screenshots/` (1280 × 720).
 
 **Tags:** education, kids, learning, offline, godot, german, elementary-school
 
-**Upload:** `fill-1.3.0-itch-web.zip` (HTML5, 1280×720, Fullscreen).
-Optional zusätzlich `fill-1.3.0-release.apk` als Download.
+**Upload:** `fill-1.3.1-itch-web.zip` (HTML5, 1280×720, Fullscreen).
+Optional zusätzlich `fill-1.3.1-release.apk` als Download.
 
 **Hinweis:** butler aktualisiert nur die Builds. Beschreibung und Screenshots
 müssen im itch.io-Dashboard unter *Edit game* gepflegt werden.
@@ -154,9 +163,11 @@ müssen im itch.io-Dashboard unter *Edit game* gepflegt werden.
 Code, Sachunterricht und Medien – mit echten Tierstimmen, drei Minigames und
 Vorlesefunktion.</p>
 <ul>
-  <li><strong>Neu:</strong> Avatar-Editor mit 379 Bausteinen und 300 Presets</li>
-  <li><strong>Neu:</strong> 40 Sammel-Sticker mit Gold-Glanz und Freischalt-Screen</li>
-  <li><strong>Neu:</strong> Lernmusik, TV-Modus für Minigames und Gyro-Steuerung</li>
+  <li><strong>Neu:</strong> Fills Wimmelwelt mit fünf Wasserfarben-Szenen und eigener Wimmel-Werkstatt</li>
+  <li><strong>Neu:</strong> Notizblatt fürs Rechnen und adaptiver Wochenplan mit Lernreport</li>
+  <li>Avatar-Editor mit 379 Bausteinen und 300 Presets</li>
+  <li>40 Sammel-Sticker mit Gold-Glanz und Freischalt-Screen</li>
+  <li>Lernmusik, TV-Modus für Minigames und Gyro-Steuerung</li>
   <li>Fills Limonaden-Garten als Startbildschirm</li>
   <li>Medien- und Code-Führerschein mit fünf Stufen und Zertifikat</li>
   <li>Sechs Fächer, über 2.000 Aufgaben</li>
@@ -175,6 +186,16 @@ Quellcode: <a href="https://github.com/antopelllo/fill">github.com/antopelllo/fi
 ```
 
 ## Textbausteine für Release-Notes
+
+**1.3.1:**
+
+> Fills Wimmelwelt öffnet mit fünf liebevollen Wasserfarben-Szenen zum Suchen,
+> Finden und Staunen – dazu eine Wimmel-Werkstatt für eigene Bilder. Das neue
+> Notizblatt hilft beim schriftlichen Rechnen, der Lernreport zeigt Kompetenzen
+> als Heatmap und plant die Woche adaptiv für bis zu vier Kinder. Außerdem:
+> neue Aufgaben wie Farben wählen, Zahlenstrahl, Uhr, Waage und Bezahlen sowie
+> 15 frische Produkt-Screenshots. Keine Änderungen an Berechtigungen, Netzwerk
+> oder Tracking.
 
 **1.3.0:**
 

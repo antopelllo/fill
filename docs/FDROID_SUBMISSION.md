@@ -1,6 +1,6 @@
 # F-Droid-Einreichung: Copy-and-paste
 
-Vorher `tools/set_repo_url.sh` ausführen und den Tag `v1.3.0` pushen.
+Vorher `tools/set_repo_url.sh` ausführen und den Tag `v1.3.1` pushen.
 Das RFP-Issue #4891 ist angelegt; dort den neuen Tag/Kommentar ergänzen.
 
 ## RFP-Issue (Text)
@@ -20,8 +20,8 @@ Das RFP-Issue #4891 ist angelegt; dort den neuen Tag/Kommentar ergänzen.
 - **Category:** Education
 - **Source:** https://github.com/antopelllo/fill
 - **Mirror:** (optional) https://codeberg.org/DEINNAME/fill
-- **Tag:** v1.3.0
-- **Version:** 1.3.0 (versionCode 10)
+- **Tag:** v1.3.1
+- **Version:** 1.3.1 (versionCode 11)
 
 ### Beschreibung
 
@@ -63,6 +63,25 @@ eine Einzelfallentscheidung. Der Quellcode bleibt MIT.
 Keine Tracking-/Werbefeatures. Der Code ist MIT; die Kunst-Assets stehen unter
 der Fill Art License 1.0. Falls F-Droid die FAL als „Non-Free Asset“ einstuft,
 ist das die einzige Einschränkung.
+```
+
+## Kommentar zum RFP-Issue #4891 (1.3.1)
+
+```markdown
+Update: Fill 1.3.1 ist veröffentlicht.
+
+- Tag: v1.3.1
+- Version: 1.3.1 (versionCode 11)
+- Änderungen: Fills Wimmelwelt mit fünf Szenen und Wimmel-Werkstatt,
+  Notizblatt fürs Rechnen, adaptiver Wochenplan/Lernreport mit bis zu vier
+  Kindern, neue Aufgabentypen (Farben, Zahlenstrahl, Uhr, Waage, Bezahlen),
+  modularer Code und 15 neue Produkt-Screenshots.
+- Lizenzen: Quellcode MIT; Recraft-Kunst-Assets unter Fill Art License 1.0
+  (Weitergabe und kommerzielle Nutzung erlaubt, kein KI-Training).
+- Android weiterhin ohne Internet-Berechtigung, ohne Tracking, System-TTS.
+
+Die aktualisierten Metadaten liegen im Repo unter
+`fdroid/org.fill.learning.yml` (Build für v1.3.1/versionCode 11).
 ```
 
 ## Kommentar zum RFP-Issue #4891 (1.3.0)

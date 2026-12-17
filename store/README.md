@@ -17,7 +17,8 @@ Wasserfarben-Fill-Posen und Noto Sans reproduzierbar neu gebaut.
 
 ## Screenshots
 
-Fertige Aufnahmen aus der App (1280×720, 16:9) liegen in
+Fertige Aufnahmen aus der App (1280×720, 16:9), neu aufgenommen mit
+`tools/_shot_product.gd` (Motto „komplette Produkt-Tour“). Sie liegen in
 `store/screenshots/`:
 
 > `docs/screenshots/` enthält dieselben Dateien für die GitHub-Pages-Seite und
@@ -26,15 +27,21 @@ Fertige Aufnahmen aus der App (1280×720, 16:9) liegen in
 
 | Datei | Motiv |
 |---|---|
-| `01-hauptmenue.png` | Fills Limonaden-Garten: Startbildschirm mit sechs Fächer-Schildern |
-| `02-mathe.png` | Mathe-Aufgabe mit Zahlenblock |
-| `03-tierstimme.png` | Tierstimmen-Aufgabe (Hören → Bild wählen) |
-| `04-minigames.png` | Minigame-Auswahl (Fill Flight, Lemon Jump, Fill Catcher) |
-| `05-fuehrerschein.png` | Medien-Führerschein: Wasserfarben-Reise mit Modulen und Prüfungsflagge |
-| `06-zertifikat.png` | Ausgestelltes Zertifikat mit Modulen und Stempel |
-| `07-elternbereich.png` | Eltern-Cockpit: adaptiver Wochenplan, Kinderauswahl, Einstellungen |
-| `08-lernreport-heatmap.png` | Lernreport: Kompetenz-Heatmap pro Fach und Klasse |
-| `09-lernreport-aufgaben.png` | Aufgaben, die noch haken: konkrete Aufgaben mit Fehlversuchen |
+| `01-hauptmenue.png` | Fills Limonaden-Garten: Startbildschirm mit sechs Fächer-Schildern, Tagesziel und Stickern |
+| `02-mathe.png` | FillMath: „Wie viel ist 7 + 5?“ mit Zahlenblock und Antwort 12 |
+| `03-deutsch.png` | FillDeutsch: Bild zum Wort „Ente“ aus vier Tierbildern wählen |
+| `04-englisch.png` | FillEnglish: „Listen and drag the correct picture“ mit Kleidungsstücken |
+| `05-tierstimme.png` | Sachunterricht: Tierstimme hören und Tier erkennen |
+| `06-code.png` | FillCode: 5×5-Raster mit Programmbefehlen für den Weg zum Ziel |
+| `07-wimmelwelt.png` | Fills Wimmelwelt: „Am Hafen“ mit Suchauftrag, Zielbildern und Fortschritt |
+| `08-minigames.png` | Minigame-Auswahl: Fill Flight, Lemon Jump, Fill Catcher und Wimmelwelt |
+| `09-fuehrerschein.png` | Medien-Führerschein: Wasserfarben-Reise mit Modulen und Prüfungsflagge |
+| `10-zertifikat.png` | Ausgestelltes Medien-Führerschein-Zertifikat mit Modulen und Stempel |
+| `11-avatar-editor.png` | Avatar-Editor „Dein Profil“ mit Live-Vorschau und Kleidungsauswahl |
+| `12-sticker-album.png` | Sticker-Album mit goldenen Sammel-Stickern, NEU-Badges und Fortschritt |
+| `13-elternbereich.png` | Elternbereich: adaptiver Wochenplan, Kinderauswahl und Einstellungen |
+| `14-lernreport-heatmap.png` | Lernreport: Kompetenz-Heatmap pro Fach und Klasse |
+| `15-lernreport-aufgaben.png` | „Aufgaben, die noch haken“ mit Fach, Thema und Fehlversuchen |
 
 Play Store verlangt mindestens **2 Querformat-Screenshots**, empfohlen 16:9,
 mindestens 320 px, maximal 3840 px pro Seite. Die Dateien können direkt
