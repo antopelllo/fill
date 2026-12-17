@@ -21,8 +21,8 @@ var _subject_id := "fill_deutsch"
 var _grade := 1
 var _subject_option: OptionButton
 var _grade_option: OptionButton
-var _filter_hint: Label
-var _collection_list: VBoxContainer
+
+
 var _empty_state: VBoxContainer
 var _editor_root: VBoxContainer
 var _collection_title_edit: LineEdit
@@ -74,7 +74,7 @@ var _draft: Dictionary = {}
 var _type_ids: Array[String] = []
 var _suppress_type_signal := false
 var _suppress_filter_signal := false
-var _collection_buttons: Dictionary = {}
+var _collection_browser: CollectionBrowser
 var _field_controls: Dictionary = {}
 var _asset_controls: Dictionary = {}
 var _choice_rows: Array[Dictionary] = []
@@ -224,44 +224,10 @@ func _build_header(root: VBoxContainer) -> void:
 
 
 func _build_sidebar(main: HBoxContainer) -> void:
-	var card := PanelContainer.new()
-	card.custom_minimum_size = Vector2(330, 0)
-	card.add_theme_stylebox_override("panel", FillTheme.card_style())
-	main.add_child(card)
-	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 8)
-	card.add_child(box)
-	var title := Label.new()
-	title.text = "Eigene Aufgabensammlungen"
-	FillTheme.style_title(title, 21, FillTheme.TEAL_DEEP)
-	box.add_child(title)
-	_filter_hint = Label.new()
-	_filter_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	FillTheme.style_label(_filter_hint, 13, FillTheme.MUTED, false)
-	box.add_child(_filter_hint)
-	var scroll := TouchScrollContainer.new()
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	box.add_child(scroll)
-	_collection_list = VBoxContainer.new()
-	_collection_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_collection_list.add_theme_constant_override("separation", 6)
-	scroll.add_child(_collection_list)
-	var new_button := Button.new()
-	new_button.text = "+ Neue Sammlung"
-	new_button.custom_minimum_size = Vector2(0, 48)
-	new_button.focus_mode = Control.FOCUS_ALL
-	new_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	new_button.tooltip_text = "Neue Aufgabensammlung für das gewählte Fach anlegen"
-	FillTheme.apply_button_skin(new_button, FillTheme.TEAL_STRONG, FillTheme.WHITE, 18)
-	FillTheme.style_button_text(new_button, 17, FillTheme.WHITE)
-	new_button.pressed.connect(_on_new_collection_pressed)
-	box.add_child(new_button)
-	var hint := Label.new()
-	hint.text = "Jede Sammlung wird gespeichert und dem Fach hinzugefügt."
-	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	FillTheme.style_label(hint, 12, FillTheme.MUTED, false)
-	box.add_child(hint)
+	_collection_browser = CollectionBrowser.new()
+	_collection_browser.collection_selected.connect(_on_collection_selected)
+	_collection_browser.new_collection_requested.connect(_on_new_collection_pressed)
+	main.add_child(_collection_browser)
 
 
 func _build_editor(main: HBoxContainer) -> void:
@@ -1825,50 +1791,20 @@ func _persist_before_filter_change() -> void:
 
 
 func _refresh_collection_list() -> void:
-	for child in _collection_list.get_children():
-		_collection_list.remove_child(child)
-		child.queue_free()
-	_collection_buttons.clear()
-	_filter_hint.text = "%s · %s" % [_subject_display(), GRADE_LABELS[clampi(_grade, 0, 4)]]
-	var collections := TaskLibrary.get_collections(_subject_id, _grade)
-	if collections.is_empty():
-		var empty := Label.new()
-		empty.text = "Noch keine eigene Sammlung für dieses Fach."
-		empty.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		FillTheme.style_label(empty, 14, FillTheme.MUTED, false)
-		_collection_list.add_child(empty)
+	if _collection_browser == null:
 		return
-	for payload in collections:
-		var path := str(payload.get("_generated_path", ""))
-		var sections: Variant = payload.get("sections", [])
-		if not (sections is Array) or (sections as Array).is_empty():
-			continue
-		var section := (sections as Array)[0] as Dictionary
-		var task_count := 0
-		var raw_tasks: Variant = section.get("tasks", [])
-		if raw_tasks is Array:
-			task_count = (raw_tasks as Array).size()
-		var button := Button.new()
-		button.text = "%s  ·  %d %s" % [str(section.get("title", "Sammlung")), task_count, "Aufgabe" if task_count == 1 else "Aufgaben"]
-		button.custom_minimum_size = Vector2(0, 48)
-		button.focus_mode = Control.FOCUS_ALL
-		button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-		button.tooltip_text = path
-		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		button.pressed.connect(_on_collection_selected.bind(path))
-		_collection_list.add_child(button)
-		_collection_buttons[path] = button
-	_update_collection_button_styles()
+	_collection_browser.refresh(
+		_subject_id,
+		_grade,
+		_subject_display(),
+		GRADE_LABELS[clampi(_grade, 0, 4)],
+		_collection_path
+	)
 
 
 func _update_collection_button_styles() -> void:
-	for path in _collection_buttons.keys():
-		var button := _collection_buttons[path] as Button
-		if button == null:
-			continue
-		var selected := str(path) == _collection_path
-		FillTheme.apply_button_skin(button, FillTheme.TEAL_STRONG if selected else FillTheme.WHITE, FillTheme.WHITE if selected else FillTheme.INK, 14)
-		FillTheme.style_button_text(button, 14, FillTheme.WHITE if selected else FillTheme.INK)
+	if _collection_browser != null:
+		_collection_browser.update_styles(_collection_path)
 
 
 func _show_empty_state() -> void:
@@ -1892,15 +1828,15 @@ func _on_collection_selected(path: String) -> void:
 		return
 	if not _collection.is_empty() and _collection_dirty and not _collection.get("tasks", []).is_empty():
 		_persist_collection(true)
-	var payload := TaskLibrary.get_collection(path)
+	var payload := CollectionStore.load_collection(path)
 	if payload.is_empty():
 		_set_status("Sammlung konnte nicht gelesen werden.", true)
 		return
-	var sections: Variant = payload.get("sections", [])
-	if not (sections is Array) or (sections as Array).is_empty():
+	var section := CollectionStore.first_section(payload)
+	if section.is_empty():
 		_set_status("Sammlung enthält keinen Abschnitt.", true)
 		return
-	_collection = ((sections as Array)[0] as Dictionary).duplicate(true)
+	_collection = section
 	_collection_path = path
 	_collection_subject = str(payload.get("subject", _subject_id))
 	_collection_grade = int(payload.get("grade", _grade))
@@ -1923,13 +1859,7 @@ func _on_new_collection_pressed() -> void:
 	_collection_grade = _grade
 	_collection_path = ""
 	_collection_created_at = Time.get_datetime_string_from_system(true)
-	_collection = {
-		"id": TaskLibrary.make_section_id(_collection_subject, _collection_grade),
-		"title": "Neue Sammlung",
-		"instruction": "",
-		"type": "choice",
-		"tasks": []
-	}
+	_collection = CollectionStore.create_collection(_collection_subject, _collection_grade)
 	_collection_dirty = true
 	_collection_title_edit.text = str(_collection.get("title", ""))
 	_collection_instruction_edit.text = ""
@@ -1955,21 +1885,18 @@ func _on_collection_meta_changed(_text: String) -> void:
 func _persist_collection(silent: bool) -> bool:
 	if _collection.is_empty():
 		return false
-	var tasks: Variant = _collection.get("tasks", [])
-	if not (tasks is Array) or (tasks as Array).is_empty():
-		_set_status("Bitte zuerst mindestens eine Aufgabe anlegen.", true)
-		return false
-	_collection["title"] = _collection_title_edit.text.strip_edges()
-	if str(_collection["title"]).is_empty():
-		_collection["title"] = "Eigene Aufgaben"
-	_collection["instruction"] = _collection_instruction_edit.text.strip_edges()
-	_collection["type"] = str(_collection.get("type", "choice"))
-	_collection["_created_at"] = _collection_created_at
-	var result := TaskLibrary.save_collection(_collection_subject, _collection_grade, _collection, _collection_path)
+	var result := CollectionStore.save_collection(
+		_collection,
+		_collection_subject,
+		_collection_grade,
+		_collection_path,
+		_collection_title_edit.text,
+		_collection_instruction_edit.text,
+		_collection_created_at
+	)
 	if not bool(result.get("ok", false)):
 		_set_status(str(result.get("message", "Speichern fehlgeschlagen.")), true)
 		return false
-	var old_path := _collection_path
 	_collection_path = str(result.get("path", _collection_path))
 	_collection_dirty = false
 	_refresh_collection_list()
@@ -1977,8 +1904,6 @@ func _persist_collection(silent: bool) -> bool:
 	_set_status(str(result.get("message", "Sammlung gespeichert.")), false)
 	if not silent:
 		SFXManager.play_success()
-	if not old_path.is_empty() and old_path != _collection_path:
-		pass
 	return true
 
 
@@ -1990,31 +1915,14 @@ func _on_play_collection_pressed() -> void:
 	if _collection_path.is_empty() or _collection_dirty:
 		if not _persist_collection(true):
 			return
-	var payload := TaskLibrary.get_collection(_collection_path)
+	var payload := CollectionStore.load_collection(_collection_path)
 	if payload.is_empty():
 		_set_status("Die Sammlung konnte nicht geladen werden.", true)
 		return
-	var sections_value: Variant = payload.get("sections", [])
-	if not (sections_value is Array) or (sections_value as Array).is_empty():
+	var entry := CollectionStore.build_launch_entry(payload, _collection_path, _collection_subject, _collection_grade)
+	if entry.is_empty():
 		_set_status("Die Sammlung enthält keinen Abschnitt.", true)
 		return
-	var section: Dictionary = (sections_value as Array)[0] as Dictionary
-	var entry := {
-		"source": "parent",
-		"subject_id": str(payload.get("subject", _collection_subject)),
-		"grade": int(payload.get("grade", _collection_grade)),
-		"section_id": str(section.get("id", "")),
-		"title": str(section.get("title", "Eigene Aufgaben")),
-		"task_count": (section.get("tasks", []) as Array).size(),
-		"created_at": str(payload.get("created_at", "")),
-		"updated_at": str(payload.get("updated_at", "")),
-		"path": _collection_path,
-		"language": str(payload.get("language", "de")),
-		"source_label": "Eltern",
-		"pack_id": "",
-		"pack_title": "",
-		"pack_author": ""
-	}
 	if not LessonLaunchManager.start_lesson(entry):
 		_set_status("Die Lektion konnte nicht gestartet werden.", true)
 
@@ -2037,7 +1945,7 @@ func _delete_current_collection() -> void:
 	if _collection_path.is_empty():
 		_show_empty_state()
 		return
-	if TaskLibrary.delete_collection(_collection_path):
+	if CollectionStore.delete_collection(_collection_path):
 		SFXManager.play_success()
 		_show_empty_state()
 		_refresh_collection_list()
@@ -2160,13 +2068,8 @@ func _on_wimmel_editor_closed() -> void:
 
 func _on_duplicate_task_pressed(index: int) -> void:
 	SFXManager.play_click()
-	var tasks: Variant = _collection.get("tasks", [])
-	if not (tasks is Array) or index < 0 or index >= (tasks as Array).size():
+	if not CollectionStore.duplicate_task(_collection, index):
 		return
-	var copy := ((tasks as Array)[index] as Dictionary).duplicate(true)
-	copy["id"] = TaskLibrary.make_task_id(str(_collection.get("id", "")), tasks as Array)
-	(tasks as Array).append(copy)
-	_collection["tasks"] = tasks
 	_collection_dirty = true
 	if not _collection_path.is_empty():
 		_persist_collection(true)
