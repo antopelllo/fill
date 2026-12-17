@@ -51,10 +51,16 @@ var _save_timer: Timer
 var _save_path := SAVE_PATH
 var _tmp_path := TMP_PATH
 var _bak_path := BAK_PATH
+var _profile_store: ProfileStore
+var _daily_store: DailyStatsStore
 
 
 func _ready() -> void:
 	_apply_test_paths()
+	_profile_store = ProfileStore.new()
+	_profile_store.host = self
+	_daily_store = DailyStatsStore.new()
+	_daily_store.host = self
 	_save_timer = Timer.new()
 	_save_timer.name = "SaveDebounce"
 	_save_timer.one_shot = true
@@ -83,19 +89,9 @@ func _notification(what: int) -> void:
 
 
 func load_data() -> void:
-	var loaded: Variant = null
-	var source := ""
-	loaded = _read_json(_save_path)
-	if loaded is Dictionary:
-		source = _save_path
-	if not (loaded is Dictionary):
-		loaded = _read_json(_bak_path)
-		if loaded is Dictionary:
-			source = _bak_path
-	if not (loaded is Dictionary):
-		loaded = _read_json(_tmp_path)
-		if loaded is Dictionary:
-			source = _tmp_path
+	var result := SaveStore.load_with_fallback(_save_path, _bak_path, _tmp_path)
+	var loaded: Variant = result.get("loaded", null)
+	var source := str(result.get("source", ""))
 	if loaded is Dictionary:
 		_data = _merge_dicts(loaded as Dictionary, _build_defaults())
 		var migrated := _migrate_data()
@@ -214,34 +210,7 @@ func save_data() -> bool:
 		return false
 	if _save_timer != null:
 		_save_timer.stop()
-	var file := FileAccess.open(_tmp_path, FileAccess.WRITE)
-	if file == null:
-		push_error("SaveManager: Kann %s nicht schreiben." % _tmp_path)
-		return false
-	file.store_string(JSON.stringify(_data, "\t", false))
-	file.flush()
-	file.close()
-	var verify: Variant = _read_json(_tmp_path)
-	if not (verify is Dictionary):
-		push_error("SaveManager: Temporäre Speicherdatei ist ungültig.")
-		return false
-	if FileAccess.file_exists(_save_path):
-		if FileAccess.file_exists(_bak_path):
-			DirAccess.remove_absolute(_bak_path)
-		var backup_error := DirAccess.copy_absolute(_save_path, _bak_path)
-		if backup_error != OK:
-			push_warning("SaveManager: Backup fehlgeschlagen (%s)." % error_string(backup_error))
-		if FileAccess.file_exists(_save_path):
-			DirAccess.remove_absolute(_save_path)
-	var rename_error := DirAccess.rename_absolute(_tmp_path, _save_path)
-	if rename_error != OK:
-		push_error("SaveManager: Atomares Umbenennen fehlgeschlagen (%s)." % error_string(rename_error))
-		# Nie direkt über den alten Spielstand schreiben: Backup zurückholen und
-		# die geprüfte .tmp-Datei für den nächsten Start liegen lassen.
-		if FileAccess.file_exists(_bak_path) and not FileAccess.file_exists(_save_path):
-			var restore_error := DirAccess.copy_absolute(_bak_path, _save_path)
-			if restore_error != OK:
-				push_error("SaveManager: Backup-Wiederherstellung fehlgeschlagen (%s)." % error_string(restore_error))
+	if not SaveStore.save_data(_data, _save_path, _tmp_path, _bak_path):
 		return false
 	data_saved.emit()
 	return true
@@ -285,223 +254,78 @@ func reset_progress() -> void:
 
 
 func get_child_profiles() -> Array[Dictionary]:
-	var result: Array[Dictionary] = []
-	var raw: Variant = _data.get("children", [])
-	if not (raw is Array):
-		return result
-	var active_id := get_active_child_id()
-	var profile := get_profile()
-	var profile_name := str(profile.get("name", "")).strip_edges()
-	for entry in raw as Array:
-		if not (entry is Dictionary):
-			continue
-		var child := (entry as Dictionary).duplicate(true)
-		if str(child.get("id", "")) == active_id:
-			if not profile_name.is_empty():
-				child["name"] = profile_name
-			child["avatar"] = get_profile_avatar()
-			child["grade"] = get_selected_grade()
-			child["active"] = true
-		else:
-			child["active"] = false
-		result.append(child)
-	return result
+	if _profile_store == null:
+		return []
+	var __result: Array[Dictionary] = _profile_store.call("get_child_profiles")
+	return __result
 
 
 func get_active_child_id() -> String:
-	return str(_data.get("active_child_id", ""))
+	if _profile_store == null:
+		return ""
+	var __result: String = _profile_store.call("get_active_child_id")
+	return __result
 
 
 func get_child_limit() -> int:
-	return CHILD_LIMIT
+	if _profile_store == null:
+		return 0
+	var __result: int = _profile_store.call("get_child_limit")
+	return __result
 
 
 func get_active_child() -> Dictionary:
-	var active_id := get_active_child_id()
-	for child in get_child_profiles():
-		if str(child.get("id", "")) == active_id:
-			return child
-	return {}
+	if _profile_store == null:
+		return {}
+	var __result: Dictionary = _profile_store.call("get_active_child")
+	return __result
 
 
 func add_child_profile(display_name: String, avatar: String = "avatar_001", grade: int = 0) -> String:
-	var children := get_child_profiles()
-	if children.size() >= CHILD_LIMIT:
+	if _profile_store == null:
 		return ""
-	_store_active_child()
-	var id := _new_child_id()
-	var safe_name := display_name.strip_edges().substr(0, 18)
-	if safe_name.is_empty():
-		safe_name = "Kind %d" % (children.size() + 1)
-	var snapshot := _default_child_snapshot(safe_name, avatar, grade)
-	var snapshots: Dictionary = _data.get("child_snapshots", {})
-	snapshots[id] = snapshot
-	_data["child_snapshots"] = snapshots
-	var raw: Array = _data.get("children", [])
-	raw.append({
-		"id": id,
-		"name": safe_name,
-		"avatar": avatar if is_valid_avatar(avatar) and avatar != "custom" else "avatar_001",
-		"grade": clampi(grade, 0, 4),
-		"created": int(Time.get_unix_time_from_system())
-	})
-	_data["children"] = raw
-	_data["active_child_id"] = id
-	_apply_child_snapshot(snapshot)
-	save_data()
-	children_changed.emit()
-	child_switched.emit(id)
-	data_loaded.emit()
-	return id
+	var __result: String = _profile_store.call("add_child_profile", display_name, avatar, grade)
+	return __result
 
 
 func switch_child(child_id: String) -> bool:
-	if child_id.is_empty() or child_id == get_active_child_id():
+	if _profile_store == null:
 		return false
-	var snapshots: Dictionary = _data.get("child_snapshots", {})
-	if not snapshots.has(child_id):
-		return false
-	_store_active_child()
-	snapshots = _data.get("child_snapshots", {})
-	var snapshot: Variant = snapshots.get(child_id, {})
-	if not (snapshot is Dictionary):
-		return false
-	_apply_child_snapshot(snapshot as Dictionary)
-	_data["active_child_id"] = child_id
-	_sync_active_child_meta()
-	save_data()
-	children_changed.emit()
-	child_switched.emit(child_id)
-	data_loaded.emit()
-	return true
+	var __result: bool = _profile_store.call("switch_child", child_id)
+	return __result
 
 
 func remove_child_profile(child_id: String) -> bool:
-	if child_id.is_empty():
+	if _profile_store == null:
 		return false
-	var raw: Variant = _data.get("children", [])
-	if not (raw is Array):
-		return false
-	var children := raw as Array
-	if children.size() <= 1:
-		return false
-	var remove_index := -1
-	for index in children.size():
-		if children[index] is Dictionary and str((children[index] as Dictionary).get("id", "")) == child_id:
-			remove_index = index
-			break
-	if remove_index < 0:
-		return false
-	var was_active := child_id == get_active_child_id()
-	if not was_active:
-		_store_active_child()
-	var snapshots: Dictionary = _data.get("child_snapshots", {})
-	snapshots.erase(child_id)
-	children.remove_at(remove_index)
-	_data["children"] = children
-	_data["child_snapshots"] = snapshots
-	if was_active:
-		var next_id := ""
-		for entry in children:
-			if entry is Dictionary:
-				next_id = str((entry as Dictionary).get("id", ""))
-				if not next_id.is_empty():
-					break
-		if next_id.is_empty():
-			return false
-		_data["active_child_id"] = next_id
-		var next_snapshot_value: Variant = snapshots.get(next_id, {})
-		var next_snapshot: Dictionary = next_snapshot_value if next_snapshot_value is Dictionary else {}
-		_apply_child_snapshot(next_snapshot)
-		_sync_active_child_meta()
-		save_data()
-		children_changed.emit()
-		child_switched.emit(next_id)
-		data_loaded.emit()
-	else:
-		_sync_active_child_meta()
-		save_data()
-		children_changed.emit()
-	return true
+	var __result: bool = _profile_store.call("remove_child_profile", child_id)
+	return __result
 
 
 func _store_active_child() -> void:
-	var active_id := get_active_child_id()
-	if active_id.is_empty():
-		return
-	var snapshot: Dictionary = {}
-	for key in CHILD_SCOPED_KEYS:
-		var value: Variant = _data.get(key, null)
-		snapshot[key] = value.duplicate(true) if value is Dictionary or value is Array else value
-	var snapshots: Dictionary = _data.get("child_snapshots", {})
-	snapshots[active_id] = snapshot
-	_data["child_snapshots"] = snapshots
-	_sync_active_child_meta()
+	_profile_store.call("_store_active_child")
 
 
 func _apply_child_snapshot(snapshot: Dictionary) -> void:
-	var defaults := _build_defaults()
-	for key in CHILD_SCOPED_KEYS:
-		var value: Variant = snapshot.get(key, defaults.get(key, null))
-		_data[key] = value.duplicate(true) if value is Dictionary or value is Array else value
-	_data["profile"] = _merge_dicts(
-		_data.get("profile", {}) as Dictionary if _data.get("profile", {}) is Dictionary else {},
-		defaults.get("profile", {}) as Dictionary
-	)
+	_profile_store.call("_apply_child_snapshot", snapshot)
 
 
 func _default_child_snapshot(display_name: String, avatar: String, grade: int) -> Dictionary:
-	var defaults := _build_defaults()
-	var snapshot: Dictionary = {}
-	for key in CHILD_SCOPED_KEYS:
-		var value: Variant = defaults.get(key, null)
-		snapshot[key] = value.duplicate(true) if value is Dictionary or value is Array else value
-	var safe_avatar := avatar if is_valid_avatar(avatar) and avatar != "custom" else "avatar_001"
-	snapshot["profile"] = {
-		"name": display_name.strip_edges().substr(0, 18),
-		"avatar": safe_avatar,
-		"onboarded": true
-	}
-	snapshot["selected_grade"] = clampi(grade, 0, 4)
-	return snapshot
+	if _profile_store == null:
+		return {}
+	var __result: Dictionary = _profile_store.call("_default_child_snapshot", display_name, avatar, grade)
+	return __result
 
 
 func _sync_active_child_meta() -> void:
-	var active_id := get_active_child_id()
-	if active_id.is_empty():
-		return
-	var raw: Variant = _data.get("children", [])
-	if not (raw is Array):
-		return
-	var children := raw as Array
-	var profile := get_profile()
-	var profile_name := str(profile.get("name", "")).strip_edges()
-	for index in children.size():
-		if not (children[index] is Dictionary):
-			continue
-		var entry := children[index] as Dictionary
-		if str(entry.get("id", "")) != active_id:
-			continue
-		if not profile_name.is_empty():
-			entry["name"] = profile_name
-		entry["avatar"] = get_profile_avatar()
-		entry["grade"] = get_selected_grade()
-		children[index] = entry
-		break
-	_data["children"] = children
+	_profile_store.call("_sync_active_child_meta")
 
 
 func _new_child_id() -> String:
-	var raw: Variant = _data.get("children", [])
-	var highest := 0
-	if raw is Array:
-		for entry in raw as Array:
-			if not (entry is Dictionary):
-				continue
-			var id := str((entry as Dictionary).get("id", ""))
-			if id.begins_with("child_") and id.substr(6).is_valid_int():
-				highest = maxi(highest, int(id.substr(6)))
-	return "child_%d" % (highest + 1)
+	if _profile_store == null:
+		return ""
+	var __result: String = _profile_store.call("_new_child_id")
+	return __result
 
 
 func get_data() -> Dictionary:
@@ -652,145 +476,86 @@ func complete_profile_setup(name: String, avatar: String, grade: int, avatar_con
 
 
 func _today_key() -> String:
-	return Time.get_date_string_from_system()
+	if _daily_store == null:
+		return ""
+	var __result: String = _daily_store.call("_today_key")
+	return __result
 
 
 func _daily_defaults() -> Dictionary:
-	return {"date": "", "questions": 0, "correct": 0, "sections": 0, "time_seconds": 0}
+	if _daily_store == null:
+		return {}
+	var __result: Dictionary = _daily_store.call("_daily_defaults")
+	return __result
 
 
 func get_daily_stats() -> Dictionary:
-	var stats: Dictionary = get_section("daily_stats")
-	if str(stats.get("date", "")) != _today_key():
-		stats = _daily_defaults()
-		stats["date"] = _today_key()
-		_data["daily_stats"] = stats
-		request_save()
-	for key in _daily_defaults().keys():
-		if not stats.has(key):
-			stats[key] = _daily_defaults()[key]
-	return stats.duplicate(true)
+	if _daily_store == null:
+		return {}
+	var __result: Dictionary = _daily_store.call("get_daily_stats")
+	return __result
 
 
 func _daily_history_entry(history: Dictionary, date_key: String) -> Dictionary:
-	var entry: Variant = history.get(date_key, null)
-	if not (entry is Dictionary):
-		entry = _daily_defaults()
-		(entry as Dictionary)["date"] = date_key
-	return (entry as Dictionary).duplicate(true)
+	if _daily_store == null:
+		return {}
+	var __result: Dictionary = _daily_store.call("_daily_history_entry", history, date_key)
+	return __result
 
 
 func _store_daily_history(date_key: String, entry: Dictionary) -> void:
-	var history: Dictionary = get_root("daily_history", {})
-	if not (history is Dictionary):
-		history = {}
-	history[date_key] = entry.duplicate(true)
-	var keys: Array = history.keys()
-	keys.sort()
-	while keys.size() > DAILY_HISTORY_DAYS:
-		history.erase(str(keys[0]))
-		keys.pop_front()
-	_data["daily_history"] = history
+	_daily_store.call("_store_daily_history", date_key, entry)
 
 
 func record_daily_answer(correct: bool) -> void:
-	var stats := get_daily_stats()
-	stats["questions"] = int(stats.get("questions", 0)) + 1
-	if correct:
-		stats["correct"] = int(stats.get("correct", 0)) + 1
-	_data["daily_stats"] = stats
-	var date_key := _today_key()
-	var history: Dictionary = get_root("daily_history", {})
-	if not (history is Dictionary):
-		history = {}
-	var day := _daily_history_entry(history, date_key)
-	day["questions"] = int(day.get("questions", 0)) + 1
-	if correct:
-		day["correct"] = int(day.get("correct", 0)) + 1
-	_store_daily_history(date_key, day)
-	request_save()
+	_daily_store.call("record_daily_answer", correct)
 
 
 func record_daily_section() -> void:
-	var stats := get_daily_stats()
-	stats["sections"] = int(stats.get("sections", 0)) + 1
-	_data["daily_stats"] = stats
-	var date_key := _today_key()
-	var history: Dictionary = get_root("daily_history", {})
-	if not (history is Dictionary):
-		history = {}
-	var day := _daily_history_entry(history, date_key)
-	day["sections"] = int(day.get("sections", 0)) + 1
-	_store_daily_history(date_key, day)
-	request_save()
+	_daily_store.call("record_daily_section")
 
 
 func record_daily_time(seconds: float) -> void:
-	var rounded := maxi(0, int(round(seconds)))
-	if rounded <= 0:
-		return
-	var stats := get_daily_stats()
-	stats["time_seconds"] = int(stats.get("time_seconds", 0)) + rounded
-	_data["daily_stats"] = stats
-	var date_key := _today_key()
-	var history: Dictionary = get_root("daily_history", {})
-	if not (history is Dictionary):
-		history = {}
-	var day := _daily_history_entry(history, date_key)
-	day["time_seconds"] = int(day.get("time_seconds", 0)) + rounded
-	_store_daily_history(date_key, day)
-	request_save()
+	_daily_store.call("record_daily_time", seconds)
 
 
 func get_daily_history() -> Dictionary:
-	var value: Variant = get_root("daily_history", {})
-	return (value as Dictionary).duplicate(true) if value is Dictionary else {}
+	if _daily_store == null:
+		return {}
+	var __result: Dictionary = _daily_store.call("get_daily_history")
+	return __result
 
 
 func get_recent_days(day_count: int = 7) -> Array[Dictionary]:
-	var result: Array[Dictionary] = []
-	var history := get_daily_history()
-	var now := int(Time.get_unix_time_from_system())
-	var zone := Time.get_time_zone_from_system()
-	var bias_seconds := int(zone.get("bias", 0)) * 60
-	var weekday_labels := ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"]
-	for offset in range(maxi(1, day_count) - 1, -1, -1):
-		var local_unix_day := now + bias_seconds - offset * 86400
-		var date_key := Time.get_date_string_from_unix_time(local_unix_day)
-		var entry := _daily_history_entry(history, date_key)
-		var datetime := Time.get_datetime_dict_from_unix_time(local_unix_day)
-		entry["date"] = date_key
-		entry["weekday"] = weekday_labels[clampi(int(datetime.get("weekday", 0)), 0, 6)]
-		result.append(entry)
-	return result
+	if _daily_store == null:
+		return []
+	var __result: Array[Dictionary] = _daily_store.call("get_recent_days", day_count)
+	return __result
 
 
 func get_recent_totals(day_count: int = 7) -> Dictionary:
-	var totals := {"questions": 0, "correct": 0, "sections": 0, "time_seconds": 0, "active_days": 0}
-	for day in get_recent_days(day_count):
-		var questions := int(day.get("questions", 0))
-		var time_seconds := int(day.get("time_seconds", 0))
-		if questions <= 0 and time_seconds <= 0 and int(day.get("sections", 0)) <= 0:
-			continue
-		totals["questions"] += questions
-		totals["correct"] += int(day.get("correct", 0))
-		totals["sections"] += int(day.get("sections", 0))
-		totals["time_seconds"] += time_seconds
-		totals["active_days"] += 1
-	return totals
+	if _daily_store == null:
+		return {}
+	var __result: Dictionary = _daily_store.call("get_recent_totals", day_count)
+	return __result
 
 
 func get_daily_goal() -> int:
-	return DAILY_GOAL_TASKS
+	if _daily_store == null:
+		return 0
+	var __result: int = _daily_store.call("get_daily_goal")
+	return __result
 
 
 func get_daily_learning_minutes() -> int:
-	return clampi(int(_data.get("daily_learning_minutes", 15)), 5, 60)
+	if _daily_store == null:
+		return 0
+	var __result: int = _daily_store.call("get_daily_learning_minutes")
+	return __result
 
 
 func set_daily_learning_minutes(minutes: int) -> void:
-	_data["daily_learning_minutes"] = clampi(minutes, 5, 60)
-	request_save()
+	_daily_store.call("set_daily_learning_minutes", minutes)
 
 
 func get_completed_sections() -> int:
@@ -863,13 +628,7 @@ func verify_pin(pin: String) -> bool:
 		return false
 	if _pin_lock_remaining(parent) > 0:
 		return false
-	var salt := Marshalls.base64_to_raw(str(parent.get("pin_salt", "")))
-	var expected := Marshalls.base64_to_raw(str(parent.get("pin_hash", "")))
-	if salt.is_empty() or expected.is_empty():
-		return false
-	var iterations := maxi(1, int(parent.get("pin_iterations", PIN_ITERATIONS)))
-	var actual := _pbkdf2_sha256(pin.strip_edges(), salt, iterations)
-	return constant_time_compare_bytes(expected, actual)
+	return PinService.verify_hash(pin.strip_edges(), parent, PIN_ITERATIONS)
 
 
 func reset_pin_failures() -> void:
@@ -928,41 +687,19 @@ func _expire_pin_lock(parent: Dictionary) -> void:
 
 
 func _make_pin_record(pin: String) -> Dictionary:
-	var salt := Crypto.new().generate_random_bytes(PIN_SALT_BYTES)
-	var digest := _pbkdf2_sha256(pin, salt, PIN_ITERATIONS)
-	return {
-		"pin_salt": Marshalls.raw_to_base64(salt),
-		"pin_hash": Marshalls.raw_to_base64(digest),
-		"pin_iterations": PIN_ITERATIONS,
-		"pin_version": PIN_HASH_VERSION
-	}
+	return PinService.make_record(pin, PIN_ITERATIONS, PIN_HASH_VERSION)
 
 
 func _pbkdf2_sha256(password: String, salt: PackedByteArray, iterations: int) -> PackedByteArray:
-	var crypto := Crypto.new()
-	var key := password.to_utf8_buffer()
-	var block_salt := salt.duplicate()
-	block_salt.append_array(PackedByteArray([0, 0, 0, 1]))
-	var u := crypto.hmac_digest(HashingContext.HASH_SHA256, key, block_salt)
-	var result := u.duplicate()
-	for i in range(1, iterations):
-		u = crypto.hmac_digest(HashingContext.HASH_SHA256, key, u)
-		for j in result.size():
-			result[j] = result[j] ^ u[j]
-	return result
+	return PinService.pbkdf2_sha256(password, salt, iterations)
 
 
 func constant_time_compare_bytes(a: PackedByteArray, b: PackedByteArray) -> bool:
-	if a.size() != b.size():
-		return false
-	var diff := 0
-	for i in a.size():
-		diff |= int(a[i]) ^ int(b[i])
-	return diff == 0
+	return PinService.constant_time_compare_bytes(a, b)
 
 
 func constant_time_compare_str(a: String, b: String) -> bool:
-	return constant_time_compare_bytes(a.to_utf8_buffer(), b.to_utf8_buffer())
+	return PinService.constant_time_compare_str(a, b)
 
 
 func is_minigames_enabled() -> bool:
@@ -1223,11 +960,4 @@ func _merge_dicts(loaded: Dictionary, defaults: Dictionary) -> Dictionary:
 
 
 func _read_json(path: String) -> Variant:
-	if not FileAccess.file_exists(path):
-		return null
-	var file := FileAccess.open(path, FileAccess.READ)
-	if file == null:
-		return null
-	var text := file.get_as_text()
-	file.close()
-	return JSON.parse_string(text)
+	return JsonFileStore.read_variant(path)

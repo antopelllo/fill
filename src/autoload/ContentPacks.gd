@@ -479,38 +479,14 @@ func _normalize_sections(payload: Dictionary) -> Array:
 
 
 func _write_json_atomic(path: String, payload: Dictionary) -> bool:
-	var dir_path := path.get_base_dir()
-	if not DirAccess.dir_exists_absolute(dir_path):
-		var dir_error := DirAccess.make_dir_recursive_absolute(dir_path)
-		if dir_error != OK:
-			push_error("ContentPacks: Ordner kann nicht erstellt werden: " + dir_path)
-			return false
-	var tmp_path := path + ".tmp"
-	var file := FileAccess.open(tmp_path, FileAccess.WRITE)
-	if file == null:
-		push_error("ContentPacks: Datei kann nicht geschrieben werden: " + tmp_path)
-		return false
-	file.store_string(JSON.stringify(payload, "\t", false))
-	file.flush()
-	file.close()
-	var verify: Variant = JSON.parse_string(FileAccess.get_file_as_string(tmp_path))
-	if not (verify is Dictionary):
-		push_error("ContentPacks: Geschriebene Datei ist kein gültiges JSON.")
-		DirAccess.remove_absolute(tmp_path)
-		return false
-	if FileAccess.file_exists(path):
-		var bak_path := path + ".bak"
-		if FileAccess.file_exists(bak_path):
-			DirAccess.remove_absolute(bak_path)
-		DirAccess.copy_absolute(path, bak_path)
-		DirAccess.remove_absolute(path)
-	var rename_error := DirAccess.rename_absolute(tmp_path, path)
-	if rename_error != OK:
-		push_error("ContentPacks: Speichern fehlgeschlagen (%s)." % error_string(rename_error))
-		if FileAccess.file_exists(tmp_path):
-			DirAccess.remove_absolute(tmp_path)
-		return false
-	return true
+	return JsonFileStore.write_json_atomic(
+		path,
+		payload,
+		"ContentPacks",
+		true,
+		false,
+		"Geschriebene Datei ist kein gültiges JSON."
+	)
 
 
 func _delete_dir_recursive(path: String) -> void:
@@ -524,17 +500,7 @@ func _delete_dir_recursive(path: String) -> void:
 
 
 func _read_json(path: String) -> Dictionary:
-	if not FileAccess.file_exists(path):
-		return {}
-	var file := FileAccess.open(path, FileAccess.READ)
-	if file == null:
-		return {}
-	var text := file.get_as_text()
-	file.close()
-	var parsed: Variant = JSON.parse_string(text)
-	if parsed is Dictionary:
-		return parsed as Dictionary
-	return {}
+	return JsonFileStore.read_dict(path)
 
 
 func _version_at_least(required: String) -> bool:

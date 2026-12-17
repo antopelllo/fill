@@ -378,52 +378,8 @@ func _prune_empty_dirs(dir_path: String) -> void:
 
 
 func _read_json(path: String) -> Dictionary:
-	if not FileAccess.file_exists(path):
-		return {}
-	var file := FileAccess.open(path, FileAccess.READ)
-	if file == null:
-		return {}
-	var text := file.get_as_text()
-	file.close()
-	var parsed: Variant = JSON.parse_string(text)
-	if parsed is Dictionary:
-		return parsed as Dictionary
-	push_warning("TaskLibrary: Ungültiges JSON in " + path)
-	return {}
+	return JsonFileStore.read_dict(path, "TaskLibrary", true)
 
 
 func _write_json(path: String, data: Dictionary) -> bool:
-	var dir_path := path.get_base_dir()
-	if not DirAccess.dir_exists_absolute(dir_path):
-		var dir_error := DirAccess.make_dir_recursive_absolute(dir_path)
-		if dir_error != OK:
-			push_error("TaskLibrary: Ordner kann nicht erstellt werden: " + dir_path)
-			return false
-	var tmp_path := path + ".tmp"
-	var file := FileAccess.open(tmp_path, FileAccess.WRITE)
-	if file == null:
-		push_error("TaskLibrary: Datei kann nicht geschrieben werden: " + tmp_path)
-		return false
-	file.store_string(JSON.stringify(data, "\t", false))
-	file.flush()
-	file.close()
-	var verify: Variant = JSON.parse_string(FileAccess.get_file_as_string(tmp_path))
-	if not (verify is Dictionary):
-		push_error("TaskLibrary: Geschriebene JSON-Datei ist ungültig.")
-		if FileAccess.file_exists(tmp_path):
-			DirAccess.remove_absolute(tmp_path)
-		return false
-	if FileAccess.file_exists(path):
-		DirAccess.remove_absolute(path)
-	var rename_error := DirAccess.rename_absolute(tmp_path, path)
-	if rename_error != OK:
-		var fallback := FileAccess.open(path, FileAccess.WRITE)
-		if fallback == null:
-			push_error("TaskLibrary: Speichern fehlgeschlagen (%s)." % error_string(rename_error))
-			return false
-		fallback.store_string(JSON.stringify(data, "\t", false))
-		fallback.flush()
-		fallback.close()
-		if FileAccess.file_exists(tmp_path):
-			DirAccess.remove_absolute(tmp_path)
-	return true
+	return JsonFileStore.write_json_atomic(path, data, "TaskLibrary", false, true)

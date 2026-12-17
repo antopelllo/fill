@@ -1,0 +1,132 @@
+{
+	"active_child": "child_3",
+	"children": [
+		{
+			"active": false,
+			"avatar": "avatar_002",
+			"created": "<DYNAMIC>",
+			"grade": 2.0,
+			"id": "child_1",
+			"name": "Mia"
+		},
+		{
+			"active": false,
+			"avatar": "avatar_003",
+			"created": "<DYNAMIC>",
+			"grade": 1.0,
+			"id": "child_2",
+			"name": "Ben"
+		},
+		{
+			"active": true,
+			"avatar": "girl",
+			"created": "<DYNAMIC>",
+			"grade": 3.0,
+			"id": "child_3",
+			"name": "Clara"
+		}
+	],
+	"daily_goal": 10.0,
+	"daily_history": {},
+	"daily_learning_minutes": 15.0,
+	"daily_stats": {
+		"correct": 0.0,
+		"date": "<TODAY>",
+		"questions": 0.0,
+		"sections": 0.0,
+		"time_seconds": 0.0
+	},
+	"grade_stats": {
+		"correct_answers": 0.0,
+		"last_played": "<DYNAMIC>",
+		"sections_attempted": 0.0,
+		"sections_completed": 0.0,
+		"total_questions": 0.0,
+		"total_time_seconds": 0.0
+	},
+	"highscore": 0.0,
+	"last_lesson": {},
+	"minigames_enabled": true,
+	"onboarded": true,
+	"pin_reject": false,
+	"pin_set": true,
+	"pin_verify": true,
+	"profile_avatar": "girl",
+	"profile_name": "Clara",
+	"recent_days": [
+		{
+			"correct": 0.0,
+			"date": "2026-12-11",
+			"questions": 0.0,
+			"sections": 0.0,
+			"time_seconds": 0.0,
+			"weekday": "Fr"
+		},
+		{
+			"correct": 0.0,
+			"date": "2026-12-12",
+			"questions": 0.0,
+			"sections": 0.0,
+			"time_seconds": 0.0,
+			"weekday": "Sa"
+		},
+		{
+			"correct": 0.0,
+			"date": "2026-12-13",
+			"questions": 0.0,
+			"sections": 0.0,
+			"time_seconds": 0.0,
+			"weekday": "So"
+		},
+		{
+			"correct": 0.0,
+			"date": "2026-12-14",
+			"questions": 0.0,
+			"sections": 0.0,
+			"time_seconds": 0.0,
+			"weekday": "Mo"
+		},
+		{
+			"correct": 0.0,
+			"date": "2026-12-15",
+			"questions": 0.0,
+			"sections": 0.0,
+			"time_seconds": 0.0,
+			"weekday": "Di"
+		},
+		{
+			"correct": 0.0,
+			"date": "2026-12-16",
+			"questions": 0.0,
+			"sections": 0.0,
+			"time_seconds": 0.0,
+			"weekday": "Mi"
+		},
+		{
+			"correct": 0.0,
+			"date": "<TODAY>",
+			"questions": 0.0,
+			"sections": 0.0,
+			"time_seconds": 0.0,
+			"weekday": "Do"
+		}
+	],
+	"recent_totals": {
+		"active_days": 0.0,
+		"correct": 0.0,
+		"questions": 0.0,
+		"sections": 0.0,
+		"time_seconds": 0.0
+	},
+	"second_id": "child_2",
+	"selected_grade": 3.0,
+	"subject_stats": {
+		"correct_answers": 0.0,
+		"last_played": "<DYNAMIC>",
+		"sections_attempted": 0.0,
+		"sections_completed": 0.0,
+		"total_questions": 0.0,
+		"total_time_seconds": 0.0
+	},
+	"tts_enabled": true
+}

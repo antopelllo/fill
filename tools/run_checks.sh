@@ -48,6 +48,8 @@ FILL_SAVE_DIR="$CHECK_TMP/lesson-logic" timeout 120 "$GODOT_BIN" --headless --pa
 echo "[4/10] SaveManager"
 FILL_SAVE_DIR="$CHECK_TMP/save" timeout 180 "$GODOT_BIN" --headless --path . \
   --script res://tools/check_save.gd
+FILL_SAVE_DIR="$CHECK_TMP/save-roundtrip" timeout 120 "$GODOT_BIN" --headless --path . \
+  --script res://tools/check_save_roundtrip.gd
 
 echo "[5/10] Zusatzinhalte"
 FILL_PACK_DIR="$CHECK_TMP/packs" FILL_SAVE_DIR="$CHECK_TMP/packs-save" timeout 180 "$GODOT_BIN" --headless --path . \
