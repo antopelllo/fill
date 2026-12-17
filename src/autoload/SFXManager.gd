@@ -136,54 +136,58 @@ func _refresh_volume() -> void:
 
 
 func _build_builtin_sounds() -> void:
+	# Ruhige, weiche Sinus-Töne statt scharfer Rechteck-Klicks: niedrigere
+	# Lautstärke, sanfte Tonhöhenverläufe und weiche Ein-/Ausblendungen.
 	_cache["click"] = _sequence([
-		{"frequency": 880.0, "end_frequency": 1320.0, "duration": 0.05, "wave": "square", "volume": 0.22}
+		{"frequency": 660.0, "end_frequency": 587.33, "duration": 0.055, "wave": "sine", "volume": 0.15}
 	])
 	_cache["pop"] = _sequence([
-		{"frequency": 500.0, "end_frequency": 900.0, "duration": 0.08, "wave": "sine", "volume": 0.3}
+		{"frequency": 420.0, "end_frequency": 620.0, "duration": 0.09, "wave": "sine", "volume": 0.18}
 	])
 	_cache["success"] = _sequence([
-		{"frequency": 659.25, "end_frequency": 659.25, "duration": 0.09, "wave": "sine", "volume": 0.32},
-		{"frequency": 783.99, "end_frequency": 783.99, "duration": 0.09, "wave": "sine", "volume": 0.32},
-		{"frequency": 1046.5, "end_frequency": 1046.5, "duration": 0.16, "wave": "sine", "volume": 0.34}
+		{"frequency": 523.25, "end_frequency": 523.25, "duration": 0.11, "wave": "sine", "volume": 0.18},
+		{"frequency": 659.25, "end_frequency": 659.25, "duration": 0.11, "wave": "sine", "volume": 0.18},
+		{"frequency": 783.99, "end_frequency": 783.99, "duration": 0.24, "wave": "sine", "volume": 0.2}
 	])
 	_cache["error"] = _sequence([
-		{"frequency": 330.0, "end_frequency": 160.0, "duration": 0.22, "wave": "square", "volume": 0.26}
+		{"frequency": 329.63, "end_frequency": 293.66, "duration": 0.14, "wave": "sine", "volume": 0.16},
+		{"frequency": 293.66, "end_frequency": 246.94, "duration": 0.22, "wave": "sine", "volume": 0.15}
 	])
 	_cache["coin"] = _sequence([
-		{"frequency": 987.77, "end_frequency": 1318.51, "duration": 0.07, "wave": "square", "volume": 0.24},
-		{"frequency": 1318.51, "end_frequency": 1760.0, "duration": 0.12, "wave": "square", "volume": 0.22}
+		{"frequency": 880.0, "end_frequency": 987.77, "duration": 0.075, "wave": "sine", "volume": 0.14},
+		{"frequency": 1174.66, "end_frequency": 1318.51, "duration": 0.14, "wave": "sine", "volume": 0.13}
 	])
 	_cache["jump"] = _sequence([
-		{"frequency": 300.0, "end_frequency": 720.0, "duration": 0.12, "wave": "square", "volume": 0.22}
+		{"frequency": 330.0, "end_frequency": 523.25, "duration": 0.12, "wave": "sine", "volume": 0.16}
 	])
 	_cache["point"] = _sequence([
-		{"frequency": 880.0, "end_frequency": 1180.0, "duration": 0.07, "wave": "sine", "volume": 0.25}
+		{"frequency": 659.25, "end_frequency": 880.0, "duration": 0.09, "wave": "sine", "volume": 0.15}
 	])
 	_cache["hit"] = _sequence([
-		{"frequency": 220.0, "end_frequency": 80.0, "duration": 0.28, "wave": "square", "volume": 0.3}
+		{"frequency": 196.0, "end_frequency": 130.81, "duration": 0.18, "wave": "sine", "volume": 0.18},
+		{"frequency": 110.0, "end_frequency": 73.42, "duration": 0.22, "wave": "sine", "volume": 0.15}
 	])
 	_cache["spring"] = _sequence([
-		{"frequency": 420.0, "end_frequency": 900.0, "duration": 0.1, "wave": "triangle", "volume": 0.24},
-		{"frequency": 900.0, "end_frequency": 1180.0, "duration": 0.08, "wave": "sine", "volume": 0.2}
+		{"frequency": 392.0, "end_frequency": 587.33, "duration": 0.11, "wave": "sine", "volume": 0.16},
+		{"frequency": 587.33, "end_frequency": 783.99, "duration": 0.11, "wave": "sine", "volume": 0.14}
 	])
 	_cache["break"] = _sequence([
-		{"frequency": 260.0, "end_frequency": 120.0, "duration": 0.1, "wave": "square", "volume": 0.26},
-		{"frequency": 180.0, "end_frequency": 70.0, "duration": 0.16, "wave": "triangle", "volume": 0.22}
+		{"frequency": 293.66, "end_frequency": 220.0, "duration": 0.1, "wave": "sine", "volume": 0.16},
+		{"frequency": 196.0, "end_frequency": 130.81, "duration": 0.16, "wave": "sine", "volume": 0.14}
 	])
 	_cache["fall"] = _sequence([
-		{"frequency": 620.0, "end_frequency": 360.0, "duration": 0.16, "wave": "sine", "volume": 0.25},
-		{"frequency": 360.0, "end_frequency": 120.0, "duration": 0.32, "wave": "sine", "volume": 0.24}
+		{"frequency": 523.25, "end_frequency": 349.23, "duration": 0.16, "wave": "sine", "volume": 0.16},
+		{"frequency": 349.23, "end_frequency": 174.61, "duration": 0.3, "wave": "sine", "volume": 0.15}
 	])
 	_cache["catch"] = _sequence([
-		{"frequency": 740.0, "end_frequency": 1040.0, "duration": 0.07, "wave": "triangle", "volume": 0.24},
-		{"frequency": 1180.0, "end_frequency": 1480.0, "duration": 0.09, "wave": "triangle", "volume": 0.2}
+		{"frequency": 659.25, "end_frequency": 880.0, "duration": 0.08, "wave": "sine", "volume": 0.15},
+		{"frequency": 880.0, "end_frequency": 1046.5, "duration": 0.1, "wave": "sine", "volume": 0.14}
 	])
 	_cache["gameover"] = _sequence([
-		{"frequency": 523.25, "end_frequency": 523.25, "duration": 0.16, "wave": "triangle", "volume": 0.3},
-		{"frequency": 392.0, "end_frequency": 392.0, "duration": 0.16, "wave": "triangle", "volume": 0.3},
-		{"frequency": 311.13, "end_frequency": 311.13, "duration": 0.16, "wave": "triangle", "volume": 0.3},
-		{"frequency": 261.63, "end_frequency": 196.0, "duration": 0.34, "wave": "sine", "volume": 0.28}
+		{"frequency": 392.0, "end_frequency": 392.0, "duration": 0.18, "wave": "sine", "volume": 0.17},
+		{"frequency": 329.63, "end_frequency": 329.63, "duration": 0.18, "wave": "sine", "volume": 0.17},
+		{"frequency": 261.63, "end_frequency": 261.63, "duration": 0.18, "wave": "sine", "volume": 0.17},
+		{"frequency": 220.0, "end_frequency": 174.61, "duration": 0.34, "wave": "sine", "volume": 0.16}
 	])
 
 
@@ -207,8 +211,12 @@ func _render_tone(start_frequency: float, end_frequency: float, duration: float,
 	var bytes := PackedByteArray()
 	bytes.resize(frame_count * 2)
 	var phase := 0.0
-	var attack := minf(0.008, duration * 0.25)
-	var release := minf(0.06, duration * 0.4)
+	# Weiche, sinusförmige Ein- und Ausblendung (glatte Flanken, kein Knacken).
+	var attack := minf(0.014, duration * 0.3)
+	var release := minf(maxf(0.04, duration * 0.6), duration * 0.65)
+	if attack + release > duration:
+		attack = duration * 0.25
+		release = duration * 0.5
 	for index in frame_count:
 		var progress := float(index) / float(frame_count)
 		var frequency := lerpf(start_frequency, end_frequency, progress)
@@ -224,9 +232,9 @@ func _render_tone(start_frequency: float, end_frequency: float, duration: float,
 		var time := float(index) / float(SAMPLE_RATE)
 		var envelope := 1.0
 		if time < attack:
-			envelope = time / attack
+			envelope = sin((time / attack) * PI * 0.5)
 		elif time > duration - release:
-			envelope = maxf(0.0, (duration - time) / release)
+			envelope = sin(clampf((duration - time) / release, 0.0, 1.0) * PI * 0.5)
 		sample *= volume * envelope
 		var encoded := int(clampf(sample, -1.0, 1.0) * 32767.0)
 		bytes.encode_s16(index * 2, encoded)
