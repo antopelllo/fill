@@ -1,0 +1,4268 @@
+{
+	"available_code": [
+		"code"
+	],
+	"available_deutsch": [
+		"choice",
+		"color_choice",
+		"dictation",
+		"keyboard",
+		"audio",
+		"drag",
+		"numpad",
+		"order",
+		"visual_numpad",
+		"visual_choice",
+		"drag_count",
+		"match_pairs",
+		"memory",
+		"sort_bins",
+		"size_tap",
+		"scene_tap",
+		"story",
+		"spot_error",
+		"teach_fill",
+		"number_line",
+		"balance",
+		"bar_model",
+		"clock_set",
+		"money_pay",
+		"trace",
+		"tap_rhythm",
+		"experiment",
+		"scenario",
+		"source_check",
+		"learn_quiz",
+		"puzzle"
+	],
+	"available_deutsch_include_place_parts": [
+		"choice",
+		"color_choice",
+		"dictation",
+		"keyboard",
+		"audio",
+		"drag",
+		"numpad",
+		"order",
+		"visual_numpad",
+		"visual_choice",
+		"drag_count",
+		"match_pairs",
+		"memory",
+		"sort_bins",
+		"size_tap",
+		"scene_tap",
+		"story",
+		"spot_error",
+		"teach_fill",
+		"number_line",
+		"balance",
+		"bar_model",
+		"clock_set",
+		"money_pay",
+		"trace",
+		"tap_rhythm",
+		"experiment",
+		"scenario",
+		"source_check",
+		"learn_quiz",
+		"place_parts",
+		"puzzle"
+	],
+	"helpers": {
+		"answer/balance": "5",
+		"answer/bar_model": "4",
+		"answer/clock_set": "07:05",
+		"answer/experiment": "p|e",
+		"answer/experiment_partial": "",
+		"answer/match_pairs": "a:1|b:2",
+		"answer/money_pay": "350",
+		"answer/number_line": "50",
+		"answer/order": "a-b-c",
+		"answer/place_parts": "s1:p2|s2:p1",
+		"answer/puzzle_clock_read": "03:05",
+		"answer/puzzle_missing_number_a": "6",
+		"answer/puzzle_missing_number_b": "8",
+		"answer/puzzle_missing_number_invalid": "",
+		"answer/puzzle_number_house_left": "4",
+		"answer/puzzle_number_house_right": "6",
+		"answer/puzzle_number_trace": "7",
+		"answer/puzzle_sound_picture": "Hund",
+		"answer/puzzle_sound_picture_english": "dog",
+		"answer/scenario": "a|b",
+		"answer/scene_tap": "bild_a",
+		"answer/sort_bins": "b1:x,z|b2:y",
+		"answer/source_check": "c1|c2",
+		"answer/spot_error": "2:richtig",
+		"answer/spot_error_first_fix": "2:neu",
+		"answer/spot_error_legacy": "1:alt",
+		"answer/story": "b>a|x>y",
+		"answer/tap_rhythm": "2",
+		"answer/trace": "3",
+		"answer/visual_choice_equal": "gleich viele",
+		"answer/visual_choice_question": "links",
+		"answer/visual_numpad_empty": "3",
+		"answer/visual_numpad_minus": "0",
+		"answer/visual_numpad_plus": "5",
+		"deep_copy/array": [
+			1.0,
+			{
+				"a": [
+					2.0
+				]
+			}
+		],
+		"deep_copy/scalar": "x",
+		"empty_for_kind/bool": false,
+		"empty_for_kind/cell": {
+			"x": 0.0,
+			"y": 0.0
+		},
+		"empty_for_kind/choices": [],
+		"empty_for_kind/coins": [],
+		"empty_for_kind/color_choices": [],
+		"empty_for_kind/criteria": [],
+		"empty_for_kind/csv": [],
+		"empty_for_kind/dropdown": "",
+		"empty_for_kind/euro": 0.0,
+		"empty_for_kind/float": 0.0,
+		"empty_for_kind/index1": 0.0,
+		"empty_for_kind/int": 0.0,
+		"empty_for_kind/json": [],
+		"empty_for_kind/lines": [],
+		"empty_for_kind/pairs": [],
+		"empty_for_kind/points": [],
+		"empty_for_kind/scenario_steps": [],
+		"empty_for_kind/scene_items": [],
+		"empty_for_kind/sort_bins": [],
+		"empty_for_kind/spot_error": [],
+		"empty_for_kind/story_cards": [],
+		"empty_for_kind/story_questions": [],
+		"empty_for_kind/text": "",
+		"format/coin_label_100": "1 Euro",
+		"format/coin_label_50": "50 Cent",
+		"format/euro_cents": "3,05",
+		"format/items_to_csv": "a, b",
+		"format/items_to_lines": "a\nb",
+		"format/items_to_lines_scalar": "abc",
+		"format/parse_euro_comma": 305.0,
+		"format/parse_euro_int": 700.0,
+		"format/parse_euro_invalid": 0.0,
+		"puzzle/parse_null": null,
+		"puzzle/split_equation": [
+			"4",
+			"+",
+			"?",
+			"=",
+			"10"
+		],
+		"puzzle/tokens_array": [
+			"1",
+			"+",
+			"2",
+			"=",
+			"3"
+		],
+		"puzzle/tokens_text": [
+			"1",
+			"+",
+			"2",
+			"=",
+			"3"
+		],
+		"size_tap/bar/largest/4": {
+			"answer": "form_4",
+			"items": [
+				{
+					"h": 8.0,
+					"id": "form_1",
+					"w": 140.0,
+					"x": 160.0,
+					"y": 70.0
+				},
+				{
+					"h": 10.0,
+					"id": "form_2",
+					"w": 180.0,
+					"x": 460.0,
+					"y": 75.0
+				},
+				{
+					"h": 14.0,
+					"id": "form_3",
+					"w": 220.0,
+					"x": 160.0,
+					"y": 180.0
+				},
+				{
+					"h": 16.0,
+					"id": "form_4",
+					"w": 160.0,
+					"x": 460.0,
+					"y": 185.0
+				}
+			],
+			"rects": [
+				"[P: (90.0, 44.0), S: (140.0, 52.0)]",
+				"[P: (370.0, 49.0), S: (180.0, 52.0)]",
+				"[P: (50.0, 154.0), S: (220.0, 52.0)]",
+				"[P: (380.0, 159.0), S: (160.0, 52.0)]"
+			]
+		},
+		"size_tap/bar/largest/6": {
+			"answer": "form_6",
+			"items": [
+				{
+					"h": 8.0,
+					"id": "form_1",
+					"w": 140.0,
+					"x": 160.0,
+					"y": 70.0
+				},
+				{
+					"h": 10.0,
+					"id": "form_2",
+					"w": 180.0,
+					"x": 460.0,
+					"y": 75.0
+				},
+				{
+					"h": 14.0,
+					"id": "form_3",
+					"w": 220.0,
+					"x": 160.0,
+					"y": 180.0
+				},
+				{
+					"h": 16.0,
+					"id": "form_4",
+					"w": 160.0,
+					"x": 460.0,
+					"y": 185.0
+				},
+				{
+					"h": 20.0,
+					"id": "form_5",
+					"w": 200.0,
+					"x": 160.0,
+					"y": 290.0
+				},
+				{
+					"h": 26.0,
+					"id": "form_6",
+					"w": 240.0,
+					"x": 460.0,
+					"y": 295.0
+				}
+			],
+			"rects": [
+				"[P: (90.0, 44.0), S: (140.0, 52.0)]",
+				"[P: (370.0, 49.0), S: (180.0, 52.0)]",
+				"[P: (50.0, 154.0), S: (220.0, 52.0)]",
+				"[P: (380.0, 159.0), S: (160.0, 52.0)]",
+				"[P: (60.0, 264.0), S: (200.0, 52.0)]",
+				"[P: (340.0, 269.0), S: (240.0, 52.0)]"
+			]
+		},
+		"size_tap/bar/smallest/4": {
+			"answer": "form_1",
+			"items": [
+				{
+					"h": 8.0,
+					"id": "form_1",
+					"w": 140.0,
+					"x": 160.0,
+					"y": 70.0
+				},
+				{
+					"h": 10.0,
+					"id": "form_2",
+					"w": 180.0,
+					"x": 460.0,
+					"y": 75.0
+				},
+				{
+					"h": 14.0,
+					"id": "form_3",
+					"w": 220.0,
+					"x": 160.0,
+					"y": 180.0
+				},
+				{
+					"h": 16.0,
+					"id": "form_4",
+					"w": 160.0,
+					"x": 460.0,
+					"y": 185.0
+				}
+			],
+			"rects": [
+				"[P: (90.0, 44.0), S: (140.0, 52.0)]",
+				"[P: (370.0, 49.0), S: (180.0, 52.0)]",
+				"[P: (50.0, 154.0), S: (220.0, 52.0)]",
+				"[P: (380.0, 159.0), S: (160.0, 52.0)]"
+			]
+		},
+		"size_tap/bar/smallest/6": {
+			"answer": "form_1",
+			"items": [
+				{
+					"h": 8.0,
+					"id": "form_1",
+					"w": 140.0,
+					"x": 160.0,
+					"y": 70.0
+				},
+				{
+					"h": 10.0,
+					"id": "form_2",
+					"w": 180.0,
+					"x": 460.0,
+					"y": 75.0
+				},
+				{
+					"h": 14.0,
+					"id": "form_3",
+					"w": 220.0,
+					"x": 160.0,
+					"y": 180.0
+				},
+				{
+					"h": 16.0,
+					"id": "form_4",
+					"w": 160.0,
+					"x": 460.0,
+					"y": 185.0
+				},
+				{
+					"h": 20.0,
+					"id": "form_5",
+					"w": 200.0,
+					"x": 160.0,
+					"y": 290.0
+				},
+				{
+					"h": 26.0,
+					"id": "form_6",
+					"w": 240.0,
+					"x": 460.0,
+					"y": 295.0
+				}
+			],
+			"rects": [
+				"[P: (90.0, 44.0), S: (140.0, 52.0)]",
+				"[P: (370.0, 49.0), S: (180.0, 52.0)]",
+				"[P: (50.0, 154.0), S: (220.0, 52.0)]",
+				"[P: (380.0, 159.0), S: (160.0, 52.0)]",
+				"[P: (60.0, 264.0), S: (200.0, 52.0)]",
+				"[P: (340.0, 269.0), S: (240.0, 52.0)]"
+			]
+		},
+		"size_tap/bar/thickest/4": {
+			"answer": "form_4",
+			"items": [
+				{
+					"h": 8.0,
+					"id": "form_1",
+					"w": 140.0,
+					"x": 160.0,
+					"y": 70.0
+				},
+				{
+					"h": 10.0,
+					"id": "form_2",
+					"w": 180.0,
+					"x": 460.0,
+					"y": 75.0
+				},
+				{
+					"h": 14.0,
+					"id": "form_3",
+					"w": 220.0,
+					"x": 160.0,
+					"y": 180.0
+				},
+				{
+					"h": 16.0,
+					"id": "form_4",
+					"w": 160.0,
+					"x": 460.0,
+					"y": 185.0
+				}
+			],
+			"rects": [
+				"[P: (90.0, 44.0), S: (140.0, 52.0)]",
+				"[P: (370.0, 49.0), S: (180.0, 52.0)]",
+				"[P: (50.0, 154.0), S: (220.0, 52.0)]",
+				"[P: (380.0, 159.0), S: (160.0, 52.0)]"
+			]
+		},
+		"size_tap/bar/thickest/6": {
+			"answer": "form_6",
+			"items": [
+				{
+					"h": 8.0,
+					"id": "form_1",
+					"w": 140.0,
+					"x": 160.0,
+					"y": 70.0
+				},
+				{
+					"h": 10.0,
+					"id": "form_2",
+					"w": 180.0,
+					"x": 460.0,
+					"y": 75.0
+				},
+				{
+					"h": 14.0,
+					"id": "form_3",
+					"w": 220.0,
+					"x": 160.0,
+					"y": 180.0
+				},
+				{
+					"h": 16.0,
+					"id": "form_4",
+					"w": 160.0,
+					"x": 460.0,
+					"y": 185.0
+				},
+				{
+					"h": 20.0,
+					"id": "form_5",
+					"w": 200.0,
+					"x": 160.0,
+					"y": 290.0
+				},
+				{
+					"h": 26.0,
+					"id": "form_6",
+					"w": 240.0,
+					"x": 460.0,
+					"y": 295.0
+				}
+			],
+			"rects": [
+				"[P: (90.0, 44.0), S: (140.0, 52.0)]",
+				"[P: (370.0, 49.0), S: (180.0, 52.0)]",
+				"[P: (50.0, 154.0), S: (220.0, 52.0)]",
+				"[P: (380.0, 159.0), S: (160.0, 52.0)]",
+				"[P: (60.0, 264.0), S: (200.0, 52.0)]",
+				"[P: (340.0, 269.0), S: (240.0, 52.0)]"
+			]
+		},
+		"size_tap/bar/thinnest/4": {
+			"answer": "form_4",
+			"items": [
+				{
+					"h": 24.0,
+					"id": "form_1",
+					"w": 140.0,
+					"x": 160.0,
+					"y": 70.0
+				},
+				{
+					"h": 20.0,
+					"id": "form_2",
+					"w": 180.0,
+					"x": 460.0,
+					"y": 75.0
+				},
+				{
+					"h": 16.0,
+					"id": "form_3",
+					"w": 220.0,
+					"x": 160.0,
+					"y": 180.0
+				},
+				{
+					"h": 12.0,
+					"id": "form_4",
+					"w": 160.0,
+					"x": 460.0,
+					"y": 185.0
+				}
+			],
+			"rects": [
+				"[P: (90.0, 44.0), S: (140.0, 52.0)]",
+				"[P: (370.0, 49.0), S: (180.0, 52.0)]",
+				"[P: (50.0, 154.0), S: (220.0, 52.0)]",
+				"[P: (380.0, 159.0), S: (160.0, 52.0)]"
+			]
+		},
+		"size_tap/bar/thinnest/6": {
+			"answer": "form_6",
+			"items": [
+				{
+					"h": 24.0,
+					"id": "form_1",
+					"w": 140.0,
+					"x": 160.0,
+					"y": 70.0
+				},
+				{
+					"h": 20.0,
+					"id": "form_2",
+					"w": 180.0,
+					"x": 460.0,
+					"y": 75.0
+				},
+				{
+					"h": 16.0,
+					"id": "form_3",
+					"w": 220.0,
+					"x": 160.0,
+					"y": 180.0
+				},
+				{
+					"h": 12.0,
+					"id": "form_4",
+					"w": 160.0,
+					"x": 460.0,
+					"y": 185.0
+				},
+				{
+					"h": 8.0,
+					"id": "form_5",
+					"w": 200.0,
+					"x": 160.0,
+					"y": 290.0
+				},
+				{
+					"h": 6.0,
+					"id": "form_6",
+					"w": 240.0,
+					"x": 460.0,
+					"y": 295.0
+				}
+			],
+			"rects": [
+				"[P: (90.0, 44.0), S: (140.0, 52.0)]",
+				"[P: (370.0, 49.0), S: (180.0, 52.0)]",
+				"[P: (50.0, 154.0), S: (220.0, 52.0)]",
+				"[P: (380.0, 159.0), S: (160.0, 52.0)]",
+				"[P: (60.0, 264.0), S: (200.0, 52.0)]",
+				"[P: (340.0, 269.0), S: (240.0, 52.0)]"
+			]
+		},
+		"size_tap/dot/largest/4": {
+			"answer": "form_4",
+			"items": [
+				{
+					"id": "form_1",
+					"size": 18.0,
+					"x": 110.0,
+					"y": 92.0
+				},
+				{
+					"id": "form_2",
+					"size": 22.0,
+					"x": 310.0,
+					"y": 86.0
+				},
+				{
+					"id": "form_3",
+					"size": 26.0,
+					"x": 510.0,
+					"y": 98.0
+				},
+				{
+					"id": "form_4",
+					"size": 28.0,
+					"x": 124.0,
+					"y": 262.0
+				}
+			],
+			"rects": [
+				"[P: (76.0, 58.0), S: (68.0, 68.0)]",
+				"[P: (276.0, 52.0), S: (68.0, 68.0)]",
+				"[P: (476.0, 64.0), S: (68.0, 68.0)]",
+				"[P: (90.0, 228.0), S: (68.0, 68.0)]"
+			]
+		},
+		"size_tap/dot/largest/6": {
+			"answer": "form_6",
+			"items": [
+				{
+					"id": "form_1",
+					"size": 18.0,
+					"x": 110.0,
+					"y": 92.0
+				},
+				{
+					"id": "form_2",
+					"size": 22.0,
+					"x": 310.0,
+					"y": 86.0
+				},
+				{
+					"id": "form_3",
+					"size": 26.0,
+					"x": 510.0,
+					"y": 98.0
+				},
+				{
+					"id": "form_4",
+					"size": 28.0,
+					"x": 124.0,
+					"y": 262.0
+				},
+				{
+					"id": "form_5",
+					"size": 32.0,
+					"x": 320.0,
+					"y": 256.0
+				},
+				{
+					"id": "form_6",
+					"size": 40.0,
+					"x": 508.0,
+					"y": 250.0
+				}
+			],
+			"rects": [
+				"[P: (76.0, 58.0), S: (68.0, 68.0)]",
+				"[P: (276.0, 52.0), S: (68.0, 68.0)]",
+				"[P: (476.0, 64.0), S: (68.0, 68.0)]",
+				"[P: (90.0, 228.0), S: (68.0, 68.0)]",
+				"[P: (282.0, 218.0), S: (76.0, 76.0)]",
+				"[P: (462.0, 204.0), S: (92.0, 92.0)]"
+			]
+		},
+		"size_tap/dot/smallest/4": {
+			"answer": "form_4",
+			"items": [
+				{
+					"id": "form_1",
+					"size": 30.0,
+					"x": 110.0,
+					"y": 92.0
+				},
+				{
+					"id": "form_2",
+					"size": 24.0,
+					"x": 310.0,
+					"y": 86.0
+				},
+				{
+					"id": "form_3",
+					"size": 20.0,
+					"x": 510.0,
+					"y": 98.0
+				},
+				{
+					"id": "form_4",
+					"size": 16.0,
+					"x": 124.0,
+					"y": 262.0
+				}
+			],
+			"rects": [
+				"[P: (74.0, 56.0), S: (72.0, 72.0)]",
+				"[P: (276.0, 52.0), S: (68.0, 68.0)]",
+				"[P: (476.0, 64.0), S: (68.0, 68.0)]",
+				"[P: (90.0, 228.0), S: (68.0, 68.0)]"
+			]
+		},
+		"size_tap/dot/smallest/6": {
+			"answer": "form_6",
+			"items": [
+				{
+					"id": "form_1",
+					"size": 30.0,
+					"x": 110.0,
+					"y": 92.0
+				},
+				{
+					"id": "form_2",
+					"size": 24.0,
+					"x": 310.0,
+					"y": 86.0
+				},
+				{
+					"id": "form_3",
+					"size": 20.0,
+					"x": 510.0,
+					"y": 98.0
+				},
+				{
+					"id": "form_4",
+					"size": 16.0,
+					"x": 124.0,
+					"y": 262.0
+				},
+				{
+					"id": "form_5",
+					"size": 12.0,
+					"x": 320.0,
+					"y": 256.0
+				},
+				{
+					"id": "form_6",
+					"size": 8.0,
+					"x": 508.0,
+					"y": 250.0
+				}
+			],
+			"rects": [
+				"[P: (74.0, 56.0), S: (72.0, 72.0)]",
+				"[P: (276.0, 52.0), S: (68.0, 68.0)]",
+				"[P: (476.0, 64.0), S: (68.0, 68.0)]",
+				"[P: (90.0, 228.0), S: (68.0, 68.0)]",
+				"[P: (286.0, 222.0), S: (68.0, 68.0)]",
+				"[P: (474.0, 216.0), S: (68.0, 68.0)]"
+			]
+		},
+		"size_tap/dot/thickest/4": {
+			"answer": "form_4",
+			"items": [
+				{
+					"id": "form_1",
+					"size": 18.0,
+					"x": 110.0,
+					"y": 92.0
+				},
+				{
+					"id": "form_2",
+					"size": 22.0,
+					"x": 310.0,
+					"y": 86.0
+				},
+				{
+					"id": "form_3",
+					"size": 26.0,
+					"x": 510.0,
+					"y": 98.0
+				},
+				{
+					"id": "form_4",
+					"size": 28.0,
+					"x": 124.0,
+					"y": 262.0
+				}
+			],
+			"rects": [
+				"[P: (76.0, 58.0), S: (68.0, 68.0)]",
+				"[P: (276.0, 52.0), S: (68.0, 68.0)]",
+				"[P: (476.0, 64.0), S: (68.0, 68.0)]",
+				"[P: (90.0, 228.0), S: (68.0, 68.0)]"
+			]
+		},
+		"size_tap/dot/thickest/6": {
+			"answer": "form_6",
+			"items": [
+				{
+					"id": "form_1",
+					"size": 18.0,
+					"x": 110.0,
+					"y": 92.0
+				},
+				{
+					"id": "form_2",
+					"size": 22.0,
+					"x": 310.0,
+					"y": 86.0
+				},
+				{
+					"id": "form_3",
+					"size": 26.0,
+					"x": 510.0,
+					"y": 98.0
+				},
+				{
+					"id": "form_4",
+					"size": 28.0,
+					"x": 124.0,
+					"y": 262.0
+				},
+				{
+					"id": "form_5",
+					"size": 32.0,
+					"x": 320.0,
+					"y": 256.0
+				},
+				{
+					"id": "form_6",
+					"size": 40.0,
+					"x": 508.0,
+					"y": 250.0
+				}
+			],
+			"rects": [
+				"[P: (76.0, 58.0), S: (68.0, 68.0)]",
+				"[P: (276.0, 52.0), S: (68.0, 68.0)]",
+				"[P: (476.0, 64.0), S: (68.0, 68.0)]",
+				"[P: (90.0, 228.0), S: (68.0, 68.0)]",
+				"[P: (282.0, 218.0), S: (76.0, 76.0)]",
+				"[P: (462.0, 204.0), S: (92.0, 92.0)]"
+			]
+		},
+		"size_tap/dot/thinnest/4": {
+			"answer": "form_1",
+			"items": [
+				{
+					"id": "form_1",
+					"size": 18.0,
+					"x": 110.0,
+					"y": 92.0
+				},
+				{
+					"id": "form_2",
+					"size": 22.0,
+					"x": 310.0,
+					"y": 86.0
+				},
+				{
+					"id": "form_3",
+					"size": 26.0,
+					"x": 510.0,
+					"y": 98.0
+				},
+				{
+					"id": "form_4",
+					"size": 28.0,
+					"x": 124.0,
+					"y": 262.0
+				}
+			],
+			"rects": [
+				"[P: (76.0, 58.0), S: (68.0, 68.0)]",
+				"[P: (276.0, 52.0), S: (68.0, 68.0)]",
+				"[P: (476.0, 64.0), S: (68.0, 68.0)]",
+				"[P: (90.0, 228.0), S: (68.0, 68.0)]"
+			]
+		},
+		"size_tap/dot/thinnest/6": {
+			"answer": "form_1",
+			"items": [
+				{
+					"id": "form_1",
+					"size": 18.0,
+					"x": 110.0,
+					"y": 92.0
+				},
+				{
+					"id": "form_2",
+					"size": 22.0,
+					"x": 310.0,
+					"y": 86.0
+				},
+				{
+					"id": "form_3",
+					"size": 26.0,
+					"x": 510.0,
+					"y": 98.0
+				},
+				{
+					"id": "form_4",
+					"size": 28.0,
+					"x": 124.0,
+					"y": 262.0
+				},
+				{
+					"id": "form_5",
+					"size": 32.0,
+					"x": 320.0,
+					"y": 256.0
+				},
+				{
+					"id": "form_6",
+					"size": 40.0,
+					"x": 508.0,
+					"y": 250.0
+				}
+			],
+			"rects": [
+				"[P: (76.0, 58.0), S: (68.0, 68.0)]",
+				"[P: (276.0, 52.0), S: (68.0, 68.0)]",
+				"[P: (476.0, 64.0), S: (68.0, 68.0)]",
+				"[P: (90.0, 228.0), S: (68.0, 68.0)]",
+				"[P: (282.0, 218.0), S: (76.0, 76.0)]",
+				"[P: (462.0, 204.0), S: (92.0, 92.0)]"
+			]
+		},
+		"size_tap/image/largest/4": {
+			"answer": "form_3",
+			"items": [
+				{
+					"id": "form_1",
+					"image": "res://assets/ui/icon_lemon.png",
+					"size": 50.0,
+					"x": 110.0,
+					"y": 92.0
+				},
+				{
+					"id": "form_2",
+					"image": "res://assets/ui/icon_lemon.png",
+					"size": 62.0,
+					"x": 310.0,
+					"y": 86.0
+				},
+				{
+					"id": "form_3",
+					"image": "res://assets/ui/icon_lemon.png",
+					"size": 76.0,
+					"x": 510.0,
+					"y": 98.0
+				},
+				{
+					"id": "form_4",
+					"image": "res://assets/ui/icon_lemon.png",
+					"size": 58.0,
+					"x": 124.0,
+					"y": 262.0
+				}
+			],
+			"rects": [
+				"[P: (76.0, 58.0), S: (68.0, 68.0)]",
+				"[P: (273.0, 49.0), S: (74.0, 74.0)]",
+				"[P: (466.0, 54.0), S: (88.0, 88.0)]",
+				"[P: (89.0, 227.0), S: (70.0, 70.0)]"
+			]
+		},
+		"size_tap/image/largest/6": {
+			"answer": "form_6",
+			"items": [
+				{
+					"id": "form_1",
+					"image": "res://assets/ui/icon_lemon.png",
+					"size": 50.0,
+					"x": 110.0,
+					"y": 92.0
+				},
+				{
+					"id": "form_2",
+					"image": "res://assets/ui/icon_lemon.png",
+					"size": 62.0,
+					"x": 310.0,
+					"y": 86.0
+				},
+				{
+					"id": "form_3",
+					"image": "res://assets/ui/icon_lemon.png",
+					"size": 76.0,
+					"x": 510.0,
+					"y": 98.0
+				},
+				{
+					"id": "form_4",
+					"image": "res://assets/ui/icon_lemon.png",
+					"size": 58.0,
+					"x": 124.0,
+					"y": 262.0
+				},
+				{
+					"id": "form_5",
+					"image": "res://assets/ui/icon_lemon.png",
+					"size": 70.0,
+					"x": 320.0,
+					"y": 256.0
+				},
+				{
+					"id": "form_6",
+					"image": "res://assets/ui/icon_lemon.png",
+					"size": 110.0,
+					"x": 508.0,
+					"y": 250.0
+				}
+			],
+			"rects": [
+				"[P: (76.0, 58.0), S: (68.0, 68.0)]",
+				"[P: (273.0, 49.0), S: (74.0, 74.0)]",
+				"[P: (466.0, 54.0), S: (88.0, 88.0)]",
+				"[P: (89.0, 227.0), S: (70.0, 70.0)]",
+				"[P: (279.0, 215.0), S: (82.0, 82.0)]",
+				"[P: (447.0, 189.0), S: (122.0, 122.0)]"
+			]
+		},
+		"size_tap/image/smallest/4": {
+			"answer": "form_4",
+			"items": [
+				{
+					"id": "form_1",
+					"image": "res://assets/ui/icon_lemon.png",
+					"size": 100.0,
+					"x": 110.0,
+					"y": 92.0
+				},
+				{
+					"id": "form_2",
+					"image": "res://assets/ui/icon_lemon.png",
+					"size": 84.0,
+					"x": 310.0,
+					"y": 86.0
+				},
+				{
+					"id": "form_3",
+					"image": "res://assets/ui/icon_lemon.png",
+					"size": 72.0,
+					"x": 510.0,
+					"y": 98.0
+				},
+				{
+					"id": "form_4",
+					"image": "res://assets/ui/icon_lemon.png",
+					"size": 60.0,
+					"x": 124.0,
+					"y": 262.0
+				}
+			],
+			"rects": [
+				"[P: (54.0, 36.0), S: (112.0, 112.0)]",
+				"[P: (262.0, 38.0), S: (96.0, 96.0)]",
+				"[P: (468.0, 56.0), S: (84.0, 84.0)]",
+				"[P: (88.0, 226.0), S: (72.0, 72.0)]"
+			]
+		},
+		"size_tap/image/smallest/6": {
+			"answer": "form_6",
+			"items": [
+				{
+					"id": "form_1",
+					"image": "res://assets/ui/icon_lemon.png",
+					"size": 100.0,
+					"x": 110.0,
+					"y": 92.0
+				},
+				{
+					"id": "form_2",
+					"image": "res://assets/ui/icon_lemon.png",
+					"size": 84.0,
+					"x": 310.0,
+					"y": 86.0
+				},
+				{
+					"id": "form_3",
+					"image": "res://assets/ui/icon_lemon.png",
+					"size": 72.0,
+					"x": 510.0,
+					"y": 98.0
+				},
+				{
+					"id": "form_4",
+					"image": "res://assets/ui/icon_lemon.png",
+					"size": 60.0,
+					"x": 124.0,
+					"y": 262.0
+				},
+				{
+					"id": "form_5",
+					"image": "res://assets/ui/icon_lemon.png",
+					"size": 48.0,
+					"x": 320.0,
+					"y": 256.0
+				},
+				{
+					"id": "form_6",
+					"image": "res://assets/ui/icon_lemon.png",
+					"size": 28.0,
+					"x": 508.0,
+					"y": 250.0
+				}
+			],
+			"rects": [
+				"[P: (54.0, 36.0), S: (112.0, 112.0)]",
+				"[P: (262.0, 38.0), S: (96.0, 96.0)]",
+				"[P: (468.0, 56.0), S: (84.0, 84.0)]",
+				"[P: (88.0, 226.0), S: (72.0, 72.0)]",
+				"[P: (286.0, 222.0), S: (68.0, 68.0)]",
+				"[P: (474.0, 216.0), S: (68.0, 68.0)]"
+			]
+		},
+		"size_tap/image/thickest/4": {
+			"answer": "form_3",
+			"items": [
+				{
+					"id": "form_1",
+					"image": "res://assets/ui/icon_lemon.png",
+					"size": 50.0,
+					"x": 110.0,
+					"y": 92.0
+				},
+				{
+					"id": "form_2",
+					"image": "res://assets/ui/icon_lemon.png",
+					"size": 62.0,
+					"x": 310.0,
+					"y": 86.0
+				},
+				{
+					"id": "form_3",
+					"image": "res://assets/ui/icon_lemon.png",
+					"size": 76.0,
+					"x": 510.0,
+					"y": 98.0
+				},
+				{
+					"id": "form_4",
+					"image": "res://assets/ui/icon_lemon.png",
+					"size": 58.0,
+					"x": 124.0,
+					"y": 262.0
+				}
+			],
+			"rects": [
+				"[P: (76.0, 58.0), S: (68.0, 68.0)]",
+				"[P: (273.0, 49.0), S: (74.0, 74.0)]",
+				"[P: (466.0, 54.0), S: (88.0, 88.0)]",
+				"[P: (89.0, 227.0), S: (70.0, 70.0)]"
+			]
+		},
+		"size_tap/image/thickest/6": {
+			"answer": "form_6",
+			"items": [
+				{
+					"id": "form_1",
+					"image": "res://assets/ui/icon_lemon.png",
+					"size": 50.0,
+					"x": 110.0,
+					"y": 92.0
+				},
+				{
+					"id": "form_2",
+					"image": "res://assets/ui/icon_lemon.png",
+					"size": 62.0,
+					"x": 310.0,
+					"y": 86.0
+				},
+				{
+					"id": "form_3",
+					"image": "res://assets/ui/icon_lemon.png",
+					"size": 76.0,
+					"x": 510.0,
+					"y": 98.0
+				},
+				{
+					"id": "form_4",
+					"image": "res://assets/ui/icon_lemon.png",
+					"size": 58.0,
+					"x": 124.0,
+					"y": 262.0
+				},
+				{
+					"id": "form_5",
+					"image": "res://assets/ui/icon_lemon.png",
+					"size": 70.0,
+					"x": 320.0,
+					"y": 256.0
+				},
+				{
+					"id": "form_6",
+					"image": "res://assets/ui/icon_lemon.png",
+					"size": 110.0,
+					"x": 508.0,
+					"y": 250.0
+				}
+			],
+			"rects": [
+				"[P: (76.0, 58.0), S: (68.0, 68.0)]",
+				"[P: (273.0, 49.0), S: (74.0, 74.0)]",
+				"[P: (466.0, 54.0), S: (88.0, 88.0)]",
+				"[P: (89.0, 227.0), S: (70.0, 70.0)]",
+				"[P: (279.0, 215.0), S: (82.0, 82.0)]",
+				"[P: (447.0, 189.0), S: (122.0, 122.0)]"
+			]
+		},
+		"size_tap/image/thinnest/4": {
+			"answer": "form_1",
+			"items": [
+				{
+					"id": "form_1",
+					"image": "res://assets/ui/icon_lemon.png",
+					"size": 50.0,
+					"x": 110.0,
+					"y": 92.0
+				},
+				{
+					"id": "form_2",
+					"image": "res://assets/ui/icon_lemon.png",
+					"size": 62.0,
+					"x": 310.0,
+					"y": 86.0
+				},
+				{
+					"id": "form_3",
+					"image": "res://assets/ui/icon_lemon.png",
+					"size": 76.0,
+					"x": 510.0,
+					"y": 98.0
+				},
+				{
+					"id": "form_4",
+					"image": "res://assets/ui/icon_lemon.png",
+					"size": 58.0,
+					"x": 124.0,
+					"y": 262.0
+				}
+			],
+			"rects": [
+				"[P: (76.0, 58.0), S: (68.0, 68.0)]",
+				"[P: (273.0, 49.0), S: (74.0, 74.0)]",
+				"[P: (466.0, 54.0), S: (88.0, 88.0)]",
+				"[P: (89.0, 227.0), S: (70.0, 70.0)]"
+			]
+		},
+		"size_tap/image/thinnest/6": {
+			"answer": "form_1",
+			"items": [
+				{
+					"id": "form_1",
+					"image": "res://assets/ui/icon_lemon.png",
+					"size": 50.0,
+					"x": 110.0,
+					"y": 92.0
+				},
+				{
+					"id": "form_2",
+					"image": "res://assets/ui/icon_lemon.png",
+					"size": 62.0,
+					"x": 310.0,
+					"y": 86.0
+				},
+				{
+					"id": "form_3",
+					"image": "res://assets/ui/icon_lemon.png",
+					"size": 76.0,
+					"x": 510.0,
+					"y": 98.0
+				},
+				{
+					"id": "form_4",
+					"image": "res://assets/ui/icon_lemon.png",
+					"size": 58.0,
+					"x": 124.0,
+					"y": 262.0
+				},
+				{
+					"id": "form_5",
+					"image": "res://assets/ui/icon_lemon.png",
+					"size": 70.0,
+					"x": 320.0,
+					"y": 256.0
+				},
+				{
+					"id": "form_6",
+					"image": "res://assets/ui/icon_lemon.png",
+					"size": 110.0,
+					"x": 508.0,
+					"y": 250.0
+				}
+			],
+			"rects": [
+				"[P: (76.0, 58.0), S: (68.0, 68.0)]",
+				"[P: (273.0, 49.0), S: (74.0, 74.0)]",
+				"[P: (466.0, 54.0), S: (88.0, 88.0)]",
+				"[P: (89.0, 227.0), S: (70.0, 70.0)]",
+				"[P: (279.0, 215.0), S: (82.0, 82.0)]",
+				"[P: (447.0, 189.0), S: (122.0, 122.0)]"
+			]
+		},
+		"size_tap/ring/largest/4": {
+			"answer": "form_4",
+			"items": [
+				{
+					"id": "form_1",
+					"r": 30.0,
+					"t": 8.0,
+					"x": 110.0,
+					"y": 92.0
+				},
+				{
+					"id": "form_2",
+					"r": 40.0,
+					"t": 10.0,
+					"x": 310.0,
+					"y": 86.0
+				},
+				{
+					"id": "form_3",
+					"r": 50.0,
+					"t": 14.0,
+					"x": 510.0,
+					"y": 98.0
+				},
+				{
+					"id": "form_4",
+					"r": 35.0,
+					"t": 16.0,
+					"x": 124.0,
+					"y": 262.0
+				}
+			],
+			"rects": [
+				"[P: (68.0, 50.0), S: (84.0, 84.0)]",
+				"[P: (257.0, 33.0), S: (106.0, 106.0)]",
+				"[P: (445.0, 33.0), S: (130.0, 130.0)]",
+				"[P: (73.0, 211.0), S: (102.0, 102.0)]"
+			]
+		},
+		"size_tap/ring/largest/6": {
+			"answer": "form_6",
+			"items": [
+				{
+					"id": "form_1",
+					"r": 30.0,
+					"t": 8.0,
+					"x": 110.0,
+					"y": 92.0
+				},
+				{
+					"id": "form_2",
+					"r": 40.0,
+					"t": 10.0,
+					"x": 310.0,
+					"y": 86.0
+				},
+				{
+					"id": "form_3",
+					"r": 50.0,
+					"t": 14.0,
+					"x": 510.0,
+					"y": 98.0
+				},
+				{
+					"id": "form_4",
+					"r": 35.0,
+					"t": 16.0,
+					"x": 124.0,
+					"y": 262.0
+				},
+				{
+					"id": "form_5",
+					"r": 45.0,
+					"t": 20.0,
+					"x": 320.0,
+					"y": 256.0
+				},
+				{
+					"id": "form_6",
+					"r": 55.0,
+					"t": 26.0,
+					"x": 508.0,
+					"y": 250.0
+				}
+			],
+			"rects": [
+				"[P: (68.0, 50.0), S: (84.0, 84.0)]",
+				"[P: (257.0, 33.0), S: (106.0, 106.0)]",
+				"[P: (445.0, 33.0), S: (130.0, 130.0)]",
+				"[P: (73.0, 211.0), S: (102.0, 102.0)]",
+				"[P: (257.0, 193.0), S: (126.0, 126.0)]",
+				"[P: (432.0, 174.0), S: (152.0, 152.0)]"
+			]
+		},
+		"size_tap/ring/smallest/4": {
+			"answer": "form_1",
+			"items": [
+				{
+					"id": "form_1",
+					"r": 30.0,
+					"t": 8.0,
+					"x": 110.0,
+					"y": 92.0
+				},
+				{
+					"id": "form_2",
+					"r": 40.0,
+					"t": 10.0,
+					"x": 310.0,
+					"y": 86.0
+				},
+				{
+					"id": "form_3",
+					"r": 50.0,
+					"t": 14.0,
+					"x": 510.0,
+					"y": 98.0
+				},
+				{
+					"id": "form_4",
+					"r": 35.0,
+					"t": 16.0,
+					"x": 124.0,
+					"y": 262.0
+				}
+			],
+			"rects": [
+				"[P: (68.0, 50.0), S: (84.0, 84.0)]",
+				"[P: (257.0, 33.0), S: (106.0, 106.0)]",
+				"[P: (445.0, 33.0), S: (130.0, 130.0)]",
+				"[P: (73.0, 211.0), S: (102.0, 102.0)]"
+			]
+		},
+		"size_tap/ring/smallest/6": {
+			"answer": "form_1",
+			"items": [
+				{
+					"id": "form_1",
+					"r": 30.0,
+					"t": 8.0,
+					"x": 110.0,
+					"y": 92.0
+				},
+				{
+					"id": "form_2",
+					"r": 40.0,
+					"t": 10.0,
+					"x": 310.0,
+					"y": 86.0
+				},
+				{
+					"id": "form_3",
+					"r": 50.0,
+					"t": 14.0,
+					"x": 510.0,
+					"y": 98.0
+				},
+				{
+					"id": "form_4",
+					"r": 35.0,
+					"t": 16.0,
+					"x": 124.0,
+					"y": 262.0
+				},
+				{
+					"id": "form_5",
+					"r": 45.0,
+					"t": 20.0,
+					"x": 320.0,
+					"y": 256.0
+				},
+				{
+					"id": "form_6",
+					"r": 55.0,
+					"t": 26.0,
+					"x": 508.0,
+					"y": 250.0
+				}
+			],
+			"rects": [
+				"[P: (68.0, 50.0), S: (84.0, 84.0)]",
+				"[P: (257.0, 33.0), S: (106.0, 106.0)]",
+				"[P: (445.0, 33.0), S: (130.0, 130.0)]",
+				"[P: (73.0, 211.0), S: (102.0, 102.0)]",
+				"[P: (257.0, 193.0), S: (126.0, 126.0)]",
+				"[P: (432.0, 174.0), S: (152.0, 152.0)]"
+			]
+		},
+		"size_tap/ring/thickest/4": {
+			"answer": "form_4",
+			"items": [
+				{
+					"id": "form_1",
+					"r": 30.0,
+					"t": 8.0,
+					"x": 110.0,
+					"y": 92.0
+				},
+				{
+					"id": "form_2",
+					"r": 40.0,
+					"t": 10.0,
+					"x": 310.0,
+					"y": 86.0
+				},
+				{
+					"id": "form_3",
+					"r": 50.0,
+					"t": 14.0,
+					"x": 510.0,
+					"y": 98.0
+				},
+				{
+					"id": "form_4",
+					"r": 35.0,
+					"t": 16.0,
+					"x": 124.0,
+					"y": 262.0
+				}
+			],
+			"rects": [
+				"[P: (68.0, 50.0), S: (84.0, 84.0)]",
+				"[P: (257.0, 33.0), S: (106.0, 106.0)]",
+				"[P: (445.0, 33.0), S: (130.0, 130.0)]",
+				"[P: (73.0, 211.0), S: (102.0, 102.0)]"
+			]
+		},
+		"size_tap/ring/thickest/6": {
+			"answer": "form_6",
+			"items": [
+				{
+					"id": "form_1",
+					"r": 30.0,
+					"t": 8.0,
+					"x": 110.0,
+					"y": 92.0
+				},
+				{
+					"id": "form_2",
+					"r": 40.0,
+					"t": 10.0,
+					"x": 310.0,
+					"y": 86.0
+				},
+				{
+					"id": "form_3",
+					"r": 50.0,
+					"t": 14.0,
+					"x": 510.0,
+					"y": 98.0
+				},
+				{
+					"id": "form_4",
+					"r": 35.0,
+					"t": 16.0,
+					"x": 124.0,
+					"y": 262.0
+				},
+				{
+					"id": "form_5",
+					"r": 45.0,
+					"t": 20.0,
+					"x": 320.0,
+					"y": 256.0
+				},
+				{
+					"id": "form_6",
+					"r": 55.0,
+					"t": 26.0,
+					"x": 508.0,
+					"y": 250.0
+				}
+			],
+			"rects": [
+				"[P: (68.0, 50.0), S: (84.0, 84.0)]",
+				"[P: (257.0, 33.0), S: (106.0, 106.0)]",
+				"[P: (445.0, 33.0), S: (130.0, 130.0)]",
+				"[P: (73.0, 211.0), S: (102.0, 102.0)]",
+				"[P: (257.0, 193.0), S: (126.0, 126.0)]",
+				"[P: (432.0, 174.0), S: (152.0, 152.0)]"
+			]
+		},
+		"size_tap/ring/thinnest/4": {
+			"answer": "form_4",
+			"items": [
+				{
+					"id": "form_1",
+					"r": 30.0,
+					"t": 24.0,
+					"x": 110.0,
+					"y": 92.0
+				},
+				{
+					"id": "form_2",
+					"r": 40.0,
+					"t": 20.0,
+					"x": 310.0,
+					"y": 86.0
+				},
+				{
+					"id": "form_3",
+					"r": 50.0,
+					"t": 16.0,
+					"x": 510.0,
+					"y": 98.0
+				},
+				{
+					"id": "form_4",
+					"r": 35.0,
+					"t": 12.0,
+					"x": 124.0,
+					"y": 262.0
+				}
+			],
+			"rects": [
+				"[P: (60.0, 42.0), S: (100.0, 100.0)]",
+				"[P: (252.0, 28.0), S: (116.0, 116.0)]",
+				"[P: (444.0, 32.0), S: (132.0, 132.0)]",
+				"[P: (75.0, 213.0), S: (98.0, 98.0)]"
+			]
+		},
+		"size_tap/ring/thinnest/6": {
+			"answer": "form_6",
+			"items": [
+				{
+					"id": "form_1",
+					"r": 30.0,
+					"t": 24.0,
+					"x": 110.0,
+					"y": 92.0
+				},
+				{
+					"id": "form_2",
+					"r": 40.0,
+					"t": 20.0,
+					"x": 310.0,
+					"y": 86.0
+				},
+				{
+					"id": "form_3",
+					"r": 50.0,
+					"t": 16.0,
+					"x": 510.0,
+					"y": 98.0
+				},
+				{
+					"id": "form_4",
+					"r": 35.0,
+					"t": 12.0,
+					"x": 124.0,
+					"y": 262.0
+				},
+				{
+					"id": "form_5",
+					"r": 45.0,
+					"t": 8.0,
+					"x": 320.0,
+					"y": 256.0
+				},
+				{
+					"id": "form_6",
+					"r": 55.0,
+					"t": 6.0,
+					"x": 508.0,
+					"y": 250.0
+				}
+			],
+			"rects": [
+				"[P: (60.0, 42.0), S: (100.0, 100.0)]",
+				"[P: (252.0, 28.0), S: (116.0, 116.0)]",
+				"[P: (444.0, 32.0), S: (132.0, 132.0)]",
+				"[P: (75.0, 213.0), S: (98.0, 98.0)]",
+				"[P: (263.0, 199.0), S: (114.0, 114.0)]",
+				"[P: (442.0, 184.0), S: (132.0, 132.0)]"
+			]
+		},
+		"spot/display": "4:Fehler",
+		"spot/display_numeric": "abc",
+		"spot/fix_answer": "direkt",
+		"spot/fix_answer_empty": "",
+		"spot/fix_answer_legacy": "richtig",
+		"spot/learn_quiz_facts": [
+			"C",
+			"D"
+		],
+		"spot/learn_quiz_facts_fallback": [
+			"A",
+			"B"
+		],
+		"spot/sentence_to_tokens": [
+			"„",
+			"Hallo",
+			",",
+			"Welt",
+			"!",
+			"“",
+			"(",
+			"Test",
+			")"
+		],
+		"spot/tokens_to_sentence": "„Hallo, Welt!“"
+	},
+	"order": [
+		"choice",
+		"color_choice",
+		"dictation",
+		"keyboard",
+		"audio",
+		"drag",
+		"numpad",
+		"order",
+		"visual_numpad",
+		"visual_choice",
+		"drag_count",
+		"match_pairs",
+		"memory",
+		"sort_bins",
+		"size_tap",
+		"scene_tap",
+		"story",
+		"spot_error",
+		"teach_fill",
+		"number_line",
+		"balance",
+		"bar_model",
+		"clock_set",
+		"money_pay",
+		"trace",
+		"tap_rhythm",
+		"experiment",
+		"scenario",
+		"source_check",
+		"learn_quiz",
+		"place_parts",
+		"puzzle",
+		"code"
+	],
+	"types": {
+		"audio": {
+			"default": {
+				"animal": "",
+				"answer": "",
+				"audio_path": "",
+				"case_sensitive": false,
+				"choices": [],
+				"hint": "",
+				"passage": "",
+				"prompt": "Hör zu und tippe auf die richtige Antwort.",
+				"prompt_image": "",
+				"scratchpad": false,
+				"shuffle": true,
+				"spoken": "",
+				"type": "audio"
+			},
+			"default_answer": "",
+			"default_validation": "Bitte ein Tiergeräusch, eine Audiodatei oder ein gesprochenes Zielwort angeben.",
+			"prompt_answer": "",
+			"prompt_validation": "Bitte ein Tiergeräusch, eine Audiodatei oder ein gesprochenes Zielwort angeben.",
+			"type_fields": [
+				{
+					"default": "",
+					"key": "animal",
+					"kind": "animal",
+					"label": "Geräusch (optional)"
+				},
+				{
+					"key": "choices",
+					"kind": "choices",
+					"label": "Antwortmöglichkeiten"
+				},
+				{
+					"asset_mode": "audio",
+					"default": "",
+					"key": "audio_path",
+					"kind": "asset",
+					"label": "Eigene Audiodatei (optional, sonst Vorlesen)"
+				}
+			],
+			"type_label": "Hören + Auswahl"
+		},
+		"balance": {
+			"default": {
+				"answer": "",
+				"case_sensitive": false,
+				"hint": "",
+				"left": 8.0,
+				"passage": "",
+				"prompt": "Bringe die Waage ins Gleichgewicht.",
+				"prompt_image": "",
+				"scratchpad": false,
+				"shuffle": true,
+				"spoken": "",
+				"type": "balance",
+				"weights": [
+					1.0,
+					2.0,
+					3.0,
+					5.0
+				]
+			},
+			"default_answer": "8",
+			"default_validation": "",
+			"prompt_answer": "8",
+			"prompt_validation": "",
+			"type_fields": [
+				{
+					"default": 8.0,
+					"key": "left",
+					"kind": "int",
+					"label": "Gewicht links",
+					"max": 100.0,
+					"min": 1.0
+				},
+				{
+					"default": [
+						1.0,
+						2.0,
+						3.0,
+						5.0
+					],
+					"key": "weights",
+					"kind": "csv",
+					"label": "Gewichte (Komma-getrennt)",
+					"value_type": "int"
+				}
+			],
+			"type_label": "Waage"
+		},
+		"bar_model": {
+			"default": {
+				"answer": "",
+				"case_sensitive": false,
+				"choices": [
+					"2",
+					"3",
+					"4"
+				],
+				"hint": "",
+				"parts": [
+					3.0,
+					4.0,
+					5.0,
+					2.0
+				],
+				"passage": "",
+				"prompt": "Wie groß ist der unbekannte Teil?",
+				"prompt_image": "",
+				"scratchpad": false,
+				"shuffle": true,
+				"spoken": "",
+				"total": 14.0,
+				"type": "bar_model",
+				"unknown": 3.0
+			},
+			"default_answer": "2",
+			"default_validation": "Die richtige Antwort muss eine der Balken-Antworten sein.",
+			"prompt_answer": "2",
+			"prompt_validation": "Die richtige Antwort muss eine der Balken-Antworten sein.",
+			"type_fields": [
+				{
+					"default": [
+						3.0,
+						4.0,
+						5.0,
+						2.0
+					],
+					"key": "parts",
+					"kind": "csv",
+					"label": "Teile (Komma-getrennt)",
+					"value_type": "int"
+				},
+				{
+					"default": 14.0,
+					"key": "total",
+					"kind": "int",
+					"label": "Gesamt",
+					"max": 1000.0,
+					"min": 1.0
+				},
+				{
+					"default": 3.0,
+					"key": "unknown",
+					"kind": "index1",
+					"label": "Welcher Teil ist unbekannt? (1 = erster Teil)",
+					"max": 20.0,
+					"min": 1.0
+				},
+				{
+					"default": [
+						"2",
+						"3",
+						"4"
+					],
+					"key": "choices",
+					"kind": "lines",
+					"label": "Antwortmöglichkeiten (eine pro Zeile)"
+				}
+			],
+			"type_label": "Streifenmodell"
+		},
+		"choice": {
+			"default": {
+				"answer": "",
+				"case_sensitive": false,
+				"choices": [],
+				"hint": "",
+				"passage": "",
+				"prompt": "Wähle die richtige Antwort.",
+				"prompt_image": "",
+				"scratchpad": false,
+				"shuffle": true,
+				"spoken": "",
+				"type": "choice"
+			},
+			"default_answer": "",
+			"default_validation": "Der Aufgabentext ist nur eine allgemeine Anweisung. Bitte die eigentliche Frage ergänzen.",
+			"prompt_answer": "",
+			"prompt_validation": "Bitte mindestens zwei Antwortmöglichkeiten anlegen.",
+			"type_fields": [
+				{
+					"key": "choices",
+					"kind": "choices",
+					"label": "Antwortmöglichkeiten"
+				}
+			],
+			"type_label": "Auswahl (Text, Bild, Farbe)"
+		},
+		"clock_set": {
+			"default": {
+				"answer": "",
+				"case_sensitive": false,
+				"hint": "",
+				"hour": 3.0,
+				"minute": 30.0,
+				"passage": "",
+				"prompt": "Stelle die Uhr.",
+				"prompt_image": "",
+				"scratchpad": false,
+				"shuffle": true,
+				"spoken": "",
+				"type": "clock_set"
+			},
+			"default_answer": "03:30",
+			"default_validation": "",
+			"prompt_answer": "03:30",
+			"prompt_validation": "",
+			"type_fields": [
+				{
+					"default": 3.0,
+					"hint": "0–12 für das 12-Stunden-Format, 13–23 für das 24-Stunden-Format (z. B. 14 für 14:30 Uhr).",
+					"key": "hour",
+					"kind": "int",
+					"label": "Stunde (0–23)",
+					"max": 23.0,
+					"min": 0.0
+				},
+				{
+					"default": 30.0,
+					"hint": "Nur 5er-Schritte (0, 5, 10, …, 55).",
+					"key": "minute",
+					"kind": "int",
+					"label": "Minute (5er-Schritte)",
+					"max": 55.0,
+					"min": 0.0
+				}
+			],
+			"type_label": "Uhr stellen"
+		},
+		"code": {
+			"default": {
+				"answer": "",
+				"case_sensitive": false,
+				"chips": [],
+				"choices": [],
+				"collectibles": [],
+				"facing": "east",
+				"goal": {
+					"x": 4.0,
+					"y": 4.0
+				},
+				"hint": "",
+				"initial_commands": [],
+				"level": 1.0,
+				"max_commands": 8.0,
+				"mode": "move",
+				"passage": "",
+				"path": [],
+				"program": [],
+				"prompt": "Bringe Fill zum Ziel.",
+				"prompt_image": "",
+				"scratchpad": false,
+				"shuffle": true,
+				"spoken": "",
+				"start": {
+					"x": 0.0,
+					"y": 0.0
+				},
+				"type": "code",
+				"walls": []
+			},
+			"default_answer": "",
+			"default_validation": "",
+			"prompt_answer": "",
+			"prompt_validation": "",
+			"type_fields": [
+				{
+					"default": "move",
+					"key": "mode",
+					"kind": "dropdown",
+					"label": "Aufgabenart",
+					"options": [
+						{
+							"label": "Ziel erreichen",
+							"value": "move"
+						},
+						{
+							"label": "Sterne sammeln und Ziel erreichen",
+							"value": "collect"
+						},
+						{
+							"label": "Fehler im Programm finden",
+							"value": "debug"
+						},
+						{
+							"label": "Mit Schleife lösen",
+							"value": "loop"
+						},
+						{
+							"label": "Programm aus Teilen bauen",
+							"value": "parsons"
+						},
+						{
+							"label": "Vorhersagen, was passiert",
+							"value": "predict"
+						},
+						{
+							"label": "Weg Feld für Feld antippen",
+							"value": "trace_path"
+						}
+					]
+				},
+				{
+					"default": 1.0,
+					"key": "level",
+					"kind": "int",
+					"label": "Stufe",
+					"max": 5.0,
+					"min": 1.0
+				},
+				{
+					"default": {
+						"x": 0.0,
+						"y": 0.0
+					},
+					"key": "start",
+					"kind": "cell",
+					"label": "Startfeld"
+				},
+				{
+					"default": {
+						"x": 4.0,
+						"y": 4.0
+					},
+					"key": "goal",
+					"kind": "cell",
+					"label": "Zielfeld"
+				},
+				{
+					"default": "east",
+					"key": "facing",
+					"kind": "dropdown",
+					"label": "Fill schaut nach",
+					"options": [
+						{
+							"label": "Osten →",
+							"value": "east"
+						},
+						{
+							"label": "Süden ↓",
+							"value": "south"
+						},
+						{
+							"label": "Westen ←",
+							"value": "west"
+						},
+						{
+							"label": "Norden ↑",
+							"value": "north"
+						}
+					]
+				},
+				{
+					"default": 8.0,
+					"key": "max_commands",
+					"kind": "int",
+					"label": "Maximale Befehle",
+					"max": 20.0,
+					"min": 1.0
+				}
+			],
+			"type_label": "Programmieraufgabe (FillCode)"
+		},
+		"color_choice": {
+			"default": {
+				"answer": "",
+				"case_sensitive": false,
+				"choices": [
+					{
+						"color": "#E53935",
+						"hide_label": true,
+						"label": "Rot",
+						"value": "rot"
+					},
+					{
+						"color": "#FDD835",
+						"hide_label": true,
+						"label": "Gelb",
+						"value": "gelb"
+					},
+					{
+						"color": "#1E88E5",
+						"hide_label": true,
+						"label": "Blau",
+						"value": "blau"
+					}
+				],
+				"hint": "",
+				"passage": "",
+				"prompt": "Drücke auf die richtige Farbe.",
+				"prompt_image": "",
+				"scratchpad": false,
+				"shuffle": true,
+				"spoken": "",
+				"type": "color_choice"
+			},
+			"default_answer": "",
+			"default_validation": "Der Aufgabentext ist nur eine allgemeine Anweisung. Bitte die eigentliche Frage ergänzen.",
+			"prompt_answer": "",
+			"prompt_validation": "Die richtige Farbe muss als Antwort markiert sein.",
+			"type_fields": [
+				{
+					"default": [
+						{
+							"color": "#E53935",
+							"hide_label": true,
+							"label": "Rot",
+							"value": "rot"
+						},
+						{
+							"color": "#FDD835",
+							"hide_label": true,
+							"label": "Gelb",
+							"value": "gelb"
+						},
+						{
+							"color": "#1E88E5",
+							"hide_label": true,
+							"label": "Blau",
+							"value": "blau"
+						}
+					],
+					"key": "choices",
+					"kind": "color_choices",
+					"label": "Farben"
+				}
+			],
+			"type_label": "Farben wählen"
+		},
+		"dictation": {
+			"default": {
+				"answer": "",
+				"case_sensitive": false,
+				"context": "",
+				"hint": "",
+				"keyboard_layout": "de",
+				"max_length": 24.0,
+				"passage": "",
+				"prompt": "Schreibe das Wort, das Fill vorliest.",
+				"prompt_image": "",
+				"scratchpad": false,
+				"shuffle": true,
+				"spoken": "",
+				"type": "dictation"
+			},
+			"default_answer": "",
+			"default_validation": "",
+			"prompt_answer": "",
+			"prompt_validation": "",
+			"type_fields": [
+				{
+					"default": "",
+					"key": "context",
+					"kind": "text",
+					"label": "Kontextsatz (wird mit vorgelesen)"
+				},
+				{
+					"default": "de",
+					"hint": "de oder en",
+					"key": "keyboard_layout",
+					"kind": "text",
+					"label": "Tastatur"
+				},
+				{
+					"default": 24.0,
+					"key": "max_length",
+					"kind": "int",
+					"label": "Maximale Zeichen",
+					"max": 80.0,
+					"min": 1.0
+				}
+			],
+			"type_label": "Diktat (Tastatur)"
+		},
+		"drag": {
+			"default": {
+				"answer": "",
+				"case_sensitive": false,
+				"choices": [],
+				"hint": "",
+				"passage": "",
+				"prompt": "Ziehe die richtige Antwort in das Feld.",
+				"prompt_image": "",
+				"scratchpad": false,
+				"shuffle": true,
+				"spoken": "",
+				"type": "drag"
+			},
+			"default_answer": "",
+			"default_validation": "Der Aufgabentext ist nur eine allgemeine Anweisung. Bitte die eigentliche Frage ergänzen.",
+			"prompt_answer": "",
+			"prompt_validation": "Bitte mindestens zwei Antwortmöglichkeiten anlegen.",
+			"type_fields": [
+				{
+					"key": "choices",
+					"kind": "choices",
+					"label": "Bausteine"
+				}
+			],
+			"type_label": "Ziehen / Antippen"
+		},
+		"drag_count": {
+			"default": {
+				"answer": "",
+				"available": 5.0,
+				"case_sensitive": false,
+				"container_label": "Korb",
+				"hint": "",
+				"item_image": "res://assets/ui/icon_lemon.png",
+				"item_label": "Zitrone",
+				"item_plural": "Zitronen",
+				"passage": "",
+				"prompt": "Füge drei Zitronen in den Korb.",
+				"prompt_image": "",
+				"scratchpad": false,
+				"shuffle": true,
+				"spoken": "",
+				"type": "drag_count"
+			},
+			"default_answer": "",
+			"default_validation": "",
+			"prompt_answer": "",
+			"prompt_validation": "",
+			"type_fields": [
+				{
+					"asset_mode": "image",
+					"default": "res://assets/ui/icon_lemon.png",
+					"key": "item_image",
+					"kind": "asset",
+					"label": "Icon"
+				},
+				{
+					"default": "Zitrone",
+					"key": "item_label",
+					"kind": "text",
+					"label": "Einzahl"
+				},
+				{
+					"default": "Zitronen",
+					"key": "item_plural",
+					"kind": "text",
+					"label": "Mehrzahl"
+				},
+				{
+					"default": "Korb",
+					"key": "container_label",
+					"kind": "text",
+					"label": "Behälter"
+				},
+				{
+					"default": 5.0,
+					"key": "available",
+					"kind": "int",
+					"label": "Verfügbare Teile",
+					"max": 8.0,
+					"min": 1.0
+				}
+			],
+			"type_label": "Mengen ziehen"
+		},
+		"experiment": {
+			"default": {
+				"answer": "",
+				"case_sensitive": false,
+				"explain_answer": "Der Stein ist schwerer als Wasser.",
+				"explain_choices": [
+					"Der Stein ist schwerer als Wasser.",
+					"Der Stein ist leichter als Wasser."
+				],
+				"hint": "",
+				"observation": "Der Stein sinkt nach unten.",
+				"passage": "",
+				"predict_answer": "Es sinkt.",
+				"predict_choices": [
+					"Es schwimmt.",
+					"Es sinkt."
+				],
+				"prompt": "Was vermutest du?",
+				"prompt_image": "",
+				"scratchpad": false,
+				"shuffle": true,
+				"spoken": "",
+				"type": "experiment"
+			},
+			"default_answer": "Es sinkt.|Der Stein ist schwerer als Wasser.",
+			"default_validation": "",
+			"prompt_answer": "Es sinkt.|Der Stein ist schwerer als Wasser.",
+			"prompt_validation": "",
+			"type_fields": [
+				{
+					"default": [
+						"Es schwimmt.",
+						"Es sinkt."
+					],
+					"key": "predict_choices",
+					"kind": "lines",
+					"label": "Vermutungen (eine pro Zeile)"
+				},
+				{
+					"default": "Es sinkt.",
+					"key": "predict_answer",
+					"kind": "text",
+					"label": "Richtige Vermutung"
+				},
+				{
+					"default": "Der Stein sinkt nach unten.",
+					"key": "observation",
+					"kind": "multiline",
+					"label": "Beobachtung"
+				},
+				{
+					"default": [
+						"Der Stein ist schwerer als Wasser.",
+						"Der Stein ist leichter als Wasser."
+					],
+					"key": "explain_choices",
+					"kind": "lines",
+					"label": "Erklärungen (eine pro Zeile)"
+				},
+				{
+					"default": "Der Stein ist schwerer als Wasser.",
+					"key": "explain_answer",
+					"kind": "text",
+					"label": "Richtige Erklärung"
+				}
+			],
+			"type_label": "Experiment"
+		},
+		"keyboard": {
+			"default": {
+				"answer": "",
+				"case_sensitive": false,
+				"hint": "",
+				"keyboard_layout": "de",
+				"max_length": 40.0,
+				"passage": "",
+				"prompt": "Schreibe die Antwort.",
+				"prompt_image": "",
+				"scratchpad": false,
+				"shuffle": true,
+				"spoken": "",
+				"type": "keyboard"
+			},
+			"default_answer": "",
+			"default_validation": "",
+			"prompt_answer": "",
+			"prompt_validation": "",
+			"type_fields": [
+				{
+					"default": "de",
+					"hint": "de oder en",
+					"key": "keyboard_layout",
+					"kind": "text",
+					"label": "Tastatur"
+				},
+				{
+					"default": 40.0,
+					"key": "max_length",
+					"kind": "int",
+					"label": "Maximale Zeichen",
+					"max": 120.0,
+					"min": 1.0
+				}
+			],
+			"type_label": "Freie Eingabe (Tastatur)"
+		},
+		"learn_quiz": {
+			"default": {
+				"answer": "",
+				"case_sensitive": false,
+				"choices": [],
+				"hint": "",
+				"info": "",
+				"info_items": [],
+				"info_title": "Wissen",
+				"passage": "",
+				"prompt": "Was stimmt?",
+				"prompt_image": "",
+				"scratchpad": false,
+				"shuffle": true,
+				"spoken": "",
+				"type": "learn_quiz"
+			},
+			"default_answer": "",
+			"default_validation": "Bitte mindestens zwei Antwortmöglichkeiten anlegen.",
+			"prompt_answer": "",
+			"prompt_validation": "Bitte mindestens zwei Antwortmöglichkeiten anlegen.",
+			"type_fields": [
+				{
+					"key": "choices",
+					"kind": "choices",
+					"label": "Antwortmöglichkeiten"
+				},
+				{
+					"default": "Wissen",
+					"key": "info_title",
+					"kind": "text",
+					"label": "Titel des Wissen-Kastens"
+				},
+				{
+					"default": "",
+					"key": "info",
+					"kind": "multiline",
+					"label": "Merksatz"
+				},
+				{
+					"default": [],
+					"key": "info_items",
+					"kind": "lines",
+					"label": "Merksätze (einer pro Zeile)"
+				}
+			],
+			"type_label": "Lernkarten-Quiz"
+		},
+		"match_pairs": {
+			"default": {
+				"answer": "",
+				"case_sensitive": false,
+				"hint": "",
+				"pairs": [],
+				"passage": "",
+				"prompt": "Finde die Paare.",
+				"prompt_image": "",
+				"scratchpad": false,
+				"shuffle": true,
+				"spoken": "",
+				"type": "match_pairs"
+			},
+			"default_answer": "",
+			"default_validation": "Bitte mindestens ein Paar anlegen.",
+			"prompt_answer": "",
+			"prompt_validation": "Bitte mindestens ein Paar anlegen.",
+			"type_fields": [
+				{
+					"key": "pairs",
+					"kind": "pairs",
+					"label": "Paare"
+				}
+			],
+			"type_label": "Paare zuordnen"
+		},
+		"memory": {
+			"default": {
+				"answer": "",
+				"case_sensitive": false,
+				"hint": "",
+				"pairs": [],
+				"passage": "",
+				"prompt": "Memory: Finde die Paare.",
+				"prompt_image": "",
+				"scratchpad": false,
+				"shuffle": true,
+				"spoken": "",
+				"type": "memory"
+			},
+			"default_answer": "",
+			"default_validation": "Bitte mindestens ein Paar anlegen.",
+			"prompt_answer": "",
+			"prompt_validation": "Bitte mindestens ein Paar anlegen.",
+			"type_fields": [
+				{
+					"key": "pairs",
+					"kind": "pairs",
+					"label": "Paare"
+				}
+			],
+			"type_label": "Memory"
+		},
+		"money_pay": {
+			"default": {
+				"answer": "",
+				"case_sensitive": false,
+				"coins": [
+					10.0,
+					20.0,
+					50.0,
+					100.0,
+					200.0
+				],
+				"hint": "",
+				"passage": "",
+				"price_cents": 300.0,
+				"prompt": "Bezahle den Betrag passend.",
+				"prompt_image": "",
+				"scratchpad": false,
+				"show_paid_total": true,
+				"shuffle": true,
+				"spoken": "",
+				"type": "money_pay"
+			},
+			"default_answer": "300",
+			"default_validation": "",
+			"prompt_answer": "300",
+			"prompt_validation": "",
+			"type_fields": [
+				{
+					"default": 300.0,
+					"key": "price_cents",
+					"kind": "euro",
+					"label": "Preis in Euro (z. B. 3,50)"
+				},
+				{
+					"default": [
+						10.0,
+						20.0,
+						50.0,
+						100.0,
+						200.0
+					],
+					"key": "coins",
+					"kind": "coins",
+					"label": "Münzen zum Bezahlen"
+				},
+				{
+					"default": true,
+					"key": "show_paid_total",
+					"kind": "bool",
+					"label": "Bezahlt-Summe anzeigen (für jüngere Kinder)"
+				}
+			],
+			"type_label": "Geld bezahlen"
+		},
+		"number_line": {
+			"default": {
+				"answer": "",
+				"case_sensitive": false,
+				"hint": "",
+				"max": 20.0,
+				"min": 0.0,
+				"passage": "",
+				"prompt": "Wo liegt die Zahl?",
+				"prompt_image": "",
+				"scratchpad": false,
+				"shuffle": true,
+				"spoken": "",
+				"target": 7.0,
+				"tolerance": 0.0,
+				"type": "number_line"
+			},
+			"default_answer": "7",
+			"default_validation": "",
+			"prompt_answer": "7",
+			"prompt_validation": "",
+			"type_fields": [
+				{
+					"default": 0.0,
+					"key": "min",
+					"kind": "int",
+					"label": "Minimum",
+					"max": 1000.0,
+					"min": 0.0
+				},
+				{
+					"default": 20.0,
+					"key": "max",
+					"kind": "int",
+					"label": "Maximum",
+					"max": 1000.0,
+					"min": 1.0
+				},
+				{
+					"default": 7.0,
+					"key": "target",
+					"kind": "int",
+					"label": "Gesuchte Zahl",
+					"max": 1000.0,
+					"min": 0.0
+				},
+				{
+					"default": 0.0,
+					"key": "tolerance",
+					"kind": "float",
+					"label": "Toleranz",
+					"max": 10.0,
+					"min": 0.0
+				}
+			],
+			"type_label": "Zahlenstrahl"
+		},
+		"numpad": {
+			"default": {
+				"answer": "",
+				"case_sensitive": false,
+				"hint": "",
+				"passage": "",
+				"prompt": "Wie lautet die Antwort?",
+				"prompt_image": "",
+				"scratchpad": false,
+				"shuffle": true,
+				"spoken": "",
+				"type": "numpad"
+			},
+			"default_answer": "",
+			"default_validation": "",
+			"prompt_answer": "",
+			"prompt_validation": "",
+			"type_fields": [],
+			"type_label": "Zahlenblock"
+		},
+		"order": {
+			"default": {
+				"answer": "",
+				"case_sensitive": false,
+				"hint": "",
+				"joiner": " ",
+				"passage": "",
+				"prompt": "Bringe die Kacheln in die richtige Reihenfolge.",
+				"prompt_image": "",
+				"scratchpad": false,
+				"shuffle": true,
+				"spoken": "",
+				"tiles": [
+					"Erstes",
+					"Zweites",
+					"Drittes"
+				],
+				"type": "order"
+			},
+			"default_answer": "Erstes Zweites Drittes",
+			"default_validation": "",
+			"prompt_answer": "Erstes Zweites Drittes",
+			"prompt_validation": "",
+			"type_fields": [
+				{
+					"default": [
+						"Erstes",
+						"Zweites",
+						"Drittes"
+					],
+					"key": "tiles",
+					"kind": "lines",
+					"label": "Kacheln (eine pro Zeile)"
+				},
+				{
+					"default": " ",
+					"key": "joiner",
+					"kind": "text",
+					"label": "Trennzeichen für die Lösung"
+				}
+			],
+			"type_label": "Reihenfolge"
+		},
+		"place_parts": {
+			"default": {
+				"answer": "",
+				"board_aspect": 1.6,
+				"board_image": "",
+				"case_sensitive": false,
+				"explanation": "Die Sonne steht oben am Himmel. Die Wolke schwebt darunter.",
+				"hint": "",
+				"passage": "",
+				"pieces": [
+					{
+						"id": "sonne",
+						"image": "res://assets/ui/pictures/wetter/sonne.png",
+						"label": "Sonne"
+					},
+					{
+						"id": "wolke",
+						"image": "res://assets/ui/pictures/wetter/wolke.png",
+						"label": "Wolke"
+					}
+				],
+				"prefilled": [],
+				"prompt": "Ziehe die Teile an die richtige Stelle.",
+				"prompt_image": "",
+				"scratchpad": false,
+				"show_ghosts": true,
+				"shuffle": true,
+				"slots": [
+					{
+						"id": "oben",
+						"label": "Oben",
+						"piece": "sonne",
+						"rect": [
+							0.55,
+							0.1,
+							0.15625,
+							0.25
+						]
+					},
+					{
+						"id": "unten",
+						"label": "Unten",
+						"piece": "wolke",
+						"rect": [
+							0.2,
+							0.55,
+							0.15625,
+							0.25
+						]
+					}
+				],
+				"spoken": "",
+				"type": "place_parts"
+			},
+			"default_answer": "oben:sonne|unten:wolke",
+			"default_validation": "",
+			"prompt_answer": "oben:sonne|unten:wolke",
+			"prompt_validation": "",
+			"type_fields": [
+				{
+					"asset_mode": "image",
+					"default": "",
+					"key": "board_image",
+					"kind": "asset",
+					"label": "Hintergrundbild (optional)"
+				},
+				{
+					"default": 1.6,
+					"key": "board_aspect",
+					"kind": "float",
+					"label": "Seitenverhältnis (Breite/Höhe)",
+					"max": 2.5,
+					"min": 1.0
+				},
+				{
+					"default": true,
+					"key": "show_ghosts",
+					"kind": "bool",
+					"label": "Schattenbilder in den Feldern zeigen"
+				},
+				{
+					"default": "Die Sonne steht oben am Himmel. Die Wolke schwebt darunter.",
+					"key": "explanation",
+					"kind": "multiline",
+					"label": "Erklärung (Warum-Button)"
+				},
+				{
+					"default": [
+						{
+							"id": "sonne",
+							"image": "res://assets/ui/pictures/wetter/sonne.png",
+							"label": "Sonne"
+						},
+						{
+							"id": "wolke",
+							"image": "res://assets/ui/pictures/wetter/wolke.png",
+							"label": "Wolke"
+						}
+					],
+					"key": "pieces",
+					"kind": "json",
+					"label": "Teile als JSON"
+				},
+				{
+					"default": [
+						{
+							"id": "oben",
+							"label": "Oben",
+							"piece": "sonne",
+							"rect": [
+								0.55,
+								0.1,
+								0.15625,
+								0.25
+							]
+						},
+						{
+							"id": "unten",
+							"label": "Unten",
+							"piece": "wolke",
+							"rect": [
+								0.2,
+								0.55,
+								0.15625,
+								0.25
+							]
+						}
+					],
+					"key": "slots",
+					"kind": "json",
+					"label": "Felder als JSON (rect: x, y, Breite, Höhe von 0 bis 1)"
+				},
+				{
+					"default": [],
+					"key": "prefilled",
+					"kind": "lines",
+					"label": "Schon eingesetzte Felder (eine ID pro Zeile)"
+				}
+			],
+			"type_label": "An die richtige Stelle (Bildpuzzle)"
+		},
+		"puzzle": {
+			"default": {
+				"animal": "",
+				"answer": "",
+				"case_sensitive": false,
+				"choices": [],
+				"clock_hour": 3.0,
+				"clock_minute": 30.0,
+				"equation": "4 + ? = 10",
+				"glyph": "3",
+				"hint": "",
+				"left": 4.0,
+				"min_coverage": 0.4,
+				"missing": "right",
+				"passage": "",
+				"prompt": "Löse das Zahlenhaus.",
+				"prompt_image": "",
+				"puzzle_kind": "number_house",
+				"right": 6.0,
+				"roof": 10.0,
+				"scratchpad": false,
+				"shuffle": true,
+				"spoken": "",
+				"trace_tolerance": 0.22,
+				"type": "puzzle",
+				"waypoints": [
+					[
+						0.32,
+						0.25
+					],
+					[
+						0.6,
+						0.2
+					],
+					[
+						0.62,
+						0.45
+					],
+					[
+						0.45,
+						0.5
+					],
+					[
+						0.65,
+						0.6
+					],
+					[
+						0.6,
+						0.8
+					],
+					[
+						0.32,
+						0.78
+					]
+				]
+			},
+			"default_answer": "6",
+			"default_validation": "Zahlenhaus: Die Lösung muss die fehlende Seite sein.",
+			"prompt_answer": "6",
+			"prompt_validation": "Zahlenhaus: Die Lösung muss die fehlende Seite sein.",
+			"type_fields": [
+				{
+					"default": "number_house",
+					"key": "puzzle_kind",
+					"kind": "dropdown",
+					"label": "Puzzle-Art",
+					"options": [
+						{
+							"label": "Zahlenhaus",
+							"value": "number_house"
+						},
+						{
+							"label": "Fehlende Zahl (4 + ? = 10)",
+							"value": "missing_number"
+						},
+						{
+							"label": "Uhrzeit lesen",
+							"value": "clock_read"
+						},
+						{
+							"label": "Zahl nachspuren",
+							"value": "number_trace"
+						},
+						{
+							"label": "Geräusch zu Bild ziehen",
+							"value": "sound_picture"
+						}
+					]
+				},
+				{
+					"default": 10.0,
+					"key": "roof",
+					"kind": "int",
+					"label": "Zahlenhaus: Dachzahl",
+					"max": 1000.0,
+					"min": 2.0
+				},
+				{
+					"default": 4.0,
+					"key": "left",
+					"kind": "int",
+					"label": "Zahlenhaus: linkes Fenster",
+					"max": 1000.0,
+					"min": 0.0
+				},
+				{
+					"default": 6.0,
+					"key": "right",
+					"kind": "int",
+					"label": "Zahlenhaus: rechtes Fenster",
+					"max": 1000.0,
+					"min": 0.0
+				},
+				{
+					"default": "right",
+					"key": "missing",
+					"kind": "dropdown",
+					"label": "Zahlenhaus: fehlende Seite",
+					"options": [
+						{
+							"label": "links",
+							"value": "left"
+						},
+						{
+							"label": "rechts",
+							"value": "right"
+						}
+					]
+				},
+				{
+					"default": "4 + ? = 10",
+					"key": "equation",
+					"kind": "text",
+					"label": "Fehlende Zahl: Rechnung mit ?"
+				},
+				{
+					"default": 3.0,
+					"key": "clock_hour",
+					"kind": "int",
+					"label": "Uhr: Stunde (1–12)",
+					"max": 12.0,
+					"min": 1.0
+				},
+				{
+					"default": 30.0,
+					"key": "clock_minute",
+					"kind": "int",
+					"label": "Uhr: Minute",
+					"max": 59.0,
+					"min": 0.0
+				},
+				{
+					"default": "3",
+					"key": "glyph",
+					"kind": "text",
+					"label": "Zahl nachspuren: Ziffer"
+				},
+				{
+					"default": [
+						[
+							0.32,
+							0.25
+						],
+						[
+							0.6,
+							0.2
+						],
+						[
+							0.62,
+							0.45
+						],
+						[
+							0.45,
+							0.5
+						],
+						[
+							0.65,
+							0.6
+						],
+						[
+							0.6,
+							0.8
+						],
+						[
+							0.32,
+							0.78
+						]
+					],
+					"key": "waypoints",
+					"kind": "points",
+					"label": "Zahl nachspuren: Wegpunkte"
+				},
+				{
+					"default": "",
+					"key": "animal",
+					"kind": "animal",
+					"label": "Geräusch"
+				},
+				{
+					"key": "choices",
+					"kind": "choices",
+					"label": "Antwortmöglichkeiten (Uhr/Geräusch)"
+				}
+			],
+			"type_label": "Zahlenhaus"
+		},
+		"scenario": {
+			"default": {
+				"answer": "",
+				"case_sensitive": false,
+				"hint": "",
+				"passage": "",
+				"prompt": "Was machst du?",
+				"prompt_image": "",
+				"scratchpad": false,
+				"shuffle": true,
+				"spoken": "",
+				"steps": [
+					{
+						"answer": "Ich frage einen Erwachsenen.",
+						"choices": [
+							"Ich frage einen Erwachsenen.",
+							"Ich antworte sofort."
+						],
+						"prompt": "Du bekommst eine unbekannte Nachricht."
+					}
+				],
+				"type": "scenario"
+			},
+			"default_answer": "Ich frage einen Erwachsenen.",
+			"default_validation": "",
+			"prompt_answer": "Ich frage einen Erwachsenen.",
+			"prompt_validation": "",
+			"type_fields": [
+				{
+					"default": [
+						{
+							"answer": "Ich frage einen Erwachsenen.",
+							"choices": [
+								"Ich frage einen Erwachsenen.",
+								"Ich antworte sofort."
+							],
+							"prompt": "Du bekommst eine unbekannte Nachricht."
+						}
+					],
+					"key": "steps",
+					"kind": "scenario_steps",
+					"label": "Schritte der Situation"
+				}
+			],
+			"type_label": "Alltagssituation"
+		},
+		"scene_tap": {
+			"default": {
+				"answer": "",
+				"case_sensitive": false,
+				"command": "",
+				"hint": "",
+				"hotspots": [],
+				"items": [],
+				"passage": "",
+				"prompt": "Hör zu und tippe auf das richtige Bild.",
+				"prompt_image": "",
+				"scene_image": "",
+				"scratchpad": false,
+				"shuffle": true,
+				"spoken": "",
+				"type": "scene_tap"
+			},
+			"default_answer": "",
+			"default_validation": "Bitte Bilder oder ein Szenenbild angeben.",
+			"prompt_answer": "",
+			"prompt_validation": "Bitte Bilder oder ein Szenenbild angeben.",
+			"type_fields": [
+				{
+					"default": [],
+					"key": "items",
+					"kind": "scene_items",
+					"label": "Bilder und richtiges Bild"
+				},
+				{
+					"default": "",
+					"key": "command",
+					"kind": "text",
+					"label": "Hörbefehl (optional)"
+				},
+				{
+					"asset_mode": "image",
+					"default": "",
+					"key": "scene_image",
+					"kind": "asset",
+					"label": "Szenenbild (nur für Profis)"
+				}
+			],
+			"type_label": "Bild antippen"
+		},
+		"size_tap": {
+			"default": {
+				"answer": "form_6",
+				"case_sensitive": false,
+				"color": "teal",
+				"count": 6.0,
+				"hint": "",
+				"image": "res://assets/ui/icon_lemon.png",
+				"items": [
+					{
+						"id": "form_1",
+						"size": 18.0,
+						"x": 110.0,
+						"y": 92.0
+					},
+					{
+						"id": "form_2",
+						"size": 22.0,
+						"x": 310.0,
+						"y": 86.0
+					},
+					{
+						"id": "form_3",
+						"size": 26.0,
+						"x": 510.0,
+						"y": 98.0
+					},
+					{
+						"id": "form_4",
+						"size": 28.0,
+						"x": 124.0,
+						"y": 262.0
+					},
+					{
+						"id": "form_5",
+						"size": 32.0,
+						"x": 320.0,
+						"y": 256.0
+					},
+					{
+						"id": "form_6",
+						"size": 40.0,
+						"x": 508.0,
+						"y": 250.0
+					}
+				],
+				"passage": "",
+				"prompt": "Tippe die größte Form an.",
+				"prompt_image": "",
+				"scratchpad": false,
+				"shape": "dot",
+				"shuffle": true,
+				"spoken": "",
+				"target": "largest",
+				"type": "size_tap"
+			},
+			"default_answer": "form_6",
+			"default_validation": "",
+			"prompt_answer": "form_6",
+			"prompt_validation": "",
+			"type_fields": [
+				{
+					"default": "dot",
+					"key": "shape",
+					"kind": "dropdown",
+					"label": "Form",
+					"options": [
+						{
+							"label": "Punkte",
+							"value": "dot"
+						},
+						{
+							"label": "Balken",
+							"value": "bar"
+						},
+						{
+							"label": "Ringe",
+							"value": "ring"
+						},
+						{
+							"label": "Bilder",
+							"value": "image"
+						}
+					]
+				},
+				{
+					"default": "largest",
+					"key": "target",
+					"kind": "dropdown",
+					"label": "Was soll angetippt werden?",
+					"options": [
+						{
+							"label": "die größte Form",
+							"value": "largest"
+						},
+						{
+							"label": "die kleinste Form",
+							"value": "smallest"
+						},
+						{
+							"label": "die dickste Form",
+							"value": "thickest"
+						},
+						{
+							"label": "die dünnste Form",
+							"value": "thinnest"
+						}
+					]
+				},
+				{
+					"default": "teal",
+					"key": "color",
+					"kind": "dropdown",
+					"label": "Farbe",
+					"options": [
+						{
+							"label": "Türkis",
+							"value": "teal"
+						},
+						{
+							"label": "Orange",
+							"value": "orange"
+						},
+						{
+							"label": "Violett",
+							"value": "purple"
+						},
+						{
+							"label": "Blau",
+							"value": "blue"
+						},
+						{
+							"label": "Rot",
+							"value": "red"
+						},
+						{
+							"label": "Grün",
+							"value": "green"
+						}
+					]
+				},
+				{
+					"default": 6.0,
+					"key": "count",
+					"kind": "int",
+					"label": "Anzahl Formen",
+					"max": 6.0,
+					"min": 4.0
+				},
+				{
+					"asset_mode": "image",
+					"default": "res://assets/ui/icon_lemon.png",
+					"key": "image",
+					"kind": "asset",
+					"label": "Bild (nur bei Form „Bilder“)"
+				}
+			],
+			"type_label": "Größen tippen (groß/klein/dick/dünn)"
+		},
+		"sort_bins": {
+			"default": {
+				"answer": "",
+				"bins": [
+					{
+						"id": "b1",
+						"label": "Gruppe A"
+					},
+					{
+						"id": "b2",
+						"label": "Gruppe B"
+					}
+				],
+				"case_sensitive": false,
+				"hint": "",
+				"passage": "",
+				"prompt": "Sortiere die Karten.",
+				"prompt_image": "",
+				"scratchpad": false,
+				"shuffle": true,
+				"spoken": "",
+				"tiles": [
+					{
+						"bin": "b1",
+						"label": "Karte 1",
+						"value": "Karte 1"
+					},
+					{
+						"bin": "b2",
+						"label": "Karte 2",
+						"value": "Karte 2"
+					}
+				],
+				"type": "sort_bins"
+			},
+			"default_answer": "b1:Karte 1|b2:Karte 2",
+			"default_validation": "",
+			"prompt_answer": "b1:Karte 1|b2:Karte 2",
+			"prompt_validation": "",
+			"type_fields": [
+				{
+					"default": [
+						{
+							"id": "b1",
+							"label": "Gruppe A"
+						},
+						{
+							"id": "b2",
+							"label": "Gruppe B"
+						}
+					],
+					"key": "bins",
+					"kind": "sort_bins",
+					"label": "Körbe und Karten"
+				}
+			],
+			"type_label": "Sortieren"
+		},
+		"source_check": {
+			"default": {
+				"answer": "",
+				"case_sensitive": false,
+				"claim": "",
+				"criteria": [
+					{
+						"correct": true,
+						"id": "autor",
+						"label": "Autor genannt"
+					},
+					{
+						"correct": true,
+						"id": "beweis",
+						"label": "Beweise vorhanden"
+					},
+					{
+						"correct": false,
+						"id": "rufe",
+						"label": "Viele Ausrufezeichen"
+					}
+				],
+				"hint": "",
+				"passage": "",
+				"prompt": "Was muss man prüfen?",
+				"prompt_image": "",
+				"scratchpad": false,
+				"shuffle": true,
+				"source": "",
+				"spoken": "",
+				"type": "source_check"
+			},
+			"default_answer": "autor|beweis",
+			"default_validation": "",
+			"prompt_answer": "autor|beweis",
+			"prompt_validation": "",
+			"type_fields": [
+				{
+					"default": "",
+					"key": "claim",
+					"kind": "text",
+					"label": "Behauptung"
+				},
+				{
+					"default": "",
+					"key": "source",
+					"kind": "text",
+					"label": "Quelle"
+				},
+				{
+					"default": [
+						{
+							"correct": true,
+							"id": "autor",
+							"label": "Autor genannt"
+						},
+						{
+							"correct": true,
+							"id": "beweis",
+							"label": "Beweise vorhanden"
+						},
+						{
+							"correct": false,
+							"id": "rufe",
+							"label": "Viele Ausrufezeichen"
+						}
+					],
+					"key": "criteria",
+					"kind": "criteria",
+					"label": "Was muss geprüft werden?"
+				}
+			],
+			"type_label": "Quelle prüfen"
+		},
+		"spot_error": {
+			"default": {
+				"answer": "",
+				"case_sensitive": false,
+				"fix_answer": "richtig",
+				"fix_choices": [
+					"richtig"
+				],
+				"hint": "",
+				"passage": "",
+				"prompt": "Finde den Fehler.",
+				"prompt_image": "",
+				"scratchpad": false,
+				"shuffle": true,
+				"spoken": "",
+				"tokens": [
+					"Das",
+					"ist",
+					"ein",
+					"Fehler",
+					"."
+				],
+				"type": "spot_error",
+				"wrong_index": 3.0
+			},
+			"default_answer": "3:richtig",
+			"default_validation": "Die Lösung passt nicht zu Wort und Korrektur.",
+			"prompt_answer": "3:richtig",
+			"prompt_validation": "Die Lösung passt nicht zu Wort und Korrektur.",
+			"type_fields": [
+				{
+					"default": [
+						"Das",
+						"ist",
+						"ein",
+						"Fehler",
+						"."
+					],
+					"key": "tokens",
+					"kind": "spot_error",
+					"label": "Satz und Korrektur"
+				}
+			],
+			"type_label": "Fehler finden"
+		},
+		"story": {
+			"default": {
+				"answer": "",
+				"cards": [
+					{
+						"label": "Anfang",
+						"value": "Anfang"
+					},
+					{
+						"label": "Mitte",
+						"value": "Mitte"
+					},
+					{
+						"label": "Ende",
+						"value": "Ende"
+					}
+				],
+				"case_sensitive": false,
+				"hint": "",
+				"passage": "",
+				"prompt": "Bringe die Geschichte in die richtige Reihenfolge.",
+				"prompt_image": "",
+				"questions": [],
+				"scratchpad": false,
+				"shuffle": true,
+				"spoken": "",
+				"type": "story"
+			},
+			"default_answer": "Anfang>Mitte>Ende|",
+			"default_validation": "",
+			"prompt_answer": "Anfang>Mitte>Ende|",
+			"prompt_validation": "",
+			"type_fields": [
+				{
+					"default": [
+						{
+							"label": "Anfang",
+							"value": "Anfang"
+						},
+						{
+							"label": "Mitte",
+							"value": "Mitte"
+						},
+						{
+							"label": "Ende",
+							"value": "Ende"
+						}
+					],
+					"key": "cards",
+					"kind": "story_cards",
+					"label": "Geschichten-Karten"
+				},
+				{
+					"default": [],
+					"key": "questions",
+					"kind": "story_questions",
+					"label": "Fragen zur Geschichte (optional)"
+				}
+			],
+			"type_label": "Geschichte ordnen"
+		},
+		"tap_rhythm": {
+			"default": {
+				"answer": "",
+				"case_sensitive": false,
+				"glyph": "",
+				"hint": "",
+				"passage": "",
+				"prompt": "Klopfe die Silben.",
+				"prompt_image": "",
+				"scratchpad": false,
+				"shuffle": true,
+				"spoken": "",
+				"taps": 3.0,
+				"type": "tap_rhythm"
+			},
+			"default_answer": "3",
+			"default_validation": "",
+			"prompt_answer": "3",
+			"prompt_validation": "",
+			"type_fields": [
+				{
+					"default": 3.0,
+					"key": "taps",
+					"kind": "int",
+					"label": "Anzahl Silben",
+					"max": 10.0,
+					"min": 1.0
+				},
+				{
+					"default": "",
+					"key": "glyph",
+					"kind": "text",
+					"label": "Wort (optional)"
+				}
+			],
+			"type_label": "Silben klopfen"
+		},
+		"teach_fill": {
+			"default": {
+				"answer": "",
+				"case_sensitive": false,
+				"choices": [],
+				"hint": "",
+				"passage": "",
+				"prompt": "Warum ist das so?",
+				"prompt_image": "",
+				"scratchpad": false,
+				"shuffle": true,
+				"spoken": "",
+				"type": "teach_fill"
+			},
+			"default_answer": "",
+			"default_validation": "Bitte mindestens zwei Antwortmöglichkeiten anlegen.",
+			"prompt_answer": "",
+			"prompt_validation": "Bitte mindestens zwei Antwortmöglichkeiten anlegen.",
+			"type_fields": [
+				{
+					"key": "choices",
+					"kind": "choices",
+					"label": "Begründungen"
+				}
+			],
+			"type_label": "Erklär es Fill"
+		},
+		"trace": {
+			"default": {
+				"answer": "",
+				"case_sensitive": false,
+				"glyph": "A",
+				"hint": "",
+				"min_coverage": 0.45,
+				"passage": "",
+				"prompt": "Spure die Form nach.",
+				"prompt_image": "",
+				"scratchpad": false,
+				"shuffle": true,
+				"spoken": "",
+				"trace_tolerance": 0.22,
+				"type": "trace",
+				"waypoints": [
+					[
+						0.3,
+						0.8
+					],
+					[
+						0.5,
+						0.2
+					],
+					[
+						0.7,
+						0.8
+					],
+					[
+						0.4,
+						0.6
+					],
+					[
+						0.6,
+						0.6
+					]
+				]
+			},
+			"default_answer": "A",
+			"default_validation": "",
+			"prompt_answer": "A",
+			"prompt_validation": "",
+			"type_fields": [
+				{
+					"default": "A",
+					"key": "glyph",
+					"kind": "text",
+					"label": "Zeichen / Form"
+				},
+				{
+					"default": [
+						[
+							0.3,
+							0.8
+						],
+						[
+							0.5,
+							0.2
+						],
+						[
+							0.7,
+							0.8
+						],
+						[
+							0.4,
+							0.6
+						],
+						[
+							0.6,
+							0.6
+						]
+					],
+					"key": "waypoints",
+					"kind": "points",
+					"label": "Wegpunkte (0 = links/oben, 1 = rechts/unten)"
+				}
+			],
+			"type_label": "Nachspuren"
+		},
+		"visual_choice": {
+			"default": {
+				"answer": "",
+				"case_sensitive": false,
+				"choices": [
+					"4",
+					"5",
+					"6"
+				],
+				"hint": "",
+				"icon": "res://assets/ui/icon_lemon.png",
+				"left": 3.0,
+				"operator": "+",
+				"passage": "",
+				"prompt": "Wie viele sind es zusammen?",
+				"prompt_image": "",
+				"right": 2.0,
+				"scratchpad": false,
+				"shuffle": true,
+				"spoken": "",
+				"type": "visual_choice"
+			},
+			"default_answer": "5",
+			"default_validation": "Die richtige Zahl muss eine der Antwortmöglichkeiten sein.",
+			"prompt_answer": "5",
+			"prompt_validation": "Die richtige Zahl muss eine der Antwortmöglichkeiten sein.",
+			"type_fields": [
+				{
+					"asset_mode": "image",
+					"default": "res://assets/ui/icon_lemon.png",
+					"key": "icon",
+					"kind": "asset",
+					"label": "Icon"
+				},
+				{
+					"default": 3.0,
+					"key": "left",
+					"kind": "int",
+					"label": "Anzahl links",
+					"max": 20.0,
+					"min": 0.0
+				},
+				{
+					"default": 2.0,
+					"key": "right",
+					"kind": "int",
+					"label": "Anzahl rechts",
+					"max": 20.0,
+					"min": 0.0
+				},
+				{
+					"default": "+",
+					"hint": "+ oder -; leer = nur linke Gruppe; ? = Vergleichsaufgabe (links/rechts/gleich viele)",
+					"key": "operator",
+					"kind": "text",
+					"label": "Rechenzeichen"
+				},
+				{
+					"default": [
+						"4",
+						"5",
+						"6"
+					],
+					"key": "choices",
+					"kind": "choices",
+					"label": "Zahlen zur Auswahl"
+				}
+			],
+			"type_label": "Bilder + Auswahl"
+		},
+		"visual_numpad": {
+			"default": {
+				"answer": "",
+				"case_sensitive": false,
+				"hint": "",
+				"icon": "res://assets/ui/icon_lemon.png",
+				"left": 2.0,
+				"operator": "+",
+				"passage": "",
+				"prompt": "Wie viele sind es zusammen?",
+				"prompt_image": "",
+				"right": 3.0,
+				"scratchpad": false,
+				"shuffle": true,
+				"spoken": "",
+				"type": "visual_numpad"
+			},
+			"default_answer": "5",
+			"default_validation": "",
+			"prompt_answer": "5",
+			"prompt_validation": "",
+			"type_fields": [
+				{
+					"asset_mode": "image",
+					"default": "res://assets/ui/icon_lemon.png",
+					"key": "icon",
+					"kind": "asset",
+					"label": "Icon"
+				},
+				{
+					"default": 2.0,
+					"key": "left",
+					"kind": "int",
+					"label": "Anzahl links",
+					"max": 20.0,
+					"min": 0.0
+				},
+				{
+					"default": 3.0,
+					"key": "right",
+					"kind": "int",
+					"label": "Anzahl rechts",
+					"max": 20.0,
+					"min": 0.0
+				},
+				{
+					"default": "+",
+					"hint": "+, - oder leer",
+					"key": "operator",
+					"kind": "text",
+					"label": "Rechenzeichen"
+				}
+			],
+			"type_label": "Bilder rechnen (Zahlenblock)"
+		},
+		"wimmel": {
+			"default": {
+				"answer": "",
+				"case_sensitive": false,
+				"hint": "",
+				"image_size": [
+					0.0,
+					0.0
+				],
+				"items": [],
+				"missions": [],
+				"passage": "",
+				"prompt": "Finde die gesuchten Dinge.",
+				"prompt_image": "",
+				"scene_image": "",
+				"scratchpad": false,
+				"shuffle": true,
+				"spoken": "",
+				"type": "wimmel"
+			},
+			"default_answer": "",
+			"default_validation": "",
+			"prompt_answer": "",
+			"prompt_validation": "",
+			"type_fields": [],
+			"type_label": "Wimmelbild"
+		}
+	},
+	"validation_inputs": {
+		"audio_missing_source": {
+			"answer": "a",
+			"choices": [
+				"a",
+				"b"
+			],
+			"prompt": "Hör zu und tippe.",
+			"type": "audio"
+		},
+		"balance_empty": {
+			"prompt": "Waage",
+			"type": "balance",
+			"weights": []
+		},
+		"bar_model_bad_unknown": {
+			"answer": "1",
+			"choices": [
+				"1"
+			],
+			"parts": [
+				1.0,
+				2.0
+			],
+			"prompt": "Balken",
+			"type": "bar_model",
+			"unknown": 5.0
+		},
+		"choice_missing_answer": {
+			"answer": "2",
+			"choices": [
+				"1",
+				"3"
+			],
+			"prompt": "Welche Zahl ist gerade?",
+			"type": "choice"
+		},
+		"clock_set_bad_minute": {
+			"hour": 24.0,
+			"minute": 3.0,
+			"prompt": "Uhr",
+			"type": "clock_set"
+		},
+		"code_outside": {
+			"goal": {
+				"x": 1.0,
+				"y": 1.0
+			},
+			"prompt": "Ziel",
+			"start": {
+				"x": -1.0,
+				"y": 1.0
+			},
+			"type": "code"
+		},
+		"code_same": {
+			"goal": {
+				"x": 1.0,
+				"y": 1.0
+			},
+			"prompt": "Ziel",
+			"start": {
+				"x": 1.0,
+				"y": 1.0
+			},
+			"type": "code"
+		},
+		"color_choice_duplicate": {
+			"answer": "rot",
+			"choices": [
+				{
+					"color": "#E53935",
+					"label": "Rot",
+					"value": "rot"
+				},
+				{
+					"color": "#e53935",
+					"label": "Rot2",
+					"value": "rot2"
+				}
+			],
+			"prompt": "Drücke auf Rot.",
+			"type": "color_choice"
+		},
+		"color_choice_invalid_hex": {
+			"answer": "rot",
+			"choices": [
+				{
+					"color": "rot",
+					"label": "Rot",
+					"value": "rot"
+				},
+				{
+					"color": "#1E88E5",
+					"label": "Blau",
+					"value": "blau"
+				}
+			],
+			"prompt": "Drücke auf Rot.",
+			"type": "color_choice"
+		},
+		"color_choice_not_marked": {
+			"answer": "gruen",
+			"choices": [
+				{
+					"color": "#E53935",
+					"label": "Rot",
+					"value": "rot"
+				},
+				{
+					"color": "#1E88E5",
+					"label": "Blau",
+					"value": "blau"
+				}
+			],
+			"prompt": "Drücke auf Rot.",
+			"type": "color_choice"
+		},
+		"color_choice_one": {
+			"answer": "rot",
+			"choices": [
+				{
+					"color": "#E53935",
+					"label": "Rot",
+					"value": "rot"
+				}
+			],
+			"prompt": "Drücke auf Rot.",
+			"type": "color_choice"
+		},
+		"experiment_bad": {
+			"explain_answer": "b",
+			"explain_choices": [
+				"b"
+			],
+			"predict_answer": "c",
+			"predict_choices": [
+				"a"
+			],
+			"prompt": "Experiment",
+			"type": "experiment"
+		},
+		"generic_prompt": {
+			"answer": "a",
+			"choices": [
+				"a",
+				"b"
+			],
+			"prompt": "Wähle die richtige Antwort.",
+			"type": "choice"
+		},
+		"missing_prompt": {
+			"prompt": "",
+			"type": "choice"
+		},
+		"money_pay_zero": {
+			"coins": [],
+			"price_cents": 0.0,
+			"prompt": "Zahle",
+			"type": "money_pay"
+		},
+		"number_line_bad": {
+			"max": 10.0,
+			"min": 10.0,
+			"prompt": "Wo liegt die Zahl?",
+			"type": "number_line"
+		},
+		"order_one": {
+			"prompt": "Bringe in Reihenfolge.",
+			"tiles": [
+				"a"
+			],
+			"type": "order"
+		},
+		"pairs_empty": {
+			"pairs": [],
+			"prompt": "Finde die Paare.",
+			"type": "match_pairs"
+		},
+		"place_parts_mismatch": {
+			"pieces": [
+				{
+					"id": "p1"
+				},
+				{
+					"id": "p2"
+				}
+			],
+			"prompt": "Ordne zu",
+			"slots": [
+				{
+					"id": "s1",
+					"piece": "p1",
+					"rect": [
+						0.0,
+						0.0,
+						1.0,
+						1.0
+					]
+				},
+				{
+					"id": "s2",
+					"piece": "p1",
+					"rect": [
+						0.0,
+						0.0,
+						1.0,
+						1.0
+					]
+				}
+			],
+			"type": "place_parts"
+		},
+		"puzzle_clock_bad": {
+			"answer": "13:05",
+			"choices": [
+				"1:00",
+				"2:00",
+				"3:00"
+			],
+			"clock_hour": 13.0,
+			"clock_minute": 5.0,
+			"prompt": "Uhr",
+			"puzzle_kind": "clock_read",
+			"type": "puzzle"
+		},
+		"puzzle_clock_choices": {
+			"answer": "03:05",
+			"choices": [
+				"03:00",
+				"03:05"
+			],
+			"clock_hour": 3.0,
+			"clock_minute": 5.0,
+			"prompt": "Uhr",
+			"puzzle_kind": "clock_read",
+			"type": "puzzle"
+		},
+		"puzzle_house_bad": {
+			"answer": "3",
+			"left": 3.0,
+			"missing": "left",
+			"prompt": "Haus",
+			"puzzle_kind": "number_house",
+			"right": 3.0,
+			"roof": 5.0,
+			"type": "puzzle"
+		},
+		"puzzle_sound_bad": {
+			"animal": "unbekannt",
+			"answer": "a",
+			"choices": [
+				"a",
+				"b"
+			],
+			"prompt": "Geräusch",
+			"puzzle_kind": "sound_picture",
+			"type": "puzzle"
+		},
+		"puzzle_trace_bad": {
+			"answer": "10",
+			"glyph": "10",
+			"prompt": "Zahl",
+			"puzzle_kind": "number_trace",
+			"type": "puzzle",
+			"waypoints": [
+				[
+					0.0,
+					0.0
+				],
+				[
+					1.0,
+					1.0
+				],
+				[
+					2.0,
+					2.0
+				]
+			]
+		},
+		"puzzle_unknown": {
+			"prompt": "Puzzle",
+			"puzzle_kind": "nein",
+			"type": "puzzle"
+		},
+		"scenario_bad": {
+			"prompt": "Szenario",
+			"steps": [
+				{
+					"answer": "b",
+					"choices": [
+						"a"
+					]
+				}
+			],
+			"type": "scenario"
+		},
+		"scene_tap_missing": {
+			"answer": "b",
+			"items": [
+				{
+					"id": "a"
+				}
+			],
+			"prompt": "Tippe das richtige Bild.",
+			"type": "scene_tap"
+		},
+		"scratchpad_not_bool": {
+			"prompt": "Frage",
+			"scratchpad": "ja",
+			"type": "choice"
+		},
+		"sort_bins_empty": {
+			"bins": [],
+			"prompt": "Sortiere.",
+			"tiles": [],
+			"type": "sort_bins"
+		},
+		"source_no_correct": {
+			"criteria": [
+				{
+					"correct": false,
+					"id": "a"
+				}
+			],
+			"prompt": "Quelle",
+			"type": "source_check"
+		},
+		"spot_bad_answer": {
+			"answer": "0:x",
+			"fix_answer": "x",
+			"fix_choices": [
+				"x"
+			],
+			"prompt": "Finde den Fehler.",
+			"tokens": [
+				"a",
+				"b"
+			],
+			"type": "spot_error",
+			"wrong_index": 1.0
+		},
+		"spot_missing_tokens": {
+			"fix_choices": [],
+			"prompt": "Finde den Fehler.",
+			"tokens": [],
+			"type": "spot_error"
+		},
+		"story_one_card": {
+			"cards": [
+				{
+					"id": "a"
+				}
+			],
+			"prompt": "Bringe in Ordnung.",
+			"type": "story"
+		},
+		"story_question_bad": {
+			"cards": [
+				{
+					"id": "a"
+				},
+				{
+					"id": "b"
+				}
+			],
+			"prompt": "Bringe in Ordnung.",
+			"questions": [
+				{
+					"answer": "y",
+					"choices": [
+						"x"
+					]
+				}
+			],
+			"type": "story"
+		},
+		"tap_rhythm_zero": {
+			"prompt": "Klatsche",
+			"taps": 0.0,
+			"type": "tap_rhythm"
+		},
+		"teach_fill_context": {
+			"answer": "a",
+			"choices": [
+				"a",
+				"b"
+			],
+			"passage": "Der Hund bellt.",
+			"prompt": "Was passt?",
+			"type": "teach_fill"
+		},
+		"teach_fill_generic": {
+			"answer": "a",
+			"choices": [
+				"a",
+				"b"
+			],
+			"prompt": "Was passt?",
+			"type": "teach_fill"
+		},
+		"trace_one": {
+			"prompt": "Spure nach",
+			"type": "trace",
+			"waypoints": [
+				[
+					0.0,
+					0.0
+				]
+			]
+		},
+		"visual_choice_bad_op": {
+			"answer": "2",
+			"choices": [
+				"2",
+				"3"
+			],
+			"operator": "*",
+			"prompt": "Welche Zahl?",
+			"type": "visual_choice"
+		},
+		"visual_choice_image": {
+			"answer": "2",
+			"choices": [
+				{
+					"image": "x.png",
+					"value": "2"
+				},
+				"3"
+			],
+			"prompt": "Welche Zahl?",
+			"type": "visual_choice"
+		},
+		"visual_choice_missing": {
+			"answer": "4",
+			"choices": [
+				"2",
+				"3"
+			],
+			"prompt": "Welche Zahl?",
+			"type": "visual_choice"
+		},
+		"visual_choice_not_int": {
+			"answer": "3",
+			"choices": [
+				"zwei",
+				"3"
+			],
+			"prompt": "Welche Zahl?",
+			"type": "visual_choice"
+		}
+	},
+	"validations": {
+		"audio_missing_source": "Bitte ein Tiergeräusch, eine Audiodatei oder ein gesprochenes Zielwort angeben.",
+		"balance_empty": "Bitte mindestens ein Gewicht angeben.",
+		"bar_model_bad_unknown": "Der unbekannte Teil liegt außerhalb des Balkens.",
+		"choice_missing_answer": "Die richtige Antwort muss eine der Antwortmöglichkeiten sein.",
+		"clock_set_bad_minute": "Die Stunde muss zwischen 0 und 23 liegen.",
+		"code_outside": "Der Start muss im 5×5-Feld liegen.",
+		"code_same": "Start und Ziel dürfen nicht gleich sein.",
+		"color_choice_duplicate": "Bitte keine Farbe doppelt anlegen.",
+		"color_choice_invalid_hex": "Farbe „Rot“ hat keinen gültigen Hex-Wert (z. B. #E53935).",
+		"color_choice_not_marked": "Die richtige Farbe muss als Antwort markiert sein.",
+		"color_choice_one": "Bitte mindestens zwei Farben anlegen.",
+		"experiment_bad": "Die richtige Vermutung muss oben vorkommen.",
+		"generic_prompt": "Der Aufgabentext ist nur eine allgemeine Anweisung. Bitte die eigentliche Frage ergänzen.",
+		"missing_prompt": "Bitte einen Aufgabentext eingeben.",
+		"money_pay_zero": "Bitte einen Preis größer als 0 Euro eintragen.",
+		"number_line_bad": "Das Maximum muss größer als das Minimum sein.",
+		"order_one": "Bitte mindestens zwei Kacheln anlegen.",
+		"pairs_empty": "Bitte mindestens ein Paar anlegen.",
+		"place_parts_mismatch": "Die Anzahl der Teile und Felder pro Wert muss übereinstimmen.",
+		"puzzle_clock_bad": "Uhrzeit: Die Stunde muss zwischen 1 und 12 liegen.",
+		"puzzle_clock_choices": "Uhrzeit: Bitte mindestens drei Zeitangaben anlegen.",
+		"puzzle_house_bad": "Zahlenhaus: Die Dachzahl muss linkes Fenster + rechtes Fenster ergeben.",
+		"puzzle_sound_bad": "Das gewählte Geräusch ist unbekannt.",
+		"puzzle_trace_bad": "Zahl nachspuren: Bitte eine Ziffer 0–9 wählen.",
+		"puzzle_unknown": "Bitte eine Puzzle-Art wählen.",
+		"scenario_bad": "Bitte bei jedem Schritt die richtige Antwort angeben.",
+		"scene_tap_missing": "Bitte beim richtigen Bild „richtig“ markieren.",
+		"scratchpad_not_bool": "Die Notizblatt-Option muss wahr oder falsch sein.",
+		"sort_bins_empty": "Bitte mindestens einen Korb anlegen.",
+		"source_no_correct": "Bitte mindestens einen Prüfpunkt als „muss geprüft werden“ markieren.",
+		"spot_bad_answer": "Die Lösung passt nicht zu Wort und Korrektur.",
+		"spot_missing_tokens": "Bitte den Satz eintragen.",
+		"story_one_card": "Bitte mindestens zwei Geschichten-Karten anlegen.",
+		"story_question_bad": "Bitte bei jeder Geschichte-Frage die richtige Antwort angeben.",
+		"tap_rhythm_zero": "Bitte mindestens eine Silbe angeben.",
+		"teach_fill_context": "",
+		"teach_fill_generic": "Bitte einen Satz oder eine Erklärung angeben, zu dem das Wort passt.",
+		"trace_one": "Bitte mindestens zwei Wegpunkte angeben.",
+		"visual_choice_bad_op": "Das Rechenzeichen muss +, -, ? oder leer sein.",
+		"visual_choice_image": "Bei „Bilder + Auswahl“ bitte Zahlen als Antworten verwenden, keine Bilder oder Farbfelder.",
+		"visual_choice_missing": "Die richtige Zahl muss eine der Antwortmöglichkeiten sein.",
+		"visual_choice_not_int": "Bei „Bilder + Auswahl“ bitte Zahlen als Antwortmöglichkeiten eintragen (oder ? für Vergleichsaufgaben)."
+	}
+}

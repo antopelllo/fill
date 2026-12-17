@@ -26,6 +26,7 @@ python3 tools/validate_wimmel.py
 python3 tools/check_animal_sounds.py
 python3 tools/check_docs_sync.py
 python3 tools/check_repo_hygiene.py
+python3 tools/check_internal_contract.py
 python3 tools/generate_creator_task_types.py --check
 python3 tools/check_avatars.py
 python3 tools/generate_avatar_data.py --check
@@ -39,6 +40,10 @@ python3 tools/generate_code_specials.py --check
 timeout 180 "$GODOT_BIN" --headless --path . --editor --quit >/dev/null
 FILL_SAVE_DIR="$CHECK_TMP/task-types" timeout 120 "$GODOT_BIN" --headless --path . \
   --script res://tools/export_task_types.gd -- --check
+FILL_SAVE_DIR="$CHECK_TMP/task-domain" timeout 120 "$GODOT_BIN" --headless --path . \
+  --script res://tools/check_task_domain.gd
+FILL_SAVE_DIR="$CHECK_TMP/lesson-logic" timeout 120 "$GODOT_BIN" --headless --path . \
+  --script res://tools/check_lesson_logic.gd
 
 echo "[4/10] SaveManager"
 FILL_SAVE_DIR="$CHECK_TMP/save" timeout 180 "$GODOT_BIN" --headless --path . \
