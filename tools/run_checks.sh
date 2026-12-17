@@ -95,6 +95,8 @@ FILL_SAVE_DIR="$CHECK_TMP/avatar-picker" timeout 120 "$GODOT_BIN" --headless --p
   res://tools/test_avatar_builder.tscn
 FILL_SAVE_DIR="$CHECK_TMP/minigame-cabinet" timeout 120 "$GODOT_BIN" --headless --path . \
   res://tools/test_minigame_cabinet.tscn
+FILL_SAVE_DIR="$CHECK_TMP/minigame-pause" timeout 120 "$GODOT_BIN" --headless --path . \
+  res://tools/test_minigame_pause.tscn
 FILL_SAVE_DIR="$CHECK_TMP/minigame-animations" timeout 120 "$GODOT_BIN" --headless --path . \
   res://tools/test_minigame_animations.tscn
 FILL_SAVE_DIR="$CHECK_TMP/lemon-jump" timeout 120 "$GODOT_BIN" --headless --path . \

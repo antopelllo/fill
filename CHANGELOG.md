@@ -4,6 +4,17 @@ Alle wichtigen Änderungen an Fill. Das Format orientiert sich an
 [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), die Versionen an
 [Semantic Versioning](https://semver.org/lang/de/).
 
+## [Unreleased]
+
+### Bugfixes
+
+- **Pause in Mini-Games (Fill Flight, Lemon Jump, Fill Catcher):** Im
+  TV-Cabinet pausieren die Spiele den gesamten SceneTree; dadurch konnte der
+  `SubViewportContainer` keine Klicks mehr an das Pause-Overlay weiterleiten
+  und „Weiter“ sowie „Zum Menü“ reagierten nicht. `MinigameCabinet` läuft
+  jetzt mit `PROCESS_MODE_ALWAYS`, sodass das Pause-Overlay Eingaben erhält.
+  Neuer Regressionstest `tools/test_minigame_pause.gd` (in `run_checks`).
+
 ## [1.3.1] – 2026-12-17
 
 ### Architektur, Wartbarkeit & Tests

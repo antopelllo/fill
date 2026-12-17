@@ -21,6 +21,11 @@ var _inner_style: StyleBoxFlat
 
 
 func _ready() -> void:
+	# Die Spiele pausieren den gesamten SceneTree. Das Cabinet muss trotzdem
+	# weiterlaufen, damit der SubViewportContainer Klicks an das Pause-Overlay
+	# (PROCESS_MODE_ALWAYS) weiterleitet – sonst sind „Weiter“ und „Zum Menü“
+	# im pausierten Spiel nicht mehr bedienbar.
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	_outer_style = FillTheme.rounded_style(Color("#5B3A28"), 30, 0, 0)
