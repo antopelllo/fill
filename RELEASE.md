@@ -21,8 +21,8 @@ Diese Datei ist die Abhakliste für die Veröffentlichung. Stand: 19.12.2026.
 | F-Droid-APK | **erledigt** | `dist/fill-1.4.0/fill-1.4.0-fdroid-unsigned.apk` (103 MB) |
 | itch.io-Web-ZIP | **erledigt** | `dist/fill-1.4.0/fill-1.4.0-itch-web.zip` (87 MB, `index.html` im Root) |
 | itch.io-Seite | **veröffentlicht** | https://fill-a-gab-games.itch.io/fill-lernabenteuer |
-| itch.io 1.4.0 | **erledigt** | butler: `html5` und `android` auf 1.4.0 (Builds nach Upload) |
-| Store-Metadaten | **aktualisiert** | 16 neue Produkt-Screenshots (1280×720) in `store/` + `docs/`, Texte in `docs/STORE_LISTING.md`, Feature-Grafik/itch-Cover mit Wimmelwelt; Versionsangaben auf 1.4.0 |
+| itch.io 1.4.0 | **erledigt** | butler: `html5` (#2781627) und `android` (#2781630) auf 1.4.0 |
+| Store-Metadaten | **aktualisiert** | 16 neue Produkt-Screenshots (1280×720) in `store/` + `docs/`, Texte in `docs/STORE_LISTING.md`, Feature-Grafik/itch-Cover mit Wimmelwelt; Versionsangaben auf 1.4.0. itch-Seitentext, Galerie und Cover müssen im itch-Dashboard manuell übernommen werden (butler lädt nur Builds). |
 | F-Droid-Metadaten | **aktualisiert, Einreichung offen** | `fdroid/org.fill.learning.yml` auf 1.4.0/`v1.4.0`, versionCode 12; RFP #4891 kommentieren bzw. fdroiddata-MR stellen (GitLab-Login); Text in `docs/FDROID_SUBMISSION.md` |
 | Markenrecherche „Fill“ | **offen** | Recherche links unten, vor kommerzieller Veröffentlichung |
 | Content-Updates | **erledigt** | Offline-Pakete, Import im Elternbereich; `CONTENT_UPDATES.md` |

@@ -215,7 +215,7 @@ Die komplette MVP-App ist umgesetzt:
   Fill Catcher) mit drei Ardour-Musik-Loops und 20 Sounds; neue Münze, Stern,
   Gamepad, Schloss und Fallschutz. 16 neue Produkt-Screenshots; Feature-Grafik
   und itch-Cover bewerben jetzt Fills Wimmelwelt. Builds: Release-APK 104 MB, Play-AAB/F-Droid 103 MB, itch-ZIP 87 MB, Web-Build 118 MB; Store-Screenshot-ZIP 6,8 MB.
-  GitHub-Tag/Release `v1.4.0` und itch.io (html5 + android) auf 1.4.0;
+  GitHub-Tag/Release `v1.4.0` und itch.io (html5 #2781627, android #2781630) auf 1.4.0;
   F-Droid-Metadaten auf 1.4.0/`v1.4.0` (Einreichung braucht GitLab-Login).
 - **Fill Flight Bonuszitrone (19.12.2026):** Die einsammelbaren Zitronen
   nutzen jetzt die handgezeichnete Zitrone `pickup_lemon.png` (wie in Lemon
