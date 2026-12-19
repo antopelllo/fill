@@ -17,11 +17,13 @@ const MOVE_ACCEL := 2400.0
 const CAMERA_LEAD := 200.0
 # Android-Neigung: gravity.x ist durch Godots Sensor-Remapping immer die
 # Bildschirm-X-Achse, egal ob das Gerät links oder rechts im Querformat liegt.
-const TILT_DEADZONE := 0.045
-const TILT_MAX := 0.42
+const TILT_DEADZONE := 0.03
+const TILT_MAX := 0.34
 const TILT_SMOOTHING := 14.0
 const TILT_CALIBRATION_TIME := 0.35
 const TILT_SENSOR_TIMEOUT := 1.2
+const TILT_GRAVITY_FILTER := 14.0
+const TILT_ACCEL_FILTER := 7.0
 const PLATFORM_WIDTH := 168.0
 const PLATFORM_HEIGHT := 24.0
 # 256-px-Textur; 0.2625 ergibt dieselbe sichtbare Größe wie zuvor 96 px × 0.7.
@@ -47,6 +49,7 @@ var _rng := RandomNumberGenerator.new()
 var _squash_tween: Tween
 var _bonus_points := 0
 var _stars: Array[PickupStar] = []
+var _lemons: Array[PickupLemon] = []
 var _next_milestone := 250
 var _pause_layer: Control
 var _new_best := false
@@ -60,6 +63,7 @@ var _tilt_calibration_left := 0.0
 var _tilt_calibration_sum := 0.0
 var _tilt_calibration_count := 0
 var _tilt_missing_time := 0.0
+var _tilt_filtered := Vector3.ZERO
 
 @onready var clouds: Control = $Background/Clouds
 @onready var platforms: Node2D = $Platforms
@@ -84,6 +88,7 @@ var _tilt_missing_time := 0.0
 
 
 func _ready() -> void:
+	MusicManager.play_track("jump")
 	_rng.randomize()
 	_view_width = get_viewport_rect().size.x
 	_tilt_supported = OS.get_name() == "Android"
@@ -168,6 +173,7 @@ func _physics_process(delta: float) -> void:
 	_height_points = maxi(_height_points, int(maxf(0.0, _start_y - player.position.y) / 8.0))
 	_set_score(_height_points + _bonus_points)
 	_update_stars()
+	_update_lemons()
 	_check_milestones()
 	if player.position.y > camera.position.y + 430.0:
 		_die()
@@ -204,6 +210,7 @@ func _reset_world() -> void:
 	_next_milestone = 250
 	_new_best = false
 	_stars.clear()
+	_lemons.clear()
 	score_label.text = "0"
 	_touch_axis = 0.0
 	_is_touching_left = false
@@ -233,7 +240,6 @@ func _begin_play() -> void:
 		return
 	_state = State.PLAYING
 	_start_tilt_calibration()
-	SFXManager.play("pop")
 	if _tilt_active:
 		GameKit.show_touch_hint(hud_root, "Neige dein Gerät!", "tilt", 136.0)
 	else:
@@ -248,7 +254,7 @@ func _die() -> void:
 	sprite.texture = FILL_SAD
 	var previous := SaveManager.get_highscore(HIGHSCORE_ID)
 	_new_best = _score > previous
-	SFXManager.play("fall")
+	SFXManager.play("mg_fall")
 	GameFx.shake_camera(camera, 12.0, 0.35)
 	GameFx.flash(hud_root, Color(1.0, 0.25, 0.2, 0.3), 0.3)
 	GameFx.burst(self, player.position, Color("#FF6B6B"), 20, 260.0, 5.0)
@@ -266,15 +272,15 @@ func _bounce() -> void:
 		platform.on_player_landed()
 	GameFx.burst(self, player.position + Vector2(0, 26), Color("#E7D6B4"), 8, 120.0, 2.6)
 	if spring:
-		SFXManager.play("spring")
+		SFXManager.play("mg_spring")
 		GameFx.burst(self, player.position + Vector2(0, 18), Color("#FF8A65"), 14, 230.0, 4.0)
 		GameFx.floating_text(self, player.position + Vector2(0, -64), "Boing!", Color("#FF8A65"), 24)
 	else:
-		SFXManager.play("jump")
+		SFXManager.play("mg_jump")
 	if perfect:
 		_bonus_points += 2
 		_set_score(_height_points + _bonus_points)
-		SFXManager.play("point")
+		SFXManager.play("mg_perfect")
 		GameFx.burst(self, player.position + Vector2(0, 18), FillTheme.YELLOW, 10, 170.0, 4.0)
 		GameFx.floating_text(self, player.position + Vector2(0, -54), "Perfekt!", FillTheme.YELLOW, 22)
 	if _squash_tween != null and _squash_tween.is_valid():
@@ -317,11 +323,18 @@ func _create_platform(at_position: Vector2, type_name: String) -> void:
 	platforms.add_child(platform)
 	_platform_list.append(platform)
 	_last_type = type_name
-	if type_name != "breakable" and _rng.randf() < 0.6:
-		var star := PickupStar.new()
-		star.position = Vector2(_rng.randf_range(-38.0, 38.0), -58.0)
-		platform.add_child(star)
-		_stars.append(star)
+	if type_name != "breakable":
+		var pickup_roll := _rng.randf()
+		if pickup_roll < 0.58:
+			var star := PickupStar.new()
+			star.position = Vector2(_rng.randf_range(-38.0, 38.0), -58.0)
+			platform.add_child(star)
+			_stars.append(star)
+		elif pickup_roll < 0.72:
+			var lemon := PickupLemon.new()
+			lemon.position = Vector2(_rng.randf_range(-34.0, 34.0), -64.0)
+			platform.add_child(lemon)
+			_lemons.append(lemon)
 
 
 func _spawn_next_platform() -> void:
@@ -527,6 +540,7 @@ func _notification(what: int) -> void:
 
 
 func _exit_tree() -> void:
+	MusicManager.play_track("study")
 	GameKit.stop_voice()
 	if get_tree() != null:
 		get_tree().paused = false
@@ -591,10 +605,32 @@ static func tilt_axis_from_gravity(gravity: Vector3, zero_roll: float = 0.0) -> 
 	return strength if delta > 0.0 else -strength
 
 
+func _read_tilt_vector(delta: float) -> Vector3:
+	# Primär der Gravitationssensor; auf Geräten ohne TYPE_GRAVITY (oder wenn
+	# er 0 liefert) fallback auf den fast überall vorhandenen Beschleunigungs-
+	# sensor mit Tiefpass, damit die Neigung auch dort funktioniert.
+	var gravity := Input.get_gravity()
+	if gravity.length_squared() >= 0.01:
+		if _tilt_filtered.length_squared() < 0.01:
+			_tilt_filtered = gravity
+		else:
+			_tilt_filtered = _tilt_filtered.lerp(gravity, clampf(delta * TILT_GRAVITY_FILTER, 0.0, 1.0))
+		return _tilt_filtered
+	var accel := Input.get_accelerometer()
+	if accel.length_squared() >= 0.01:
+		if _tilt_filtered.length_squared() < 0.01:
+			_tilt_filtered = accel
+		else:
+			_tilt_filtered = _tilt_filtered.lerp(accel, clampf(delta * TILT_ACCEL_FILTER, 0.0, 1.0))
+		return _tilt_filtered
+	_tilt_filtered = Vector3.ZERO
+	return Vector3.ZERO
+
+
 func _update_tilt(delta: float) -> void:
 	if not _tilt_supported:
 		return
-	var gravity := Input.get_gravity()
+	var gravity := _read_tilt_vector(delta)
 	if gravity.length_squared() < 0.01:
 		_tilt_missing_time += delta
 		if _tilt_missing_time >= TILT_SENSOR_TIMEOUT:
@@ -623,7 +659,7 @@ func _start_tilt_calibration() -> void:
 	_tilt_calibration_sum = 0.0
 	_tilt_calibration_count = 0
 	_tilt_axis = 0.0
-	var gravity := Input.get_gravity()
+	var gravity := _read_tilt_vector(1.0)
 	if gravity.length_squared() > 0.01:
 		_tilt_zero = gravity.x / gravity.length()
 
@@ -676,16 +712,33 @@ func _update_stars() -> void:
 			star.queue_free()
 			_bonus_points += 2
 			_set_score(_height_points + _bonus_points)
-			SFXManager.play("coin")
+			SFXManager.play("mg_star")
 			GameFx.burst(self, at_position, Color("#FFD54F"), 12, 180.0, 4.0)
 			GameFx.floating_text(self, at_position + Vector2(0, -42), "+2", Color("#FFD54F"), 22)
+
+
+func _update_lemons() -> void:
+	for index in range(_lemons.size() - 1, -1, -1):
+		var lemon := _lemons[index]
+		if not is_instance_valid(lemon):
+			_lemons.remove_at(index)
+			continue
+		if player.position.distance_to(lemon.global_position) < 44.0:
+			var at_position := lemon.global_position
+			_lemons.remove_at(index)
+			lemon.queue_free()
+			_bonus_points += 4
+			_set_score(_height_points + _bonus_points)
+			SFXManager.play("mg_lemon")
+			GameFx.burst(self, at_position, FillTheme.YELLOW, 14, 190.0, 4.0)
+			GameFx.floating_text(self, at_position + Vector2(0, -42), "+4", FillTheme.YELLOW, 22)
 
 
 func _check_milestones() -> void:
 	if _height_points < _next_milestone:
 		return
 	_next_milestone += 250
-	SFXManager.play_success()
+	SFXManager.play("mg_milestone")
 	GameFx.burst(self, player.position, FillTheme.YELLOW, 14, 200.0, 4.0)
 	GameFx.floating_text(self, player.position + Vector2(0, -64), "Super!", FillTheme.YELLOW, 24)
 	GameFx.pulse(score_label, Vector2(1.12, 1.12), 0.14)

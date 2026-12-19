@@ -13,16 +13,24 @@ und Klänge und ordnet sie den jeweiligen Lizenzen zu. Es ergänzt `LICENSE`,
 | Maskottchen „Fill“ | `assets/mascot/` | aktuelle Wasserfarben-Serie, mit Recraft aus der gelieferten Fill-Referenz erzeugt | 7 Posen als 256-/512-px-PNG mit Transparenz; `.aseprite`-Arbeitsquellen der Serie ebenfalls FAL; Client-Freigabe erforderlich; Herkunft unten |
 | UI-Symbole | `assets/ui/*.png` | eigene Pixelart | `.aseprite`-Quelldateien |
 | Gezeichnetes Herz-Icon | `assets/ui/icon_herz_gezeichnet.png` | handgezeichnet von Antonino Filippello | eigene Zeichnung (MIT); auf 96×136 px verkleinert, transparent |
+| Handgezeichneter Stern (Hauptmenü) | `assets/ui/icon_stern_gezeichnet.png` | vom Projektauftraggeber handgezeichnet und digitalisiert (gelber Stern mit Hilfslinien) | 128×128 px RGBA mit Mipmaps; ersetzt den Stern am Sticker-Button im Hauptmenü (`HomeView.gd`, Altansicht `MainMenu.gd`), nicht den Bildbibliotheks-Stern `assets/ui/pictures/dinge/stern.png`; Original `assets/ui/source/stern_drawn_original.png` (624×518, nicht im Build); eigene Zeichnung (MIT) |
+| Handgezeichnetes Gamepad und Schloss (Hauptmenü) | `assets/ui/icon_gamepad_gezeichnet.png`, `assets/ui/icon_lock_gezeichnet.png` | vom Projektauftraggeber handgezeichnet und digitalisiert (türkises Gamepad; dunkles Schloss) | je 128×128 px RGBA mit Mipmaps; ersetzen im Hauptmenü (`HomeView.gd`, Altansicht `MainMenu.gd`) den Spielplatz-Button und das Schloss am Eltern-Button; Originale `assets/ui/source/gamepad_drawn_original.png` (491×372) und `lock_drawn_original.png` (194×300, nicht im Build); eigene Zeichnungen (MIT) |
+| Handgezeichneter Tennisball (Bildbibliothek) | `assets/ui/pictures/dinge/ball.png` | vom Projektauftraggeber handgezeichnet und digitalisiert (Tennisball mit typischer Naht) | 96×96 px RGBA mit Mipmaps; ersetzt den bisherigen Pixelart-Ball in der Bildbibliothek (`data/picture_index.json`: Ball/ball), damit in Deutsch-/Englisch-Lektionen, Vorlese-/Bildaufgaben, Vorschauen und beim Geräusch „Ball“; Originale `assets/ui/source/tennisball_drawn_original.png` (233×249) und `ball_pixel_original.png` (nicht im Build); eigene Zeichnung (MIT) |
 | Profil-Avatare (Baukasten + 300 Presets) | `assets/ui/profile/avatars/` | eigene, deterministisch mit Aseprite/Lua erzeugte Pixelart | 379 Bausteine + 300× PNG + 300× `.aseprite`, `manifest.json`, Generator `tools/generate_avatars.lua`; keine Fremdmaterialien |
 | Mini-Game-Hintergründe | `assets/ui/minigames/backgrounds/` | mit Recraft `recraftv4_1_raster` im Stil `Fill Watercolor Storybook` erzeugt | 3× WebP 1344×756 (16:9), ohne Figuren/Text; `catcher` nach einem leeren Neuentwurf; 8 Credits |
 | Fill-Animationen | `assets/mascot/fill_flight.png`, `fill_run_side.png`, `fill_jump_side.png` | mit Recraft `image_edit` (`nano_banana_2p1`) aus der Fill-Serie abgeleitet, per `remove_background` freigestellt | je 256×256, transparent; 38 Credits; Flamme/Rauch/Flip/Squash zur Laufzeit |
 | Mini-Game-Cover | `assets/ui/minigames/fill_flight.png`, `lemon_jump.png`, `fill_catcher.png` | Recraft `image_edit` (`nano_banana_2p1`) aus Fill-Pose + Bühne, textlos | 600×338 (16:9), 21 Credits + 29 Credits Korrekturversuche für Lemon Jump; Originale in `assets/ui/minigames/source/` (nicht im Build) |
+| Münze (handgezeichnet) | `assets/ui/icon_coin.png`, `assets/ui/minigames/sprites/item_coin.png` | vom Projektauftraggeber handgezeichnet und digitalisiert (goldene Münze mit „G“, Hilfslinien sichtbar) | 128×128 px RGBA mit Mipmaps; ersetzt die frühere 32×32-Pixelart-Münze app-weit (HUD, Lektionen, Belohnung, Mini-Games/Hub); Original `assets/ui/minigames/sprites/source/coin_drawn_original.png` (222×209, nicht im Build); eigene Zeichnung (MIT); Details `assets/ui/minigames/sprites/README.md` |
+| Fill-Flight-Sprites (handgezeichnet) | `assets/ui/minigames/sprites/pipe_body.png`, `pipe_cap.png`, `bee.png`, `balloon.png`, `cloud_1.png`, `cloud_2.png` | vom Projektauftraggeber handgezeichnet und digitalisiert (Röhren, Biene als Gegner, Heißluftballon, zwei Wolken); keine Fremdmaterialien | Laufzeitfassungen mit Mipmaps (192×613, 256×141, 192×142, 192×367, 512×280, 512×288); Originale unter `source/*_original.png` (nicht im Build); eigene Zeichnungen (MIT); Details `assets/ui/minigames/sprites/README.md` |
+| Lemon-Jump-Sprites (handgezeichnet) | `assets/ui/minigames/sprites/platform_static.png`, `platform_moving.png`, `platform_breakable.png`, `platform_spring.png`, `star_pickup.png`, `pickup_lemon.png`, `butterfly.png` | vom Projektauftraggeber handgezeichnet und digitalisiert (Gras-, Wolken-, angerissene Gras-Bruch- und rosa Federplattform, Stern, Bonuszitrone, Schmetterling); keine Fremdmaterialien | Laufzeitfassungen mit Mipmaps (512×103, 512×92, 512×100, 512×149, 192×230, 96×185, 192×171); Originale unter `source/*_original.png` (nicht im Build); eigene Zeichnungen (MIT); Details `assets/ui/minigames/sprites/README.md` |
+| Fill-Catcher-Sprites (handgezeichnet) | `assets/ui/minigames/sprites/item_obstacle.png`, `item_golden.png`, `heart_full.png`, `heart_empty.png` | vom Projektauftraggeber handgezeichnet und digitalisiert (Bombe als Hindernis, goldene Zitrone mit Krone, volles und leeres Herz); keine Fremdmaterialien | Laufzeitfassungen mit Mipmaps (128×176, 128×161, 96×88, 96×88); Originale unter `source/*_original.png` (nicht im Build); eigene Zeichnungen (MIT); Details `assets/ui/minigames/sprites/README.md` |
 | Bildbibliothek | `assets/ui/pictures/`, `assets/ui/animals/` | eigene Pixelart | `.aseprite`-Quelldateien, `data/picture_index.json` |
 | An-die-richtige-Stelle-Boards | `assets/ui/place/` | eigene Illustrationen | `tools/generate_place_assets.py` (deterministisch, ohne Fremdmaterial) |
 | Limonadenstand | `assets/ui/home/limonadenstand.png` | vom Projektauftraggeber gelieferte Aquarell-Illustration | 1024×1024-PNG mit Transparenz; Client-Freigabe erforderlich; Pixelart-Original weiterhin unter `pixelart/limonadenstand/` |
 | Ruhige Home-Bühne (Quelle) | `assets/ui/home/home_bg_garden.webp` | mit Recraft `recraftv4_1_raster` im Stil `Fill Watercolor Storybook` neu generiert | 2560×1440; 4 Credits + 1 Credit Upscale; dient als Quell-Bühne |
 | Aktive Hauptmenü-Bühne | `assets/ui/home/home_bg_garden_mainmenu_baked.webp` | eigene Komposition aus dem ausgewählten Bild, Stand, Fill und leerem Weiter-Schild; keine neue KI-Generierung | `tools/generate_home_mainmenu_stage.py`; 2752×1536; 16:9-Sicherheitsbereich; Text/Icons/Fortschritt/Klickflächen sind Code; enthält den gelieferten Limonadenstand (Client-Freigabe erforderlich) |
-| Übergroßer Home-Hintergrund | `assets/ui/home/home_bg_garden_mainmenu_bleed.webp` | deterministische Pillow-Ableitung aus der Baked Stage: gespiegelter, weichgezeichneter Rand für andere Seitenverhältnisse | `tools/generate_screen_bleed.py`; 3456×1944; zentraler 2560×1440-Sicherheitsbereich unverändert |
+| Übergroßer Home-Hintergrund | `assets/ui/home/home_bg_garden_mainmenu_bleed.webp`, Quellen `assets/ui/home/source/mainmenu_outpaint_*.webp` | Rand mit Recraft `image_edit` (`nano_banana_2p1`) aus der Baked Stage weitergemalt (Bühne mittig auf weißem Rand, 1376×768), Recraft `crisp_upscale` auf 4096×2286; mit Pillow ausgerichtet, farblich angeglichen und an der Bühnenkante weich übergeblendet | `tools/generate_home_painted_bleed.py`; 3456×1944; zentraler 2560×1440-Sicherheitsbereich unverändert; 7 + 1 Credits (ein erster Aufruf brach ohne Abbuchung ab); FAL |
+| Leisten-Icons „Lektionen“ & „Wiederholen“ | `assets/ui/icon_lektionen_gezeichnet.png`, `assets/ui/icon_wiederholen_gezeichnet.png`; Rohbilder `assets/ui/source/icon_*_gezeichnet_recraft.jpg` | Recraft `image_edit` (`nano_banana_2p1`) mit den handgezeichneten Leisten-Icons (Stern, Gamepad, Schloss, Herz) als Stilreferenz; Hintergrund lokal per Flood-Fill freigestellt, zugeschnitten, 256×256 | je 7 Credits; Mipmaps wie der Stern; FAL; Stilreferenz sind Zeichnungen des Projektauftraggebers bzw. von Antonino Filippello |
 | Ausgewähltes Hauptmenü-Quellbild | `assets/ui/home/home_bg_garden_mainmenu.webp` | Kopie des ausgewählten Recraft-Kandidaten mit sechs leeren Schildern (ursprünglich `candidates/home_bg_garden_signs_blank.webp`) | 2752×1536; 20 Credits; ohne Stand/Fill/CTA/Text |
 | Vorherige Baked Stage (Altbestand) | `assets/ui/home/home_bg_garden_baked.webp` | eigene Komposition der vorherigen Home-Variante | `tools/generate_home_baked_stage.py`; 2560×1440; nicht mehr aktive Hauptmenü-Bühne; enthält den gelieferten Limonadenstand (Client-Freigabe erforderlich) |
 | Home-Bühnen-Variante mit Halbkreis + leerem Weiter-Schild | `assets/ui/home/candidates/home_bg_garden_signs_blank_with_cta.webp` | eigene Komposition aus dem Recraft-Kandidaten `home_bg_garden_signs_blank.webp`, dem neuen Kandidaten-Log `sach_fallen_log_sign_blank.png` und der vorhandenen leeren CTA-Requisite `world/cta_weiter.png` | 2752×1536; exakt 6 Fächer-Schilder + 1 leeres Weiter-Schild; Sach als umgefallener Baumstamm; nicht in `HomeView` eingebunden |
@@ -42,7 +50,7 @@ und Klänge und ordnet sie den jeweiligen Lizenzen zu. Es ergänzt `LICENSE`,
 | Führerschein-Icons, Badges und Deko | `assets/ui/fuehrerschein/icons/`, `badges/`, `decor/leaf_sprig.png`, `decor/node_glow.png` | eigene, mit Python/Pillow deterministisch gezeichnete Icons | `tools/generate_fuehrerschein_icons.py` |
 | Lernraum „Meine Lektionen“ | `assets/ui/lessons/lesson_room.webp`, `lesson_room_bleed.webp`, `source/lesson_room_recraft_*.webp` | mit Recraft `recraftv4_1_raster` im Stil `Fill Watercolor Storybook` erzeugt; erster Entwurf gewählt, mit Pillow auf 2560×1440 gebracht | 2 Entwürfe, 4 Credits; `tools/generate_screen_bleed.py`; Details in `assets/ui/lessons/README.md`; FAL |
 | Lektionskarten-Papier | `assets/ui/lessons/lesson_card.png` | eigene, mit Python/Pillow deterministisch gezeichnete Wasserfarben-Karte | `tools/generate_lesson_card.py`; 1024×600, transparent; MIT |
-| Store-Grafiken Wasserfarben | `store/source/feature_bg_watercolor.webp`, `store/source/itch_cover_bg_watercolor.webp`, `store/feature-graphic-1024x500.png`, `store/itch-cover-630x500.png` | Bühnen mit Recraft `recraftv3_raster` im eigenen Stil `Fill Wasserfarben Storybook`; Schrift und Fill-Posen lokal komponiert | `tools/generate_store_graphics.py`; 8 Credits inkl. verworfener Varianten; FAL |
+| Store-Grafiken Wimmelwelt | `store/feature-graphic-1024x500.png`, `store/itch-cover-630x500.png` | aus der Wimmel-Szene `assets/wimmel/scenes/hafen.webp` (Recraft, FAL) und Noto Sans lokal komponiert | `tools/generate_store_graphics.py`; ältere Bühnen `store/source/*watercolor*.webp` als Reserve (8 Credits) |
 | Fächer-Kacheln | `assets/ui/subjects/` | eigene Pixelart | `.aseprite`-Quelldateien |
 | App-Icon | `assets/ui/icon_app.aseprite` | eigene Pixelart | `.aseprite`-Quelle, PNG-Export |
 | Schriften | `assets/fonts/` | Noto-Projekt | SIL OFL 1.1, `LICENSES/OFL-1.1.txt` |
@@ -51,7 +59,10 @@ und Klänge und ordnet sie den jeweiligen Lizenzen zu. Es ergänzt `LICENSE`,
 | Soundeffekte | `src/autoload/SFXManager.gd` | prozedural erzeugt | Quellcode, keine Samples |
 | Tierstimmen | `assets/audio/animals/` | BigSoundBank (12× CC0), Wikimedia Commons (2× CC0, 1× Public Domain, 1× CC BY 3.0, 1× CC BY 4.0) | Quell-URL, Urheber und Lizenz pro Datei in `LICENSES/ANIMAL-SOUNDS.md` und `data/animal_sounds.json` |
 | Geräusche | `assets/audio/sounds/` | BigSoundBank (18× CC0) | Quell-URL, Titel und Lizenz pro Datei in `LICENSES/SOUNDS.md` und `data/animal_sounds.json` |
+| Wimmel-Suchgeräusche | `assets/audio/wimmel/` (16 neu) + 9 Wiederverwendungen aus `animals/` und `sounds/` | BigSoundBank (13× CC0 neu), Wikimedia Commons (2× CC BY-SA 3.0/4.0, 1× Public Domain) | Quell-URL, Urheber, Lizenz und Bearbeitung pro Datei in `LICENSES/WIMMEL_SOUNDS.md` |
 | Lern-Musik | `assets/audio/music/fill_study_loop.ogg` | eigene, vollständig synthetische Produktion (Rhodes, Bass, Marimba, Fläche, Drums, Vinyl-Textur); keine Samples | `tools/generate_study_music.py`; 72-s-Loop, 80 BPM, C-Dur; MIDI-Quelle unter `music_source/`; **MIT**, Copyright (c) 2026 Fill contributors, Lizenztext `LICENSES/MUSIC.md` |
+| Mini-Game-Musik | `assets/audio/music/minigame_flight_loop.ogg`, `minigame_jump_loop.ogg`, `minigame_catcher_loop.ogg` | eigene, vollständig synthetische Produktion (Stems mit NumPy/SciPy, Mix/Export mit Ardour 9); keine Samples | `tools/generate_minigame_audio.py`; 32,0 s / 45,7 s / 42,9 s, nahtlos loopbar, −16,0 LUFS; Ardour-Projekte unter `~/FillAudioArdour`; **MIT**, `LICENSES/MUSIC.md` |
+| Mini-Game-Sounds | `assets/audio/minigames/mg_*.ogg` | eigene, vollständig synthetische Soundeffekte, in Ardour 9 exportiert; keine Samples | `tools/generate_minigame_audio.py`; 20 Sounds (Countdown, Flug, Sprung, Feder, Sammeln, Fieber, Fanfare); **MIT**, `LICENSES/MUSIC.md`, `assets/audio/minigames/README.md` |
 | Sprachausgabe | `assets/tts/web/`, `tools/fetch_piper.sh` | Fremdkomponenten | `LICENSES/`, `THIRD-PARTY-NOTICES.md` |
 | Referenzbilder | `beispiel bilder/`, `bug screenshots/` | Moodboards/Screenshots | **nicht** Teil der App, per `.gitignore` und Exportfilter ausgeschlossen |
 
@@ -65,6 +76,7 @@ und Klänge und ordnet sie den jeweiligen Lizenzen zu. Es ergänzt `LICENSE`,
 | Noto-Schriften | SIL OFL 1.1 | `LICENSES/OFL-1.1.txt` |
 | Tierstimmen | CC0 / Public Domain / CC BY | `LICENSES/ANIMAL-SOUNDS.md` |
 | Geräusche | CC0 1.0 | `LICENSES/SOUNDS.md` |
+| Wimmel-Suchgeräusche | CC0 / CC BY-SA 3.0 & 4.0 / Public Domain | `LICENSES/WIMMEL_SOUNDS.md` |
 | Piper / espeak-ng | MIT / GPLv3+ | `THIRD-PARTY-NOTICES.md` |
 | Web-Stimmen (Piper medium) | CC0 / CC BY 4.0 | `LICENSES/TTS-VOICES.md` |
 
@@ -103,6 +115,106 @@ bleibt MIT.
 > `assets/ui/minigames/backgrounds/source/` und `assets/mascot/source/`
 > (nicht im Build); die finalen WebP-/PNG-Fassungen sind oben dokumentiert.
 > Die Bühnen enthalten bewusst keine Figuren, keinen Text und keine UI.
+>
+> **Hinweis Münze (18.12.2026):** Die handgezeichnete Münze wurde vom
+> Projektauftraggeber als transparentes PNG geliefert (Original 222×209 px
+> unter `assets/ui/minigames/sprites/source/coin_drawn_original.png`, per
+> `.gdignore` nicht im Build). Aufbereitung: Zuschnitt auf den Alphakanal-
+> Inhalt (204×204), 6 px transparenter Rand, Lanczos-Verkleinerung auf
+> 128×128. Sie liegt als `assets/ui/minigames/sprites/item_coin.png` und –
+> auf Wunsch des Auftraggebers als Ersatz der alten Pixelart-Münze – auch
+> als `assets/ui/icon_coin.png` vor. Damit wird sie in den Mini-Games (HUD in
+> Fill Flight, Lemon Jump, Fill Catcher, Mini-Spiele-Hub sowie fallende
+> Münze in Fill Catcher) und app-weit (Hauptmenü/Home, Lektionen,
+> Code-Runner, Münzbelohnung) verwendet; Münz-Icons erhalten lineare
+> Filterung mit Mipmaps, die Pixelart-Icons bleiben unverändert. Lizenz:
+> eigene Zeichnung, MIT.
+>
+> **Hinweis Tennisball (19.12.2026):** Der vom Projektauftraggeber zusätzlich
+> gelieferte handgezeichnete Tennisball (transparentes PNG, 233×249 px)
+> wurde auf den Alphakanal-Inhalt zugeschnitten, auf 82×88 px verkleinert und
+> mittig auf 96×96 px mit transparentem Rand platziert. Er ersetzt
+> `assets/ui/pictures/dinge/ball.png` (bisherige Pixelart) in der
+> Bildbibliothek; Pfad und Eintrag in `data/picture_index.json` bleiben
+> unverändert. Die Lektionsbilder filtern den Ball linear mit Mipmaps
+> (`FillTheme.apply_icon_filter()` in Aufgaben-, Vorschau- und
+> Prompt-Bild-Nodes). Original und altes Pixelart-Bild liegen unter
+> `assets/ui/source/` (per `.gdignore` nicht im Build). Lizenz: eigene
+> Zeichnung, MIT.
+>
+> **Hinweis Stern (19.12.2026):** Die handgezeichnete Stern-Zeichnung wurde
+> vom Projektauftraggeber als transparentes PNG geliefert (Original 624×518 px
+> unter `assets/ui/source/stern_drawn_original.png`, per `.gdignore` nicht im
+> Build). Aufbereitung: Zuschnitt auf den Alphakanal-Inhalt (584×472), auf
+> 116×94 px verkleinert, zentriert auf 128×128 px mit transparentem Rand.
+> Sie ersetzt als `assets/ui/icon_stern_gezeichnet.png` den bisherigen
+> Pixelart-Stern am Sticker-Button im Hauptmenü (`HomeView.gd`) und in der
+> Altansicht `MainMenu.gd`; der Stern in der Bildbibliothek
+> (`assets/ui/pictures/dinge/stern.png`) bleibt unverändert. Filter: linear
+> mit Mipmaps über `FillTheme.apply_icon_filter()`. Lizenz: eigene Zeichnung,
+> MIT.
+>
+> **Hinweis Gamepad und Schloss (19.12.2026):** Die beiden weiteren
+> handgezeichneten Hauptmenü-Icons wurden vom Projektauftraggeber als
+> transparente PNGs geliefert (Originale `assets/ui/source/gamepad_drawn_original.png`
+> mit 491×372 px und `lock_drawn_original.png` mit 194×300 px, per
+> `.gdignore` nicht im Build). Aufbereitung: Zuschnitt auf den
+> Alphakanal-Inhalt, auf 116×88 px (Gamepad) bzw. 74×116 px (Schloss)
+> verkleinert und zentriert auf 128×128 px mit transparentem Rand. Sie
+> ersetzen als `assets/ui/icon_gamepad_gezeichnet.png` und
+> `assets/ui/icon_lock_gezeichnet.png` im Hauptmenü (`HomeView.gd`) den
+> Spielplatz-Button und das Schloss am Eltern-Button (Icon-Höhe dort auf
+> 18 px Breite begrenzt) sowie in der Altansicht `MainMenu.gd`. Filter:
+> linear mit Mipmaps über `FillTheme.apply_icon_filter()`. Lizenz: eigene
+> Zeichnungen, MIT.
+>
+> **Hinweis Fill-Flight-Sprites (18.12.2026):** Die vom Projektauftraggeber
+> gelieferten Zeichnungen – Röhren-Schaft, Röhren-Kappe, Biene, pinker
+> Heißluftballon, weiße Wolke und Wolke mit blauen Akzenten – wurden auf
+> ihren Alphakanal-Inhalt zugeschnitten, mit 4 px Rand versehen, per Lanczos
+> auf die Laufzeitgrößen verkleinert und mit Mipmaps importiert (Originale
+> unter `assets/ui/minigames/sprites/source/`, per `.gdignore` nicht im
+> Build). Eingebaut in Fill Flight: Röhren statt Code-Rechtecke, Biene als
+> neuer Gegner (Berührung = Game Over, spawnt zwischen Röhren), Ballon in
+> `FlightDecor`, zwei driftende Wolken in der `Clouds`-Ebene. Lizenz: eigene
+> Zeichnungen, MIT; Details `assets/ui/minigames/sprites/README.md`.
+>
+> **Hinweis Lemon-Jump-Sprites (19.12.2026):** Die vom Projektauftraggeber
+> gelieferten Zeichnungen (Grasplattform, weiße Wolke als bewegliche
+> Plattform, angerissene Grasplattform für die zerbrechende Plattform,
+> gebogene rosa Federplattform, gelber Stern, Bonuszitrone, Schmetterling)
+> wurden auf ihren Alphakanal-Inhalt zugeschnitten, mit 4 px Rand bzw.
+> einheitlicher Herz-Leinwand versehen, per Lanczos auf die Laufzeitgrößen
+> verkleinert und mit Mipmaps importiert (Originale unter
+> `assets/ui/minigames/sprites/source/`, per `.gdignore` nicht im Build).
+> Eingebaut in Lemon Jump: vier Plattformtypen als Texturen, Stern- und
+> Bonuszitronen-Pickups (+2/+4) sowie der flatternde Schmetterling
+> (`ButterflyDecor.gd`, `Background/Butterflies`). Dieselbe gezeichnete
+> Zitrone (`pickup_lemon.png`) wird auch in Fill Flight als große
+> Bonuszitrone verwendet (ca. 27 × 52 px statt des bisherigen ca. 10-px-Icons,
+> Trefferbox 38 × 56 px). Die Wolke ist
+> ausschließlich die begehbare bewegliche Plattform; auf Wunsch des
+> Auftraggebers gibt es keine wolkenförmige Hintergrund-Deko, damit keine
+> sichtbare Wolke wie eine Plattform wirkt, die man nicht betreten kann. Die
+> gerade rosa Plattform bleibt als Reserve-Original
+> `source/platform_extra_pink_original.png` archiviert (nicht eingebaut).
+> Lizenz: eigene Zeichnungen, MIT; Details
+> `assets/ui/minigames/sprites/README.md`.
+>
+> **Hinweis Fill-Catcher-Sprites (19.12.2026):** Die handgezeichnete Bombe
+> wurde zunächst als `bomb.png` für Lemon Jump aufbereitet und nach
+> Korrektur des Auftraggebers zu **Fill Catcher** verschoben
+> (`item_obstacle.png`, 128×176 px mit Mipmaps). Dort ersetzt sie in
+> `FallingItem.gd` das im Code gezeichnete rote Stachel-Hindernis (Fangen
+> kostet weiterhin ein Leben). Ebenso neu in Fill Catcher: die goldene
+> Spezialzitrone mit Krone (`item_golden.png`, 128×161 px; ersetzt die
+> Code-Zeichnung, +5 Punkte und +1 Leben) sowie das volle und leere Herz
+> (`heart_full.png`/`heart_empty.png`, 96×88 px; ersetzen die Code-Herzen in
+> `HeartArt.gd`). Originale: `source/item_obstacle_original.png` (437×600),
+> `source/item_golden_original.png` (350×446),
+> `source/heart_full_original.png` (341×312),
+> `source/heart_empty_original.png` (345×319), alle nicht im Build. Lizenz:
+> eigene Zeichnungen, MIT; Details `assets/ui/minigames/sprites/README.md`.
 >
 > **Hinweis Mini-Game-Cover (11.12.2026):** Die drei Hub-Cover wurden mit
 > Recraft `image_edit` (`nano_banana_2p1`) aus der jeweiligen Fill-Pose und
@@ -173,14 +285,14 @@ bleibt MIT.
 > einmal malerisch in die Bühne eingebettet werden. Auch diese Variante ist
 > **nicht** in `HomeView` eingebunden.
 >
-> **Hinweis Store-Grafiken (10.12.2026):** Die beiden neuen Marketing-Bühnen
-> `store/source/feature_bg_watercolor.webp` (2:1, 2048×1024) und
-> `store/source/itch_cover_bg_watercolor.webp` (5:4, 1280×1024) wurden mit
-> Recraft `recraftv3_raster` im eigenen Stil `Fill Wasserfarben Storybook`
-> erzeugt (8 Credits inkl. verworfener Varianten). Die Marken-Schrift und die
-> vorhandenen Wasserfarben-Fill-Posen wurden mit
-> `tools/generate_store_graphics.py` lokal auf exakt 1024×500 bzw. 630×500
-> komponiert; das Skript ist ohne Netzwerk reproduzierbar.
+> **Hinweis Store-Grafiken (19.12.2026):** Feature-Grafik und itch-Cover
+> bewerben jetzt **Fills Wimmelwelt** und werden mit
+> `tools/generate_store_graphics.py` aus der Wasserfarben-Szene „Am Hafen“
+> (`assets/wimmel/scenes/hafen.webp`, Recraft/FAL) plus Noto Sans auf exakt
+> 1024×500 bzw. 630×500 komponiert. Die früheren Garten-Bühnen
+> `store/source/feature_bg_watercolor.webp` und
+> `store/source/itch_cover_bg_watercolor.webp` (Recraft, 8 Credits inkl.
+> verworfener Varianten) bleiben als Reserve erhalten.
 >
 > **Hinweis Home-Weltbuttons (05.12.2026):** Die sechs Fächer-Requisiten und
 > der CTA-Rahmen wurden mit dem Stil `Fill Watercolor Storybook`
@@ -343,6 +455,29 @@ bleibt MIT.
   Systemtönen; der Eltern-Regler **Ton → Musik** steuert
   `settings.music_volume`.
 
+### 1.3a Mini-Game-Musik und -Sounds
+
+- `assets/audio/music/minigame_flight_loop.ogg` (32,0 s, 120 BPM, D-Dur),
+  `minigame_jump_loop.ogg` (45,7 s, 126 BPM, G-Dur) und
+  `minigame_catcher_loop.ogg` (42,9 s, 112 BPM, F-Dur) sind eigene,
+  vollständig synthetische Produktionen ohne fremde Samples. Die Einzelspuren
+  (Stems) werden von `tools/generate_minigame_audio.py` erzeugt, in echten
+  Ardour-9-Projekten (Flatpak) mit Fadern und Master-Gain gemischt, über
+  `ardour9-export` exportiert und mit ffmpeg/libvorbis als OGG kodiert.
+  Alle drei Loops sind nahtlos loopbar auf −16,0 LUFS integriert (True Peak
+  ≤ −1 dBFS). Die bearbeitbaren Ardour-Projekte liegen unter
+  `~/FillAudioArdour` (nicht im Repository).
+- Die 20 Soundeffekte unter `assets/audio/minigames/mg_*.ogg` (Countdown,
+  „Los!“, Flug, Röhre, Zitrone, Sprung, Feder, Zerbrechen, Sturz, Stern,
+  Perfekt, Meilenstein, Fangen, Münze, Goldzitrone, Treffer, Fehler, Fieber,
+  Fanfare) sind ebenfalls vollständig synthetisch, in Ardour exportiert und
+  ohne fremde Samples. `SFXManager` lädt sie aus
+  `res://assets/audio/minigames/` und überschreibt damit nicht die
+  allgemeinen Built-in-Töne.
+- **Lizenz:** MIT, Copyright (c) 2026 Fill contributors; Lizenztext
+  `LICENSES/MUSIC.md` und `assets/audio/music/LICENSE`. Details:
+  `assets/audio/music/README.md` und `assets/audio/minigames/README.md`.
+
 ### 1.4 Wimmelwelt-Szene Hafen
 
 - Laufzeit: `assets/wimmel/scenes/hafen.webp` (2560×1429)
@@ -354,7 +489,7 @@ bleibt MIT.
 - Neue Hafenszene mit Leuchtturm, Booten, Markt, Bäckerei, Buchladen, Zug,
   Spielplatz und Museum. Anatomie-Vorgaben im Prompt; Stichprobenprüfung in
   vier Ausschnitten ohne sichtbare zusätzliche Gliedmaßen.
-- 20 Ziele in 5 Aufträgen und Fakten sind im Katalog; der Auftrag „Genau
+- 20 Ziele in 6 Aufträgen (inkl. Hörsuche) und Fakten sind im Katalog; der Auftrag „Genau
   hinschauen“ enthält sechs kleine Dinge (Ball, Buch, Schubkarre, Eimer,
   Handwagen, Wippe). Zwei zuvor getestete Szenen (Garten, Bauernhof) wurden
   verworfen und entfernt. Lizenz: Fill Art License 1.0, Dateiliste:
@@ -371,17 +506,17 @@ bleibt MIT.
   je 40 Credits (zusammen 160 Credits; noch 69 Credits übrig). Referenz war
   die Hafen-Szene als Dichte- und Stilvorlage; jede Ausgabe ist eine neue
   Szene.
-- **Wald und Wiese** (Klasse 2): 15 Ziele in 3 Aufträgen (Buntspecht, Eule,
+- **Wald und Wiese** (Klasse 2): 15 Ziele in 4 Aufträgen inkl. Hörsuche (Buntspecht, Eule,
   Rehe, Igel, Biber, Schmetterling, Libelle, Ameisenhaufen, morscher
   Baumstamm, Farn, Baumkrone, Brücke, Bach, Förster, Picknickkorb).
-- **Unsere Stadt** (Klasse 3): 13 Ziele in 3 Aufträgen (Rathaus, Bücherei,
+- **Unsere Stadt** (Klasse 3): 13 Ziele in 4 Aufträgen inkl. Hörsuche (Rathaus, Bücherei,
   Bäckerei, Feuerwehr, Schule, Bus, Arztpraxis, Markt, Ampel, Zebrastreifen,
   Polizist am Zebrastreifen, blauer Fahrradhelm, Baustelle).
-- **Wasser, Energie und Klima** (Klasse 4): 13 Ziele in 4 Aufträgen
+- **Wasser, Energie und Klima** (Klasse 4): 13 Ziele in 5 Aufträgen inkl. Hörsuche
   (Windräder, Solaranlage, Wasserrad, Regentonne, Gewächshaus,
   Insektenhotel, bunte Gießkanne, Wasserhahn, Brunnen, großer Baum,
   Mülltrennung, Lastenfahrrad, Elektrobus).
-- **Medienwerkstatt** (Klasse 3): 16 Ziele in 3 Aufträgen (Filmkamera,
+- **Medienwerkstatt** (Klasse 3): 16 Ziele in 4 Aufträgen inkl. Hörsuche (Filmkamera,
   Filmklappe, Puppentheater, Studiomikrofon, Radio, Bücherregal,
   Bilderbuch, Maltablet, Laptop, aufgeschlagene Zeitung, Druckerpresse,
   Plakat, Fernseher, Vorhängeschloss, Router, Kopfhörer).
@@ -398,6 +533,28 @@ bleibt MIT.
   entsprechen diesem Stand.
 - Lizenz: Fill Art License 1.0. Dateiliste: `LICENSES/ART-ASSETS.md`
   2.9 und 2.10. Dokumentation der Prompts/QA: `docs/candidates/README.md`.
+
+### 1.6 Wimmel-Suchgeräusche (Hörsuche)
+
+- 16 neue Aufnahmen unter `assets/audio/wimmel/wimmel_*.ogg`; 9 Töne aus
+  `assets/audio/animals/` und `assets/audio/sounds/` werden wiederverwendet.
+- Verwendung: je ein Auftrag „Hörsuche“ pro Wimmel-Szene (5 Ziele pro Szene,
+  insgesamt 25 Suchziele mit Ton). Jeder Fund spielt den nächsten Ton ab.
+- Herkunft: 13 neue Dateien von **BigSoundBank.com** unter **CC0 1.0**;
+  Wikimedia Commons: `wimmel_buntspecht.ogg` von **T.Voekler** unter
+  **CC BY-SA 3.0**, `wimmel_rehe.ogg` von **1bumer** unter **CC BY-SA 4.0**,
+  `wimmel_schulglocke.ogg` von **ezwa** (PDSounds Nr. 691) unter
+  **Public Domain**. Die neun Wiederverwendungen sind bereits in
+  `LICENSES/ANIMAL-SOUNDS.md` bzw. `LICENSES/SOUNDS.md` dokumentiert.
+- Bearbeitung: Ausschnitt bzw. kurze Zusammenstellung natürlicher Ereignisse,
+  mono 44,1 kHz/16 Bit, auf −3 dBFS normiert, Fade-in/out, OGG Vorbis.
+  Die beiden bearbeiteten CC-BY-SA-Dateien stehen unter derselben
+  CC-BY-SA-Version wie ihre Originale.
+- Vollständige Tabelle mit Quell-URLs, Titeln, Urhebern, Lizenzen und
+  Bearbeitung: `LICENSES/WIMMEL_SOUNDS.md`. In der App unter
+  **Elternbereich → Über Fill & Lizenzen** lesbar.
+- Lizenz: CC0 1.0, CC BY-SA 3.0/4.0 und Public Domain; der Fill-Quellcode
+  bleibt MIT.
 
 ## 2. Erklärung
 
@@ -463,6 +620,9 @@ ausgenommen.
       (CC-BY-Namensnennung für Affe und Schwein).
 - [ ] Geräusche: `LICENSES/SOUNDS.md` ist in jeder Auslieferung enthalten und
       im Elternbereich unter **Über Fill & Lizenzen** lesbar.
+- [ ] Wimmel-Suchgeräusche: `LICENSES/WIMMEL_SOUNDS.md` ist in jeder
+      Auslieferung enthalten und im Elternbereich unter **Über Fill &
+      Lizenzen** lesbar (CC-BY-SA-Nennungen für Buntspecht und Rehe).
 - [ ] In der App unter **Elternbereich → Über Fill & Lizenzen** sind alle
       Lizenztexte lesbar.
 - [ ] Erklärung in Abschnitt 2 ausgefüllt und im Repository abgelegt.

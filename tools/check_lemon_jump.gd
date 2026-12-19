@@ -19,6 +19,19 @@ func _run() -> void:
 	var errors: Array[String] = []
 	if not bool(ProjectSettings.get_setting("input_devices/sensors/enable_gravity", false)):
 		errors.append("Android-Gravitationssensor ist in project.godot nicht aktiviert.")
+	if not bool(ProjectSettings.get_setting("input_devices/sensors/enable_accelerometer", false)):
+		errors.append("Android-Beschleunigungssensor (Fallback) ist in project.godot nicht aktiviert.")
+	for asset_path in [
+		"res://assets/ui/minigames/sprites/platform_static.png",
+		"res://assets/ui/minigames/sprites/platform_moving.png",
+		"res://assets/ui/minigames/sprites/platform_breakable.png",
+		"res://assets/ui/minigames/sprites/platform_spring.png",
+		"res://assets/ui/minigames/sprites/star_pickup.png",
+		"res://assets/ui/minigames/sprites/pickup_lemon.png",
+		"res://assets/ui/minigames/sprites/butterfly.png",
+	]:
+		if not ResourceLoader.exists(asset_path):
+			errors.append("Lemon-Jump-Asset fehlt: " + asset_path)
 
 	var packed := load(SCENE_PATH) as PackedScene
 	if packed == null:
@@ -67,9 +80,39 @@ func _run() -> void:
 
 	# Ohne Sensordaten muss nach dem Timeout die Touch-Steuerung zurückkommen.
 	Input.set_gravity(Vector3.ZERO)
+	Input.set_accelerometer(Vector3.ZERO)
 	_drive(game, 80)
 	if left != null and right != null and (not left.visible or not right.visible):
 		errors.append("Touch-Steuerung erscheint ohne Sensor nicht wieder.")
+
+	# Fallback auf den Beschleunigungssensor, wenn der Gravitationssensor
+	# (z. B. auf Geräten ohne TYPE_GRAVITY) Vector3.ZERO liefert.
+	Input.set_gravity(Vector3.ZERO)
+	Input.set_accelerometer(Vector3(0.0, 9.8, 0.0))
+	game.set("_tilt_missing_time", 0.0)
+	game.call("_start_tilt_calibration")
+	_drive(game, 30)
+	Input.set_accelerometer(Vector3(5.0, 8.4, 0.0))
+	_drive(game, 120)
+	if float(game.get("_tilt_axis")) < 0.5:
+		errors.append("Beschleunigungssensor-Fallback bewegt Fill nicht nach rechts.")
+	Input.set_accelerometer(Vector3(-5.0, 8.4, 0.0))
+	_drive(game, 120)
+	if float(game.get("_tilt_axis")) > -0.5:
+		errors.append("Beschleunigungssensor-Fallback bewegt Fill nicht nach links.")
+	Input.set_accelerometer(Vector3.ZERO)
+
+	# Bonuszitrone (+4).
+	game.set("_state", PLAYING_STATE)
+	var player_node := game.get_node("Player") as Node2D
+	var bonus_before := int(game.get("_bonus_points"))
+	var lemon := PickupLemon.new()
+	lemon.position = player_node.position
+	game.add_child(lemon)
+	(game.get("_lemons") as Array).append(lemon)
+	game.call("_update_lemons")
+	if int(game.get("_bonus_points")) != bonus_before + 4:
+		errors.append("Bonuszitrone gibt nicht +4 Punkte.")
 	game.queue_free()
 	await process_frame
 

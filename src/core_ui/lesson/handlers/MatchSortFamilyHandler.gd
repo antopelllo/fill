@@ -91,6 +91,7 @@ func _add_match_card(grid: GridContainer, pair_index: int, side: String, data: D
 	if texture != null:
 		var image = TextureRect.new()
 		image.texture = texture
+		FillTheme.apply_icon_filter(image, texture)
 		image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		image.mouse_filter = Control.MOUSE_FILTER_IGNORE

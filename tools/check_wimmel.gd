@@ -137,6 +137,66 @@ func _run() -> void:
 	game.queue_free()
 	await process_frame
 
+	# Hörsuche: Schema, Tonwiedergabe und Ablauf
+	var listen_scene: Dictionary = {}
+	var listen_index := -1
+	for candidate_scene in scenes:
+		var candidate_missions := WimmelSchema.get_missions(candidate_scene)
+		for candidate_index in candidate_missions.size():
+			if WimmelSchema.is_listen_mission(candidate_missions[candidate_index]):
+				listen_scene = candidate_scene
+				listen_index = candidate_index
+				break
+		if not listen_scene.is_empty():
+			break
+	_check(not listen_scene.is_empty() and listen_index >= 0, "Keine Hörsuche im Katalog.")
+	if not listen_scene.is_empty() and listen_index >= 0:
+		var listen_missions := WimmelSchema.get_missions(listen_scene)
+		var listen_mission: Dictionary = listen_missions[listen_index]
+		var listen_targets: Array = listen_mission.get("targets", [])
+		_check(listen_targets.size() >= 2, "Hörsuche hat zu wenige Ziele.")
+		for target in listen_targets:
+			var target_item := WimmelSchema.find_item(listen_scene, str(target))
+			_check(not str(target_item.get("sound", "")).strip_edges().is_empty(), "Hör-Ziel ohne Ton: %s" % str(target))
+		var invalid_listen := listen_scene.duplicate(true)
+		var invalid_raw_items: Variant = invalid_listen.get("items", [])
+		if invalid_raw_items is Array:
+			for raw_item in (invalid_raw_items as Array):
+				if raw_item is Dictionary and str((raw_item as Dictionary).get("id", "")) == str(listen_targets[0]):
+					(raw_item as Dictionary)["sound"] = ""
+					break
+		var invalid_listen_result := WimmelSchema.validate(invalid_listen, true)
+		_check(not bool(invalid_listen_result.get("ok", false)), "Hör-Auftrag ohne Ton wurde nicht abgelehnt.")
+		var listen_game = game_scene.instantiate()
+		root.add_child(listen_game)
+		await process_frame
+		listen_game.setup(listen_scene, true, listen_index, false, false)
+		await process_frame
+		listen_game._on_intro_start()
+		await process_frame
+		await process_frame
+		_check(bool(listen_game.get("_listen_mode")), "Hörsuche ist nicht im Hör-Modus.")
+		var listen_sound_button: Button = listen_game.get("_sound_button") as Button
+		_check(listen_sound_button != null and listen_sound_button.visible, "Ton-Knopf ist in der Hörsuche nicht sichtbar.")
+		var listen_current: Dictionary = listen_game.call("_current_listen_item")
+		_check(str(listen_current.get("id", "")) == str(listen_targets[0]), "Erster Suchton zeigt nicht auf das erste Ziel.")
+		var listen_player: AudioStreamPlayer = listen_game.get("_sound_player") as AudioStreamPlayer
+		_check(listen_player != null and listen_player.stream != null, "Suchton wurde nicht geladen.")
+		var wrong_listen_id := str(listen_targets[1])
+		listen_game._on_item_tapped(wrong_listen_id)
+		await process_frame
+		_check(not bool(listen_game.get("_fact_overlay").visible), "Falscher Ton öffnet eine Wissenskarte.")
+		_check(bool(listen_game.get("_toast_panel").visible), "Falscher Ton zeigt keinen Hinweis.")
+		for target in listen_targets:
+			listen_game._on_item_tapped(str(target))
+			_check(bool(listen_game.get("_fact_overlay").visible), "Hör-Ziel öffnet keine Wissenskarte: %s" % str(target))
+			listen_game._on_fact_continue()
+			await process_frame
+			await process_frame
+		_check(bool(listen_game.get("_result_overlay").visible), "Hörsuche zeigt kein Ergebnis.")
+		listen_game.queue_free()
+		await process_frame
+
 	var stretch := str(wimmel_store.call("get_storage_root"))
 	var temp_image_path := "/tmp/fill-wimmel-test-image.png"
 	var image := Image.create(800, 600, false, Image.FORMAT_RGBA8)

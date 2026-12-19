@@ -56,51 +56,51 @@
 	"recent_days": [
 		{
 			"correct": 0.0,
-			"date": "2026-12-11",
+			"date": "<DATE>",
 			"questions": 0.0,
 			"sections": 0.0,
 			"time_seconds": 0.0,
-			"weekday": "Fr"
+			"weekday": "<WEEKDAY>"
 		},
 		{
 			"correct": 0.0,
-			"date": "2026-12-12",
+			"date": "<DATE>",
 			"questions": 0.0,
 			"sections": 0.0,
 			"time_seconds": 0.0,
-			"weekday": "Sa"
+			"weekday": "<WEEKDAY>"
 		},
 		{
 			"correct": 0.0,
-			"date": "2026-12-13",
+			"date": "<DATE>",
 			"questions": 0.0,
 			"sections": 0.0,
 			"time_seconds": 0.0,
-			"weekday": "So"
+			"weekday": "<WEEKDAY>"
 		},
 		{
 			"correct": 0.0,
-			"date": "2026-12-14",
+			"date": "<DATE>",
 			"questions": 0.0,
 			"sections": 0.0,
 			"time_seconds": 0.0,
-			"weekday": "Mo"
+			"weekday": "<WEEKDAY>"
 		},
 		{
 			"correct": 0.0,
-			"date": "2026-12-15",
+			"date": "<DATE>",
 			"questions": 0.0,
 			"sections": 0.0,
 			"time_seconds": 0.0,
-			"weekday": "Di"
+			"weekday": "<WEEKDAY>"
 		},
 		{
 			"correct": 0.0,
-			"date": "2026-12-16",
+			"date": "<DATE>",
 			"questions": 0.0,
 			"sections": 0.0,
 			"time_seconds": 0.0,
-			"weekday": "Mi"
+			"weekday": "<WEEKDAY>"
 		},
 		{
 			"correct": 0.0,
@@ -108,7 +108,7 @@
 			"questions": 0.0,
 			"sections": 0.0,
 			"time_seconds": 0.0,
-			"weekday": "Do"
+			"weekday": "<WEEKDAY>"
 		}
 	],
 	"recent_totals": {

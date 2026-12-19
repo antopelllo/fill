@@ -288,6 +288,22 @@ static func style_label(label: Label, size: int, color: Color = INK, bold: bool 
 		label.add_theme_font_override("font", display_font())
 
 
+## Die handgezeichneten Icons (Münze, Stern, Gamepad, Schloss und Ball, mit
+## Mipmaps) werden in kleinen Größen linear gefiltert, damit sie sauber
+## bleiben. Pixelart-Icons bleiben beim projektweiten Nearest-Filter.
+static func apply_icon_filter(item: CanvasItem, texture: Texture2D) -> void:
+	if item == null or texture == null:
+		return
+	var path := texture.resource_path
+	if path == "res://assets/ui/icon_coin.png" \
+			or path == "res://assets/ui/icon_stern_gezeichnet.png" \
+			or path == "res://assets/ui/icon_gamepad_gezeichnet.png" \
+			or path == "res://assets/ui/icon_lock_gezeichnet.png" \
+			or path == "res://assets/ui/pictures/dinge/ball.png" \
+			or path.ends_with("/item_coin.png"):
+		item.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+
+
 static func style_title(label: Label, size: int, color: Color = INK) -> void:
 	style_label(label, size, color, true)
 

@@ -6,7 +6,8 @@ Fill-Quellcodes bleibt davon unberührt; die Audio-Dateien werden lediglich mit
 der App ausgeliefert.
 
 Die Tierstimmen in `assets/audio/animals/` sind separat dokumentiert:
-`LICENSES/ANIMAL-SOUNDS.md`.
+`LICENSES/ANIMAL-SOUNDS.md`. Die zusätzlichen Suchgeräusche der Hörsuche in
+`assets/audio/wimmel/` stehen in `LICENSES/WIMMEL_SOUNDS.md`.
 
 **Stand:** 10.12.2026 (Download- und Prüfdatum)
 

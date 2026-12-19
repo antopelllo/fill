@@ -4,6 +4,7 @@ const SAMPLE_RATE := 22050
 const PLAYER_POOL_SIZE := 6
 const ANIMAL_DIR := "res://assets/audio/animals/"
 const SOUND_DIR := "res://assets/audio/sounds/"
+const MINIGAME_DIR := "res://assets/audio/minigames/"
 
 var _players: Array[AudioStreamPlayer] = []
 var _next_player := 0
@@ -251,6 +252,15 @@ func _make_stream(bytes: PackedByteArray) -> AudioStreamWAV:
 
 
 func _load_custom_stream(sound_name: String) -> AudioStream:
+	# Mini-Game-Sounds liegen gebündelt in assets/audio/minigames/ (Namen
+	# beginnen mit "mg_"), damit sie nicht die allgemeinen Built-in-Töne
+	# für Lektionen und UI überschreiben.
+	for extension in ["ogg", "wav"]:
+		var minigame_path := "%s%s.%s" % [MINIGAME_DIR, sound_name, extension]
+		if ResourceLoader.exists(minigame_path):
+			var minigame_resource := load(minigame_path)
+			if minigame_resource is AudioStream:
+				return minigame_resource as AudioStream
 	for extension in ["ogg", "wav"]:
 		var path := "res://assets/audio/%s.%s" % [sound_name, extension]
 		if ResourceLoader.exists(path):

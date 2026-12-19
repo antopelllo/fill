@@ -150,7 +150,7 @@ res://
     │   ├── SubjectRegistry.gd          ✅ Fächer-Registrierung & Default-Fächer
     │   ├── AnalyticsManager.gd         ✅ Erfolgsquote, Abschnitte, Lernzeit
     │   ├── SFXManager.gd               ✅ prozedurale Sounds + Custom-Audio
-    │   ├── MusicManager.gd             ✅ Lern-Loop, Loop-Player, Musik-Lautstärke
+    │   ├── MusicManager.gd             ✅ Lern-Loop + Mini-Game-Loops, Loop-Player, Musik-Lautstärke
     │   ├── AnimalSounds.gd             ✅ Tierstimmen-/Geräusche-Liste, Labels, Wiedergabe
     │   ├── TTSManager.gd               ✅ Piper (Linux) / Piper-WASM (Web) / System-TTS
     │   ├── LayoutManager.gd            ✅ Fenster-Fit, adaptive Ränder, Safe Area
@@ -199,7 +199,7 @@ res://
     │   ├── PinDialog.tscn / .gd         ✅ PIN-Eingabe + „PIN vergessen?“
     │   ├── PinSetup.tscn / .gd          ✅ 4-stellige PIN beim ersten Elternzugang/Reset
     │   ├── AdultMathReset.tscn / .gd    ✅ 17 × 4 als Erwachsenen-Hürde
-    │   ├── ParentDashboard.tscn / .gd   ✅ Übersicht, Kinder, Toggle, Reset, Fächer-Tabs
+    │   ├── ParentDashboard.tscn / .gd   ✅ Hülle: Tabs Bericht · Einstellungen · Werkzeuge, Kind-Wechsel
     │   ├── ContentPacksView.tscn / .gd ✅ Zusatzinhalte importieren/entfernen/bearbeiten
     │   ├── PackEditorView.tscn / .gd   ✅ Aufgaben eines Pakets lokal bearbeiten
     │   ├── TaskGenerator.tscn / .gd     ✅ Aufgaben-Generator-Fassade (Sammlungen, Editor,
@@ -208,8 +208,8 @@ res://
     │   ├── AssetPicker.tscn / .gd       ✅ Bild-/Audioauswahl für generierte Aufgaben
     │   ├── WimmelEditorView.tscn / .gd  ✅ Wimmel-Werkstatt (Upload, Hotspots, Fakten, Export)
     │   ├── WimmelEditorCanvas.gd        ✅ Hotspot-Editor
-    │   ├── AnalyticsView.tscn / .gd     ✅ dynamische Auswertung pro Fach
-    │   └── LearningReport.tscn / .gd    ✅ Wochenreport, Heatmap, Kinder, Export
+    │   ├── ParentUI.gd / ParentSwitch.gd ✅ Karten, Ampel-Bewertung, Ein/Aus-Schalter
+    │   └── LearningReport.tscn / .gd    ✅ Bericht: Ampel, Fächer, Stärken/Übungsbedarf; Details mit Plan, Heatmap, Export
     │
     ├── domain/
     │   └── tasks/                        ✅ TaskTypeConfig, TaskDefaults, TaskValidator, TaskAnswerCalculator
@@ -247,7 +247,7 @@ res://
     │   │   └── FallingItem.gd           ✅ Zitrone/Stern/Münze/Hindernis
     │   └── wimmel/
     │       ├── WimmelWorld.tscn / .gd    ✅ Katalog, Fundbuch, eigener Spielstart
-    │       ├── WimmelGame.tscn / .gd     ✅ Suche, Faktenkarten, Sterne, Fortschritt
+    │       ├── WimmelGame.tscn / .gd     ✅ Suche, Hörsuche, Faktenkarten, Sterne, Fortschritt
     │       ├── WimmelCanvas.gd           ✅ Pan/Zoom, Hotspots, Hinweise, Tastatur
     │       ├── WimmelSchema.gd           ✅ Task-Schema, Normalisierung, Validierung
     │       ├── WimmelProgress.gd         ✅ child-scoped Fortschritt + Fundbuch
@@ -265,8 +265,9 @@ res://
 5. `SubjectRegistry` – Default-Fächer, bindet eigene Sammlungen ein.
 6. `AnalyticsManager` – nutzt SaveManager + SubjectRegistry.
 7. `SFXManager` – nutzt SaveManager (Volume).
-8. `MusicManager` – lädt den 72-s-Lern-Loop, spielt ihn über einen eigenen
-   `AudioStreamPlayer` mit Loop und Fade-in und regelt `settings.music_volume`.
+8. `MusicManager` – lädt den 72-s-Lern-Loop sowie die drei Mini-Game-Loops,
+   spielt sie über einen eigenen `AudioStreamPlayer` mit Loop und Fade-in,
+   wechselt per `play_track()` und regelt `settings.music_volume`.
 9. `AnimalSounds` – liest `data/animal_sounds.json`, liefert Labels, Bilder und
    Kategorien und spielt Tierstimmen/Geräusche über SFXManager.
 10. `TTSManager` – nutzt SaveManager (TTS-Toggle).
@@ -598,20 +599,25 @@ MusicManager.set_volume(0.7)     # settings.music_volume (Eltern-Regler Ton → 
 Der Autoload lädt `assets/audio/music/fill_study_loop.ogg` (72 s, 80 BPM,
 C-Dur) und spielt ihn über einen eigenen `AudioStreamPlayer` mit
 `loop = true` und 2,5 s Fade-in. Er läuft über Szenenwechsel hinweg weiter.
+Für die Mini-Games liegen `minigame_flight_loop.ogg`, `minigame_jump_loop.ogg`
+und `minigame_catcher_loop.ogg` bereit; `play_track("flight" | "jump" |
+"catcher")` wechselt den Loop, und die Spiele schalten in `_exit_tree()`
+über `play_track("study")` zum Lern-Loop zurück.
 
 - **Lautstärke:** `settings.music_volume`, Standard 0.2 (20 %); die App
-  mischt den Loop mit `BASE_GAIN_DB = -9.0` bewusst unter die Effekte.
+  mischt alle Loops mit `BASE_GAIN_DB = -9.0` bewusst unter die Effekte.
 - **Elternbereich:** Regler **Ton → Musik** (Prozentanzeige, direkte
   Reaktion). Beim Einstellen wird `MusicManager.set_volume()` aufgerufen.
 - **Headless-Tests:** Im Headless-Modus wird der Stream geladen und geprüft,
   aber nicht abgespielt (kein Audio-Thread-Leak).
-- **Quelle:** vollständig synthetisch mit `tools/generate_study_music.py`;
-  MIDI-Arrangement unter `music_source/fill_study_loop.mid`; Lizenz MIT,
-  Copyright (c) 2026 Fill contributors. Lizenztext:
-  `LICENSES/MUSIC.md` und `assets/audio/music/LICENSE`; Details:
-  `assets/audio/music/README.md`.
-- **Check:** `tools/check_audio.gd` prüft OGG, Loop-Flag, Länge und
-  Lautstärke-Speicherung.
+- **Quelle:** vollständig synthetisch mit `tools/generate_study_music.py`
+  (Lern-Loop; MIDI unter `music_source/fill_study_loop.mid`) und
+  `tools/generate_minigame_audio.py` (Mini-Game-Loops und `mg_*`-Sounds,
+  Mix/Export mit Ardour 9); Lizenz MIT, Copyright (c) 2026 Fill contributors.
+  Lizenztext: `LICENSES/MUSIC.md` und `assets/audio/music/LICENSE`; Details:
+  `assets/audio/music/README.md` und `assets/audio/minigames/README.md`.
+- **Check:** `tools/check_audio.gd` prüft OGG, Loop-Flags, Längen,
+  Mini-Game-Sounddateien, Track-Wechsel und Lautstärke-Speicherung.
 
 ## 4. Speicherschema
 
@@ -754,7 +760,7 @@ main.tscn → MainMenu
   │                 (je eine Münze pro Versuch; Eltern-Toggle sperrt)
   └─ Eltern-Icon
        ├─ kein PIN → PinSetup → ParentDashboard
-       ├─ PIN vorhanden → PinDialog → ParentDashboard → AnalyticsView
+       ├─ PIN vorhanden → PinDialog → ParentDashboard (Bericht)
        ├─ ParentDashboard → Aufgaben-Generator → eigene JSON-Sammlung
        └─ „PIN vergessen?“ → AdultMathReset (17 × 4 = 68) → PinSetup → ParentDashboard
 ```

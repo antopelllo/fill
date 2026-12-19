@@ -17,7 +17,7 @@ Dies ist eine technische Prüfung, keine Rechtsberatung.
 | Standard-Builds (Web/Android) | keine GPL-Binaries; dokumentierte Recraft-/Client-Assets (keine undokumentierten Fremdbilder) |
 | Schriften | Noto, SIL OFL 1.1, Lizenz + Copyright in `LICENSES/` und APK/Web |
 | Bilder | eigene Pixelart (MIT), Recraft-Assets (FAL 1.0), gelieferte Aquarelle (Client-Freigabe erforderlich); Quellen in `ASSET_PROVENANCE.md` und `LICENSES/ART-ASSETS.md` |
-| Audio | Lern-Musik: eigene Produktion unter MIT (`LICENSES/MUSIC.md`); Tierstimmen: 17 freie Aufnahmen (14× CC0, 1× PD, 2× CC BY); Geräusche: 18× CC0; übrige SFX prozedural (`SFXManager.gd`) |
+| Audio | Lern-Musik und Mini-Game-Musik/-Sounds: eigene Produktionen unter MIT (`LICENSES/MUSIC.md`; Mini-Game-Audio mit Ardour gemischt/exportiert); Tierstimmen: 17 freie Aufnahmen (14× CC0, 1× PD, 2× CC BY); Geräusche: 18× CC0; Wimmel-Suchgeräusche: 16 neue (13× CC0, 2× CC BY-SA, 1× PD) + 9 CC0-Wiederverwendungen (`LICENSES/WIMMEL_SOUNDS.md`); übrige SFX prozedural (`SFXManager.gd`) |
 | Mini-Game-Name | „Flappy Fill“ → **„Fill Flight“** (Code, UI, Pfade, Save-Key) |
 | Marken-Check | `tools/check_brands.py`: 0 Treffer |
 | TTS | Web: Piper fest eingebaut (GPLv3 mit Quellenangebot); Android: System-TTS ohne GPL; Linux: Piper optional |
@@ -33,7 +33,7 @@ Der Web-Release erfüllt die GPLv3-Pflichten mit `LICENSES/GPL-3.0.txt` und
 | Komponente | Lizenz | Im Repo? | Web-Build | Android-Build |
 |---|---|---|---|---|
 | Fill-Code, eigene Pixelart | MIT | ja | ja | ja |
-| Eigene Lern-Musik („Fill's Lernzeit“) | MIT | ja | ja | ja |
+| Eigene Musik („Fill's Lernzeit“, drei Mini-Game-Loops, `mg_*`-Sounds) | MIT | ja | ja | ja |
 | Recraft-Kunst-Assets | Fill Art License 1.0 (kein KI-Training) | ja | ja | ja |
 | Gelieferte Aquarelle | separate Client-Freigabe erforderlich | ja | ja | ja |
 | Godot Engine | MIT | Build-Tool | ja (Lizenz) | ja (Lizenz) |
@@ -69,13 +69,21 @@ Prüfungen an den Artefakten:
   diese sind aus den Recraft-Posen abgeleitet und stehen unter der Fill Art
   License 1.0. Die früheren Pixelart-Posen sind nur noch in der Git-Historie.
   `icon_app_192.png` ist die 192-px-Exportversion von `icon_app.aseprite`.
-- `assets/audio/`: Lern-Musik „Fill's Lernzeit“ als eigene synthetische
-  Produktion unter MIT (`assets/audio/music/fill_study_loop.ogg`,
-  `LICENSES/MUSIC.md`, `assets/audio/music/LICENSE`); Tierstimmen mit freien
+- `assets/audio/`: Lern-Musik „Fill's Lernzeit“ sowie die drei
+  Mini-Game-Loops und 20 `mg_*`-Soundeffekte als eigene synthetische
+  Produktionen unter MIT (`assets/audio/music/`, `assets/audio/minigames/`,
+  `LICENSES/MUSIC.md`, `assets/audio/music/LICENSE`; Mini-Game-Audio mit
+  Ardour 9 gemischt/exportiert); Tierstimmen mit freien
   Lizenzen (`assets/audio/animals/`, 17 Dateien; Quellen und Urheber in
   `LICENSES/ANIMAL-SOUNDS.md`) und Geräusche (`assets/audio/sounds/`, 18
-  Dateien, alle CC0; Quellen in `LICENSES/SOUNDS.md`). Alle übrigen Sounds
-  werden prozedural erzeugt. Keine NC-/ND-/SA-Aufnahmen.
+  Dateien, alle CC0; Quellen in `LICENSES/SOUNDS.md`). Für die Wimmel-Hörsuche
+  kommen 16 neue Dateien unter `assets/audio/wimmel/` hinzu (13× BigSoundBank
+  CC0, 2× Wikimedia Commons CC BY-SA 3.0/4.0 mit Namensnennung und
+  Bearbeitungshinweis, 1× Public Domain) sowie 9 wiederverwendete
+  CC0-Tierstimmen/-Geräusche; vollständige Tabelle in
+  `LICENSES/WIMMEL_SOUNDS.md`. Alle übrigen Sounds werden prozedural erzeugt.
+  Keine NC-/ND-Aufnahmen; die zwei CC-BY-SA-Dateien stehen unter derselben
+  SA-Lizenz wie ihre Originale.
 - `beispiel bilder/` (Gemini-Mockups) und `bug screenshots/`: keine App-Assets;
   per `.gitignore` und Exportfilter ausgeschlossen.
 - **Aquarell- und Fill-Assets (10.12.2026):** Der Limonadenstand wurde vom

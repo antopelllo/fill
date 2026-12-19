@@ -1,7 +1,15 @@
 class_name ParentDashboard
 extends Control
 
+## Elternbereich: Hülle mit Header, Kind-Wechsel und drei Seiten.
+##   0 = Bericht (LearningReport) · 1 = Einstellungen · 2 = Werkzeuge
+
 signal back_requested
+
+const PAGE_REPORT := 0
+const PAGE_SETTINGS := 1
+const PAGE_TOOLS := 2
+const PAGE_TITLES := ["Bericht", "Einstellungen", "Werkzeuge"]
 
 const PROFILE_SCENE := preload("res://src/core_ui/ProfileSetup.tscn")
 const TASK_GENERATOR_SCENE := preload("res://src/parent_zone/TaskGenerator.tscn")
@@ -10,114 +18,338 @@ const CONTENT_PACKS_SCENE := preload("res://src/parent_zone/ContentPacksView.tsc
 const MY_LESSONS_SCENE := preload("res://src/core_ui/MyLessonsView.tscn")
 const WIMMEL_EDITOR_SCENE := preload("res://src/parent_zone/WimmelEditorView.tscn")
 
-var _recommendation_label: Label
-var _profile_button: Button
+const TOOL_ICONS := {
+	"generator": preload("res://assets/mascot/fill_sign.png"),
+	"wimmel": preload("res://assets/mascot/fill_point.png"),
+	"packs": preload("res://assets/mascot/fill_thinking.png"),
+	"lessons": preload("res://assets/mascot/fill_cheer.png"),
+}
+
+var _current_page := PAGE_REPORT
+var _tab_buttons: Array[Button] = []
+var _settings_page: Control
+var _tools_page: Control
+
 var _profile_overlay: Control
 var _generator_overlay: Control
 var _credits_overlay: Control
 var _content_packs_overlay: Control
 var _lessons_overlay: Control
 var _wimmel_overlay: Control
-var _reduced_button: Button
-var _autoplay_button: Button
-var _break_select: OptionButton
-var _fs_card: PanelContainer
-var _fs_hint: Label
-var _fs_status_labels: Dictionary = {}
-var _children_card: PanelContainer
-var _children_option: OptionButton
-var _children_hint: Label
-var _children_add_button: Button
-var _children_delete_button: Button
-var _children_signature := ""
 var _remove_child_overlay: Control
 var _pending_remove_child_id := ""
 
+# Header
+var _children_option: OptionButton
+var _children_signature := ""
+
+# Einstellungen
+var _children_title: Label
+var _children_hint: Label
+var _profile_button: Button
+var _children_add_button: Button
+var _children_delete_button: Button
+var _pin_pill_box: HBoxContainer
+var toggle_button: ParentSwitch
+var _autoplay_button: ParentSwitch
+var _reduced_button: ParentSwitch
+var neural_button: ParentSwitch
+var neural_row: HBoxContainer
+var neural_hint: Label
+var _break_select: OptionButton
+var music_slider: HSlider
+var sfx_slider: HSlider
+var media_slider: HSlider
+var speech_slider: HSlider
+var music_value: Label
+var sfx_value: Label
+var media_value: Label
+var speech_value: Label
+var _fs_card: PanelContainer
+var _fs_hint: Label
+var _fs_status_labels: Dictionary = {}
+var _fs_bars: Dictionary = {}
+var _about_button: Button
+var reset_button: Button
+
+# Werkzeuge
+var generator_toggle: ParentSwitch
+var generator_open_button: Button
+var _wimmel_button: Button
+var _tools_generator_hint: Label
+var _wimmel_hint: Label
+
 @onready var back_button: Button = $RootMargin/VBox/Header/BackButton
+@onready var header: HBoxContainer = $RootMargin/VBox/Header
 @onready var title_label: Label = $RootMargin/VBox/Header/TitleBox/TitleLabel
 @onready var subtitle_label: Label = $RootMargin/VBox/Header/TitleBox/SubtitleLabel
-@onready var pin_chip: PanelContainer = $RootMargin/VBox/Header/PinChip
-@onready var pin_label: Label = $RootMargin/VBox/Header/PinChip/PinLabel
-@onready var coins_value: Label = $RootMargin/VBox/Main/Left/StatsRow/CoinCard/VBox/Value
-@onready var sections_value: Label = $RootMargin/VBox/Main/Left/StatsRow/SectionsCard/VBox/Value
-@onready var time_value: Label = $RootMargin/VBox/Main/Left/StatsRow/TimeCard/VBox/Value
-@onready var accuracy_value: Label = $RootMargin/VBox/Main/Left/StatsRow/AccuracyCard/VBox/Value
-@onready var review_value: Label = $RootMargin/VBox/Main/Left/StatsRow/ReviewCard/VBox/Value
-@onready var week_summary: Label = $RootMargin/VBox/Main/Left/WeekSummary
-@onready var settings_title: Label = $RootMargin/VBox/Main/SideScroll/Side/SettingsCard/VBox/SettingsTitle
-@onready var generator_title: Label = $RootMargin/VBox/Main/SideScroll/Side/SettingsCard/VBox/GeneratorRow/Text/GeneratorTitle
-@onready var generator_hint: Label = $RootMargin/VBox/Main/SideScroll/Side/SettingsCard/VBox/GeneratorRow/Text/GeneratorHint
-@onready var generator_toggle: Button = $RootMargin/VBox/Main/SideScroll/Side/SettingsCard/VBox/GeneratorRow/GeneratorToggle
-@onready var generator_open_button: Button = $RootMargin/VBox/Main/SideScroll/Side/SettingsCard/VBox/GeneratorOpenButton
-@onready var minigames_label: Label = $RootMargin/VBox/Main/SideScroll/Side/SettingsCard/VBox/MiniGamesRow/Text/MiniGamesTitle
-@onready var minigames_hint: Label = $RootMargin/VBox/Main/SideScroll/Side/SettingsCard/VBox/MiniGamesRow/Text/MiniGamesHint
-@onready var toggle_button: Button = $RootMargin/VBox/Main/SideScroll/Side/SettingsCard/VBox/MiniGamesRow/ToggleButton
-@onready var neural_row: HBoxContainer = $RootMargin/VBox/Main/SideScroll/Side/SettingsCard/VBox/NeuralVoiceRow
-@onready var neural_title: Label = $RootMargin/VBox/Main/SideScroll/Side/SettingsCard/VBox/NeuralVoiceRow/Text/NeuralVoiceTitle
-@onready var neural_hint: Label = $RootMargin/VBox/Main/SideScroll/Side/SettingsCard/VBox/NeuralVoiceRow/Text/NeuralVoiceHint
-@onready var neural_button: Button = $RootMargin/VBox/Main/SideScroll/Side/SettingsCard/VBox/NeuralVoiceRow/NeuralVoiceButton
-@onready var data_title: Label = $RootMargin/VBox/Main/SideScroll/Side/SettingsCard/VBox/DataTitle
-@onready var reset_hint: Label = $RootMargin/VBox/Main/SideScroll/Side/SettingsCard/VBox/ResetHint
-@onready var reset_button: Button = $RootMargin/VBox/Main/SideScroll/Side/SettingsCard/VBox/ResetButton
+@onready var pages: Control = $RootMargin/VBox/Pages
+@onready var report: LearningReport = $RootMargin/VBox/Pages/Report
 @onready var reset_overlay: Control = $ResetOverlay
 @onready var reset_cancel: Button = $ResetOverlay/Center/Card/VBox/Buttons/CancelButton
 @onready var reset_confirm: Button = $ResetOverlay/Center/Card/VBox/Buttons/ConfirmButton
-@onready var music_slider: HSlider = $RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox/MusicRow/MusicSlider
-@onready var music_value: Label = $RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox/MusicRow/MusicValue
-@onready var sfx_slider: HSlider = $RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox/SfxRow/SfxSlider
-@onready var sfx_value: Label = $RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox/SfxRow/SfxValue
-@onready var media_slider: HSlider = $RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox/MediaRow/MediaSlider
-@onready var media_value: Label = $RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox/MediaRow/MediaValue
-@onready var speech_slider: HSlider = $RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox/SpeechRow/SpeechSlider
-@onready var speech_value: Label = $RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox/SpeechRow/SpeechValue
 
 
 func _ready() -> void:
 	theme = FillTheme.get_theme()
-	FillTheme.style_title(title_label, 26, FillTheme.TEAL_DEEP)
-	FillTheme.style_label(subtitle_label, 16, FillTheme.MUTED, false)
-	FillTheme.style_label(pin_label, 14, FillTheme.TEAL_DEEP, true)
-	pin_chip.add_theme_stylebox_override("panel", FillTheme.rounded_style(FillTheme.YELLOW, 16, 14, 4))
+	FillTheme.style_title(title_label, ParentUI.SIZE_PAGE, FillTheme.TEAL_DEEP)
+	FillTheme.style_label(subtitle_label, ParentUI.SIZE_HINT, FillTheme.MUTED, false)
 	FillTheme.apply_button_skin(back_button, FillTheme.WHITE, FillTheme.TEAL_DEEP, 27)
 	back_button.add_theme_font_override("font", FillTheme.bold_font())
 	back_button.add_theme_font_size_override("font_size", 24)
-	FillTheme.style_title(settings_title, 21, FillTheme.TEAL_DEEP)
-	FillTheme.style_title(generator_title, 17, FillTheme.INK)
-	FillTheme.style_label(generator_hint, 14, FillTheme.MUTED, false)
-	FillTheme.apply_button_skin(generator_open_button, FillTheme.TEAL_STRONG, FillTheme.WHITE, 18)
-	FillTheme.style_button_text(generator_open_button, 15, FillTheme.WHITE)
-	FillTheme.style_title(minigames_label, 18, FillTheme.INK)
-	FillTheme.style_label(minigames_hint, 15, FillTheme.MUTED, false)
-	FillTheme.style_title(neural_title, 16, FillTheme.INK)
-	FillTheme.style_label(neural_hint, 14, FillTheme.MUTED, false)
-	neural_row.visible = OS.get_name() == "Linux" or OS.has_feature("web")
-	FillTheme.style_title(data_title, 20, FillTheme.TEAL_DEEP)
-	FillTheme.style_label(reset_hint, 14, FillTheme.MUTED, false)
-	FillTheme.style_label(week_summary, 15, FillTheme.MUTED, true)
-	FillTheme.apply_button_skin(reset_button, FillTheme.ERROR, FillTheme.WHITE, 22)
-	FillTheme.style_button_text(reset_button, 18, FillTheme.WHITE)
 	FillTheme.style_title($ResetOverlay/Center/Card/VBox/Title, 26, FillTheme.TEAL_DEEP)
 	FillTheme.style_label($ResetOverlay/Center/Card/VBox/Message, 17, FillTheme.INK, false)
-	var sound_title: Label = $RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox/TitleRow/Title
-	var sound_hint: Label = $RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox/TitleRow/Hint
-	var music_label: Label = $RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox/MusicRow/MusicLabel
-	var sfx_label: Label = $RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox/SfxRow/SfxLabel
-	var media_label: Label = $RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox/MediaRow/MediaLabel
-	var speech_label: Label = $RootMargin/VBox/Main/SideScroll/Side/SoundCard/VBox/SpeechRow/SpeechLabel
-	FillTheme.style_title(sound_title, 18, FillTheme.TEAL_DEEP)
-	FillTheme.style_label(sound_hint, 13, FillTheme.MUTED, false)
-	FillTheme.style_label(music_label, 14, FillTheme.MUTED, false)
-	FillTheme.style_label(sfx_label, 14, FillTheme.MUTED, false)
-	FillTheme.style_label(media_label, 14, FillTheme.MUTED, false)
-	FillTheme.style_label(speech_label, 14, FillTheme.MUTED, false)
-	FillTheme.style_label(music_value, 14, FillTheme.TEAL_DEEP, true)
-	FillTheme.style_label(sfx_value, 14, FillTheme.TEAL_DEEP, true)
-	FillTheme.style_label(media_value, 14, FillTheme.TEAL_DEEP, true)
-	FillTheme.style_label(speech_value, 14, FillTheme.TEAL_DEEP, true)
-	FillTheme.style_slider(music_slider)
-	FillTheme.style_slider(sfx_slider)
-	FillTheme.style_slider(media_slider)
-	FillTheme.style_slider(speech_slider)
+	FillTheme.apply_button_skin(reset_cancel, Color("#E4E9EC"), FillTheme.INK, 20)
+	FillTheme.style_button_text(reset_cancel, 17, FillTheme.INK)
+	FillTheme.apply_button_skin(reset_confirm, FillTheme.ERROR, FillTheme.WHITE, 20)
+	FillTheme.style_button_text(reset_confirm, 17, FillTheme.WHITE)
+	back_button.pressed.connect(_on_back_pressed)
+	reset_cancel.pressed.connect(_hide_reset_overlay)
+	reset_confirm.pressed.connect(_on_reset_confirmed)
+	reset_overlay.visible = false
+
+	_build_header_controls()
+	_settings_page = _build_settings_page()
+	pages.add_child(_settings_page)
+	_tools_page = _build_tools_page()
+	pages.add_child(_tools_page)
+
+	SaveManager.data_saved.connect(_refresh)
+	SaveManager.data_reset.connect(_refresh)
+	SaveManager.children_changed.connect(_refresh_children)
+	CoinManager.coins_changed.connect(_on_coins_changed)
+	ReviewManager.review_changed.connect(_refresh)
+	RewardManager.rewards_changed.connect(_refresh)
+	AnalyticsManager.analytics_updated.connect(_on_analytics_updated)
+	TaskLibrary.changed.connect(_refresh)
+	FuehrerscheinManager.changed.connect(_refresh)
+	show_page(PAGE_REPORT)
+	_refresh()
+
+
+# --- Header & Seiten ----------------------------------------------------------
+
+func _build_header_controls() -> void:
+	var tabs_panel := PanelContainer.new()
+	tabs_panel.name = "PageTabs"
+	tabs_panel.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	tabs_panel.add_theme_stylebox_override("panel", FillTheme.rounded_style(Color("#E1EAED"), 24, 5, 5))
+	header.add_child(tabs_panel)
+	var tabs_row := HBoxContainer.new()
+	tabs_row.add_theme_constant_override("separation", 4)
+	tabs_panel.add_child(tabs_row)
+	for index in PAGE_TITLES.size():
+		var tab := Button.new()
+		tab.name = "Tab%d" % index
+		tab.text = PAGE_TITLES[index]
+		tab.custom_minimum_size = Vector2(162 if index == PAGE_SETTINGS else 140, 46)
+		tab.focus_mode = Control.FOCUS_ALL
+		tab.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		tab.pressed.connect(_on_tab_pressed.bind(index))
+		tabs_row.add_child(tab)
+		_tab_buttons.append(tab)
+
+	var child_box := VBoxContainer.new()
+	child_box.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	child_box.add_theme_constant_override("separation", 0)
+	header.add_child(child_box)
+	_children_option = OptionButton.new()
+	_children_option.name = "ChildSelect"
+	_children_option.tooltip_text = "Kind wechseln – Bericht und Einstellungen gelten für das gewählte Kind"
+	ParentUI.style_select(_children_option, 210, ParentUI.SIZE_BODY)
+	_children_option.custom_minimum_size.y = 46
+	for state in ["normal", "hover", "pressed"]:
+		var style := FillTheme.rounded_style(FillTheme.WHITE if state != "pressed" else Color("#EEF6F7"), 18, 14, 6)
+		style.border_color = FillTheme.BORDER_MUTED if state == "normal" else FillTheme.TEAL_STRONG
+		style.set_border_width_all(2)
+		_children_option.add_theme_stylebox_override(state, style)
+	_children_option.item_selected.connect(_on_child_selected)
+	child_box.add_child(_children_option)
+
+
+func _on_tab_pressed(index: int) -> void:
+	if index == _current_page:
+		return
+	SFXManager.play_click()
+	show_page(index)
+
+
+func show_page(index: int) -> void:
+	_current_page = clampi(index, 0, PAGE_TITLES.size() - 1)
+	report.visible = _current_page == PAGE_REPORT
+	if _settings_page != null:
+		_settings_page.visible = _current_page == PAGE_SETTINGS
+	if _tools_page != null:
+		_tools_page.visible = _current_page == PAGE_TOOLS
+	for i in _tab_buttons.size():
+		_style_tab(_tab_buttons[i], i == _current_page)
+
+
+func get_current_page() -> int:
+	return _current_page
+
+
+func _style_tab(tab: Button, active: bool) -> void:
+	var fg := FillTheme.TEAL_DEEP if active else FillTheme.MUTED
+	if active:
+		var normal := FillTheme.rounded_style(FillTheme.WHITE, 20, 16, 8)
+		normal.shadow_color = Color(0.04, 0.15, 0.18, 0.14)
+		normal.shadow_size = 4
+		normal.shadow_offset = Vector2(0, 2)
+		for state in ["normal", "hover", "pressed"]:
+			tab.add_theme_stylebox_override(state, normal)
+	else:
+		tab.add_theme_stylebox_override("normal", FillTheme.rounded_style(Color(1, 1, 1, 0), 20, 16, 8))
+		tab.add_theme_stylebox_override("hover", FillTheme.rounded_style(Color(1, 1, 1, 0.55), 20, 16, 8))
+		tab.add_theme_stylebox_override("pressed", FillTheme.rounded_style(Color(1, 1, 1, 0.8), 20, 16, 8))
+	tab.add_theme_stylebox_override("focus", FillTheme.focus_style(20))
+	FillTheme.style_button_text(tab, 17, fg)
+
+
+func _make_page_scroll(scroll_name: String) -> Array:
+	var scroll := TouchScrollContainer.new()
+	scroll.name = scroll_name
+	scroll.deadzone = 12
+	scroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+	var margin := MarginContainer.new()
+	margin.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	margin.add_theme_constant_override("margin_left", 4)
+	margin.add_theme_constant_override("margin_right", 16)
+	margin.add_theme_constant_override("margin_top", 4)
+	margin.add_theme_constant_override("margin_bottom", 20)
+	scroll.add_child(margin)
+	return [scroll, margin]
+
+
+# --- Einstellungen ------------------------------------------------------------
+
+func _build_settings_page() -> Control:
+	var parts := _make_page_scroll("SettingsScroll")
+	var scroll: TouchScrollContainer = parts[0]
+	var columns := HBoxContainer.new()
+	columns.name = "Columns"
+	columns.add_theme_constant_override("separation", 16)
+	(parts[1] as MarginContainer).add_child(columns)
+	var left := VBoxContainer.new()
+	left.name = "Left"
+	left.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	left.add_theme_constant_override("separation", 16)
+	columns.add_child(left)
+	var right := VBoxContainer.new()
+	right.name = "Right"
+	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	right.add_theme_constant_override("separation", 16)
+	columns.add_child(right)
+
+	left.add_child(_build_children_card())
+	left.add_child(_build_learning_card())
+	left.add_child(_build_accessibility_card())
+	right.add_child(_build_sound_card())
+	var fs := _build_fuehrerschein_card()
+	if fs != null:
+		right.add_child(fs)
+	right.add_child(_build_data_card())
+	return scroll
+
+
+func _build_children_card() -> PanelContainer:
+	var card := ParentUI.make_card("Kinder & Profil", "Jedes Kind hat einen eigenen Spielstand. Oben rechts wechselst du das Kind.")
+	card.name = "ChildrenCard"
+	var body := ParentUI.card_body(card)
+	var active_row := HBoxContainer.new()
+	active_row.add_theme_constant_override("separation", 12)
+	body.add_child(active_row)
+	var text_box := VBoxContainer.new()
+	text_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	text_box.add_theme_constant_override("separation", 0)
+	active_row.add_child(text_box)
+	_children_title = ParentUI.title_label("", 18, FillTheme.INK)
+	text_box.add_child(_children_title)
+	_children_hint = ParentUI.hint_label("")
+	text_box.add_child(_children_hint)
+	_profile_button = ParentUI.button("Profil bearbeiten", "soft")
+	_profile_button.custom_minimum_size.x = 170
+	_profile_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_profile_button.tooltip_text = "Name, Avatar und Klasse ändern"
+	_profile_button.pressed.connect(_show_profile_editor)
+	active_row.add_child(_profile_button)
+
+	var actions := HBoxContainer.new()
+	actions.add_theme_constant_override("separation", 10)
+	body.add_child(actions)
+	_children_add_button = ParentUI.button("Kind hinzufügen", "soft")
+	_children_add_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_children_add_button.pressed.connect(_on_add_child_pressed)
+	actions.add_child(_children_add_button)
+	_children_delete_button = ParentUI.button("Kind löschen", "danger")
+	_children_delete_button.custom_minimum_size.x = 150
+	_children_delete_button.pressed.connect(_on_delete_child_pressed)
+	actions.add_child(_children_delete_button)
+
+	body.add_child(ParentUI.divider())
+	_pin_pill_box = HBoxContainer.new()
+	ParentUI.setting_row(body, "Eltern-PIN", "Schützt diesen Bereich vor Kinderhänden.", _pin_pill_box)
+	return card
+
+
+func _build_learning_card() -> PanelContainer:
+	var card := ParentUI.make_card("Lernen & Spielen")
+	card.name = "LearningCard"
+	var body := ParentUI.card_body(card)
+	toggle_button = ParentUI.switch(SaveManager.is_minigames_enabled())
+	toggle_button.pressed.connect(_on_toggle_pressed)
+	ParentUI.setting_row(body, "Mini-Games", "Kleine Spiele als Belohnung nach dem Lernen.", toggle_button)
+	body.add_child(ParentUI.divider())
+	_break_select = OptionButton.new()
+	ParentUI.style_select(_break_select, 150)
+	for label_text in ["Aus", "10 Minuten", "15 Minuten", "20 Minuten", "30 Minuten"]:
+		_break_select.add_item(label_text)
+	_break_select.item_selected.connect(_on_break_selected)
+	ParentUI.setting_row(body, "Pausen-Erinnerung", "Fill erinnert nach dieser Zeit an eine Pause.", _break_select)
+	body.add_child(ParentUI.divider())
+	_autoplay_button = ParentUI.switch(SaveManager.is_tts_autoplay())
+	_autoplay_button.pressed.connect(_on_autoplay_pressed)
+	ParentUI.setting_row(body, "Aufgaben vorlesen", "Fill liest jede Aufgabe automatisch vor.", _autoplay_button)
+	neural_button = ParentUI.switch(SaveManager.is_neural_voice_enabled())
+	neural_button.pressed.connect(_on_neural_pressed)
+	var divider := ParentUI.divider()
+	body.add_child(divider)
+	neural_row = ParentUI.setting_row(body, "Klare Stimme", "Systemstimme wird genutzt", neural_button)
+	neural_hint = neural_row.find_child("Hint", true, false) as Label
+	var show_neural := OS.get_name() == "Linux" or OS.has_feature("web")
+	neural_row.visible = show_neural
+	divider.visible = show_neural
+	return card
+
+
+func _build_accessibility_card() -> PanelContainer:
+	var card := ParentUI.make_card("Barrierefreiheit")
+	card.name = "AccessibilityCard"
+	var body := ParentUI.card_body(card)
+	_reduced_button = ParentUI.switch(SaveManager.is_reduced_motion())
+	_reduced_button.pressed.connect(_on_reduced_motion_pressed)
+	ParentUI.setting_row(body, "Bewegung reduzieren", "Weniger Partikel, Wackeln und Blitze. Gilt sofort.", _reduced_button)
+	return card
+
+
+func _build_sound_card() -> PanelContainer:
+	var card := ParentUI.make_card("Ton", "Gilt für die ganze App.")
+	card.name = "SoundCard"
+	var body := ParentUI.card_body(card)
+	var music := _add_volume_row(body, "Musik", "Hintergrundmusik")
+	music_slider = music[0]
+	music_value = music[1]
+	var sfx := _add_volume_row(body, "Klicks & Töne", "Tipp- und Erfolgstöne")
+	sfx_slider = sfx[0]
+	sfx_value = sfx[1]
+	var media := _add_volume_row(body, "Geräusche", "Tiergeräusche und Audio-Aufgaben")
+	media_slider = media[0]
+	media_value = media[1]
+	var speech := _add_volume_row(body, "Vorlesestimme", "Lautstärke von Fills Stimme")
+	speech_slider = speech[0]
+	speech_value = speech[1]
 	music_slider.value_changed.connect(_on_music_volume_changed)
 	sfx_slider.value_changed.connect(_on_sfx_volume_changed)
 	sfx_slider.drag_ended.connect(_on_sfx_drag_ended)
@@ -125,197 +357,215 @@ func _ready() -> void:
 	media_slider.drag_ended.connect(_on_media_drag_ended)
 	speech_slider.value_changed.connect(_on_speech_volume_changed)
 	speech_slider.drag_ended.connect(_on_speech_drag_ended)
-	FillTheme.apply_button_skin(reset_cancel, Color("#E4E9EC"), FillTheme.INK, 20)
-	FillTheme.apply_button_skin(reset_confirm, FillTheme.ERROR, FillTheme.WHITE, 20)
-	FillTheme.style_button_text(reset_confirm, 18, FillTheme.WHITE)
-	back_button.pressed.connect(_on_back_pressed)
-	toggle_button.pressed.connect(_on_toggle_pressed)
-	generator_toggle.pressed.connect(_on_generator_toggle_pressed)
-	generator_open_button.pressed.connect(_on_generator_open_pressed)
-	neural_button.pressed.connect(_on_neural_pressed)
+	return card
+
+
+func _add_volume_row(parent: VBoxContainer, title: String, tooltip: String) -> Array:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 12)
+	row.custom_minimum_size = Vector2(0, 40)
+	row.tooltip_text = tooltip
+	parent.add_child(row)
+	var label := ParentUI.title_label(title, ParentUI.SIZE_BODY, FillTheme.INK)
+	label.custom_minimum_size = Vector2(130, 0)
+	label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(label)
+	var slider := HSlider.new()
+	slider.custom_minimum_size = Vector2(0, 32)
+	slider.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	slider.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	slider.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	slider.max_value = 1.0
+	slider.step = 0.01
+	slider.tooltip_text = tooltip
+	FillTheme.style_slider(slider)
+	row.add_child(slider)
+	var value := Label.new()
+	value.custom_minimum_size = Vector2(56, 0)
+	value.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	value.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	FillTheme.style_label(value, ParentUI.SIZE_BODY, FillTheme.TEAL_DEEP, true)
+	row.add_child(value)
+	return [slider, value]
+
+
+func _build_fuehrerschein_card() -> PanelContainer:
+	var schemes := FuehrerscheinManager.get_scheme_ids()
+	if schemes.is_empty():
+		return null
+	_fs_card = ParentUI.make_card("Führerscheine", "")
+	_fs_card.name = "FuehrerscheinCard"
+	var body := ParentUI.card_body(_fs_card)
+	_fs_hint = ParentUI.hint_label("")
+	body.add_child(_fs_hint)
+	for scheme_id in schemes:
+		var scheme := FuehrerscheinManager.get_scheme(scheme_id)
+		var accent := Color.from_string(str(scheme.get("color", "#6C5CE7")), FillTheme.MEDIA_PURPLE)
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 12)
+		body.add_child(row)
+		var text_box := VBoxContainer.new()
+		text_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		text_box.add_theme_constant_override("separation", 3)
+		row.add_child(text_box)
+		text_box.add_child(ParentUI.title_label(str(scheme.get("short_title", scheme_id)), ParentUI.SIZE_ROW_TITLE, accent.darkened(0.1)))
+		var progress := ParentUI.bar(0.0, accent, 10)
+		text_box.add_child(progress)
+		_fs_bars[scheme_id] = progress
+		var status := ParentUI.hint_label("", ParentUI.SIZE_SMALL)
+		text_box.add_child(status)
+		_fs_status_labels[scheme_id] = status
+		var open := ParentUI.button("Ansehen", "outline", 40)
+		open.custom_minimum_size.x = 104
+		open.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		open.pressed.connect(_open_fuehrerschein.bind(scheme_id))
+		row.add_child(open)
+	return _fs_card
+
+
+func _build_data_card() -> PanelContainer:
+	var card := ParentUI.make_card("Info & Daten", "Alle Daten bleiben auf diesem Gerät.")
+	card.name = "DataCard"
+	var body := ParentUI.card_body(card)
+	_about_button = ParentUI.button("Über Fill & Lizenzen", "outline")
+	_about_button.name = "AboutButton"
+	_about_button.tooltip_text = "Version, Herkunft und vollständige Lizenztexte"
+	_about_button.pressed.connect(_show_credits)
+	ParentUI.setting_row(body, "Über Fill", "Version, Herkunft und Lizenzen.", _about_button)
+	body.add_child(ParentUI.divider())
+	reset_button = ParentUI.button("Löschen …", "danger")
+	reset_button.custom_minimum_size.x = 130
 	reset_button.pressed.connect(_on_reset_pressed)
-	reset_cancel.pressed.connect(_hide_reset_overlay)
-	reset_confirm.pressed.connect(_on_reset_confirmed)
-	SaveManager.data_saved.connect(_refresh)
-	SaveManager.data_reset.connect(_refresh)
-	SaveManager.children_changed.connect(_refresh_children_card)
-	CoinManager.coins_changed.connect(_on_coins_changed)
-	ReviewManager.review_changed.connect(_refresh)
-	RewardManager.rewards_changed.connect(_refresh)
-	AnalyticsManager.analytics_updated.connect(_on_analytics_updated)
-	TaskLibrary.changed.connect(_refresh)
-	FuehrerscheinManager.changed.connect(_refresh)
-	reset_overlay.visible = false
-	_build_profile_button()
-	_build_content_header_button()
-	_build_lessons_header_button()
-	_build_children_card()
-	_build_accessibility_card()
-	_build_fuehrerschein_card()
-	_build_content_packs_button()
-	_build_wimmel_button()
-	_build_about_button()
-	_build_recommendation()
-	_refresh()
+	ParentUI.setting_row(body, "Fortschritt löschen", "Münzen, Fortschritt und Analysen des aktiven Kindes. Die PIN bleibt.", reset_button)
+	return card
 
 
-func _build_profile_button() -> void:
-	var header := get_node_or_null("RootMargin/VBox/Header") as HBoxContainer
-	var pin_chip := get_node_or_null("RootMargin/VBox/Header/PinChip") as Control
-	if header == null:
-		return
-	_profile_button = Button.new()
-	_profile_button.text = "Profil"
-	_profile_button.tooltip_text = "Name, Avatar und Klasse ändern"
-	_profile_button.custom_minimum_size = Vector2(150, 48)
-	_profile_button.focus_mode = Control.FOCUS_ALL
-	_profile_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	FillTheme.apply_button_skin(_profile_button, FillTheme.WHITE, FillTheme.TEAL_DEEP, 18)
-	FillTheme.style_button_text(_profile_button, 15, FillTheme.TEAL_DEEP)
-	_profile_button.pressed.connect(_show_profile_editor)
-	header.add_child(_profile_button)
-	if pin_chip != null:
-		header.move_child(_profile_button, pin_chip.get_index())
+# --- Werkzeuge ----------------------------------------------------------------
 
-
-func _build_content_header_button() -> void:
-	var header := get_node_or_null("RootMargin/VBox/Header") as HBoxContainer
-	if header == null:
-		return
-	var button := Button.new()
-	button.name = "InhalteButton"
-	button.text = "Inhalte"
-	button.tooltip_text = "Zusatzinhalte importieren oder entfernen"
-	button.custom_minimum_size = Vector2(120, 48)
-	button.focus_mode = Control.FOCUS_ALL
-	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	FillTheme.apply_button_skin(button, FillTheme.WHITE, FillTheme.TEAL_DEEP, 18)
-	FillTheme.style_button_text(button, 15, FillTheme.TEAL_DEEP)
-	button.pressed.connect(_show_content_packs)
-	header.add_child(button)
-	if _profile_button != null:
-		header.move_child(button, _profile_button.get_index())
-
-
-func _build_lessons_header_button() -> void:
-	var header := get_node_or_null("RootMargin/VBox/Header") as HBoxContainer
-	if header == null:
-		return
-	var button := Button.new()
-	button.text = "Lektionen"
-	button.tooltip_text = "Selbst erstellte Lektionen ansehen und starten"
-	button.custom_minimum_size = Vector2(132, 48)
-	button.focus_mode = Control.FOCUS_ALL
-	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	FillTheme.apply_button_skin(button, FillTheme.WHITE, FillTheme.TEAL_DEEP, 18)
-	FillTheme.style_button_text(button, 15, FillTheme.TEAL_DEEP)
-	button.pressed.connect(_show_my_lessons)
-	header.add_child(button)
-	var content_button := header.get_node_or_null("InhalteButton")
-	if content_button != null:
-		header.move_child(button, content_button.get_index())
-	elif _profile_button != null:
-		header.move_child(button, _profile_button.get_index())
-
-
-func _show_my_lessons() -> void:
-	SFXManager.play_click()
-	if is_instance_valid(_lessons_overlay):
-		return
-	SceneTransition.run_wipe(_open_my_lessons_overlay)
-
-
-func _open_my_lessons_overlay() -> void:
-	if is_instance_valid(_lessons_overlay):
-		return
-	var view := MY_LESSONS_SCENE.instantiate() as MyLessonsView
-	if view == null:
-		return
-	add_child(view)
-	view.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	view.z_index = 150
-	view.setup({"include_disabled_parent": true, "parent_mode": true})
-	view.back_requested.connect(_close_my_lessons)
-	view.lesson_selected.connect(_on_my_lesson_selected)
-	_lessons_overlay = view
-
-
-func _close_my_lessons() -> void:
-	if is_instance_valid(_lessons_overlay):
-		_lessons_overlay.queue_free()
-	_lessons_overlay = null
-
-
-func _on_my_lesson_selected(entry: Dictionary) -> void:
-	if not LessonLaunchManager.start_lesson(entry):
-		_show_toast("Diese Lektion konnte nicht gestartet werden.")
-
-
-func _build_children_card() -> void:
-	var side := get_node_or_null("RootMargin/VBox/Main/SideScroll/Side") as VBoxContainer
-	if side == null:
-		return
-	_children_card = PanelContainer.new()
-	_children_card.name = "ChildrenCard"
-	_children_card.add_theme_stylebox_override("panel", FillTheme.rounded_style(FillTheme.WHITE, 20, 16, 12))
+func _build_tools_page() -> Control:
+	var parts := _make_page_scroll("ToolsScroll")
+	var scroll: TouchScrollContainer = parts[0]
 	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 6)
-	_children_card.add_child(box)
-	var title := Label.new()
-	title.text = "Kinder"
-	FillTheme.style_title(title, 18, FillTheme.TEAL_DEEP)
-	box.add_child(title)
-	_children_hint = Label.new()
-	_children_hint.text = "Jedes Kind hat einen eigenen Spielstand."
-	_children_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	FillTheme.style_label(_children_hint, 12, FillTheme.MUTED, false)
-	box.add_child(_children_hint)
-	_children_option = OptionButton.new()
-	_children_option.custom_minimum_size = Vector2(0, 42)
-	_children_option.focus_mode = Control.FOCUS_ALL
-	_children_option.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	_children_option.add_theme_font_override("font", FillTheme.bold_font())
-	_children_option.add_theme_font_size_override("font_size", 14)
-	_children_option.add_theme_color_override("font_color", FillTheme.TEAL_DEEP)
-	_children_option.add_theme_stylebox_override("normal", FillTheme.rounded_style(Color("#F1F7F8"), 18, 10, 4))
-	_children_option.add_theme_stylebox_override("hover", FillTheme.rounded_style(Color("#E4F2F4"), 18, 10, 4))
-	_children_option.add_theme_stylebox_override("pressed", FillTheme.rounded_style(Color("#D5EAED"), 18, 10, 4))
-	_children_option.item_selected.connect(_on_child_selected)
-	box.add_child(_children_option)
-	var action_row := HBoxContainer.new()
-	action_row.add_theme_constant_override("separation", 6)
-	box.add_child(action_row)
-	_children_add_button = Button.new()
-	_children_add_button.text = "Kind hinzufügen"
-	_children_add_button.custom_minimum_size = Vector2(0, 40)
-	_children_add_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_children_add_button.focus_mode = Control.FOCUS_ALL
-	_children_add_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	FillTheme.apply_button_skin(_children_add_button, Color("#E8F8FA"), FillTheme.TEAL_DEEP, 18)
-	FillTheme.style_button_text(_children_add_button, 14, FillTheme.TEAL_DEEP)
-	_children_add_button.pressed.connect(_on_add_child_pressed)
-	action_row.add_child(_children_add_button)
-	_children_delete_button = Button.new()
-	_children_delete_button.text = "Löschen"
-	_children_delete_button.custom_minimum_size = Vector2(92, 40)
-	_children_delete_button.focus_mode = Control.FOCUS_ALL
-	_children_delete_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	FillTheme.apply_button_skin(_children_delete_button, Color("#FDEBE7"), Color("#9B3A2A"), 18)
-	FillTheme.style_button_text(_children_delete_button, 14, Color("#9B3A2A"))
-	_children_delete_button.add_theme_stylebox_override("disabled", FillTheme.rounded_style(Color("#EEF2F3"), 18, 12, 8))
-	_children_delete_button.add_theme_color_override("font_disabled_color", Color("#A6B4B8"))
-	_children_delete_button.pressed.connect(_on_delete_child_pressed)
-	action_row.add_child(_children_delete_button)
-	side.add_child(_children_card)
-	side.move_child(_children_card, 0)
-	_refresh_children_card()
+	box.add_theme_constant_override("separation", 16)
+	(parts[1] as MarginContainer).add_child(box)
+	box.add_child(ParentUI.hint_label("Eigene Inhalte für dein Kind erstellen und verwalten.", ParentUI.SIZE_BODY))
+	var grid := GridContainer.new()
+	grid.name = "ToolGrid"
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", 16)
+	grid.add_theme_constant_override("v_separation", 16)
+	box.add_child(grid)
+
+	var generator := _tool_tile("generator", "Aufgaben-Generator", "Eigene Aufgaben für jedes Fach erstellen – zum Beispiel Wörter aus der Schule.")
+	var generator_body := generator.get_meta("body") as VBoxContainer
+	generator_toggle = ParentUI.switch(TaskLibrary.is_enabled())
+	generator_toggle.pressed.connect(_on_generator_toggle_pressed)
+	var toggle_row := ParentUI.setting_row(generator_body, "Generator aktiv", "", generator_toggle)
+	toggle_row.custom_minimum_size.y = 40
+	generator_open_button = ParentUI.button("Generator öffnen", "primary")
+	generator_open_button.pressed.connect(_on_generator_open_pressed)
+	generator_body.add_child(generator_open_button)
+	_tools_generator_hint = ParentUI.hint_label("", ParentUI.SIZE_SMALL)
+	generator_body.add_child(_tools_generator_hint)
+	grid.add_child(generator)
+
+	var wimmel := _tool_tile("wimmel", "Wimmel-Werkstatt", "Eigene Fotos hochladen und daraus Such-Bilder bauen.")
+	var wimmel_body := wimmel.get_meta("body") as VBoxContainer
+	_wimmel_button = ParentUI.button("Werkstatt öffnen", "primary")
+	_wimmel_button.pressed.connect(_show_wimmel_editor)
+	wimmel_body.add_child(_wimmel_button)
+	_wimmel_hint = ParentUI.hint_label("", ParentUI.SIZE_SMALL)
+	wimmel_body.add_child(_wimmel_hint)
+	grid.add_child(wimmel)
+
+	var packs := _tool_tile("packs", "Zusatzinhalte", "Neue Aufgabenpakete importieren oder wieder entfernen.")
+	var packs_button := ParentUI.button("Inhalte verwalten", "soft")
+	packs_button.name = "InhalteButton"
+	packs_button.pressed.connect(_show_content_packs)
+	(packs.get_meta("body") as VBoxContainer).add_child(packs_button)
+	grid.add_child(packs)
+
+	var lessons := _tool_tile("lessons", "Meine Lektionen", "Selbst erstellte Lektionen ansehen und direkt starten.")
+	var lessons_button := ParentUI.button("Lektionen ansehen", "soft")
+	lessons_button.pressed.connect(_show_my_lessons)
+	(lessons.get_meta("body") as VBoxContainer).add_child(lessons_button)
+	grid.add_child(lessons)
+	return scroll
 
 
-func _refresh_children_card() -> void:
+func _tool_tile(icon_key: String, title: String, description: String) -> PanelContainer:
+	var card := PanelContainer.new()
+	card.name = "%sTile" % icon_key.capitalize()
+	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	card.add_theme_stylebox_override("panel", ParentUI.card_style())
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 16)
+	card.add_child(row)
+	var icon_rect := ParentUI.icon(TOOL_ICONS.get(icon_key) as Texture2D, 76)
+	icon_rect.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	icon_rect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	row.add_child(icon_rect)
+	var body := VBoxContainer.new()
+	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	body.add_theme_constant_override("separation", 8)
+	row.add_child(body)
+	body.add_child(ParentUI.title_label(title, ParentUI.SIZE_CARD_TITLE, FillTheme.TEAL_DEEP))
+	body.add_child(ParentUI.hint_label(description))
+	card.set_meta("body", body)
+	return card
+
+
+# --- Aktualisieren ------------------------------------------------------------
+
+func _refresh() -> void:
+	_refresh_audio()
+	_refresh_children()
+	subtitle_label.text = "Nur für Erwachsene · %s" % ("PIN-geschützt" if SaveManager.is_pin_set() else "ohne PIN")
+	if _pin_pill_box != null:
+		for child in _pin_pill_box.get_children():
+			child.queue_free()
+		var level: Dictionary = ParentUI.LEVELS["super"] if SaveManager.is_pin_set() else ParentUI.LEVELS["practice"]
+		var pin_text := "Aktiv" if SaveManager.is_pin_set() else "Nicht gesetzt"
+		_pin_pill_box.add_child(ParentUI.pill(pin_text, level["soft"] as Color, level["text"] as Color, ParentUI.SIZE_BODY))
+	if toggle_button != null:
+		toggle_button.set_on(SaveManager.is_minigames_enabled())
+	if _autoplay_button != null:
+		_autoplay_button.set_on(SaveManager.is_tts_autoplay())
+	if _reduced_button != null:
+		_reduced_button.set_on(SaveManager.is_reduced_motion())
+	_refresh_break_select()
+	var generator_enabled := TaskLibrary.is_enabled()
+	if generator_toggle != null:
+		generator_toggle.set_on(generator_enabled)
+		generator_open_button.disabled = not generator_enabled
+		_wimmel_button.disabled = not generator_enabled
+		_tools_generator_hint.text = "Eigene Aufgaben bleiben gespeichert, auch wenn der Generator aus ist." if generator_enabled else "Zuerst einschalten, dann öffnen."
+		_wimmel_hint.text = "" if generator_enabled else "Braucht den eingeschalteten Aufgaben-Generator."
+		_wimmel_hint.visible = not generator_enabled
+	if not generator_enabled:
+		_close_generator()
+	_refresh_neural_row()
+	_refresh_fuehrerschein_card()
+
+
+func _refresh_children() -> void:
 	if _children_option == null:
 		return
 	var children := SaveManager.get_child_profiles()
 	var active_id := SaveManager.get_active_child_id()
+	var limit := SaveManager.get_child_limit()
+	if _children_title != null:
+		_children_title.text = "%s · %s" % [
+			SaveManager.get_profile_name(),
+			FuehrerscheinManager.get_grade_label(SaveManager.get_selected_grade())
+		]
+		_children_hint.text = "%d von %d Kindern angelegt" % [children.size(), limit]
+		var limit_reached := children.size() >= limit
+		_children_add_button.disabled = limit_reached
+		_children_add_button.text = "Max. %d Kinder" % limit if limit_reached else "Kind hinzufügen"
+		_children_delete_button.disabled = children.size() <= 1
+		_children_delete_button.tooltip_text = "Mindestens ein Kind muss bleiben." if children.size() <= 1 else "Aktives Kind mit Rückfrage löschen"
+		_profile_button.tooltip_text = "Profil von %s bearbeiten" % SaveManager.get_profile_name()
 	var signature_parts: Array[String] = [active_id]
 	for child in children:
 		signature_parts.append("%s:%s:%s" % [
@@ -341,14 +591,80 @@ func _refresh_children_card() -> void:
 	_children_option.set_block_signals(true)
 	_children_option.select(selected)
 	_children_option.set_block_signals(false)
-	var limit_reached := children.size() >= SaveManager.get_child_limit()
-	_children_add_button.disabled = limit_reached
-	_children_add_button.text = "Max. %d Kinder" % SaveManager.get_child_limit() if limit_reached else "Kind hinzufügen"
-	if _children_delete_button != null:
-		_children_delete_button.disabled = children.size() <= 1
-		_children_delete_button.tooltip_text = "Mindestens ein Kind muss bleiben." if children.size() <= 1 else "Aktives Kind mit Rückfrage löschen"
-	_children_hint.text = "Jedes Kind hat einen eigenen Spielstand · %d/%d" % [children.size(), SaveManager.get_child_limit()]
 
+
+func _refresh_break_select() -> void:
+	if _break_select == null:
+		return
+	var selected := 0
+	match SaveManager.get_break_reminder_minutes():
+		10: selected = 1
+		15: selected = 2
+		20: selected = 3
+		30: selected = 4
+	_break_select.set_block_signals(true)
+	_break_select.select(selected)
+	_break_select.set_block_signals(false)
+
+
+func _refresh_audio() -> void:
+	if music_slider == null:
+		return
+	music_slider.set_value_no_signal(SaveManager.get_music_volume())
+	sfx_slider.set_value_no_signal(SaveManager.get_sfx_volume())
+	media_slider.set_value_no_signal(SaveManager.get_media_volume())
+	speech_slider.set_value_no_signal(SaveManager.get_tts_volume())
+	music_value.text = _volume_text(music_slider.value)
+	sfx_value.text = _volume_text(sfx_slider.value)
+	media_value.text = _volume_text(media_slider.value)
+	speech_value.text = _volume_text(speech_slider.value)
+
+
+func _refresh_neural_row() -> void:
+	if neural_button == null:
+		return
+	neural_button.set_on(SaveManager.is_neural_voice_enabled())
+	if neural_hint == null:
+		return
+	if OS.has_feature("web"):
+		neural_hint.text = "Browser-Stimme wird genutzt."
+	elif TTSManager.is_piper_available():
+		neural_hint.text = "Zusätzliche, deutlichere Stimme ist bereit."
+	else:
+		neural_hint.text = "Nicht installiert – die Systemstimme wird genutzt."
+
+
+func _refresh_fuehrerschein_card() -> void:
+	if _fs_card == null or _fs_hint == null:
+		return
+	var grade := SaveManager.get_selected_grade()
+	_fs_hint.text = "Fortschritt für %s." % FuehrerscheinManager.get_grade_label(grade)
+	for scheme_id in _fs_status_labels.keys():
+		var scheme := FuehrerscheinManager.get_scheme(str(scheme_id))
+		if scheme.is_empty():
+			continue
+		var level_grade := FuehrerscheinManager.get_level_grade(str(scheme_id), grade)
+		var progress := FuehrerscheinManager.get_level_progress(str(scheme_id), level_grade)
+		var completed := int(progress.get("completed", 0))
+		var total := int(progress.get("total", 0))
+		var parts: Array[String] = ["%d von %d Modulen" % [completed, total]]
+		if bool(progress.get("certificate_issued", false)):
+			parts.append("Zertifikat bereit")
+		elif bool(progress.get("exam_passed", false)):
+			parts.append("Prüfung bestanden")
+		var label := _fs_status_labels[scheme_id] as Label
+		if label != null:
+			label.text = " · ".join(parts)
+		var bar := _fs_bars.get(scheme_id) as ProgressBar
+		if bar != null:
+			bar.value = 0.0 if total <= 0 else 100.0 * float(completed) / float(total)
+
+
+func _volume_text(value: float) -> String:
+	return "%d %%" % int(round(value * 100.0))
+
+
+# --- Kinder -------------------------------------------------------------------
 
 func _on_child_selected(index: int) -> void:
 	var child_id := str(_children_option.get_item_metadata(index))
@@ -470,367 +786,6 @@ func _confirm_remove_child() -> void:
 		_show_toast("Mindestens ein Kind muss bleiben.")
 
 
-func _build_accessibility_card() -> void:
-	var side := get_node_or_null("RootMargin/VBox/Main/SideScroll/Side") as VBoxContainer
-	if side == null:
-		return
-	var card := PanelContainer.new()
-	card.add_theme_stylebox_override("panel", FillTheme.rounded_style(FillTheme.WHITE, 20, 16, 12))
-	side.add_child(card)
-	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 8)
-	card.add_child(box)
-	var title := Label.new()
-	title.text = "Barrierefreiheit"
-	FillTheme.style_title(title, 18, FillTheme.TEAL_DEEP)
-	box.add_child(title)
-	var hint := Label.new()
-	hint.text = "Gilt sofort für alle Bildschirme."
-	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	FillTheme.style_label(hint, 13, FillTheme.MUTED, false)
-	box.add_child(hint)
-	_reduced_button = _add_toggle_row(box, "Bewegung reduzieren",
-		"Weniger Partikel, Wackeln und Blitze.", SaveManager.is_reduced_motion())
-	_reduced_button.pressed.connect(_on_reduced_motion_pressed)
-	_autoplay_button = _add_toggle_row(box, "Aufgaben vorlesen",
-		"Startet das Vorlesen automatisch.", SaveManager.is_tts_autoplay())
-	_autoplay_button.pressed.connect(_on_autoplay_pressed)
-	_add_break_row(box)
-
-
-func _add_break_row(parent: VBoxContainer) -> void:
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 12)
-	parent.add_child(row)
-	var text_box := VBoxContainer.new()
-	text_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	text_box.add_theme_constant_override("separation", 0)
-	row.add_child(text_box)
-	var title := Label.new()
-	title.text = "Pausen-Erinnerung"
-	FillTheme.style_title(title, 16, FillTheme.INK)
-	text_box.add_child(title)
-	var hint := Label.new()
-	hint.text = "Fill erinnert nach dieser Zeit an eine Pause."
-	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	FillTheme.style_label(hint, 13, FillTheme.MUTED, false)
-	text_box.add_child(hint)
-	_break_select = OptionButton.new()
-	_break_select.custom_minimum_size = Vector2(150, 50)
-	_break_select.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	_break_select.focus_mode = Control.FOCUS_ALL
-	_break_select.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	FillTheme.apply_button_skin(_break_select, FillTheme.WHITE, FillTheme.TEAL_DEEP, 20)
-	for label_text in ["Aus", "10 Minuten", "15 Minuten", "20 Minuten", "30 Minuten"]:
-		_break_select.add_item(label_text)
-	var minutes := SaveManager.get_break_reminder_minutes()
-	var selected := 0
-	match minutes:
-		10: selected = 1
-		15: selected = 2
-		20: selected = 3
-		30: selected = 4
-	_break_select.select(selected)
-	_break_select.item_selected.connect(_on_break_selected)
-	row.add_child(_break_select)
-
-
-func _build_fuehrerschein_card() -> void:
-	var schemes := FuehrerscheinManager.get_scheme_ids()
-	if schemes.is_empty():
-		return
-	var side := get_node_or_null("RootMargin/VBox/Main/SideScroll/Side") as VBoxContainer
-	if side == null:
-		return
-	_fs_card = PanelContainer.new()
-	_fs_card.add_theme_stylebox_override("panel", FillTheme.rounded_style(FillTheme.WHITE, 20, 16, 12))
-	side.add_child(_fs_card)
-	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 7)
-	_fs_card.add_child(box)
-	var title := Label.new()
-	title.text = "Führerscheine"
-	FillTheme.style_title(title, 18, FillTheme.TEAL_DEEP)
-	box.add_child(title)
-	_fs_hint = Label.new()
-	_fs_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	FillTheme.style_label(_fs_hint, 13, FillTheme.MUTED, false)
-	box.add_child(_fs_hint)
-	for scheme_id in schemes:
-		var scheme := FuehrerscheinManager.get_scheme(scheme_id)
-		var row := HBoxContainer.new()
-		row.add_theme_constant_override("separation", 8)
-		box.add_child(row)
-		var text_box := VBoxContainer.new()
-		text_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		text_box.add_theme_constant_override("separation", 0)
-		row.add_child(text_box)
-		var name_label := Label.new()
-		name_label.text = str(scheme.get("short_title", scheme_id))
-		FillTheme.style_title(name_label, 15, Color.from_string(str(scheme.get("color", "#6C5CE7")), FillTheme.MEDIA_PURPLE))
-		text_box.add_child(name_label)
-		var status := Label.new()
-		status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		FillTheme.style_label(status, 12, FillTheme.MUTED, false)
-		text_box.add_child(status)
-		_fs_status_labels[scheme_id] = status
-		var open := Button.new()
-		open.text = "Pfad"
-		open.custom_minimum_size = Vector2(66, 40)
-		open.focus_mode = Control.FOCUS_ALL
-		open.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-		FillTheme.apply_button_skin(open, FillTheme.WHITE, FillTheme.TEAL_DEEP, 14)
-		FillTheme.style_button_text(open, 13, FillTheme.TEAL_DEEP)
-		open.pressed.connect(_open_fuehrerschein.bind(scheme_id))
-		row.add_child(open)
-
-
-func _refresh_fuehrerschein_card() -> void:
-	if _fs_card == null or _fs_hint == null:
-		return
-	var grade := SaveManager.get_selected_grade()
-	_fs_hint.text = "%s · Fortschritt aus den vorhandenen Aufgaben." % FuehrerscheinManager.get_grade_label(grade)
-	for scheme_id in _fs_status_labels.keys():
-		var scheme := FuehrerscheinManager.get_scheme(str(scheme_id))
-		if scheme.is_empty():
-			continue
-		var level_grade := FuehrerscheinManager.get_level_grade(str(scheme_id), grade)
-		var progress := FuehrerscheinManager.get_level_progress(str(scheme_id), level_grade)
-		var parts: Array[String] = ["%d/%d Module" % [int(progress.get("completed", 0)), int(progress.get("total", 0))]]
-		if bool(progress.get("exam_passed", false)):
-			parts.append("Prüfung bestanden")
-		if bool(progress.get("certificate_issued", false)):
-			parts.append("Zertifikat bereit")
-		elif bool(progress.get("exam_passed", false)):
-			parts.append("Zertifikat offen")
-		var label := _fs_status_labels[scheme_id] as Label
-		if label != null:
-			label.text = " · ".join(parts)
-
-
-func _open_fuehrerschein(scheme_id: String) -> void:
-	SFXManager.play_click()
-	FuehrerscheinManager.active_scheme_id = scheme_id
-	SceneTransition.change_scene(FuehrerscheinManager.get_view_scene_path())
-
-
-func _on_break_selected(index: int) -> void:
-	var values := [0, 10, 15, 20, 30]
-	var minutes: int = values[clampi(index, 0, values.size() - 1)]
-	SaveManager.set_break_reminder_minutes(minutes)
-	BreakReminder.reset_timer()
-	SFXManager.play_click()
-	if minutes <= 0:
-		_show_toast("Pausen-Erinnerung aus.")
-	else:
-		_show_toast("Pausen-Erinnerung nach %d Minuten." % minutes)
-
-
-func _add_toggle_row(parent: VBoxContainer, title_text: String, hint_text: String, enabled: bool) -> Button:
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 12)
-	parent.add_child(row)
-	var text_box := VBoxContainer.new()
-	text_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	text_box.add_theme_constant_override("separation", 0)
-	row.add_child(text_box)
-	var title := Label.new()
-	title.text = title_text
-	FillTheme.style_title(title, 16, FillTheme.INK)
-	text_box.add_child(title)
-	var hint := Label.new()
-	hint.text = hint_text
-	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	FillTheme.style_label(hint, 13, FillTheme.MUTED, false)
-	text_box.add_child(hint)
-	var button := Button.new()
-	button.custom_minimum_size = Vector2(88, 50)
-	button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	button.focus_mode = Control.FOCUS_ALL
-	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	row.add_child(button)
-	_style_toggle(button, enabled)
-	return button
-
-
-func _style_toggle(button: Button, enabled: bool) -> void:
-	button.text = "An" if enabled else "Aus"
-	if enabled:
-		FillTheme.apply_button_skin(button, FillTheme.SUCCESS, FillTheme.WHITE, 20)
-	else:
-		FillTheme.apply_button_skin(button, Color("#E4E9EC"), FillTheme.INK, 20)
-	FillTheme.style_button_text(button, 18, FillTheme.WHITE if enabled else FillTheme.INK)
-
-
-func _on_reduced_motion_pressed() -> void:
-	var enabled := not SaveManager.is_reduced_motion()
-	SaveManager.set_reduced_motion(enabled)
-	_style_toggle(_reduced_button, enabled)
-	SFXManager.play_click()
-	_show_toast("Bewegung reduziert." if enabled else "Bewegung wieder eingeschaltet.")
-
-
-func _on_autoplay_pressed() -> void:
-	var enabled := not SaveManager.is_tts_autoplay()
-	SaveManager.set_tts_autoplay(enabled)
-	_style_toggle(_autoplay_button, enabled)
-	SFXManager.play_click()
-	_show_toast("Aufgaben werden automatisch vorgelesen." if enabled else "Automatisches Vorlesen aus.")
-
-
-func _build_content_packs_button() -> void:
-	var side := get_node_or_null("RootMargin/VBox/Main/SideScroll/Side") as VBoxContainer
-	if side == null:
-		return
-	var button := Button.new()
-	button.text = "Zusatzinhalte"
-	button.tooltip_text = "Neue Aufgabenpakete importieren oder entfernen"
-	button.custom_minimum_size = Vector2(0, 44)
-	button.focus_mode = Control.FOCUS_ALL
-	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	FillTheme.apply_button_skin(button, FillTheme.WHITE, FillTheme.TEAL_DEEP, 18)
-	FillTheme.style_button_text(button, 15, FillTheme.TEAL_DEEP)
-	button.pressed.connect(_show_content_packs)
-	side.add_child(button)
-
-
-func _show_content_packs() -> void:
-	SFXManager.play_click()
-	if is_instance_valid(_content_packs_overlay):
-		return
-	var overlay: Variant = CONTENT_PACKS_SCENE.instantiate()
-	if overlay == null:
-		return
-	add_child(overlay)
-	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	overlay.z_index = 150
-	overlay.closed.connect(_close_content_packs)
-	_content_packs_overlay = overlay
-
-
-func _close_content_packs() -> void:
-	if is_instance_valid(_content_packs_overlay):
-		_content_packs_overlay.queue_free()
-	_content_packs_overlay = null
-
-
-func _build_wimmel_button() -> void:
-	var side := get_node_or_null("RootMargin/VBox/Main/SideScroll/Side") as VBoxContainer
-	if side == null:
-		return
-	var button := Button.new()
-	button.text = "Wimmel-Werkstatt"
-	button.tooltip_text = "Eigene Bilder hochladen und daraus Wimmelbild-Lektionen bauen"
-	button.custom_minimum_size = Vector2(0, 44)
-	button.focus_mode = Control.FOCUS_ALL
-	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	FillTheme.apply_button_skin(button, Color("#E4F6F7"), FillTheme.TEAL_DEEP, 18)
-	FillTheme.style_button_text(button, 15, FillTheme.TEAL_DEEP)
-	button.pressed.connect(_show_wimmel_editor)
-	side.add_child(button)
-
-
-func _show_wimmel_editor() -> void:
-	SFXManager.play_click()
-	if not TaskLibrary.is_enabled():
-		_show_toast("Bitte den Aufgaben-Generator zuerst einschalten.")
-		return
-	if is_instance_valid(_wimmel_overlay):
-		return
-	var overlay := WIMMEL_EDITOR_SCENE.instantiate() as WimmelEditorView
-	if overlay == null:
-		return
-	add_child(overlay)
-	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	overlay.z_index = 150
-	overlay.closed.connect(_close_wimmel_editor)
-	_wimmel_overlay = overlay
-
-
-func _close_wimmel_editor() -> void:
-	if is_instance_valid(_wimmel_overlay):
-		_wimmel_overlay.queue_free()
-	_wimmel_overlay = null
-
-
-func _build_about_button() -> void:
-	var side := get_node_or_null("RootMargin/VBox/Main/SideScroll/Side") as VBoxContainer
-	if side == null:
-		return
-	var button := Button.new()
-	button.text = "Über Fill & Lizenzen"
-	button.tooltip_text = "Version, Herkunft und vollständige Lizenztexte"
-	button.custom_minimum_size = Vector2(0, 44)
-	button.focus_mode = Control.FOCUS_ALL
-	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	FillTheme.apply_button_skin(button, FillTheme.WHITE, FillTheme.TEAL_DEEP, 18)
-	FillTheme.style_button_text(button, 15, FillTheme.TEAL_DEEP)
-	button.pressed.connect(_show_credits)
-	side.add_child(button)
-
-
-func _show_credits() -> void:
-	SFXManager.play_click()
-	if is_instance_valid(_credits_overlay):
-		return
-	var overlay := CREDITS_SCENE.instantiate() as CreditsView
-	if overlay == null:
-		return
-	add_child(overlay)
-	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	overlay.z_index = 150
-	overlay.closed.connect(_close_credits)
-	_credits_overlay = overlay
-
-
-func _close_credits() -> void:
-	if is_instance_valid(_credits_overlay):
-		_credits_overlay.queue_free()
-	_credits_overlay = null
-
-
-func _build_recommendation() -> void:
-	var left := get_node_or_null("RootMargin/VBox/Main/Left") as VBoxContainer
-	if left == null:
-		return
-	_recommendation_label = Label.new()
-	_recommendation_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	FillTheme.style_label(_recommendation_label, 15, FillTheme.INK, false)
-	left.add_child(_recommendation_label)
-	var week_summary := get_node_or_null("RootMargin/VBox/Main/Left/WeekSummary") as Control
-	if week_summary != null:
-		left.move_child(_recommendation_label, week_summary.get_index() + 1)
-
-
-func _build_privacy_note() -> void:
-	var side := get_node_or_null("RootMargin/VBox/Main/SideScroll/Side") as VBoxContainer
-	if side == null:
-		return
-	var note := Label.new()
-	note.text = "Alle Daten bleiben auf diesem Gerät."
-	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	FillTheme.style_label(note, 13, FillTheme.MUTED, false)
-	side.add_child(note)
-
-
-func _update_recommendation() -> void:
-	if _recommendation_label == null:
-		return
-	var subject_id := AnalyticsManager.get_last_subject_id()
-	if subject_id.is_empty() or not SubjectRegistry.has_subject(subject_id):
-		var subjects := SubjectRegistry.get_active_subjects()
-		subject_id = str(subjects[0].get("id", "fill_math")) if not subjects.is_empty() else "fill_math"
-	var grade := SaveManager.get_selected_grade()
-	if not SubjectRegistry.is_grade_supported(subject_id, grade):
-		grade = 0
-	var section_title := SubjectRegistry.get_section_title(subject_id, grade, SaveManager.get_section_index(subject_id, grade))
-	var display_name := FillTheme.subject_display_name(subject_id, str(SubjectRegistry.get_subject(subject_id).get("display_name", subject_id)))
-	if section_title.is_empty():
-		_recommendation_label.text = "Tipp: 5 Minuten %s mit Fill." % display_name
-	else:
-		_recommendation_label.text = "Tipp: 5 Minuten %s – %s." % [display_name, section_title]
-
-
 func _show_profile_editor() -> void:
 	SFXManager.play_click()
 	if is_instance_valid(_profile_overlay):
@@ -849,10 +804,10 @@ func _show_profile_editor() -> void:
 
 func _on_profile_saved() -> void:
 	_close_profile_editor()
+	_children_signature = ""
 	_refresh()
-	var analytics := get_node_or_null("RootMargin/VBox/Main/Left/Analytics")
-	if analytics != null:
-		analytics.call("_rebuild")
+	if report != null:
+		report.call("_request_rebuild")
 	_show_toast("Profil gespeichert.")
 
 
@@ -862,67 +817,51 @@ func _close_profile_editor() -> void:
 	_profile_overlay = null
 
 
-func _refresh() -> void:
-	_refresh_audio()
-	coins_value.text = str(CoinManager.get_coins())
-	sections_value.text = str(SaveManager.get_completed_sections())
-	time_value.text = _format_time(AnalyticsManager.get_total_learning_time())
-	accuracy_value.text = "%d %%" % int(round(AnalyticsManager.get_overall_accuracy() * 100.0))
-	review_value.text = str(ReviewManager.get_due_count())
-	subtitle_label.text = "%s · %s · Fortschritt & Einstellungen" % [
-		SaveManager.get_profile_name(),
-		FuehrerscheinManager.get_grade_label(SaveManager.get_selected_grade())
-	]
-	_refresh_children_card()
-	var recent := SaveManager.get_recent_totals(7)
-	var questions := int(recent.get("questions", 0))
-	var correct := int(recent.get("correct", 0))
-	var recent_accuracy := 0.0 if questions <= 0 else float(correct) / float(questions)
-	week_summary.text = "Letzte 7 Tage: %d Aufgaben · %d %% richtig · %d Abschnitte · %s" % [
-		questions,
-		int(round(recent_accuracy * 100.0)),
-		int(recent.get("sections", 0)),
-		_format_time(int(recent.get("time_seconds", 0)))
-	]
-	pin_label.text = "PIN an" if SaveManager.is_pin_set() else "PIN aus"
-	if _profile_button != null:
-		_profile_button.tooltip_text = "Profil von %s bearbeiten" % SaveManager.get_profile_name()
-	_update_recommendation()
-	var enabled := SaveManager.is_minigames_enabled()
-	toggle_button.text = "An" if enabled else "Aus"
-	if enabled:
-		FillTheme.apply_button_skin(toggle_button, FillTheme.SUCCESS, FillTheme.WHITE, 20)
+# --- Einstellungen: Aktionen --------------------------------------------------
+
+func _on_toggle_pressed() -> void:
+	SFXManager.play_click()
+	SaveManager.set_minigames_enabled(not SaveManager.is_minigames_enabled())
+	_refresh()
+
+
+func _on_reduced_motion_pressed() -> void:
+	var enabled := not SaveManager.is_reduced_motion()
+	SaveManager.set_reduced_motion(enabled)
+	_reduced_button.set_on(enabled)
+	SFXManager.play_click()
+	_show_toast("Bewegung reduziert." if enabled else "Bewegung wieder eingeschaltet.")
+
+
+func _on_autoplay_pressed() -> void:
+	var enabled := not SaveManager.is_tts_autoplay()
+	SaveManager.set_tts_autoplay(enabled)
+	_autoplay_button.set_on(enabled)
+	SFXManager.play_click()
+	_show_toast("Aufgaben werden automatisch vorgelesen." if enabled else "Automatisches Vorlesen aus.")
+
+
+func _on_break_selected(index: int) -> void:
+	var values := [0, 10, 15, 20, 30]
+	var minutes: int = values[clampi(index, 0, values.size() - 1)]
+	SaveManager.set_break_reminder_minutes(minutes)
+	BreakReminder.reset_timer()
+	SFXManager.play_click()
+	if minutes <= 0:
+		_show_toast("Pausen-Erinnerung aus.")
 	else:
-		FillTheme.apply_button_skin(toggle_button, Color("#E4E9EC"), FillTheme.INK, 20)
-	FillTheme.style_button_text(toggle_button, 18, FillTheme.WHITE if enabled else FillTheme.INK)
-	var generator_enabled := TaskLibrary.is_enabled()
-	generator_toggle.text = "An" if generator_enabled else "Aus"
-	if generator_enabled:
-		FillTheme.apply_button_skin(generator_toggle, FillTheme.SUCCESS, FillTheme.WHITE, 20)
-	else:
-		FillTheme.apply_button_skin(generator_toggle, Color("#E4E9EC"), FillTheme.INK, 20)
-	FillTheme.style_button_text(generator_toggle, 18, FillTheme.WHITE if generator_enabled else FillTheme.INK)
-	generator_toggle.tooltip_text = "Aufgaben-Generator an/aus"
-	generator_open_button.visible = generator_enabled
-	if not generator_enabled:
-		_close_generator()
-	_refresh_neural_row()
-	_refresh_fuehrerschein_card()
+		_show_toast("Pausen-Erinnerung nach %d Minuten." % minutes)
 
 
-func _refresh_audio() -> void:
-	music_slider.set_value_no_signal(SaveManager.get_music_volume())
-	sfx_slider.set_value_no_signal(SaveManager.get_sfx_volume())
-	media_slider.set_value_no_signal(SaveManager.get_media_volume())
-	speech_slider.set_value_no_signal(SaveManager.get_tts_volume())
-	music_value.text = _volume_text(music_slider.value)
-	sfx_value.text = _volume_text(sfx_slider.value)
-	media_value.text = _volume_text(media_slider.value)
-	speech_value.text = _volume_text(speech_slider.value)
-
-
-func _volume_text(value: float) -> String:
-	return "%d %%" % int(round(value * 100.0))
+func _on_neural_pressed() -> void:
+	SFXManager.play_click()
+	var enabling := not SaveManager.is_neural_voice_enabled()
+	if enabling and OS.get_name() == "Linux" and not TTSManager.is_piper_available():
+		_show_toast("Die Zusatzstimme ist auf diesem Gerät nicht installiert. Die Systemstimme bleibt aktiv.")
+		return
+	SaveManager.set_neural_voice_enabled(enabling)
+	TTSManager.refresh_neural_voice()
+	_refresh()
 
 
 func _on_music_volume_changed(value: float) -> void:
@@ -960,55 +899,43 @@ func _on_speech_drag_ended(value_changed: bool) -> void:
 		TTSManager.speak("Hallo! Ich bin Fill.", "de")
 
 
-func _refresh_neural_row() -> void:
-	var neural_enabled := SaveManager.is_neural_voice_enabled()
-	neural_button.text = "An" if neural_enabled else "Aus"
-	if neural_enabled:
-		FillTheme.apply_button_skin(neural_button, FillTheme.SUCCESS, FillTheme.WHITE, 20)
-	else:
-		FillTheme.apply_button_skin(neural_button, Color("#E4E9EC"), FillTheme.INK, 20)
-	FillTheme.style_button_text(neural_button, 18, FillTheme.WHITE if neural_enabled else FillTheme.INK)
-	if OS.has_feature("web"):
-		neural_hint.text = "Browser-Stimme wird genutzt"
-	elif TTSManager.is_piper_available():
-		neural_hint.text = "Zusätzliche klare Stimme ist bereit"
-	else:
-		neural_hint.text = "Systemstimme wird genutzt"
-
-
-func _on_neural_pressed() -> void:
+func _open_fuehrerschein(scheme_id: String) -> void:
 	SFXManager.play_click()
-	var enabling := not SaveManager.is_neural_voice_enabled()
-	if enabling and OS.get_name() == "Linux" and not TTSManager.is_piper_available():
-		_show_toast("Die Zusatzstimme ist auf diesem Gerät nicht installiert. Die Systemstimme bleibt aktiv.")
-		return
-	SaveManager.set_neural_voice_enabled(enabling)
-	TTSManager.refresh_neural_voice()
-	_refresh()
+	FuehrerscheinManager.active_scheme_id = scheme_id
+	SceneTransition.change_scene(FuehrerscheinManager.get_view_scene_path())
 
 
-func _format_time(total_seconds: int) -> String:
-	if total_seconds >= 3600:
-		return "%d Std" % int(float(total_seconds) / 3600.0)
-	if total_seconds >= 60:
-		return "%d Min" % int(float(total_seconds) / 60.0)
-	return "%d Sek" % total_seconds
-
-
-func _on_toggle_pressed() -> void:
+func _on_reset_pressed() -> void:
 	SFXManager.play_click()
-	SaveManager.set_minigames_enabled(not SaveManager.is_minigames_enabled())
-	_refresh()
+	reset_overlay.visible = true
+	reset_overlay.modulate.a = 0.0
+	var tween := create_tween()
+	tween.tween_property(reset_overlay, "modulate:a", 1.0, 0.15)
 
+
+func _hide_reset_overlay() -> void:
+	SFXManager.play_click()
+	reset_overlay.visible = false
+
+
+func _on_reset_confirmed() -> void:
+	SFXManager.play_success()
+	SaveManager.reset_progress()
+	reset_overlay.visible = false
+	_refresh()
+	_show_toast("Fortschritt wurde gelöscht.")
+
+
+# --- Werkzeuge: Overlays ------------------------------------------------------
 
 func _on_generator_toggle_pressed() -> void:
 	SFXManager.play_click()
 	var enabling := not TaskLibrary.is_enabled()
 	TaskLibrary.set_enabled(enabling)
 	if enabling:
-		_show_toast("Aufgaben-Generator aktiviert.")
+		_show_toast("Aufgaben-Generator eingeschaltet.")
 	else:
-		_show_toast("Aufgaben-Generator ausgeschaltet. Eigene Aufgaben bleiben gespeichert.")
+		_show_toast("Aufgaben-Generator aus. Eigene Aufgaben bleiben gespeichert.")
 	_refresh()
 
 
@@ -1036,26 +963,103 @@ func _close_generator() -> void:
 	_generator_overlay = null
 
 
-func _on_reset_pressed() -> void:
+func _show_wimmel_editor() -> void:
 	SFXManager.play_click()
-	reset_overlay.visible = true
-	reset_overlay.modulate.a = 0.0
-	var tween := create_tween()
-	tween.tween_property(reset_overlay, "modulate:a", 1.0, 0.15)
+	if not TaskLibrary.is_enabled():
+		_show_toast("Bitte den Aufgaben-Generator zuerst einschalten.")
+		return
+	if is_instance_valid(_wimmel_overlay):
+		return
+	var overlay := WIMMEL_EDITOR_SCENE.instantiate() as WimmelEditorView
+	if overlay == null:
+		return
+	add_child(overlay)
+	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	overlay.z_index = 150
+	overlay.closed.connect(_close_wimmel_editor)
+	_wimmel_overlay = overlay
 
 
-func _hide_reset_overlay() -> void:
+func _close_wimmel_editor() -> void:
+	if is_instance_valid(_wimmel_overlay):
+		_wimmel_overlay.queue_free()
+	_wimmel_overlay = null
+
+
+func _show_content_packs() -> void:
 	SFXManager.play_click()
-	reset_overlay.visible = false
+	if is_instance_valid(_content_packs_overlay):
+		return
+	var overlay: Variant = CONTENT_PACKS_SCENE.instantiate()
+	if overlay == null:
+		return
+	add_child(overlay)
+	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	overlay.z_index = 150
+	overlay.closed.connect(_close_content_packs)
+	_content_packs_overlay = overlay
 
 
-func _on_reset_confirmed() -> void:
-	SFXManager.play_success()
-	SaveManager.reset_progress()
-	reset_overlay.visible = false
-	_refresh()
-	_show_toast("Fortschritt wurde gelöscht.")
+func _close_content_packs() -> void:
+	if is_instance_valid(_content_packs_overlay):
+		_content_packs_overlay.queue_free()
+	_content_packs_overlay = null
 
+
+func _show_my_lessons() -> void:
+	SFXManager.play_click()
+	if is_instance_valid(_lessons_overlay):
+		return
+	SceneTransition.run_wipe(_open_my_lessons_overlay)
+
+
+func _open_my_lessons_overlay() -> void:
+	if is_instance_valid(_lessons_overlay):
+		return
+	var view := MY_LESSONS_SCENE.instantiate() as MyLessonsView
+	if view == null:
+		return
+	add_child(view)
+	view.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	view.z_index = 150
+	view.setup({"include_disabled_parent": true, "parent_mode": true})
+	view.back_requested.connect(_close_my_lessons)
+	view.lesson_selected.connect(_on_my_lesson_selected)
+	_lessons_overlay = view
+
+
+func _close_my_lessons() -> void:
+	if is_instance_valid(_lessons_overlay):
+		_lessons_overlay.queue_free()
+	_lessons_overlay = null
+
+
+func _on_my_lesson_selected(entry: Dictionary) -> void:
+	if not LessonLaunchManager.start_lesson(entry):
+		_show_toast("Diese Lektion konnte nicht gestartet werden.")
+
+
+func _show_credits() -> void:
+	SFXManager.play_click()
+	if is_instance_valid(_credits_overlay):
+		return
+	var overlay := CREDITS_SCENE.instantiate() as CreditsView
+	if overlay == null:
+		return
+	add_child(overlay)
+	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	overlay.z_index = 150
+	overlay.closed.connect(_close_credits)
+	_credits_overlay = overlay
+
+
+func _close_credits() -> void:
+	if is_instance_valid(_credits_overlay):
+		_credits_overlay.queue_free()
+	_credits_overlay = null
+
+
+# --- Allgemein ----------------------------------------------------------------
 
 func _on_coins_changed(_coins: int) -> void:
 	_refresh()

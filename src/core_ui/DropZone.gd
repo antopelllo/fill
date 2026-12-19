@@ -213,6 +213,7 @@ func _refresh_count() -> void:
 	for texture in _items:
 		var icon := TextureRect.new()
 		icon.texture = texture
+		FillTheme.apply_icon_filter(icon, texture)
 		icon.custom_minimum_size = Vector2(40, 40)
 		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED

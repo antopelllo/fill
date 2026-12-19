@@ -1,3 +1,4 @@
+@tool
 class_name HomeSignOverlay
 extends Button
 
@@ -16,6 +17,77 @@ const FX_COLOR := {
 	"fill_sachunterricht": Color("#8FCB72"),
 	"fill_medienkompetenz": Color("#D59AEA"),
 }
+
+
+@export_group("Schild")
+@export var sign_id: String = "":
+	set(value):
+		sign_id = value
+		_export_changed()
+@export var sign_label: String = "":
+	set(value):
+		sign_label = value
+		_export_changed()
+@export var sign_spoken_label: String = "":
+	set(value):
+		sign_spoken_label = value
+		_export_changed()
+@export var show_label: bool = false:
+	set(value):
+		show_label = value
+		_export_changed()
+@export var sign_icon: Texture2D:
+	set(value):
+		sign_icon = value
+		_export_changed()
+@export var accent_color: Color = Color("#0F4A54"):
+	set(value):
+		accent_color = value
+		_export_changed()
+@export var content_rect: Rect2 = Rect2(0, 0, 0, 0):
+	set(value):
+		content_rect = value
+		_export_changed()
+@export var medallion_rect: Rect2 = Rect2(0, 0, 0, 0):
+	set(value):
+		medallion_rect = value
+		_export_changed()
+@export var icon_rect: Rect2 = Rect2(0, 0, 0, 0):
+	set(value):
+		icon_rect = value
+		_export_changed()
+@export var icon_rect_with_label: Rect2 = Rect2(0, 0, 0, 0):
+	set(value):
+		icon_rect_with_label = value
+		_export_changed()
+@export var label_rect: Rect2 = Rect2(0, 0, 0, 0):
+	set(value):
+		label_rect = value
+		_export_changed()
+@export var label_size: int = 20:
+	set(value):
+		label_size = value
+		_export_changed()
+@export var label_rotation_degrees: float = 0.0:
+	set(value):
+		label_rotation_degrees = value
+		_export_changed()
+@export var text_color: Color = Color("#1F4A45"):
+	set(value):
+		text_color = value
+		_export_changed()
+@export var progress_rect: Rect2 = Rect2(0, 0, 0, 0):
+	set(value):
+		progress_rect = value
+		_export_changed()
+@export var hover_kind: String = "pulse":
+	set(value):
+		hover_kind = value
+		_export_changed()
+@export var custom_tooltip: String = "":
+	set(value):
+		custom_tooltip = value
+		_export_changed()
 
 var _config: Dictionary = {}
 var _glow: TextureRect
@@ -55,8 +127,46 @@ func _ready() -> void:
 	resized.connect(_update_pivots)
 	_build()
 	_update_pivots()
+	if _config.is_empty():
+		_config = _config_from_exports()
 	if not _config.is_empty():
 		_apply()
+
+
+func _export_changed() -> void:
+	if _content == null or not is_inside_tree():
+		return
+	_config = _config_from_exports()
+	if not _config.is_empty():
+		_apply()
+
+
+func _config_from_exports() -> Dictionary:
+	var spoken := sign_spoken_label if not sign_spoken_label.is_empty() else sign_label
+	var config := {
+		"subject_id": sign_id,
+		"label": sign_label,
+		"spoken_label": spoken,
+		"show_label": show_label,
+		"icon": sign_icon,
+		"accent": accent_color,
+		"content_rect": content_rect if content_rect.size.x > 0.0 and content_rect.size.y > 0.0 else Rect2(Vector2.ZERO, size),
+		"medallion_rect": medallion_rect,
+		"icon_rect": icon_rect,
+		"label_rect": label_rect,
+		"label_size": label_size,
+		"label_rotation_degrees": label_rotation_degrees,
+		"text_color": text_color,
+		"progress_rect": progress_rect,
+		"hover_kind": hover_kind,
+	}
+	if icon_rect_with_label.size.x > 0.0 and icon_rect_with_label.size.y > 0.0:
+		config["icon_rect_with_label"] = icon_rect_with_label
+	if not custom_tooltip.is_empty():
+		config["tooltip"] = custom_tooltip
+	elif not spoken.is_empty():
+		config["tooltip"] = spoken
+	return config
 
 
 func setup(config: Dictionary) -> void:
@@ -77,6 +187,7 @@ func set_progress(done: int, total: int, is_next: bool) -> void:
 	_progress_track.visible = has_progress
 	_progress_fill.visible = has_progress and ratio > 0.0
 	if has_progress:
+		_progress_fill.position = Vector2.ZERO
 		_progress_fill.size = Vector2(rect.size.x * ratio, rect.size.y)
 	_is_next = is_next
 	_update_glow()
@@ -452,15 +563,16 @@ func _build() -> void:
 	_content.add_child(_progress_track)
 	_progress_fill = Panel.new()
 	_progress_fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_content.add_child(_progress_fill)
+	_progress_track.add_child(_progress_fill)
 
 
 func _apply() -> void:
 	if _config.is_empty() or _content == null:
 		return
-	var size_value: Vector2 = _config.get("size", Vector2(200, 160))
-	custom_minimum_size = size_value
-	size = size_value
+	var size_value: Vector2 = _config.get("size", size)
+	if _config.has("size"):
+		custom_minimum_size = size_value
+		size = size_value
 
 	var accent: Color = _config.get("accent", FillTheme.TEAL_DEEP)
 	var content_rect: Rect2 = _config.get("content_rect", Rect2(Vector2.ZERO, size_value))
@@ -520,8 +632,18 @@ func _apply() -> void:
 	_progress_fill.visible = has_progress
 	_progress_track.position = progress_rect.position
 	_progress_track.size = progress_rect.size
-	_progress_fill.position = progress_rect.position
+	_progress_fill.position = Vector2.ZERO
 	_progress_fill.size = Vector2(0, progress_rect.size.y)
+	# Der Balken dreht sich um denselben Punkt wie die Schrift (Mitte des
+	# Label-Rechtecks), damit er bei gedrehten Schildern exakt parallel
+	# unter dem Text sitzt und links/rechts gleich weit übersteht.
+	var rotation_degrees_value := float(_config.get("label_rotation_degrees", 0.0))
+	_progress_track.rotation_degrees = rotation_degrees_value
+	if rotation_degrees_value != 0.0 and label_rect.size.x > 0.0 and label_rect.size.y > 0.0:
+		var label_center := label_rect.position + label_rect.size * 0.5
+		_progress_track.pivot_offset = label_center - progress_rect.position
+	else:
+		_progress_track.pivot_offset = progress_rect.size * 0.5
 	if has_progress:
 		_progress_track.add_theme_stylebox_override(
 			"panel",
@@ -580,6 +702,9 @@ func _update_glow() -> void:
 		target = 0.20
 	if _glow_tween != null and _glow_tween.is_valid():
 		_glow_tween.kill()
+	if Engine.is_editor_hint() or not is_inside_tree():
+		_glow.modulate.a = target
+		return
 	_glow_tween = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	_glow_tween.tween_property(_glow, "modulate:a", target, 0.18)
 

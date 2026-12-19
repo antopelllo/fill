@@ -2,6 +2,7 @@
 ##
 ## Aufruf:
 ##   FILL_SHOT_PATH=/tmp/opencode/parent.png DISPLAY=:0 \
+##   [FILL_PARENT_PAGE=0|1|2] [FILL_PARENT_DETAILS=1] [FILL_PARENT_SCROLL=600] \
 ##     godot --path . --script res://tools/_shot_parent.gd
 extends SceneTree
 
@@ -87,14 +88,20 @@ class Shooter extends Node:
 			scene.call("_on_delete_child_pressed")
 			for _i in 4:
 				await get_tree().process_frame
+		var page := int(OS.get_environment("FILL_PARENT_PAGE"))
+		if page > 0:
+			scene.call("show_page", page)
+		var report: Node = scene.get_node_or_null("RootMargin/VBox/Pages/Report")
+		if OS.get_environment("FILL_PARENT_DETAILS") == "1" and report != null:
+			report.call("set_details_expanded", true)
+		for _i in 4:
+			await get_tree().process_frame
 		var scroll_value := int(OS.get_environment("FILL_PARENT_SCROLL"))
 		if scroll_value > 0:
-			var tabs: Variant = scene.get_node_or_null("RootMargin/VBox/Main/Left/Analytics/Tabs")
-			if tabs is TabContainer and (tabs as TabContainer).get_tab_count() > 0:
-				var report := (tabs as TabContainer).get_child(0)
-				var scroll := report.get_node_or_null("ReportScroll") as ScrollContainer
-				if scroll != null:
-					scroll.scroll_vertical = scroll_value
+			var scroll_name: String = ["ReportScroll", "SettingsScroll", "ToolsScroll"][clampi(page, 0, 2)]
+			var scroll := scene.find_child(scroll_name, true, false) as ScrollContainer
+			if scroll != null:
+				scroll.scroll_vertical = scroll_value
 			for _i in 4:
 				await get_tree().process_frame
 		await RenderingServer.frame_post_draw

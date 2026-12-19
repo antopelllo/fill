@@ -133,7 +133,7 @@ class Shooter extends Node:
 			"stickers":
 				_prepare_save(save, 2, true)
 				await _shot_home_overlay(vp, "stickers")
-			"parent_plan", "parent_heatmap", "parent_weak":
+			"parent_report", "parent_plan", "parent_heatmap", "parent_weak":
 				_prepare_save(save, 2, false)
 				await _shot_parent(vp, save, mode)
 			_:
@@ -410,12 +410,15 @@ class Shooter extends Node:
 		var content := report.get("_content") as VBoxContainer
 		if content == null:
 			return
-		for child in content.get_children():
-			for node in child.find_children("*", "Label", true, false):
-				var label := node as Label
-				if label != null and label.text.contains(title_text):
-					scroll.scroll_vertical = maxi(0, int(child.position.y) - 8)
-					return
+		for node in content.find_children("*", "Label", true, false):
+			var label := node as Label
+			if label != null and label.visible and label.is_visible_in_tree() and label.text.contains(title_text):
+				var card: Node = label
+				while card != null and not (card is PanelContainer):
+					card = card.get_parent()
+				var anchor := card as Control if card is Control else label
+				scroll.scroll_vertical = maxi(0, int(anchor.global_position.y - content.global_position.y) - 8)
+				return
 
 
 	func _shot_parent(vp: SubViewport, save: Node, mode: String) -> void:
@@ -424,16 +427,18 @@ class Shooter extends Node:
 		vp.add_child(scene)
 		for _i in 40:
 			await get_tree().process_frame
-		var tabs: Variant = scene.get_node_or_null("RootMargin/VBox/Main/Left/Analytics/Tabs")
-		if tabs is TabContainer and (tabs as TabContainer).get_tab_count() > 0:
-			var report := (tabs as TabContainer).get_child(0)
+		var report: Node = scene.get_node_or_null("RootMargin/VBox/Pages/Report")
+		if report != null and mode != "parent_report":
+			report.call("set_details_expanded", true)
+			for _i in 4:
+				await get_tree().process_frame
 			var scroll := report.get_node_or_null("ReportScroll") as ScrollContainer
 			if scroll != null:
-				var target := "Adaptiver Wochenplan"
+				var target := "Wochenplan"
 				if mode == "parent_heatmap":
-					target = "Kompetenz-Heatmap"
+					target = "Alle Klassen im Überblick"
 				elif mode == "parent_weak":
-					target = "Aufgaben, die noch haken"
+					target = "Diese Aufgaben klappen noch nicht"
 				_scroll_report_to(report, scroll, target)
 		for _i in 6:
 			await get_tree().process_frame

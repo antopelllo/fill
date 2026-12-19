@@ -4,10 +4,195 @@ Alle wichtigen Änderungen an Fill. Das Format orientiert sich an
 [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), die Versionen an
 [Semantic Versioning](https://semver.org/lang/de/).
 
-## [Unreleased]
+## [1.4.0] – 2026-12-19
+
+### Highlights
+
+- **Neues Hauptmenü:** Namensschilder mit Fortschritt an allen sechs Fächern,
+  Wimmel-Tür, „Weiter“-Schild mit Startknopf und beschriftete Leiste
+  (Lektionen, Sticker, Spiele, Üben, Eltern); alle Elemente im Godot-Editor
+  verschiebbar, gemalte Bildränder für 4:3, 16:10 und 20:9.
+- **Fills Wimmelwelt im Garten erreichbar:** fünf Wasserfarben-Szenen mit
+  Hörsuche, Wissenskarten, Sternen und Wimmel-Werkstatt für eigene Bilder.
+- **Elternbereich neu aufgebaut:** Bericht in Alltagssprache, Stärken/Lücken,
+  Kompetenz-Heatmap, adaptiver Wochenplan, Export und bis zu vier Kinder.
+- **Handgezeichnete Minigames & Musik:** neue Figuren, Plattformen und Effekte
+  in Fill Flight, Lemon Jump und Fill Catcher, drei eigene Musik-Loops,
+  20 neue Sounds und 20 % Standardlautstärke für Musik und Systemtöne.
+
+### Features
+
+- **Hauptmenü im Godot-Editor frei verschiebbar:** Alle sichtbaren Elemente
+  des Hauptmenüs stehen jetzt als Knoten in `src/core_ui/HomeView.tscn`:
+  Hintergrund, Fill, Deko-Flächen (`Decor_*` mit `FxAnchor`), die sechs
+  Fächer-Schilder (`Sign*`), Namensschilder (`Tag*`, neues Skript
+  `HomeNameTag.gd`), Medien-Brett, Wimmel-Tür, Weiter-Schild mit Inhalt,
+  Sprechblase und die obere Leiste mit Profil, Tagesziel, Münzen und Buttons.
+  `HomeView.gd` baut nichts mehr im Code, sondern verdrahtet die Knoten und
+  füllt nur noch dynamische Werte. `HomeSignOverlay.gd` ist jetzt `@tool` und
+  zeigt seine Konfiguration (Icon, Label, Flächen) im Inspector unter
+  „Schild“; die Icons erscheinen direkt im Editor. Die Leiste ist am oberen
+  Rand verankert und passt sich weiter der Fensterbreite an.
+- **Hauptmenü überarbeitet – selbsterklärend für Kinder:** Alle Fächer haben
+  jetzt Namensschilder mit kleinem Fortschrittsbalken; das Brett unter der
+  Kamera heißt „Medien“ (vorher stand dort „Lektionen“ und wirkte wie die
+  Beschriftung der Kamera). Das Weiter-Schild zeigt Fach-Icon, „Weiter“, das
+  Thema und einen grünen Start-Knopf, der sanft pulsiert; Fill sagt in einer
+  Sprechblase „Weiter mit Mathe?“. Die Baumtür führt direkt in die
+  **Wimmelwelt**. Boot, Leuchtturm, Limonadenstand, Fenster und Zitronen
+  reagieren beim Antippen (Ton + kleiner Effekt, gedämpft bei „Bewegung
+  reduzieren“). Die obere Leiste klebt am echten Bildschirmrand, hat größere
+  Schrift, Zitronen als Tagesziel („6 von 10“, Jubel bei „Geschafft!“) und
+  beschriftete, handgezeichnete Knöpfe: Lektionen (neu in der Leiste),
+  Sticker, Spiele, Üben (mit Zahl der fälligen Aufgaben) und ein dezenter
+  Eltern-Knopf. Neue Icons `icon_lektionen_gezeichnet.png` und
+  `icon_wiederholen_gezeichnet.png` (Recraft, im Stil der Leisten-Icons).
+- **Gemalter Bildrand statt Unschärfe für alle Bildschirmformate:** Der
+  Hauptmenü-Garten wurde mit Recraft über den 16:9-Bereich hinaus
+  weitergemalt. Auf 4:3-Tablets, 16:10 und 20:9-Handys sieht man jetzt echten
+  Garten statt gespiegelter, verwaschener Ränder; der 16:9-Bereich bleibt
+  unverändert. Neues Skript `tools/generate_home_painted_bleed.py`;
+  `generate_screen_bleed.py` baut nur noch die übrigen Bühnen. Neuer Test
+  `tools/check_home_world.gd`.
+- **Elternbereich neu aufgebaut – Bericht für alle verständlich:** Der
+  Elternbereich hat jetzt drei Tabs: **Bericht**, **Einstellungen** und
+  **Werkzeuge**. Das Kind wechselt man an einer Stelle im Header. Der Bericht
+  nutzt die volle Breite und beginnt mit einer Ampel-Zusammenfassung in
+  Alltagssprache („Lena ist gut dabei!“, Lerntage, Minuten pro Tag, richtige
+  Antworten, Vergleich zur Vorwoche). Danach folgen „So läuft es in den
+  Fächern“ (Ampel-Stufen *Sehr gut / Gut / Übt noch / Braucht Hilfe*, Balken =
+  geschaffte Themen), die Karten „Das kann … schon gut“ und „Hier braucht …
+  noch Übung“ auf Themen-Ebene, ein Tipp für heute und die Lernzeit der Woche.
+  Wochenplan, einzelne Aufgaben, die Klassen-Übersicht (Heatmap) und der
+  Export liegen eingeklappt unter „Mehr Details“. Die Einstellungen sind in
+  einheitliche Karten gruppiert (Kinder & Profil, Lernen & Spielen,
+  Barrierefreiheit, Ton, Führerscheine, Info & Daten) und haben echte
+  Ein/Aus-Schalter statt „An/Aus“-Buttons. Generator, Wimmel-Werkstatt,
+  Zusatzinhalte und Lektionen liegen als Kacheln im Tab „Werkzeuge“. Neue
+  Bausteine: `ParentUI.gd` und `ParentSwitch.gd`. Die alte `AnalyticsView`
+  (Fach-Tabs) ist entfallen.
+- **Fill Flight: große gezeichnete Bonuszitrone:** Die in Fill Flight
+  einsammelbaren Zitronen nutzen jetzt die handgezeichnete Zitrone
+  (`assets/ui/minigames/sprites/pickup_lemon.png`, dieselbe wie in Lemon
+  Jump) statt des winzigen `icon_lemon.png` (24 px × 0,4 ≈ 10 px). Die
+  Darstellung ist ca. 27 × 52 px groß (`LEMON_SCALE = 0.28`), linear mit
+  Mipmaps gefiltert; die Einsammel-Box beträgt faire 38 × 56 px.
+- **Handgezeichneter Tennisball in der Bildbibliothek:** Der zusätzlich
+  gelieferte Tennisball ersetzt `assets/ui/pictures/dinge/ball.png` (96×96,
+  Mipmaps) und damit den bisherigen Pixelart-Ball in Lektionen (u. a.
+  Deutsch/Englisch rund um „Ball/ball“), Bildvorschauen und beim Geräusch
+  „Ball“. Pfad und `data/picture_index.json` bleiben unverändert;
+  `FillTheme.apply_icon_filter()` filtert den Ball in Prompt-, Aufgaben- und
+  Vorschau-Nodes linear mit Mipmaps. Originale unter `assets/ui/source/`.
+- **Weitere handgezeichnete Assets für Fill Catcher & Lemon Jump:** In
+  Fill Catcher ersetzen `item_golden.png` (goldene Zitrone mit Krone,
+  128×161, +5 Punkte/+1 Leben) in `FallingItem.gd` und `heart_full.png` /
+  `heart_empty.png` (96×88) in `HeartArt.gd` die bisherigen Code-Zeichnungen
+  (Lebensanzeige mit drei Herzen). In Lemon Jump flattert `butterfly.png`
+  (192×171) über `ButterflyDecor.gd` als Garten-Deko im
+  `Background/Butterflies`-Layer (keine Plattform). Originale unter
+  `assets/ui/minigames/sprites/source/`; Tests prüfen Assets, Herzen und
+  Schmetterlings-Node.
+- **Lemon Jump: handgezeichnete Plattformen, Stern & Bonuszitrone:** Die
+  gelieferten Zeichnungen liegen aufbereitet unter
+  `assets/ui/minigames/sprites/` (Originale unter `source/`):
+  `platform_static.png` (Gras), `platform_moving.png` (Wolkenplattform,
+  begehbar), `platform_breakable.png` (angerissene Grasplattform, bricht
+  nach einem Sprung) und `platform_spring.png` (gebogene rosa
+  Federplattform) ersetzen die Code-Plattformen in `JumpPlatform.gd`.
+  `star_pickup.png` ersetzt den gezeichneten Stern; `pickup_lemon.png` ist
+  eine seltene Bonuszitrone (+4 Punkte, Sound `mg_lemon`).
+  `tools/check_lemon_jump.gd` prüft die Asset-Dateien und den Zitronen-Bonus.
+  Auf Wunsch des Auftraggebers gibt es keine driftenden Deko-Wolken im
+  Hintergrund: Alle sichtbaren Plattformen (auch die Wolke) sind begehbar;
+  die gerade rosa Plattform bleibt nur als Reserve-Original archiviert.
+- **Fill Catcher: handgezeichnetes Hindernis:** Die vom Auftraggeber
+  gelieferte Bombe (zunächst für Lemon Jump gedacht, dann Fill Catcher
+  zugeordnet) liegt als `assets/ui/minigames/sprites/item_obstacle.png`
+  (128×176, Mipmaps) mit Original unter `source/` vor und ersetzt in
+  `FallingItem.gd` das gezeichnete rote Stachel-Hindernis; Fangen kostet
+  weiterhin ein Leben.
+- **Fill Flight: handgezeichnete Assets & Bienen-Gegner:** Die vom
+  Projektauftraggeber gelieferten Zeichnungen liegen aufbereitet unter
+  `assets/ui/minigames/sprites/` (Originale unter `source/`):
+  `pipe_body.png` und `pipe_cap.png` ersetzen die Code-Rechtecke der Röhren
+  (inkl. Bodenkontakt), `bee.png` ist ein neuer Gegner (spawnt zwischen zwei
+  Röhren, fliegt mit dem Röhrentempo nach links, sanftes Auf und Ab;
+  Berührung beendet das Spiel sofort), `balloon.png` ersetzt den
+  gezeichneten Ballon in `FlightDecor`, `cloud_1.png` und `cloud_2.png`
+  driften langsam in der `Clouds`-Ebene. `tools/check_fill_flight.gd` prüft
+  jetzt auch Bienen-Spawn, Flugrichtung und Kollision;
+  `test_minigame_animations` prüft Wolken und Ballon-Node.
+- **Handgezeichneter Stern im Hauptmenü:** Die gelieferte Zeichnung liegt
+  aufbereitet als `assets/ui/icon_stern_gezeichnet.png` (128×128, RGBA,
+  Mipmaps) mit Original unter `assets/ui/source/` (nicht im Build). Sie
+  ersetzt den Pixelart-Stern am Sticker-Button in `HomeView.gd` (und in der
+  Altansicht `MainMenu.gd`); der Bildbibliotheks-Stern
+  `assets/ui/pictures/dinge/stern.png` bleibt unverändert. Der Stern wird
+  linear mit Mipmaps gefiltert (`FillTheme.apply_icon_filter()`).
+- **Handgezeichnetes Gamepad und Schloss im Hauptmenü:** Die beiden
+  gelieferten Zeichnungen liegen aufbereitet als
+  `assets/ui/icon_gamepad_gezeichnet.png` und
+  `assets/ui/icon_lock_gezeichnet.png` (je 128×128, RGBA, Mipmaps) mit
+  Originalen unter `assets/ui/source/` (nicht im Build). Sie ersetzen im
+  Hauptmenü (`HomeView.gd`, Altansicht `MainMenu.gd`) den bisherigen
+  Pixelart-Spielplatz-Button und das Schloss am Eltern-Button (per
+  `icon_max_width`-Theme-Konstante auf 18 px Breite begrenzt); beide Icons
+  werden linear mit Mipmaps gefiltert (`FillTheme.apply_icon_filter()`).
+  Das Schloss in `StickerAlbum.gd` bleibt unverändert.
+- **Handgezeichnete Münze ersetzt die alte Münze:** Das vom
+  Projektauftraggeber gelieferte Münz-PNG (goldene Münze mit „G“) liegt
+  aufbereitet als `assets/ui/minigames/sprites/item_coin.png` (128×128, RGBA,
+  Mipmaps) mit Original unter `source/`. Es ersetzt die Münzanzeige in Fill
+  Flight, Lemon Jump, Fill Catcher und im Mini-Spiele-Hub, die bisher im Code
+  gezeichnete fallende Münze in Fill Catcher (`FallingItem.gd`) sowie
+  app-weit die alte 32×32-Pixelart-Münze `assets/ui/icon_coin.png`
+  (Hauptmenü/Home, Lektionen, Code-Runner, Münzbelohnung). Münz-Icons werden
+  linear mit Mipmaps gefiltert (`FillTheme.apply_icon_filter()` bzw.
+  `texture_filter = 4`); Pixelart-Icons bleiben unverändert.
+- **Mini-Game-Audio mit Ardour:** Drei eigene, nahtlos loopbare Musikstücke
+  für Fill Flight (`minigame_flight_loop.ogg`, 120 BPM, D-Dur), Lemon Jump
+  (`minigame_jump_loop.ogg`, 126 BPM, G-Dur) und Fill Catcher
+  (`minigame_catcher_loop.ogg`, 112 BPM, F-Dur) sowie 20 synthetische
+  Soundeffekte (`assets/audio/minigames/mg_*.ogg`: Countdown, Flug, Sprung,
+  Feder, Zerbrechen, Stern, Münze, Goldzitrone, Treffer, Fieber, Fanfare).
+  Die Stems werden von `tools/generate_minigame_audio.py` erzeugt, in echten
+  Ardour-9-Projekten gemischt/exportiert (Projekte unter `~/FillAudioArdour`)
+  und als OGG kodiert. `MusicManager.play_track()` wechselt pro Mini-Game
+  den Loop und schaltet am Ende zurück auf „Fill's Lernzeit“; `SFXManager`
+  lädt die `mg_*`-Sounds aus `assets/audio/minigames/`, ohne die allgemeinen
+  Built-in-Töne zu überschreiben. `tools/check_audio.gd` prüft Tracks, Loops,
+  Sounddateien und den Track-Wechsel.
 
 ### Bugfixes
 
+- **Pause im TV-Cabinet:** `MinigameCabinet` läuft selbst mit
+  `PROCESS_MODE_ALWAYS`, damit Klicks im pausierten Zustand weitergeleitet
+  werden. Das geladene Mini-Game erbt dadurch aber ebenfalls `ALWAYS` und lief
+  trotz Pause weiter. Es wird jetzt beim Laden explizit auf
+  `PROCESS_MODE_PAUSABLE` gesetzt (nur das Pause-Overlay bleibt `ALWAYS`);
+  `tools/test_minigame_pause.gd` prüft `can_process()` vor/nach der Pause.
+- **Fill Flight – Kappe, Biene, Münze:** Die obere `pipe_cap` überlappt den
+  `pipe_body` jetzt um 20 px, damit die transparenten Texturränder keinen
+  Spalt mehr zeigen. Die Biene ist kleiner (60 × 44 px, Trefferfläche
+  40 × 28 px) und seltener (erst nach 6 s, danach alle 6,5–9,5 s). Im
+  Hauptmenü ist das Münz-Icon größer (32 × 32 px in `HomeView`, 30 × 30 px im
+  klassischen `MainMenu` statt 24 × 24 px).
+- **Android-Neigung (Lemon Jump, Fill Catcher):** Zusätzlich zu
+  `input_devices/sensors/enable_gravity` ist jetzt
+  `input_devices/sensors/enable_accelerometer` aktiv. Beide Spiele lesen
+  primär den Gravitationssensor und fallen auf den tiefpassgefilterten
+  Beschleunigungssensor zurück, wenn der Gravitationssensor fehlt oder
+  `Vector3.ZERO` liefert. Deadzone (0,03) und maximale Neigung (0,34) sind
+  etwas feinfühliger; `tools/check_lemon_jump.gd` prüft den Fallback.
+- **Fill Flight – Röhren:** Die untere Röhre wird bis unter den
+  Bildschirmrand gezeichnet und kollidiert dort, sodass sie auch beim
+  vertikalen Schwingen nicht mehr über dem Boden schwebt. Das Tempo ist
+  deutlich reduziert (160–260 px/s statt 235–410 px/s) und der Abstand
+  bleibt konstanter. Statt aller Röhren ab Score 5 schwingt nur noch jede
+  5. Röhre, mit eigener Phase und fester Frequenz; die frühere
+  Score-Abhängigkeit von Frequenz/Amplitude ließ Röhren beim Passieren
+  springen und ist behoben. Neuer Test `tools/check_fill_flight.gd`.
 - **Pause in Mini-Games (Fill Flight, Lemon Jump, Fill Catcher):** Im
   TV-Cabinet pausieren die Spiele den gesamten SceneTree; dadurch konnte der
   `SubViewportContainer` keine Klicks mehr an das Pause-Overlay weiterleiten
@@ -133,8 +318,21 @@ Alle wichtigen Änderungen an Fill. Das Format orientiert sich an
   reste in Stadt, Klima und Medien wurden lokal retuschiert. Katalog jetzt:
   5 Szenen, 78 Objekte, 18 Aufträge, 77 Ziele; die Katalogkarten sind so
   kompakt, dass alle fünf Szenen (3 + 2) ohne Scrollen sichtbar sind.
-- **Tests:** `check_wimmel.gd` (Katalog, Spiel, Wissenskarten, Fortschritt,
-  Münzen, Lektion, Editor, Import/Export) und `validate_wimmel.py`.
+- **Hörsuche (17.12.2026):** Jede der fünf Wimmel-Szenen hat einen
+  zusätzlichen Auftrag `Hörsuche` (`mode: "listen"`) mit je fünf natürlichen
+  Suchgeräuschen (z. B. Dampflokomotive, Möwen, Buntspecht, Eule, Feuerwehr,
+  Wasserrad, Filmklappe). Das Spiel lädt den Ton, spielt ihn automatisch ab
+  und wiederholt ihn per „Ton abspielen“; die Zielkarten zeigen keine Bilder
+  oder Namen, sondern Ton-/Gefunden-Symbole. Ein falscher Ton gibt einen
+  Hinweis und öffnet keine Wissenskarte. 16 neue Aufnahmen unter
+  `assets/audio/wimmel/` (13× BigSoundBank CC0, 2× Wikimedia Commons
+  CC BY-SA 3.0/4.0, 1× Public Domain) und 9 bestehende CC0-Töne
+  wiederverwendet; Quellen und Bearbeitung in `LICENSES/WIMMEL_SOUNDS.md`.
+  Katalog jetzt 23 Aufträge; Schema/Validator prüfen `mode` und `sound`,
+  `check_wimmel.gd` prüft Ablauf, falschen Ton und Audio-Laden.
+- **Tests:** `check_wimmel.gd` (Katalog, Spiel, Hörsuche, Wissenskarten,
+  Fortschritt, Münzen, Lektion, Editor, Import/Export) und
+  `validate_wimmel.py`.
 
 ### Audio
 

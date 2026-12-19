@@ -12,12 +12,8 @@ const REVIEW_SCENE := preload("res://src/core_ui/ReviewRunner.tscn")
 const STICKER_SCENE := preload("res://src/core_ui/StickerAlbum.tscn")
 const MY_LESSONS_SCENE := preload("res://src/core_ui/MyLessonsView.tscn")
 
-const ICON_COIN := preload("res://assets/ui/icon_coin.png")
-const ICON_GAMEPAD := preload("res://assets/ui/icon_gamepad.png")
-const ICON_LOCK := preload("res://assets/ui/icon_lock.png")
-const ICON_STAR := preload("res://assets/ui/pictures/dinge/stern.png")
+const GLOW_TEXTURE := preload("res://assets/ui/home/world/glow_soft.png")
 const ICON_LEMON := preload("res://assets/ui/icon_lemon.png")
-const BG_TEXTURE := preload("res://assets/ui/home/home_bg_garden_mainmenu_bleed.webp")
 
 const ATTENTION_ORDER := [
 	"fill_deutsch",
@@ -28,9 +24,6 @@ const ATTENTION_ORDER := [
 	"fill_math",
 ]
 
-# Vorerst nur visuell aus: Die Daten bleiben für Tooltip/Barrierefreiheit da.
-const SHOW_SIGN_PROGRESS := false
-
 const ICON_DEUTSCH := preload("res://assets/ui/home/icons/animated/deutsch.png")
 const ICON_ENGLISCH := preload("res://assets/ui/home/icons/animated/englisch.png")
 const ICON_MATHE := preload("res://assets/ui/home/icons/animated/mathe.png")
@@ -38,28 +31,64 @@ const ICON_CODE := preload("res://assets/ui/home/icons/animated/code_small.png")
 const ICON_SACH := preload("res://assets/ui/home/icons/animated/sach.png")
 const ICON_MEDIEN := preload("res://assets/ui/home/icons/animated/medien.png")
 
-const FILL_RECT := Rect2(330, 360, 170, 190)
+const SUBJECT_ICONS := {
+	"fill_deutsch": ICON_DEUTSCH,
+	"fill_english": ICON_ENGLISCH,
+	"fill_math": ICON_MATHE,
+	"fill_code": ICON_CODE,
+	"fill_sachunterricht": ICON_SACH,
+	"fill_medienkompetenz": ICON_MEDIEN,
+}
 
-var _stage: Control
-var _fill: Button
+const WIMMEL_SCENE := "res://src/minigames/wimmel/WimmelWorld.tscn"
+const HUD_MAX_WIDTH := 1500.0
+const DECOR_KINDS := ["boat", "lighthouse", "stand", "house", "lemons"]
+
+# Alle sichtbaren Elemente stehen in HomeView.tscn und lassen sich im
+# Godot-Editor frei verschieben. Der Code hier verdrahtet sie nur noch und
+# füllt die dynamischen Inhalte (Name, Münzen, Fortschritt …).
+
+@onready var _stage: Control = $Stage
+@onready var _fill: Button = $Stage/Fill
+@onready var _fill_bubble: PanelContainer = $Stage/FillBubble
+@onready var _fill_bubble_label: Label = $Stage/FillBubble/Label
+@onready var _fill_bubble_tail: Polygon2D = $Stage/FillBubble/Tail
+@onready var _continue_button: HomeSignOverlay = $Stage/ContinueSign
+@onready var _cta_content: HBoxContainer = $Stage/ContinueSign/CtaContent
+@onready var _cta_icon: TextureRect = $Stage/ContinueSign/CtaContent/Icon
+@onready var _cta_title: Label = $Stage/ContinueSign/CtaContent/TextBox/Title
+@onready var _cta_topic: Label = $Stage/ContinueSign/CtaContent/TextBox/Topic
+@onready var _cta_play: Panel = $Stage/ContinueSign/CtaContent/Play
+@onready var _medien_plate: HomeSignOverlay = $Stage/MedienPlate
+@onready var _wimmel_button: HomeSignOverlay = $Stage/WimmelDoor
+@onready var _hud_root: Control = $HudLayer
+@onready var _hud_bar: PanelContainer = $HudLayer/HudBar
+@onready var _profile_button: Button = $HudLayer/HudBar/Margin/Row/ProfileButton
+@onready var _profile_avatar: TextureRect = $HudLayer/HudBar/Margin/Row/ProfileButton/Row/AvatarPanel/Avatar
+@onready var _profile_name: Label = $HudLayer/HudBar/Margin/Row/ProfileButton/Row/TextBox/Name
+@onready var _profile_grade: Label = $HudLayer/HudBar/Margin/Row/ProfileButton/Row/TextBox/Grade
+@onready var _daily_section: Control = $HudLayer/HudBar/Margin/Row/DailySection
+@onready var _daily_label: Label = $HudLayer/HudBar/Margin/Row/DailySection/Header/CountLabel
+@onready var _daily_lemons_box: HBoxContainer = $HudLayer/HudBar/Margin/Row/DailySection/Lemons
+@onready var _coin_label: Label = $HudLayer/HudBar/Margin/Row/Right/CoinPill/CoinRow/CoinLabel
+@onready var _review_button: Button = $HudLayer/HudBar/Margin/Row/Right/ReviewButton
+@onready var _review_badge: Label = $HudLayer/HudBar/Margin/Row/Right/ReviewButton/Badge
+@onready var _lessons_button: Button = $HudLayer/HudBar/Margin/Row/Right/LessonsButton
+@onready var _sticker_quick: Button = $HudLayer/HudBar/Margin/Row/Right/StickerButton
+@onready var _sticker_new_badge: Label = $HudLayer/HudBar/Margin/Row/Right/StickerButton/Badge
+@onready var _play_quick: Button = $HudLayer/HudBar/Margin/Row/Right/PlayButton
+@onready var _parent_button: Button = $HudLayer/HudBar/Margin/Row/Right/ParentButton
+@onready var _attention_timer: Timer = $AttentionTimer
+
 var _fill_speech_text := "Weiter mit Mathe?"
-var _continue_button: HomeSignOverlay
-var _daily_section: Control
-var _daily_segments: Array[PanelContainer] = []
-var _daily_label: Label
-var _review_button: Button
-var _sticker_quick: Button
-var _sticker_new_badge: Label
-var _play_quick: Button
-var _coin_label: Label
-var _profile_button: Button
-var _profile_avatar: TextureRect
-var _profile_name: Label
-var _profile_grade: Label
+var _fill_bubble_text := "Weiter mit Mathe?"
+var _daily_lemons: Array[TextureRect] = []
+var _daily_celebrated := false
+var _daily_was_open := false
 var _world_buttons: Dictionary = {}
-var _world_layout: Dictionary = {}
-var _lessons_button: HomeSignOverlay
-var _attention_timer: Timer
+var _name_tags: Dictionary = {}
+var _cta_tween: Tween
+var _bubble_tween: Tween
 var _attention_tween: Tween
 var _overlay: Control
 var _next_subject_id := "fill_math"
@@ -82,14 +111,10 @@ func _notification(what: int) -> void:
 
 func _ready() -> void:
 	theme = FillTheme.get_theme()
-	_build_background()
-	_build_stage()
-	_build_scene()
-	_build_hud()
-	_build_world_buttons()
-	_build_lessons_sign()
-	_build_cta()
-	_build_attention_timer()
+	_bind_scene()
+	_apply_garden_material()
+	_build_cta_breath()
+	_attention_timer.start(1.5)
 	_layout()
 	resized.connect(_layout)
 	CoinManager.coins_changed.connect(_on_coins_changed)
@@ -107,6 +132,8 @@ func _ready() -> void:
 		call_deferred("_open_my_lessons_overlay")
 	if not SaveManager.is_profile_onboarded():
 		_show_profile_setup(false)
+	else:
+		_show_fill_bubble(1.2)
 
 
 func _open_my_lessons_overlay() -> void:
@@ -117,487 +144,230 @@ func _open_my_lessons_overlay() -> void:
 	view.lesson_selected.connect(_on_my_lesson_selected)
 
 
-func _build_background() -> void:
-	var fill := ColorRect.new()
-	fill.color = FillTheme.SKY
-	fill.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(fill)
-
-
-func _build_stage() -> void:
-	_stage = Control.new()
-	_stage.name = "Stage"
-	_stage.custom_minimum_size = Vector2(1280, 720)
-	_stage.size = Vector2(1280, 720)
-	_stage.clip_contents = false
-	add_child(_stage)
-	# Die Bühne bleibt der 1280×720-Sicherheitsbereich. Der übergroße
-	# Hintergrund reicht an allen Seiten darüber hinaus und füllt so auch
-	# 16:10-, 4:3- und 20:9-Bildschirme ohne doppelte Bildkanten.
-	var background := TextureRect.new()
-	background.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	background.stretch_mode = TextureRect.STRETCH_SCALE
-	background.texture = BG_TEXTURE
-	background.position = Vector2(-224, -126)
-	background.size = Vector2(1728, 972)
-	background.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	background.material = PaperEffects.make_grain_material(0.018, 8.0, 0.0)
-	_stage.add_child(background)
-
-
-func _build_scene() -> void:
-	# Fill ist in der gebackenen Bühne enthalten; nur die Klickfläche bleibt.
-	_fill = Button.new()
-	_fill.name = "Fill"
-	_fill.position = FILL_RECT.position
-	_fill.size = FILL_RECT.size
-	_fill.focus_mode = Control.FOCUS_ALL
-	_fill.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	_fill.add_theme_stylebox_override("normal", StyleBoxEmpty.new())
-	_fill.add_theme_stylebox_override("hover", StyleBoxEmpty.new())
-	_fill.add_theme_stylebox_override("pressed", StyleBoxEmpty.new())
-	_fill.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
-	_fill.tooltip_text = "Fill vorlesen"
-	_fill.accessibility_name = "Fill vorlesen"
+func _bind_scene() -> void:
 	_fill.pressed.connect(_on_fill_pressed)
-	_stage.add_child(_fill)
-
-
-func _build_hud() -> void:
-	var bar := PanelContainer.new()
-	bar.name = "HudBar"
-	bar.position = Vector2(20, 10)
-	bar.size = Vector2(1240, 78)
-	var bar_style := _paper_style(Color(0.996, 0.992, 0.976, 0.97), 39, 0, 0)
-	bar_style.border_color = Color("#E7D9B6")
-	bar_style.border_width_left = 2
-	bar_style.border_width_right = 2
-	bar_style.border_width_top = 2
-	bar_style.border_width_bottom = 2
-	bar_style.shadow_size = 8
-	bar_style.shadow_offset = Vector2(0, 4)
-	bar.add_theme_stylebox_override("panel", bar_style)
-	_stage.add_child(bar)
-	var margin := MarginContainer.new()
-	margin.add_theme_constant_override("margin_left", 16)
-	margin.add_theme_constant_override("margin_right", 16)
-	margin.add_theme_constant_override("margin_top", 6)
-	margin.add_theme_constant_override("margin_bottom", 6)
-	bar.add_child(margin)
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 12)
-	margin.add_child(row)
-	_build_profile_widget(row)
-	_build_daily_widget(row)
-	var spacer := Control.new()
-	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_child(spacer)
-	_build_right_widget(row)
-
-
-func _build_profile_widget(parent: HBoxContainer) -> void:
-	_profile_button = Button.new()
-	_profile_button.custom_minimum_size = Vector2(260, 64)
-	_profile_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	_profile_button.focus_mode = Control.FOCUS_ALL
-	_profile_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	_profile_button.tooltip_text = "Profil bearbeiten"
-	_profile_button.add_theme_stylebox_override("normal", FillTheme.rounded_style(Color(1, 1, 1, 0), 28, 6, 2))
-	_profile_button.add_theme_stylebox_override("hover", FillTheme.rounded_style(Color(1, 1, 1, 0.55), 28, 6, 2))
-	_profile_button.add_theme_stylebox_override("pressed", FillTheme.rounded_style(Color("#FFE9A3"), 28, 6, 2))
-	_profile_button.add_theme_stylebox_override("focus", FillTheme.focus_style(28))
 	_profile_button.pressed.connect(_on_profile_pressed)
-	parent.add_child(_profile_button)
-	var row := HBoxContainer.new()
-	row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	row.offset_left = 6.0
-	row.offset_right = -6.0
-	row.offset_top = 4.0
-	row.offset_bottom = -4.0
-	row.add_theme_constant_override("separation", 9)
-	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_profile_button.add_child(row)
-	var avatar_panel := PanelContainer.new()
-	avatar_panel.custom_minimum_size = Vector2(52, 52)
-	avatar_panel.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	avatar_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	avatar_panel.add_theme_stylebox_override("panel", FillTheme.rounded_style(FillTheme.WHITE, 23, 0, 0))
-	row.add_child(avatar_panel)
-	_profile_avatar = TextureRect.new()
-	_profile_avatar.custom_minimum_size = Vector2(52, 52)
-	_profile_avatar.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_profile_avatar.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	_profile_avatar.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	avatar_panel.add_child(_profile_avatar)
-	var text_box := VBoxContainer.new()
-	text_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	text_box.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	text_box.add_theme_constant_override("separation", 0)
-	row.add_child(text_box)
-	_profile_name = Label.new()
-	_profile_name.clip_text = true
-	FillTheme.style_title(_profile_name, 19, FillTheme.TEAL_DEEP)
-	text_box.add_child(_profile_name)
-	_profile_grade = Label.new()
-	FillTheme.style_label(_profile_grade, 12, FillTheme.MUTED, false)
-	text_box.add_child(_profile_grade)
-
-
-func _build_daily_widget(parent: HBoxContainer) -> void:
-	_daily_section = HBoxContainer.new()
-	_daily_section.custom_minimum_size = Vector2(300, 64)
-	_daily_section.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	_daily_section.add_theme_constant_override("separation", 8)
-	parent.add_child(_daily_section)
-	var lemon := TextureRect.new()
-	lemon.custom_minimum_size = Vector2(26, 26)
-	lemon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	lemon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	lemon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	lemon.texture = ICON_LEMON
-	lemon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_daily_section.add_child(lemon)
-	var box := VBoxContainer.new()
-	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	box.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	box.add_theme_constant_override("separation", 2)
-	_daily_section.add_child(box)
-	var header := HBoxContainer.new()
-	header.add_theme_constant_override("separation", 4)
-	box.add_child(header)
-	var title := Label.new()
-	title.text = "Tagesziel"
-	FillTheme.style_title(title, 13, FillTheme.TEAL_DEEP)
-	header.add_child(title)
-	var spacer := Control.new()
-	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	header.add_child(spacer)
-	_daily_label = Label.new()
-	FillTheme.style_title(_daily_label, 13, FillTheme.TEAL_DEEP)
-	header.add_child(_daily_label)
-	var segments := HBoxContainer.new()
-	segments.add_theme_constant_override("separation", 2)
-	box.add_child(segments)
-	for index in SaveManager.get_daily_goal():
-		var segment := PanelContainer.new()
-		segment.custom_minimum_size = Vector2(0, 13)
-		segment.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		segment.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		segments.add_child(segment)
-		_daily_segments.append(segment)
-
-
-func _bar_icon_style(alpha: float) -> StyleBoxFlat:
-	var style := FillTheme.rounded_style(Color(1, 1, 1, alpha), 32, 0, 0)
-	style.border_color = Color("#E7D9B6")
-	style.border_width_left = 1
-	style.border_width_right = 1
-	style.border_width_top = 1
-	style.border_width_bottom = 1
-	return style
-
-
-func _build_right_widget(parent: HBoxContainer) -> void:
-	var right := HBoxContainer.new()
-	right.add_theme_constant_override("separation", 12)
-	right.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	parent.add_child(right)
-	var coin_pill := PanelContainer.new()
-	coin_pill.custom_minimum_size = Vector2(84, 64)
-	coin_pill.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	coin_pill.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	coin_pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	coin_pill.tooltip_text = "Münzen"
-	var coin_style := FillTheme.rounded_style(Color(1, 1, 1, 0.82), 32, 12, 6)
-	coin_style.border_color = Color("#E7D9B6")
-	coin_style.border_width_left = 1
-	coin_style.border_width_right = 1
-	coin_style.border_width_top = 1
-	coin_style.border_width_bottom = 1
-	coin_pill.add_theme_stylebox_override("panel", coin_style)
-	right.add_child(coin_pill)
-	var coin_row := HBoxContainer.new()
-	coin_row.alignment = BoxContainer.ALIGNMENT_CENTER
-	coin_row.add_theme_constant_override("separation", 6)
-	coin_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	coin_pill.add_child(coin_row)
-	var coin_icon := TextureRect.new()
-	coin_icon.custom_minimum_size = Vector2(24, 24)
-	coin_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	coin_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	coin_icon.texture = ICON_COIN
-	coin_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	coin_row.add_child(coin_icon)
-	_coin_label = Label.new()
-	FillTheme.style_title(_coin_label, 20, FillTheme.INK)
-	coin_row.add_child(_coin_label)
-	_sticker_quick = _make_bar_icon_button(ICON_STAR, "Sticker", _on_sticker_pressed)
-	right.add_child(_sticker_quick)
-	_sticker_new_badge = Label.new()
-	_sticker_new_badge.position = Vector2(42, -2)
-	_sticker_new_badge.size = Vector2(24, 24)
-	_sticker_new_badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_sticker_new_badge.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_sticker_new_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_sticker_new_badge.add_theme_font_override("font", FillTheme.bold_font())
-	_sticker_new_badge.add_theme_font_size_override("font_size", 12)
-	_sticker_new_badge.add_theme_color_override("font_color", FillTheme.TEAL_DEEP)
-	_sticker_new_badge.add_theme_stylebox_override("normal", FillTheme.rounded_style(FillTheme.LEMON, 12, 0, 0))
-	_sticker_new_badge.visible = false
-	_sticker_quick.add_child(_sticker_new_badge)
-	_play_quick = _make_bar_icon_button(ICON_GAMEPAD, "Spielplatz", _on_play_pressed)
-	right.add_child(_play_quick)
-	_review_button = Button.new()
-	_review_button.text = "↻"
-	_review_button.custom_minimum_size = Vector2(64, 64)
-	_review_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	_review_button.focus_mode = Control.FOCUS_ALL
-	_review_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	_review_button.tooltip_text = "Falsche Aufgaben wiederholen"
-	_review_button.accessibility_name = "Falsche Aufgaben wiederholen"
-	_review_button.add_theme_stylebox_override("normal", _bar_icon_style(0.55))
-	_review_button.add_theme_stylebox_override("hover", _bar_icon_style(0.85))
-	_review_button.add_theme_stylebox_override("pressed", _bar_icon_style(0.95))
-	_review_button.add_theme_stylebox_override("focus", FillTheme.focus_style(32))
-	FillTheme.style_button_text(_review_button, 26, FillTheme.TEAL_DEEP)
 	_review_button.pressed.connect(_on_review_pressed)
-	_review_button.visible = false
-	right.add_child(_review_button)
-	var parent_button := Button.new()
-	parent_button.custom_minimum_size = Vector2(160, 64)
-	parent_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	parent_button.text = "  Eltern"
-	parent_button.icon = ICON_LOCK
-	parent_button.focus_mode = Control.FOCUS_ALL
-	parent_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	FillTheme.apply_button_skin(parent_button, Color(1, 1, 1, 0.9), FillTheme.TEAL_DEEP, 32)
-	FillTheme.style_button_text(parent_button, 16, FillTheme.TEAL_DEEP)
-	parent_button.pressed.connect(_on_parent_pressed)
-	right.add_child(parent_button)
-
-
-func _make_bar_icon_button(icon: Texture2D, label: String, callback: Callable) -> Button:
-	var button := Button.new()
-	button.custom_minimum_size = Vector2(64, 64)
-	button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	button.focus_mode = Control.FOCUS_ALL
-	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	button.tooltip_text = label
-	button.accessibility_name = label
-	button.add_theme_stylebox_override("normal", _bar_icon_style(0.55))
-	button.add_theme_stylebox_override("hover", _bar_icon_style(0.85))
-	button.add_theme_stylebox_override("pressed", _bar_icon_style(0.95))
-	button.add_theme_stylebox_override("focus", FillTheme.focus_style(32))
-	button.pressed.connect(callback)
-	var icon_rect := TextureRect.new()
-	icon_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	icon_rect.offset_left = 8.0
-	icon_rect.offset_top = 8.0
-	icon_rect.offset_right = -8.0
-	icon_rect.offset_bottom = -8.0
-	icon_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	icon_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	icon_rect.texture = icon
-	icon_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	button.add_child(icon_rect)
-	return button
-
-
-func _world_button_configs() -> Dictionary:
-	# Die Fächer-Beschriftungen sind vorerst nur für Tooltip und
-	# Barrierefreiheit aktiv. Zum Wiedereinblenden genügt pro Schild
-	# "show_label": true (die Label-Rechtecke bleiben erhalten).
-	return {
-		"fill_deutsch": {
-			"subject_id": "fill_deutsch",
-			"label": "Deutsch",
-			"show_label": false,
-			"icon": ICON_DEUTSCH,
-			"position": Vector2(330, 173),
-			"size": Vector2(121, 70),
-			"accent": Color("#A9563F"),
-			"content_rect": Rect2(10, 7, 108, 58),
-			"medallion_rect": Rect2(),
-			"icon_rect": Rect2(12, 4, 108, 60),
-			"icon_rect_with_label": Rect2(35, 0, 51, 34),
-			"label_rect": Rect2(10, 38, 108, 23),
-			"label_size": 18,
-			"progress_rect": Rect2(14, 56, 100, 3),
-			"hover_kind": "pulse"
-		},
-		"fill_english": {
-			"subject_id": "fill_english",
-			"label": "Englisch",
-			"show_label": false,
-			"icon": ICON_ENGLISCH,
-			"position": Vector2(1055, 335),
-			"size": Vector2(120, 110),
-			"accent": Color("#3D6F9E"),
-			"content_rect": Rect2(14, 15, 94, 75),
-			"medallion_rect": Rect2(),
-			"icon_rect": Rect2(26, 13, 68, 68),
-			"icon_rect_with_label": Rect2(38, 10, 44, 44),
-			"label_rect": Rect2(14, 55, 94, 23),
-			"label_size": 17,
-			"progress_rect": Rect2(27, 74, 68, 3),
-			"hover_kind": "pulse"
-		},
-		"fill_math": {
-			"subject_id": "fill_math",
-			"label": "Mathe",
-			"show_label": false,
-			"icon": ICON_MATHE,
-			"position": Vector2(20, 190),
-			"size": Vector2(160, 145),
-			"accent": Color("#2F7D86"),
-			"content_rect": Rect2(32, 12, 98, 108),
-			"medallion_rect": Rect2(),
-			"icon_rect": Rect2(41, 34, 64, 68),
-			"icon_rect_with_label": Rect2(56, 15, 48, 48),
-			"label_rect": Rect2(32, 68, 98, 28),
-			"label_size": 20,
-			"progress_rect": Rect2(41, 96, 80, 3),
-			"hover_kind": "pulse"
-		},
-		"fill_code": {
-			"subject_id": "fill_code",
-			"label": "Code",
-			"spoken_label": "Programmieren",
-			"show_label": false,
-			"icon": ICON_CODE,
-			"position": Vector2(1070, 225),
-			"size": Vector2(110, 75),
-			"accent": Color("#5B4B7A"),
-			"content_rect": Rect2(15, 15, 77, 32),
-			"medallion_rect": Rect2(),
-			"icon_rect": Rect2(32, 19, 38, 32),
-			"icon_rect_with_label": Rect2(15, 18, 26, 26),
-			"label_rect": Rect2(41, 19, 49, 24),
-			"label_size": 17,
-			"progress_rect": Rect2(28, 45, 50, 2),
-			"hover_kind": "spin"
-		},
-		"fill_sachunterricht": {
-			"subject_id": "fill_sachunterricht",
-			"label": "Sach-\nunterricht",
-			"spoken_label": "Sachunterricht",
-			"show_label": false,
-			"icon": ICON_SACH,
-			"position": Vector2(183, 428),
-			"size": Vector2(155, 117),
-			"accent": Color("#4F6B3A"),
-			"content_rect": Rect2(22, 10, 125, 97),
-			"medallion_rect": Rect2(),
-			"icon_rect": Rect2(44, 31, 88, 88),
-			"icon_rect_with_label": Rect2(61, 22, 30, 30),
-			"label_rect": Rect2(22, 56, 125, 42),
-			"label_size": 16,
-			"progress_rect": Rect2(32, 88, 105, 3),
-			"hover_kind": "pulse"
-		},
-		"fill_medienkompetenz": {
-			"subject_id": "fill_medienkompetenz",
-			"label": "Medien",
-			"show_label": false,
-			"icon": ICON_MEDIEN,
-			"position": Vector2(1005, 440),
-			"size": Vector2(160, 170),
-			"accent": Color("#6B4B7A"),
-			"content_rect": Rect2(13, 10, 127, 97),
-			"medallion_rect": Rect2(),
-			"icon_rect": Rect2(23, 5, 104, 86),
-			"icon_rect_with_label": Rect2(49, 1, 62, 50),
-			"label_rect": Rect2(13, 58, 127, 28),
-			"label_size": 19,
-			"progress_rect": Rect2(31, 82, 90, 3),
-			"hover_kind": "glint"
-		}
-	}
-
-
-func _build_world_buttons() -> void:
-	_world_layout = _world_button_configs()
-	_world_buttons.clear()
-	for subject in SubjectRegistry.get_active_subjects():
-		var subject_id := str(subject.get("id", ""))
-		var config_value: Variant = _world_layout.get(subject_id, null)
-		if not (config_value is Dictionary):
-			continue
-		var config: Dictionary = config_value as Dictionary
-		if not SHOW_SIGN_PROGRESS:
-			config["progress_rect"] = Rect2()
-		var button := HomeSignOverlay.new()
-		button.setup(config)
-		button.position = config.get("position", Vector2(20, 200))
-		button.size = config.get("size", Vector2(200, 200))
-		button.pressed.connect(_on_location_pressed.bind(subject_id))
-		button.pressed.connect(_on_world_button_interacted)
-		button.mouse_entered.connect(_on_world_button_interacted)
-		button.focus_entered.connect(_on_world_button_interacted)
-		_stage.add_child(button)
-		_world_buttons[subject_id] = button
-
-
-func _build_lessons_sign() -> void:
-	var config := {
-		"subject_id": "__lessons",
-		"label": "Lektionen",
-		"icon": null,
-		"position": Vector2(1008, 552),
-		"size": Vector2(148, 46),
-		"accent": Color("#6B4B7A"),
-		"content_rect": Rect2(10, 6, 128, 34),
-		"medallion_rect": Rect2(),
-		"icon_rect": Rect2(),
-		"label_rect": Rect2(10, 14, 128, 30),
-		"label_size": 16,
-		"label_rotation_degrees": 5.0,
-		"hover_kind": "glint"
-	}
-	_lessons_button = HomeSignOverlay.new()
-	_lessons_button.setup(config)
-	_lessons_button.position = config.get("position", Vector2(1008, 552))
-	_lessons_button.size = config.get("size", Vector2(148, 46))
-	_lessons_button.z_index = 2
 	_lessons_button.pressed.connect(_on_my_lessons_pressed)
-	_stage.add_child(_lessons_button)
-
-
-func _build_cta() -> void:
-	var config := {
-		"subject_id": "__cta",
-		"label": "Weiter: Mathe",
-		"icon": null,
-		"position": Vector2(430, 500),
-		"size": Vector2(420, 220),
-		"accent": Color("#46603A"),
-		"content_rect": Rect2(80, 44, 300, 100),
-		"icon_rect": Rect2(),
-		"label_rect": Rect2(80, 49, 300, 90),
-		"label_size": 22,
-		"text_color": Color("#2E4A2A"),
-		"progress_rect": Rect2(),
-		"hover_kind": "pulse"
-	}
-	_continue_button = HomeSignOverlay.new()
-	_continue_button.setup(config)
-	_continue_button.position = config.get("position", Vector2(430, 500))
-	_continue_button.size = config.get("size", Vector2(420, 220))
+	_sticker_quick.pressed.connect(_on_sticker_pressed)
+	_play_quick.pressed.connect(_on_play_pressed)
+	_parent_button.pressed.connect(_on_parent_pressed)
+	_hud_buttons_meta()
 	_continue_button.pressed.connect(_on_continue_pressed)
 	_continue_button.mouse_entered.connect(_on_world_button_interacted)
 	_continue_button.focus_entered.connect(_on_world_button_interacted)
-	_stage.add_child(_continue_button)
-
-
-func _build_attention_timer() -> void:
-	_attention_timer = Timer.new()
-	_attention_timer.one_shot = true
-	_attention_timer.wait_time = 5.0
 	_attention_timer.timeout.connect(_start_attention_loop)
-	add_child(_attention_timer)
-	_attention_timer.start(1.5)
+
+	var active_subjects := {}
+	for subject in SubjectRegistry.get_active_subjects():
+		active_subjects[str(subject.get("id", ""))] = true
+	for child in _stage.get_children():
+		if child is HomeSignOverlay:
+			var sign_node := child as HomeSignOverlay
+			var subject_id := sign_node.sign_id
+			if not subject_id.begins_with("fill_"):
+				continue
+			_world_buttons[subject_id] = sign_node
+			sign_node.pressed.connect(_on_location_pressed.bind(subject_id))
+			sign_node.pressed.connect(_on_world_button_interacted)
+			sign_node.mouse_entered.connect(_on_world_button_interacted)
+			sign_node.focus_entered.connect(_on_world_button_interacted)
+	for subject_id in _world_buttons.keys():
+		var shown := active_subjects.has(subject_id)
+		(_world_buttons[subject_id] as Control).visible = shown
+	_medien_plate.visible = active_subjects.has("fill_medienkompetenz")
+	_medien_plate.pressed.connect(_on_location_pressed.bind("fill_medienkompetenz"))
+	_medien_plate.pressed.connect(_on_world_button_interacted)
+	_wimmel_button.pressed.connect(_on_wimmel_pressed)
+	_wimmel_button.pressed.connect(_on_world_button_interacted)
+	for child in _stage.get_children():
+		if not (child is HomeNameTag):
+			continue
+		var tag := child as HomeNameTag
+		if tag.subject_id == "__wimmel":
+			tag.pressed.connect(_on_wimmel_pressed)
+			continue
+		if tag.subject_id.is_empty():
+			continue
+		_name_tags[tag.subject_id] = tag
+		tag.pressed.connect(_on_location_pressed.bind(tag.subject_id))
+		tag.pressed.connect(_on_world_button_interacted)
+		tag.visible = active_subjects.has(tag.subject_id)
+	for kind in DECOR_KINDS:
+		var decor := _stage.get_node_or_null("Decor_%s" % kind) as Button
+		if decor != null:
+			decor.pressed.connect(_on_decor_pressed.bind(kind, decor))
+	_setup_daily_lemons()
+	_hide_fill_bubble()
+
+
+func _hud_buttons_meta() -> void:
+	for button in [_review_button, _lessons_button, _sticker_quick, _play_quick, _parent_button]:
+		var caption := button.get_node_or_null("Box/Caption") as Label
+		if caption != null:
+			button.set_meta("caption", caption)
+
+
+func _apply_garden_material() -> void:
+	var background := _stage.get_child(0) as TextureRect
+	if background != null:
+		background.material = PaperEffects.make_grain_material(0.018, 8.0, 0.0)
+
+
+func _setup_daily_lemons() -> void:
+	for child in _daily_lemons_box.get_children():
+		_daily_lemons_box.remove_child(child)
+		child.queue_free()
+	_daily_lemons.clear()
+	var goal := maxi(1, SaveManager.get_daily_goal())
+	var width := maxf(270.0, _daily_section.custom_minimum_size.x)
+	var edge := clampf(floor((width - 3.0 * float(goal - 1)) / float(goal)), 12.0, 26.0)
+	for index in goal:
+		var lemon := TextureRect.new()
+		lemon.custom_minimum_size = Vector2(edge, edge)
+		lemon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		lemon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		lemon.texture = ICON_LEMON
+		lemon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_daily_lemons_box.add_child(lemon)
+		_daily_lemons.append(lemon)
+
+
+func _set_tag_progress(tag: Button, ratio: float) -> void:
+	if tag is HomeNameTag:
+		(tag as HomeNameTag).set_progress(ratio)
+
+
+# --- Deko, die auf Antippen reagiert -----------------------------------------
+
+func _on_decor_pressed(kind: String, button: Button) -> void:
+	var at := button.position + button.size * 0.5
+	var anchor := button.get_node_or_null("FxAnchor") as Node2D
+	if anchor != null:
+		at = button.position + anchor.position
+	var sound := str({"boat": "schiff", "lighthouse": "moewe", "stand": "kanne", "house": "vogel", "lemons": ""}.get(kind, ""))
+	if not sound.is_empty() and SFXManager.has_animal(sound):
+		SFXManager.play_animal(sound, -6.0)
+	else:
+		SFXManager.play_pop()
+	match kind:
+		"boat":
+			for index in 3:
+				_spawn_ripple(at + Vector2(0, 2), 0.18 * index)
+		"lighthouse", "house":
+			_spawn_glow(at, 90.0 if kind == "lighthouse" else 70.0)
+		_:
+			for index in 5:
+				_spawn_lemon_pop(at, index)
+
+
+func _spawn_ripple(at: Vector2, delay: float) -> void:
+	var ring := Panel.new()
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(1, 1, 1, 0)
+	style.border_color = Color(1, 1, 1, 0.85)
+	style.set_border_width_all(2)
+	style.set_corner_radius_all(40)
+	ring.add_theme_stylebox_override("panel", style)
+	ring.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ring.size = Vector2(80, 18)
+	ring.position = at - ring.size * 0.5
+	ring.pivot_offset = ring.size * 0.5
+	ring.scale = Vector2(0.3, 0.3)
+	ring.modulate.a = 0.0
+	_stage.add_child(ring)
+	var tween := create_tween()
+	tween.tween_interval(delay)
+	tween.tween_property(ring, "modulate:a", 1.0, 0.05)
+	tween.parallel().tween_property(ring, "scale", Vector2(1.4, 1.4), 0.9 if not SaveManager.is_reduced_motion() else 0.01)
+	tween.parallel().tween_property(ring, "modulate:a", 0.0, 0.9).set_delay(0.1)
+	tween.tween_callback(ring.queue_free)
+
+
+func _spawn_glow(at: Vector2, radius: float) -> void:
+	var glow := TextureRect.new()
+	glow.texture = GLOW_TEXTURE
+	glow.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	glow.stretch_mode = TextureRect.STRETCH_SCALE
+	glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	glow.size = Vector2(radius, radius) * 2.0
+	glow.position = at - glow.size * 0.5
+	glow.modulate = Color(1.0, 0.92, 0.55, 0.0)
+	_stage.add_child(glow)
+	var tween := create_tween()
+	var pulses := 1 if SaveManager.is_reduced_motion() else 2
+	for index in pulses:
+		tween.tween_property(glow, "modulate:a", 0.95, 0.16)
+		tween.tween_property(glow, "modulate:a", 0.15, 0.28)
+	tween.tween_property(glow, "modulate:a", 0.0, 0.25)
+	tween.tween_callback(glow.queue_free)
+
+
+func _spawn_lemon_pop(at: Vector2, index: int) -> void:
+	if SaveManager.is_reduced_motion() and index > 0:
+		return
+	var lemon := TextureRect.new()
+	lemon.texture = ICON_LEMON
+	lemon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	lemon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	lemon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	lemon.size = Vector2(26, 26)
+	lemon.pivot_offset = lemon.size * 0.5
+	lemon.position = at - lemon.size * 0.5
+	_stage.add_child(lemon)
+	var drift := Vector2(randf_range(-70.0, 70.0), randf_range(-95.0, -55.0))
+	var tween := create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tween.tween_property(lemon, "position", lemon.position + drift, 0.45)
+	tween.parallel().tween_property(lemon, "rotation", randf_range(-1.2, 1.2), 0.45)
+	tween.tween_property(lemon, "position", lemon.position + drift + Vector2(drift.x * 0.2, 60.0), 0.35).set_ease(Tween.EASE_IN)
+	tween.parallel().tween_property(lemon, "modulate:a", 0.0, 0.35)
+	tween.tween_callback(lemon.queue_free)
+
+
+## Sanftes "Atmen" des Start-Knopfs, damit das Weiter-Schild als
+## Hauptaktion erkennbar ist (aus bei "Bewegung reduzieren").
+func _build_cta_breath() -> void:
+	if _cta_play == null or SaveManager.is_reduced_motion():
+		return
+	if _cta_tween != null and _cta_tween.is_valid():
+		_cta_tween.kill()
+	_cta_play.pivot_offset = _cta_play.custom_minimum_size * 0.5
+	_cta_tween = create_tween().set_loops()
+	_cta_tween.tween_interval(2.4)
+	_cta_tween.tween_property(_cta_play, "scale", Vector2(1.14, 1.14), 0.28).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	_cta_tween.tween_property(_cta_play, "scale", Vector2.ONE, 0.34).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_cta_tween.tween_property(_cta_play, "scale", Vector2(1.08, 1.08), 0.22).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	_cta_tween.tween_property(_cta_play, "scale", Vector2.ONE, 0.3).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+
+# --- Fills Sprechblase ---------------------------------------------------------
+
+func _show_fill_bubble(delay: float = 0.0, duration: float = 6.0) -> void:
+	if _fill_bubble == null or _overlay != null:
+		return
+	_fill_bubble_label.text = _fill_bubble_text
+	# Position kommt aus der Szene (im Editor verschiebbar); nur die Breite
+	# folgt dem Text und der Sprechblasen-Zipfel bleibt unten mittig.
+	var bubble_size := _fill_bubble.get_combined_minimum_size()
+	_fill_bubble.size = bubble_size
+	_fill_bubble_tail.position = Vector2(bubble_size.x * 0.5 - 18.0, bubble_size.y)
+	if _bubble_tween != null and _bubble_tween.is_valid():
+		_bubble_tween.kill()
+	_fill_bubble.visible = true
+	_bubble_tween = create_tween()
+	_bubble_tween.tween_interval(delay)
+	_bubble_tween.tween_property(_fill_bubble, "modulate:a", 1.0, 0.22)
+	_bubble_tween.tween_interval(duration)
+	_bubble_tween.tween_property(_fill_bubble, "modulate:a", 0.0, 0.4)
+	_bubble_tween.tween_callback(func() -> void: _fill_bubble.visible = false)
+
+
+func _hide_fill_bubble() -> void:
+	if _bubble_tween != null and _bubble_tween.is_valid():
+		_bubble_tween.kill()
+	if _fill_bubble != null:
+		_fill_bubble.visible = false
+		_fill_bubble.modulate.a = 0.0
 
 
 func _on_world_button_interacted() -> void:
@@ -635,14 +405,6 @@ func _play_world_showcase(subject_id: String) -> void:
 		button.play_showcase()
 
 
-func _paper_style(color: Color, radius: int, margin_x: int, margin_y: int) -> StyleBoxFlat:
-	var style := FillTheme.rounded_style(color, radius, margin_x, margin_y)
-	style.shadow_color = Color(0.14, 0.29, 0.22, 0.16)
-	style.shadow_size = 4
-	style.shadow_offset = Vector2(0, 3)
-	return style
-
-
 func _layout() -> void:
 	if _stage == null:
 		return
@@ -654,14 +416,15 @@ func _layout() -> void:
 	var scale_factor := minf(available.x / 1280.0, available.y / 720.0)
 	_stage.scale = Vector2(scale_factor, scale_factor)
 	_stage.position = Vector2(safe.x, safe.y) + (available - Vector2(1280, 720) * scale_factor) * 0.5
-	for subject_id in _world_buttons.keys():
-		var button := _world_buttons[subject_id] as HomeSignOverlay
-		var config_value: Variant = _world_layout.get(subject_id, null)
-		if button == null or not (config_value is Dictionary):
-			continue
-		var config: Dictionary = config_value as Dictionary
-		button.position = config.get("position", Vector2(20, 200))
-		button.size = config.get("size", Vector2(200, 200))
+	if _hud_root != null:
+		# Gleiche Skalierung wie die Bühne, aber am oberen Bildschirmrand und
+		# über die verfügbare Breite (gedeckelt, damit sie nicht zerfließt).
+		# Die Leiste selbst ist in der Szene verankert und bleibt dort
+		# verschiebbar/größenveränderbar.
+		var hud_width := clampf(available.x / scale_factor, 1280.0, HUD_MAX_WIDTH)
+		_hud_root.scale = Vector2(scale_factor, scale_factor)
+		_hud_root.position = Vector2(safe.x + (available.x - hud_width * scale_factor) * 0.5, safe.y)
+		_hud_root.size = Vector2(hud_width, _hud_root.size.y)
 
 
 func _refresh_all() -> void:
@@ -719,8 +482,13 @@ func _refresh_next() -> void:
 	if shown_title.is_empty():
 		shown_title = display_name
 	_fill_speech_text = "Weiter mit %s – %s?" % [display_name, section_title] if not section_title.is_empty() else "Weiter mit %s?" % display_name
+	_fill_bubble_text = "Weiter mit %s?" % display_name
 	var continue_tooltip := "%s · %s" % [display_name, section_title] if not section_title.is_empty() else display_name
 	_continue_button.set_label_text("Weiter: %s" % shown_title, continue_tooltip)
+	if _cta_topic != null:
+		_cta_topic.text = shown_title if shown_title != display_name else display_name
+		_cta_icon.texture = SUBJECT_ICONS.get(_next_subject_id, null) as Texture2D
+		_cta_icon.visible = _cta_icon.texture != null
 	_fill.tooltip_text = "Fill vorlesen: %s" % _fill_speech_text
 	_fill.accessibility_name = _fill.tooltip_text
 
@@ -744,7 +512,15 @@ func _refresh_world_buttons() -> void:
 			total = SubjectRegistry.get_section_count(subject_id, grade)
 		if total <= 0:
 			total = 10
-		button.set_progress(mini(done, total), total, subject_id == _next_subject_id)
+		var shown := mini(done, total)
+		button.set_progress(shown, total, subject_id == _next_subject_id)
+		var ratio := float(shown) / float(maxi(1, total))
+		var tag := _name_tags.get(subject_id) as Button
+		if tag != null:
+			_set_tag_progress(tag, ratio)
+			tag.tooltip_text = button.tooltip_text
+		if subject_id == "fill_medienkompetenz" and _medien_plate != null:
+			_medien_plate.set_progress(shown, total, false)
 
 
 func _refresh_lessons_sign() -> void:
@@ -759,22 +535,36 @@ func _refresh_daily() -> void:
 	var stats := SaveManager.get_daily_stats()
 	var goal := SaveManager.get_daily_goal()
 	var done := mini(int(stats.get("questions", 0)), goal)
-	_daily_label.text = "%d/%d" % [done, goal]
-	for index in _daily_segments.size():
-		var filled := index < done
-		var style := FillTheme.rounded_style(FillTheme.LEMON if filled else Color("#F3E9CC"), 5, 0, 0)
-		style.border_color = Color("#E0C372") if filled else Color("#E7D9B6")
-		style.border_width_left = 1 if not filled else 0
-		style.border_width_right = 1 if not filled else 0
-		style.border_width_top = 1 if not filled else 0
-		style.border_width_bottom = 1 if not filled else 0
-		_daily_segments[index].add_theme_stylebox_override("panel", style)
+	var reached := goal > 0 and done >= goal
+	_daily_label.text = "Geschafft!" if reached else "%d von %d" % [done, goal]
+	_daily_label.add_theme_color_override("font_color", FillTheme.LEAF_DARK if reached else FillTheme.TEAL_DEEP)
+	for index in _daily_lemons.size():
+		var lemon := _daily_lemons[index]
+		lemon.modulate = Color.WHITE if index < done else Color(0.62, 0.58, 0.45, 0.32)
 	_daily_section.tooltip_text = "Tagesziel: %d von %d Aufgaben geschafft." % [done, goal]
+	if reached and not _daily_celebrated and _daily_was_open:
+		_daily_celebrated = true
+		_celebrate_daily()
+	_daily_was_open = not reached
 	var due := ReviewManager.get_due_count()
 	_review_button.visible = due > 0
-	_review_button.text = "↻"
+	_review_badge.visible = due > 0
+	_review_badge.text = str(mini(due, 99)) if due < 100 else "99"
 	_review_button.tooltip_text = "Falsche Aufgaben wiederholen (%d)" % due
-	_review_button.accessibility_name = "Falsche Aufgaben wiederholen (%d)" % due
+	_review_button.accessibility_name = _review_button.tooltip_text
+
+
+func _celebrate_daily() -> void:
+	SFXManager.play_success()
+	if SaveManager.is_reduced_motion():
+		return
+	for index in _daily_lemons.size():
+		var lemon := _daily_lemons[index]
+		lemon.pivot_offset = lemon.size * 0.5
+		var tween := create_tween()
+		tween.tween_interval(0.05 * index)
+		tween.tween_property(lemon, "scale", Vector2(1.35, 1.35), 0.12)
+		tween.tween_property(lemon, "scale", Vector2.ONE, 0.18)
 
 
 func _supported_grade(subject_id: String, grade: int) -> int:
@@ -860,9 +650,21 @@ func _on_profile_completed() -> void:
 func _on_fill_pressed() -> void:
 	SFXManager.play_click()
 	TTSManager.speak(_fill_speech_text, "de")
+	_show_fill_bubble(0.0, 4.0)
 	var tween := create_tween()
 	tween.tween_property(_fill, "scale", Vector2(1.06, 1.06), 0.1)
 	tween.tween_property(_fill, "scale", Vector2.ONE, 0.18)
+
+
+func _on_wimmel_pressed() -> void:
+	SFXManager.play_pop()
+	if not SaveManager.is_minigames_enabled():
+		_show_toast("Die Wimmelwelt ist gerade im Elternbereich ausgeschaltet.")
+		return
+	if not ResourceLoader.exists(WIMMEL_SCENE):
+		_show_toast("Die Wimmelwelt wird gerade vorbereitet.")
+		return
+	SceneTransition.change_scene(WIMMEL_SCENE)
 
 
 func _on_my_lessons_pressed() -> void:
@@ -994,6 +796,7 @@ func _on_tts_unavailable(reason: String) -> void:
 
 func _open_overlay(scene: PackedScene) -> Control:
 	_pause_attention()
+	_hide_fill_bubble()
 	if _attention_timer != null:
 		_attention_timer.stop()
 	_close_overlay()

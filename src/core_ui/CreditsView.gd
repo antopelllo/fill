@@ -22,6 +22,7 @@ const LICENSE_ENTRIES := [
 	{"label": "Hinweise zu Fremdkomponenten", "path": "res://THIRD-PARTY-NOTICES.md"},
 	{"label": "Tierstimmen – CC0 / Public Domain / CC BY", "path": "res://LICENSES/ANIMAL-SOUNDS.md"},
 	{"label": "Geräusche – CC0 (Fahrzeuge, Berufe, Natur, Alltag)", "path": "res://LICENSES/SOUNDS.md"},
+	{"label": "Wimmel-Suchgeräusche – CC0 / CC BY-SA / Public Domain", "path": "res://LICENSES/WIMMEL_SOUNDS.md"},
 ]
 
 var _license_select: OptionButton

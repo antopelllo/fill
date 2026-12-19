@@ -12,19 +12,22 @@ Android (APK/AAB), Web (HTML5/itch.io) und F-Droid gedacht.
 - Mini-Games: Fill Flight, Lemon Jump, Fill Catcher – mit Countdown, Pause,
   Medaillen, Sammelobjekten, Combos/Fieber-Modus, Partikeln und Screenshake;
   neue Wasserfarben-Bühnen und animierter Fill, auf Desktop im Retro-TV-Gehäuse;
-  Lemon Jump und Fill Catcher steuern auf Android zusätzlich per Neigungssensor
+  Lemon Jump und Fill Catcher steuern auf Android zusätzlich per Neigungssensor;
+  eigene Mini-Game-Musik-Loops (mit Ardour produziert) und 20 synthetische
+  Soundeffekte unter `assets/audio/minigames/`
 - **Fills Wimmelwelt:** Suchen, finden, Fakten hören, Sterne sammeln; dazu die
   PIN-geschützte **Wimmel-Werkstatt** für eigene Bilder. Eigene Wimmelbilder
   werden als Lektionen gespeichert und erscheinen ausschließlich unter
   „Meine Lektionen“. Enthält fünf dichte Wasserfarben-Szenen aus Recraft:
   **„Am Hafen“**, **„Wald und Wiese“**, **„Unsere Stadt“**,
-  **„Wasser, Energie und Klima“** und **„Medienwerkstatt“**. Ziele lassen
-  sich in einer Großansicht öffnen; die Wimmelwelt läuft ohne TV-Gehäuse im
-  Vollbild.
+  **„Wasser, Energie und Klima“** und **„Medienwerkstatt“**. Jede Szene hat
+  eine **Hörsuche**: Ton abspielen und das passende Ding im Bild finden.
+  Ziele lassen sich in einer Großansicht öffnen; die Wimmelwelt läuft ohne
+  TV-Gehäuse im Vollbild.
 - Keine Werbung, keine In-App-Käufe, keine Netzwerk-/Tracking-Dienste
 - Sprache der Oberfläche: Deutsch
 
-<img src="store/feature-graphic-1024x500.png" alt="Fill 1.3.1 – Fills Limonaden-Garten, Wimmelwelt und Medien-Führerschein im Wasserfarben-Stil." width="100%">
+<img src="store/feature-graphic-1024x500.png" alt="Fill 1.4.0 – Fills Limonaden-Garten, Wimmelwelt und Medien-Führerschein im Wasserfarben-Stil." width="100%">
 
 Die verbindliche Modul- und Pfadübersicht steht in [`ARCHITECTURE.md`](ARCHITECTURE.md).
 Der aktuelle Arbeitsstand, Builds und nächste Schritte stehen in
@@ -38,30 +41,37 @@ Der aktuelle Arbeitsstand, Builds und nächste Schritte stehen in
 
 ---
 
-## Neu in 1.3.1
+## Neu in 1.4.0
 
+- **Neues Hauptmenü:** Fills Limonaden-Garten mit Namensschildern und
+  Fortschrittsbalken an allen sechs Fächern, großer Wimmel-Tür, „Weiter“-Schild
+  mit Startknopf und beschrifteter Leiste (Lektionen, Sticker, Spiele, Üben,
+  Eltern). Alle Elemente sind im Godot-Editor verschiebbar; gemalte Bildränder
+  füllen auch 4:3-, 16:10- und 20:9-Geräte ohne Unschärfe.
 - **Fills Wimmelwelt:** fünf dichte Wasserfarben-Szenen („Am Hafen“, „Wald und
-  Wiese“, „Unsere Stadt“, „Wasser, Energie und Klima“, „Medienwerkstatt“) zum
-  Suchen, Finden, Faktenhören und Sterne sammeln – inklusive Wimmel-Werkstatt
-  für eigene Bilder
-- **Notizblatt fürs Rechnen:** Vollbild-Kästchenpapier mit Stift, Radieren und
-  Löschen für schriftliche Rechenwege
-- **Lernreport & adaptiver Wochenplan:** Wochenübersicht, Kompetenz-Heatmap,
-  „Aufgaben, die noch haken“, CSV-/Markdown-Export und bis zu vier Kinder mit
-  getrennten Spielständen
-- **Mehr Aufgabenvielfalt:** Farben wählen, Zahlenstrahl, Uhr stellen, Waage,
-  Bezahlen, Lernkarten-Quiz und Größen tippen
-- **15 neue Produkt-Screenshots** und ein aufgeräumtes, modulares Code-Fundament
-  mit zusätzlichen Golden-Master-Tests
+  Wiese“, „Unsere Stadt“, „Wasser, Energie und Klima“, „Medienwerkstatt“) mit
+  Hörsuche, Wissenskarten und Sternen zum Suchen und Finden – dazu die
+  PIN-geschützte Wimmel-Werkstatt für eigene Bilder.
+- **Elternbereich neu aufgebaut:** drei Tabs **Bericht**, **Einstellungen** und
+  **Werkzeuge**. Der Bericht erklärt in Alltagssprache („Lena ist gut dabei!“),
+  zeigt Stärken und Lücken, Kompetenz-Heatmap, adaptiven Wochenplan sowie
+  CSV-/Markdown-Export – für bis zu vier Kinder mit eigenen Spielständen.
+- **Handgezeichnete Minigames & Musik:** Fill Flight mit Röhren, Biene, Wolken
+  und Ballon; Lemon Jump mit gezeichneten Plattformen, Stern, Bonuszitrone und
+  Schmetterling; Fill Catcher mit Bombe, Goldzitrone und Herzen. Dazu drei
+  eigene Musik-Loops, 20 neue Sounds, handgezeichnete Münze/Stern/Gamepad/Schloss
+  und 20 % Standardlautstärke für Musik und Systemtöne.
+- **16 neue Produkt-Screenshots** und ein aufgeräumtes, modulares Code-Fundament
+  mit zusätzlichen Golden-Master- und Aufgabentests.
 
 ## Screenshots
 
-Echte Aufnahmen aus Fill 1.3.1 (1280 × 720), aufgenommen mit
+Echte Aufnahmen aus Fill 1.4.0 (1280 × 720), aufgenommen mit
 `tools/_shot_product.gd`:
 
-<img src="store/screenshots/01-hauptmenue.png" alt="Fills Limonaden-Garten: Startbildschirm mit sechs Fächer-Schildern, Tagesziel, Münzen und Elternbereich." width="100%">
+<img src="store/screenshots/01-hauptmenue.png" alt="Fills Limonaden-Garten: Startbildschirm mit Namensschildern, Wimmel-Tür, Tagesziel, Münzen, Lektionen, Stickern, Spielen und Elternbereich." width="100%">
 
-**Fills Limonaden-Garten** – der Startbildschirm mit sechs Fächer-Schildern, Tagesziel, Münzen, Sticker-Album und Elternbereich.
+**Fills Limonaden-Garten** – der neue Startbildschirm mit Namensschildern, Wimmel-Tür, „Weiter“-Schild, Tagesziel, Münzen, Lektionen, Stickern, Spielen und Elternbereich.
 
 <table>
   <tr>
@@ -93,7 +103,7 @@ Echte Aufnahmen aus Fill 1.3.1 (1280 × 720), aufgenommen mit
   </tr>
   <tr>
     <td width="50%"><img src="store/screenshots/12-sticker-album.png" alt="Sticker-Album mit goldenen Sammel-Stickern, NEU-Badges und Fortschritt 13 von 40." width="100%"><br><sub>40 Sammel-Sticker mit Gold-Glanz, NEU-Badges und Münzbelohnung.</sub></td>
-    <td width="50%"><img src="store/screenshots/13-elternbereich.png" alt="Elternbereich mit adaptivem Wochenplan, Zeitbudget, Kinderauswahl und Einstellungen." width="100%"><br><sub>Adaptiver Wochenplan: Wiederholungen zuerst, dann das nächste Lernziel.</sub></td>
+    <td width="50%"><img src="store/screenshots/13-elternbereich.png" alt="Elternbereich: neuer Bericht mit Zusammenfassung „Lena ist gut dabei!“, Fächerstatus und Stärken." width="100%"><br><sub>Elternbereich: neuer Bericht in Alltagssprache mit Ampel, Fächerstatus und Tipps.</sub></td>
   </tr>
 </table>
 
@@ -103,6 +113,10 @@ Echte Aufnahmen aus Fill 1.3.1 (1280 × 720), aufgenommen mit
     <td width="50%"><img src="store/screenshots/15-lernreport-aufgaben.png" alt="Aufgaben, die noch haken: konkrete Aufgaben mit Fach, Thema, Fehlversuchen und Fälligkeit." width="100%"><br><sub>Aufgaben, die noch haken: mit Fach, Thema und Fehlversuchen.</sub></td>
   </tr>
 </table>
+
+<img src="store/screenshots/16-elternbereich-wochenplan.png" alt="Elternbereich: adaptiver Wochenplan mit Wiederholungen, neuen Themen und Zeitbudget." width="100%">
+
+**Adaptiver Wochenplan** – Wiederholungen zuerst, dann das nächste Lernziel – passend zur verfügbaren Lernzeit pro Tag.
 
 Im Browser spielen: [fill-a-gab-games.itch.io/fill-lernabenteuer](https://fill-a-gab-games.itch.io/fill-lernabenteuer)
 
@@ -227,8 +241,8 @@ res://
 | `CoinManager` | Münzstand, Aufladen/Ausgeben, Transaktions-Signale |
 | `SubjectRegistry` | Registrierung aller Fächer, Aktiv-Status, Szenen-Pfade |
 | `AnalyticsManager` | Erfolgsquote, abgeschlossene Abschnitte, Lernzeit |
-| `SFXManager` | Prozedurale Sounds + Tierstimmen/Geräusche (`play_animal`) + optionales Custom-Audio |
-| `MusicManager` | Ruhiger Lern-Loop „Fill's Lernzeit“ (`assets/audio/music/fill_study_loop.ogg`) mit Eltern-Regler |
+| `SFXManager` | Prozedurale Sounds, Mini-Game-Sounds (`assets/audio/minigames/mg_*.ogg`) + Tierstimmen/Geräusche (`play_animal`) + optionales Custom-Audio |
+| `MusicManager` | Lern-Loop „Fill's Lernzeit“ (`assets/audio/music/fill_study_loop.ogg`) und Mini-Game-Loops (`play_track`) mit Eltern-Regler |
 | `AnimalSounds` | Tierstimmen und Geräusche aus `data/animal_sounds.json`: Liste, Labels, Bildpfade, Wiedergabe |
 | `TTSManager` | Vorlesen: System-/Browser-TTS; Piper im itch-Web-Build fest (de/en, Medium), Linux optional; per Settings-Toggle abschaltbar |
 | `BreakReminder` | Nicht-blockierender Pausenhinweis nach der im Elternbereich gewählten Zeit |
@@ -426,7 +440,7 @@ Checkliste:
 > FILL_KEYSTORE="$HOME/.config/fill/fill-release.keystore" \
 > FILL_KEYSTORE_PASSWORD="$(cat "$HOME/.config/fill/keystore-password.txt")" \
 > GODOT_BIN=/pfad/zu/godot tools/package_releases.sh --with-piper
-> # → dist/fill-1.3.1/ (GitHub-APK, Play-AAB, F-Droid-APK, itch-ZIP, SHA256)
+> # → dist/fill-1.4.0/ (GitHub-APK, Play-AAB, F-Droid-APK, itch-ZIP, SHA256)
 > ```
 >
 > Der itch.io-Web-Build enthält das Piper-Paket mit den beiden
@@ -551,7 +565,7 @@ In den Presets für Release zusätzlich setzen:
 1. Kostenlosen itch.io-Account erstellen → **Dashboard → Create new project**.
 2. Titel, Beschreibung, Screenshots und Cover hochladen.
 3. **Kind of project:** HTML (für den Web-Build) oder Download (APK).
-4. Web-Build: `fill-1.3.1-itch-web.zip` aus `dist/` im Dashboard hochladen
+4. Web-Build: `fill-1.4.0-itch-web.zip` aus `dist/` im Dashboard hochladen
    („This file will be played in the browser“, Viewport 1280×720) – oder direkt
    per butler: `tools/install_butler.sh`, einmalig `butler login`, dann
    `tools/publish_itch.sh --build --with-apk`. Beim ersten Push die Channels
@@ -610,7 +624,7 @@ abhängige Binärblobs (z. B. Audio) nur mit freier Lizenz aufnehmen.
    - Keine Werbung, keine In-App-Käufe
    - Datensicherheit: „Es werden keine Daten erhoben/übertragen“
    - Inhaltsbewertung: Fragebogen ausfüllen
-5. **Signierung:** AAB aus `dist/fill-1.3.1/fill-1.3.1-play.aab` (oder
+5. **Signierung:** AAB aus `dist/fill-1.4.0/fill-1.4.0-play.aab` (oder
    `tools/package_releases.sh`) in der Play Console unter **App-Bundle**
    hochladen. Der Keystore liegt außerhalb des Repos; Backup nicht vergessen.
 6. **Test:** Interner Testtrack → Tester einladen → Feedback abwarten.

@@ -7,6 +7,8 @@ const HUB_SCENE := "res://src/core_ui/MinigameHubScreen.tscn"
 const HIGHSCORE_ID := "fill_flight"
 const FILL_TEXTURE := preload("res://assets/mascot/fill_wave.png")
 const FILL_SAD := preload("res://assets/mascot/fill_sad.png")
+const CLOUD_1 := preload("res://assets/ui/minigames/sprites/cloud_1.png")
+const CLOUD_2 := preload("res://assets/ui/minigames/sprites/cloud_2.png")
 
 var _state := State.MENU
 var _overlay_mode := "start"
@@ -15,6 +17,8 @@ var _last_flap_ms := -1000
 var _pause_layer: Control
 var _trail: CPUParticles2D
 var _new_best := false
+var _cloud_nodes: Array[TextureRect] = []
+var _cloud_speeds: Array[float] = []
 
 @onready var player: PlayerFill = $Player
 @onready var spawner: FlightObstacleSpawner = $Pipes
@@ -34,6 +38,7 @@ var _new_best := false
 
 
 func _ready() -> void:
+	MusicManager.play_track("flight")
 	theme = FillTheme.get_theme()
 	FillTheme.apply_button_skin(back_button, FillTheme.WHITE, FillTheme.TEAL_DEEP, 27)
 	back_button.add_theme_font_override("font", FillTheme.bold_font())
@@ -50,6 +55,7 @@ func _ready() -> void:
 	menu_button.pressed.connect(_on_menu_pressed)
 	CoinManager.coins_changed.connect(_on_coins_changed)
 	spawner.setup(size, _ground_top())
+	_setup_clouds()
 	spawner.scored.connect(_on_scored)
 	spawner.bonus_collected.connect(_on_bonus_collected)
 	overlay.z_index = 100
@@ -67,12 +73,55 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	_update_clouds(delta)
 	if _state != State.PLAYING:
 		return
 	var floor_hit := player.update_player(delta)
 	var pipe_hit := spawner.update_game(delta, player.get_collision_rect())
 	if floor_hit or pipe_hit:
 		_die()
+
+
+func _setup_clouds() -> void:
+	if clouds == null or not _cloud_nodes.is_empty():
+		return
+	var view := size
+	if view.x < 40.0 or view.y < 40.0:
+		view = Vector2(1280.0, 720.0)
+	var specs := [
+		{"texture": CLOUD_1, "pos": Vector2(0.40, 0.29), "size": Vector2(150, 82), "speed": 9.0, "alpha": 0.84},
+		{"texture": CLOUD_2, "pos": Vector2(0.62, 0.14), "size": Vector2(200, 112), "speed": 6.5, "alpha": 0.8},
+	]
+	for spec in specs:
+		var cloud := TextureRect.new()
+		cloud.name = "DriftCloud%d" % _cloud_nodes.size()
+		cloud.texture = spec["texture"] as Texture2D
+		cloud.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		cloud.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		cloud.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+		cloud.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		cloud.size = spec["size"] as Vector2
+		var at: Vector2 = spec["pos"] as Vector2
+		cloud.position = Vector2(view.x * at.x, view.y * at.y)
+		cloud.modulate = Color(1.0, 1.0, 1.0, float(spec["alpha"]))
+		clouds.add_child(cloud)
+		_cloud_nodes.append(cloud)
+		_cloud_speeds.append(float(spec["speed"]))
+
+
+func _update_clouds(delta: float) -> void:
+	if clouds == null:
+		return
+	var view_width := size.x
+	if view_width < 40.0:
+		view_width = 1280.0
+	for index in _cloud_nodes.size():
+		var cloud := _cloud_nodes[index]
+		if not is_instance_valid(cloud):
+			continue
+		cloud.position.x -= _cloud_speeds[index] * delta
+		if cloud.position.x + cloud.size.x < -24.0:
+			cloud.position.x = view_width + 24.0
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -134,7 +183,6 @@ func _begin_play() -> void:
 		return
 	_state = State.PLAYING
 	_trail.emitting = true
-	SFXManager.play("pop")
 	GameKit.show_touch_hint($HUD, "Tippe immer wieder!", "tap", 128.0)
 
 
@@ -147,7 +195,7 @@ func _die() -> void:
 	_trail.emitting = false
 	var previous := SaveManager.get_highscore(HIGHSCORE_ID)
 	_new_best = _score > previous
-	SFXManager.play("hit")
+	SFXManager.play("mg_hit")
 	GameFx.shake($Pipes, 10.0, 0.3)
 	GameFx.flash($HUD, Color(1.0, 0.2, 0.2, 0.35), 0.3)
 	GameFx.burst(self, player.position, Color("#FF6B6B"), 22, 280.0, 5.0)
@@ -159,11 +207,11 @@ func _on_scored(points: int) -> void:
 	_score = points
 	score_label.text = str(points)
 	GameFx.pulse(score_label, Vector2(1.1, 1.1), 0.1)
-	SFXManager.play("point")
+	SFXManager.play("mg_pipe")
 
 
 func _on_bonus_collected(at_position: Vector2) -> void:
-	SFXManager.play("coin")
+	SFXManager.play("mg_lemon")
 	GameFx.burst(self, at_position, FillTheme.YELLOW, 10, 170.0, 4.0)
 	GameFx.floating_text($HUD, at_position, "+1", FillTheme.YELLOW, 24)
 	GameFx.pulse(score_label, Vector2(1.12, 1.12), 0.12)
@@ -307,6 +355,7 @@ func _notification(what: int) -> void:
 
 
 func _exit_tree() -> void:
+	MusicManager.play_track("study")
 	GameKit.stop_voice()
 	if get_tree() != null:
 		get_tree().paused = false

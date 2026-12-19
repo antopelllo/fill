@@ -17,11 +17,16 @@ liegt nicht im Repo.
 
 | Szene | ID | Klasse | 4K-Quelle | Laufzeit | Ziele / Aufträge | Credits |
 |---|---|---|---|---|---|---|
-| Am Hafen | `hafen` | 2 | `wimmel_hafen_4k.webp` | 2560×1429 | 20 / 5 (plus Bäckerei als Nicht-Ziel) | 40 |
-| Wald und Wiese | `wald` | 2 | `wimmel_wald_4k.webp` | 2560×1429 | 15 / 3 | 40 |
-| Unsere Stadt | `stadt` | 3 | `wimmel_stadt_4k.webp` | 2560×1429 | 13 / 3 | 40 |
-| Wasser, Energie und Klima | `klima` | 4 | `wimmel_klima_4k.webp` | 2560×1429 | 13 / 4 | 40 |
-| Medienwerkstatt | `medien` | 3 | `wimmel_medien_4k.webp` | 2560×1429 | 16 / 3 | 40 |
+| Am Hafen | `hafen` | 2 | `wimmel_hafen_4k.webp` | 2560×1429 | 20 / 6 (plus Bäckerei als Nicht-Ziel) | 40 |
+| Wald und Wiese | `wald` | 2 | `wimmel_wald_4k.webp` | 2560×1429 | 15 / 4 | 40 |
+| Unsere Stadt | `stadt` | 3 | `wimmel_stadt_4k.webp` | 2560×1429 | 13 / 4 | 40 |
+| Wasser, Energie und Klima | `klima` | 4 | `wimmel_klima_4k.webp` | 2560×1429 | 13 / 5 | 40 |
+| Medienwerkstatt | `medien` | 3 | `wimmel_medien_4k.webp` | 2560×1429 | 16 / 4 | 40 |
+
+Die Auftragszahl enthält seit 17.12.2026 je Szene einen zusätzlichen Auftrag
+**Hörsuche** (`mode: "listen"`) mit fünf Suchgeräuschen; die Suchziele sind
+dieselben Bildobjekte wie oben. Herkunft und Lizenzen der Töne stehen in
+`LICENSES/WIMMEL_SOUNDS.md`.
 
 **Credits:** 5 × 40 = 200 für die fünf integrierten Szenen (davon 40 für den
 Hafen am 14.12.2026, 4 × 40 = 160 am 16.12.2026). Stand 16.12.2026:

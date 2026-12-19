@@ -229,6 +229,7 @@ func add_prompt(task: Dictionary) -> void:
 	if texture is Texture2D:
 		var image := TextureRect.new()
 		image.texture = texture as Texture2D
+		FillTheme.apply_icon_filter(image, texture as Texture2D)
 		image.custom_minimum_size = Vector2(120, 120)
 		image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -321,6 +322,7 @@ func add_choices(task: Dictionary) -> void:
 			if texture is Texture2D:
 				var image := TextureRect.new()
 				image.texture = texture as Texture2D
+				FillTheme.apply_icon_filter(image, texture as Texture2D)
 				image.custom_minimum_size = Vector2(38, 38)
 				image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 				image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -393,6 +395,7 @@ func preview_puzzle(task: Dictionary) -> void:
 				if texture is Texture2D:
 					var image := TextureRect.new()
 					image.texture = texture as Texture2D
+					FillTheme.apply_icon_filter(image, texture as Texture2D)
 					image.custom_minimum_size = Vector2(90, 90)
 					image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 					image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -464,6 +467,7 @@ func preview_place_parts(task: Dictionary) -> void:
 		if texture is Texture2D:
 			var image := TextureRect.new()
 			image.texture = texture as Texture2D
+			FillTheme.apply_icon_filter(image, texture as Texture2D)
 			image.custom_minimum_size = Vector2(200, 120)
 			image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 			image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED

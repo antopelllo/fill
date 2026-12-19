@@ -1,8 +1,11 @@
 # Fills Wimmelwelt – Konzept, technischer Plan und TODO
 
 **Status:** Alle 5 geplanten Recraft-Szenen umgesetzt (Hafen 14.12.2026,
-vier weitere 16.12.2026)  
-**Stand:** 16.12.2026  
+vier weitere 16.12.2026); Hörsuche mit Natursuchgeräuschen ergänzt
+(17.12.2026)
+
+**Stand:** 17.12.2026
+
 **Offen:** optionale Quiz-/Statistik-Ideen und die Gerätetests für den
 Datei-Upload auf Android/Web; weitere Szenen nur auf Wunsch.
 
@@ -14,17 +17,26 @@ Datei-Upload auf Android/Web; weitere Szenen nur auf Wunsch.
   Speichern unter „Meine Lektionen“, `.fillwimmel`-Export/Import
 - 5 dichte Launch-Szenen mit `nano_banana_pro_4k` (Laufzeitfassung je
   2560×1429, 4K-Quellen 5504×3072 unter `docs/candidates/`):
-  **„Am Hafen“** (Klasse 2, 20 Ziele / 5 Aufträge, inkl. „Genau
-  hinschauen“), **„Wald und Wiese“** (Klasse 2, 15 / 3), **„Unsere Stadt“**
-  (Klasse 3, 13 / 3), **„Wasser, Energie und Klima“** (Klasse 4, 13 / 4) und
-  **„Medienwerkstatt“** (Klasse 3, 16 / 3). Zusammen 78 Objekte (77 Ziele +
-  1 Nicht-Ziel) in 18 Aufträgen. Die vier neuen Szenen (16.12.2026) nutzten
-  die Hafen-Szene als Referenz (4 × 40 = 160 Credits; noch 69 Credits übrig).
-  Die Zielvorschauen öffnen eine Großansicht; die Wimmelwelt läuft im
-  Vollbild statt im TV-Gehäuse. Zwei zuvor getestete Szenen („Fills bunter
-  Garten“, „Auf dem Bauernhof“) wurden verworfen und entfernt.
-- Tests: `tools/check_wimmel.gd`, `tools/validate_wimmel.py`; alle 18
-  Aufträge zusätzlich headless durchgespielt.
+  **„Am Hafen“** (Klasse 2, 20 Ziele / 6 Aufträge, inkl. „Genau
+  hinschauen“ und „Hörsuche“), **„Wald und Wiese“** (Klasse 2, 15 / 4),
+  **„Unsere Stadt“** (Klasse 3, 13 / 4), **„Wasser, Energie und Klima“**
+  (Klasse 4, 13 / 5) und **„Medienwerkstatt“** (Klasse 3, 16 / 4). Zusammen
+  78 Objekte (77 Ziele + 1 Nicht-Ziel) in 23 Aufträgen. Die vier neuen Szenen
+  (16.12.2026) nutzten die Hafen-Szene als Referenz (4 × 40 = 160 Credits;
+  noch 69 Credits übrig). Die Zielvorschauen öffnen eine Großansicht; die
+  Wimmelwelt läuft im Vollbild statt im TV-Gehäuse. Zwei zuvor getestete
+  Szenen („Fills bunter Garten“, „Auf dem Bauernhof“) wurden verworfen und
+  entfernt.
+- **Hörsuche (17.12.2026):** Jede Szene hat einen Auftrag `Hörsuche`
+  (`mode: "listen"`) mit 5 natürlichen Suchgeräuschen: Ton abspielen und
+  das passende Ding im Bild finden. 16 neue OGG-Dateien in
+  `assets/audio/wimmel/` (13× CC0, 2× CC BY-SA, 1× Public Domain) plus 9
+  bestehende CC0-Töne; Herkunft und Bearbeitung in
+  `LICENSES/WIMMEL_SOUNDS.md`. Zielkarten zeigen nur Ton-/Gefunden-Symbole,
+  „Ton abspielen“ wiederholt den aktuellen Ton, falsche Töne geben einen
+  freundlichen Hinweis und öffnen keine Wissenskarte.
+- Tests: `tools/check_wimmel.gd`, `tools/validate_wimmel.py`; alle 23
+  Aufträge zusätzlich headless durchgespielt (inkl. Hörsuche).
 
 **Offen:**
 - Android-/Web-Dateidialog für Uploads auf echten Geräten prüfen
@@ -174,7 +186,8 @@ Ziel: riskante Technik früh prüfen, bevor viel UI gebaut wird.
 - [x] Hotspots anhand der Ziel-Crops setzen und auf Überschneidungen prüfen.
 - [x] Kurze Fakten (77 Ziele) schreiben und auf Länge prüfen.
 - [ ] TTS-Test auf allen Zielgeräten (Gerätetest offen).
-- [x] Pro Szene 3–4 Missionen zusammenstellen (18 Aufträge gesamt).
+- [x] Pro Szene 3–5 Missionen zusammenstellen (23 Aufträge gesamt, inkl.
+      5 Hörsuchen mit je 5 Suchgeräuschen).
 - [x] QA-Checkliste pro Szene (inkl. lokaler Retusche kleiner Textreste).
 - [x] Lizenz-/Provenance-Einträge.
 - [ ] `docs/WIMMEL_PLAN.md` und Store-Material aktualisieren.
@@ -277,7 +290,17 @@ Die Wissenssammlung. Jede Karte zeigt Bildausschnitt, Begriff mit Artikel,
 kurzen Fakt, Vorlese-Knopf und optional „Mehr erfahren“. Der ruhige Gegenpol
 zum Suchen; die Fakten verschwinden nicht nach dem Abschluss.
 
-#### D. Klassen-/Lehrermodus
+#### D. Hörsuche
+Ein eigener Auftrag (`mode: "listen"`) pro Szene. Das Spiel spielt den Ton
+eines noch nicht gefundenen Ziels automatisch ab (z. B. Dampflokomotive,
+Buntspecht, Schulglocke, Wasserrad, Filmklappe). Das Kind sucht das passende
+Ding im Bild; die Zielkarten zeigen keine Bilder oder Namen, nur Ton- und
+Gefunden-Symbole. „Ton abspielen“ wiederholt den aktuellen Ton. Ein Treffer
+auf ein anderes Ziel gibt einen freundlichen Hinweis und öffnet keine
+Wissenskarte. Nach jedem richtigen Fund folgt der nächste Ton; Sterne,
+Fortschritt und Fundbuch funktionieren wie in den Suchaufträgen.
+
+#### E. Klassen-/Lehrermodus
 Kein Accountsystem, sondern:
 - Eltern/Lehrkräfte erstellen ein `.fillwimmel`-Paket,
 - Import auf ein anderes Gerät,
@@ -379,16 +402,17 @@ Erweiterung: **Hör-Modus** mit Szenenbeschreibung und Positionshinweisen
 
 **Umgesetzt:** 5 Szenen (Hafen, Wald und Wiese, Unsere Stadt, Wasser/Energie/
 Klima, Medienwerkstatt) mit 78 Objekten (77 Ziele + 1 Nicht-Ziel) und
-18 Aufträgen. Die früheren Entwürfe „Fills bunter Garten“ und „Auf dem
-Bauernhof“ wurden verworfen und entfernt. Weitere Themen nur auf Wunsch.
+23 Aufträgen (davon 5 Hörsuchen mit je 5 Suchgeräuschen). Die früheren
+Entwürfe „Fills bunter Garten“ und „Auf dem Bauernhof“ wurden verworfen und
+entfernt. Weitere Themen nur auf Wunsch.
 
 | Stufe | Szene | Aufträge | Ziele | Wissensfokus |
 |---|---|---|---|---|
-| Klasse 2 | **Am Hafen** | Hafen; Tiere am Hafen; Große Dinge; Freizeit; Genau hinschauen | Leuchtturm, Fischerboote, Segelboote, Hafenkran, Fähre, Seehund, Möwen, Hafenhund, Ente, Dampflokomotive, Rutsche, Schaukel, Eiswagen, Museum; Ball, Buch, Schubkarre, Eimer, Handwagen, Wippe | Schiffe, Tiere, Hafenarbeit, Freizeit, genaues Beobachten |
-| Klasse 2 | **Wald und Wiese** | Tiere im Wald; Natur entdecken; Genau hinschauen | Buntspecht, Eule, Rehe, Igel, Biber; Schmetterling, Libelle, Ameisenhaufen, morscher Baumstamm, Farn, Baumkrone, Bach; Brücke, Förster, Picknickkorb | Waldtiere, Pflanzen, Lebensräume, genaues Beobachten |
-| Klasse 3 | **Unsere Stadt** | Sicher unterwegs; Orte in der Stadt; Menschen bei der Arbeit | Ampel, Zebrastreifen, Polizist am Zebrastreifen, blauer Fahrradhelm, Bus; Rathaus, Bücherei, Schule, Markt; Feuerwehr, Arztpraxis, Bäckerei, Baustelle | Verkehr, Orte, Berufe, Gemeinschaft |
-| Klasse 4 | **Wasser, Energie und Klima** | Erneuerbare Energie; Wasser sparen; Klimafreundlich unterwegs; Natur und Klima schützen | Windräder, Solaranlage, Wasserrad; Regentonne, bunte Gießkanne, Wasserhahn, Brunnen; Lastenfahrrad, Elektrobus; Mülltrennung, großer Baum, Gewächshaus, Insektenhotel | Energie, Wasser, Mobilität, Klimaschutz |
-| Klasse 3 | **Medienwerkstatt** (Klasse 3/4) | Medien machen; Geschichten und Bilder; Digital und sicher | Filmkamera, Filmklappe, Puppentheater, Studiomikrofon, Radio, Druckerpresse; Bücherregal, Bilderbuch, Maltablet, Plakat, aufgeschlagene Zeitung, Fernseher; Laptop, Vorhängeschloss, Router, Kopfhörer | Medienarten, Gestaltung, Digitalität, Sicherheit |
+| Klasse 2 | **Am Hafen** | Hafen; Tiere am Hafen; Große Dinge; Freizeit; Genau hinschauen; Hörsuche | Leuchtturm, Fischerboote, Segelboote, Hafenkran, Fähre, Seehund, Möwen, Hafenhund, Ente, Dampflokomotive, Rutsche, Schaukel, Eiswagen, Museum; Ball, Buch, Schubkarre, Eimer, Handwagen, Wippe | Schiffe, Tiere, Hafenarbeit, Freizeit, genaues Beobachten, Hörverstehen |
+| Klasse 2 | **Wald und Wiese** | Tiere im Wald; Natur entdecken; Genau hinschauen; Hörsuche | Buntspecht, Eule, Rehe, Igel, Biber; Schmetterling, Libelle, Ameisenhaufen, morscher Baumstamm, Farn, Baumkrone, Bach; Brücke, Förster, Picknickkorb | Waldtiere, Pflanzen, Lebensräume, genaues Beobachten, Naturgeräusche |
+| Klasse 3 | **Unsere Stadt** | Sicher unterwegs; Orte in der Stadt; Menschen bei der Arbeit; Hörsuche | Ampel, Zebrastreifen, Polizist am Zebrastreifen, blauer Fahrradhelm, Bus; Rathaus, Bücherei, Schule, Markt; Feuerwehr, Arztpraxis, Bäckerei, Baustelle | Verkehr, Orte, Berufe, Gemeinschaft, Stadtgeräusche |
+| Klasse 4 | **Wasser, Energie und Klima** | Erneuerbare Energie; Wasser sparen; Klimafreundlich unterwegs; Natur und Klima schützen; Hörsuche | Windräder, Solaranlage, Wasserrad; Regentonne, bunte Gießkanne, Wasserhahn, Brunnen; Lastenfahrrad, Elektrobus; Mülltrennung, großer Baum, Gewächshaus, Insektenhotel | Energie, Wasser, Mobilität, Klimaschutz, Hörverstehen |
+| Klasse 3 | **Medienwerkstatt** (Klasse 3/4) | Medien machen; Geschichten und Bilder; Digital und sicher; Hörsuche | Filmkamera, Filmklappe, Puppentheater, Studiomikrofon, Radio, Druckerpresse; Bücherregal, Bilderbuch, Maltablet, Plakat, aufgeschlagene Zeitung, Fernseher; Laptop, Vorhängeschloss, Router, Kopfhörer | Medienarten, Gestaltung, Digitalität, Sicherheit, Medien-Geräusche |
 
 **Erweiterungsideen:** Europa-Marktplatz, Bahnhof, Strand, Weltall,
 Krankenhaus, Feuerwehrwache, Verkehrszentrum.
@@ -554,7 +578,7 @@ Der neue Typ nutzt:
 
 ```text
 src/minigames/wimmel/
-  WimmelGame.gd / .tscn          # Spielzustand, Intro, Abschluss
+  WimmelGame.gd / .tscn          # Spielzustand, Intro, Hörsuche, Abschluss
   WimmelCanvas.gd                # Zoom, Pan, Hit-Test, Fadenkreuz
   WimmelHud.gd / .tscn           # Auftrag, Fortschritt, Tipps, Ziel-Leiste
   WimmelFactCard.gd / .tscn      # Wissenskarte mit Bildausschnitt + TTS
@@ -673,7 +697,10 @@ Wichtige Felder:
 - `points`: Liste normalisierter Punkte für freie Formen.
 - `fact`: Pflicht für Zielobjekte, max. 160 Zeichen (Vorklasse 90).
 - `wrong_hint`: optional für markierte Nicht-Ziele.
+- `sound`: optionaler `res://assets/audio/...`-Pfad für die Hörsuche.
 - `missions[].targets`: IDs der Zielobjekte.
+- `missions[].mode`: `find` (Standard) oder `listen` (Hörsuche; jedes Ziel
+  braucht dann `sound`).
 - `crop_padding`: Rand um den Bildausschnitt der Wissenskarte.
 - `meta.source`: `builtin`, `parent` oder `imported`.
 - `wimmel_version`: Schema-Version für spätere Migrationen.

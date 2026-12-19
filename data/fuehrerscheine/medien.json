@@ -238,7 +238,6 @@
     "fill": "res://assets/mascot/fill_point.png",
     "accent_soft": "#EDE7FF",
     "path_color": "#F2C94C",
-    "certificate_bg": "res://assets/ui/fuehrerschein/certificate_bg_medien.webp",
-    "cta": "res://assets/ui/fuehrerschein/cta_button.png"
+    "certificate_bg": "res://assets/ui/fuehrerschein/certificate_bg_medien.webp"
   }
 }

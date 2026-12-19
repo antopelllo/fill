@@ -41,10 +41,15 @@ var _canvas: WimmelCanvas
 var _prompt_label: Label
 var _progress_label: Label
 var _speak_prompt_button: Button
+var _sound_button: Button
+var _sound_player: AudioStreamPlayer
+var _sound_cache: Dictionary = {}
+var _listen_mode := false
 var _hint_button: Button
 var _zoom_label: Label
 var _tray_host: HBoxContainer
 var _tray_panel: PanelContainer
+var _tray_hint_label: Label
 var _title_label: Label
 
 var _intro_overlay: Control
@@ -244,6 +249,12 @@ func _build_ui() -> void:
 	_prompt_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	FillTheme.style_label(_prompt_label, 20, FillTheme.INK, true)
 	prompt_row.add_child(_prompt_label)
+	_sound_button = _make_button("Ton abspielen", FillTheme.YELLOW, FillTheme.TEAL_DEEP, 40)
+	_sound_button.tooltip_text = "Den Suchton noch einmal hören"
+	_sound_button.accessibility_name = "Ton abspielen"
+	_sound_button.visible = false
+	_sound_button.pressed.connect(_on_sound_pressed)
+	prompt_row.add_child(_sound_button)
 	_speak_prompt_button = _make_button("Vorlesen", Color("#E4F6F7"), FillTheme.TEAL_DEEP, 40)
 	_speak_prompt_button.pressed.connect(_on_speak_prompt)
 	prompt_row.add_child(_speak_prompt_button)
@@ -276,11 +287,11 @@ func _build_ui() -> void:
 	var tray_box := VBoxContainer.new()
 	tray_box.add_theme_constant_override("separation", 2)
 	_tray_panel.add_child(tray_box)
-	var tray_hint := Label.new()
-	tray_hint.text = "Tippe ein Ziel an, um es groß zu sehen."
-	tray_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	FillTheme.style_label(tray_hint, 11, FillTheme.MUTED, true)
-	tray_box.add_child(tray_hint)
+	_tray_hint_label = Label.new()
+	_tray_hint_label.text = "Tippe ein Ziel an, um es groß zu sehen."
+	_tray_hint_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	FillTheme.style_label(_tray_hint_label, 11, FillTheme.MUTED, true)
+	tray_box.add_child(_tray_hint_label)
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
@@ -290,6 +301,10 @@ func _build_ui() -> void:
 	_tray_host.add_theme_constant_override("separation", 8)
 	_tray_host.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(_tray_host)
+
+	_sound_player = AudioStreamPlayer.new()
+	_sound_player.name = "WimmelSound"
+	add_child(_sound_player)
 
 	_build_intro_overlay()
 	_build_target_preview_overlay()
@@ -569,6 +584,10 @@ func _build_idle_timer() -> void:
 func _show_intro() -> void:
 	_locked = true
 	_finished = false
+	_listen_mode = WimmelSchema.is_listen_mission(_mission)
+	_stop_sound()
+	if _sound_button != null:
+		_sound_button.visible = false
 	_canvas.set_blocked(true)
 	_intro_overlay.visible = true
 	_target_overlay.visible = false
@@ -587,7 +606,10 @@ func _show_intro() -> void:
 	if prompt != null:
 		prompt.text = "Wähle einen Auftrag." if choice_mode else str(_mission.get("prompt", _task.get("prompt", "")))
 	if hint != null:
-		hint.text = "Tippe die Dinge an, die gesucht sind. Tippe unten auf ein Ziel, um es groß zu sehen. Zu jedem Fund hörst du einen Fakt."
+		if _listen_mode:
+			hint.text = "Höre den Ton und finde das passende Ding. Tippe unten auf den Ton, um ihn noch einmal zu hören. Zu jedem Fund hörst du einen Fakt."
+		else:
+			hint.text = "Tippe die Dinge an, die gesucht sind. Tippe unten auf ein Ziel, um es groß zu sehen. Zu jedem Fund hörst du einen Fakt."
 	if missions != null:
 		for child in missions.get_children():
 			child.queue_free()
@@ -631,6 +653,7 @@ func _on_intro_start() -> void:
 
 func _start_mission() -> void:
 	TTSManager.stop()
+	_stop_sound()
 	_intro_overlay.visible = false
 	_target_overlay.visible = false
 	_target_preview_open = false
@@ -641,6 +664,9 @@ func _start_mission() -> void:
 	_hints = 0
 	_found_ids.clear()
 	_mission = _missions[clampi(_mission_index, 0, _missions.size() - 1)]
+	_listen_mode = WimmelSchema.is_listen_mission(_mission)
+	if _sound_button != null:
+		_sound_button.visible = _listen_mode
 	_target_items = WimmelSchema.mission_target_items(_task, _mission)
 	_target_ids.clear()
 	for item in _target_items:
@@ -666,6 +692,8 @@ func _start_mission() -> void:
 	_idle_timer.start()
 	if _found_ids.size() >= _target_ids.size() and not _target_ids.is_empty():
 		call_deferred("_finish_mission")
+	elif _listen_mode:
+		call_deferred("_play_current_sound")
 	else:
 		call_deferred("_speak_mission_if_ready", str(_mission.get("spoken", _mission.get("prompt", ""))))
 
@@ -677,6 +705,16 @@ func _on_item_tapped(item_id: String) -> void:
 	if item.is_empty():
 		return
 	if _target_ids.has(item_id):
+		if _listen_mode:
+			if _found_ids.has(item_id):
+				_show_toast("Das hast du schon gefunden.")
+				return
+			var current_item := _current_listen_item()
+			if item_id != str(current_item.get("id", "")):
+				_show_toast("Das klingt anders. Höre noch einmal genau hin!")
+				SFXManager.play_pop()
+				_idle_timer.start()
+				return
 		var is_new := not _found_ids.has(item_id)
 		if is_new:
 			_found_ids[item_id] = true
@@ -694,6 +732,54 @@ func _on_item_tapped(item_id: String) -> void:
 		wrong_hint = "Das ist nicht gesucht. Schau weiter!"
 	_show_toast(wrong_hint)
 	SFXManager.play_pop()
+
+
+func _current_listen_item() -> Dictionary:
+	for item in _target_items:
+		var item_id := str(item.get("id", ""))
+		if not item_id.is_empty() and not _found_ids.has(item_id):
+			return item
+	return {}
+
+
+func _stop_sound() -> void:
+	if _sound_player != null:
+		_sound_player.stop()
+
+
+func _play_current_sound() -> void:
+	if not _listen_mode or _locked or _finished:
+		return
+	var item := _current_listen_item()
+	if item.is_empty():
+		return
+	var sound_path := str(item.get("sound", "")).strip_edges()
+	if sound_path.is_empty() or not sound_path.begins_with("res://assets/audio/"):
+		return
+	TTSManager.stop()
+	_stop_sound()
+	var stream: AudioStream = _sound_cache.get(sound_path) as AudioStream
+	if stream == null:
+		if not ResourceLoader.exists(sound_path):
+			return
+		var resource: Variant = load(sound_path)
+		if not (resource is AudioStream):
+			return
+		stream = resource as AudioStream
+		_sound_cache[sound_path] = stream
+	_sound_player.stream = stream
+	var media_volume := clampf(SFXManager.get_media_volume(), 0.0001, 1.0)
+	_sound_player.volume_db = linear_to_db(media_volume)
+	_sound_player.play()
+	if not _idle_timer.is_stopped():
+		_idle_timer.start()
+
+
+func _on_sound_pressed() -> void:
+	if _locked or _finished or not _listen_mode:
+		return
+	SFXManager.play_click()
+	_play_current_sound()
 
 
 func _on_target_preview_requested(item: Dictionary) -> void:
@@ -766,6 +852,7 @@ func _show_toast_close() -> void:
 
 func _show_fact(item: Dictionary, is_new: bool) -> void:
 	_locked = true
+	_stop_sound()
 	_target_overlay.visible = false
 	_target_preview_open = false
 	_fact_item = item
@@ -838,6 +925,9 @@ func _on_fact_continue() -> void:
 	_save_current_progress()
 	if _target_ids.size() > 0 and _found_ids.size() >= _target_ids.size():
 		call_deferred("_finish_mission")
+	elif _listen_mode:
+		_idle_timer.start()
+		call_deferred("_play_current_sound")
 	else:
 		_idle_timer.start()
 
@@ -850,6 +940,9 @@ func _finish_mission() -> void:
 	_finished = true
 	_locked = true
 	_idle_timer.stop()
+	_stop_sound()
+	if _sound_button != null:
+		_sound_button.visible = false
 	_canvas.set_blocked(true)
 	TTSManager.stop()
 	var stars := WimmelProgress.stars_for_hints(_hints)
@@ -936,16 +1029,19 @@ func _on_next_mission_pressed() -> void:
 
 func _on_completed_pressed() -> void:
 	SFXManager.play_click()
+	_stop_sound()
 	completed.emit()
 
 
 func _on_close_pressed() -> void:
 	SFXManager.play_click()
+	_stop_sound()
 	closed.emit()
 
 
 func _on_back_pressed() -> void:
 	SFXManager.play_click()
+	_stop_sound()
 	TTSManager.stop()
 	if _preview:
 		closed.emit()
@@ -987,6 +1083,7 @@ func _speak_intro_text(text: String) -> void:
 	var clean := text.strip_edges()
 	if clean.is_empty() or not SaveManager.is_tts_enabled():
 		return
+	_stop_sound()
 	TTSManager.speak(clean, _language)
 
 
@@ -1027,10 +1124,15 @@ func _on_hint_pressed() -> void:
 		hint_text = "Schau genau hin. Eines der gesuchten Dinge ist noch nicht gefunden."
 	_show_toast(hint_text)
 	var unfound: Array[Dictionary] = []
-	for item in _target_items:
-		var item_id := str(item.get("id", ""))
-		if not _found_ids.has(item_id):
-			unfound.append(item)
+	if _listen_mode:
+		var current_item := _current_listen_item()
+		if not current_item.is_empty():
+			unfound.append(current_item)
+	else:
+		for item in _target_items:
+			var item_id := str(item.get("id", ""))
+			if not _found_ids.has(item_id):
+				unfound.append(item)
 	if not unfound.is_empty():
 		var target := unfound[randi() % unfound.size()]
 		var crop := WimmelSchema.crop_rect_for_item(target, _image_size)
@@ -1083,6 +1185,14 @@ func _refresh_tray() -> void:
 		_tray_panel.visible = false
 		return
 	_tray_panel.visible = true
+	if _tray_hint_label != null:
+		if _listen_mode:
+			_tray_hint_label.text = "Höre den Ton und finde das passende Ding. Tippe auf „Jetzt hören“, um ihn zu wiederholen."
+		else:
+			_tray_hint_label.text = "Tippe ein Ziel an, um es groß zu sehen."
+	if _listen_mode:
+		_refresh_listen_tray()
+		return
 	var cell_width := 112
 	var cell_height := 100
 	var image_height := 78
@@ -1148,6 +1258,74 @@ func _refresh_tray() -> void:
 		box.add_child(label)
 
 
+func _refresh_listen_tray() -> void:
+	var cell_width := 112
+	var cell_height := 100
+	if _target_items.size() > 5:
+		cell_width = 92
+		cell_height = 92
+	var current_item := _current_listen_item()
+	var current_id := str(current_item.get("id", ""))
+	for item in _target_items:
+		var item_id := str(item.get("id", ""))
+		var found := _found_ids.has(item_id)
+		var is_current := not found and item_id == current_id
+		var cell := Button.new()
+		cell.custom_minimum_size = Vector2(cell_width, cell_height)
+		cell.focus_mode = Control.FOCUS_ALL
+		cell.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		if found:
+			cell.tooltip_text = "Schon gefunden: groß ansehen"
+			cell.accessibility_name = "Schon gefunden: %s" % str(item.get("label", "Ding"))
+			FillTheme.apply_button_skin(cell, Color("#E4F6F7"), FillTheme.TEAL_DEEP, 12)
+			cell.pressed.connect(_on_target_preview_requested.bind(item))
+		elif is_current:
+			cell.tooltip_text = "Suchton noch einmal abspielen"
+			cell.accessibility_name = "Suchton noch einmal abspielen"
+			FillTheme.apply_button_skin(cell, FillTheme.YELLOW, FillTheme.TEAL_DEEP, 12)
+			cell.pressed.connect(_on_sound_pressed)
+		else:
+			cell.disabled = true
+			cell.focus_mode = Control.FOCUS_NONE
+			cell.mouse_default_cursor_shape = Control.CURSOR_ARROW
+			cell.tooltip_text = "Dieser Ton kommt später."
+			cell.accessibility_name = "Späterer Ton"
+			FillTheme.apply_button_skin(cell, Color.WHITE, FillTheme.TEAL_DEEP, 12)
+			cell.modulate = Color(1, 1, 1, 0.55)
+		_tray_host.add_child(cell)
+		var box := VBoxContainer.new()
+		box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		box.offset_left = 4
+		box.offset_top = 4
+		box.offset_right = -4
+		box.offset_bottom = -4
+		box.alignment = BoxContainer.ALIGNMENT_CENTER
+		box.add_theme_constant_override("separation", 1)
+		box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		cell.add_child(box)
+		var icon_wrap := Control.new()
+		icon_wrap.custom_minimum_size = Vector2(cell_width - 14, maxf(36.0, float(cell_height) - 42.0))
+		icon_wrap.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		icon_wrap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		box.add_child(icon_wrap)
+		var icon := TextureRect.new()
+		icon.texture = CHECK_ICON if found else SPEAKER_ICON
+		icon.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		icon.modulate = Color(1, 1, 1, 1) if (found or is_current) else Color(1, 1, 1, 0.55)
+		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		icon_wrap.add_child(icon)
+		var label := Label.new()
+		label.text = "Gefunden" if found else ("Jetzt hören" if is_current else "Später")
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		label.clip_text = true
+		label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		FillTheme.style_label(label, 11, FillTheme.MUTED, true)
+		box.add_child(label)
+
+
 func _save_current_progress() -> void:
 	if not _persist:
 		return
@@ -1204,6 +1382,7 @@ func _make_button(text: String, color: Color, text_color: Color, min_height: int
 
 
 func _exit_tree() -> void:
+	_stop_sound()
 	if TTSManager.speak_finished.is_connected(_on_tts_finished):
 		TTSManager.speak_finished.disconnect(_on_tts_finished)
 	if TTSManager.speak_unavailable.is_connected(_on_tts_unavailable):

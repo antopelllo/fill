@@ -1,6 +1,6 @@
 extends SceneTree
 
-## Prüft den Lernreport im Elternbereich: Übersichts-Tab, Kennzahlen,
+## Prüft den Lernbericht im Elternbereich: Seiten (Bericht/Einstellungen/Werkzeuge), Ampel,
 ## Kinder-Wechsel, Wochenhistorie und CSV/Markdown-Export.
 ##
 ## Aufruf:
@@ -69,20 +69,40 @@ func _run() -> void:
 	for _frame in 20:
 		await process_frame
 
-	var tabs := dashboard.get_node_or_null("RootMargin/VBox/Main/Left/Analytics/Tabs") as TabContainer
-	if tabs == null:
-		_errors.append("Analytics-Tabs fehlen")
-		_finish()
-		return
-	if tabs.get_tab_count() != 7:
-		_errors.append("Erwartet 7 Tabs (Übersicht + 6 Fächer), gefunden %d" % tabs.get_tab_count())
-	if tabs.get_tab_title(0) != "Übersicht":
-		_errors.append("Erster Tab ist nicht 'Übersicht': " + tabs.get_tab_title(0))
-	var report := tabs.get_child(0)
+	var report := dashboard.get_node_or_null("RootMargin/VBox/Pages/Report")
 	if report == null:
 		_errors.append("LearningReport fehlt")
 		_finish()
 		return
+	if int(dashboard.call("get_current_page")) != 0:
+		_errors.append("Elternbereich startet nicht auf der Bericht-Seite")
+	if not (report as Control).visible:
+		_errors.append("Bericht-Seite ist beim Start nicht sichtbar")
+	for node_name in ["SummaryCard", "SubjectsCard", "InsightRow", "TipCard", "Details"]:
+		if report.find_child(node_name, true, false) == null:
+			_errors.append("Bericht-Baustein fehlt: " + node_name)
+	var details := report.find_child("Details", true, false) as Control
+	if details != null and details.visible:
+		_errors.append("Details sind beim Start nicht eingeklappt")
+	var report_texts := _collect_label_texts(report)
+	for needle in ["So läuft es in den Fächern", "Das kann Lena schon gut", "Hier braucht Lena noch Übung", "Plus und Minus", "Übt noch"]:
+		if not report_texts.contains(needle):
+			_errors.append("Bericht zeigt nicht: " + needle)
+	report.call("set_details_expanded", true)
+	await process_frame
+	if details != null and not details.visible:
+		_errors.append("Details klappen nicht auf")
+	dashboard.call("show_page", 1)
+	await process_frame
+	if (report as Control).visible or dashboard.find_child("SettingsScroll", true, false) == null or not (dashboard.find_child("SettingsScroll", true, false) as Control).visible:
+		_errors.append("Einstellungen-Tab zeigt nicht die Einstellungen")
+	dashboard.call("show_page", 2)
+	await process_frame
+	var tools_page := dashboard.find_child("ToolsScroll", true, false) as Control
+	if tools_page == null or not tools_page.visible:
+		_errors.append("Werkzeuge-Tab zeigt nicht die Werkzeuge")
+	dashboard.call("show_page", 0)
+	await process_frame
 	var csv := str(report.call("_build_export_data").get("csv", ""))
 	var markdown := str(report.call("_build_export_data").get("markdown", ""))
 	for needle in ["Kind;Lena", "Datum;Wochentag", "Fach;Klasse", "Mathe", "Wochenplan", "Wie viel ist 7 + 5?"]:
@@ -101,14 +121,12 @@ func _run() -> void:
 			await process_frame
 		if int(sm.get_daily_learning_minutes()) != 20:
 			_errors.append("Wochenplan-Zeitbudget nicht auf 20 Minuten gesetzt")
-		report = tabs.get_child(0)
 		plan_option = report.get("_plan_minutes_option") if report != null else null
 		if plan_option != null:
 			report.call("_on_plan_minutes_selected", 2, plan_option)
 			for _frame in 8:
 				await process_frame
-		report = tabs.get_child(0)
-	var option: OptionButton = report.get("_child_option")
+	var option: OptionButton = dashboard.get("_children_option")
 	if option == null or option.get_item_count() != 1:
 		_errors.append("Kinder-Auswahl startet nicht mit 1 Kind")
 	var first_id := str(sm.get_active_child_id())
@@ -117,13 +135,9 @@ func _run() -> void:
 		_errors.append("Zweites Kind fehlt")
 	for _frame in 12:
 		await process_frame
-	report = tabs.get_child(0)
-	option = report.get("_child_option") if report != null else null
-	if option == null or option.get_item_count() != 2:
-		_errors.append("Kinder-Auswahl zeigt nach dem Anlegen nicht 2 Kinder")
 	var side_option: OptionButton = dashboard.get("_children_option")
 	if side_option == null or side_option.get_item_count() != 2:
-		_errors.append("Kinder-Karte zeigt nach dem Anlegen nicht 2 Kinder")
+		_errors.append("Kinder-Auswahl zeigt nach dem Anlegen nicht 2 Kinder")
 	else:
 		dashboard.call("_on_child_selected", 0)
 		for _frame in 12:
@@ -136,8 +150,7 @@ func _run() -> void:
 				await process_frame
 		else:
 			_errors.append("Rückwechsel zu Lena fehlgeschlagen")
-	report = tabs.get_child(0)
-	if report == null:
+	if report == null or not is_instance_valid(report):
 		_errors.append("LearningReport nach Kinderwechsel fehlt")
 		return _finish()
 	var weak_toggle: Button = report.get("_weak_toggle_button")
@@ -204,9 +217,16 @@ func _run() -> void:
 	_finish()
 
 
+func _collect_label_texts(node: Node) -> String:
+	var parts: PackedStringArray = []
+	for child in node.find_children("*", "Label", true, false):
+		parts.append((child as Label).text)
+	return "\n".join(parts)
+
+
 func _finish() -> void:
 	if _errors.is_empty():
-		print("check_learning_report: OK (Übersicht, Kinderwechsel, Historie, CSV/MD-Export)")
+		print("check_learning_report: OK (Bericht, Seiten, Kinderwechsel, Historie, CSV/MD-Export)")
 		quit(0)
 		return
 	for error in _errors:

@@ -7,6 +7,9 @@ Fläche angelegt, deren Rand aus gespiegelten Bildkanten besteht und weich
 gezeichnet wird. So füllt der Hintergrund auch 16:10-, 4:3- und 20:9-Bildschirme,
 ohne dass die Szene doppelt erscheint oder UI-Elemente abgeschnitten werden.
 
+Der Hauptmenü-Hintergrund hat seit Dezember 2026 einen *gemalten* Rand und
+wird mit `tools/generate_home_painted_bleed.py` erzeugt, nicht hier.
+
 Aufruf:
     python3 tools/generate_screen_bleed.py
 """
@@ -26,10 +29,6 @@ BLUR_RADIUS = 26
 FEATHER_RADIUS = 56
 
 TARGETS = (
-    (
-        ROOT / "assets" / "ui" / "home" / "home_bg_garden_mainmenu_baked.webp",
-        ROOT / "assets" / "ui" / "home" / "home_bg_garden_mainmenu_bleed.webp",
-    ),
     (
         ROOT / "assets" / "ui" / "fuehrerschein" / "bg_journey_medien.webp",
         ROOT / "assets" / "ui" / "fuehrerschein" / "bg_journey_medien_bleed.webp",

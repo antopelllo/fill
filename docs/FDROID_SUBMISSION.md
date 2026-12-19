@@ -1,6 +1,6 @@
 # F-Droid-Einreichung: Copy-and-paste
 
-Vorher `tools/set_repo_url.sh` ausführen und den Tag `v1.3.1` pushen.
+Vorher `tools/set_repo_url.sh` ausführen und den Tag `v1.4.0` pushen.
 Das RFP-Issue #4891 ist angelegt; dort den neuen Tag/Kommentar ergänzen.
 
 ## RFP-Issue (Text)
@@ -20,17 +20,22 @@ Das RFP-Issue #4891 ist angelegt; dort den neuen Tag/Kommentar ergänzen.
 - **Category:** Education
 - **Source:** https://github.com/antopelllo/fill
 - **Mirror:** (optional) https://codeberg.org/DEINNAME/fill
-- **Tag:** v1.3.1
-- **Version:** 1.3.1 (versionCode 11)
+- **Tag:** v1.4.0
+- **Version:** 1.4.0 (versionCode 12)
 
 ### Beschreibung
 
 Fill ist eine kindgerechte Lern-App für Vorschule bis Klasse 4. Sie übt
 Mathematik, Deutsch, Englisch, erste Programmierkonzepte, Sachunterricht und
-Medienkompetenz – mit Vorlesefunktion, echten Tierstimmen und drei Minigames.
-Die App ist vollständig offline nutzbar, zeigt keine Werbung, sammelt keine
-Daten und hat keine Internet-Berechtigung. Auf Android wird die System-TTS
-verwendet; Piper/espeak-ng ist nicht in der APK.
+Medienkompetenz – mit Vorlesefunktion, echten Tierstimmen und drei
+handgezeichneten Minigames. **Fills Wimmelwelt** bietet fünf Wasserfarben-
+Szenen mit Hörsuche, Wissenskarten und Wimmel-Werkstatt für eigene Bilder.
+Der neue Limonaden-Garten führt mit Namensschildern, Wimmel-Tür und
+beschrifteter Leiste durch die App; der Elternbereich enthält Lernbericht,
+Kompetenz-Heatmap, Wochenplan und Export für bis zu vier Kinder. Die App ist
+vollständig offline nutzbar, zeigt keine Werbung, sammelt keine Daten und hat
+keine Internet-Berechtigung. Auf Android wird die System-TTS verwendet;
+Piper/espeak-ng ist nicht in der APK.
 
 ### Build
 
@@ -41,7 +46,7 @@ verwendet; Piper/espeak-ng ist nicht in der APK.
 
 ### Lizenzen
 
-- Quellcode und eigene Pixelart: MIT (`LICENSE`)
+- Quellcode, eigene Pixelart und eigene Lern-Musik: MIT (`LICENSE`)
 - Mit Recraft erstellte Kunst-Assets: Fill Art License 1.0
   (`LICENSES/FILL-ART-LICENSE-1.0.txt`); Nutzung, Bearbeitung, Weitergabe und
   kommerzielle Nutzung erlaubt, kein Training von KI-Modellen mit den Assets.
@@ -63,6 +68,28 @@ eine Einzelfallentscheidung. Der Quellcode bleibt MIT.
 Keine Tracking-/Werbefeatures. Der Code ist MIT; die Kunst-Assets stehen unter
 der Fill Art License 1.0. Falls F-Droid die FAL als „Non-Free Asset“ einstuft,
 ist das die einzige Einschränkung.
+```
+
+## Kommentar zum RFP-Issue #4891 (1.4.0)
+
+```markdown
+Update: Fill 1.4.0 ist veröffentlicht.
+
+- Tag: v1.4.0
+- Version: 1.4.0 (versionCode 12)
+- Änderungen: neu aufgebautes Hauptmenü mit Namensschildern, Wimmel-Tür und
+  beschrifteter Leiste; Elternbereich mit Lernbericht in Alltagssprache,
+  Kompetenz-Heatmap, adaptivem Wochenplan und Export; Fills Wimmelwelt mit
+  fünf Szenen, Hörsuche und Wimmel-Werkstatt; handgezeichnete Minigames mit
+  eigenen Musik-Loops und 20 neuen Sounds; gemalte Bildränder für alle
+  Formate; Standardlautstärke 20 % für Musik und Systemtöne.
+- Lizenzen: Quellcode und eigene Lern-Musik MIT; Recraft-Kunst-Assets unter
+  Fill Art License 1.0 (Weitergabe und kommerzielle Nutzung erlaubt, kein
+  KI-Training).
+- Android weiterhin ohne Internet-Berechtigung, ohne Tracking, System-TTS.
+
+Die aktualisierten Metadaten liegen im Repo unter
+`fdroid/org.fill.learning.yml` (Build für v1.4.0/versionCode 12).
 ```
 
 ## Kommentar zum RFP-Issue #4891 (1.3.1)

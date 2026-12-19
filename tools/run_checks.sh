@@ -76,6 +76,8 @@ FILL_SAVE_DIR="$CHECK_TMP/home-hud" timeout 120 "$GODOT_BIN" --headless --path .
   --script res://tools/check_home_hud.gd
 FILL_SAVE_DIR="$CHECK_TMP/home-icons" timeout 120 "$GODOT_BIN" --headless --path . \
   --script res://tools/check_home_icons.gd
+FILL_SAVE_DIR="$CHECK_TMP/home-world" timeout 120 "$GODOT_BIN" --headless --path . \
+  --script res://tools/check_home_world.gd
 FILL_SAVE_DIR="$CHECK_TMP/multichild" timeout 120 "$GODOT_BIN" --headless --path . \
   --script res://tools/check_multichild.gd
 FILL_SAVE_DIR="$CHECK_TMP/report-save" FILL_REPORT_DIR="$CHECK_TMP/reports" \
@@ -101,6 +103,8 @@ FILL_SAVE_DIR="$CHECK_TMP/minigame-animations" timeout 120 "$GODOT_BIN" --headle
   res://tools/test_minigame_animations.tscn
 FILL_SAVE_DIR="$CHECK_TMP/lemon-jump" timeout 120 "$GODOT_BIN" --headless --path . \
   --script res://tools/check_lemon_jump.gd
+FILL_SAVE_DIR="$CHECK_TMP/fill-flight" timeout 120 "$GODOT_BIN" --headless --path . \
+  --script res://tools/check_fill_flight.gd
 FILL_SAVE_DIR="$CHECK_TMP/spot-error" timeout 120 "$GODOT_BIN" --headless --path . \
   --script res://tools/check_spot_error.gd
 FILL_SAVE_DIR="$CHECK_TMP/learn-quiz" timeout 120 "$GODOT_BIN" --headless --path . \

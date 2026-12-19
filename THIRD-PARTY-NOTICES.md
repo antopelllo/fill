@@ -25,6 +25,7 @@ Die folgenden Bestandteile gehören Dritten und stehen unter eigenen Lizenzen.
 | fill_tts.js (gebündelte Browser-Brücke) | `assets/tts/web/` | MIT | ONNX Runtime Web, piper-tts-web, piper-wasm, Piper; Hinweise am Datei-Ende, `LICENSES/MIT-WebTTS.txt` |
 | Tierstimmen | `assets/audio/animals/` | CC0 1.0, Public Domain, CC BY 3.0, CC BY 4.0 | Quellen, Urheber und Lizenzen: `LICENSES/ANIMAL-SOUNDS.md`, maschinenlesbar: `data/animal_sounds.json` |
 | Geräusche | `assets/audio/sounds/` | CC0 1.0 | Quellen und Lizenzen: `LICENSES/SOUNDS.md`, maschinenlesbar: `data/animal_sounds.json` |
+| Wimmel-Suchgeräusche | `assets/audio/wimmel/` (9 weitere Töne aus `animals/` und `sounds/` wiederverwendet) | CC0 1.0, CC BY-SA 3.0, CC BY-SA 4.0, Public Domain | Quellen, Urheber, Bearbeitung und Lizenz pro Datei: `LICENSES/WIMMEL_SOUNDS.md` |
 | Recraft-basierte Kunst-Assets | `assets/mascot/`, `assets/ui/home/`, `assets/ui/fuehrerschein/`, `assets/ui/minigames/`, `assets/wimmel/` | Fill Art License 1.0 | Dateiliste: `LICENSES/ART-ASSETS.md`; Nutzung/Weitergabe erlaubt, kein KI-Training |
 
 Die eigene Lern-Musik „Fill's Lernzeit“ ist keine Fremdkomponente. Sie ist
@@ -70,6 +71,26 @@ Haus-Klingel, Computer-Tastatur und Herzschlag). Alle stehen unter
 **CC0 1.0**; Urheber müssen nicht genannt werden. Quellen, Titel und
 Bearbeitung: `LICENSES/SOUNDS.md`; maschinenlesbar:
 `data/animal_sounds.json`.
+
+## Wimmel-Suchgeräusche (Hörsuche)
+
+Für die Hörsuche in Fills Wimmelwelt liegen 16 neue Aufnahmen unter
+`assets/audio/wimmel/`; neun weitere Töne werden aus `assets/audio/animals/`
+und `assets/audio/sounds/` wiederverwendet. 13 neue Dateien stammen von
+**BigSoundBank.com** und stehen unter **CC0 1.0**. Drei neue Dateien stammen
+von **Wikimedia Commons**:
+
+- `wimmel_buntspecht.ogg`: „Great Spotted Woodpecker drum.ogg“ von
+  **T.Voekler**, **CC BY-SA 3.0** (bearbeitet; Datei unter CC BY-SA 3.0).
+- `wimmel_rehe.ogg`: „Male roe deer growl.ogg“ von **1bumer**,
+  **CC BY-SA 4.0** (bearbeitet; Datei unter CC BY-SA 4.0).
+- `wimmel_schulglocke.ogg`: „Old school bell 4.ogg“ von **ezwa**
+  (PDSounds Nr. 691), **Public Domain**.
+
+Die übrigen 13 neuen Dateien sind CC0 1.0. Quellen, Urheber, Bearbeitung,
+Lizenz-URLs und die Zuordnung zu den fünf Szenen stehen in
+`LICENSES/WIMMEL_SOUNDS.md`; die bearbeiteten CC-BY-SA-Dateien stehen unter
+derselben Lizenzversion wie ihre Originale.
 
 ## Piper-Paket (Web-Release: enthalten; Android: nicht; Linux: optional)
 

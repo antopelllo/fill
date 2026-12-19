@@ -58,7 +58,7 @@ func flap() -> void:
 	if not alive:
 		return
 	velocity_y = FLAP_VELOCITY
-	SFXManager.play("jump")
+	SFXManager.play("mg_flap")
 	_flame_boost = 1.0
 	if _burst != null:
 		_burst.restart()

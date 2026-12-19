@@ -9,7 +9,9 @@ Klickflächen werden in Godot darübergelegt.
 
 | Datei | Größe | Verwendung |
 |---|---|---|
-| `home_bg_garden_mainmenu_bleed.webp` | 3456×1944 | **aktiver Bildschirmhintergrund**: 2560×1440-Sicherheitsbereich + weicher Rand für 16:10, 4:3 und 20:9 |
+| `home_bg_garden_mainmenu_bleed.webp` | 3456×1944 | **aktiver Bildschirmhintergrund**: 2560×1440-Sicherheitsbereich (unverändert) + **mit Recraft weitergemalter Rand** für 16:10, 4:3 und 20:9 |
+| `source/mainmenu_outpaint_recraft.webp` | 4096×2286 | Recraft-Rohbild des weitergemalten Gartens (nicht im Build, `.gdignore`) |
+| `source/mainmenu_outpaint_input.webp` | 1728×972 | Eingabe fürs Weitermalen: Bühne 1280×720 mittig auf weißem Rand |
 | `home_bg_garden_mainmenu_baked.webp` | 2752×1536 | 16:9-Sicherheitsbereich der Hauptmenü-Bühne: ausgewähltes Gartenbild mit sechs leeren Schildern + Stand/Fill/leerem Weiter-Schild – ohne Schrift/Icons/UI |
 | `home_bg_garden_mainmenu.webp` | 2752×1536 | ausgewähltes Quellbild mit den sechs leeren Schildern (ohne Stand/Fill/CTA) |
 | `home_bg_garden_baked.webp` | 2560×1440 | vorherige Baked Stage, nur noch Altbestand |
@@ -23,13 +25,14 @@ Klickflächen werden in Godot darübergelegt.
 | `icons/animated/source/` | 1024×1024 | Recraft-Rohbilder und Freisteller (nicht im Build, `.gdignore`) |
 | `world/glow_soft.png` | 512×512 | Fokus-/Hover-Glow der Code-Overlays |
 | `tools/generate_home_mainmenu_stage.py` | – | reproduzierbare Komposition der aktiven Hauptmenü-Bühne |
-| `tools/generate_screen_bleed.py` | – | erzeugt den übergroßen Bildschirmhintergrund mit gespiegeltem, weichem Rand |
+| `tools/generate_home_painted_bleed.py` | – | erzeugt den Hauptmenü-Hintergrund: richtet den gemalten Recraft-Rand auf die Bühne aus, gleicht Farben an und blendet nur an der Bühnenkante weich über |
+| `tools/generate_screen_bleed.py` | – | Spiegel-/Unschärfe-Rand für die übrigen Bühnen (Führerschein, Lernraum) |
 
 ### Icon-Animationen
 
 - Die sechs Schilder tragen standardmäßig **nur ihr Fächer-Icon**, keinen
-  Titel. Die Namen bleiben in `HomeView._world_button_configs()` als
-  `label`/`spoken_label` für Tooltip, Vorlesen und Barrierefreiheit erhalten.
+  Titel. Die Namen stehen als `sign_label`/`sign_spoken_label` im Inspector
+  des jeweiligen Schilds für Tooltip, Vorlesen und Barrierefreiheit.
 - Wiedereinblenden: in der jeweiligen Schild-Konfiguration
   `"show_label": true` setzen. Die Label-Rechtecke und Schriftgrößen bleiben
   dafür unverändert im Code; zusätzlich greift automatisch
@@ -68,15 +71,24 @@ Klickflächen werden in Godot darübergelegt.
   - kleines oberes Wandbrett am Cottage: Code
   - größeres unteres Wandbrett am Cottage: Englisch
   - Blumenschild unten rechts: Medien (große Fläche); der kleine Namensplate
-    darunter ist jetzt der Button **„Lektionen“** und öffnet `MyLessonsView`
-- Die Fächer-Beschriftungen sind vorerst ausgeblendet (`show_label: false`),
-  damit das Icon allein auf dem Schild wirkt. Die Bezeichnungen bleiben für
-  Tooltip/Vorlesen/Barrierefreiheit erhalten und können mit `show_label: true`
-  schnell wieder eingeblendet werden.
+    darunter ist das Namensschild **„Medien“**
+- Die Fächernamen stehen auf eigenen Namensschildern unter den Schildern;
+  das Icon behält so die volle Schildfläche (`show_label` bleibt `false`).
 - Das Weiter-Schild unten mittig ist zusätzlich in die Bühne komponiert.
 - Die sieben Schilder im Bild sind **leer**; es gibt keinen eingebrannten Text.
-- Die Positionen und Schriftflächen stehen in `HomeView.gd` unter
-  `_world_button_configs()` und in der CTA-Konfiguration.
+- **Bearbeiten im Godot-Editor:** Die komplette Hauptmenü-Bühne (Hintergrund,
+  Fill, Deko-Flächen, Fächer-Schilder, Namensschilder, Medien-Brett,
+  Wimmel-Tür, Weiter-Schild mit Inhalt, Sprechblase und die obere Leiste)
+  steht als echte Szene in `src/core_ui/HomeView.tscn` und lässt sich dort
+  frei verschieben. Die Positionen werden nicht mehr im Code überschrieben.
+  - Jedes Fächer-Schild ist ein `HomeSignOverlay`; Icon, Flächen (`icon_rect`,
+    `label_rect` …), Label und Hover-Art stehen im Inspector unter „Schild“.
+  - Namensschilder sind `HomeNameTag`-Knoten mit Label, `ProgressTrack` und
+    `ProgressFill`; `subject_id` verbindet sie mit dem Fach.
+  - Deko-Flächen heißen `Decor_*`; ihr Kind `FxAnchor` (Marker2D) bestimmt,
+    wo der Effekt beim Antippen erscheint.
+  - `HomeView.gd` verdrahtet die Knoten nur noch und füllt dynamische Werte
+    (Name, Münzen, Tagesziel-Zitronen, Fortschritt, Themen-Titel).
 - Der Lektionen-Button und das Weiter-Schild bleiben text-only; das
   Lektionen-Schild ist zu schmal für ein Icon.
 - Die Fortschrittsbalken sind vorerst nur visuell ausgeschaltet; die
@@ -120,15 +132,29 @@ die Szene doppelt erscheint oder HUD/Schalter beschnitten werden.
 - **Hauptmenü-Bühne:** `home_bg_garden_mainmenu_baked.webp` nur über
   `tools/generate_home_mainmenu_stage.py` neu bauen, damit Stand/Fill/CTA und
   die sieben Schildpositionen zu den Code-Overlays passen. Danach
-  `python3 tools/generate_screen_bleed.py` laufen lassen, damit
-  `home_bg_garden_mainmenu_bleed.webp` wieder zum Sicherheitsbereich passt.
+  `python3 tools/generate_home_painted_bleed.py` laufen lassen. Ändert sich
+  die Bühne stark, muss auch der gemalte Rand neu entstehen (Recraft
+  `image_edit` mit `source/mainmenu_outpaint_input.webp`) und
+  `OUTPAINT_STAGE_BOX` im Skript neu bestimmt werden.
 - **Text/Icon/Fortschritt:** Nie in die Bühne backen. Immer über
   `HomeSignOverlay` in Godot; so bleiben Lesbarkeit, Skalierung, Vorlesen und
   der Showcase-Reigen steuerbar.
 - **Sieben Schilder:** exakt sechs Fächer (Deutsch, Mathe, Englisch,
   Sachunterricht, Code, Medien) plus ein leeres Weiter-Schild. Der kleine
-  Namensplate unter dem Medien-Blumenschild ist der zusätzliche
-  „Lektionen“-Button (`HomeView._build_lessons_sign`), kein neues Dekoschild.
+  Namensplate unter dem Medien-Blumenschild ist das **Namensschild „Medien“**
+  (`HomeView._build_medien_plate`). „Lektionen“ sitzt seit Dezember 2026 in
+  der oberen Leiste – vorher wirkte das Brett wie die Beschriftung der Kamera.
+- **Namensschilder:** Alle anderen Fächer tragen ein kleines Papier-/Holz-
+  Namensschild mit Fortschrittsbalken (`HomeNameTag`-Knoten `Tag*` unter
+  `Stage`). Tippen öffnet das Fach.
+- **Wimmel-Tür:** Die Baumtür ist ein Eingang in Fills Wimmelwelt
+  (`WIMMEL_DOOR_RECT`, Namensschild „Wimmelwelt“).
+- **Deko:** Boot, Leuchtturm, Limonadenstand, Fenster und Zitronenhaufen
+  reagieren beim Antippen kurz (Ton + Wellen/Leuchten/Zitronen;
+  `DECOR_SPOTS`). „Bewegung reduzieren“ dämpft die Effekte.
+- **Weiter-Schild:** Fach-Icon, „Weiter“, aktuelles Thema und ein grüner
+  Start-Knopf, der sanft „atmet“. Fill zeigt darüber eine Sprechblase
+  („Weiter mit Mathe?“).
 - **Sachunterricht:** Im ausgewählten Bild ist es der Stumpf-Schild; die
   optionale Beschriftung ist zweizeilig („Sach- / unterricht“), damit sie in
   die kleine Fläche passt. Der Fallen-Log-Kandidat ist separat vorhanden, aber

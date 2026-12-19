@@ -46,6 +46,16 @@ def check_image(path: str, expected_size: list) -> None:
             )
 
 
+def check_sound(sound_path: str, where: str) -> None:
+    if not sound_path.startswith("res://assets/audio/"):
+        fail(f"Ungültiger Tonpfad ({where}): {sound_path}")
+    audio_file = resolve_res(sound_path)
+    if not audio_file.is_file() or audio_file.stat().st_size <= 0:
+        fail(f"Tondatei fehlt oder ist leer ({where}): {sound_path}")
+    if audio_file.suffix.lower() not in {".ogg", ".wav", ".mp3"}:
+        fail(f"Unerwartetes Audioformat ({where}): {sound_path}")
+
+
 def check_scene(path: Path) -> int:
     try:
         task = json.loads(path.read_text(encoding="utf-8"))
@@ -84,6 +94,9 @@ def check_scene(path: Path) -> int:
         fact = str(item.get("fact", ""))
         if len(fact) > MAX_FACT:
             fail(f"Fact von {item_id} ist zu lang ({len(fact)}): {path}")
+        sound_path = str(item.get("sound", "")).strip()
+        if sound_path:
+            check_sound(sound_path, f"{path}: {item_id}")
         hitbox = item.get("hitbox")
         if not isinstance(hitbox, dict):
             fail(f"Item {item_id} ohne hitbox: {path}")
@@ -126,6 +139,9 @@ def check_scene(path: Path) -> int:
         seen_missions.add(mission_id)
         if not str(mission.get("prompt", "")).strip():
             fail(f"Mission {mission_id} ohne Prompt: {path}")
+        mode = str(mission.get("mode", "find")).strip().lower() or "find"
+        if mode not in {"find", "listen"}:
+            fail(f"Mission {mission_id} hat unbekannten Modus {mode}: {path}")
         targets = mission.get("targets", [])
         if not isinstance(targets, list) or not 2 <= len(targets) <= 12:
             fail(f"Mission {mission_id} braucht 2–12 Ziele: {path}")
@@ -135,6 +151,11 @@ def check_scene(path: Path) -> int:
             item = seen[str(target)]
             if not str(item.get("fact", "")).strip():
                 fail(f"Ziel {target} hat keinen Fakt: {path}")
+            if mode == "listen":
+                sound_path = str(item.get("sound", "")).strip()
+                if not sound_path:
+                    fail(f"Ziel {target} braucht für den Hör-Auftrag einen Ton: {path}")
+                check_sound(sound_path, f"{path}: {mission_id}/{target}")
     print(f"OK: {task['id']} ({len(seen)} Objekte, {len(missions)} Missionen)")
     return len(seen)
 

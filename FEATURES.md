@@ -404,6 +404,15 @@ braucht keine Münze. Der Eltern-Toggle blockiert Start und Retry.
   der Mini-Spiele und nutzt die gesamte Bildschirmfläche.
 - **Wissenskarten:** Jeder Fund öffnet einen Bildausschnitt und einen kurzen,
   automatisch vorgelesenen Fakt. „Nochmal hören“ und optional „Mehr erfahren“.
+- **Hörsuche:** Jede der fünf Szenen hat einen eigenen Auftrag „Hörsuche“ mit
+  fünf natürlichen Suchgeräuschen (z. B. Dampflokomotive, Buntspecht,
+  Baustelle, Wasserrad, Filmklappe). Das Spiel spielt den Ton ab; das Kind
+  sucht das passende Ding im Bild. Die Zielkarten zeigen in diesem Modus
+  keine Bilder/Namen, sondern Ton-Symbole; „Ton abspielen“ wiederholt den
+  aktuellen Ton. Ein falscher Ton öffnet keine Wissenskarte, sondern gibt
+  einen freundlichen Hinweis. 16 neue Aufnahmen unter `assets/audio/wimmel/`
+  (CC0, CC BY-SA 3.0/4.0, Public Domain), 9 bestehende CC0-Töne
+  wiederverwendet; Quellen in `LICENSES/WIMMEL_SOUNDS.md`.
 - **Fortschritt:** Sterne (3/2/1 nach Tipps), einmalige Münzen, Resume,
   child-scoped Save-Bereich `wimmel`, Fundbuch.
 - **Eltern-Wimmel-Werkstatt:** Bildimport (PNG/JPG/WebP, lokal, EXIF-Strip),
@@ -415,26 +424,43 @@ braucht keine Münze. Der Eltern-Toggle blockiert Start und Retry.
   Browser-Dateibrücke getestet ist.
 - **Fünf Launch-Szenen:** alle mit `nano_banana_pro_4k` aus der Hafen-Referenz
   erzeugt (Quelle je 5504×3072, 40 Credits; Laufzeitfassung 2560×1429):
-  „Am Hafen“ (Klasse 2, 20 Ziele / 5 Aufträge, inkl. „Genau hinschauen“ mit
-  sechs kleinen Dingen), „Wald und Wiese“ (Klasse 2, 15 Ziele / 3 Aufträge),
-  „Unsere Stadt“ (Klasse 3, 13 Ziele / 3 Aufträge), „Wasser, Energie und
-  Klima“ (Klasse 4, 13 Ziele / 4 Aufträge) und „Medienwerkstatt“ (Klasse 3,
-  16 Ziele / 3 Aufträge). Alle 18 Aufträge und 77 Ziele sind mit Fakten,
-  Hotspots und Zielvorschauen im Katalog. Zwei zuvor getestete Szenen
-  („Fills bunter Garten“, „Auf dem Bauernhof“) wurden verworfen und entfernt.
+  „Am Hafen“ (Klasse 2, 20 Ziele / 6 Aufträge, inkl. „Genau hinschauen“ und
+  „Hörsuche“), „Wald und Wiese“ (Klasse 2, 15 Ziele / 4 Aufträge), „Unsere
+  Stadt“ (Klasse 3, 13 Ziele / 4 Aufträge), „Wasser, Energie und Klima“
+  (Klasse 4, 13 Ziele / 5 Aufträge) und „Medienwerkstatt“ (Klasse 3,
+  16 Ziele / 4 Aufträge). Alle 23 Aufträge (davon 5 Hörsuchen mit je
+  5 Geräuschen) und 77 Ziele sind mit Fakten, Hotspots und Zielvorschauen im
+  Katalog. Zwei zuvor getestete Szenen („Fills bunter Garten“, „Auf dem
+  Bauernhof“) wurden verworfen und entfernt.
 
 ### Fill Flight (`highscores.fill_flight`)
 
-- Tap/Maus/Space = Hüpfen, Permadeath bei Röhre oder Boden.
+- Tap/Maus/Space = Hüpfen, Permadeath bei Röhre, Biene oder Boden.
 - 3-2-1-Countdown, Pause (Button, Esc/P), Medaillen (Bronze 5, Silber 15,
   Gold 30) und „Neuer Bestwert!“.
-- Prozedurale Röhren: Lücken werden mit steigendem Score schmaler, Röhren
-  schneller und schwingen ab Score 5 vertikal; die ersten Röhren sind ruhig.
-- Sammel-Zitronen in den Lücken geben +1 Punkt; Partikel, Trail, Screenshake
+- Handgezeichnete Röhren (`pipe_body.png` + `pipe_cap.png`): Lücken werden
+  mit steigendem Score schmaler und das Tempo steigt moderat
+  (160–260 px/s). Die untere Röhre reicht immer bis unter den Bildschirmrand
+  und schwebt auch beim Schwingen nicht. Nur jede 5. Röhre schwingt vertikal,
+  mit eigener Phase und fester Frequenz; beim Passieren/Score-Wechsel springt
+  keine Röhre in der Position.
+- **Bienen-Gegner** (`bee.png`, 60 × 44 px, Trefferfläche 40 × 28 px):
+  startet zwischen zwei Röhren (nicht gleichzeitig mit ihnen; erste nach 6 s,
+  danach alle 6,5–9,5 s), fliegt mit dem Röhrentempo nach links und schwingt
+  sanft auf und ab. Berührung beendet das Spiel sofort (Game Over).
+- Himmel-Deko aus Handzeichnungen: `balloon.png` in `FlightDecor` (statt
+  Code-Ballon) und zwei langsam driftende Wolken (`cloud_1.png`,
+  `cloud_2.png`) in der `Clouds`-Ebene hinter Röhren und Fill.
+- Sammel-Zitronen in den Lücken geben +1 Punkt und nutzen die große
+  handgezeichnete Zitrone (`pickup_lemon.png`, ca. 27 × 52 px statt des
+  früheren Mini-Icons; Trefferbox 38 × 56 px); Partikel, Trail, Screenshake
   und roter Treffer-Blitz beim Tod.
 - Neue Recraft-Bühne (Zitronengarten/Hügel) plus animierter Fill:
   Flugpose mit Jetpack, Flamme und Rauch bei jedem Tipp, Neigung und
   Squash. Start mit traurigem Fill im Game-Over.
+- Audio: eigener Loop `minigame_flight_loop.ogg` (120 BPM, D-Dur) und
+  Mini-Game-Sounds `mg_flap`, `mg_pipe`, `mg_lemon`, `mg_hit` sowie
+  Countdown/„Los!“ (`mg_countdown`, `mg_go`).
 
 ### Lemon Jump (`highscores.lemon_jump`)
 
@@ -442,20 +468,32 @@ braucht keine Münze. Der Eltern-Toggle blockiert Start und Retry.
 - Steuerung: Pfeiltasten/A/D oder große Touch-Buttons links/rechts;
   auf Android zusätzlich per Neigungssensor (Gerät nach links/rechts kippen).
   Bildschirmrand-Wrapping.
-- Prozedurale Plattformen: statisch (grün, mit Gras), beweglich (blau,
-  schwingt horizontal), zerbrechlich (orange, bricht nach einem Sprung),
-  Federplattform (pink, stärkerer Sprung, ab Score 140).
-- Sterne über Plattformen geben +2; perfekte Landungen in der Plattformmitte
-  geben +2 und einen höheren Sprung; alle 250 Höhenpunkte ein Meilenstein.
+- Handgezeichnete Plattformen (`assets/ui/minigames/sprites/`): statisch
+  (Grasplattform `platform_static.png`), beweglich (Wolkenplattform
+  `platform_moving.png`, schwingt horizontal und ist begehbar),
+  zerbrechlich (angerissene Grasplattform `platform_breakable.png`, bricht
+  nach einem Sprung), Federplattform (gebogene rosa Plattform
+  `platform_spring.png`, stärkerer Sprung, ab Score 140). Alle sichtbaren
+  Plattformen sind benutzbar; es gibt keine wolkenförmige Deko im
+  Hintergrund. Dazu flattert ein handgezeichneter Schmetterling
+  (`butterfly.png`, `ButterflyDecor.gd`) im Garten-Hintergrund.
+- Handgezeichneter Sammelstern (`star_pickup.png`, +2) und seltene
+  Bonuszitrone (`pickup_lemon.png`, +4, Sound `mg_lemon`). Perfekte
+  Landungen in der Plattformmitte geben +2 und einen höheren Sprung; alle
+  250 Höhenpunkte ein Meilenstein.
 - 3-2-1-Countdown, Pause (Button/Esc/P), Medaillen (80/200/400), „Neuer
   Bestwert!“, Kamerashake und Wolken-Parallaxe.
 - Android-Neigung: `Input.get_gravity()` liefert die screen-relative
-  Links-rechts-Achse; 0,35 s Kalibrierung beim Start, Deadzone und weiche
-  Rückstellung. Ohne Sensordaten erscheinen automatisch die Touch-Buttons.
+  Links-rechts-Achse; zusätzlich ist `input_devices/sensors/enable_accelerometer`
+  aktiv und dient als tiefpassgefilterter Fallback auf Geräten ohne
+  Gravitationssensor. 0,35 s Kalibrierung beim Start, Deadzone, weiche
+  Rückstellung; ohne Sensordaten erscheinen automatisch die Touch-Buttons.
 - Kamera folgt nur nach oben; Sturz unter den Bildschirm beendet das Spiel.
 - Score = Höhe + Bonus; Bestwert unter `highscores.lemon_jump`.
-- Audio: `jump` beim Abprallen, `spring` auf der Feder, `break` beim Zerbrechen,
-  `fall` beim Sturz.
+- Audio: eigener Loop `minigame_jump_loop.ogg` (126 BPM, G-Dur) und
+  Mini-Game-Sounds `mg_jump` beim Abprallen, `mg_spring` auf der Feder,
+  `mg_break` beim Zerbrechen, `mg_fall` beim Sturz, `mg_star` für Sterne,
+  `mg_perfect` für Perfekt-Landungen und `mg_milestone` für Meilensteine.
 - Neue Recraft-Gartenbühne und animierter Fill: Seitenlaufpose, die für
   links/rechts gespiegelt wird, eigene Sprungpose in der Luft, Lauf-Bob,
   Neigung, Sprungstaub und Lande-Squash. Die Spielbreite folgt dem
@@ -464,12 +502,20 @@ braucht keine Münze. Der Eltern-Toggle blockiert Start und Retry.
 ### Fill Catcher (`highscores.fill_catcher`)
 
 - Fill bewegt sich am unteren Rand: Pfeiltasten/A/D, Touch-Buttons, Finger-
-  Ziehen oder Tippen. Auf Android zusätzlich per **Gyro-/Neigungssensor**
-  (Kalibrierung, Deadzone, weiche Rückstellung); Touch und Pfeile bleiben
-  parallel nutzbar. Neue Limonadenstand-Bühne, Atem-Bob und weicher
-  Bodenschatten.
-- Fallende Objekte: Zitrone +1, Stern +2, Münze +3, goldene Zitrone +5 und
-  +1 Leben, Stachel-Hindernis −1 Leben.
+  Ziehen oder Tippen. Auf Android zusätzlich per **Neigungs-/Gravitationssensor**
+  mit Beschleunigungssensor-Fallback (Kalibrierung, Deadzone, weiche
+  Rückstellung); Touch und Pfeile bleiben parallel nutzbar. Neue
+  Limonadenstand-Bühne, Atem-Bob und weicher Bodenschatten.
+- Fallende Objekte: Zitrone +1, Stern +2, Münze +3 (als handgezeichnete
+  Münze `assets/ui/minigames/sprites/item_coin.png`), goldene Zitrone +5 und
+  +1 Leben (handgezeichnet mit Krone `item_golden.png`), handgezeichnete
+  Bombe als Hindernis (`item_obstacle.png`) −1 Leben. Die Lebensanzeige
+  nutzt drei handgezeichnete Herzen (`heart_full.png`/`heart_empty.png` in
+  `HeartArt.gd`). Dieselbe Münze ersetzt als
+  `assets/ui/icon_coin.png` die frühere Pixelart-Münze app-weit (HUD in Fill
+  Flight, Lemon Jump, Fill Catcher und Mini-Spiele-Hub, Hauptmenü/Home,
+  Lektionen, Code-Runner, Münzbelohnung) und wird linear mit Mipmaps
+  gefiltert.
 - Combo: aufeinanderfolgende Fänge erhöhen den Multiplikator bis ×5; ab 12
   Fängen startet der 6-Sekunden-**Fieber-Modus** (doppelte Punkte, Gold-Tint).
   Die beste Serie steht im Ergebnis.
@@ -478,9 +524,11 @@ braucht keine Münze. Der Eltern-Toggle blockiert Start und Retry.
   roter Blitz bei Treffern, Hintergrund mit Sonne, Wolken und Theke.
 - 30-Sekunden-Timer oder 3 Leben; bei 0 Leben oder Zeitablauf ist das Spiel
   vorbei.
-- Audio: `point` beim Fangen von Zitrone/Stern, `coin` bei Münzen, `success`
-  bei der goldenen Zitrone, `hit` bei Hindernissen, `error` beim letzten Leben,
-  `gameover`-Fanfare bei Zeitablauf.
+- Audio: eigener Loop `minigame_catcher_loop.ogg` (112 BPM, F-Dur) und
+  Mini-Game-Sounds `mg_catch_lemon`/`mg_catch_star` beim Fangen von
+  Zitrone/Stern, `mg_coin` bei Münzen, `mg_golden` bei der goldenen Zitrone,
+  `mg_hit` bei Hindernissen, `mg_error` beim letzten Leben, `mg_fever` beim
+  Fieber-Start und `mg_fanfare` bei Zeitablauf.
 - Eigene Marktstand-Bühne: Zeltdach mit Streifen, Lichterkette, Gläser, Korb
   und Sonne; Zeitbalken oben, Leben als drei Herzen, Drag-/Tipp-Hinweis und
   Fieber-/Serien-Anzeige.
@@ -651,7 +699,17 @@ braucht keine Münze. Der Eltern-Toggle blockiert Start und Retry.
 
 - Prozedurale Retro-Sounds ohne Binärdateien: `click`, `pop`, `success`,
   `error`, `coin`, `jump`, `point`, `hit`.
-- Minigame-Erweiterungen: `spring`, `break`, `fall`, `catch`, `gameover`.
+- Minigame-Erweiterungen (prozedural): `spring`, `break`, `fall`, `catch`,
+  `gameover`; werden von den drei Mini-Games nicht mehr direkt verwendet.
+- **Mini-Game-Sounds:** 20 eigene, mit Ardour exportierte OGG-Effekte unter
+  `assets/audio/minigames/mg_*.ogg` (`mg_countdown`, `mg_go`, `mg_flap`,
+  `mg_pipe`, `mg_lemon`, `mg_jump`, `mg_spring`, `mg_break`, `mg_fall`,
+  `mg_star`, `mg_perfect`, `mg_milestone`, `mg_catch_lemon`, `mg_catch_star`,
+  `mg_coin`, `mg_golden`, `mg_hit`, `mg_error`, `mg_fever`, `mg_fanfare`).
+  `SFXManager` sucht zuerst in `res://assets/audio/minigames/` und erst
+  danach unter `res://assets/audio/`; die allgemeinen Built-in-Töne für
+  Lektionen/UI bleiben unverändert. Details:
+  `assets/audio/minigames/README.md`.
 - Eigene Dateien unter `res://assets/audio/<name>.ogg` bzw. `.wav` überschreiben
   den Built-in-Sound; Lautstärke über `SFXManager.set_volume()` in
   `settings.sfx_volume` oder den Eltern-Regler.
@@ -677,17 +735,26 @@ braucht keine Münze. Der Eltern-Toggle blockiert Start und Retry.
 - **Lern-Loop „Fill's Lernzeit“:** `assets/audio/music/fill_study_loop.ogg`,
   72 s, 80 BPM, C-Dur, nahtlos loopbar. Eigene synthetische Produktion ohne
   Samples (Rhodes, Bass, Marimba, Fläche, leise Drums, Vinyl-Textur).
+- **Mini-Game-Loops:** `minigame_flight_loop.ogg` (32,0 s, 120 BPM, D-Dur),
+  `minigame_jump_loop.ogg` (45,7 s, 126 BPM, G-Dur) und
+  `minigame_catcher_loop.ogg` (42,9 s, 112 BPM, F-Dur), jeweils nahtlos
+  loopbar, −16,0 LUFS und True Peak ≤ −1 dBFS. Eigene synthetische Stems,
+  in Ardour 9 gemischt und exportiert (`~/FillAudioArdour`); die Spiele
+  wechseln über `MusicManager.play_track("flight"|"jump"|"catcher")` und
+  kehren im `_exit_tree` zu `"study"` zurück.
 - Startet als Autoload `MusicManager` mit 2,5 s Fade-in; läuft über
   Szenenwechsel hinweg weiter.
 - Lautstärke über `MusicManager.set_volume()` / `settings.music_volume`,
   Eltern-Regler **Ton → Musik**. Die App mischt die Musik etwa 9 dB leiser
-  als die Effekt-Spur.
-- Bearbeitbare MIDI-Quelle: `music_source/fill_study_loop.mid` (u. a. für
-  Ardour). Reproduktion: `tools/generate_study_music.py`; Details:
-  `assets/audio/music/README.md`. Lizenz: MIT, Copyright (c) 2026 Fill
-  contributors; Lizenztext `LICENSES/MUSIC.md` und
-  `assets/audio/music/LICENSE`.
-- Test: `tools/check_audio.gd` prüft Datei, Loop-Flag, Länge und Regler.
+  als die Effekt-Spur; der Regler gilt für alle Loops.
+- Reproduktion: `tools/generate_study_music.py` (Lern-Loop, MIDI unter
+  `music_source/fill_study_loop.mid`) und `tools/generate_minigame_audio.py`
+  (Mini-Game-Musik und `mg_*`-Sounds); Details:
+  `assets/audio/music/README.md` und `assets/audio/minigames/README.md`.
+  Lizenz: MIT, Copyright (c) 2026 Fill contributors; Lizenztext
+  `LICENSES/MUSIC.md` und `assets/audio/music/LICENSE`.
+- Test: `tools/check_audio.gd` prüft Dateien, Loop-Flags, Längen,
+  Mini-Game-Sounds, Track-Wechsel und Regler.
 
 ## 7. Minigame-Hub
 

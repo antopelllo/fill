@@ -60,6 +60,10 @@ Posen unter der FAL setzt die schriftliche Freigabe des Auftraggebers voraus
 - `assets/ui/home/home_bg_garden_baked.webp`
 - `assets/ui/home/home_bg_garden_mainmenu.webp`
 - `assets/ui/home/home_bg_garden_mainmenu_baked.webp`
+- `assets/ui/home/home_bg_garden_mainmenu_bleed.webp` (Rand mit Recraft
+  weitergemalt, `tools/generate_home_painted_bleed.py`)
+- `assets/ui/home/source/mainmenu_outpaint_recraft.webp`,
+  `assets/ui/home/source/mainmenu_outpaint_input.webp` (nicht im Build)
 - `assets/ui/home/garden_bg_watercolor.webp`
 - `assets/ui/home/candidates/garden_bg_watercolor_b.webp`
 - `assets/ui/home/candidates/home_bg_garden_signs_blank.webp`
@@ -67,8 +71,13 @@ Posen unter der FAL setzt die schriftliche Freigabe des Auftraggebers voraus
 - `assets/ui/home/candidates/sach_fallen_log_sign_blank.png`
 - `assets/ui/home/sign_frame_wood.png`
 
+- `assets/ui/icon_lektionen_gezeichnet.png`,
+  `assets/ui/icon_wiederholen_gezeichnet.png` (Recraft `image_edit` im Stil
+  der handgezeichneten Leisten-Icons; Rohbilder unter `assets/ui/source/`)
+
 Herkunft: Recraft `recraftv4_1_raster` im Stil `Fill Watercolor Storybook`,
-`image_edit` (`nano_banana_pro`) und eigene Kompositionen
+`image_edit` (`nano_banana_pro`, für Rand und Leisten-Icons `nano_banana_2p1`)
+und eigene Kompositionen
 (`tools/generate_home_baked_stage.py`,
 `tools/generate_home_mainmenu_stage.py`). Die Baked Stages enthalten
 zusätzlich den vom Auftraggeber gelieferten Limonadenstand (siehe Abschnitt 3).
@@ -189,10 +198,12 @@ Herkunft: Die drei Hub-Cover wurden im Dezember 2026 mit Recraft
 gebracht. Für Lemon Jump waren wegen eines doppelten Mundes im ersten
 Entwurf zwei Korrekturversuche nötig (14 + 1 + 14 = 29 Credits); das finale
 Cover wurde am Gesicht geprüft. Die übrigen Screenshots/Kompositionen sind eigene und enthalten
-FAL-Assets. Die beiden Store-Bühnen wurden mit Recraft `recraftv3_raster` im Stil
-`Fill Wasserfarben Storybook` erzeugt; Schrift und Fill-Posen wurden mit
-`tools/generate_store_graphics.py` lokal komponiert. Für die enthaltenen
-Kunst-Assets gilt die FAL; die Komposition selbst ist eine eigene Leistung.
+FAL-Assets. Die beiden Store-Grafiken werden mit
+`tools/generate_store_graphics.py` aus der Wimmel-Szene „Am Hafen“
+(`assets/wimmel/scenes/hafen.webp`, Recraft) und Noto Sans lokal komponiert;
+die früheren Recraft-Bühnen unter `store/source/*watercolor*.webp` bleiben als
+Reserve. Für die enthaltenen Kunst-Assets gilt die FAL; die Komposition selbst
+ist eine eigene Leistung.
 
 ### 2.8 Mini-Game-Hintergründe
 
@@ -266,8 +277,12 @@ Dateien sind eigene Arbeiten und stehen unter MIT:
 - `assets/ui/subjects/**`
 - `assets/ui/profile/**`
 - `assets/ui/icon_*.png`, `assets/ui/icon_app*.png`, `assets/ui/logo_fill.png`
-  (davon `assets/ui/icon_herz_gezeichnet.png`: handgezeichnet von
-  Antonino Filippello)
+  (davon `assets/ui/icon_herz_gezeichnet.png` und
+  `assets/ui/icon_stern_gezeichnet.png`: handgezeichnet von
+  Antonino Filippello; `assets/ui/icon_gamepad_gezeichnet.png` und
+  `assets/ui/icon_lock_gezeichnet.png`: handgezeichnet vom
+  Projektauftraggeber; ausgenommen `assets/ui/icon_lektionen_gezeichnet.png`
+  und `assets/ui/icon_wiederholen_gezeichnet.png`, siehe unten)
 - `store/icon-512.png` (eigener App-Icon-Export)
 - `assets/ui/home/icons/*.png` (ältere flache Fächer-Icons; die animierten
   Wasserfarben-Icons unter `assets/ui/home/icons/animated/**` stehen unter

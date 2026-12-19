@@ -128,6 +128,7 @@ func _check_pause(game_path: String) -> void:
 	game.call("_pause_game")
 	await get_tree().process_frame
 	_check(get_tree().paused, lab + ": Pause pausiert den Szenenbaum nicht")
+	_check(not game.can_process(), lab + ": Spiel läuft trotz Pause weiter (process_mode)")
 	var pause_layer := game.get("_pause_layer") as Control
 	_check(pause_layer != null and pause_layer.visible, lab + ": Pause-Overlay fehlt")
 	if pause_layer == null or not pause_layer.visible:
@@ -143,6 +144,7 @@ func _check_pause(game_path: String) -> void:
 		await get_tree().process_frame
 		_check(not get_tree().paused, lab + ": Weiter hebt die Pause nicht auf (Klick kommt nicht an)")
 		_check(not pause_layer.visible, lab + ": Pause-Overlay bleibt nach Weiter sichtbar")
+		_check(game.can_process(), lab + ": Spiel läuft nach Weiter nicht weiter")
 
 	# „Zum Menü“ liegt im selben Pause-Layer und erbt PROCESS_MODE_ALWAYS;
 	# wenn „Weiter“ den Klick durch das pausierte Cabinet bekommt, gilt das

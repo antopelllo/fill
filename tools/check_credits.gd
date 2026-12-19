@@ -53,11 +53,11 @@ func _run() -> void:
 	else:
 		var dashboard := dashboard_scene.instantiate()
 		root.add_child(dashboard)
-		var side := dashboard.get_node_or_null("RootMargin/VBox/Main/SideScroll/Side") as VBoxContainer
+		var settings := dashboard.get_node_or_null("RootMargin/VBox/Pages/SettingsScroll")
 		var about_button: Button = null
-		if side != null:
-			for child in side.get_children():
-				if child is Button and str(child.get("text")) == "Über Fill & Lizenzen":
+		if settings != null:
+			for child in settings.find_children("*", "Button", true, false):
+				if str(child.get("text")) == "Über Fill & Lizenzen":
 					about_button = child
 		if about_button == null:
 			errors.append("Button „Über Fill & Lizenzen“ fehlt im Elternbereich.")
@@ -90,13 +90,13 @@ func _run() -> void:
 			errors.append("Barrierefreiheits-Schalter fehlen im Elternbereich.")
 		else:
 			dashboard.call("_on_reduced_motion_pressed")
-			if not sm.is_reduced_motion() or reduced.text != "An":
+			if not sm.is_reduced_motion() or not bool(reduced.get("is_on")):
 				errors.append("Bewegung-reduzieren-Schalter speichert nicht.")
 			dashboard.call("_on_reduced_motion_pressed")
 			if sm.is_reduced_motion():
 				errors.append("Bewegung-reduzieren lässt sich nicht zurücksetzen.")
 			dashboard.call("_on_autoplay_pressed")
-			if not sm.is_tts_autoplay() or autoplay.text != "An":
+			if not sm.is_tts_autoplay() or not bool(autoplay.get("is_on")):
 				errors.append("Vorlese-Schalter speichert nicht.")
 			dashboard.call("_on_autoplay_pressed")
 			var break_select: OptionButton = dashboard.get("_break_select")

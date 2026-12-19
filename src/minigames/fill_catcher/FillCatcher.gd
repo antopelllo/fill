@@ -14,11 +14,13 @@ const SPAWN_START := 0.75
 const SPAWN_MIN := 0.42
 const FALL_SPEED_START := 230.0
 const FALL_SPEED_MAX := 430.0
-const TILT_DEADZONE := 0.045
-const TILT_MAX := 0.42
+const TILT_DEADZONE := 0.03
+const TILT_MAX := 0.34
 const TILT_SMOOTHING := 14.0
 const TILT_CALIBRATION_TIME := 0.35
 const TILT_SENSOR_TIMEOUT := 1.2
+const TILT_GRAVITY_FILTER := 14.0
+const TILT_ACCEL_FILTER := 7.0
 
 const FILL_WAVE := preload("res://assets/mascot/fill_wave.png")
 const FILL_CHEER := preload("res://assets/mascot/fill_cheer.png")
@@ -60,6 +62,7 @@ var _tilt_calibration_left := 0.0
 var _tilt_calibration_sum := 0.0
 var _tilt_calibration_count := 0
 var _tilt_missing_time := 0.0
+var _tilt_filtered := Vector3.ZERO
 
 @onready var game_area: Control = $GameArea
 @onready var player: TextureRect = $GameArea/Player
@@ -85,6 +88,7 @@ var _tilt_missing_time := 0.0
 
 
 func _ready() -> void:
+	MusicManager.play_track("catcher")
 	_rng.randomize()
 	_tilt_supported = OS.get_name() == "Android"
 	_tilt_active = _tilt_supported
@@ -306,13 +310,13 @@ func _handle_catch(item: FallingItem) -> void:
 		if _fever_left > 0.0:
 			_end_fever()
 		_update_hud()
-		SFXManager.play("hit")
+		SFXManager.play("mg_hit")
 		GameFx.shake(game_area, 10.0, 0.3)
 		GameFx.flash(self, Color(1.0, 0.2, 0.2, 0.3), 0.3)
 		GameFx.burst(game_area, center, Color("#E53935"), 16, 220.0, 5.0)
 		_flash_player()
 		if _lives <= 0:
-			SFXManager.play("error")
+			SFXManager.play("mg_error")
 			_end_game(false, false)
 		return
 	_combo += 1
@@ -338,11 +342,13 @@ func _handle_catch(item: FallingItem) -> void:
 			burst_color = Color("#FFD700")
 	GameFx.burst(game_area, center, burst_color, 12, 180.0, 4.0)
 	if item.kind == FallingItem.Kind.COIN:
-		SFXManager.play("coin")
+		SFXManager.play("mg_coin")
 	elif item.kind == FallingItem.Kind.GOLDEN:
-		SFXManager.play_success()
+		SFXManager.play("mg_golden")
+	elif item.kind == FallingItem.Kind.STAR:
+		SFXManager.play("mg_catch_star")
 	else:
-		SFXManager.play("point")
+		SFXManager.play("mg_catch_lemon")
 	_spawn_floating_points(center, points)
 	if item.kind == FallingItem.Kind.GOLDEN:
 		if _lives < MAX_LIVES:
@@ -394,7 +400,7 @@ func _end_game(time_up: bool, play_fanfare: bool) -> void:
 	_end_time_up = time_up
 	player.texture = FILL_CHEER if time_up else FILL_SAD
 	if play_fanfare:
-		SFXManager.play("gameover")
+		SFXManager.play("mg_fanfare")
 	_fever_left = 0.0
 	if _fever_tint != null:
 		var fever_tween := create_tween()
@@ -622,6 +628,7 @@ func _notification(what: int) -> void:
 
 
 func _exit_tree() -> void:
+	MusicManager.play_track("study")
 	GameKit.stop_voice()
 	if get_tree() != null:
 		get_tree().paused = false
@@ -675,10 +682,32 @@ static func tilt_axis_from_gravity(gravity: Vector3, zero_roll: float = 0.0) -> 
 	return strength if delta > 0.0 else -strength
 
 
+func _read_tilt_vector(delta: float) -> Vector3:
+	# Primär der Gravitationssensor; auf Geräten ohne TYPE_GRAVITY (oder wenn
+	# er 0 liefert) fallback auf den fast überall vorhandenen Beschleunigungs-
+	# sensor mit Tiefpass, damit die Neigung auch dort funktioniert.
+	var gravity := Input.get_gravity()
+	if gravity.length_squared() >= 0.01:
+		if _tilt_filtered.length_squared() < 0.01:
+			_tilt_filtered = gravity
+		else:
+			_tilt_filtered = _tilt_filtered.lerp(gravity, clampf(delta * TILT_GRAVITY_FILTER, 0.0, 1.0))
+		return _tilt_filtered
+	var accel := Input.get_accelerometer()
+	if accel.length_squared() >= 0.01:
+		if _tilt_filtered.length_squared() < 0.01:
+			_tilt_filtered = accel
+		else:
+			_tilt_filtered = _tilt_filtered.lerp(accel, clampf(delta * TILT_ACCEL_FILTER, 0.0, 1.0))
+		return _tilt_filtered
+	_tilt_filtered = Vector3.ZERO
+	return Vector3.ZERO
+
+
 func _update_tilt(delta: float) -> void:
 	if not _tilt_supported:
 		return
-	var gravity := Input.get_gravity()
+	var gravity := _read_tilt_vector(delta)
 	if gravity.length_squared() < 0.01:
 		_tilt_missing_time += delta
 		if _tilt_missing_time >= TILT_SENSOR_TIMEOUT:
@@ -707,7 +736,7 @@ func _start_tilt_calibration() -> void:
 	_tilt_calibration_sum = 0.0
 	_tilt_calibration_count = 0
 	_tilt_axis = 0.0
-	var gravity := Input.get_gravity()
+	var gravity := _read_tilt_vector(1.0)
 	if gravity.length_squared() > 0.01:
 		_tilt_zero = gravity.x / gravity.length()
 
@@ -737,7 +766,6 @@ func _begin_play() -> void:
 		return
 	_state = State.PLAYING
 	_start_tilt_calibration()
-	SFXManager.play("pop")
 	if _tilt_supported and _tilt_active:
 		GameKit.show_touch_hint($HUD, "Neige dein Gerät oder ziehe Fill!", "tilt", 230.0)
 	else:
@@ -771,7 +799,7 @@ func _reset_combo() -> void:
 func _start_fever() -> void:
 	_fever_left = 6.0
 	_fever_cooldown = 8.0
-	SFXManager.play_success()
+	SFXManager.play("mg_fever")
 	GameFx.flash(self, Color(1.0, 0.85, 0.2, 0.25), 0.3)
 	GameFx.burst(game_area, player.position + player.size * 0.5, FillTheme.YELLOW, 20, 260.0, 5.0)
 	var tween := create_tween()

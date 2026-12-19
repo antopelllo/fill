@@ -117,6 +117,7 @@ func _make_image_button(texture: Texture2D, label_text: String) -> Button:
 	if texture != null:
 		var image = TextureRect.new()
 		image.texture = texture
+		FillTheme.apply_icon_filter(image, texture)
 		image.anchor_left = 0.5
 		image.anchor_top = 0.5
 		image.anchor_right = 0.5
@@ -382,6 +383,7 @@ func _make_icon_group(texture: Texture2D, count: int, dimmed: bool) -> HBoxConta
 		mark.accessibility_name = "Bild abstreichen"
 		var icon = TextureRect.new()
 		icon.texture = texture
+		FillTheme.apply_icon_filter(icon, texture)
 		icon.anchor_right = 1.0
 		icon.anchor_bottom = 1.0
 		icon.offset_left = 4.0

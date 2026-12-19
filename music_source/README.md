@@ -14,5 +14,17 @@ Audiodateien aus `assets/audio/`.
 Erzeugt von `tools/generate_study_music.py`; Details:
 `assets/audio/music/README.md`.
 
+## Mini-Game-Musik & -Sounds
+
+Die drei Mini-Game-Loops (`minigame_flight_loop.ogg`,
+`minigame_jump_loop.ogg`, `minigame_catcher_loop.ogg`) und die 20
+Soundeffekte unter `assets/audio/minigames/` werden von
+`tools/generate_minigame_audio.py` vollständig synthetisch erzeugt und in
+echten Ardour-9-Projekten gemischt und exportiert. Die bearbeitbaren
+Ardour-Projekte mit Stems, Fadern und Master-Gain liegen standardmäßig unter
+`~/FillAudioArdour` (per `FILL_ARDOUR_DIR` änderbar) und werden nicht ins
+Repository gelegt. Details: `assets/audio/music/README.md` und
+`assets/audio/minigames/README.md`.
+
 **Lizenz:** MIT, Copyright (c) 2026 Fill contributors. Volltext:
 `LICENSES/MUSIC.md` und `assets/audio/music/LICENSE`.

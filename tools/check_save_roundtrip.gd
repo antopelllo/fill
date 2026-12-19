@@ -48,6 +48,10 @@ func _normalize(value: Variant, today: String) -> Variant:
 				result[out_key] = "<DYNAMIC>"
 			elif key in ["pin_salt", "pin_hash"]:
 				result[out_key] = "<PIN>"
+			elif key == "weekday" and (value as Dictionary)[raw_key] is String:
+				result[out_key] = "<WEEKDAY>"
+			elif key == "date" and (value as Dictionary)[raw_key] is String:
+				result[out_key] = "<TODAY>" if str((value as Dictionary)[raw_key]) == today else "<DATE>"
 			else:
 				result[out_key] = _normalize((value as Dictionary)[raw_key], today)
 		return result

@@ -3,8 +3,13 @@ MIT License
 Copyright (c) 2026 Fill contributors
 
 This license applies to the original music in this directory, especially
-`fill_study_loop.ogg` ("Fill's Lernzeit"), and to the related arrangement
-files under `music_source/`. No third-party samples are included.
+`fill_study_loop.ogg` ("Fill's Lernzeit"), the three mini-game loops
+`minigame_flight_loop.ogg`, `minigame_jump_loop.ogg` and
+`minigame_catcher_loop.ogg`, the mini-game sound effects under
+`assets/audio/minigames/`, and to the related arrangement files under
+`music_source/`. No third-party samples are included. All tracks and
+sound effects are original synthetic productions, mixed and rendered with
+Ardour.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

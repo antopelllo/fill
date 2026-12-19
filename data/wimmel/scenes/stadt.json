@@ -97,7 +97,8 @@
 			],
 			"fact": "Die Feuerwehr hilft bei Bränden und Unfällen. Sie rettet auch Tiere und sperrt Gefahrenstellen ab.",
 			"fact_more": "Feuerwehrleute üben regelmäßig. Ihre Schutzjacken, Helme und Atemgeräte schützen sie vor Hitze und Rauch.",
-			"wrong_hint": ""
+			"wrong_hint": "",
+			"sound": "res://assets/audio/sounds/feuerwehrmann.ogg"
 		},
 		{
 			"id": "schule",
@@ -117,7 +118,8 @@
 			],
 			"fact": "In der Schule lernen Kinder lesen, schreiben und rechnen. Die Glocke läutet zum Beginn und zur Pause.",
 			"fact_more": "In der Schule gibt es Klassenzimmer, eine Turnhalle und oft einen Schulhof zum Spielen.",
-			"wrong_hint": ""
+			"wrong_hint": "",
+			"sound": "res://assets/audio/wimmel/wimmel_schulglocke.ogg"
 		},
 		{
 			"id": "bus",
@@ -137,7 +139,8 @@
 			],
 			"fact": "Der Bus bringt viele Menschen gemeinsam durch die Stadt. An der Haltestelle steigen Fahrgäste ein und aus.",
 			"fact_more": "Busse fahren nach einem Fahrplan. Wer einsteigt, braucht ein Ticket und lässt ältere Menschen gern zuerst aussteigen.",
-			"wrong_hint": ""
+			"wrong_hint": "",
+			"sound": "res://assets/audio/wimmel/wimmel_bus.ogg"
 		},
 		{
 			"id": "arztpraxis",
@@ -240,7 +243,8 @@
 			],
 			"fact": "Der Polizist hilft Kindern beim Überqueren der Straße. Er achtet darauf, dass Autos anhalten und alle sicher ankommen.",
 			"fact_more": "Die Polizei hilft bei Unfällen, sucht vermisste Menschen und sorgt dafür, dass Regeln eingehalten werden.",
-			"wrong_hint": ""
+			"wrong_hint": "",
+			"sound": "res://assets/audio/wimmel/wimmel_polizeipfeife.ogg"
 		},
 		{
 			"id": "bike_helmet",
@@ -281,7 +285,8 @@
 			],
 			"fact": "Auf der Baustelle bauen Arbeiter ein neues Haus oder eine Mauer. Ein Kran hebt schwere Steine nach oben.",
 			"fact_more": "Auf Baustellen gelten Sicherheitsregeln. Helme und Warnwesten schützen die Menschen vor Verletzungen.",
-			"wrong_hint": ""
+			"wrong_hint": "",
+			"sound": "res://assets/audio/wimmel/wimmel_baustelle.ogg"
 		}
 	],
 	"missions": [
@@ -324,6 +329,21 @@
 				"baustelle"
 			],
 			"hint": "Schau zur Feuerwehr, zur Arztpraxis, zur Bäckerei und zur Baustelle."
+		},
+		{
+			"id": "hoeren",
+			"label": "Hörsuche",
+			"mode": "listen",
+			"prompt": "Höre den Ton und finde das passende Ding.",
+			"spoken": "Höre den Ton und finde das passende Ding.",
+			"targets": [
+				"feuerwehr",
+				"polizist",
+				"schule",
+				"bus",
+				"baustelle"
+			],
+			"hint": "Höre den Ton noch einmal und schau genau ins Bild."
 		}
 	],
 	"quiz": [],

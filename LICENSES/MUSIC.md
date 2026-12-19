@@ -3,16 +3,23 @@
 **Lizenz:** MIT
 **Copyright (c) 2026 Fill contributors**
 
-Diese Lizenz gilt für die eigene Lern-Musik:
+Diese Lizenz gilt für die eigene Musik und die Mini-Game-Soundeffekte:
 
-- `assets/audio/music/fill_study_loop.ogg`
+- `assets/audio/music/fill_study_loop.ogg` („Fill's Lernzeit“)
+- `assets/audio/music/minigame_flight_loop.ogg`
+- `assets/audio/music/minigame_jump_loop.ogg`
+- `assets/audio/music/minigame_catcher_loop.ogg`
+- `assets/audio/minigames/mg_*.ogg`
 - `music_source/fill_study_loop.mid`
 - die zugehörigen Arrangement- und Notendaten in `music_source/`
 
-Der Track ist eine eigene, vollständig synthetische Produktion. Es wurden
-keine fremden Samples verwendet. Erzeugung, Aufbau und Bearbeitung sind in
-`assets/audio/music/README.md` dokumentiert; der Generator
-`tools/generate_study_music.py` steht als Quellcode ebenfalls unter MIT.
+Alle Tracks und Sounds sind eigene, vollständig synthetische Produktionen.
+Es wurden keine fremden Samples verwendet. Erzeugung, Aufbau und Bearbeitung
+sind in `assets/audio/music/README.md` und
+`assets/audio/minigames/README.md` dokumentiert; die Generatoren
+`tools/generate_study_music.py` und `tools/generate_minigame_audio.py`
+stehen als Quellcode ebenfalls unter MIT. Die Mini-Game-Musik und -Sounds
+wurden mit Ardour 9 gemischt und exportiert.
 
 ## MIT License
 

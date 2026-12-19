@@ -258,7 +258,7 @@ static func countdown(parent: Control, on_done: Callable) -> void:
 		label.pivot_offset = pivot
 		label.scale = Vector2(0.55, 0.55)
 		label.modulate.a = 1.0
-		SFXManager.play("click")
+		SFXManager.play("mg_go" if text == "Los!" else "mg_countdown")
 		var tween := label.create_tween()
 		tween.set_parallel(true)
 		tween.tween_property(label, "scale", Vector2.ONE, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)

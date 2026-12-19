@@ -80,7 +80,14 @@ func _run() -> void:
 			elif background.texture == null or not background.texture.resource_path.ends_with("_bleed.webp"):
 				errors.append("HomeView: Der Hintergrund nutzt nicht das Bleed-Asset.")
 			if node.get("_lessons_button") == null:
-				errors.append("HomeView: Der Lektionen-Button unter Medien fehlt.")
+				errors.append("HomeView: Der Lektionen-Button in der oberen Leiste fehlt.")
+			if node.get("_wimmel_button") == null:
+				errors.append("HomeView: Die Wimmelwelt-Tür fehlt.")
+			if node.get("_medien_plate") == null:
+				errors.append("HomeView: Das Medien-Namensschild fehlt.")
+			var tags: Dictionary = node.get("_name_tags")
+			if tags == null or tags.size() < 5:
+				errors.append("HomeView: Namensschilder an den Fächern fehlen.")
 		node.queue_free()
 		await process_frame
 		checked += 1

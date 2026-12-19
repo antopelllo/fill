@@ -1,16 +1,30 @@
 class_name LearningReport
 extends Control
 
-signal child_change_requested(child_id: String)
-signal add_child_requested
+## Lernbericht im Elternbereich.
+##
+## Oben steht das Wichtigste in Alltagssprache (Ampel, Fächer, Stärken und
+## Übungsbedarf, Lernwoche). Wochenplan, einzelne Aufgaben, Klassen-Übersicht
+## und Export liegen unter "Mehr Details".
 
 const DAYS := 7
-const HEAT_COLUMNS := ["V", "K1", "K2", "K3", "K4"]
+const HEAT_COLUMNS := ["Vorschule", "Klasse 1", "Klasse 2", "Klasse 3", "Klasse 4"]
 const GRADE_LABELS := ["Vorschule", "Klasse 1", "Klasse 2", "Klasse 3", "Klasse 4"]
 
+const MASCOTS := {
+	"super": preload("res://assets/mascot/fill_cheer.png"),
+	"good": preload("res://assets/mascot/fill_wave.png"),
+	"practice": preload("res://assets/mascot/fill_thinking.png"),
+	"help": preload("res://assets/mascot/fill_point.png"),
+	"none": preload("res://assets/mascot/fill_idle.png"),
+}
+
 var _content: VBoxContainer
+var _target: VBoxContainer
 var _report_scroll: TouchScrollContainer
-var _child_option: OptionButton
+var _details_box: VBoxContainer
+var _details_button: Button
+var _details_expanded := false
 var _export_status: Label
 var _last_export_path := ""
 var _last_markdown := ""
@@ -37,12 +51,19 @@ func _ready() -> void:
 	SaveManager.children_changed.connect(_request_rebuild)
 	SaveManager.data_loaded.connect(_request_rebuild)
 	SaveManager.data_reset.connect(_request_rebuild)
+	if SaveManager.has_signal("child_switched"):
+		SaveManager.child_switched.connect(_on_child_switched)
 	AnalyticsManager.analytics_updated.connect(_on_analytics_updated)
 	ReviewManager.review_changed.connect(_request_rebuild)
 	_rebuild()
 
 
 func _on_analytics_updated(_subject_id: String) -> void:
+	_request_rebuild()
+
+
+func _on_child_switched(_child_id: String) -> void:
+	_last_export_path = ""
 	_request_rebuild()
 
 
@@ -58,7 +79,11 @@ func _rebuild() -> void:
 		return
 	_rebuild_queued = false
 	_building = true
+	var previous_scroll := 0
+	if is_instance_valid(_report_scroll):
+		previous_scroll = _report_scroll.scroll_vertical
 	for child in get_children():
+		remove_child(child)
 		child.queue_free()
 	_report_scroll = TouchScrollContainer.new()
 	_report_scroll.name = "ReportScroll"
@@ -67,20 +92,44 @@ func _rebuild() -> void:
 	_report_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_report_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
 	add_child(_report_scroll)
+	var margin := MarginContainer.new()
+	margin.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	margin.add_theme_constant_override("margin_left", 4)
+	margin.add_theme_constant_override("margin_right", 16)
+	margin.add_theme_constant_override("margin_top", 4)
+	margin.add_theme_constant_override("margin_bottom", 20)
+	_report_scroll.add_child(margin)
 	_content = VBoxContainer.new()
 	_content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_content.add_theme_constant_override("separation", 14)
-	_report_scroll.add_child(_content)
+	_content.add_theme_constant_override("separation", 16)
+	margin.add_child(_content)
+	_target = _content
 
-	_build_header()
-	_build_kpis()
-	_build_weekly_plan()
+	_build_summary()
+	_build_subjects()
+	_build_strengths_needs()
 	_build_trend()
-	_build_strengths_weaknesses()
+	_build_details_toggle()
+
+	_details_box = VBoxContainer.new()
+	_details_box.name = "Details"
+	_details_box.add_theme_constant_override("separation", 16)
+	_details_box.visible = _details_expanded
+	_content.add_child(_details_box)
+	_target = _details_box
+	_build_weekly_plan()
 	_build_weak_tasks()
 	_build_heatmap()
-	_build_footer()
+	_build_export_card()
+	_target = _content
 	_building = false
+	if previous_scroll > 0:
+		_restore_scroll.call_deferred(previous_scroll)
+
+
+func _restore_scroll(value: int) -> void:
+	if is_instance_valid(_report_scroll):
+		_report_scroll.scroll_vertical = value
 
 
 func _subjects() -> Array[Dictionary]:
@@ -123,161 +172,517 @@ func _grade_label(grade: int) -> String:
 	return GRADE_LABELS[clampi(grade, 0, 4)]
 
 
-func _build_header() -> void:
-	var card := _card(Color.WHITE)
-	_content.add_child(card)
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 14)
-	card.add_child(row)
-	var title_box := VBoxContainer.new()
-	title_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	title_box.add_theme_constant_override("separation", 2)
-	row.add_child(title_box)
-	var title := Label.new()
-	title.text = "Wochenreport"
-	FillTheme.style_title(title, 26, FillTheme.TEAL_DEEP)
-	title_box.add_child(title)
-	var subtitle := Label.new()
-	subtitle.text = "Die letzten 7 Tage · %s · %s" % [
-		SaveManager.get_profile_name(),
-		_grade_label(_current_grade())
-	]
-	FillTheme.style_label(subtitle, 14, FillTheme.MUTED, false)
-	title_box.add_child(subtitle)
-
-	var child_box := VBoxContainer.new()
-	child_box.custom_minimum_size = Vector2(190, 0)
-	child_box.add_theme_constant_override("separation", 2)
-	row.add_child(child_box)
-	var child_label := Label.new()
-	child_label.text = "Kind"
-	FillTheme.style_label(child_label, 12, FillTheme.MUTED, true)
-	child_box.add_child(child_label)
-	_child_option = OptionButton.new()
-	_child_option.custom_minimum_size = Vector2(190, 42)
-	_child_option.focus_mode = Control.FOCUS_ALL
-	_child_option.add_theme_font_override("font", FillTheme.bold_font())
-	_child_option.add_theme_font_size_override("font_size", 15)
-	_child_option.add_theme_color_override("font_color", FillTheme.TEAL_DEEP)
-	_child_option.add_theme_stylebox_override("normal", FillTheme.rounded_style(Color("#F1F7F8"), 18, 10, 4))
-	_child_option.add_theme_stylebox_override("hover", FillTheme.rounded_style(Color("#E4F2F4"), 18, 10, 4))
-	_child_option.add_theme_stylebox_override("pressed", FillTheme.rounded_style(Color("#D5EAED"), 18, 10, 4))
-	_child_option.item_selected.connect(_on_child_selected)
-	child_box.add_child(_child_option)
-	_refresh_child_option()
-
-	var export_box := VBoxContainer.new()
-	export_box.custom_minimum_size = Vector2(178, 0)
-	export_box.add_theme_constant_override("separation", 4)
-	row.add_child(export_box)
-	var export_button := Button.new()
-	export_button.text = "Bericht exportieren"
-	export_button.custom_minimum_size = Vector2(178, 42)
-	export_button.focus_mode = Control.FOCUS_ALL
-	export_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	FillTheme.apply_button_skin(export_button, FillTheme.TEAL_STRONG, FillTheme.WHITE, 18)
-	FillTheme.style_button_text(export_button, 14, FillTheme.WHITE)
-	export_button.pressed.connect(_export_report)
-	export_box.add_child(export_button)
-	var copy_button := Button.new()
-	copy_button.text = "Text kopieren"
-	copy_button.custom_minimum_size = Vector2(178, 32)
-	copy_button.focus_mode = Control.FOCUS_ALL
-	copy_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	FillTheme.apply_button_skin(copy_button, Color("#E8F8FA"), FillTheme.TEAL_DEEP, 16)
-	FillTheme.style_button_text(copy_button, 13, FillTheme.TEAL_DEEP)
-	copy_button.pressed.connect(_copy_report)
-	export_box.add_child(copy_button)
-
-	_export_status = Label.new()
-	_export_status.text = "Alle Daten bleiben auf diesem Gerät."
-	_export_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	FillTheme.style_label(_export_status, 12, FillTheme.MUTED, false)
-	_content.add_child(_export_status)
-
-	if _last_export_path.is_empty():
-		_export_status.text = "Alle Daten bleiben auf diesem Gerät."
-	else:
-		_export_status.text = "Zuletzt exportiert: %s" % _last_export_path
-
-
-func _refresh_child_option() -> void:
-	if _child_option == null:
-		return
-	_child_option.clear()
-	var active_id := SaveManager.get_active_child_id()
-	var selected := 0
-	var index := 0
-	for child in SaveManager.get_child_profiles():
-		var child_id := str(child.get("id", ""))
-		var text := "%s · %s" % [
-			str(child.get("name", "Kind")),
-			_grade_label(int(child.get("grade", 0)))
-		]
-		_child_option.add_item(text)
-		_child_option.set_item_metadata(index, child_id)
-		if child_id == active_id:
-			selected = index
-		index += 1
-	_child_option.set_block_signals(true)
-	_child_option.select(selected)
-	_child_option.set_block_signals(false)
-	_child_option.tooltip_text = "Aktives Kind wechseln"
-
-
-func _on_child_selected(index: int) -> void:
-	var child_id := str(_child_option.get_item_metadata(index))
-	if child_id.is_empty() or child_id == SaveManager.get_active_child_id():
-		return
-	SFXManager.play_click()
-	if not SaveManager.switch_child(child_id):
-		_export_status.text = "Kind konnte nicht gewechselt werden."
-		return
-	_last_export_path = ""
-
-
-func _build_kpis() -> void:
-	var totals := SaveManager.get_recent_totals(DAYS)
-	var questions := int(totals.get("questions", 0))
-	var correct := int(totals.get("correct", 0))
-	var accuracy := 0.0 if questions <= 0 else float(correct) / float(questions)
-	var time_seconds := int(totals.get("time_seconds", 0))
-	var active_days := int(totals.get("active_days", 0))
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 10)
-	_content.add_child(row)
-	row.add_child(_kpi("Aufgaben", str(questions), FillTheme.TEAL_STRONG, "in 7 Tagen"))
-	row.add_child(_kpi("Richtig", "%d %%" % int(round(accuracy * 100.0)), FillTheme.SUCCESS, "%d richtige Antworten" % correct))
-	row.add_child(_kpi("Lernzeit", _format_short_time(time_seconds), FillTheme.PURPLE, "Ø %s pro Tag" % _format_short_time(int(round(float(time_seconds) / float(DAYS))))))
-	row.add_child(_kpi("Aktive Tage", "%d/%d" % [active_days, DAYS], FillTheme.LEMON_DARK, "Tage mit Aktivität"))
-
-
-func _kpi(label_text: String, value_text: String, accent: Color, hint: String) -> PanelContainer:
+func _card(color: Color = Color.WHITE) -> PanelContainer:
 	var card := PanelContainer.new()
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	card.add_theme_stylebox_override("panel", FillTheme.rounded_style(Color("#F7FAFB"), 18, 14, 10))
+	card.add_theme_stylebox_override("panel", ParentUI.card_style(color))
+	return card
+
+
+# --- ① Das Wichtigste in einem Satz -------------------------------------------
+
+func _week_numbers(days: Array[Dictionary]) -> Dictionary:
+	var result := {"questions": 0, "correct": 0, "time_seconds": 0, "active_days": 0}
+	for day in days:
+		var q := int(day.get("questions", 0))
+		var t := int(day.get("time_seconds", 0))
+		result["questions"] = int(result["questions"]) + q
+		result["correct"] = int(result["correct"]) + int(day.get("correct", 0))
+		result["time_seconds"] = int(result["time_seconds"]) + t
+		if q > 0 or t > 0:
+			result["active_days"] = int(result["active_days"]) + 1
+	return result
+
+
+func _summary_data() -> Dictionary:
+	var all_days := SaveManager.get_recent_days(DAYS * 2)
+	var previous: Array[Dictionary] = []
+	var current: Array[Dictionary] = []
+	for index in all_days.size():
+		if index < all_days.size() - DAYS:
+			previous.append(all_days[index])
+		else:
+			current.append(all_days[index])
+	var now := _week_numbers(current)
+	var before := _week_numbers(previous)
+	var questions := int(now["questions"])
+	var correct := int(now["correct"])
+	var accuracy := 0.0 if questions <= 0 else float(correct) / float(questions)
+	var name := SaveManager.get_profile_name()
+	var key := "none"
+	var headline := ""
+	if questions <= 0 and int(now["time_seconds"]) <= 0:
+		if AnalyticsManager.get_total_questions() <= 0:
+			headline = "Noch keine Lerndaten"
+		else:
+			key = "practice"
+			headline = "%s hat diese Woche noch nicht gelernt." % name
+	elif questions < ParentUI.MIN_QUESTIONS:
+		key = "good"
+		headline = "%s hat diese Woche angefangen." % name
+	else:
+		key = ParentUI.rating_key(accuracy, questions)
+		match key:
+			"super":
+				headline = "%s macht das super!" % name
+			"good":
+				headline = "%s ist gut dabei!" % name
+			"practice":
+				headline = "%s übt fleißig – manches braucht noch Zeit." % name
+			_:
+				headline = "%s braucht gerade etwas Unterstützung." % name
+	var detail := ""
+	if questions <= 0 and int(now["time_seconds"]) <= 0:
+		if AnalyticsManager.get_total_questions() <= 0:
+			detail = "Sobald %s die ersten Aufgaben löst, steht hier, wie es läuft." % name
+		else:
+			detail = "Schon 5 bis 10 Minuten am Tag helfen beim Dranbleiben."
+	else:
+		detail = "An %d von %d Tagen gelernt · %d von %d Antworten richtig" % [
+			int(now["active_days"]), DAYS, correct, questions
+		]
+	var trend := ""
+	var trend_color := FillTheme.MUTED
+	var before_time := int(before["time_seconds"])
+	var now_time := int(now["time_seconds"])
+	if before_time > 0 or int(before["questions"]) > 0:
+		if now_time > int(before_time * 1.15) + 30:
+			trend = "↑ Mehr gelernt als letzte Woche"
+			trend_color = Color("#1E6B40")
+		elif now_time < int(before_time * 0.85) - 30:
+			trend = "↓ Weniger gelernt als letzte Woche"
+			trend_color = Color("#9B3A2A")
+		else:
+			trend = "→ Etwa so viel gelernt wie letzte Woche"
+		var before_q := int(before["questions"])
+		if before_q >= ParentUI.MIN_QUESTIONS and questions >= ParentUI.MIN_QUESTIONS:
+			var before_accuracy := float(int(before["correct"])) / float(before_q)
+			if accuracy - before_accuracy >= 0.05:
+				trend += " · öfter richtig"
+			elif before_accuracy - accuracy >= 0.05:
+				trend += " · öfter falsch"
+	return {
+		"key": key,
+		"headline": headline,
+		"detail": detail,
+		"trend": trend,
+		"trend_color": trend_color,
+		"accuracy": accuracy,
+		"questions": questions,
+		"active_days": int(now["active_days"]),
+		"time_seconds": now_time,
+	}
+
+
+func _build_summary() -> void:
+	var data := _summary_data()
+	var level: Dictionary = ParentUI.LEVELS.get(str(data["key"]), ParentUI.LEVELS["none"])
+	var card := _card(level["soft"] as Color)
+	card.name = "SummaryCard"
+	_target.add_child(card)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 18)
+	card.add_child(row)
+	var mascot := ParentUI.icon(MASCOTS.get(str(data["key"]), MASCOTS["none"]) as Texture2D, 104)
+	mascot.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	row.add_child(mascot)
+	var text_box := VBoxContainer.new()
+	text_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	text_box.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	text_box.add_theme_constant_override("separation", 4)
+	row.add_child(text_box)
+	var eyebrow := ParentUI.hint_label("Diese Woche · %s · %s" % [SaveManager.get_profile_name(), _grade_label(_current_grade())], ParentUI.SIZE_SMALL)
+	text_box.add_child(eyebrow)
+	var headline := Label.new()
+	headline.text = str(data["headline"])
+	headline.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	FillTheme.style_title(headline, 26, level["text"] as Color if str(data["key"]) != "none" else FillTheme.TEAL_DEEP)
+	text_box.add_child(headline)
+	text_box.add_child(ParentUI.body_label(str(data["detail"]), 16, FillTheme.INK))
+	if not str(data["trend"]).is_empty():
+		var trend := ParentUI.title_label(str(data["trend"]), ParentUI.SIZE_BODY, data["trend_color"] as Color)
+		text_box.add_child(trend)
+
+	if int(data["questions"]) > 0 or int(data["time_seconds"]) > 0:
+		var facts := HBoxContainer.new()
+		facts.add_theme_constant_override("separation", 10)
+		facts.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(facts)
+		facts.add_child(_fact_tile("%d/%d" % [int(data["active_days"]), DAYS], "Tage gelernt", FillTheme.TEAL_DEEP))
+		facts.add_child(_fact_tile(ParentUI.format_minutes(int(round(float(data["time_seconds"]) / float(DAYS)))), "pro Tag", FillTheme.PURPLE))
+		var accuracy_level := ParentUI.rating(float(data["accuracy"]), int(data["questions"]))
+		var accuracy_color: Color = accuracy_level["text"] if str(accuracy_level["key"]) != "none" else FillTheme.TEAL_DEEP
+		facts.add_child(_fact_tile("%d %%" % int(round(float(data["accuracy"]) * 100.0)), "richtig", accuracy_color))
+
+
+func _fact_tile(value_text: String, caption: String, color: Color) -> PanelContainer:
+	var tile := PanelContainer.new()
+	tile.custom_minimum_size = Vector2(112, 0)
+	tile.add_theme_stylebox_override("panel", FillTheme.rounded_style(Color(1, 1, 1, 0.85), 18, 12, 10))
 	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 1)
-	card.add_child(box)
-	var label := Label.new()
-	label.text = label_text
-	FillTheme.style_label(label, 13, FillTheme.MUTED, true)
-	box.add_child(label)
+	box.add_theme_constant_override("separation", 0)
+	tile.add_child(box)
 	var value := Label.new()
 	value.text = value_text
-	FillTheme.style_title(value, 25, accent)
+	value.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	FillTheme.style_title(value, 24, color)
 	box.add_child(value)
-	var hint_label := Label.new()
-	hint_label.text = hint
-	FillTheme.style_label(hint_label, 11, FillTheme.MUTED, false)
-	box.add_child(hint_label)
+	var label := Label.new()
+	label.text = caption
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	FillTheme.style_label(label, ParentUI.SIZE_SMALL, FillTheme.MUTED, false)
+	box.add_child(label)
+	return tile
+
+
+# --- ② Fächer auf einen Blick -------------------------------------------------
+
+func _subject_overview() -> Array[Dictionary]:
+	var grade := _current_grade()
+	var result: Array[Dictionary] = []
+	for subject in _subjects():
+		var subject_id := str(subject.get("id", ""))
+		var subject_grade := _supported_grade(subject_id, grade)
+		var stats := AnalyticsManager.get_grade_stats(subject_id, subject_grade)
+		var questions := int(stats.get("total_questions", 0))
+		var correct := int(stats.get("correct_answers", 0))
+		var accuracy := 0.0 if questions <= 0 else float(correct) / float(questions)
+		var total := SubjectRegistry.get_section_count(subject_id, subject_grade)
+		var done := clampi(SaveManager.get_section_index(subject_id, subject_grade), 0, maxi(0, total))
+		result.append({
+			"subject_id": subject_id,
+			"name": _subject_name(subject_id),
+			"grade": subject_grade,
+			"questions": questions,
+			"accuracy": accuracy,
+			"done": done,
+			"total": total,
+			"due": _pending_for_subject(subject_id),
+			"time_seconds": int(stats.get("total_time_seconds", 0)),
+			"level": ParentUI.rating(accuracy, questions),
+		})
+	return result
+
+
+func _build_subjects() -> void:
+	var card := ParentUI.make_card(
+		"So läuft es in den Fächern",
+		"Grün: sitzt  ·  Gelb: übt noch  ·  Rot: braucht Hilfe  ·  Balken: geschaffte Themen"
+	)
+	card.name = "SubjectsCard"
+	_target.add_child(card)
+	var body := ParentUI.card_body(card)
+	var rows := VBoxContainer.new()
+	rows.add_theme_constant_override("separation", 4)
+	body.add_child(rows)
+	var overview := _subject_overview()
+	if overview.is_empty():
+		rows.add_child(ParentUI.hint_label("Keine Fächer aktiv."))
+		return
+	for index in overview.size():
+		if index > 0:
+			rows.add_child(ParentUI.divider())
+		rows.add_child(_subject_row(overview[index]))
+
+
+func _subject_row(entry: Dictionary) -> Control:
+	var level: Dictionary = entry["level"]
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 14)
+	row.custom_minimum_size = Vector2(0, 56)
+	row.mouse_filter = Control.MOUSE_FILTER_PASS
+	var questions := int(entry["questions"])
+	var done := int(entry["done"])
+	var total := int(entry["total"])
+	row.tooltip_text = "%s · %s\n%d von %d Themen geschafft\n%s\n%s Lernzeit" % [
+		str(entry["name"]), _grade_label(int(entry["grade"])), done, total,
+		"%d Aufgaben · %d %% richtig" % [questions, int(round(float(entry["accuracy"]) * 100.0))] if questions > 0 else "Noch keine Aufgaben",
+		_format_short_time(int(entry["time_seconds"]))
+	]
+	row.add_child(ParentUI.icon(_report_icon(str(entry["subject_id"])), 40))
+	var name_label := ParentUI.title_label(str(entry["name"]), 17, FillTheme.INK)
+	name_label.custom_minimum_size = Vector2(150, 0)
+	name_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(name_label)
+	var middle := VBoxContainer.new()
+	middle.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	middle.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	middle.add_theme_constant_override("separation", 4)
+	row.add_child(middle)
+	var ratio := 0.0 if total <= 0 else float(done) / float(total)
+	middle.add_child(ParentUI.bar(ratio, level["color"] as Color, 14))
+	var parts: Array[String] = []
+	if total > 0:
+		parts.append("%d von %d Themen geschafft" % [done, total])
+	if questions > 0:
+		parts.append("%d %% richtig" % int(round(float(entry["accuracy"]) * 100.0)))
+	else:
+		parts.append("noch keine Aufgaben gelöst")
+	if int(entry["due"]) > 0:
+		parts.append("%d zum Wiederholen" % int(entry["due"]))
+	middle.add_child(ParentUI.hint_label(" · ".join(parts), ParentUI.SIZE_SMALL))
+	var pill_box := HBoxContainer.new()
+	pill_box.custom_minimum_size = Vector2(160, 0)
+	pill_box.alignment = BoxContainer.ALIGNMENT_END
+	pill_box.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(pill_box)
+	pill_box.add_child(ParentUI.rating_pill(level, ParentUI.SIZE_BODY))
+	return row
+
+
+# --- ③ Stärken und Übungsbedarf ----------------------------------------------
+
+func _weak_topic_keys() -> Dictionary:
+	var keys := {}
+	for entry in ReviewManager.get_pending_entries(false, 500):
+		keys["%s|%s" % [str(entry.get("subject", "")), str(entry.get("section_title", "")).strip_edges()]] = true
+	return keys
+
+
+func _strength_topics() -> Array[Dictionary]:
+	var weak_keys := _weak_topic_keys()
+	var per_subject: Array = []
+	var overview := _subject_overview()
+	overview.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		return float(a["accuracy"]) > float(b["accuracy"])
+	)
+	for entry in overview:
+		var key := str((entry["level"] as Dictionary)["key"])
+		if key == "help" or key == "practice":
+			continue
+		var subject_id := str(entry["subject_id"])
+		var topics: Array[Dictionary] = []
+		for index in range(int(entry["done"]) - 1, -1, -1):
+			var title := SubjectRegistry.get_section_title(subject_id, int(entry["grade"]), index).strip_edges()
+			if title.is_empty() or weak_keys.has("%s|%s" % [subject_id, title]):
+				continue
+			topics.append({"subject_id": subject_id, "title": title, "caption": "%s · Thema geschafft" % str(entry["name"])})
+			if topics.size() >= 2:
+				break
+		if topics.is_empty() and (key == "super" or key == "good"):
+			topics.append({
+				"subject_id": subject_id,
+				"title": str(entry["name"]),
+				"caption": "%d %% richtig" % int(round(float(entry["accuracy"]) * 100.0))
+			})
+		per_subject.append(topics)
+	var result: Array[Dictionary] = []
+	var round_index := 0
+	while result.size() < 4:
+		var added := false
+		for topics in per_subject:
+			if round_index < (topics as Array).size() and result.size() < 4:
+				result.append((topics as Array)[round_index])
+				added = true
+		if not added:
+			break
+		round_index += 1
+	return result
+
+
+func _need_topics() -> Array[Dictionary]:
+	var groups := {}
+	for entry in ReviewManager.get_weakest_entries(500):
+		var subject_id := str(entry.get("subject", ""))
+		var title := str(entry.get("section_title", "")).strip_edges()
+		if title.is_empty():
+			title = "Gemischte Aufgaben"
+		var key := "%s|%s" % [subject_id, title]
+		if not groups.has(key):
+			groups[key] = {"subject_id": subject_id, "title": title, "tasks": 0, "lapses": 0}
+		var group: Dictionary = groups[key]
+		group["tasks"] = int(group["tasks"]) + 1
+		group["lapses"] = int(group["lapses"]) + int(entry.get("lapses", 1))
+	var list: Array[Dictionary] = []
+	for value in groups.values():
+		list.append(value as Dictionary)
+	list.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		if int(a["lapses"]) != int(b["lapses"]):
+			return int(a["lapses"]) > int(b["lapses"])
+		return int(a["tasks"]) > int(b["tasks"])
+	)
+	var result: Array[Dictionary] = []
+	var subjects_seen := {}
+	for group in list:
+		if result.size() >= 4:
+			break
+		var subject_id := str(group["subject_id"])
+		var tasks := int(group["tasks"])
+		var subject_name := _subject_name(subject_id) if not subject_id.is_empty() else "Aufgaben"
+		result.append({
+			"subject_id": subject_id,
+			"title": str(group["title"]),
+			"caption": "%s · %d %s noch nicht sicher" % [subject_name, tasks, "Aufgabe" if tasks == 1 else "Aufgaben"],
+		})
+		subjects_seen[subject_id] = true
+	for entry in _subject_overview():
+		if result.size() >= 5:
+			break
+		var key := str((entry["level"] as Dictionary)["key"])
+		if key != "help" and key != "practice":
+			continue
+		if subjects_seen.has(str(entry["subject_id"])):
+			continue
+		result.append({
+			"subject_id": str(entry["subject_id"]),
+			"title": "%s allgemein" % str(entry["name"]),
+			"caption": "Nur %d %% richtig – kurz gemeinsam üben" % int(round(float(entry["accuracy"]) * 100.0)),
+		})
+	return result
+
+
+func _next_topic_tip() -> String:
+	var subject_id := AnalyticsManager.get_last_subject_id()
+	if subject_id.is_empty() or not SubjectRegistry.has_subject(subject_id):
+		var subjects := _subjects()
+		subject_id = str(subjects[0].get("id", "fill_math")) if not subjects.is_empty() else "fill_math"
+	var grade := _supported_grade(subject_id, _current_grade())
+	var title := SubjectRegistry.get_section_title(subject_id, grade, SaveManager.get_section_index(subject_id, grade))
+	if title.is_empty():
+		return "5 Minuten %s mit Fill." % _subject_name(subject_id)
+	return "Als Nächstes wartet in %s: „%s“." % [_subject_name(subject_id), title]
+
+
+func _build_strengths_needs() -> void:
+	var name := SaveManager.get_profile_name()
+	var strengths := _strength_topics()
+	var needs := _need_topics()
+	var row := HBoxContainer.new()
+	row.name = "InsightRow"
+	row.add_theme_constant_override("separation", 16)
+	_target.add_child(row)
+	row.add_child(_topic_card(
+		"Das kann %s schon gut" % name,
+		strengths,
+		ParentUI.LEVELS["super"] as Dictionary,
+		"Sobald %s Themen schafft, stehen sie hier." % name
+	))
+	row.add_child(_topic_card(
+		"Hier braucht %s noch Übung" % name,
+		needs,
+		ParentUI.LEVELS["help"] as Dictionary,
+		"Gerade hakt nichts – prima!"
+	))
+	var tip := PanelContainer.new()
+	tip.name = "TipCard"
+	tip.add_theme_stylebox_override("panel", FillTheme.rounded_style(Color("#FFF6D8"), 18, 18, 12))
+	_target.add_child(tip)
+	var tip_row := HBoxContainer.new()
+	tip_row.add_theme_constant_override("separation", 12)
+	tip.add_child(tip_row)
+	tip_row.add_child(ParentUI.pill("Tipp für heute", FillTheme.YELLOW, FillTheme.TEAL_DEEP, ParentUI.SIZE_SMALL))
+	var tip_text := ""
+	if not needs.is_empty():
+		tip_text = "Übt heute 5 Minuten „%s“ zusammen – Fill wiederholt die Aufgaben automatisch." % str(needs[0]["title"])
+	else:
+		tip_text = _next_topic_tip()
+	var tip_label := ParentUI.body_label(tip_text, ParentUI.SIZE_BODY, FillTheme.INK)
+	tip_label.name = "TipLabel"
+	tip_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tip_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	tip_row.add_child(tip_label)
+
+
+func _topic_card(title_text: String, entries: Array[Dictionary], level: Dictionary, empty_text: String) -> PanelContainer:
+	var card := _card(Color.WHITE)
+	var style := ParentUI.card_style(Color.WHITE)
+	style.border_color = level["color"] as Color
+	style.border_width_top = 5
+	card.add_theme_stylebox_override("panel", style)
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 10)
+	card.add_child(box)
+	box.add_child(ParentUI.title_label(title_text, ParentUI.SIZE_CARD_TITLE, level["text"] as Color))
+	if entries.is_empty():
+		box.add_child(ParentUI.hint_label(empty_text, ParentUI.SIZE_BODY))
+		return card
+	for entry in entries:
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 12)
+		box.add_child(row)
+		var dot := Panel.new()
+		dot.custom_minimum_size = Vector2(10, 10)
+		dot.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		dot.add_theme_stylebox_override("panel", FillTheme.rounded_style(level["color"] as Color, 5, 0, 0))
+		row.add_child(dot)
+		row.add_child(ParentUI.icon(_report_icon(str(entry.get("subject_id", ""))), 32))
+		var text_box := VBoxContainer.new()
+		text_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		text_box.add_theme_constant_override("separation", 0)
+		row.add_child(text_box)
+		var topic := ParentUI.title_label(str(entry.get("title", "")), ParentUI.SIZE_ROW_TITLE, FillTheme.INK)
+		topic.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		text_box.add_child(topic)
+		text_box.add_child(ParentUI.hint_label(str(entry.get("caption", "")), ParentUI.SIZE_SMALL))
 	return card
+
+
+func _build_details_toggle() -> void:
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	_target.add_child(row)
+	_details_button = ParentUI.button("", "outline", 46)
+	_details_button.name = "DetailsButton"
+	_details_button.custom_minimum_size = Vector2(340, 46)
+	_details_button.pressed.connect(_on_details_pressed)
+	row.add_child(_details_button)
+	_update_details_button()
+
+
+func _update_details_button() -> void:
+	if _details_button == null:
+		return
+	_details_button.text = "Details ausblenden  ▲" if _details_expanded else "Mehr Details: Wochenplan, Aufgaben, Export  ▼"
+	_details_button.custom_minimum_size.x = 260 if _details_expanded else 440
+
+
+func _on_details_pressed() -> void:
+	SFXManager.play_click()
+	set_details_expanded(not _details_expanded)
+	if _details_expanded and is_instance_valid(_report_scroll) and is_instance_valid(_details_box):
+		await get_tree().process_frame
+		if is_instance_valid(_report_scroll) and is_instance_valid(_details_button):
+			_report_scroll.scroll_vertical = maxi(0, int(_details_button.get_parent().position.y) - 12)
+
+
+func set_details_expanded(expanded: bool) -> void:
+	_details_expanded = expanded
+	if is_instance_valid(_details_box):
+		_details_box.visible = expanded
+	_update_details_button()
+
+
+func _build_export_card() -> void:
+	var card := ParentUI.make_card(
+		"Bericht speichern",
+		"Als Datei für Lehrkräfte oder zum Aufheben. Alle Daten bleiben auf diesem Gerät."
+	)
+	card.name = "ExportCard"
+	_target.add_child(card)
+	var body := ParentUI.card_body(card)
+	var buttons := HBoxContainer.new()
+	buttons.add_theme_constant_override("separation", 10)
+	body.add_child(buttons)
+	var export_button := ParentUI.button("Bericht exportieren", "primary")
+	export_button.custom_minimum_size.x = 220
+	export_button.pressed.connect(_export_report)
+	buttons.add_child(export_button)
+	var copy_button := ParentUI.button("Als Text kopieren", "soft")
+	copy_button.custom_minimum_size.x = 200
+	copy_button.pressed.connect(_copy_report)
+	buttons.add_child(copy_button)
+	_export_status = ParentUI.hint_label("")
+	body.add_child(_export_status)
+	if _last_export_path.is_empty():
+		_export_status.text = "Noch nicht exportiert."
+	else:
+		_export_status.text = "Zuletzt exportiert: %s" % _last_export_path
 
 
 func _build_weekly_plan() -> void:
 	var plan: Dictionary = WeeklyPlanManager.build_weekly_plan(7)
 	var card := _card(Color.WHITE)
-	_content.add_child(card)
+	_target.add_child(card)
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 8)
 	card.add_child(box)
@@ -289,12 +694,12 @@ func _build_weekly_plan() -> void:
 	title_box.add_theme_constant_override("separation", 1)
 	header.add_child(title_box)
 	var title := Label.new()
-	title.text = "Adaptiver Wochenplan"
-	FillTheme.style_title(title, 19, FillTheme.TEAL_DEEP)
+	title.text = "Wochenplan"
+	FillTheme.style_title(title, 20, FillTheme.TEAL_DEEP)
 	title_box.add_child(title)
 	var subtitle := Label.new()
-	subtitle.text = "Wiederholungen zuerst, dann das nächste Lernziel – passend zur verfügbaren Zeit."
-	FillTheme.style_label(subtitle, 12, FillTheme.MUTED, false)
+	subtitle.text = "Fill plant zuerst Wiederholungen, dann neue Themen – passend zur Zeit pro Tag."
+	FillTheme.style_label(subtitle, 14, FillTheme.MUTED, false)
 	title_box.add_child(subtitle)
 	var time_box := VBoxContainer.new()
 	time_box.custom_minimum_size = Vector2(122, 0)
@@ -302,7 +707,7 @@ func _build_weekly_plan() -> void:
 	header.add_child(time_box)
 	var time_label := Label.new()
 	time_label.text = "Zeit pro Tag"
-	FillTheme.style_label(time_label, 11, FillTheme.MUTED, true)
+	FillTheme.style_label(time_label, 13, FillTheme.MUTED, true)
 	time_box.add_child(time_label)
 	var minutes_option := OptionButton.new()
 	_plan_minutes_option = minutes_option
@@ -310,7 +715,7 @@ func _build_weekly_plan() -> void:
 	minutes_option.focus_mode = Control.FOCUS_ALL
 	minutes_option.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	minutes_option.add_theme_font_override("font", FillTheme.bold_font())
-	minutes_option.add_theme_font_size_override("font_size", 13)
+	minutes_option.add_theme_font_size_override("font_size", 14)
 	minutes_option.add_theme_color_override("font_color", FillTheme.TEAL_DEEP)
 	minutes_option.add_theme_stylebox_override("normal", FillTheme.rounded_style(Color("#F1F7F8"), 16, 10, 3))
 	minutes_option.add_theme_stylebox_override("hover", FillTheme.rounded_style(Color("#E4F2F4"), 16, 10, 3))
@@ -331,14 +736,14 @@ func _build_weekly_plan() -> void:
 
 	var totals: Dictionary = plan.get("totals", {})
 	var summary := Label.new()
-	summary.text = "Diese Woche: %d Wiederholungen · %d neue Abschnitte · %d Minuten geplant%s" % [
+	summary.text = "Diese Woche: %d Wiederholungen · %d neue Themen · %d Minuten geplant%s" % [
 		int(totals.get("reviews", 0)),
 		int(totals.get("new_sections", 0)),
 		int(totals.get("minutes", 0)),
 		" · %d Aufgaben warten noch" % int(totals.get("unscheduled_reviews", 0)) if int(totals.get("unscheduled_reviews", 0)) > 0 else ""
 	]
 	summary.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	FillTheme.style_label(summary, 12, FillTheme.MUTED, true)
+	FillTheme.style_label(summary, 14, FillTheme.MUTED, true)
 	box.add_child(summary)
 
 	for day in plan.get("days", []):
@@ -383,7 +788,7 @@ func _build_plan_day_row(day: Dictionary) -> PanelContainer:
 	var date_label := Label.new()
 	date_label.text = _format_date_key(str(day.get("date", ""))).substr(0, 5)
 	date_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	FillTheme.style_label(date_label, 10, FillTheme.MUTED, false)
+	FillTheme.style_label(date_label, 13, FillTheme.MUTED, false)
 	day_box.add_child(date_label)
 	var items := HBoxContainer.new()
 	items.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -395,7 +800,7 @@ func _build_plan_day_row(day: Dictionary) -> PanelContainer:
 	if bool(day.get("rest", false)):
 		var rest_label := Label.new()
 		rest_label.text = "Frei / Spielen"
-		FillTheme.style_label(rest_label, 13, FillTheme.MUTED, false)
+		FillTheme.style_label(rest_label, 14, FillTheme.MUTED, false)
 		items.add_child(rest_label)
 	else:
 		if not reviews.is_empty():
@@ -424,7 +829,7 @@ func _build_plan_day_row(day: Dictionary) -> PanelContainer:
 	time_label.custom_minimum_size = Vector2(50, 0)
 	time_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	time_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	FillTheme.style_title(time_label, 12, FillTheme.TEAL_DEEP if is_today else FillTheme.MUTED)
+	FillTheme.style_title(time_label, 14, FillTheme.TEAL_DEEP if is_today else FillTheme.MUTED)
 	row.add_child(time_label)
 	return row_panel
 
@@ -436,14 +841,14 @@ func _plan_chip(text: String, background: Color, color: Color) -> PanelContainer
 	var label := Label.new()
 	label.text = text
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	FillTheme.style_title(label, 11, color)
+	FillTheme.style_title(label, 13, color)
 	chip.add_child(label)
 	return chip
 
 
 func _build_trend() -> void:
 	var card := _card(Color.WHITE)
-	_content.add_child(card)
+	_target.add_child(card)
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 8)
 	card.add_child(box)
@@ -451,15 +856,15 @@ func _build_trend() -> void:
 	header.add_theme_constant_override("separation", 10)
 	box.add_child(header)
 	var title := Label.new()
-	title.text = "Zeitverlauf"
-	FillTheme.style_title(title, 19, FillTheme.TEAL_DEEP)
+	title.text = "Lernzeit der letzten 7 Tage"
+	FillTheme.style_title(title, 20, FillTheme.TEAL_DEEP)
 	header.add_child(title)
 	var spacer := Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header.add_child(spacer)
 	var hint := Label.new()
-	hint.text = "Lernzeit pro Tag"
-	FillTheme.style_label(hint, 12, FillTheme.MUTED, false)
+	hint.text = "Ø %s pro Tag · Ziel %d Min" % [ParentUI.format_minutes(int(round(float(SaveManager.get_recent_totals(DAYS).get("time_seconds", 0)) / float(DAYS)))), SaveManager.get_daily_learning_minutes()]
+	FillTheme.style_label(hint, 14, FillTheme.MUTED, false)
 	header.add_child(hint)
 
 	var days := SaveManager.get_recent_days(DAYS)
@@ -485,7 +890,7 @@ func _build_trend() -> void:
 		var value_label := Label.new()
 		value_label.text = "%d Min" % int(round(float(seconds) / 60.0)) if seconds >= 60 else "%d s" % seconds if seconds > 0 else "–"
 		value_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		FillTheme.style_label(value_label, 10, FillTheme.MUTED, false)
+		FillTheme.style_label(value_label, 13, FillTheme.MUTED, false)
 		col.add_child(value_label)
 		var holder := Control.new()
 		holder.custom_minimum_size = Vector2(0, 92)
@@ -513,36 +918,14 @@ func _build_trend() -> void:
 		var day_label := Label.new()
 		day_label.text = str(day.get("weekday", "?"))
 		day_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		FillTheme.style_label(day_label, 12, FillTheme.TEAL_DEEP, true)
+		FillTheme.style_label(day_label, 14, FillTheme.TEAL_DEEP, true)
 		col.add_child(day_label)
 
 	if int(SaveManager.get_recent_totals(DAYS).get("time_seconds", 0)) <= 0:
 		var empty := Label.new()
 		empty.text = "Noch keine Lernzeit erfasst – sobald eine Lektion beendet ist, wächst der Balken."
-		FillTheme.style_label(empty, 12, FillTheme.MUTED, false)
+		FillTheme.style_label(empty, 14, FillTheme.MUTED, false)
 		box.add_child(empty)
-
-
-func _build_strengths_weaknesses() -> void:
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 12)
-	_content.add_child(row)
-	var strengths := _subject_summaries(true)
-	var weaknesses := _subject_summaries(false)
-	row.add_child(_insight_card(
-		"Was sitzt schon?",
-		"Fächer, die gerade sicher laufen.",
-		strengths,
-		FillTheme.SUCCESS,
-		"Noch keine sicheren Fächer – die ersten Aufgaben kommen gleich."
-	))
-	row.add_child(_insight_card(
-		"Wo hakt es?",
-		"Hier lohnt sich eine kurze Wiederholung.",
-		weaknesses,
-		Color("#E98A6A"),
-		"Alles im grünen Bereich. Weiter so!"
-	))
 
 
 func _subject_summaries(strong: bool) -> Array[Dictionary]:
@@ -594,85 +977,20 @@ func _pending_for_subject(subject_id: String) -> int:
 	return ReviewManager.get_pending_count(subject_id, false)
 
 
-func _insight_card(title_text: String, subtitle_text: String, entries: Array[Dictionary], accent: Color, empty_text: String) -> PanelContainer:
-	var card := _card(Color.WHITE)
-	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 7)
-	card.add_child(box)
-	var title := Label.new()
-	title.text = title_text
-	FillTheme.style_title(title, 19, FillTheme.TEAL_DEEP)
-	box.add_child(title)
-	var subtitle := Label.new()
-	subtitle.text = subtitle_text
-	FillTheme.style_label(subtitle, 12, FillTheme.MUTED, false)
-	box.add_child(subtitle)
-	if entries.is_empty():
-		var empty := Label.new()
-		empty.text = empty_text
-		empty.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		FillTheme.style_label(empty, 13, FillTheme.MUTED, false)
-		box.add_child(empty)
-		return card
-	for entry in entries:
-		var row := HBoxContainer.new()
-		row.add_theme_constant_override("separation", 8)
-		row.custom_minimum_size = Vector2(0, 38)
-		box.add_child(row)
-		var icon := TextureRect.new()
-		icon.custom_minimum_size = Vector2(30, 30)
-		icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		icon.texture = _report_icon(str(entry.get("subject_id", "")))
-		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		row.add_child(icon)
-		var text_box := VBoxContainer.new()
-		text_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		text_box.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		text_box.add_theme_constant_override("separation", 0)
-		row.add_child(text_box)
-		var name := Label.new()
-		name.text = str(entry.get("name", "Fach"))
-		FillTheme.style_title(name, 15, FillTheme.INK)
-		text_box.add_child(name)
-		var detail := Label.new()
-		var due := int(entry.get("due", 0))
-		var questions := int(entry.get("questions", 0))
-		var done := int(entry.get("done", 0))
-		var total := int(entry.get("total", 0))
-		detail.text = "%d Aufgaben · %d/%d Abschnitte" % [questions, done, total]
-		if due > 0:
-			detail.text += " · %d offen" % due
-		FillTheme.style_label(detail, 11, FillTheme.MUTED, false)
-		text_box.add_child(detail)
-		var badge := PanelContainer.new()
-		badge.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		badge.add_theme_stylebox_override("panel", FillTheme.rounded_style(accent, 12, 8, 2))
-		row.add_child(badge)
-		var badge_label := Label.new()
-		badge_label.text = "%d %%" % int(round(float(entry.get("accuracy", 0.0)) * 100.0))
-		badge_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		FillTheme.style_title(badge_label, 12, FillTheme.WHITE)
-		badge.add_child(badge_label)
-	return card
-
-
 func _build_weak_tasks() -> void:
 	var card := _card(Color.WHITE)
-	_content.add_child(card)
+	_target.add_child(card)
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 7)
 	card.add_child(box)
 	var title := Label.new()
-	title.text = "Aufgaben, die noch haken"
-	FillTheme.style_title(title, 19, FillTheme.TEAL_DEEP)
+	title.text = "Diese Aufgaben klappen noch nicht"
+	FillTheme.style_title(title, 20, FillTheme.TEAL_DEEP)
 	box.add_child(title)
 	var subtitle := Label.new()
-	subtitle.text = "Konkrete Aufgaben aus der Wiederholungs-Queue – mit Fach, Thema und Fehlversuchen."
+	subtitle.text = "Fill wiederholt sie automatisch, bis sie sitzen. Oben stehen die schwierigsten."
 	subtitle.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	FillTheme.style_label(subtitle, 12, FillTheme.MUTED, false)
+	FillTheme.style_label(subtitle, 14, FillTheme.MUTED, false)
 	box.add_child(subtitle)
 	_weak_entries = ReviewManager.get_weakest_entries(100)
 	_weak_list_box = VBoxContainer.new()
@@ -702,7 +1020,7 @@ func _render_weak_list() -> void:
 	if _weak_entries.is_empty():
 		var empty := Label.new()
 		empty.text = "Aktuell hakt keine Aufgabe – alles sitzt."
-		FillTheme.style_label(empty, 13, FillTheme.MUTED, false)
+		FillTheme.style_label(empty, 14, FillTheme.MUTED, false)
 		_weak_list_box.add_child(empty)
 		if _weak_toggle_button != null:
 			_weak_toggle_button.visible = false
@@ -744,7 +1062,7 @@ func _build_weak_task_row(entry: Dictionary, now: int) -> PanelContainer:
 	var topic := Label.new()
 	topic.text = "%s · %s" % [subject_name, section_title] if not section_title.is_empty() else subject_name
 	topic.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	FillTheme.style_title(topic, 12, FillTheme.TEAL_DEEP)
+	FillTheme.style_title(topic, 14, FillTheme.TEAL_DEEP)
 	text_box.add_child(topic)
 	var prompt := str(entry.get("prompt", "")).strip_edges()
 	if prompt.is_empty():
@@ -752,14 +1070,14 @@ func _build_weak_task_row(entry: Dictionary, now: int) -> PanelContainer:
 	var prompt_label := Label.new()
 	prompt_label.text = prompt
 	prompt_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	FillTheme.style_label(prompt_label, 13, FillTheme.INK, false)
+	FillTheme.style_label(prompt_label, 14, FillTheme.INK, false)
 	text_box.add_child(prompt_label)
 	var meta := Label.new()
 	meta.text = "%s · %d Fehlversuch%s" % [
 		_due_text(int(entry.get("due", 0)), now),
 		lapses, "" if lapses == 1 else "e"
 	]
-	FillTheme.style_label(meta, 11, FillTheme.MUTED, false)
+	FillTheme.style_label(meta, 13, FillTheme.MUTED, false)
 	text_box.add_child(meta)
 	var badge := PanelContainer.new()
 	badge.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -768,7 +1086,7 @@ func _build_weak_task_row(entry: Dictionary, now: int) -> PanelContainer:
 	var badge_label := Label.new()
 	badge_label.text = "%d× falsch" % lapses
 	badge_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	FillTheme.style_title(badge_label, 11, FillTheme.WHITE if lapses >= 2 else Color("#4A3A12"))
+	FillTheme.style_title(badge_label, 13, FillTheme.WHITE if lapses >= 2 else Color("#4A3A12"))
 	badge.add_child(badge_label)
 	row.add_child(badge)
 	return row_panel
@@ -785,17 +1103,17 @@ func _due_text(due: int, now: int) -> String:
 
 func _build_heatmap() -> void:
 	var card := _card(Color.WHITE)
-	_content.add_child(card)
+	_target.add_child(card)
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 6)
 	card.add_child(box)
 	var title := Label.new()
-	title.text = "Kompetenz-Heatmap"
-	FillTheme.style_title(title, 19, FillTheme.TEAL_DEEP)
+	title.text = "Alle Klassen im Überblick"
+	FillTheme.style_title(title, 20, FillTheme.TEAL_DEEP)
 	box.add_child(title)
 	var subtitle := Label.new()
-	subtitle.text = "Abgeschlossene Abschnitte und Trefferquote pro Fach und Klasse."
-	FillTheme.style_label(subtitle, 12, FillTheme.MUTED, false)
+	subtitle.text = "Geschaffte Themen pro Fach und Klasse. Die aktuelle Klasse ist umrandet."
+	FillTheme.style_label(subtitle, 14, FillTheme.MUTED, false)
 	box.add_child(subtitle)
 	var header := HBoxContainer.new()
 	header.add_theme_constant_override("separation", 4)
@@ -804,7 +1122,7 @@ func _build_heatmap() -> void:
 	var name_header := Label.new()
 	name_header.text = "Fach"
 	name_header.custom_minimum_size = Vector2(154, 24)
-	FillTheme.style_label(name_header, 11, FillTheme.MUTED, true)
+	FillTheme.style_label(name_header, 13, FillTheme.MUTED, true)
 	header.add_child(name_header)
 	for index in HEAT_COLUMNS.size():
 		var cell := Label.new()
@@ -812,7 +1130,7 @@ func _build_heatmap() -> void:
 		cell.custom_minimum_size = Vector2(0, 24)
 		cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		cell.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		FillTheme.style_label(cell, 11, FillTheme.MUTED, true)
+		FillTheme.style_label(cell, 13, FillTheme.MUTED, true)
 		cell.tooltip_text = GRADE_LABELS[index]
 		header.add_child(cell)
 	var rows := VBoxContainer.new()
@@ -842,7 +1160,7 @@ func _build_heatmap() -> void:
 		subject_label.custom_minimum_size = Vector2(0, 0)
 		subject_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		subject_label.clip_text = true
-		FillTheme.style_title(subject_label, 13, FillTheme.INK)
+		FillTheme.style_title(subject_label, 14, FillTheme.INK)
 		name_box.add_child(subject_label)
 		for grade in range(5):
 			var supported := SubjectRegistry.is_grade_supported(subject_id, grade)
@@ -870,12 +1188,12 @@ func _build_heatmap() -> void:
 			cell_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			cell_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 			cell_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			FillTheme.style_title(cell_label, 11, heat["text_color"])
+			FillTheme.style_title(cell_label, 13, heat["text_color"])
 			cell.add_child(cell_label)
 	var legend := Label.new()
-	legend.text = "V = Vorschule · K1–K4 = Klasse 1–4 · Zahl = abgeschlossene Abschnitte; ohne Abschnitt zählt die Trefferquote."
+	legend.text = "Zahl = geschaffte Themen (z. B. 3/10). Grün = sicher · Gelb = übt noch · Rot = braucht Hilfe · Grau = noch nicht begonnen."
 	legend.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	FillTheme.style_label(legend, 11, FillTheme.MUTED, false)
+	FillTheme.style_label(legend, 13, FillTheme.MUTED, false)
 	box.add_child(legend)
 
 
@@ -909,25 +1227,6 @@ func _heat_style(supported: bool, total: int, done: int, accuracy: float, questi
 	elif questions > 0:
 		text = "%d%%" % int(round(accuracy * 100.0))
 	return {"style": style, "text": text, "text_color": text_color}
-
-
-func _build_footer() -> void:
-	var note := Label.new()
-	note.text = "Export enthält Wochenwerte, Zeitverlauf, Stärken/Lücken und die Heatmap des aktiven Kindes. Berichte liegen lokal unter user://reports/."
-	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	FillTheme.style_label(note, 11, FillTheme.MUTED, false)
-	_content.add_child(note)
-
-
-func _card(color: Color) -> PanelContainer:
-	var card := PanelContainer.new()
-	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var style := FillTheme.rounded_style(color, 20, 16, 12)
-	style.shadow_color = Color(0.04, 0.15, 0.18, 0.08)
-	style.shadow_size = 4
-	style.shadow_offset = Vector2(0, 2)
-	card.add_theme_stylebox_override("panel", style)
-	return card
 
 
 func _format_short_time(total_seconds: int) -> String:

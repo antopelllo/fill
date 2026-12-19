@@ -1,9 +1,10 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://src/minigames/lemon_jump/LemonJump.gd" id="1_game"]
 [ext_resource type="Texture2D" path="res://assets/mascot/fill_run_side.png" id="2_fill"]
 [ext_resource type="Texture2D" path="res://assets/ui/minigames/backgrounds/jump.webp" id="4_bg"]
-[ext_resource type="Texture2D" path="res://assets/ui/icon_coin.png" id="3_coin"]
+[ext_resource type="Texture2D" path="res://assets/ui/minigames/sprites/item_coin.png" id="3_coin"]
+[ext_resource type="Script" path="res://src/minigames/lemon_jump/ButterflyDecor.gd" id="5_butterflies"]
 
 [sub_resource type="Gradient" id="Gradient_sky"]
 offsets = PackedFloat32Array(0, 1)
@@ -58,6 +59,15 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+
+[node name="Butterflies" type="Control" parent="Background"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("5_butterflies")
 
 [node name="Veil" type="ColorRect" parent="Background"]
 anchors_preset = 15
@@ -145,6 +155,7 @@ custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 size_flags_vertical = 4
 mouse_filter = 2
+texture_filter = 4
 texture = ExtResource("3_coin")
 expand_mode = 1
 stretch_mode = 5

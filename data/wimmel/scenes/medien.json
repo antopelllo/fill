@@ -34,7 +34,8 @@
 			],
 			"fact": "Mit einer Filmkamera werden Bilder aufgenommen. Die Kamera steht fest auf einem Stativ mit drei Beinen.",
 			"fact_more": "Beim Filmen schaut man durch den Sucher. Der Kameramann oder die Kamerafrau wählt den Bildausschnitt.",
-			"wrong_hint": ""
+			"wrong_hint": "",
+			"sound": "res://assets/audio/wimmel/wimmel_filmkamera.ogg"
 		},
 		{
 			"id": "clapperboard",
@@ -54,7 +55,8 @@
 			],
 			"fact": "Mit der Filmklappe werden Szenen im Film markiert. Das laute Klappen hilft beim späteren Schneiden.",
 			"fact_more": "Auf der Klappe stehen sonst Szenennummern. In diesem Bild ist sie leer und hat nur weiße Streifen.",
-			"wrong_hint": ""
+			"wrong_hint": "",
+			"sound": "res://assets/audio/wimmel/wimmel_filmklappe.ogg"
 		},
 		{
 			"id": "puppet_stage",
@@ -114,7 +116,8 @@
 			],
 			"fact": "Im Radio hört man Nachrichten, Musik und Geschichten. Die Antenne empfängt die Radiowellen.",
 			"fact_more": "Radios können über UKW oder digital über DAB+ senden. Manche Geräte haben auch einen Lautsprecher und Knöpfe.",
-			"wrong_hint": ""
+			"wrong_hint": "",
+			"sound": "res://assets/audio/sounds/radio.ogg"
 		},
 		{
 			"id": "bookshelf",
@@ -234,7 +237,8 @@
 			],
 			"fact": "Mit einer Druckerpresse werden Texte und Bilder auf Papier gedruckt. Früher wurde sie von Hand gedreht.",
 			"fact_more": "Johannes Gutenberg erfand um 1450 den Buchdruck mit beweglichen Metallbuchstaben. Heute drucken große Maschinen.",
-			"wrong_hint": ""
+			"wrong_hint": "",
+			"sound": "res://assets/audio/wimmel/wimmel_druckerpresse.ogg"
 		},
 		{
 			"id": "poster",
@@ -294,7 +298,8 @@
 			],
 			"fact": "Mit einem Schloss schützt man Schränke und Geräte. Nur wer den Schlüssel hat, kann es öffnen.",
 			"fact_more": "Auch im Internet schützen Passwörter und Sperren die Daten. Ein gutes Passwort verrät man niemandem.",
-			"wrong_hint": ""
+			"wrong_hint": "",
+			"sound": "res://assets/audio/wimmel/wimmel_schloss.ogg"
 		},
 		{
 			"id": "router",
@@ -382,6 +387,21 @@
 				"headphones"
 			],
 			"hint": "Schau auf den Tisch, an die Schranktür und auf den Schrank."
+		},
+		{
+			"id": "hoeren",
+			"label": "Hörsuche",
+			"mode": "listen",
+			"prompt": "Höre den Ton und finde das passende Ding.",
+			"spoken": "Höre den Ton und finde das passende Ding.",
+			"targets": [
+				"film_camera",
+				"clapperboard",
+				"radio",
+				"printing_press",
+				"padlock"
+			],
+			"hint": "Höre den Ton noch einmal und schau genau ins Bild."
 		}
 	],
 	"quiz": [],

@@ -38,14 +38,11 @@ func _run() -> void:
 	if bar.max_value <= bar.page:
 		errors.append("Der Wochenreport hat keinen scrollbaren Inhalt.")
 	else:
-		var content := scroll.get_child(0) as Control
-		var card: Control = null
-		if content != null and content.get_child_count() > 0:
-			card = content.get_child(0) as Control
+		var card := scroll.find_child("SummaryCard", true, false) as Control
 		if card == null:
 			errors.append("Erste Report-Karte fehlt.")
 		else:
-			scroll.ensure_control_visible(card)
+			scroll.scroll_vertical = 0
 			await process_frame
 			var start := card.get_global_rect().position + Vector2(8, 8)
 			var before := scroll.scroll_vertical

@@ -1,28 +1,35 @@
 # Store-Texte (Play Store, F-Droid, itch.io)
 
-Stand: 17.12.2026 · Version 1.3.1
+Stand: 19.12.2026 · Version 1.4.0
 
 ## Google Play
 
 **App-Name (max. 30):** Fill – Lernabenteuer
 
 **Kurztext (max. 80 Zeichen):**
-Lernen für Vorschule bis Klasse 4 – offline, werbefrei, ohne Tracking.
+Lernen mit Wimmelwelt: Vorschule bis Klasse 4 – offline, werbefrei.
 
 **Volltext (max. 4000 Zeichen):**
 
 > Fill begleitet Kinder von der Vorschule bis zur 4. Klasse – mit einer
 > freundlichen Zitrone, klaren Aufgaben und viel Lob.
 >
+> **Fills Wimmelwelt**
+> Fünf dichte Wasserfarben-Szenen zum Suchen und Finden: „Am Hafen“, „Wald
+> und Wiese“, „Unsere Stadt“, „Wasser, Energie und Klima“ und
+> „Medienwerkstatt“. Jede Szene hat eine Hörsuche: Geräusch abspielen und
+> das passende Ding finden. Dazu die PIN-geschützte Wimmel-Werkstatt für
+> eigene Wimmelbilder.
+>
 > **Fills Limonaden-Garten**
-> Der Startbildschirm ist eine warme Wasserfarben-Welt: Fill steht am
-> Limonadenstand, sechs Holzschilder führen zu den Fächern, oben warten
-> Tagesziel, Münzen und der Elternbereich.
+> Der Startbildschirm führt mit Namensschildern und Fortschritt zu allen
+> sechs Fächern. Die Wimmel-Tür öffnet direkt die Wimmelwelt; das
+> „Weiter“-Schild zeigt Fach, Thema und Startknopf. Die beschriftete Leiste
+> enthält Lektionen, Sticker, Spiele, Üben und den Elternbereich.
 >
 > **Medien- und Code-Führerschein**
 > Auf einer Reise mit fünf Stufen sammeln Kinder Module, legen Prüfungen ab
-> und erhalten ein Zertifikat zum Speichern – für Medienkompetenz und erste
-> Programmierkonzepte.
+> und erhalten ein Zertifikat zum Speichern.
 >
 > **Die Fächer**
 > - **FillMath:** Zahlen, Rechnen, Formen, Uhrzeit und Geld
@@ -33,30 +40,29 @@ Lernen für Vorschule bis Klasse 4 – offline, werbefrei, ohne Tracking.
 > - **FillSach:** Natur, Tiere, Wetter, Körper und Medienkompetenz
 > - **FillMedien:** sicher und kreativ mit digitalen Medien umgehen
 >
-> **Tierstimmen zum Hören**
-> Bei „Hör zu: Welches Tier macht dieses Geräusch?“ erklingen echte
-> Tierstimmen – vom Hund über die Kuh bis zum Löwen. Dazu gibt es Bilder,
-> Vorlesen und kindgerechtes Feedback.
->
-> **Neue Puzzle-Aufgaben**
-> Zahlenhäuser, fehlende Zahlen, Uhrzeit lesen, Zahlen nachspuren und
-> Tierstimmen zuordnen – zum Antippen oder Ziehen.
+> **Lernen & Üben**
+> 2.142 Aufgaben in 187 Abschnitten plus 35.500 generierte Mathe-Aufgaben,
+> Notizblatt für Rechenwege, echte Tierstimmen, Vorlesefunktion,
+> kindgerechtes Feedback und 40 Sammel-Sticker.
 >
 > **Minigames**
-> Fill Flight, Lemon Jump und Fill Catcher lockern das Lernen auf – mit
-> Countdown, Medaillen, Combo und Fieber-Modus.
+> Fill Flight, Lemon Jump und Fill Catcher – handgezeichnet mit eigenen
+> Musik-Loops, Medaillen, Combos, Fieber-Modus, TV-Gehäuse und auf Android
+> optionaler Neigungssteuerung.
 >
 > **Für Eltern**
-> - getrennte Lautstärke für Töne und Sprache
-> - PIN-geschützter Elternbereich mit Fortschritt, Statistiken und
->   Bildschirmzeit-Erinnerung
-> - eigene Aufgaben und Offline-Pakete importieren
+> - neuer Lernbericht in Alltagssprache: Ampel, Stärken und Lücken,
+>   Kompetenz-Heatmap, adaptiver Wochenplan und CSV-/Markdown-Export
+> - bis zu vier Kinder mit eigenen Spielständen
+> - PIN-geschützter Bereich, Bildschirmzeit-Erinnerung und getrennte Regler
+>   für Musik, Systemtöne, Medien und Sprache
+> - eigene Aufgaben, Wimmel-Werkstatt und Offline-Pakete
 > - keine Werbung, keine In-App-Käufe, kein Tracking
 >
 > **Offline und privat**
 > Die Android-App benötigt keine Internetverbindung und hat keine
-> Internet-Berechtigung. Alle Lernstände bleiben auf dem Gerät. Es werden keine
-> Daten erhoben oder weitergegeben.
+> Internet-Berechtigung. Alle Lernstände bleiben auf dem Gerät. Es werden
+> keine Daten erhoben oder weitergegeben.
 >
 > **Geeignet für**
 > Vorschule, Grundschule, Förderunterricht, Homeschooling und ruhige
@@ -64,48 +70,50 @@ Lernen für Vorschule bis Klasse 4 – offline, werbefrei, ohne Tracking.
 >
 > **Lizenz und KI-Transparenz**
 > Der Quellcode und die eigene Lern-Musik sind freie Software unter der
-> MIT-Lizenz. Ein Teil der
-> Illustrationen (Fill-Posen, Home-Bühnen, Führerschein, Zertifikat) wurde mit
-> KI-Unterstützung (Recraft) erstellt und steht unter der Fill Art License 1.0:
-> Nutzung, Bearbeitung, Weitergabe und kommerzielle Nutzung sind erlaubt;
-> untersagt ist das Training von KI-Modellen mit den Assets. Details:
+> MIT-Lizenz. Ein Teil der Illustrationen (Fill-Posen, Home- und
+> Wimmel-Bühnen, Führerschein, Zertifikat) wurde mit KI-Unterstützung
+> (Recraft) erstellt und steht unter der Fill Art License 1.0: Nutzung,
+> Bearbeitung, Weitergabe und kommerzielle Nutzung sind erlaubt; untersagt
+> ist das Training von KI-Modellen mit den Assets. Details:
 > `LICENSES/ART-ASSETS.md`. Quellcode und Mitmachen:
 > `<https://github.com/antopelllo/fill>`
 
 **Kategorie:** Bildung
 
-**Tags/Suchbegriffe:** Lernen, Grundschule, Vorschule, Mathe, Deutsch,
-Englisch, Programmieren, Kinder, offline, werbefrei
+**Tags/Suchbegriffe:** Lernen, Grundschule, Vorschule, Wimmelbild, Wimmelwelt,
+Sachunterricht, Mathe, Deutsch, Englisch, Programmieren, Kinder, offline,
+werbefrei
 
 **Screenshots (Empfehlung):**
 
-15 neue Aufnahmen (1280 × 720) in `store/screenshots/`:
+16 aktuelle Aufnahmen (1280 × 720) in `store/screenshots/`:
 
-1. `01-hauptmenue.png` – Fills Limonaden-Garten (Startbildschirm mit sechs Fächer-Schildern)
+1. `01-hauptmenue.png` – Fills Limonaden-Garten mit Namensschildern und Wimmel-Tür
 2. `02-mathe.png` – FillMath: „Wie viel ist 7 + 5?“ mit Zahlenblock
 3. `03-deutsch.png` – FillDeutsch: Bild zum Wort „Ente“ auswählen
 4. `04-englisch.png` – FillEnglish: „Listen and drag the correct picture“
 5. `05-tierstimme.png` – Sachunterricht: Tierstimme hören und Tier erkennen
 6. `06-code.png` – FillCode: 5×5-Raster mit Programmbefehlen
 7. `07-wimmelwelt.png` – Fills Wimmelwelt: „Am Hafen“ mit Suchauftrag
-8. `08-minigames.png` – Fill Flight, Lemon Jump, Fill Catcher und Wimmelwelt
+8. `08-minigames.png` – Fill Flight, Lemon Jump, Fill Catcher und Fills Wimmelwelt
 9. `09-fuehrerschein.png` – Medien-Führerschein: Wasserfarben-Reise mit Modulen
 10. `10-zertifikat.png` – Ausgestelltes Medien-Führerschein-Zertifikat
 11. `11-avatar-editor.png` – Avatar-Editor „Dein Profil“ mit Live-Vorschau
 12. `12-sticker-album.png` – Sticker-Album mit goldenen Sammel-Stickern
-13. `13-elternbereich.png` – Eltern-Cockpit: adaptiver Wochenplan und Kinderauswahl
-14. `14-lernreport-heatmap.png` – Lernreport: Kompetenz-Heatmap pro Fach und Klasse
+13. `13-elternbereich.png` – Neuer Lernbericht in Alltagssprache („Lena ist gut dabei!“)
+14. `14-lernreport-heatmap.png` – Kompetenz-Heatmap pro Fach und Klasse
 15. `15-lernreport-aufgaben.png` – „Aufgaben, die noch haken“ mit Fehlversuchen
+16. `16-elternbereich-wochenplan.png` – Adaptiver Wochenplan mit Zeitbudget
 
-Für Play (maximal 8 pro Gerätetyp) empfiehlt sich die Auswahl 01, 07, 02, 03,
-05, 09, 12 und 13; die übrigen ergänzen Website und itch.io-Galerie.
+Für Play (maximal 8 pro Gerätetyp) empfiehlt sich die Auswahl 01, 07, 13, 02,
+03, 05, 09 und 08; die übrigen ergänzen Website und itch.io-Galerie.
 
 **Feature-Grafik:** `store/feature-graphic-1024x500.png`
 **Icon:** `store/icon-512.png`
 
 ## F-Droid
 
-**Summary:** Lern-App für Vorschule bis Klasse 4
+**Summary:** Lern-App mit Wimmelwelt für Vorschule bis Klasse 4
 
 **Description:**
 
@@ -114,11 +122,20 @@ Für Play (maximal 8 pro Gerätetyp) empfiehlt sich die Auswahl 01, 07, 02, 03,
 > Medienkompetenz – mit klaren Aufgaben, Vorlesefunktion und tierischen
 > Belohnungen.
 >
+> **Fills Wimmelwelt** lädt zum Suchen und Finden ein: fünf dichte
+> Wasserfarben-Szenen („Am Hafen“, „Wald und Wiese“, „Unsere Stadt“,
+> „Wasser, Energie und Klima“, „Medienwerkstatt“) mit Hörsuche, Wissenskarten
+> und Sternen – dazu eine PIN-geschützte Wimmel-Werkstatt für eigene Bilder.
+>
+> Der neue Limonaden-Garten führt mit Namensschildern, Wimmel-Tür und
+> beschrifteter Leiste durch die App. Der Elternbereich bietet einen Lernbericht
+> in Alltagssprache mit Ampel, Stärken und Lücken, Kompetenz-Heatmap, adaptivem
+> Wochenplan und Export – für bis zu vier Kinder. Medien- und Code-Führerschein
+> belohnen fünf Stufen mit Prüfungsstempeln und Zertifikat.
+>
 > Dazu kommen echte Tierstimmen (Hund, Katze, Kuh, Löwe und mehr), drei
-> Minigames sowie ein PIN-geschützter Elternbereich mit Fortschritt und
-> Bildschirmzeit-Erinnerung. Der Limonaden-Garten ist der Startbildschirm;
-> im Medien- und Code-Führerschein sammeln Kinder Stufen, Prüfungsstempel
-> und ein Zertifikat.
+> handgezeichnete Minigames mit eigenen Musik-Loops und 20 % Standardlautstärke
+> für Musik und Systemtöne.
 >
 > Die App ist vollständig offline nutzbar, zeigt keine Werbung, sammelt keine
 > Daten und hat keine Internet-Berechtigung. Auf Android wird die
@@ -126,10 +143,9 @@ Für Play (maximal 8 pro Gerätetyp) empfiehlt sich die Auswahl 01, 07, 02, 03,
 > Teil der APK.
 >
 > Der Quellcode und die eigene Lern-Musik sind freie Software unter der
-> MIT-Lizenz. Ein Teil der
-> Illustrationen wurde mit KI-Unterstützung (Recraft) erstellt und steht unter
-> der Fill Art License 1.0 (Nutzung/Weitergabe erlaubt, kein KI-Training).
-> Der Quellcode ist im Repository verfügbar.
+> MIT-Lizenz. Ein Teil der Illustrationen wurde mit KI-Unterstützung (Recraft)
+> erstellt und steht unter der Fill Art License 1.0 (Nutzung/Weitergabe erlaubt,
+> kein KI-Training). Der Quellcode ist im Repository verfügbar.
 
 **Kategorie:** Education
 **Lizenz:** Quellcode und eigene Lern-Musik MIT; Recraft-Kunst-Assets Fill Art License 1.0; gelieferte Aquarelle mit separater Freigabe
@@ -143,15 +159,17 @@ Für Play (maximal 8 pro Gerätetyp) empfiehlt sich die Auswahl 01, 07, 02, 03,
 
 **Kurzbeschreibung:**
 
-> Offline-Lern-App für Vorschule bis Klasse 4: Mathe, Deutsch, Englisch, Code,
-> Sachunterricht und Medien – mit Tierstimmen, Minigames und Vorlesen.
+> Offline-Lern-App für Vorschule bis Klasse 4 mit **Fills Wimmelwelt**:
+> fünf Wasserfarben-Szenen zum Suchen und Finden, Hörsuche und
+> Wimmel-Werkstatt. Dazu Mathe, Deutsch, Englisch, Code, Sachunterricht,
+> Medien, Tierstimmen, handgezeichnete Minigames, Lernbericht und Vorlesen.
 > Werbefrei, ohne Tracking, MIT-Quellcode und eigene Lern-Musik; Kunst-Assets
 > unter Fill Art License 1.0 (kein KI-Training).
 
-**Tags:** education, kids, learning, offline, godot, german, elementary-school
+**Tags:** education, kids, learning, offline, godot, german, elementary-school, wimmelbild, lernspiel
 
-**Upload:** `fill-1.3.1-itch-web.zip` (HTML5, 1280×720, Fullscreen).
-Optional zusätzlich `fill-1.3.1-release.apk` als Download.
+**Upload:** `fill-1.4.0-itch-web.zip` (HTML5, 1280×720, Fullscreen).
+Optional zusätzlich `fill-1.4.0-release.apk` als Download.
 
 **Hinweis:** butler aktualisiert nur die Builds. Beschreibung und Screenshots
 müssen im itch.io-Dashboard unter *Edit game* gepflegt werden.
@@ -159,26 +177,32 @@ müssen im itch.io-Dashboard unter *Edit game* gepflegt werden.
 **Seitentext (Copy-and-paste):**
 
 ```html
-<p>Offline-Lern-App für Vorschule bis Klasse 4: Mathe, Deutsch, Englisch,
-Code, Sachunterricht und Medien – mit echten Tierstimmen, drei Minigames und
-Vorlesefunktion.</p>
+<p><strong>Fills Wimmelwelt</strong> ist da: fünf Wasserfarben-Szenen zum Suchen
+und Finden, eine Hörsuche und die Wimmel-Werkstatt für eigene Bilder.</p>
 <ul>
-  <li><strong>Neu:</strong> Fills Wimmelwelt mit fünf Wasserfarben-Szenen und eigener Wimmel-Werkstatt</li>
-  <li><strong>Neu:</strong> Notizblatt fürs Rechnen und adaptiver Wochenplan mit Lernreport</li>
-  <li>Avatar-Editor mit 379 Bausteinen und 300 Presets</li>
-  <li>40 Sammel-Sticker mit Gold-Glanz und Freischalt-Screen</li>
-  <li>Lernmusik, TV-Modus für Minigames und Gyro-Steuerung</li>
-  <li>Fills Limonaden-Garten als Startbildschirm</li>
-  <li>Medien- und Code-Führerschein mit fünf Stufen und Zertifikat</li>
-  <li>Sechs Fächer, über 2.000 Aufgaben</li>
+  <li><strong>Wimmelwelt:</strong> Am Hafen, Wald und Wiese, Unsere Stadt,
+      Wasser/Energie/Klima und Medienwerkstatt – mit Sternen, Wissenskarten und
+      Hörsuche</li>
+  <li><strong>Neues Hauptmenü:</strong> Namensschilder mit Fortschritt,
+      Wimmel-Tür, „Weiter“-Schild und beschriftete Leiste (Lektionen, Sticker,
+      Spiele, Üben, Eltern)</li>
+  <li><strong>Elternbereich:</strong> Lernbericht in Alltagssprache, Ampel,
+      Stärken und Lücken, Kompetenz-Heatmap, adaptiver Wochenplan, Export und
+      bis zu vier Kinder</li>
+  <li><strong>Handgezeichnete Minigames:</strong> Fill Flight, Lemon Jump und
+      Fill Catcher mit neuen Figuren, drei eigenen Musik-Loops und 20
+      Soundeffekten</li>
+  <li><strong>Führerschein:</strong> Medien- und Code-Führerschein mit fünf
+      Stufen, Prüfungen und Zertifikat</li>
+  <li>Sechs Fächer, 2.142 Aufgaben plus 35.500 generierte Mathe-Aufgaben</li>
   <li>Echte Tierstimmen: Hund, Katze, Kuh, Löwe und mehr</li>
-  <li>Fill Flight, Lemon Jump und Fill Catcher</li>
-  <li>PIN-geschützter Elternbereich mit Fortschritt und
-      Bildschirmzeit-Erinnerung</li>
-  <li>Eigene Aufgaben und Offline-Content-Pakete</li>
+  <li>Notizblatt fürs Rechnen, 40 Sammel-Sticker, Avatar-Editor mit 379
+      Bausteinen</li>
+  <li>PIN-geschützter Elternbereich, Bildschirmzeit-Erinnerung, eigene Aufgaben
+      und Offline-Pakete</li>
   <li>Werbefrei, kein Tracking, keine Internet-Berechtigung auf Android</li>
-  <li>Quellcode und eigene Lern-Musik MIT; Kunst-Assets unter Fill Art License 1.0
-      (Nutzung/Weitergabe erlaubt, kein KI-Training)</li>
+  <li>Quellcode und eigene Lern-Musik MIT; Kunst-Assets unter Fill Art License
+      1.0 (Nutzung/Weitergabe erlaubt, kein KI-Training)</li>
 </ul>
 <p>Android-APK als zusätzlicher Download. Datenschutz:
 <a href="https://antopelllo.github.io/fill/privacy.html">antopelllo.github.io/fill/privacy.html</a><br>
@@ -186,6 +210,19 @@ Quellcode: <a href="https://github.com/antopelllo/fill">github.com/antopelllo/fi
 ```
 
 ## Textbausteine für Release-Notes
+
+**1.4.0:**
+
+> Das neue Hauptmenü macht jeden Bereich sichtbar: Namensschilder mit
+> Fortschritt an allen sechs Fächern, eine Wimmel-Tür, das „Weiter“-Schild mit
+> Startknopf und eine beschriftete Leiste mit Lektionen, Stickern, Spielen,
+> Üben und Eltern. Fills Wimmelwelt mit fünf Wasserfarben-Szenen, Hörsuche und
+> Wimmel-Werkstatt ist jetzt direkt aus dem Garten erreichbar. Der Elternbereich
+> wurde neu aufgebaut: Lernbericht in Alltagssprache, Ampel, Stärken und Lücken,
+> Kompetenz-Heatmap, Wochenplan und Export. Dazu: handgezeichnete Minigames mit
+> eigenen Musik-Loops, neue Münze/Stern/Gamepad/Schloss, gemalte Bildränder für
+> alle Formate und 20 % Standardlautstärke für Musik und Systemtöne. Keine
+> Änderungen an Berechtigungen, Netzwerk oder Tracking.
 
 **1.3.1:**
 

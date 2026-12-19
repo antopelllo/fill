@@ -34,7 +34,8 @@
 			],
 			"fact": "Ein Buntspecht hat schwarz-weißes Gefieder und rote Federn. Mit seinem Schnabel klopft er an Baumstämme.",
 			"fact_more": "Spechte trommeln mit dem Schnabel, um Reviere zu markieren und Insekten unter der Rinde zu finden. Ihre Zunge ist lang und klebrig.",
-			"wrong_hint": ""
+			"wrong_hint": "",
+			"sound": "res://assets/audio/wimmel/wimmel_buntspecht.ogg"
 		},
 		{
 			"id": "owl",
@@ -54,7 +55,8 @@
 			],
 			"fact": "Eulen jagen in der Nacht und hören sehr gut. Am Tag schlafen sie versteckt in Baumhöhlen.",
 			"fact_more": "Eulen können ihren Kopf weit drehen. Ihre weichen Federn machen den Flug fast lautlos.",
-			"wrong_hint": ""
+			"wrong_hint": "",
+			"sound": "res://assets/audio/animals/eule.ogg"
 		},
 		{
 			"id": "deer",
@@ -74,7 +76,8 @@
 			],
 			"fact": "Rehe leben im Wald und am Waldrand. Sie fressen Gräser, Blätter und Knospen.",
 			"fact_more": "Ein junges Reh heißt Kitz. Es hat weiße Punkte im Fell und bleibt in den ersten Wochen gut versteckt.",
-			"wrong_hint": ""
+			"wrong_hint": "",
+			"sound": "res://assets/audio/wimmel/wimmel_rehe.ogg"
 		},
 		{
 			"id": "hedgehog",
@@ -236,7 +239,8 @@
 			],
 			"fact": "Die Baumkrone ist das Blätterdach eines Baumes. Viele Vögel und Eichhörnchen bauen dort ihre Nester.",
 			"fact_more": "Blätter nehmen Sonnenlicht auf und machen daraus Nährstoffe. Dabei geben sie Sauerstoff an die Luft ab.",
-			"wrong_hint": ""
+			"wrong_hint": "",
+			"sound": "res://assets/audio/wimmel/wimmel_baumkrone.ogg"
 		},
 		{
 			"id": "bridge",
@@ -276,7 +280,8 @@
 			],
 			"fact": "Ein Bach ist ein kleines fließendes Gewässer. Sein Wasser kommt aus Quellen und vom Regen.",
 			"fact_more": "Bäche fließen oft zum Fluss. Tiere wie Fische, Libellen und Frösche leben im und am Bach.",
-			"wrong_hint": ""
+			"wrong_hint": "",
+			"sound": "res://assets/audio/wimmel/wimmel_bach.ogg"
 		},
 		{
 			"id": "ranger",
@@ -362,6 +367,21 @@
 				"picnic_basket"
 			],
 			"hint": "Schau zur Brücke, zum Ameisenhaufen, zum Förster und zum Picknick."
+		},
+		{
+			"id": "hoeren",
+			"label": "Hörsuche",
+			"mode": "listen",
+			"prompt": "Höre den Ton und finde das passende Ding.",
+			"spoken": "Höre den Ton und finde das passende Ding.",
+			"targets": [
+				"woodpecker",
+				"owl",
+				"deer",
+				"brook",
+				"oak_crown"
+			],
+			"hint": "Höre den Ton noch einmal und schau genau ins Bild."
 		}
 	],
 	"quiz": [],

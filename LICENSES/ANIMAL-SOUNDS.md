@@ -6,7 +6,9 @@ Lizenzen. Die MIT-Lizenz des Fill-Quellcodes bleibt davon unberührt; die
 Audio-Dateien werden lediglich mit der App ausgeliefert.
 
 Weitere Alltags-, Natur-, Fahrzeug- und Berufsgeräusche stehen in
-`assets/audio/sounds/` und sind in `LICENSES/SOUNDS.md` dokumentiert.
+`assets/audio/sounds/` und sind in `LICENSES/SOUNDS.md` dokumentiert. Die
+Suchgeräusche der Wimmel-Hörsuche (teils Wiederverwendungen dieser Dateien)
+stehen in `LICENSES/WIMMEL_SOUNDS.md`.
 
 **Stand:** 26.11.2026 (Download- und Prüfdatum)
 

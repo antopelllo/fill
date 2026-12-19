@@ -16,22 +16,24 @@ func _run() -> void:
 	var dashboard := packed.instantiate()
 	root.add_child(dashboard)
 	await process_frame
+	dashboard.call("show_page", 1)
+	await process_frame
 	await process_frame
 	await create_timer(0.3).timeout
 
-	var scroll := dashboard.get_node_or_null("RootMargin/VBox/Main/SideScroll") as ScrollContainer
+	var scroll := dashboard.get_node_or_null("RootMargin/VBox/Pages/SettingsScroll") as ScrollContainer
 	if scroll == null:
-		_fail(["SideScroll fehlt."])
+		_fail(["SettingsScroll fehlt."])
 		return
 	var errors: Array[String] = []
 	if scroll.scroll_deadzone < 8:
 		errors.append("scroll_deadzone ist zu klein: %d" % scroll.scroll_deadzone)
 	if scroll.get_v_scroll_bar().max_value <= scroll.get_v_scroll_bar().page:
-		errors.append("SideScroll hat keinen scrollbaren Inhalt.")
+		errors.append("SettingsScroll hat keinen scrollbaren Inhalt.")
 
 	var button := _find_visible_button(scroll, Rect2(Vector2.ZERO, Vector2(root.size)))
 	if button == null:
-		errors.append("Kein sichtbarer Button im SideScroll.")
+		errors.append("Kein sichtbarer Button im SettingsScroll.")
 	else:
 		if button.mouse_filter != Control.MOUSE_FILTER_PASS:
 			errors.append("Button blockiert Touch-Scroll (mouse_filter=%d)." % button.mouse_filter)

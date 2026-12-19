@@ -2590,6 +2590,7 @@ func _update_texture_preview(preview: TextureRect, path: String) -> void:
 		var texture := load(cleaned)
 		if texture is Texture2D:
 			preview.texture = texture as Texture2D
+			FillTheme.apply_icon_filter(preview, texture as Texture2D)
 
 
 func _on_prompt_image_text_changed(text: String) -> void:

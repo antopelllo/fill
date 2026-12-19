@@ -11,12 +11,13 @@ Bedingung wird mit der Fill Art License 1.0 transparent weitergegeben.
 | Bestandteil | Lizenz | Datei |
 |---|---|---|
 | Quellcode, eigene Pixelart, Texte | **MIT** | `LICENSE` |
-| Eigene Lern-Musik „Fill's Lernzeit“ (OGG + MIDI) | **MIT** | `LICENSES/MUSIC.md`, `assets/audio/music/LICENSE` |
+| Eigene Musik („Fill's Lernzeit“, drei Mini-Game-Loops, `mg_*`-Sounds) | **MIT** | `LICENSES/MUSIC.md`, `assets/audio/music/LICENSE` |
 | Mit Recraft erstellte Kunst-Assets | **Fill Art License 1.0** | `LICENSES/FILL-ART-LICENSE-1.0.txt` |
 | Vom Auftraggeber gelieferte Aquarelle | separate schriftliche Freigabe | `ASSET_PROVENANCE.md` |
 | Noto-Schriften | SIL OFL 1.1 | `LICENSES/OFL-1.1.txt` |
 | Tierstimmen | CC0 / Public Domain / CC BY | `LICENSES/ANIMAL-SOUNDS.md` |
 | Geräusche | CC0 1.0 | `LICENSES/SOUNDS.md` |
+| Wimmel-Suchgeräusche (Hörsuche) | CC0 1.0 / CC BY-SA 3.0 & 4.0 / Public Domain | `LICENSES/WIMMEL_SOUNDS.md` |
 | Piper / espeak-ng (nur Web-Build) | MIT / GPLv3+ | `THIRD-PARTY-NOTICES.md` |
 | Web-Stimmen (Piper medium) | CC0 / CC BY 4.0 | `LICENSES/TTS-VOICES.md` |
 

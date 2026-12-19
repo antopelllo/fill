@@ -13,14 +13,14 @@ const STICKER_SCENE := preload("res://src/core_ui/StickerAlbum.tscn")
 const PROFILE_SCENE := preload("res://src/core_ui/ProfileSetup.tscn")
 
 const ICON_COIN := preload("res://assets/ui/icon_coin.png")
-const ICON_GAMEPAD := preload("res://assets/ui/icon_gamepad.png")
+const ICON_GAMEPAD := preload("res://assets/ui/icon_gamepad_gezeichnet.png")
 const ICON_PARENT := preload("res://assets/ui/icon_parent.png")
-const ICON_STAR := preload("res://assets/ui/pictures/dinge/stern.png")
+const ICON_STAR := preload("res://assets/ui/icon_stern_gezeichnet.png")
 const ICON_TROPHY := preload("res://assets/ui/icon_trophy.png")
 const ICON_CALENDAR := preload("res://assets/ui/icon_calendar.png")
 const ICON_PLAY := preload("res://assets/ui/icon_play.png")
 const ICON_PLAY_WHITE := preload("res://assets/ui/icon_play_white.png")
-const ICON_LOCK := preload("res://assets/ui/icon_lock.png")
+const ICON_LOCK := preload("res://assets/ui/icon_lock_gezeichnet.png")
 const FILL_HD := preload("res://assets/mascot/hd/fill_wave.png")
 const FILL_CHEER := preload("res://assets/mascot/fill_cheer.png")
 
@@ -205,10 +205,11 @@ func _build_header() -> void:
 	coin_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_coin_pill.add_child(coin_row)
 	var coin_icon := TextureRect.new()
-	coin_icon.custom_minimum_size = Vector2(24, 24)
+	coin_icon.custom_minimum_size = Vector2(30, 30)
 	coin_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	coin_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	coin_icon.texture = ICON_COIN
+	FillTheme.apply_icon_filter(coin_icon, ICON_COIN)
 	coin_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	coin_row.add_child(coin_icon)
 	_coin_label = Label.new()
@@ -454,6 +455,7 @@ func _build_sidebar() -> void:
 	star.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	star.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	star.texture = ICON_STAR
+	FillTheme.apply_icon_filter(star, ICON_STAR)
 	star.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	sticker_header.add_child(star)
 	var sticker_title := Label.new()
@@ -493,6 +495,7 @@ func _make_header_button(text: String, icon: Texture2D, bg: Color, text_color: C
 	icon_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	icon_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	icon_rect.texture = icon
+	FillTheme.apply_icon_filter(icon_rect, icon)
 	icon_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_child(icon_rect)
 	var label := Label.new()
@@ -644,6 +647,7 @@ func _refresh_stickers() -> void:
 		else:
 			icon.texture = ICON_STAR
 			icon.modulate = Color(1, 1, 1, 0.25)
+		FillTheme.apply_icon_filter(icon, icon.texture)
 		slot.add_child(icon)
 
 

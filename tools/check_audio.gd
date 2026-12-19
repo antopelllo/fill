@@ -51,6 +51,47 @@ func _run() -> void:
 	var music_player := music.get("_player") as AudioStreamPlayer
 	if music_player == null or music_player.stream == null:
 		errors.append("MusicManager hat keinen Player mit Stream.")
+	else:
+		var minigame_tracks := {
+			"flight": "res://assets/audio/music/minigame_flight_loop.ogg",
+			"jump": "res://assets/audio/music/minigame_jump_loop.ogg",
+			"catcher": "res://assets/audio/music/minigame_catcher_loop.ogg",
+		}
+		for track_id in minigame_tracks:
+			var track_path := str(minigame_tracks[track_id])
+			var track_stream := load(track_path)
+			if not track_stream is AudioStreamOggVorbis:
+				errors.append("Mini-Game-Musik fehlt oder ist kein OGG: " + track_path)
+				continue
+			var track_ogg := track_stream as AudioStreamOggVorbis
+			if track_ogg.get_length() < 25.0 or track_ogg.get_length() > 50.0:
+				errors.append("Mini-Game-Loop hat unerwartete Länge: %s (%0.2f s)" % [track_id, track_ogg.get_length()])
+			music.call("play_track", track_id)
+			if music_player.stream != track_ogg or str(music.call("get_current_track")) != track_id:
+				errors.append("MusicManager wechselt nicht auf Track '%s'." % track_id)
+			if not track_ogg.loop:
+				errors.append("Mini-Game-Loop hat kein Loop-Flag: " + track_id)
+		music.call("play_track", "study")
+		if str(music.call("get_current_track")) != "study":
+			errors.append("MusicManager kehrt nicht zum Lern-Loop zurück.")
+
+	var minigame_sounds := [
+		"mg_countdown", "mg_go", "mg_flap", "mg_pipe", "mg_lemon",
+		"mg_jump", "mg_spring", "mg_break", "mg_fall", "mg_star",
+		"mg_perfect", "mg_milestone", "mg_catch_lemon", "mg_catch_star",
+		"mg_coin", "mg_golden", "mg_hit", "mg_error", "mg_fever", "mg_fanfare",
+	]
+	for sound_name in minigame_sounds:
+		var sound_path := "res://assets/audio/minigames/%s.ogg" % sound_name
+		if not ResourceLoader.exists(sound_path):
+			errors.append("Mini-Game-Sound fehlt: " + sound_path)
+		elif not (load(sound_path) is AudioStream):
+			errors.append("Mini-Game-Sound lädt nicht als Stream: " + sound_path)
+	var coin_stream: Variant = sfx.call("_get_stream", "mg_coin")
+	if coin_stream == null or not (coin_stream is AudioStream):
+		errors.append("SFXManager findet Mini-Game-Sound 'mg_coin' nicht.")
+	elif not str((coin_stream as AudioStream).resource_path).ends_with("assets/audio/minigames/mg_coin.ogg"):
+		errors.append("SFXManager lädt 'mg_coin' nicht aus assets/audio/minigames/.")
 
 	var players: Array = sfx.get("_players")
 	if players.is_empty():

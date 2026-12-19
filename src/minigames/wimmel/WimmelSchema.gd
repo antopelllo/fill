@@ -97,6 +97,15 @@ static func mission_target_items(task_value: Dictionary, mission: Dictionary) ->
 	return result
 
 
+static func mission_mode(mission: Dictionary) -> String:
+	var mode := str(mission.get("mode", "find")).strip_edges().to_lower()
+	return mode if not mode.is_empty() else "find"
+
+
+static func is_listen_mission(mission: Dictionary) -> bool:
+	return mission_mode(mission) == "listen"
+
+
 static func validate(task_value: Dictionary, allow_user_path: bool = true) -> Dictionary:
 	var task := normalize(task_value)
 	var errors: Array[String] = []
@@ -151,6 +160,9 @@ static func validate(task_value: Dictionary, allow_user_path: bool = true) -> Di
 		var fact_more := str(item.get("fact_more", "")).strip_edges()
 		if fact_more.length() > 300:
 			errors.append("„Mehr erfahren“ von „%s“ ist zu lang (maximal 300 Zeichen)." % str(item.get("label", item_id)))
+		var sound_path := str(item.get("sound", "")).strip_edges()
+		if not sound_path.is_empty() and not sound_path.begins_with("res://assets/audio/"):
+			errors.append("Objekt „%s“ hat einen ungültigen Tonpfad." % str(item.get("label", item_id)))
 		_validate_hitbox(item.get("hitbox", {}), errors, item_id)
 	var missions := get_missions(task)
 	if missions.is_empty():
@@ -172,6 +184,9 @@ static func validate(task_value: Dictionary, allow_user_path: bool = true) -> Di
 			errors.append("Auftrag %d hat keinen Text." % (mission_index + 1))
 		elif prompt.length() > 240:
 			errors.append("Auftrag %d hat einen zu langen Text (maximal 240 Zeichen)." % (mission_index + 1))
+		var mode := mission_mode(mission)
+		if mode != "find" and mode != "listen":
+			errors.append("Auftrag %d hat einen unbekannten Modus: %s." % [mission_index + 1, mode])
 		var targets_value: Variant = mission.get("targets", [])
 		if not (targets_value is Array):
 			errors.append("Auftrag %d hat keine Ziel-Liste." % (mission_index + 1))
@@ -193,6 +208,8 @@ static func validate(task_value: Dictionary, allow_user_path: bool = true) -> Di
 			var item := find_item(task, target_id)
 			if str(item.get("fact", "")).strip_edges().is_empty():
 				errors.append("Das Ziel „%s“ braucht einen Fakt." % str(item.get("label", target_id)))
+			if mode == "listen" and str(item.get("sound", "")).strip_edges().is_empty():
+				errors.append("Das Ziel „%s“ braucht für den Hör-Auftrag einen Ton." % str(item.get("label", target_id)))
 	return {
 		"ok": errors.is_empty(),
 		"errors": errors,

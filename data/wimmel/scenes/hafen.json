@@ -114,7 +114,8 @@
 			],
 			"fact": "Eine Fähre bringt Menschen und Fahrzeuge von einem Ufer zum anderen.",
 			"fact_more": "Fähren fahren nach einem Fahrplan. Autos und Fahrräder können mitfahren.",
-			"wrong_hint": ""
+			"wrong_hint": "",
+			"sound": "res://assets/audio/sounds/schiff.ogg"
 		},
 		{
 			"id": "seal",
@@ -154,7 +155,8 @@
 			],
 			"fact": "Möwen leben am Meer. Sie kreisen über dem Wasser und suchen nach Futter.",
 			"fact_more": "Möwen können sehr weit fliegen. Mit ihren kräftigen Flügeln gleiten sie über die Wellen.",
-			"wrong_hint": ""
+			"wrong_hint": "",
+			"sound": "res://assets/audio/animals/moewe.ogg"
 		},
 		{
 			"id": "dog",
@@ -174,7 +176,8 @@
 			],
 			"fact": "Hunde haben eine feine Nase. Dieser Hund läuft über den Kai und bewacht den Hafen.",
 			"fact_more": "Hunde können gut hören und riechen. Mit ihrem Schwanz zeigen sie, wie sie sich fühlen.",
-			"wrong_hint": ""
+			"wrong_hint": "",
+			"sound": "res://assets/audio/animals/hund.ogg"
 		},
 		{
 			"id": "duck",
@@ -194,7 +197,8 @@
 			],
 			"fact": "Enten leben gern am Wasser. Mit ihrem breiten Schnabel filtern sie Futter aus dem Wasser.",
 			"fact_more": "Enten haben wasserabweisende Federn. Deshalb werden sie im Wasser nicht nass.",
-			"wrong_hint": ""
+			"wrong_hint": "",
+			"sound": "res://assets/audio/animals/ente.ogg"
 		},
 		{
 			"id": "train",
@@ -214,7 +218,8 @@
 			],
 			"fact": "Eine Dampflokomotive zieht Waggons über die Gleise. Früher brachte sie Fracht in den Hafen.",
 			"fact_more": "Dampfloks werden mit Kohle und Wasser angetrieben. Der Dampf schiebt die Kolben an.",
-			"wrong_hint": ""
+			"wrong_hint": "",
+			"sound": "res://assets/audio/wimmel/wimmel_dampflok.ogg"
 		},
 		{
 			"id": "slide",
@@ -501,6 +506,21 @@
 				"seesaw"
 			],
 			"hint": "Schau auf den Spielplatz, zum Buchladen und in den Garten am Leuchtturm."
+		},
+		{
+			"id": "hoeren",
+			"label": "Hörsuche",
+			"mode": "listen",
+			"prompt": "Höre den Ton und finde das passende Ding.",
+			"spoken": "Höre den Ton und finde das passende Ding.",
+			"targets": [
+				"train",
+				"seagull",
+				"ferry",
+				"duck",
+				"dog"
+			],
+			"hint": "Höre den Ton noch einmal und schau genau ins Bild."
 		}
 	],
 	"quiz": [],

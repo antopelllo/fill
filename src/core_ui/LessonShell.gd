@@ -318,6 +318,7 @@ func set_task(task: Dictionary, index: int, total: int) -> void:
 		var image_resource := load(prompt_image_path)
 		if image_resource is Texture2D:
 			prompt_image.texture = image_resource as Texture2D
+			FillTheme.apply_icon_filter(prompt_image, image_resource as Texture2D)
 			prompt_image.visible = true
 	var passage_text := str(_task.get("passage", "")).strip_edges()
 	passage_label.text = passage_text
@@ -1103,6 +1104,7 @@ func _make_tile_button(value_text: String, label_text: String, texture: Texture2
 		button.text = ""
 		var image := TextureRect.new()
 		image.texture = texture
+		FillTheme.apply_icon_filter(image, texture)
 		image.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		image.offset_left = 8.0
 		image.offset_top = 8.0

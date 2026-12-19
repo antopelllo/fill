@@ -19,6 +19,7 @@ func setup(value_text: String, label_text: String = "", image_texture: Texture2D
 		text = ""
 		var image := TextureRect.new()
 		image.texture = _image_texture
+		FillTheme.apply_icon_filter(image, _image_texture)
 		image.anchor_right = 1.0
 		image.anchor_bottom = 1.0
 		image.offset_left = 8.0
@@ -54,6 +55,7 @@ func _get_drag_data(_at_position: Vector2) -> Variant:
 	if _image_texture != null:
 		var image := TextureRect.new()
 		image.texture = _image_texture
+		FillTheme.apply_icon_filter(image, _image_texture)
 		image.custom_minimum_size = Vector2(64, 64)
 		image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED

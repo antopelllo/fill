@@ -113,6 +113,11 @@ func _open_game() -> void:
 	if _game == null:
 		_show_fallback()
 		return
+	# Das Cabinet selbst läuft mit PROCESS_MODE_ALWAYS, damit Klicks im
+	# pausierten Zustand weitergeleitet werden. Das Spiel darin muss aber
+	# ausdrücklich PAUSABLE bleiben, sonst läuft es trotz Pause weiter
+	# (nur das Pause-Overlay im Spiel ist ALWAYS).
+	_game.process_mode = Node.PROCESS_MODE_PAUSABLE
 	_screen.add_child(_game)
 	_container.visible = true
 

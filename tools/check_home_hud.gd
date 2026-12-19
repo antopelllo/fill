@@ -57,7 +57,7 @@ func _run() -> void:
 	for frame in 10:
 		await process_frame
 	var failures: Array[String] = []
-	var bar := home.get_node_or_null("Stage/HudBar") as Control
+	var bar := home.get_node_or_null("HudLayer/HudBar") as Control
 	if bar == null:
 		printerr("check_home_hud: HudBar fehlt")
 		quit(1)
@@ -65,7 +65,7 @@ func _run() -> void:
 	if bar.size.y < MIN_BAR:
 		failures.append("HUD-Leiste zu niedrig: %.1f" % bar.size.y)
 	var icon_buttons: Array[Button] = []
-	for tooltip in ["Sticker", "Spielplatz"]:
+	for tooltip in ["Sticker", "Spielplatz", "Meine Lektionen (0)"]:
 		var button := _find_button_by_tooltip(bar, tooltip)
 		if button == null:
 			failures.append("Button fehlt: " + tooltip)
@@ -73,10 +73,10 @@ func _run() -> void:
 		icon_buttons.append(button)
 		if button.custom_minimum_size.x < MIN_ICON or button.custom_minimum_size.y < MIN_ICON:
 			failures.append("%s ist zu klein: %s" % [tooltip, str(button.custom_minimum_size)])
-	var review := _find_button_by_text(bar, "↻")
+	var review := home.get("_review_button") as Button
 	if review != null and (review.custom_minimum_size.x < MIN_ICON or review.custom_minimum_size.y < MIN_ICON):
 		failures.append("Wiederholen-Button ist zu klein: %s" % str(review.custom_minimum_size))
-	var parent_button := _find_button_by_text(bar, "Eltern")
+	var parent_button := _find_button_by_tooltip(bar, "Elternbereich (mit PIN)")
 	if parent_button == null:
 		failures.append("Eltern-Button fehlt")
 	else:
@@ -88,6 +88,16 @@ func _run() -> void:
 		failures.append("Münzen-Pille fehlt")
 	elif coin_pill.size.y < MIN_ICON or coin_pill.size.x < 84.0:
 		failures.append("Münzen-Pille ist zu klein: %s" % str(coin_pill.size))
+	# Beschriftungen unter den Icons müssen da und lesbar sein.
+	for button in icon_buttons:
+		var caption := button.get_meta("caption") as Label if button.has_meta("caption") else null
+		if caption == null or caption.text.strip_edges().is_empty():
+			failures.append("Beschriftung fehlt unter: " + button.tooltip_text)
+		elif caption.get_theme_font_size("font_size") < 13:
+			failures.append("Beschriftung zu klein unter: " + button.tooltip_text)
+	# Die Leiste klebt am oberen Bildschirmrand, nicht an der Bühne.
+	if bar.get_global_rect().position.y > 20.0:
+		failures.append("HUD-Leiste sitzt nicht oben: y=%.1f" % bar.get_global_rect().position.y)
 	icon_buttons.sort_custom(func(a: Button, b: Button) -> bool:
 		return a.global_position.x < b.global_position.x
 	)
@@ -117,7 +127,7 @@ func _run() -> void:
 			failures.append("Münzen wachsen über 9999: %d" % int(coins.call("get_coins")))
 
 	if failures.is_empty():
-		print("check_home_hud: OK (64-px-Ziele, %.1f px Abstand, Münzen dynamisch bis 9999)" % MIN_GAP)
+		print("check_home_hud: OK (64-px-Ziele mit Beschriftung, %.1f px Abstand, Münzen dynamisch bis 9999)" % MIN_GAP)
 		quit(0)
 		return
 	for failure in failures:

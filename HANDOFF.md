@@ -1,4 +1,4 @@
-# HANDOFF – Fill (Stand 17.12.2026)
+# HANDOFF – Fill (Stand 19.12.2026)
 
 Diese Datei ist der Einstieg für eine neue Sitzung. Für Details nur zusätzlich
 `ARCHITECTURE.md` lesen; nicht den gesamten Quellbaum scannen.
@@ -184,28 +184,119 @@ Die komplette MVP-App ist umgesetzt:
 
 ## Builds
 
-- Web: `build/web/` – itch.io-Build 1.3.1 **113 MB** permissiv (nur
-  Browser-TTS), ZIP 82 MB; Quellenangebot `SOURCE-OFFER.md`, Lizenzen in
-  `LICENSES/`. Piper-Medium-Build (259 MB, GPLv3) weiterhin über
+- Web: `build/web/` – itch.io-Build 1.4.0 **118 MB** permissiv (nur
+  Browser-TTS), ZIP 87 MB; Quellenangebot `SOURCE-OFFER.md`, Lizenzen in
+  `LICENSES/`. Piper-Medium-Build (GPLv3) weiterhin über
   `tools/build_web.sh` ohne `FILL_NO_PIPER=1` reproduzierbar.
 - Android Debug: `build/android/fill-debug.apk` – **30 MB** (Stand 1.1.0; ohne TTS-Paket,
   mit `LICENSES/`, Credits-Screen), Debug-signiert, arm64, System-TTS,
   Package `org.fill.learning`, targetSdk 36, keine Internet-Berechtigung.
-- F-Droid: `build/android/fill-unsigned.apk` – **98 MB**, unsigniert (F-Droid
+- F-Droid: `build/android/fill-unsigned.apk` – **103 MB**, unsigniert (F-Droid
   signiert), keine GPL-Binaries, System-TTS; Preset `Android F-Droid`,
   Metadaten/Build-Skripte unter `fdroid/`.
 - AAB/APK: Gradle-Buildvorlage installiert (`android/build/`, per `.gitignore`
   ausgeschlossen); Release-Keystore liegt unter
   `~/.config/fill/fill-release.keystore` (Alias `fill`, Passwort separat).
-  1.3.1 signiert gebaut und geprüft (`apksigner`/`jarsigner`), siehe
-  `dist/fill-1.3.1/` und `RELEASE.md`; APK/AAB/F-Droid je 98 MB, itch-ZIP
-  82 MB, Web 113 MB.
+  1.4.0 signiert gebaut und geprüft (`apksigner`/`jarsigner`), siehe
+  `dist/fill-1.4.0/` und `RELEASE.md`; Release-APK 104 MB, Play-AAB/F-Droid 103 MB, itch-ZIP 87 MB, Web 118 MB, Store-Screenshot-ZIP 6,8 MB.
 - Export-Templates installiert unter `~/.local/share/godot/export_templates/4.7.2.stable`
 - Java-SDK in Godot: `/home/anto/android-studio/jbr`
 - Debug-Keystore: `~/.local/share/godot/keystores/debug.keystore`
 
 ## Letzte Änderungen
 
+- **Release 1.4.0 (19.12.2026):** versionCode 12. Neues, im Editor
+  verschiebbares Hauptmenü mit Namensschildern, Wimmel-Tür, „Weiter“-Schild
+  und beschrifteter Leiste; gemalte Bildränder für 4:3/16:10/20:9. Fills
+  Wimmelwelt mit fünf Szenen, Hörsuche und Wimmel-Werkstatt ist direkt aus dem
+  Garten erreichbar. Elternbereich mit Bericht/Einstellungen/Werkzeuge,
+  Alltagssprache-Ampel, Stärken/Lücken, Kompetenz-Heatmap, adaptivem
+  Wochenplan und Export. Handgezeichnete Minigames (Fill Flight, Lemon Jump,
+  Fill Catcher) mit drei Ardour-Musik-Loops und 20 Sounds; neue Münze, Stern,
+  Gamepad, Schloss und Fallschutz. 16 neue Produkt-Screenshots; Feature-Grafik
+  und itch-Cover bewerben jetzt Fills Wimmelwelt. Builds: Release-APK 104 MB, Play-AAB/F-Droid 103 MB, itch-ZIP 87 MB, Web-Build 118 MB; Store-Screenshot-ZIP 6,8 MB.
+  GitHub-Tag/Release `v1.4.0` und itch.io (html5 + android) auf 1.4.0;
+  F-Droid-Metadaten auf 1.4.0/`v1.4.0` (Einreichung braucht GitLab-Login).
+- **Fill Flight Bonuszitrone (19.12.2026):** Die einsammelbaren Zitronen
+  nutzen jetzt die handgezeichnete Zitrone `pickup_lemon.png` (wie in Lemon
+  Jump) statt des winzigen `icon_lemon.png`: ca. 27 × 52 px groß
+  (`LEMON_SCALE = 0.28`, linear mit Mipmaps), Einsammel-Box 38 × 56 px.
+- **Tennisball in der Bildbibliothek (19.12.2026):** Die zusätzliche
+  Handzeichnung ersetzt `assets/ui/pictures/dinge/ball.png` (96×96,
+  Mipmaps; Originale `assets/ui/source/tennisball_drawn_original.png` und
+  `ball_pixel_original.png`). Damit erscheint der Tennisball als „Ball“ in
+  Lektionen (Deutsch/Englisch), Vorschauen und beim Geräusch „Ball“;
+  `FillTheme.apply_icon_filter()` filtert ihn linear mit Mipmaps in
+  Aufgaben-, Prompt- und Vorschau-Nodes.
+- **Weitere gezeichnete Assets (19.12.2026):** Fill Catcher nutzt jetzt die
+  handgezeichnete goldene Zitrone (`item_golden.png`, 128×161, +5 Punkte/+1
+  Leben) sowie volle und leere Herzen (`heart_full.png`/`heart_empty.png`,
+  96×88, in `HeartArt.gd`) statt der Code-Zeichnungen. Lemon Jump zeigt einen
+  flatternden Schmetterling (`butterfly.png`, 192×171) über
+  `ButterflyDecor.gd` im `Background/Butterflies`-Layer (Deko, keine
+  Plattform). Originale unter `assets/ui/minigames/sprites/source/`;
+  `test_minigame_animations` prüft Assets, Herzen und Schmetterlings-Node.
+- **Lemon Jump: gezeichnete Assets (19.12.2026):** Aufbereitete
+  Handzeichnungen unter `assets/ui/minigames/sprites/` (Originale unter
+  `source/`): vier Plattform-Texturen (`platform_static` = Gras,
+  `platform_moving` = Wolkenplattform, begehbar, `platform_breakable` =
+  angerissene Grasplattform, `platform_spring` = gebogene rosa
+  Federplattform), `star_pickup.png` für den Sammelstern und
+  `pickup_lemon.png` als seltene Bonuszitrone (+4, Sound `mg_lemon`).
+  Keine Deko-Wolken im Hintergrund (alle sichtbaren Plattformen sind
+  benutzbar); die gerade rosa Plattform bleibt als Reserve-Original unter
+  `source/platform_extra_pink_original.png`. `JumpPlatform.gd` zeichnet die
+  Texturen mit linearer Filterung/Mipmaps; `check_lemon_jump.gd` prüft
+  Asset-Dateien und Zitronen-Bonus.
+- **Fill Catcher: gezeichnetes Hindernis (19.12.2026):** Die Bombe des
+  Auftraggebers (zunächst für Lemon Jump geliefert) liegt als
+  `assets/ui/minigames/sprites/item_obstacle.png` (128×176, Mipmaps) mit
+  Original unter `source/` vor und ersetzt in `FallingItem.gd` das
+  gezeichnete rote Stachel-Hindernis (−1 Leben bleibt).
+- **Feinschliff Mini-Games (18.12.2026):** Obere Röhren-Kappe überlappt den
+  180°-Schaft um 20 px (kein Spalt durch transparente Texturränder). Pause im
+  TV-Cabinet pausiert das Spiel jetzt wirklich: `MinigameCabinet` setzt das
+  geladene Spiel auf `PROCESS_MODE_PAUSABLE` (Container bleibt `ALWAYS` für
+  Klick-Weiterleitung); `test_minigame_pause` prüft `can_process()`. Biene
+  kleiner (60 × 44, Trefferfläche 40 × 28) und seltener (6 s Start, dann
+  6,5–9,5 s). Münz-Icon im Hauptmenü größer (32 px in `HomeView`, 30 px in
+  `MainMenu`).
+- **Fill Flight: gezeichnete Assets & Biene (18.12.2026):** Aufbereitete
+  Handzeichnungen unter `assets/ui/minigames/sprites/` (Originale unter
+  `source/`): `pipe_body.png`/`pipe_cap.png` für die Röhren (Texturen statt
+  Code-Rechtecke, Bodenkontakt bleibt), `bee.png` als neuer Gegner (spawnt
+  zwischen Röhren, fliegt mit Röhrentempo nach links, sanftes Auf und Ab;
+  Berührung = sofort Game Over), `balloon.png` in `FlightDecor` und
+  `cloud_1.png`/`cloud_2.png` als langsam driftende Wolken in der
+  `Clouds`-Ebene. Tests: `check_fill_flight.gd` prüft Bienen-Spawn,
+  Flugrichtung und Kollision; `test_minigame_animations` prüft Wolken und
+  Ballon-Node.
+- **Handgezeichnete Münze (18.12.2026):** Vom Projektauftraggeber geliefertes
+  Münz-PNG aufbereitet als `assets/ui/minigames/sprites/item_coin.png`
+  (128×128, RGBA, Mipmaps, Original unter `source/`). Eingesetzt in der
+  HUD-Münzanzeige von Fill Flight, Lemon Jump, Fill Catcher und im
+  Mini-Spiele-Hub, als fallende Münze in Fill Catcher (`FallingItem.gd`) und
+  als Ersatz der alten Pixelart-Münze app-weit in `assets/ui/icon_coin.png`
+  (Hauptmenü/Home, Lektionen, Code-Runner, Münzbelohnung). Münz-Icons nutzen
+  `FillTheme.apply_icon_filter()` bzw. `texture_filter = 4`
+  (linear + Mipmaps).
+- **Mini-Game-Fixes (17.12.2026):** Lemon Jump und Fill Catcher nutzen auf
+  Android den Gravitationssensor mit Beschleunigungssensor-Fallback
+  (`enable_accelerometer` in `project.godot`, Tiefpass, feinfühligere
+  Deadzone); Fill Flight zeichnet die untere Röhre bis unter den
+  Bildschirmrand, ist deutlich langsamer (160–260 px/s) und lässt nur noch
+  jede 5. Röhre mit fester Frequenz/Phase schwingen (kein Positionssprung
+  beim Passieren mehr). Neuer Test `tools/check_fill_flight.gd`, erweiterter
+  `tools/check_lemon_jump.gd`.
+- **Mini-Game-Audio mit Ardour (17.12.2026):** Drei eigene nahtlose
+  Musik-Loops (`minigame_flight_loop.ogg`, `minigame_jump_loop.ogg`,
+  `minigame_catcher_loop.ogg`, je −16,0 LUFS) und 20 synthetische
+  Soundeffekte (`assets/audio/minigames/mg_*.ogg`) für Fill Flight, Lemon
+  Jump und Fill Catcher. Stems und Mix/Export entstehen über
+  `tools/generate_minigame_audio.py` in echten Ardour-9-Projekten
+  (`~/FillAudioArdour`). `MusicManager.play_track()` wechselt pro Spiel den
+  Loop und kehrt danach zum Lern-Loop zurück; `check_audio.gd` prüft Tracks,
+  Sounds und Track-Wechsel.
 - **Release 1.3.1 (17.12.2026):** versionCode 11. Enthält das Monolithen-
   Refactoring, die neuen Golden-Master-Tests, Fills Wimmelwelt, Notizblatt,
   adaptiven Wochenplan/Lernreport, bis zu vier Kinder und 15 komplett neue
@@ -270,6 +361,19 @@ Die komplette MVP-App ist umgesetzt:
   „Interaktiv: Strahl, Waage, Uhr, Geld“, in den Mix-Abschnitten sowie in K4
   `k4_s12` „Schätzen bis 100“ (dynamisch aus `MathGenerator`, nicht als
   statische JSON). Neuer Test `tools/check_number_line.gd` (in `run_checks`).
+- **Wimmelwelt – Hörsuche (17.12.2026):** Jede Wimmel-Szene hat jetzt einen
+  Auftrag `Hörsuche` (`mode: "listen"`) mit je fünf natürlichen
+  Suchgeräuschen (u. a. Dampflokomotive, Möwen, Buntspecht, Eule, Feuerwehr,
+  Wasserrad, Filmklappe). Neuer Ton-Knopf, automatische Tonwiedergabe,
+  verdeckte Zielkarten mit Ton-/Gefunden-Symbolen, freundlicher Hinweis bei
+  falschem Ton, erzwungene Trefferreihenfolge und Fortschritt wie bisher.
+  16 neue OGG-Dateien unter `assets/audio/wimmel/` (13× CC0, 2× CC BY-SA,
+  1× Public Domain), 9 bestehende CC0-Töne wiederverwendet; Quellen,
+  Urheber und Bearbeitung in `LICENSES/WIMMEL_SOUNDS.md` (neuer Eintrag im
+  Credits-Bildschirm). Schema (`WimmelSchema.gd`), Validator
+  (`tools/validate_wimmel.py`), Spiel (`WimmelGame.gd`) und Test
+  (`tools/check_wimmel.gd`) erweitert. Katalog: 23 Aufträge, 78 Objekte.
+  Details in `docs/WIMMEL_PLAN.md`.
 - **Wimmelwelt – vier weitere 4K-Szenen (16.12.2026):** Siehe Punkt 12.
   „Wald und Wiese“ (Klasse 2, 15 Ziele/3 Aufträge), „Unsere Stadt“
   (Klasse 3, 13/3), „Wasser, Energie und Klima“ (Klasse 4, 13/4) und
@@ -277,7 +381,7 @@ Die komplette MVP-App ist umgesetzt:
   `nano_banana_pro_4k` und der Hafen-Referenz (4 × 40 = 160 Credits;
   noch 69 Credits übrig). 4K-Quellen unter
   `docs/candidates/wimmel_{wald,stadt,klima,medien}_4k.webp`, Laufzeitfassungen
-  unter `assets/wimmel/scenes/`. Alle 78 Objekte / 18 Aufträge validiert und
+  unter `assets/wimmel/scenes/`. Alle 78 Objekte validiert und
   alle Missionen headless durchgespielt; Schriften in Stadt/Klima/Medien
   lokal retuschiert. Katalogkarten kompakter (3 + 2, alle fünf ohne Scrollen
   sichtbar). Details in `docs/WIMMEL_PLAN.md` und
@@ -954,28 +1058,36 @@ ANDROID_HOME=/home/anto/Android/Sdk JAVA_HOME=/home/anto/android-studio/jbr \
     PIN-geschützte **Wimmel-Werkstatt** für eigene Bilder (Upload, Hotspots,
     Fakten, Test, Speichern unter „Meine Lektionen“, `.fillwimmel`-Export/
     Import). Im Katalog stehen **fünf dichte Wasserfarben-Szenen**:
-    - **„Am Hafen“** (Klasse 2): 20 Ziele in 5 Aufträgen (inkl. „Genau
-      hinschauen“ mit sechs kleinen Dingen), 40 Credits, 14.12.2026.
-    - **„Wald und Wiese“** (Klasse 2): 15 Ziele in 3 Aufträgen
-      (Tiere im Wald; Natur entdecken; Genau hinschauen), 40 Credits.
-    - **„Unsere Stadt“** (Klasse 3): 13 Ziele in 3 Aufträgen (Sicher
-      unterwegs; Orte in der Stadt; Menschen bei der Arbeit), 40 Credits.
-    - **„Wasser, Energie und Klima“** (Klasse 4): 13 Ziele in 4 Aufträgen
+    - **„Am Hafen“** (Klasse 2): 20 Ziele in 6 Aufträgen (inkl. „Genau
+      hinschauen“ mit sechs kleinen Dingen und „Hörsuche“), 40 Credits,
+      14.12.2026.
+    - **„Wald und Wiese“** (Klasse 2): 15 Ziele in 4 Aufträgen
+      (Tiere im Wald; Natur entdecken; Genau hinschauen; Hörsuche),
+      40 Credits.
+    - **„Unsere Stadt“** (Klasse 3): 13 Ziele in 4 Aufträgen (Sicher
+      unterwegs; Orte in der Stadt; Menschen bei der Arbeit; Hörsuche),
+      40 Credits.
+    - **„Wasser, Energie und Klima“** (Klasse 4): 13 Ziele in 5 Aufträgen
       (Erneuerbare Energie; Wasser sparen; Klimafreundlich unterwegs; Natur
-      und Klima schützen), 40 Credits.
-    - **„Medienwerkstatt“** (Klasse 3): 16 Ziele in 3 Aufträgen (Medien
-      machen; Geschichten und Bilder; Digital und sicher), 40 Credits.
+      und Klima schützen; Hörsuche), 40 Credits.
+    - **„Medienwerkstatt“** (Klasse 3): 16 Ziele in 4 Aufträgen (Medien
+      machen; Geschichten und Bilder; Digital und sicher; Hörsuche),
+      40 Credits.
     Alle vier neuen Szenen (16.12.2026) entstanden mit `nano_banana_pro_4k`
     und der Hafen-Szene als Referenz (je 40 Credits = 160 Credits; noch
     **69 Credits übrig**). 4K-Quellen je 5504×3072 unter
     `docs/candidates/wimmel_*_4k.webp`, Laufzeitfassungen 2560×1429 unter
     `assets/wimmel/scenes/`. Geprüft: 78 Objekte (77 Ziele + 1 Nicht-Ziel) in
-    18 Aufträgen; alle Missionen headless durchgespielt; Ziel-Ausschnitte und
-    Anatomie stichprobenartig geprüft; Schrift-/Textreste in Stadt, Klima
-    und Medien lokal retuschiert. Zwei frühere Szenen („Fills bunter
-    Garten“, „Auf dem Bauernhof“) wurden verworfen und entfernt.
-    Ziele lassen sich über die Vorschauleiste groß ansehen; die Wimmelwelt
-    läuft im Vollbild statt im TV-Gehäuse. Der vollständige Plan steht in
+    23 Aufträgen (5 Hörsuchen mit 25 Suchgeräuschen: 16 neue Dateien unter
+    `assets/audio/wimmel/`, 9 CC0-Wiederverwendungen; Quellen in
+    `LICENSES/WIMMEL_SOUNDS.md`); alle Missionen headless durchgespielt;
+    Ziel-Ausschnitte und Anatomie stichprobenartig geprüft; Schrift-/
+    Textreste in Stadt, Klima und Medien lokal retuschiert. Zwei frühere
+    Szenen („Fills bunter Garten“, „Auf dem Bauernhof“) wurden verworfen und
+    entfernt. Ziele lassen sich über die Vorschauleiste groß ansehen; in der
+    Hörsuche zeigen die Karten nur Ton-Symbole, der Ton wird automatisch
+    abgespielt und kann per Knopf wiederholt werden. Die Wimmelwelt läuft im
+    Vollbild statt im TV-Gehäuse. Der vollständige Plan steht in
     `docs/WIMMEL_PLAN.md`; Rezept/Learnings in
     `docs/WIMMEL_QUALITY_RECIPE.md`. **Offen:** Android-/Web-Dateidialog für
     Uploads, optionale Quiz-/Statistik-Erweiterungen; weitere Szenen nur auf

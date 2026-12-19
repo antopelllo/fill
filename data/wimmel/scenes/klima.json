@@ -34,7 +34,8 @@
 			],
 			"fact": "Windräder machen aus Wind Strom. Ihre großen Rotorblätter drehen sich, wenn Wind weht.",
 			"fact_more": "Wind ist erneuerbare Energie: Er geht nicht aus. Windräder stehen oft auf Hügeln oder im Meer, wo der Wind kräftig weht.",
-			"wrong_hint": ""
+			"wrong_hint": "",
+			"sound": "res://assets/audio/sounds/wind.ogg"
 		},
 		{
 			"id": "solar_panels",
@@ -74,7 +75,8 @@
 			],
 			"fact": "Ein Wasserrad wird von fließendem Wasser angetrieben. Im Mühlenhaus wurde früher damit Getreide gemahlen.",
 			"fact_more": "Die Wasserkraft ist erneuerbar. Heute erzeugen moderne Wasserkraftwerke mit Turbinen Strom.",
-			"wrong_hint": ""
+			"wrong_hint": "",
+			"sound": "res://assets/audio/wimmel/wimmel_wasserrad.ogg"
 		},
 		{
 			"id": "rain_barrel",
@@ -94,7 +96,8 @@
 			],
 			"fact": "In einer Regentonne wird Regenwasser aufgefangen. Damit kann man im Garten Blumen und Gemüse gießen.",
 			"fact_more": "Regenwasser ist weich und kostenlos. So spart die Regentonne Trinkwasser.",
-			"wrong_hint": ""
+			"wrong_hint": "",
+			"sound": "res://assets/audio/sounds/regen.ogg"
 		},
 		{
 			"id": "greenhouse",
@@ -174,7 +177,8 @@
 			],
 			"fact": "Aus dem Wasserhahn kommt Trinkwasser. Dreh ihn nach dem Benutzen wieder zu, damit kein Wasser tropft.",
 			"fact_more": "Trinkwasser wird gereinigt und kommt durch Rohre in die Häuser. Sauberes Wasser ist wertvoll – gehe sparsam damit um.",
-			"wrong_hint": ""
+			"wrong_hint": "",
+			"sound": "res://assets/audio/wimmel/wimmel_wasserhahn.ogg"
 		},
 		{
 			"id": "fountain",
@@ -234,7 +238,8 @@
 			],
 			"fact": "Bei der Mülltrennung kommt jeder Abfall in die richtige Tonne. So können Glas, Papier und Plastik wiederverwertet werden.",
 			"fact_more": "Bioabfall wird zu Kompost oder Energie. Wertstoffe sparen neue Rohstoffe und schützen das Klima.",
-			"wrong_hint": ""
+			"wrong_hint": "",
+			"sound": "res://assets/audio/wimmel/wimmel_glas.ogg"
 		},
 		{
 			"id": "cargo_bike",
@@ -326,6 +331,21 @@
 				"insect_hotel"
 			],
 			"hint": "Schau zu den Tonnen, zum großen Baum, zum Gewächshaus und zum Insektenhotel."
+		},
+		{
+			"id": "hoeren",
+			"label": "Hörsuche",
+			"mode": "listen",
+			"prompt": "Höre den Ton und finde das passende Ding.",
+			"spoken": "Höre den Ton und finde das passende Ding.",
+			"targets": [
+				"wind_turbines",
+				"waterwheel",
+				"rain_barrel",
+				"water_tap",
+				"recycling_bins"
+			],
+			"hint": "Höre den Ton noch einmal und schau genau ins Bild."
 		}
 	],
 	"quiz": [],

@@ -4,7 +4,7 @@
 # Platzhalter vor der Einreichung ersetzen:
 #   tools/set_repo_url.sh https://github.com/antopelllo/fill
 #
-# F-Droid baut aus dem in "Builds" genannten Tag (aktuell v1.3.1). Die
+# F-Droid baut aus dem in "Builds" genannten Tag (aktuell v1.4.0). Die
 # Android-APK enthält kein Piper/espeak-ng
 # (System-TTS); der Web-Build mit Piper ist nicht Teil der APK.
 #
@@ -26,7 +26,7 @@ Changelog: https://github.com/antopelllo/fill/blob/main/CHANGELOG.md
 
 AutoName: Fill
 
-Summary: Lern-App für Vorschule bis Klasse 4
+Summary: Lern-App mit Wimmelwelt für Vorschule bis Klasse 4
 
 Description: |
   Fill ist eine kindgerechte Lern-App für Vorschule bis Klasse 4. Sie übt
@@ -34,29 +34,45 @@ Description: |
   Medienkompetenz – mit klaren Aufgaben, Vorlesefunktion und tierischen
   Belohnungen.
 
-  Dazu kommen echte Tierstimmen (Hund, Katze, Kuh, Löwe und mehr) und
-  Alltagsgeräusche (Auto, Feuerwehr, Gewitter, Uhr und mehr), drei Minigames
-  sowie ein PIN-geschützter Elternbereich mit Fortschritt und
-  Bildschirmzeit-Erinnerung. Der Limonaden-Garten ist der Startbildschirm;
-  im Medien- und Code-Führerschein sammeln Kinder Stufen, Prüfungsstempel
-  und ein Zertifikat.
+  Fills Wimmelwelt lädt zum Suchen und Finden ein: fünf dichte
+  Wasserfarben-Szenen (Am Hafen, Wald und Wiese, Unsere Stadt, Wasser/Energie/
+  Klima, Medienwerkstatt) mit Hörsuche, Wissenskarten und Sternen – dazu eine
+  PIN-geschützte Wimmel-Werkstatt für eigene Bilder.
+
+  Der neue Limonaden-Garten führt mit Namensschildern, Wimmel-Tür und
+  beschrifteter Leiste durch die App. Der Elternbereich bietet einen
+  Lernbericht in Alltagssprache mit Ampel, Stärken und Lücken,
+  Kompetenz-Heatmap, adaptivem Wochenplan und Export für bis zu vier Kinder.
+  Medien- und Code-Führerschein belohnen fünf Stufen mit Prüfungsstempeln und
+  Zertifikat.
+
+  Dazu kommen echte Tierstimmen und Alltagsgeräusche, drei handgezeichnete
+  Minigames mit eigenen Musik-Loops sowie 20 % Standardlautstärke für Musik
+  und Systemtöne.
 
   Die App ist vollständig offline nutzbar, zeigt keine Werbung, sammelt keine
   Daten und hat keine Internet-Berechtigung. Auf Android wird die
   System-Sprachausgabe verwendet; das optionale Piper-Stimmenpaket ist nicht
   Teil der APK.
 
-  Der Quellcode ist freie Software unter der MIT-Lizenz. Ein Teil der
-  Illustrationen wurde mit KI-Unterstützung (Recraft) erstellt und steht
-  unter der Fill Art License 1.0 (Weitergabe und kommerzielle Nutzung
-  erlaubt, kein KI-Training); Details in LICENSES/ART-ASSETS.md. Quellcode:
-  https://github.com/antopelllo/fill
+  Der Quellcode und die eigene Lern-Musik sind freie Software unter der
+  MIT-Lizenz. Ein Teil der Illustrationen wurde mit KI-Unterstützung
+  (Recraft) erstellt und steht unter der Fill Art License 1.0 (Weitergabe und
+  kommerzielle Nutzung erlaubt, kein KI-Training); Details in
+  LICENSES/ART-ASSETS.md. Quellcode: https://github.com/antopelllo/fill
 
 RepoType: git
 
 Repo: https://github.com/antopelllo/fill.git
 
 Builds:
+  - versionName: "1.4.0"
+    versionCode: 12
+    commit: v1.4.0
+    subdir: .
+    prebuild: ./fdroid/prebuild.sh
+    build: ./fdroid/build.sh
+    output: build/android/fill-unsigned.apk
   - versionName: "1.3.1"
     versionCode: 11
     commit: v1.3.1
@@ -88,8 +104,8 @@ Builds:
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
-CurrentVersion: "1.3.1"
-CurrentVersionCode: 11
+CurrentVersion: "1.4.0"
+CurrentVersionCode: 12
 
 AntiFeatures: []
 

@@ -38,6 +38,9 @@ func _check_flight() -> void:
 		_check(player.get_node_or_null("JetpackFx") != null, "JetpackFx fehlt")
 		_check(player.get_node_or_null("JetpackFx/Flame") != null, "Jetpack-Flamme fehlt")
 		_check(player.get_node_or_null("JetpackFx/Smoke") != null, "Jetpack-Rauch fehlt")
+	var clouds := game.get_node_or_null("Clouds")
+	_check(clouds != null and clouds.get_child_count() >= 2, "Gezeichnete Driftwolken fehlen")
+	_check(game.get_node_or_null("FlightDecor") != null, "FlightDecor (Ballon) fehlt")
 	game.queue_free()
 	await get_tree().process_frame
 
@@ -57,6 +60,7 @@ func _check_lemon() -> void:
 	if sprite != null:
 		_check(sprite.texture != null and str(sprite.texture.resource_path).ends_with("fill_jump_side.png"), "Sprungpose wird nicht verwendet")
 		_check(sprite.get_node_or_null("DropShadow") != null, "Fill-Schatten fehlt")
+	_check(game.get_node_or_null("Background/Butterflies") != null, "Schmetterlings-Deko fehlt")
 	game.queue_free()
 	await get_tree().process_frame
 
@@ -73,6 +77,10 @@ func _check_catcher() -> void:
 	await get_tree().process_frame
 	var area := game.get_node_or_null("GameArea")
 	_check(area != null and area.get_node_or_null("PlayerShadow") != null, "Fill-Catcher-Schatten fehlt")
+	for asset_name in ["heart_full", "heart_empty", "item_golden", "item_obstacle", "item_coin"]:
+		_check(ResourceLoader.exists("res://assets/ui/minigames/sprites/%s.png" % asset_name), "Fill-Catcher-Asset fehlt: " + asset_name)
+	var hearts: Array = game.get("_hearts")
+	_check(hearts.size() == 3, "Drei handgezeichnete Lebensherzen fehlen")
 	# Gyro integration: force a positive tilt axis and expect Fill to move right.
 	var catcher := game as FillCatcher
 	var p := game.get_node_or_null("GameArea/Player") as TextureRect

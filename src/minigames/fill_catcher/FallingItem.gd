@@ -3,18 +3,14 @@ extends Control
 
 enum Kind { LEMON, STAR, COIN, GOLDEN, OBSTACLE }
 
+const COIN_TEXTURE := preload("res://assets/ui/minigames/sprites/item_coin.png")
+const OBSTACLE_TEXTURE := preload("res://assets/ui/minigames/sprites/item_obstacle.png")
+const GOLDEN_TEXTURE := preload("res://assets/ui/minigames/sprites/item_golden.png")
 const LEMON_COLOR := Color("#FFE14D")
 const LEMON_OUTLINE := Color("#C99A00")
 const LEMON_LEAF := Color("#4CAF50")
 const STAR_COLOR := Color("#FFD54F")
 const STAR_OUTLINE := Color("#B8860B")
-const COIN_COLOR := Color("#FFC928")
-const COIN_OUTLINE := Color("#9A6B00")
-const GOLDEN_COLOR := Color("#FFD700")
-const GOLDEN_OUTLINE := Color("#9A6B00")
-const OBSTACLE_COLOR := Color("#E53935")
-const OBSTACLE_OUTLINE := Color("#7F1414")
-const OBSTACLE_INNER := Color("#8E1B1B")
 
 var kind: Kind = Kind.LEMON
 var points := 1
@@ -42,6 +38,7 @@ func setup(item_kind: Kind, item_radius: float) -> void:
 	rotation = 0.0
 	_time = randf() * TAU
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	queue_redraw()
 
 
@@ -52,7 +49,11 @@ func _process(delta: float) -> void:
 
 func _draw() -> void:
 	var center := size * 0.5
-	var glow := Color(1.0, 0.2, 0.2, 0.10) if kind == Kind.OBSTACLE else Color(1.0, 0.92, 0.55, 0.12)
+	var glow := Color(1.0, 0.92, 0.55, 0.12)
+	if kind == Kind.OBSTACLE:
+		glow = Color(1.0, 0.2, 0.2, 0.10)
+	elif kind == Kind.GOLDEN:
+		glow = Color(1.0, 0.85, 0.25, 0.20)
 	draw_circle(center, radius * 1.18, glow)
 	match kind:
 		Kind.LEMON:
@@ -84,37 +85,31 @@ func _draw_star(center: Vector2) -> void:
 
 
 func _draw_coin(center: Vector2) -> void:
-	draw_circle(center, radius, COIN_COLOR)
-	draw_arc(center, radius, 0.0, TAU, 40, COIN_OUTLINE, 2.0)
-	draw_arc(center, radius * 0.64, 0.0, TAU, 32, COIN_OUTLINE, 2.0)
-	draw_circle(center, radius * 0.2, COIN_OUTLINE)
+	# Handgezeichnete Münze des Projektauftraggebers (Assets unter
+	# assets/ui/minigames/sprites/); etwas größer als der Kollisionsradius,
+	# damit sie wie die frühere Münze mit Rand wirkt.
+	var draw_size := radius * 2.35
+	draw_texture_rect(
+		COIN_TEXTURE,
+		Rect2(center - Vector2(draw_size, draw_size) * 0.5, Vector2(draw_size, draw_size)),
+		false
+	)
 
 
 func _draw_golden(center: Vector2) -> void:
-	var body_radius := radius * 0.82
-	draw_circle(center, body_radius, GOLDEN_COLOR)
-	draw_arc(center, body_radius, 0.0, TAU, 40, GOLDEN_OUTLINE, 2.0)
-	draw_circle(center + Vector2(-radius * 0.28, -radius * 0.28), radius * 0.22, Color(1, 1, 1, 0.7))
-	for index in 3:
-		var x := center.x - radius * 0.42 + float(index) * radius * 0.42
-		var crown := PackedVector2Array([
-			Vector2(x - radius * 0.14, center.y - radius * 0.62),
-			Vector2(x, center.y - radius * 1.02),
-			Vector2(x + radius * 0.14, center.y - radius * 0.62)
-		])
-		draw_colored_polygon(crown, Color("#FFC107"))
-	draw_circle(center + Vector2(radius * 0.32, -radius * 0.18), 2.5, Color.WHITE)
-	draw_line(center + Vector2(radius * 0.32, -radius * 0.32), center + Vector2(radius * 0.32, -radius * 0.04), Color.WHITE, 1.5)
-	draw_line(center + Vector2(radius * 0.18, -radius * 0.18), center + Vector2(radius * 0.46, -radius * 0.18), Color.WHITE, 1.5)
+	# Handgezeichnete goldene Spezialzitrone mit Krone (+5 Punkte, +1 Leben).
+	var draw_height := radius * 2.7
+	var draw_width := draw_height * (128.0 / 161.0)
+	var rect := Rect2(center - Vector2(draw_width, draw_height) * 0.5, Vector2(draw_width, draw_height))
+	draw_texture_rect(GOLDEN_TEXTURE, rect, false)
 
 
 func _draw_obstacle(center: Vector2) -> void:
-	var points := _star_points(center, radius, radius * 0.62, 8)
-	draw_colored_polygon(points, OBSTACLE_COLOR)
-	var outline := points.duplicate()
-	outline.append(points[0])
-	draw_polyline(outline, OBSTACLE_OUTLINE, 2.0)
-	draw_circle(center, radius * 0.42, OBSTACLE_INNER)
+	# Handgezeichnete Bombe des Projektauftraggebers als Hindernis.
+	var draw_height := radius * 2.6
+	var draw_width := draw_height * (128.0 / 176.0)
+	var rect := Rect2(center - Vector2(draw_width, draw_height) * 0.5, Vector2(draw_width, draw_height))
+	draw_texture_rect(OBSTACLE_TEXTURE, rect, false)
 
 
 func _star_points(center: Vector2, outer_radius: float, inner_radius: float, count: int) -> PackedVector2Array:
