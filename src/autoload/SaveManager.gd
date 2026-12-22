@@ -19,13 +19,16 @@ const PIN_MAX_ATTEMPTS := 5
 const PIN_LOCK_START_SECONDS := 30
 const PIN_LOCK_MAX_SECONDS := 300
 const CHILD_LIMIT := 4
+const CODE_BONUS_EVERY := 10
+const CODE_BONUS_COINS := 3
+const CODE_MY_LEVEL_LIMIT := 12
 const DAILY_HISTORY_DAYS := 90
 const CHILD_SCOPED_KEYS := [
 	"profile", "coins", "selected_grade", "last_lesson", "completed_sections",
 	"daily_stats", "daily_history", "section_progress", "subject_analytics",
 	"grade_analytics", "highscores", "review_queue", "review_history",
 	"stickers", "certificates", "fuehrerscheine", "weekly_quest", "weekly_stats",
-	"wimmel", "daily_learning_minutes"
+	"wimmel", "daily_learning_minutes", "code_stars", "code_tutorials", "code_levels", "code_perfect", "code_my_levels"
 ]
 
 const SUBJECT_STATS_DEFAULTS := {
@@ -238,6 +241,11 @@ func reset_progress() -> void:
 	_data["subject_analytics"] = {}
 	_data["grade_analytics"] = {}
 	_data["highscores"] = {}
+	_data["code_stars"] = {}
+	_data["code_tutorials"] = {}
+	_data["code_levels"] = {}
+	_data["code_perfect"] = {"count": 0, "rewarded": 0}
+	_data["code_my_levels"] = {"levels": []}
 	_data["review_queue"] = {}
 	_data["review_history"] = {}
 	_data["stickers"] = {}
@@ -807,6 +815,196 @@ func set_music_volume(volume: float) -> void:
 	set_section_value("settings", "music_volume", clampf(volume, 0.0, 1.0))
 
 
+## Tempo der Programm-Abläufe in FillCode: 0 = langsam, 1 = normal, 2 = schnell.
+func get_code_speed() -> int:
+	var settings: Dictionary = get_section("settings")
+	return clampi(int(settings.get("code_speed", 1)), 0, 2)
+
+
+func set_code_speed(speed: int) -> void:
+	set_section_value("settings", "code_speed", clampi(speed, 0, 2))
+
+
+## Vorführungen neuer Konzepte in FillCode (Hand zeigt, wie es geht).
+func is_code_tutorials_enabled() -> bool:
+	var settings: Dictionary = get_section("settings")
+	return bool(settings.get("code_tutorials_enabled", true))
+
+
+func set_code_tutorials_enabled(enabled: bool) -> void:
+	set_section_value("settings", "code_tutorials_enabled", enabled, true)
+
+
+## Vorführung läuft von selbst weiter (true) oder wartet auf „Weiter“ (false, Standard).
+func is_code_tutorial_auto() -> bool:
+	var settings: Dictionary = get_section("settings")
+	return bool(settings.get("code_tutorial_auto", false))
+
+
+func set_code_tutorial_auto(enabled: bool) -> void:
+	set_section_value("settings", "code_tutorial_auto", enabled, true)
+
+
+func has_seen_code_tutorial(concept: String) -> bool:
+	var seen: Dictionary = get_section("code_tutorials")
+	return bool(seen.get(concept, false))
+
+
+func mark_code_tutorial_seen(concept: String) -> void:
+	if concept.is_empty():
+		return
+	var seen: Dictionary = get_section("code_tutorials")
+	if bool(seen.get(concept, false)):
+		return
+	seen[concept] = true
+	_data["code_tutorials"] = seen
+	request_save()
+
+
+## Beste Sterne (0–3) einer FillCode-Aufgabe; gespeichert pro Kind.
+func get_code_stars(task_id: String) -> int:
+	var stars: Dictionary = get_section("code_stars")
+	return clampi(int(stars.get(task_id, 0)), 0, 3)
+
+
+func submit_code_stars(task_id: String, stars: int) -> bool:
+	if task_id.is_empty():
+		return false
+	var value := clampi(stars, 0, 3)
+	var all_stars: Dictionary = get_section("code_stars")
+	if value <= int(all_stars.get(task_id, 0)):
+		return false
+	all_stars[task_id] = value
+	_data["code_stars"] = all_stars
+	request_save()
+	return true
+
+
+## Von Kindern gebaute FillCode-Level (pro Kind, höchstens `CODE_MY_LEVEL_LIMIT`).
+func get_code_my_levels() -> Array:
+	var value: Variant = get_section("code_my_levels").get("levels", [])
+	var result: Array = []
+	if value is Array:
+		for entry in (value as Array):
+			if entry is Dictionary:
+				result.append((entry as Dictionary).duplicate(true))
+	return result
+
+
+## Speichert ein gebautes Level. Liefert false, wenn die Liste voll ist oder die ID schon existiert.
+func add_code_my_level(level: Dictionary) -> bool:
+	var levels := get_code_my_levels()
+	var level_id := str(level.get("id", ""))
+	if level_id.is_empty() or levels.size() >= CODE_MY_LEVEL_LIMIT:
+		return false
+	for existing in levels:
+		if str((existing as Dictionary).get("id", "")) == level_id:
+			return false
+	levels.append(level.duplicate(true))
+	_data["code_my_levels"] = {"levels": levels}
+	request_save()
+	return true
+
+
+func remove_code_my_level(level_id: String) -> bool:
+	var levels := get_code_my_levels()
+	for index in levels.size():
+		if str((levels[index] as Dictionary).get("id", "")) == level_id:
+			levels.remove_at(index)
+			_data["code_my_levels"] = {"levels": levels}
+			request_save()
+			return true
+	return false
+
+
+## Stand eines FillCode-Levels: {"solved": bool, "perfect": bool}.
+func get_code_level(task_id: String) -> Dictionary:
+	var levels: Dictionary = get_section("code_levels")
+	var entry: Variant = levels.get(task_id, {})
+	if entry is Dictionary:
+		return {"solved": bool((entry as Dictionary).get("solved", false)), "perfect": bool((entry as Dictionary).get("perfect", false))}
+	return {"solved": false, "perfect": false}
+
+
+## Anzahl der gelösten Level aus `task_ids`.
+func get_code_solved_count(task_ids: Array) -> int:
+	var total := 0
+	for task_id in task_ids:
+		if bool(get_code_level(str(task_id)).get("solved", false)):
+			total += 1
+	return total
+
+
+func get_code_perfect() -> Dictionary:
+	var value: Variant = _data.get("code_perfect", {})
+	var count := 0
+	var rewarded := 0
+	if value is Dictionary:
+		count = maxi(0, int((value as Dictionary).get("count", 0)))
+		rewarded = maxi(0, int((value as Dictionary).get("rewarded", 0)))
+	return {"count": count, "rewarded": rewarded}
+
+
+## Speichert das Ergebnis eines Levels. „Perfekt“ zählt pro Level nur einmal.
+## Liefert {"first_solved": bool, "new_perfect": bool, "bonus_ready": bool}.
+func record_code_level(task_id: String, solved: bool, stars: int, perfect: bool) -> Dictionary:
+	var outcome := {"first_solved": false, "new_perfect": false, "bonus_ready": false}
+	if task_id.is_empty() or not solved:
+		return outcome
+	var levels: Dictionary = get_section("code_levels")
+	var entry: Dictionary = {"solved": false, "perfect": false}
+	var stored: Variant = levels.get(task_id, {})
+	if stored is Dictionary:
+		entry["solved"] = bool((stored as Dictionary).get("solved", false))
+		entry["perfect"] = bool((stored as Dictionary).get("perfect", false))
+	outcome["first_solved"] = not bool(entry["solved"])
+	entry["solved"] = true
+	if perfect and not bool(entry["perfect"]):
+		entry["perfect"] = true
+		outcome["new_perfect"] = true
+		var counter := get_code_perfect()
+		counter["count"] = int(counter["count"]) + 1
+		_data["code_perfect"] = counter
+	levels[task_id] = entry
+	_data["code_levels"] = levels
+	if stars > 0:
+		submit_code_stars(task_id, stars)
+	var current := get_code_perfect()
+	outcome["bonus_ready"] = _code_bonus_rounds(int(current["count"])) > int(current["rewarded"])
+	request_save()
+	return outcome
+
+
+func _code_bonus_rounds(perfect_count: int) -> int:
+	return floori(float(perfect_count) / float(CODE_BONUS_EVERY))
+
+
+## Zahl der noch nicht ausgezahlten Bonus-Runden (je 10 perfekte Level); markiert sie als ausgezahlt.
+func claim_code_bonus() -> int:
+	var counter := get_code_perfect()
+	var owed := _code_bonus_rounds(int(counter["count"])) - int(counter["rewarded"])
+	if owed <= 0:
+		return 0
+	counter["rewarded"] = int(counter["rewarded"]) + owed
+	_data["code_perfect"] = counter
+	save_data()
+	return owed
+
+
+## Wie viele perfekte Level noch bis zum nächsten Bonus fehlen (1–10).
+func code_perfect_until_bonus() -> int:
+	var count := int(get_code_perfect()["count"])
+	return CODE_BONUS_EVERY - (count % CODE_BONUS_EVERY)
+
+
+func get_code_star_total() -> int:
+	var total := 0
+	var all_stars: Dictionary = get_section("code_stars")
+	for key in all_stars:
+		total += clampi(int(all_stars[key]), 0, 3)
+	return total
+
+
 func get_highscore(game_id: String) -> int:
 	var scores: Dictionary = get_section("highscores")
 	return int(scores.get(game_id, 0))
@@ -933,6 +1131,11 @@ func _build_defaults() -> Dictionary:
 		"weekly_quest": {"week": 0, "sections": 0, "rewarded": false},
 		"weekly_stats": {"week": 0, "questions": 0, "correct": 0, "sections": 0, "time_seconds": 0},
 		"wimmel": {"missions": {}, "album": {}},
+		"code_stars": {},
+		"code_tutorials": {},
+		"code_levels": {},
+		"code_perfect": {"count": 0, "rewarded": 0},
+		"code_my_levels": {"levels": []},
 		"settings": {
 			"tts_enabled": true,
 			"tts_autoplay": false,
@@ -943,7 +1146,9 @@ func _build_defaults() -> Dictionary:
 			"sfx_volume": 0.2,
 			"tts_volume": 1.0,
 			"media_volume": 1.0,
-			"music_volume": 0.2
+			"music_volume": 0.2,
+			"code_speed": 1,
+			"code_tutorials_enabled": true
 		}
 	}
 

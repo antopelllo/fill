@@ -23,14 +23,15 @@ Vorschau: `docs/fuehrerschein_journey_preview.jpg` und
 | `emblem_medien.png` | 512×512, transparent | farbiges Zertifikat-Emblem Medien |
 | `emblem_code.png` | 512×512, transparent | farbiges Zertifikat-Emblem Code |
 | `emblem_medien_gray.png`, `emblem_code_gray.png` | 512×512 | graue, gesperrte Variante |
-| `node_paper.png` | 256×256, transparent | zukünftige, gesperrte Module |
-| `node_current.png` | 256×256, transparent | erledigte Module (gelb + Haken) |
-| `node_exam.png` | 256×256, transparent | aktuelles Modul (sattes Violett + Goldring) |
-| `decor/leaf_sprig.png` | 128×96 | grünes Blattwerk unter aktuellen/erledigten Knoten |
+| `node_paper.png` | 256×256, transparent | zukünftige, gesperrte Module (handgezeichnete „Deaktiv“-Basis) |
+| `node_current.png` | 256×256, transparent | erledigte Module (handgezeichnete „Deaktiv“-Basis + Haken) |
+| `node_exam.png` | 256×256, transparent | aktuelles Modul (handgezeichnete „Aktiv“-Basis) |
+| `decor/leaf_sprig.png` | 96×128 | handgezeichnetes Blattwerk (drei `Blatt`-Kopien, um 90° nach links gedreht) unter aktuellen/erledigten Knoten |
 | `decor/node_glow.png` | 256×256, transparent | lila Highlight hinter der aktuellen Station |
-| `decor/flag_finish.png` | 150×150 | Recraft-Prüfungsflagge am Wegende |
-| `icons/*.png` | 256×256, transparent | Modul-Icons in den Kreisen |
-| `badges/check.png`, `badges/lock.png` | 64×64 | Haken und Schloss |
+| `decor/flag_finish.png` | 150×150 | handgezeichnete Prüfungsflagge am Wegende (Kombination `Fahne_schraeg` + `Wiese`; alte Recraft-Flagge unter `assets/alt/ui/fuehrerschein/decor/`) |
+| `decor/nummernschild.png` | 286×140, transparent | handgezeichnetes Nummernschild als Hintergrund des kleinen Modulnummer-Schilds am aktuellen Knoten (`FuehrerscheinNode.gd`) |
+| `icons/*.png` | 256×256, transparent | Modul-Icons in den Kreisen; handgezeichnete Ersetzungen: `bug`, `chat`, `clock`, `copyright`, `flag`, `heart`, `key`, `loop`, `magnifier`, `media`, `megaphone`, `photo`, `shield`; übrige eigene Pillow-Icons |
+| `badges/check.png`, `badges/lock.png` | 64×64 | handgezeichnete Haken-/Schloss-Badges (ersetzen die Pillow-Badges) |
 
 ## Zertifikat
 
@@ -39,9 +40,7 @@ Vorschau: `docs/fuehrerschein_journey_preview.jpg` und
 | `certificate_bg_medien.webp` | 1280×832 | aktives Zertifikatspapier Medien |
 | `certificate_bg_code.webp` | 1280×832 | aktives Zertifikatspapier Code |
 | `certificate_seal.png` | 160×160 | Recraft-Aquarell-Siegel mit Zitrone, unten rechts |
-| `stamp_done.png` | 64×64 | kleiner Stempel (Altbestand) |
 | `certificate_bg_recraft.png` | 1280×832 | älterer Testrahmen, nur Fallback |
-| `certificate_bg.png` | 960×600 | alter Platzhalter |
 
 Das Papier wird auf 920×598 angezeigt; Text, Name, Module und Datum kommen
 aus `CertificateView.gd`. Die Innenabstände bleiben wie bisher (168 px
@@ -50,16 +49,26 @@ etwa 78 % verkleinert, damit sie die Titelzeile nicht bedrängen. Das
 Zertifikat ist bewusst ein **Fill-Spaß-Zertifikat**, kein offizieller
 Abschluss.
 
-## Nicht mehr aktiv
+## Archiviert unter `assets/alt/ui/fuehrerschein/`
+
+Am 19.12.2026 wurden die nicht mehr genutzten Dateien aus dem aktiven Ordner
+entfernt und nach `assets/alt/ui/fuehrerschein/` verschoben:
 
 - `background_medien.webp`, `background_code.webp`: ältere, unruhigere Bühnen
 - `cta_button.png`, `play.png`: aus der ersten Iteration; aktuell kein
-  Start-Button mehr
+  Start-Button mehr (der tote `theme.cta`-Eintrag wurde aus den
+  Führerschein-Schemata entfernt)
 - `node_done.png` (grüner Kreis): nicht nötig, weil erledigte Knoten gelb sind
+- `stamp_done.png`: alter Platzhalter-Stempel
+- `certificate_bg.png`: alter Platzhalter für das Zertifikatspapier
 
 ## Reproduktion
 
-Die Icons, Badges und Deko-Assets (inkl. `node_glow.png`) sind deterministische Pillow-Zeichnungen:
+Die verbliebenen Icons, `decor/node_glow.png` und `alt/ui/fuehrerschein/play.png` sind
+deterministische Pillow-Zeichnungen. Die handgezeichneten Icons, Badges,
+`decor/leaf_sprig.png` und `decor/flag_finish.png` werden vom Generator
+bewusst nicht überschrieben (Originale unter `assets/ui/source/`; alte
+Fassungen unter `assets/alt/ui/fuehrerschein/`):
 
 ```bash
 python3 tools/generate_fuehrerschein_icons.py
@@ -80,10 +89,12 @@ sitzen. Herkunft und Credits
 stehen in `ASSET_PROVENANCE.md`. Alle neuen Assets verwenden Mipmaps und
 linearen Filter.
 
-**Lizenz:** Die Recraft-basierten Bühnen, Embleme, Knoten, Flagge und
+**Lizenz:** Die Recraft-basierten Bühnen, Embleme, Knoten und
 Zertifikatspapiere stehen unter der Fill Art License 1.0
-(`../../../LICENSES/FILL-ART-LICENSE-1.0.txt`); eigene Icons, Badges und Deko
-unter MIT. Dateiliste: `../../../LICENSES/ART-ASSETS.md`.
+(`../../../LICENSES/FILL-ART-LICENSE-1.0.txt`); die handgezeichnete
+Prüfungsflagge, eigenen Icons, Badges und Deko unter MIT (die archivierte
+alte Recraft-Flagge unter `assets/alt/` bleibt FAL). Dateiliste:
+`../../../LICENSES/ART-ASSETS.md`.
 
 Screenshots für alle Zustände lassen sich mit dem internen Werkzeug aufnehmen:
 

@@ -9,6 +9,8 @@
       "type": "code",
       "level": 1,
       "ordered": true,
+      "story": "Fill möchte zu seinem Limonadenglas. Tippe die Felder, über die er laufen soll.",
+      "story_done": "Fill hat sein Limonadenglas erreicht!",
       "tasks": [
         {
           "id": "code_k0_s01_t01",
@@ -27,7 +29,8 @@
             2
           ],
           "facing": "east",
-          "walls": []
+          "walls": [],
+          "map": 1
         },
         {
           "id": "code_k0_s01_t02",
@@ -46,7 +49,8 @@
             3
           ],
           "facing": "east",
-          "walls": []
+          "walls": [],
+          "map": 2
         },
         {
           "id": "code_k0_s01_t03",
@@ -65,7 +69,8 @@
             2
           ],
           "facing": "east",
-          "walls": []
+          "walls": [],
+          "map": 3
         },
         {
           "id": "code_k0_s01_t04",
@@ -89,7 +94,8 @@
               3,
               2
             ]
-          ]
+          ],
+          "map": 4
         },
         {
           "id": "code_k0_s01_t05",
@@ -113,7 +119,8 @@
               1,
               4
             ]
-          ]
+          ],
+          "map": 5
         },
         {
           "id": "code_k0_s01_t06",
@@ -137,7 +144,8 @@
               2,
               2
             ]
-          ]
+          ],
+          "map": 6
         },
         {
           "id": "code_k0_s01_t07",
@@ -161,7 +169,8 @@
               2,
               2
             ]
-          ]
+          ],
+          "map": 7
         },
         {
           "id": "code_k0_s01_t08",
@@ -189,7 +198,8 @@
               3,
               1
             ]
-          ]
+          ],
+          "map": 8
         },
         {
           "id": "code_k0_s01_t09",
@@ -208,7 +218,8 @@
             1
           ],
           "facing": "east",
-          "walls": []
+          "walls": [],
+          "map": 9
         },
         {
           "id": "code_k0_s01_t10",
@@ -227,7 +238,8 @@
             0
           ],
           "facing": "east",
-          "walls": []
+          "walls": [],
+          "map": 10
         }
       ]
     },
@@ -237,6 +249,8 @@
       "type": "code",
       "level": 2,
       "ordered": true,
+      "story": "Ein kleiner Fluss versperrt den Weg. Mit einem Stein kommt Fill hinüber.",
+      "story_done": "Fill ist trocken über den Fluss gekommen!",
       "tasks": [
         {
           "id": "code_k0_s02_t01",
@@ -341,7 +355,8 @@
                 2
               ]
             }
-          ]
+          ],
+          "map": 1
         },
         {
           "id": "code_k0_s02_t02",
@@ -446,7 +461,8 @@
                 4
               ]
             }
-          ]
+          ],
+          "map": 2
         },
         {
           "id": "code_k0_s02_t03",
@@ -544,7 +560,8 @@
                 3
               ]
             }
-          ]
+          ],
+          "map": 3
         },
         {
           "id": "code_k0_s02_t04",
@@ -654,7 +671,8 @@
                 0
               ]
             }
-          ]
+          ],
+          "map": 4
         },
         {
           "id": "code_k0_s02_t05",
@@ -759,7 +777,8 @@
                 2
               ]
             }
-          ]
+          ],
+          "map": 5
         },
         {
           "id": "code_k0_s02_t06",
@@ -862,7 +881,8 @@
                 4
               ]
             }
-          ]
+          ],
+          "map": 6
         },
         {
           "id": "code_k0_s02_t07",
@@ -986,7 +1006,8 @@
                 3
               ]
             }
-          ]
+          ],
+          "map": 7
         },
         {
           "id": "code_k0_s02_t08",
@@ -1077,7 +1098,8 @@
                 4
               ]
             }
-          ]
+          ],
+          "map": 8
         },
         {
           "id": "code_k0_s02_t09",
@@ -1180,7 +1202,8 @@
                 0
               ]
             }
-          ]
+          ],
+          "map": 9
         },
         {
           "id": "code_k0_s02_t10",
@@ -1276,7 +1299,8 @@
                 2
               ]
             }
-          ]
+          ],
+          "map": 10
         }
       ]
     },
@@ -1286,6 +1310,8 @@
       "type": "code",
       "level": 3,
       "ordered": true,
+      "story": "Dieser Fluss ist breit. Lege mehrere Steine hintereinander.",
+      "story_done": "Kein Tropfen Wasser an Fills Schuhen!",
       "tasks": [
         {
           "id": "code_k0_s03_t01",
@@ -1417,7 +1443,8 @@
                 2
               ]
             }
-          ]
+          ],
+          "map": 1
         },
         {
           "id": "code_k0_s03_t02",
@@ -1549,7 +1576,8 @@
                 4
               ]
             }
-          ]
+          ],
+          "map": 2
         },
         {
           "id": "code_k0_s03_t03",
@@ -1679,7 +1707,8 @@
                 3
               ]
             }
-          ]
+          ],
+          "map": 3
         },
         {
           "id": "code_k0_s03_t04",
@@ -1816,7 +1845,8 @@
                 0
               ]
             }
-          ]
+          ],
+          "map": 4
         },
         {
           "id": "code_k0_s03_t05",
@@ -1962,7 +1992,8 @@
                 4
               ]
             }
-          ]
+          ],
+          "map": 5
         },
         {
           "id": "code_k0_s03_t06",
@@ -2087,7 +2118,8 @@
                 3
               ]
             }
-          ]
+          ],
+          "map": 6
         },
         {
           "id": "code_k0_s03_t07",
@@ -2224,7 +2256,8 @@
                 1
               ]
             }
-          ]
+          ],
+          "map": 7
         },
         {
           "id": "code_k0_s03_t08",
@@ -2349,7 +2382,8 @@
                 0
               ]
             }
-          ]
+          ],
+          "map": 8
         },
         {
           "id": "code_k0_s03_t09",
@@ -2493,7 +2527,8 @@
                 4
               ]
             }
-          ]
+          ],
+          "map": 9
         },
         {
           "id": "code_k0_s03_t10",
@@ -2639,7 +2674,8 @@
                 4
               ]
             }
-          ]
+          ],
+          "map": 10
         }
       ]
     },
@@ -2649,6 +2685,8 @@
       "type": "code",
       "level": 3,
       "ordered": true,
+      "story": "Fill kann springen! Lege einen Sprungstein und hüpfe über den Fluss.",
+      "story_done": "Was für ein Sprung!",
       "tasks": [
         {
           "id": "code_k0_s04_t01",
@@ -2746,7 +2784,8 @@
                 2
               ]
             }
-          ]
+          ],
+          "map": 1
         },
         {
           "id": "code_k0_s04_t02",
@@ -2844,7 +2883,8 @@
                 4
               ]
             }
-          ]
+          ],
+          "map": 2
         },
         {
           "id": "code_k0_s04_t03",
@@ -2954,7 +2994,8 @@
                 3
               ]
             }
-          ]
+          ],
+          "map": 3
         },
         {
           "id": "code_k0_s04_t04",
@@ -3071,7 +3112,8 @@
                 0
               ]
             }
-          ]
+          ],
+          "map": 4
         },
         {
           "id": "code_k0_s04_t05",
@@ -3169,7 +3211,8 @@
                 2
               ]
             }
-          ]
+          ],
+          "map": 5
         },
         {
           "id": "code_k0_s04_t06",
@@ -3265,7 +3308,8 @@
                 4
               ]
             }
-          ]
+          ],
+          "map": 6
         },
         {
           "id": "code_k0_s04_t07",
@@ -3396,7 +3440,8 @@
                 3
               ]
             }
-          ]
+          ],
+          "map": 7
         },
         {
           "id": "code_k0_s04_t08",
@@ -3480,7 +3525,8 @@
                 2
               ]
             }
-          ]
+          ],
+          "map": 8
         },
         {
           "id": "code_k0_s04_t09",
@@ -3576,7 +3622,8 @@
                 0
               ]
             }
-          ]
+          ],
+          "map": 9
         },
         {
           "id": "code_k0_s04_t10",
@@ -3686,7 +3733,8 @@
                 4
               ]
             }
-          ]
+          ],
+          "map": 10
         }
       ]
     }

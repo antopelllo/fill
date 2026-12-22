@@ -1,17 +1,18 @@
 # Fill – Lizenzübersicht
 
-**Stand:** 14.12.2026
+**Stand:** 22.12.2026
 
-Fill ist **kein Ein-Lizenz-Projekt**. Der Quellcode, die eigene Pixelart und
-die eigene Lern-Musik stehen unter MIT; die mit Recraft erstellten
+Fill ist **kein Ein-Lizenz-Projekt**. Der Quellcode, die eigene Pixelart, die
+eigenen Handzeichnungen und die eigene Lern-Musik stehen unter MIT; die mit
+Recraft erstellten
 Kunst-Assets stehen unter einer eigenen Lizenz. Das ist Absicht: Die Recraft-AGB erlauben die kommerzielle
 Nutzung, untersagen aber das Training von KI-Modellen mit den Assets. Diese
 Bedingung wird mit der Fill Art License 1.0 transparent weitergegeben.
 
 | Bestandteil | Lizenz | Datei |
 |---|---|---|
-| Quellcode, eigene Pixelart, Texte | **MIT** | `LICENSE` |
-| Eigene Musik („Fill's Lernzeit“, drei Mini-Game-Loops, `mg_*`-Sounds) | **MIT** | `LICENSES/MUSIC.md`, `assets/audio/music/LICENSE` |
+| Quellcode, eigene Pixelart, eigene Handzeichnungen, Texte | **MIT** | `LICENSE`, `LICENSES/ART-ASSETS.md` |
+| Eigene Musik („Fill's Lernzeit“, drei Mini-Game-Loops, `mg_*`- und `code_*`-Sounds) | **MIT** | `LICENSES/MUSIC.md`, `assets/audio/music/LICENSE` |
 | Mit Recraft erstellte Kunst-Assets | **Fill Art License 1.0** | `LICENSES/FILL-ART-LICENSE-1.0.txt` |
 | Vom Auftraggeber gelieferte Aquarelle | separate schriftliche Freigabe | `ASSET_PROVENANCE.md` |
 | Noto-Schriften | SIL OFL 1.1 | `LICENSES/OFL-1.1.txt` |
@@ -24,9 +25,11 @@ Bedingung wird mit der Fill Art License 1.0 transparent weitergegeben.
 Die vollständige Dateiliste der Kunst-Assets, inklusive Herkunft, Modellen und
 KI-Transparenzhinweisen, steht in `LICENSES/ART-ASSETS.md`.
 
-**Kurz gesagt:** Code, eigene Pixelart und eigene Musik sind MIT. Die App als
-Paket ist „MIT-Code + Fill Art License 1.0 für die KI-gestützten
-Illustrationen“.
+**Kurz gesagt:** Code, eigene Pixelart, eigene Handzeichnungen und eigene
+Musik sind MIT. Die App als Paket ist „MIT-Code + Fill Art License 1.0 für
+die KI-gestützten Illustrationen“; die Sticker-Mischkompositionen mit
+Recraft-Rahmen stehen unter FAL 1.0 (die handgezeichneten Motive darin unter
+MIT).
 Die Fill Art License 1.0 ist keine OSI-Lizenz; der Code bleibt OSI-konform MIT.
 
 Weitere Fremdkomponenten und die genauen Lizenztexte stehen in

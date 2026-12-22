@@ -153,17 +153,6 @@ func _build_top() -> void:
 	_class_next.pressed.connect(_change_grade.bind(1))
 	class_row.add_child(_class_next)
 
-	_speaker_button = Button.new()
-	_speaker_button.custom_minimum_size = Vector2(58, 58)
-	_speaker_button.focus_mode = Control.FOCUS_ALL
-	_speaker_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	_speaker_button.tooltip_text = "Seite vorlesen"
-	_speaker_button.accessibility_name = "Seite vorlesen"
-	FillTheme.apply_button_skin(_speaker_button, FillTheme.WHITE, FillTheme.TEAL_DEEP, 23)
-	_speaker_button.pressed.connect(_speak)
-	_add_button_icon(_speaker_button, ICON_SPEAKER, 8.0)
-	_safe_content.add_child(_speaker_button)
-
 	_scheme_badge = PanelContainer.new()
 	_scheme_badge.name = "SchemeBadge"
 	_scheme_badge.custom_minimum_size = Vector2(196, 58)
@@ -213,6 +202,7 @@ func _add_button_icon(button: Button, texture: Texture2D, inset: float) -> void:
 	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	icon.texture = texture
+	FillTheme.apply_icon_filter(icon, texture)
 	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	button.add_child(icon)
 
@@ -269,16 +259,20 @@ func _build_hero() -> void:
 
 func _build_note() -> void:
 	_note = PanelContainer.new()
-	_note.custom_minimum_size = Vector2(420, 104)
+	_note.custom_minimum_size = Vector2(460, 104)
 	var note_style := FillTheme.rounded_style(Color(1.0, 0.99, 0.95, 0.94), 24, 16, 10)
 	note_style.shadow_color = Color(0.04, 0.15, 0.18, 0.1)
 	note_style.shadow_size = 6
 	note_style.shadow_offset = Vector2(0, 3)
 	_note.add_theme_stylebox_override("panel", note_style)
 	_safe_content.add_child(_note)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 12)
+	_note.add_child(row)
 	var box := VBoxContainer.new()
+	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	box.add_theme_constant_override("separation", 2)
-	_note.add_child(box)
+	row.add_child(box)
 	_note_title = Label.new()
 	FillTheme.style_title(_note_title, 15, FillTheme.TEAL_DEEP)
 	box.add_child(_note_title)
@@ -290,6 +284,19 @@ func _build_note() -> void:
 	_note_progress = Label.new()
 	FillTheme.style_label(_note_progress, 11, FillTheme.MUTED, false)
 	box.add_child(_note_progress)
+	_speaker_button = Button.new()
+	_speaker_button.name = "SpeakButton"
+	_speaker_button.custom_minimum_size = Vector2(48, 48)
+	_speaker_button.size_flags_horizontal = Control.SIZE_SHRINK_END
+	_speaker_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_speaker_button.focus_mode = Control.FOCUS_ALL
+	_speaker_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	_speaker_button.tooltip_text = "Seite vorlesen"
+	_speaker_button.accessibility_name = "Seite vorlesen"
+	FillTheme.apply_button_skin(_speaker_button, FillTheme.WHITE, FillTheme.TEAL_DEEP, 16)
+	_speaker_button.pressed.connect(_speak)
+	_add_button_icon(_speaker_button, ICON_SPEAKER, 7.0)
+	row.add_child(_speaker_button)
 
 
 func _refresh_all() -> void:
@@ -397,7 +404,8 @@ func _rebuild_path(progress: Dictionary) -> void:
 			"index": index,
 			"title": str(module.get("title", "Modul")),
 			"icon": str(module.get("icon", "")),
-			"state": state
+			"state": state,
+			"stars_text": _module_stars_text(module)
 		})
 	var exam_state := "passed" if exam_passed else ("ready" if next_index < 0 else "locked")
 	nodes.append({
@@ -408,6 +416,21 @@ func _rebuild_path(progress: Dictionary) -> void:
 		"state": exam_state
 	})
 	_path.setup(nodes, _scheme_id)
+
+
+## „★ 12/30“ für Code-Module mit fester Level-Karte (sonst leer).
+func _module_stars_text(module: Dictionary) -> String:
+	if _scheme_id != "code":
+		return ""
+	var tasks := CodeLessonLoader.load_tasks_by_id(_grade, str(module.get("section_id", "")))
+	if tasks.size() != CodeLessonLoader.MAP_LEVELS or int(tasks[0].get("map", 0)) <= 0:
+		return ""
+	var total := 0
+	for task in tasks:
+		total += SaveManager.get_code_stars(str(task.get("id", "")))
+	if total <= 0:
+		return ""
+	return "★ %d/%d" % [total, tasks.size() * 3]
 
 
 func _refresh_note(progress: Dictionary) -> void:
@@ -544,8 +567,7 @@ func _layout() -> void:
 	_path.position = Vector2(210, maxf(190.0, view_size.y - 440.0))
 	_path.size = Vector2(maxf(320.0, view_size.x - 240.0), 210)
 	_note.position = Vector2(60, view_size.y - 160)
-	_note.size = Vector2(420, 104)
-	_speaker_button.position = Vector2(view_size.x - 188, view_size.y - 88)
+	_note.size = Vector2(460, 104)
 
 
 func _close_overlay() -> void:

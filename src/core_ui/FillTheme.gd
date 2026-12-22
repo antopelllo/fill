@@ -46,7 +46,7 @@ const SUBJECT_STYLES := {
 		"bg": Color("#DDF4F7"),
 		"accent": Color("#0E8C99"),
 		"soft": Color("#BDEAF2"),
-		"illustration": "res://assets/ui/subjects/subject_math.png"
+		"illustration": "res://assets/ui/home/icons/animated/mathe.png"
 	},
 	"fill_deutsch": {
 		"name": "Deutsch",
@@ -54,7 +54,7 @@ const SUBJECT_STYLES := {
 		"bg": Color("#FFF3D6"),
 		"accent": Color("#B85C00"),
 		"soft": Color("#FFE7B0"),
-		"illustration": "res://assets/ui/subjects/subject_deutsch.png"
+		"illustration": "res://assets/ui/home/icons/animated/deutsch.png"
 	},
 	"fill_english": {
 		"name": "Englisch",
@@ -62,7 +62,7 @@ const SUBJECT_STYLES := {
 		"bg": Color("#E3ECFF"),
 		"accent": Color("#2457C5"),
 		"soft": Color("#C9D9FF"),
-		"illustration": "res://assets/ui/subjects/subject_english.png"
+		"illustration": "res://assets/ui/home/icons/animated/englisch.png"
 	},
 	"fill_code": {
 		"name": "Programmieren",
@@ -70,7 +70,7 @@ const SUBJECT_STYLES := {
 		"bg": Color("#E8E8FF"),
 		"accent": Color("#5B5BD6"),
 		"soft": Color("#CFCFFF"),
-		"illustration": "res://assets/ui/subjects/subject_code.png"
+		"illustration": "res://assets/ui/home/icons/animated/code_small.png"
 	},
 	"fill_sachunterricht": {
 		"name": "Sachunterricht",
@@ -78,7 +78,7 @@ const SUBJECT_STYLES := {
 		"bg": Color("#E3F6E5"),
 		"accent": Color("#26703F"),
 		"soft": Color("#C8EFCE"),
-		"illustration": "res://assets/ui/subjects/subject_sach.png"
+		"illustration": "res://assets/ui/home/icons/animated/sach.png"
 	},
 	"fill_medienkompetenz": {
 		"name": "Medien",
@@ -86,7 +86,7 @@ const SUBJECT_STYLES := {
 		"bg": Color("#F0E4FF"),
 		"accent": Color("#6C5CE7"),
 		"soft": Color("#DFC8FF"),
-		"illustration": "res://assets/ui/subjects/subject_medien.png"
+		"illustration": "res://assets/ui/home/icons/animated/medien.png"
 	}
 }
 
@@ -288,9 +288,12 @@ static func style_label(label: Label, size: int, color: Color = INK, bold: bool 
 		label.add_theme_font_override("font", display_font())
 
 
-## Die handgezeichneten Icons (Münze, Stern, Gamepad, Schloss und Ball, mit
-## Mipmaps) werden in kleinen Größen linear gefiltert, damit sie sauber
-## bleiben. Pixelart-Icons bleiben beim projektweiten Nearest-Filter.
+## Die handgezeichneten Icons (Münze, Stern, Gamepad, Schloss, Haus, Glühbirne,
+## Lautsprecher, Zitrone mit Krone, Wissen-Buch, Herz, Haken, Kreuz, Play,
+## Wiederholen, Ball, die neuen Bildbibliotheks-Motive und die
+## Wasserfarben-Fächer-Icons aus dem Hauptmenü, je mit Mipmaps) werden in
+## kleinen Größen linear gefiltert, damit sie sauber bleiben. Pixelart-Icons
+## bleiben beim projektweiten Nearest-Filter.
 static func apply_icon_filter(item: CanvasItem, texture: Texture2D) -> void:
 	if item == null or texture == null:
 		return
@@ -299,7 +302,26 @@ static func apply_icon_filter(item: CanvasItem, texture: Texture2D) -> void:
 			or path == "res://assets/ui/icon_stern_gezeichnet.png" \
 			or path == "res://assets/ui/icon_gamepad_gezeichnet.png" \
 			or path == "res://assets/ui/icon_lock_gezeichnet.png" \
+			or path == "res://assets/ui/icon_lock.png" \
+			or path == "res://assets/ui/icon_home.png" \
+			or path == "res://assets/ui/icon_bulb.png" \
+			or path == "res://assets/ui/icon_speaker.png" \
+			or path == "res://assets/ui/icon_check.png" \
+			or path == "res://assets/ui/icon_cross.png" \
+			or path == "res://assets/ui/icon_play.png" \
+			or path == "res://assets/ui/icon_play_white.png" \
+			or path == "res://assets/ui/icon_herz_gezeichnet.png" \
+			or path == "res://assets/ui/icon_zitrone_gezeichnet.png" \
+			or path == "res://assets/ui/icon_wissen_gezeichnet.png" \
+			or path == "res://assets/ui/icon_wiederholen_gezeichnet.png" \
+			or path == "res://assets/ui/home/ornament_leaf.png" \
 			or path == "res://assets/ui/pictures/dinge/ball.png" \
+			or path == "res://assets/ui/pictures/dinge/uhr.png" \
+			or path == "res://assets/ui/pictures/dinge/schluessel.png" \
+			or path == "res://assets/ui/pictures/schule/buch.png" \
+			or path == "res://assets/ui/pictures/medien/handy.png" \
+			or path == "res://assets/ui/pictures/medien/radio.png" \
+			or path.begins_with("res://assets/ui/home/icons/animated/") \
 			or path.ends_with("/item_coin.png"):
 		item.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 
@@ -341,15 +363,18 @@ static func subject_illustration(subject_id: String) -> Texture2D:
 	var path := str(style.get("illustration", ""))
 	if not path.is_empty() and ResourceLoader.exists(path):
 		return load(path) as Texture2D
-	return subject_icon(subject_id)
-
-
-static func subject_icon(subject_id: String) -> Texture2D:
+	# Erweiterungen mit eigener Fach-ID können weiterhin icon_<id>.png nutzen.
 	var suffix := subject_id.trim_prefix("fill_")
-	var path := "res://assets/ui/icon_%s.png" % suffix
-	if ResourceLoader.exists(path):
-		return load(path) as Texture2D
+	var fallback := "res://assets/ui/icon_%s.png" % suffix
+	if ResourceLoader.exists(fallback):
+		return load(fallback) as Texture2D
 	return null
+
+
+## Alle Ansichten (Klassenauswahl, Lektionskopf, Fachkacheln, Sticker,
+## Lernbericht, Führerschein) nutzen dieselben Fächer-Icons wie das Hauptmenü.
+static func subject_icon(subject_id: String) -> Texture2D:
+	return subject_illustration(subject_id)
 
 
 static func avatar_texture(avatar_id: String) -> Texture2D:

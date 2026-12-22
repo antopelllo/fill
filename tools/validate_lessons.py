@@ -17,8 +17,8 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import code_model as cm
 from generate_code_specials import simulate_tap as special_tap_solution
-from generate_code_specials import simulate_code as special_code_solution
 LESSONS_DIR = ROOT / "data" / "lessons"
 PICTURE_INDEX = ROOT / "data" / "picture_index.json"
 SOUND_MANIFEST = ROOT / "data" / "animal_sounds.json"
@@ -546,6 +546,8 @@ def validate_file(path: Path) -> None:
                     fail(location, "keyboard task needs an answer")
             if prefix in {"deutsch", "sachunterricht", "medien"}:
                 validate_german_grammar(task, location)
+        if prefix == "code":
+            validate_code_map(section_location, tasks)
         section_diversity.append((str(meta["subject"]), str(section_id), len(tasks), section_counter))
         if choice_total >= 3 and choice_first / choice_total > 0.6:
             message = f"{choice_first}/{choice_total} choice answers at position 1"
@@ -1695,6 +1697,247 @@ def code_reachable(start: tuple[int, int], goal: tuple[int, int], walls: set[tup
     return False
 
 
+def validate_code_conditions(task: dict[str, Any], section: dict[str, Any], location: str, limit: int, mode: str, absolute: bool) -> None:
+    """Aufgaben mit `until_goal`, `if` oder mehreren Gärten (`starts`)."""
+    if mode not in {"move", "collect", "loop"}:
+        fail(location, f"condition tasks must use move/collect/loop, not {mode}")
+        return
+    until_allowed = bool(task.get("until_goal", section.get("until_goal", False)))
+    raw_conditions = task.get("conditions", section.get("conditions", []))
+    conditions: list[str] = []
+    if raw_conditions is not None and not isinstance(raw_conditions, list):
+        fail(location, "conditions must be an array")
+    elif isinstance(raw_conditions, list):
+        for cond in raw_conditions:
+            if str(cond) not in cm.CONDITIONS:
+                fail(location, f"unknown condition '{cond}'")
+            else:
+                conditions.append(str(cond))
+    raw_starts = task.get("starts")
+    if raw_starts is not None:
+        if not isinstance(raw_starts, list) or not 2 <= len(raw_starts) <= 4:
+            fail(location, "starts must list 2-4 gardens")
+            return
+        for entry_index, entry in enumerate(raw_starts):
+            entry_location = f"{location}:starts{entry_index + 1}"
+            if not isinstance(entry, dict):
+                fail(entry_location, "garden must be an object")
+                return
+            x, y = as_int(entry.get("x")), as_int(entry.get("y"))
+            if x is None or y is None or not (0 <= x < cm.GRID_SIZE and 0 <= y < cm.GRID_SIZE):
+                fail(entry_location, "garden start must be x/y inside the 5x5 grid")
+                return
+            if "facing" in entry and str(entry["facing"]).lower() not in cm.FACING_NAMES:
+                fail(entry_location, f"invalid facing '{entry['facing']}'")
+            goal_cell = parse_cell(entry.get("goal", task.get("goal")), entry_location, "goal")
+            walls_value = entry.get("walls", task.get("walls", []))
+            wall_cells = {parse_cell(cell, entry_location, "wall") for cell in walls_value} if isinstance(walls_value, list) else set()
+            if (x, y) == goal_cell:
+                fail(entry_location, "garden start equals goal")
+            if (x, y) in wall_cells or goal_cell in wall_cells:
+                fail(entry_location, "wall on start or goal")
+        first = raw_starts[0]
+        if isinstance(first, dict) and (as_int(first.get("x")), as_int(first.get("y"))) != (as_int((task.get("start") or {}).get("x")), as_int((task.get("start") or {}).get("y"))):
+            fail(location, "start must equal the first garden")
+    raw_solution = task.get("solution")
+    if not isinstance(raw_solution, list) or not raw_solution:
+        fail(location, "condition task needs a non-empty solution")
+        return
+
+    def check(raw_command: Any, command_location: str, in_loop: bool, in_branch: bool) -> bool:
+        if not isinstance(raw_command, dict):
+            fail(command_location, "command is not an object")
+            return False
+        kind = str(raw_command.get("kind", "")).lower()
+        if kind == "until_goal":
+            if in_loop or in_branch:
+                fail(command_location, "until_goal cannot be nested")
+                return False
+            if not until_allowed:
+                fail(command_location, "until_goal is not enabled for this task (until_goal: true)")
+                return False
+            body = raw_command.get("body")
+            if not isinstance(body, list) or not body:
+                fail(command_location, "until_goal needs a non-empty body")
+                return False
+            return all([check(inner, f"{command_location}.{index + 1}", True, False) for index, inner in enumerate(body)])
+        if kind == "if":
+            if in_branch:
+                fail(command_location, "if cannot be nested in a branch")
+                return False
+            cond = str(raw_command.get("cond", "")).lower()
+            if cond not in cm.CONDITIONS or (conditions and cond not in conditions):
+                fail(command_location, f"condition '{cond}' is not allowed here")
+                return False
+            ok = True
+            filled = 0
+            for branch in ("then", "else"):
+                branch_value = raw_command.get(branch, [])
+                if not isinstance(branch_value, list) or len(branch_value) > 1:
+                    fail(command_location, f"if/{branch} needs at most one command")
+                    ok = False
+                    continue
+                filled += len(branch_value)
+                for inner in branch_value:
+                    ok = check(inner, f"{command_location}.{branch}", False, True) and ok
+            if filled == 0:
+                fail(command_location, "if needs a command in then or else")
+                ok = False
+            return ok
+        if kind in cm.BASIC_KINDS:
+            return True
+        if kind == "go" and str(raw_command.get("dir", "")).lower() in cm.FACING_NAMES:
+            return True
+        fail(command_location, f"invalid command kind '{kind}' in a condition task")
+        return False
+
+    valid = all([check(command, f"{location}:solution{index + 1}", False, False) for index, command in enumerate(raw_solution)])
+    if not valid:
+        return
+    solution = cm.normalize_program(raw_solution)
+    if not cm.contains_condition(solution):
+        fail(location, "condition task solution uses neither until_goal nor if")
+    if cm.count_commands(solution) > limit:
+        fail(location, f"solution has {cm.count_commands(solution)} commands, limit is {limit}")
+    for garden_index, outcome in enumerate(cm.run_all(task, solution), 1):
+        if not outcome["success"]:
+            fail(location, f"solution does not reach the goal in garden {garden_index} ({outcome['reason'] or outcome['outcome']})")
+    par = as_int(task.get("par"))
+    if par is None or par != cm.count_commands(solution):
+        fail(location, f"par must equal the solution size {cm.count_commands(solution)}, got {task.get('par')!r}")
+    # Ohne Bedingungen darf es im Limit keine Lösung für alle Gärten geben.
+    loops_value = task.get("loops", section.get("loops", True))
+    if cm.solve_all(task, limit, bool(loops_value), absolute) is not None:
+        fail(location, f"solvable without conditions within {limit} commands")
+    if not isinstance(task.get("spoken"), str) or not task.get("spoken", "").strip():
+        warn(location, "code task without spoken text")
+    if not isinstance(task.get("hint"), str) or not task.get("hint", "").strip():
+        warn(location, "code task without hint")
+
+
+WINTER_KEYS = ("keys", "doors", "switches", "bridges", "fox_path")
+
+
+def validate_code_winter(task: dict[str, Any], section: dict[str, Any], location: str, limit: int, mode: str,
+                         start: tuple[int, int], goal: tuple[int, int], walls: set[tuple[int, int]],
+                         water: set[tuple[int, int]], collectibles: list[tuple[int, int]]) -> None:
+    """Aufgaben der Winter-Welt: Schlüssel/Tür, Schalter/Brücke, Eisfuchs, Warten."""
+    if mode not in {"move", "collect"}:
+        fail(location, f"winter tasks must use move/collect, not {mode}")
+        return
+    if str(task.get("world", section.get("world", "garden"))) != "winter":
+        fail(location, "winter mechanics need world: winter")
+    occupied: dict[tuple[int, int], str] = {start: "start", goal: "goal"}
+    for cell in walls:
+        occupied.setdefault(cell, "wall")
+    for cell in water:
+        occupied.setdefault(cell, "water")
+    for cell in collectibles:
+        occupied.setdefault(cell, "collectible")
+    groups: dict[str, set[tuple[int, int]]] = {}
+    for key in ("keys", "doors", "switches", "bridges"):
+        raw_cells = task.get(key, [])
+        cells: set[tuple[int, int]] = set()
+        if not isinstance(raw_cells, list):
+            fail(location, f"{key} must be an array")
+            raw_cells = []
+        for index, raw_cell in enumerate(raw_cells):
+            cell = parse_cell(raw_cell, f"{location}:{key}{index + 1}", key)
+            if cell is None:
+                continue
+            if cell in occupied:
+                fail(location, f"{key} cell {cell} is already used by {occupied[cell]}")
+            if cell in cells:
+                fail(location, f"duplicate {key} cell {cell}")
+            occupied[cell] = key
+            cells.add(cell)
+        groups[key] = cells
+    if groups["doors"] and not groups["keys"]:
+        fail(location, "doors need at least one key")
+    if groups["keys"] and not groups["doors"]:
+        fail(location, "keys need at least one door")
+    if groups["bridges"] and not groups["switches"]:
+        fail(location, "bridges need at least one switch")
+    if groups["switches"] and not groups["bridges"]:
+        fail(location, "switches need at least one bridge")
+    fox_path: list[tuple[int, int]] = []
+    raw_fox = task.get("fox_path", [])
+    if raw_fox:
+        if not isinstance(raw_fox, list) or len(raw_fox) < 2:
+            fail(location, "fox_path needs at least two cells")
+            raw_fox = []
+        for index, raw_cell in enumerate(raw_fox):
+            cell = parse_cell(raw_cell, f"{location}:fox{index + 1}", "fox")
+            if cell is None:
+                continue
+            if cell in occupied and occupied[cell] not in ("key", "keys", "switches", "collectible"):
+                fail(location, f"fox cell {cell} is blocked by {occupied[cell]}")
+            fox_path.append(cell)
+        for index, cell in enumerate(fox_path):
+            following = fox_path[(index + 1) % len(fox_path)]
+            if abs(cell[0] - following[0]) + abs(cell[1] - following[1]) != 1:
+                fail(location, f"fox_path cells {cell} and {following} are not adjacent")
+        if fox_path and fox_path[0] in (start, goal):
+            fail(location, "the fox starts on Fill's start or goal")
+    raw_solution = task.get("solution")
+    if not isinstance(raw_solution, list) or not raw_solution:
+        fail(location, "winter task needs a non-empty solution")
+        return
+    wait_allowed = bool(task.get("wait", section.get("wait", False)))
+    allowed_kinds = set(cm.BASIC_KINDS) | ({cm.WAIT_KIND} if fox_path else set())
+
+    def check(raw_command: Any, command_location: str, inside_block: bool) -> bool:
+        if not isinstance(raw_command, dict):
+            fail(command_location, "command is not an object")
+            return False
+        kind = str(raw_command.get("kind", "")).lower()
+        if kind == "repeat":
+            if inside_block:
+                fail(command_location, "repeat blocks cannot be nested")
+                return False
+            body = raw_command.get("body")
+            if not isinstance(body, list) or not body:
+                fail(command_location, "repeat block needs a non-empty body")
+                return False
+            return all([check(inner, f"{command_location}.{index + 1}", True) for index, inner in enumerate(body)])
+        if kind == cm.WAIT_KIND:
+            if not fox_path:
+                fail(command_location, "wait needs a fox_path in the task")
+                return False
+            if not wait_allowed:
+                fail(command_location, "wait is not enabled for this section (wait: true)")
+                return False
+            return True
+        if kind not in allowed_kinds:
+            fail(command_location, f"invalid command kind '{kind}' in a winter task")
+            return False
+        return True
+
+    if not all([check(command, f"{location}:solution{index + 1}", False) for index, command in enumerate(raw_solution)]):
+        return
+    solution = cm.normalize_program(raw_solution)
+    code_task = cm.task_from_json(task)
+    outcome = cm.run_program(code_task, solution)
+    if not outcome["success"]:
+        fail(location, f"solution does not reach the goal ({outcome['reason'] or outcome['outcome']})")
+    total = cm.count_commands(solution)
+    if total > limit:
+        fail(location, f"solution has {total} commands, limit is {limit}")
+    par = as_int(task.get("par"))
+    if par is None or par != total:
+        fail(location, f"par must equal the solution size {total}, got {task.get('par')!r}")
+    elif not cm.contains_repeat(solution) and total > 1:
+        shorter = cm.solve_winter(code_task, total - 1)
+        if shorter is not None:
+            fail(location, f"par {total} is not minimal: found {len(shorter)}")
+    if fox_path and not any(command.get("kind") == cm.WAIT_KIND for command in solution):
+        warn(location, "fox task whose solution never waits")
+    if not isinstance(task.get("spoken"), str) or not task.get("spoken", "").strip():
+        warn(location, "code task without spoken text")
+    if not isinstance(task.get("hint"), str) or not task.get("hint", "").strip():
+        warn(location, "code task without hint")
+
+
 def validate_code(task: dict[str, Any], section: dict[str, Any], location: str) -> None:
     start = parse_cell(task.get("start"), location, "start")
     goal = parse_cell(task.get("goal"), location, "goal")
@@ -1800,144 +2043,221 @@ def validate_code(task: dict[str, Any], section: dict[str, Any], location: str) 
                     count = 0
                 inventory[key] = count
     has_specials = bool(water or ice or jump_tiles or inventory["jump"] or inventory["ice"])
+
+    controls = str(task.get("controls", section.get("controls", "turn"))).lower()
+    if controls not in ("turn", "absolute"):
+        fail(location, f"controls must be 'turn' or 'absolute', got {controls!r}")
+        controls = "turn"
+    loops_value = task.get("loops", section.get("loops", True))
+    if not isinstance(loops_value, bool):
+        fail(location, "loops must be true or false")
+        loops_value = True
+    function_limit = as_int(task.get("function_limit", section.get("function_limit", 0)))
+    if function_limit is None or not 0 <= function_limit <= 6:
+        fail(location, "function_limit must be 0-6")
+        function_limit = 0
+    absolute = controls == "absolute"
+    if any(task.get(key) for key in WINTER_KEYS):
+        validate_code_winter(task, section, location, limit, mode, start, goal, walls, water, collectibles)
+        return
+    uses_conditions = bool(task.get("until_goal", section.get("until_goal", False))) or bool(task.get("conditions", section.get("conditions"))) or bool(task.get("starts"))
+    if uses_conditions:
+        if has_specials:
+            fail(location, "condition tasks cannot use water/ice/jump stones")
+            return
+        validate_code_conditions(task, section, location, limit, mode, absolute)
+        return
+
+    def parse_program(raw_value: Any, label: str, allow_place: bool = False, allow_call: bool = False) -> list[dict[str, Any]]:
+        """Prüft ein Programm streng und gibt die normalisierte Form zurück."""
+        if not isinstance(raw_value, list):
+            fail(location, f"{label} must be an array")
+            return []
+
+        def check(raw_command: Any, command_location: str, inside_block: bool) -> bool:
+            if not isinstance(raw_command, dict):
+                fail(command_location, "command is not an object")
+                return False
+            kind = str(raw_command.get("kind", "")).lower()
+            if kind == "repeat":
+                if inside_block:
+                    fail(command_location, "repeat blocks cannot be nested")
+                    return False
+                times = as_int(raw_command.get("times", 2))
+                if times is None or not cm.MIN_TIMES <= times <= cm.MAX_TIMES:
+                    fail(command_location, f"repeat times must be {cm.MIN_TIMES}-{cm.MAX_TIMES}")
+                body = raw_command.get("body")
+                if not isinstance(body, list) or not body:
+                    fail(command_location, "repeat block needs a non-empty body")
+                    return False
+                if len(body) > cm.MAX_BODY:
+                    warn(command_location, f"repeat body has {len(body)} commands (editor supports any, solver {cm.MAX_BODY})")
+                ok_inner = True
+                for inner_index, inner in enumerate(body):
+                    ok_inner = check(inner, f"{command_location}.{inner_index + 1}", True) and ok_inner
+                return ok_inner
+            if kind == "go":
+                if str(raw_command.get("dir", "")).lower() not in cm.FACING_NAMES:
+                    fail(command_location, "go needs dir east/south/west/north")
+                    return False
+            elif kind in cm.PLACE_KINDS:
+                if not allow_place:
+                    fail(command_location, f"{kind} needs a task with water/ice/jump stones")
+                    return False
+            elif kind == "call":
+                if not allow_call or inside_block:
+                    fail(command_location, "call is only allowed in the main program of function tasks")
+                    return False
+            elif kind not in cm.BASIC_KINDS:
+                fail(command_location, f"invalid command kind '{kind}'")
+                return False
+            repeat = as_int(raw_command.get("repeat", 1))
+            if repeat is None or not 1 <= repeat <= 4:
+                fail(command_location, "command repeat must be 1-4")
+                return False
+            return True
+
+        valid = True
+        for command_index, raw_command in enumerate(raw_value):
+            valid = check(raw_command, f"{location}:{label}{command_index + 1}", False) and valid
+        return cm.normalize_program(raw_value) if valid else []
+
+    function_body: list[dict[str, Any]] = []
+    raw_function = task.get("function", section.get("function", []))
+    if raw_function:
+        function_body = parse_program(raw_function, "function")
+    is_function_task = function_limit > 0 or bool(function_body)
+    code_task = None
+    try:
+        code_task = cm.task_from_json(task)
+        code_task.function = function_body
+    except (KeyError, TypeError, ValueError, IndexError):
+        fail(location, "could not build a code task for validation")
+        return
+
+    def run_ok(program: list[dict[str, Any]], function: list[dict[str, Any]] | None = None) -> dict[str, Any]:
+        runner_task = cm.CodeTask(
+            start=code_task.start, goal=code_task.goal, facing=code_task.facing, walls=code_task.walls,
+            water=code_task.water, ice=code_task.ice, jump=code_task.jump, collectibles=code_task.collectibles,
+            inventory=code_task.inventory, function=function if function is not None else code_task.function,
+        )
+        return cm.run_program(runner_task, program)
+
+    raw_solution = task.get("solution")
+    solution: list[dict[str, Any]] = []
+    solution_function: list[dict[str, Any]] = []
     if has_specials:
         if mode not in {"move", "tap_path"}:
             fail(location, f"specials are only supported in move/tap_path, not {mode}")
-        solution = task.get("solution")
-        if not isinstance(solution, list) or not solution:
+        if not isinstance(raw_solution, list) or not raw_solution:
             fail(location, "special task needs a non-empty solution")
+        elif mode == "tap_path":
+            actions: list[dict[str, Any]] = []
+            for action_index, raw_action in enumerate(raw_solution):
+                action_location = f"{location}:solution{action_index + 1}"
+                if not isinstance(raw_action, dict):
+                    fail(action_location, "solution action must be an object")
+                    continue
+                action_kind = str(raw_action.get("action", "")).lower()
+                if action_kind == "move":
+                    target = parse_cell(raw_action.get("to"), action_location, "move target")
+                    if target is not None:
+                        actions.append({"action": "move", "to": target})
+                elif action_kind in {"place_ice", "place_jump"}:
+                    target = parse_cell(raw_action.get("at"), action_location, "place target")
+                    if target is not None:
+                        actions.append({"action": action_kind, "at": target})
+                else:
+                    fail(action_location, f"unknown special action '{action_kind}'")
+            ok_solution, reason = special_tap_solution(
+                start, goal, str(task.get("facing", "east")).lower(),
+                walls, water, ice, jump_tiles, inventory, set(collectibles), actions,
+            )
+            if not ok_solution:
+                fail(location, f"special solution does not reach the goal: {reason}")
         else:
-            if mode == "tap_path":
-                actions: list[dict[str, Any]] = []
-                for action_index, raw_action in enumerate(solution):
-                    action_location = f"{location}:solution{action_index + 1}"
-                    if not isinstance(raw_action, dict):
-                        fail(action_location, "solution action must be an object")
-                        continue
-                    action_kind = str(raw_action.get("action", "")).lower()
-                    if action_kind == "move":
-                        target = parse_cell(raw_action.get("to"), action_location, "move target")
-                        if target is not None:
-                            actions.append({"action": "move", "to": target})
-                    elif action_kind in {"place_ice", "place_jump"}:
-                        target = parse_cell(raw_action.get("at"), action_location, "place target")
-                        if target is not None:
-                            actions.append({"action": action_kind, "at": target})
-                    else:
-                        fail(action_location, f"unknown special action '{action_kind}'")
-                ok_solution, reason = special_tap_solution(
-                    start, goal, str(task.get("facing", "east")).lower(),
-                    walls, water, ice, jump_tiles, inventory, set(collectibles), actions,
-                )
-                if not ok_solution:
-                    fail(location, f"special solution does not reach the goal: {reason}")
-            else:
-                special_commands: list[dict[str, Any]] = []
-                for command_index, raw_command in enumerate(solution):
-                    command_location = f"{location}:solution{command_index + 1}"
-                    if not isinstance(raw_command, dict):
-                        fail(command_location, "solution command must be an object")
-                        continue
-                    kind = str(raw_command.get("kind", "")).lower()
-                    repeat = as_int(raw_command.get("repeat", 1))
-                    if kind not in {"forward", "left", "right", "place_jump", "place_ice"}:
-                        fail(command_location, f"invalid special command kind '{kind}'")
-                        continue
-                    if repeat is None or not 1 <= repeat <= 4:
-                        fail(command_location, "special command repeat must be 1-4")
-                        repeat = 1
-                    special_commands.append({"kind": kind, "repeat": repeat})
-                if len(special_commands) > limit:
-                    fail(location, f"special solution has {len(special_commands)} commands, limit is {limit}")
-                ok_solution, reason = special_code_solution(
-                    start, goal, str(task.get("facing", "east")).lower(),
-                    walls, water, ice, jump_tiles, inventory, set(collectibles), special_commands, limit,
-                )
-                if not ok_solution:
-                    fail(location, f"special solution does not reach the goal: {reason}")
+            solution = parse_program(raw_solution, "solution", allow_place=True)
+            if cm.count_commands(solution) > limit:
+                fail(location, f"special solution has {cm.count_commands(solution)} commands, limit is {limit}")
+            if solution and not run_ok(solution)["success"]:
+                fail(location, f"special solution does not reach the goal: {run_ok(solution)['reason'] or run_ok(solution)['outcome']}")
+    elif isinstance(raw_solution, list) and raw_solution and mode in {"move", "collect", "loop", "debug"}:
+        solution = parse_program(raw_solution, "solution", allow_call=is_function_task)
+        raw_solution_function = task.get("solution_function")
+        if is_function_task:
+            solution_function = parse_program(raw_solution_function, "solution_function")
+        if solution:
+            effective_function = solution_function if solution_function else code_task.function
+            outcome = run_ok(solution, effective_function)
+            if not outcome["success"]:
+                fail(location, f"solution does not reach the goal ({outcome['reason'] or outcome['outcome']})")
+            if cm.count_commands(solution) > limit:
+                fail(location, f"solution has {cm.count_commands(solution)} commands, limit is {limit}")
+            if is_function_task and cm.count_commands(solution_function) > max(function_limit, 1):
+                fail(location, f"solution_function has {cm.count_commands(solution_function)} commands, function_limit is {function_limit}")
+            if not loops_value and cm.contains_repeat(solution):
+                fail(location, "solution uses a repeat block although loops are disabled")
+            if absolute and any(command.get("kind") in cm.BASIC_KINDS for command in solution):
+                fail(location, "solution uses forward/left/right in an absolute-controls task")
+    if is_function_task and mode in {"move", "collect", "loop", "debug"} and not has_specials and not solution:
+        fail(location, "function task needs a solution and solution_function")
+
+    par = task.get("par")
+    if par is not None:
+        par_value = as_int(par)
+        if par_value is None or par_value < 1:
+            fail(location, "par must be a positive integer")
+        elif not solution:
+            fail(location, "par needs a solution")
+        else:
+            total = cm.count_commands(solution) + (cm.count_commands(solution_function) if is_function_task else 0)
+            if par_value != total:
+                fail(location, f"par {par_value} does not match solution size {total}")
+            elif not has_specials and not is_function_task:
+                # Es darf kein kürzeres Programm derselben Art geben.
+                allow = cm.contains_repeat(solution) and loops_value
+                shorter = cm.solve(code_task, par_value - 1, allow, absolute) if par_value > 1 else None
+                if shorter is not None:
+                    fail(location, f"par {par_value} is not minimal: found {cm.count_commands(shorter)}")
 
     initial_commands: list[dict[str, Any]] = []
     raw_initial = task.get("initial_commands", [])
-    if not isinstance(raw_initial, list):
-        fail(location, "initial_commands must be an array")
-        raw_initial = []
-    for command_index, raw_command in enumerate(raw_initial):
-        command_location = f"{location}:initial{command_index + 1}"
-        if not isinstance(raw_command, dict):
-            fail(command_location, "initial command is not an object")
-            continue
-        kind = str(raw_command.get("kind", "")).lower()
-        repeat = as_int(raw_command.get("repeat", 1))
-        if kind not in {"forward", "left", "right"}:
-            fail(command_location, f"invalid initial command kind '{kind}'")
-        if repeat is None or not 1 <= repeat <= 4:
-            fail(command_location, "initial command repeat must be 1-4")
-            repeat = 1
-        initial_commands.append({"kind": kind, "repeat": repeat})
-    def parse_commands(raw_value: Any, label: str) -> list[dict[str, Any]]:
-        parsed: list[dict[str, Any]] = []
-        if not isinstance(raw_value, list):
-            fail(location, f"{label} must be an array")
-            return parsed
-        for command_index, raw_command in enumerate(raw_value):
-            command_location = f"{location}:{label}{command_index + 1}"
-            if not isinstance(raw_command, dict):
-                fail(command_location, "command is not an object")
-                continue
-            kind = str(raw_command.get("kind", "")).lower()
-            repeat = as_int(raw_command.get("repeat", 1))
-            if kind not in {"forward", "left", "right"}:
-                fail(command_location, f"invalid command kind '{kind}'")
-            if repeat is None or not 1 <= repeat <= 4:
-                fail(command_location, "command repeat must be 1-4")
-                repeat = 1
-            parsed.append({"kind": kind, "repeat": repeat})
-        return parsed
+    if raw_initial:
+        initial_commands = parse_program(raw_initial, "initial", allow_place=has_specials, allow_call=is_function_task)
 
     if mode == "debug":
         if not initial_commands:
             fail(location, "debug task without initial_commands")
-        elif len(initial_commands) > limit:
-            fail(location, f"debug initial program has {len(initial_commands)} commands, limit is {limit}")
-        end, _end_facing, collected, safe = simulate_commands(
-            start, facing, walls, set(collectibles), initial_commands
-        )
-        if safe and end == goal and collected == set(collectibles):
+        elif cm.count_commands(initial_commands) > limit:
+            fail(location, f"debug initial program has {cm.count_commands(initial_commands)} commands, limit is {limit}")
+        elif run_ok(initial_commands)["success"]:
             fail(location, "debug initial_commands already solve the task")
     elif mode == "predict":
         if not initial_commands:
             fail(location, "predict task without initial_commands")
-        elif len(initial_commands) > limit:
-            fail(location, f"predict program has {len(initial_commands)} commands, limit is {limit}")
+        elif cm.count_commands(initial_commands) > limit:
+            fail(location, f"predict program has {cm.count_commands(initial_commands)} commands, limit is {limit}")
         choices = task.get("choices", [])
         if not isinstance(choices, list) or not 3 <= len(choices) <= 4:
             fail(location, "predict needs 3-4 choices")
-        outcome = "Nicht am Ziel"
-        end, _end_facing, collected, safe = simulate_commands(
-            start, facing, walls, set(collectibles), initial_commands
-        )
-        if not safe:
-            outcome = "Wand"
-        elif end == goal and collected == set(collectibles):
-            outcome = "Ziel"
+        outcome = run_ok(initial_commands)["outcome"] if initial_commands else "Nicht am Ziel"
         values = [choice_value(choice) for choice in choices] if isinstance(choices, list) else []
         if str(task.get("answer")) != outcome:
             fail(location, f"predict answer must be '{outcome}'")
         if outcome not in values:
             fail(location, f"predict outcome '{outcome}' is not a choice")
     elif mode == "parsons":
-        chips = parse_commands(task.get("chips", []), "chip")
-        program = parse_commands(task.get("program", []), "program")
+        chips = parse_program(task.get("chips", []), "chip")
+        program = parse_program(task.get("program", []), "program")
         if not chips or not program:
             fail(location, "parsons needs chips and program")
         if len(chips) > limit:
             fail(location, f"parsons has {len(chips)} chips, limit is {limit}")
-        end, _end_facing, collected, safe = simulate_commands(
-            start, facing, walls, set(collectibles), program
-        )
-        if not safe or end != goal or collected != set(collectibles):
+        if program and (not run_ok(program)["success"]):
             fail(location, "parsons program does not solve the task")
-        if sorted((c["kind"], c["repeat"]) for c in chips) != sorted((c["kind"], c["repeat"]) for c in program):
+        if cm.count_commands(program) > limit:
+            fail(location, f"parsons program has {cm.count_commands(program)} commands, limit is {limit}")
+        if sorted(cm.canonical([chip]) for chip in chips) != sorted(cm.canonical([command]) for command in program):
             fail(location, "parsons chips and program must contain the same commands")
     elif mode == "trace_path":
         path = task.get("path", [])
@@ -1962,20 +2282,43 @@ def validate_code(task: dict[str, Any], section: dict[str, Any], location: str) 
             fail(location, "tap_path goal is not reachable from start")
     elif initial_commands:
         warn(location, "initial_commands outside debug/predict mode are ignored by CodeRunner")
-    if not has_specials and mode not in {"predict", "trace_path", "parsons", "tap_path"}:
-        minimum = solve_code(start, facing, goal, walls, collectibles, limit, True)
+
+    if not has_specials and not is_function_task and mode in {"move", "collect", "loop", "debug"}:
+        minimum = cm.solve(code_task, limit, loops_value, absolute)
         if minimum is None:
             fail(location, f"not solvable within {limit} commands")
-        elif minimum > limit:
-            fail(location, f"minimum solution needs {minimum} commands, limit is {limit}")
-    if not has_specials and mode == "loop":
-        no_loop = solve_code(start, facing, goal, walls, collectibles, limit, False)
-        if no_loop is not None and no_loop <= limit:
-            warn(location, f"loop task is solvable without loops ({no_loop} <= {limit})")
+    if not has_specials and not is_function_task and mode == "loop" and loops_value:
+        no_loop = cm.solve(code_task, limit, False, absolute)
+        if no_loop is not None:
+            warn(location, f"loop task is solvable without loops ({cm.count_commands(no_loop)} <= {limit})")
+    if is_function_task and mode in {"move", "collect", "loop"} and not has_specials:
+        plain = cm.solve(code_task, limit, loops_value, absolute)
+        if plain is not None:
+            warn(location, "function task is solvable without the function")
     if not isinstance(task.get("spoken"), str) or not task.get("spoken", "").strip():
         warn(location, "code task without spoken text")
     if not isinstance(task.get("hint"), str) or not task.get("hint", "").strip():
         warn(location, "code task without hint")
+
+
+def validate_code_map(location: str, tasks: list[Any]) -> None:
+    """Jeder eingebaute Code-Abschnitt hat genau 10 feste Level (`map` 1–10, eindeutig)."""
+    numbers: list[int] = []
+    for task in tasks:
+        if not isinstance(task, dict) or "map" not in task:
+            continue
+        number = as_int(task.get("map"))
+        if number is None or not 1 <= number <= 10:
+            fail(location, f"{task.get('id', '?')}: map must be 1-10, got {task.get('map')!r}")
+            continue
+        numbers.append(number)
+    if sorted(numbers) != list(range(1, 11)):
+        fail(location, f"code section needs exactly 10 levels numbered map 1-10, found {sorted(numbers)}")
+        return
+    # Die Level stehen in der Datei in aufsteigender Reihenfolge.
+    ordered = [as_int(task.get("map")) for task in tasks if isinstance(task, dict) and "map" in task]
+    if ordered != sorted(ordered):
+        fail(location, "map numbers must ascend in file order")
 
 
 def validate_picture_index() -> None:

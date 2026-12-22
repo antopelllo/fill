@@ -1,19 +1,23 @@
 #!/usr/bin/env python3
-"""Backt die aktive Home-Bühne mit den sieben leeren Schildern.
+"""Backt die frühere Home-Bühne (Altbestand) mit den sieben leeren Schildern.
 
 Die Szene besteht aus einem einzigen Bild:
-- saubere Aquarell-Bühne `home_bg_garden.webp`
-- Limonadenstand und Fill
+- saubere Aquarell-Bühne `home_bg_garden.webp` (archiviert)
+- Limonadenstand und Fill (aktive Quellen)
 - sechs leere Fächer-Schilder (Deutsch, Englisch, Mathe, Code,
   Sachunterricht als umgefallener Baumstamm, Medien)
 - ein leeres Weiter-Schild unten mittig
 - Vordergrund-Zitronen/-Blumen und Schatten
 
+Das Ergebnis wird nur noch im Alt-Archiv unter
+`assets/alt/ui/home/home_bg_garden_baked.webp` abgelegt; die aktive
+Home-Bühne wird mit `tools/generate_home_mainmenu_stage.py` und
+`tools/generate_home_painted_bleed.py` erzeugt.
+
 Text, Icons, Fortschritt und Klickflächen liegen NICHT im Bild; sie werden in
 `HomeSignOverlay`/`HomeView` in Godot darübergelegt.
 
-Die Positionen/Größen müssen mit `HomeView._world_button_configs()` und der
-CTA-Konfiguration übereinstimmen. Aufruf:
+Aufruf:
     python3 tools/generate_home_baked_stage.py
 """
 from __future__ import annotations
@@ -24,8 +28,9 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[1]
 HOME = ROOT / "assets" / "ui" / "home"
-WORLD = HOME / "world"
-CANDIDATES = HOME / "candidates"
+ALT = ROOT / "assets" / "alt" / "ui" / "home"
+WORLD = ALT / "world"
+CANDIDATES = ALT / "candidates"
 
 
 def load(path: Path) -> Image.Image:
@@ -105,7 +110,7 @@ def paste_cutout_shadow(
 
 
 def main() -> None:
-    base = Image.open(HOME / "home_bg_garden.webp").convert("RGBA")
+    base = Image.open(ALT / "home_bg_garden.webp").convert("RGBA")
     base = base.resize((2560, 1440), Image.Resampling.LANCZOS)
 
     # Stand
@@ -119,7 +124,7 @@ def main() -> None:
     base.alpha_composite(shadow, (1504, 1096))
 
     # Fill
-    paste_scaled(base, HOME / "fill_cheer_watercolor.png", (740, 350, 200, 220))
+    paste_scaled(base, HOME / "fill_standard_drawn.png", (740, 350, 200, 220))
 
     # Schildschatten
     paste_shadow(base, WORLD / "shadow_deutsch.png", (220, 92, 220, 165), (3, 5), 0.42)
@@ -152,7 +157,7 @@ def main() -> None:
         (1028, 472, 209, 237),
         tint=(0.93, 0.90, 0.85),
     )
-    paste_scaled(base, WORLD / "cta_weiter.png", (410, 480, 460, 240))
+    paste_scaled(base, HOME / "world" / "cta_weiter.png", (410, 480, 460, 240))
 
     # Nagel am Deutsch-Seil
     nail = scale_to(load(WORLD / "nail_iron.png"), (24 * 2, 24 * 2))
@@ -164,7 +169,8 @@ def main() -> None:
     paste_scaled(base, WORLD / "foreground_flowers_left.png", (980, 545, 70, 100))
     paste_scaled(base, WORLD / "foreground_flowers_right_side.png", (1200, 540, 80, 110))
 
-    out = HOME / "home_bg_garden_baked.webp"
+    ALT.mkdir(parents=True, exist_ok=True)
+    out = ALT / "home_bg_garden_baked.webp"
     base.convert("RGB").save(out, "WEBP", quality=92, method=6)
     print(f"generate_home_baked_stage: {out.relative_to(ROOT)} ({base.width}×{base.height})")
 

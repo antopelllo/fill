@@ -22,6 +22,7 @@ const FILL_SAD_HD := preload("res://assets/mascot/hd/fill_sad.png")
 const CHECK_ICON := preload("res://assets/ui/icon_check.png")
 const CROSS_ICON := preload("res://assets/ui/icon_cross.png")
 const SPEAKER_ICON := preload("res://assets/ui/icon_speaker.png")
+const KNOWLEDGE_ICON := preload("res://assets/ui/icon_wissen_gezeichnet.png")
 const STICKER_UNLOCK_SCENE := preload("res://src/core_ui/StickerUnlockView.tscn")
 const WIMMEL_GAME_SCENE := preload("res://src/minigames/wimmel/WimmelGame.tscn")
 const HOME_SCENE := "res://main.tscn"
@@ -139,8 +140,6 @@ var _sticker_unlock_view: Control
 @onready var _speech_bubble_panel: PanelContainer = $Main/HBox/MascotColumn/SpeechBubble
 @onready var mascot_column: VBoxContainer = $Main/HBox/MascotColumn
 @onready var actions_column: VBoxContainer = $Main/HBox/MascotColumn/Actions
-@onready var goal_label: Label = $GoalBar/HBox/GoalLabel
-@onready var goal_dots: HBoxContainer = $GoalBar/HBox/GoalDots
 @onready var task_counter: Label = $Main/HBox/TaskColumn/TaskCard/VBox/TaskCounter
 @onready var passage_card: PanelContainer = $Main/HBox/TaskColumn/TaskCard/VBox/PassageCard
 @onready var passage_label: Label = $Main/HBox/TaskColumn/TaskCard/VBox/PassageCard/Scroll/PassageLabel
@@ -176,7 +175,6 @@ func _ready() -> void:
 	FillTheme.style_label(speech_label, 17, FillTheme.TEAL_DEEP, true)
 	speech_label.max_lines_visible = -1
 	speech_label.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
-	FillTheme.style_title(goal_label, 17, FillTheme.TEAL_DEEP)
 	FillTheme.style_title(result_title, 32, FillTheme.TEAL_DEEP)
 	FillTheme.style_title(result_stats, 24, FillTheme.INK)
 	FillTheme.style_label(result_message, 17, FillTheme.MUTED, false)
@@ -196,8 +194,6 @@ func _ready() -> void:
 	_build_hint_button()
 	_build_scratchpad_button()
 	_build_header_toggle()
-	_build_goal_dots()
-	_refresh_goal()
 	restart_button.pressed.connect(_on_restart_pressed)
 	menu_button.pressed.connect(_on_menu_pressed)
 	feedback_badge.visible = false
@@ -224,9 +220,9 @@ func setup(subject: Dictionary) -> void:
 		subject_label.text = FillTheme.subject_display_name(subject_id, str(_subject.get("display_name", "Lernen")))
 	subject_tagline.text = _grade_label(SaveManager.get_selected_grade())
 	subject_icon.texture = FillTheme.subject_icon(subject_id)
+	FillTheme.apply_icon_filter(subject_icon, subject_icon.texture)
 	progress_tracker.setup(10)
 	fill_button.texture_normal = FILL_WAVE_HD
-	_refresh_goal()
 	_on_coins_changed(CoinManager.get_coins())
 
 
@@ -347,7 +343,6 @@ func set_task(task: Dictionary, index: int, total: int) -> void:
 	else:
 		_build_choice(_get_choices(), false)
 	progress_tracker.set_current(index)
-	_refresh_goal()
 	call_deferred("_sync_input_host_height")
 	get_tree().create_timer(0.12).timeout.connect(_sync_input_host_height)
 	_schedule_autoplay()
@@ -359,6 +354,7 @@ func show_feedback(correct: bool) -> void:
 	back_button.disabled = true
 	_set_input_enabled(false)
 	feedback_badge.texture = CHECK_ICON if correct else CROSS_ICON
+	FillTheme.apply_icon_filter(feedback_badge, feedback_badge.texture)
 	feedback_badge.visible = true
 	fill_button.texture_normal = FILL_CHEER_HD if correct else FILL_SAD_HD
 	progress_tracker.mark(_current_index, correct)
@@ -367,7 +363,6 @@ func show_feedback(correct: bool) -> void:
 	speech_label.tooltip_text = ""
 	if _speech_bubble_panel != null:
 		_speech_bubble_panel.tooltip_text = ""
-	_refresh_goal()
 	var fill_rect := fill_button.get_global_rect()
 	feedback_badge.global_position = Vector2(fill_rect.position.x + fill_rect.size.x - 58.0, fill_rect.position.y + 18.0)
 	feedback_badge.pivot_offset = feedback_badge.size * 0.5
@@ -752,6 +747,8 @@ func _add_knowledge_button(label_text: String = "Wissen", tooltip: String = "Mer
 	var button := Button.new()
 	button.name = "KnowledgeButton"
 	button.text = label_text
+	button.icon = KNOWLEDGE_ICON
+	FillTheme.apply_icon_filter(button, KNOWLEDGE_ICON)
 	button.tooltip_text = tooltip
 	button.custom_minimum_size = Vector2(0, 48)
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -1655,6 +1652,7 @@ func _build_hint_button() -> void:
 	_hint_button.name = "HintButton"
 	_hint_button.text = "Tipp"
 	_hint_button.icon = load("res://assets/ui/icon_bulb.png") as Texture2D
+	FillTheme.apply_icon_filter(_hint_button, _hint_button.icon)
 	_hint_button.tooltip_text = "Tipp anhören"
 	_hint_button.custom_minimum_size = Vector2(0, 48)
 	_hint_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -1735,41 +1733,6 @@ func _style_action_button(button: Button) -> void:
 
 func _encouragement(task_type: String) -> String:
 	return TaskCopy.encouragement(task_type)
-
-
-func _build_goal_dots() -> void:
-	if goal_dots == null:
-		return
-	for child in goal_dots.get_children():
-		child.queue_free()
-	var target := SaveManager.get_daily_goal()
-	for index in target:
-		var dot := PanelContainer.new()
-		dot.custom_minimum_size = Vector2(18, 18)
-		dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		goal_dots.add_child(dot)
-
-
-func _refresh_goal() -> void:
-	if goal_label == null or goal_dots == null:
-		return
-	var stats := SaveManager.get_daily_stats()
-	var target := SaveManager.get_daily_goal()
-	var done := mini(int(stats.get("questions", 0)), target)
-	goal_label.text = "Dein Übungsziel: %d von %d Aufgaben" % [done, target]
-	var dots := goal_dots.get_children()
-	for index in dots.size():
-		var dot := dots[index] as PanelContainer
-		if dot == null:
-			continue
-		var filled := index < done
-		var style := FillTheme.rounded_style(FillTheme.TEAL_STRONG if filled else FillTheme.PANEL_LIGHT, 9, 0, 0)
-		style.border_color = FillTheme.TEAL_STRONG if filled else Color("#9CC9CF")
-		style.border_width_left = 0 if filled else 2
-		style.border_width_right = 0 if filled else 2
-		style.border_width_top = 0 if filled else 2
-		style.border_width_bottom = 0 if filled else 2
-		dot.add_theme_stylebox_override("panel", style)
 
 
 func _sync_input_host_height() -> void:

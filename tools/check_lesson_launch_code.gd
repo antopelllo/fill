@@ -20,6 +20,7 @@ func _run() -> void:
 		quit(1)
 		return
 	save_manager.call("set_reduced_motion", true)
+	save_manager.call("set_code_tutorials_enabled", false)
 	var install: Dictionary = packs.call("install_from_text", JSON.stringify({
 		"format": "fill.contentpack",
 		"format_version": 1,

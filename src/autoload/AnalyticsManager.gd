@@ -30,6 +30,24 @@ func record_answer(subject_id: String, correct: bool, grade: int = -1) -> void:
 	analytics_updated.emit(subject_id)
 
 
+## Merkt sich pro Konzept, wie eine FillCode-Aufgabe lief (für „Programmieren genauer“).
+## Zusätzlich zu `record_answer`; zählt jede Aufgabe genau einmal.
+func record_code_task(grade: int, concept: String, first_try: bool, attempts: int, hints_used: int, solution_shown: bool, stars: int) -> void:
+	if concept.is_empty():
+		return
+	var safe_grade := _effective_grade(grade)
+	var grade_stats := SaveManager.get_grade_stats("fill_code", safe_grade)
+	var concepts: Dictionary = {}
+	var stored: Variant = grade_stats.get("concepts", {})
+	if stored is Dictionary:
+		concepts = (stored as Dictionary).duplicate(true)
+	var entry: Dictionary = concepts.get(concept, {}) if concepts.get(concept, {}) is Dictionary else {}
+	concepts[concept] = CodeConcepts.updated_entry(entry, first_try, attempts, hints_used, solution_shown, stars)
+	grade_stats["concepts"] = concepts
+	SaveManager.set_grade_stats("fill_code", safe_grade, grade_stats)
+	analytics_updated.emit("fill_code")
+
+
 func record_section_started(subject_id: String, grade: int = -1) -> void:
 	if subject_id.is_empty():
 		return

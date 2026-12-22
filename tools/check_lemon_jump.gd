@@ -25,7 +25,9 @@ func _run() -> void:
 		"res://assets/ui/minigames/sprites/platform_static.png",
 		"res://assets/ui/minigames/sprites/platform_moving.png",
 		"res://assets/ui/minigames/sprites/platform_breakable.png",
+		"res://assets/ui/minigames/sprites/platform_breakable_broken.png",
 		"res://assets/ui/minigames/sprites/platform_spring.png",
+		"res://assets/ui/minigames/sprites/platform_extra_pink.png",
 		"res://assets/ui/minigames/sprites/star_pickup.png",
 		"res://assets/ui/minigames/sprites/pickup_lemon.png",
 		"res://assets/ui/minigames/sprites/butterfly.png",
@@ -40,6 +42,7 @@ func _run() -> void:
 	var game := packed.instantiate()
 	root.add_child(game)
 	await process_frame
+	_check_platform_chain(game, errors)
 	game.set("_tilt_supported", true)
 	game.set("_state", PLAYING_STATE)
 
@@ -102,6 +105,78 @@ func _run() -> void:
 		errors.append("Beschleunigungssensor-Fallback bewegt Fill nicht nach links.")
 	Input.set_accelerometer(Vector3.ZERO)
 
+	# Trampolin: gerade rosa Plattform -> platform_spring -> gerade ->
+	# platform_spring um 180° gedreht -> wieder gerade.
+	var platform_script := load("res://src/minigames/lemon_jump/JumpPlatform.gd") as GDScript
+	var spring = platform_script.new()
+	var constants := _game_constants(game)
+	spring.setup("spring", float(constants["PLATFORM_WIDTH"]), float(constants["PLATFORM_HEIGHT"]), RandomNumberGenerator.new())
+	spring.position = Vector2(-4000.0, -4000.0)
+	game.add_child(spring)
+	await process_frame
+	var poses: Array[int] = [int(spring.get("_spring_pose"))]
+	spring.on_player_landed()
+	poses.append(int(spring.get("_spring_pose")))
+	var deadline := Time.get_ticks_msec() + 2000
+	while Time.get_ticks_msec() < deadline:
+		await process_frame
+		var pose := int(spring.get("_spring_pose"))
+		if poses[poses.size() - 1] != pose:
+			poses.append(pose)
+		if poses.size() >= 5 and poses[poses.size() - 1] == 0:
+			break
+	if poses != [0, 1, 0, 2, 0]:
+		errors.append("Trampolin-Animation folgt nicht dem Ablauf 0-1-0-2-0: " + str(poses))
+	spring.queue_free()
+
+	# Zerbrechliche Plattform: zeigt die Bruchfassung kurz sichtbar, löst sie
+	# per Shader auf und entfernt sie erst danach.
+	var breakable_script := load("res://src/minigames/lemon_jump/JumpPlatform.gd") as GDScript
+	var breakable_constants := breakable_script.get_script_constant_map()
+	var broken_texture = breakable_constants.get("BREAKABLE_BROKEN_TEXTURE") as Texture2D
+	if broken_texture == null or not broken_texture.resource_path.ends_with("platform_breakable_broken.png"):
+		errors.append("Bruch-Textur der zerbrechlichen Plattform fehlt.")
+	var break_shader = breakable_constants.get("BREAK_SHADER") as Shader
+	if break_shader == null or not break_shader.resource_path.ends_with("break_dissolve.gdshader"):
+		errors.append("Bruch-Shader der zerbrechlichen Plattform fehlt.")
+	var breakable = breakable_script.new()
+	breakable.setup("breakable", float(constants["PLATFORM_WIDTH"]), float(constants["PLATFORM_HEIGHT"]), RandomNumberGenerator.new())
+	breakable.position = Vector2(-4200.0, -4400.0)
+	game.add_child(breakable)
+	await process_frame
+	breakable.on_player_landed()
+	if not bool(breakable.get("_broken")):
+		errors.append("Zerbrechliche Plattform wird beim Landen nicht als zerbrochen markiert.")
+	await process_frame
+	await process_frame
+	if not is_instance_valid(breakable) or breakable.is_queued_for_deletion():
+		errors.append("Zerbrechliche Plattform verschwindet sofort statt zu zerbrechen.")
+	else:
+		var break_shape := breakable.get("_shape") as CollisionShape2D
+		if break_shape == null or not break_shape.disabled:
+			errors.append("Zerbrechliche Plattform bleibt nach dem Zerbrechen begehbar.")
+		if float(breakable.modulate.a) < 0.99:
+			errors.append("Zerbrechliche Plattform verblasst sofort statt sichtbar zu zerbrechen.")
+		var break_material := breakable.material as ShaderMaterial
+		if break_material == null or break_material.shader != break_shader:
+			errors.append("Bruch-Shader-Material fehlt auf der zerbrechlichen Plattform.")
+		var saw_shader_progress := false
+		var freed := false
+		var break_deadline := Time.get_ticks_msec() + 1500
+		while Time.get_ticks_msec() < break_deadline:
+			await process_frame
+			if not is_instance_valid(breakable):
+				freed = true
+				break
+			if break_material != null:
+				var progress_value = break_material.get_shader_parameter("progress")
+				if progress_value != null and float(progress_value) > 0.2:
+					saw_shader_progress = true
+		if not saw_shader_progress:
+			errors.append("Bruch-Shader der zerbrechlichen Plattform läuft nicht ab.")
+		if not freed:
+			errors.append("Zerbrechliche Plattform wird nach dem Auflösen nicht entfernt.")
+
 	# Bonuszitrone (+4).
 	game.set("_state", PLAYING_STATE)
 	var player_node := game.get_node("Player") as Node2D
@@ -117,10 +192,78 @@ func _run() -> void:
 	await process_frame
 
 	if errors.is_empty():
-		print("check_lemon_jump: OK (Neigung, Deadzone, Kalibrierung, Fallback)")
+		print("check_lemon_jump: OK (Neigung, Deadzone, Kalibrierung, Fallback, Plattformen, Trampolin, Zerbrechen)")
 		quit(0)
 		return
 	_fail(errors)
+
+
+func _game_constants(game: Node) -> Dictionary:
+	return (game.get_script() as GDScript).get_script_constant_map()
+
+
+func _check_platform_chain(game: Node, errors: Array[String]) -> void:
+	var rng := game.get("_rng") as RandomNumberGenerator
+	rng.seed = 20261219
+	for _index in 200:
+		game.call("_spawn_next_platform")
+	var list: Array = game.get("_platform_list")
+	var constants := _game_constants(game)
+	var gravity := float(constants["GRAVITY"])
+	var jump_velocity := float(constants["JUMP_VELOCITY"])
+	var move_speed := float(constants["MOVE_SPEED"])
+	var platform_width := float(constants["PLATFORM_WIDTH"])
+	var min_gap := float(constants["PLATFORM_GAP_MIN"])
+	var max_gap := float(constants["PLATFORM_GAP_MAX"])
+	var max_rise := _max_jump_rise(gravity, jump_velocity)
+	var previous = null
+	for entry in list:
+		var platform = entry
+		if platform == null or not is_instance_valid(platform):
+			continue
+		if previous != null:
+			var gap: float = previous.position.y - platform.position.y
+			if gap < min_gap - 0.01 or gap > max_gap + 0.01:
+				errors.append("Plattform-Höhenabstand außerhalb des Bereichs: %.1f" % gap)
+				break
+			if gap >= max_rise:
+				errors.append("Plattform-Höhenabstand nicht erreichbar: %.1f (max %.1f)" % [gap, max_rise])
+				break
+			var worst_dx: float = absf(platform.position.x - previous.position.x)
+			worst_dx += float(previous.call("get_move_range")) + float(platform.call("get_move_range"))
+			if worst_dx > _horizontal_reach_for_gap(gap, gravity, jump_velocity, move_speed, platform_width) + 0.01:
+				errors.append("Plattform waagerecht nicht erreichbar: dx=%.1f bei gap=%.1f" % [worst_dx, gap])
+				break
+		previous = platform
+	if previous != null and list.size() < 50:
+		errors.append("Zu wenige Plattformen für den Erreichbarkeits-Test erzeugt: %d" % list.size())
+
+
+func _max_jump_rise(gravity: float, jump_velocity: float) -> float:
+	var velocity := jump_velocity
+	var y := 0.0
+	var dt := 1.0 / 60.0
+	for _step in 600:
+		velocity += gravity * dt
+		y += velocity * dt
+		if velocity >= 0.0:
+			break
+	return -y
+
+
+func _horizontal_reach_for_gap(gap: float, gravity: float, jump_velocity: float, move_speed: float, platform_width: float) -> float:
+	var velocity := jump_velocity
+	var y := 0.0
+	var t := 0.0
+	var dt := 1.0 / 60.0
+	var last_above := 0.0
+	for _step in 600:
+		velocity += gravity * dt
+		y += velocity * dt
+		t += dt
+		if -y >= gap:
+			last_above = t
+	return last_above * move_speed + platform_width
 
 
 func _drive(game: Node, frames: int) -> void:

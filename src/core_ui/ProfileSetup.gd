@@ -142,6 +142,7 @@ func _build_header() -> HBoxContainer:
 	var speak := Button.new()
 	speak.text = "Vorlesen"
 	speak.icon = load("res://assets/ui/icon_speaker.png") as Texture2D
+	FillTheme.apply_icon_filter(speak, speak.icon)
 	speak.custom_minimum_size = Vector2(110, 44)
 	speak.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	speak.focus_mode = Control.FOCUS_ALL

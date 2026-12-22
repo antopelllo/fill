@@ -68,6 +68,7 @@ func _populate() -> void:
 	for grade in range(5):
 		_add_grade_section(grade, catalog)
 	_add_mastery_section(catalog)
+	_add_code_stars_section(catalog)
 	_add_quest_section()
 
 
@@ -108,6 +109,33 @@ func _add_mastery_section(catalog: Array[Dictionary]) -> void:
 		if RewardManager.has_sticker(str(entry.get("id", ""))):
 			earned += 1
 	content.add_child(_section_header("Meister-Sticker", "%d/%d" % [earned, entries.size()]))
+	var grid := GridContainer.new()
+	grid.columns = maxi(1, entries.size())
+	grid.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	grid.add_theme_constant_override("h_separation", 8)
+	grid.add_theme_constant_override("v_separation", 8)
+	content.add_child(grid)
+	for entry in entries:
+		grid.add_child(_sticker_card(entry, false))
+
+
+func _add_code_stars_section(catalog: Array[Dictionary]) -> void:
+	var entries: Array[Dictionary] = []
+	for entry in catalog:
+		if str(entry.get("kind", "")) == "code_stars":
+			entries.append(entry)
+	if entries.is_empty():
+		return
+	var earned := 0
+	for entry in entries:
+		if RewardManager.has_sticker(str(entry.get("id", ""))):
+			earned += 1
+	content.add_child(_section_header("Code-Sterne", "%d/%d" % [earned, entries.size()]))
+	var hint := Label.new()
+	hint.text = "Hole in jedem Code-Abschnitt einer Klasse mindestens 25 von 30 Sternen."
+	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	FillTheme.style_label(hint, 14, FillTheme.MUTED, false)
+	content.add_child(hint)
 	var grid := GridContainer.new()
 	grid.columns = maxi(1, entries.size())
 	grid.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
@@ -221,6 +249,7 @@ func _sticker_card(entry: Dictionary, wide: bool) -> Button:
 	if not earned:
 		var lock := TextureRect.new()
 		lock.texture = LOCK_ICON
+		FillTheme.apply_icon_filter(lock, LOCK_ICON)
 		lock.custom_minimum_size = Vector2(22, 22)
 		lock.size = Vector2(22, 22)
 		lock.position = Vector2(8, 8)

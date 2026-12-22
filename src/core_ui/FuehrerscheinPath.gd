@@ -13,6 +13,9 @@ const WAVES := 1.15
 const MAX_STEP := 200.0
 const MIN_STEP := 135.0
 const MAX_SPAN := 800.0
+const EDGE := 24.0
+const MIN_SCALE := 0.66
+const FIT_REFERENCE := 120.0
 
 var _nodes: Array[Dictionary] = []
 var _node_views: Array[Control] = []
@@ -91,14 +94,23 @@ func _path_y(x_local: float) -> float:
 	return base_y + sin(t * TAU * WAVES) * AMPLITUDE
 
 
+## Verteilt die Stationen so, dass alle auf den Pfad passen: Reicht der Platz nicht
+## für den Wunschabstand, rücken die Stationen näher und werden etwas kleiner
+## (mindestens `MIN_SCALE`, damit Tippflächen groß genug bleiben).
 func _position_all() -> void:
 	if _node_views.is_empty():
 		return
 	var count := _node_views.size()
 	var step := 0.0
 	var start := size.x * 0.5
+	var node_scale := 1.0
 	if count > 1:
 		step = clampf(MAX_SPAN / float(count - 1), MIN_STEP, MAX_STEP)
+		var usable := maxf(320.0, size.x - 2.0 * EDGE)
+		var fit_step := (usable - NODE_SIZE * MIN_SCALE) / float(count - 1)
+		if fit_step < step:
+			step = fit_step
+			node_scale = clampf(step / FIT_REFERENCE, MIN_SCALE, 1.0)
 		start = size.x * 0.5 - step * float(count - 1) * 0.5
 	for index in _node_views.size():
 		var x := start + step * float(index)
@@ -106,10 +118,26 @@ func _position_all() -> void:
 		var view := _node_views[index]
 		if view is FuehrerscheinFlag:
 			view.size = FLAG_SIZE
-			view.position = Vector2(x - FLAG_SIZE.x * 0.5 - 25.0, y - 125.0)
+			view.pivot_offset = FLAG_SIZE * Vector2(0.5, 1.0)
+			view.scale = Vector2(node_scale, node_scale)
+			view.position = Vector2(x - FLAG_SIZE.x * 0.5 - 25.0 * node_scale, y - 125.0)
 		else:
-			view.position = Vector2(x - NODE_SIZE * 0.5, y - NODE_SIZE * 0.5)
 			view.size = Vector2(NODE_SIZE, NODE_SIZE)
+			view.pivot_offset = Vector2(NODE_SIZE, NODE_SIZE) * 0.5
+			view.scale = Vector2(node_scale, node_scale)
+			view.position = Vector2(x - NODE_SIZE * 0.5, y - NODE_SIZE * 0.5)
+
+
+## Gesamtbreite der Stationen (für Tests): linkester und rechtester Rand.
+func get_extent() -> Vector2:
+	var left := INF
+	var right := -INF
+	for view in _node_views:
+		var visual_width := view.size.x * view.scale.x
+		var center := view.position.x + view.size.x * 0.5
+		left = minf(left, center - visual_width * 0.5)
+		right = maxf(right, center + visual_width * 0.5)
+	return Vector2(left, right)
 
 
 func _on_node_pressed(kind: String, index: int) -> void:

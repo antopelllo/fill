@@ -11,6 +11,8 @@
       "level": 4,
       "mode": "move",
       "hint": "Teile den Weg in Abschnitte.",
+      "story": "Heute sind die Wege lang. Zerlege sie in kleine Stücke.",
+      "story_done": "Auch die langen Wege sind geschafft!",
       "tasks": [
         {
           "id": "code_k3_s01_t01",
@@ -44,7 +46,26 @@
             }
           ],
           "collectibles": [],
-          "max_commands": 6
+          "max_commands": 6,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 5,
+          "map": 1
         },
         {
           "id": "code_k3_s01_t02",
@@ -78,7 +99,26 @@
             }
           ],
           "collectibles": [],
-          "max_commands": 6
+          "max_commands": 6,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 5,
+          "map": 2
         },
         {
           "id": "code_k3_s01_t03",
@@ -112,7 +152,25 @@
             }
           ],
           "collectibles": [],
-          "max_commands": 6
+          "max_commands": 6,
+          "solution": [
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 5
         },
         {
           "id": "code_k3_s01_t04",
@@ -146,7 +204,26 @@
             }
           ],
           "collectibles": [],
-          "max_commands": 6
+          "max_commands": 6,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 5,
+          "map": 3
         },
         {
           "id": "code_k3_s01_t05",
@@ -180,7 +257,29 @@
             }
           ],
           "collectibles": [],
-          "max_commands": 7
+          "max_commands": 7,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 6,
+          "map": 4
         },
         {
           "id": "code_k3_s01_t06",
@@ -214,7 +313,29 @@
             }
           ],
           "collectibles": [],
-          "max_commands": 7
+          "max_commands": 7,
+          "solution": [
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 6,
+          "map": 5
         },
         {
           "id": "code_k3_s01_t07",
@@ -248,7 +369,29 @@
             }
           ],
           "collectibles": [],
-          "max_commands": 7
+          "max_commands": 7,
+          "solution": [
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 6,
+          "map": 6
         },
         {
           "id": "code_k3_s01_t08",
@@ -282,7 +425,32 @@
             }
           ],
           "collectibles": [],
-          "max_commands": 8
+          "max_commands": 8,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 7,
+          "map": 7
         },
         {
           "id": "code_k3_s01_t09",
@@ -316,7 +484,31 @@
             }
           ],
           "collectibles": [],
-          "max_commands": 8
+          "max_commands": 8,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 7
         },
         {
           "id": "code_k3_s01_t10",
@@ -350,7 +542,32 @@
             }
           ],
           "collectibles": [],
-          "max_commands": 8
+          "max_commands": 8,
+          "solution": [
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 7,
+          "map": 8
         },
         {
           "id": "code_k3_s01_t11",
@@ -384,7 +601,35 @@
             }
           ],
           "collectibles": [],
-          "max_commands": 9
+          "max_commands": 9,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 8,
+          "map": 9
         },
         {
           "id": "code_k3_s01_t12",
@@ -418,7 +663,44 @@
             }
           ],
           "collectibles": [],
-          "max_commands": 12
+          "max_commands": 12,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 11,
+          "map": 10
         }
       ]
     },
@@ -426,18 +708,20 @@
       "id": "code_k3_s02",
       "title": "Sammeln & Drehen",
       "type": "code",
-      "instruction": "Sammle die Sterne und drehe an den Ecken.",
+      "instruction": "Sammle die Zitronen und drehe an den Ecken.",
       "level": 4,
       "mode": "collect",
       "hint": "Erst sammeln, dann weiter.",
+      "story": "Zitronen liegen an den Ecken. Dreh dich geschickt und sammle sie alle.",
+      "story_done": "Der Korb ist voll!",
       "tasks": [
         {
           "id": "code_k3_s02_t01",
           "type": "code",
           "mode": "collect",
           "level": 4,
-          "prompt": "Sammle alle Sterne und bringe Fill zum Ziel.",
-          "spoken": "Sammle die Sterne und bringe Fill zum Ziel. Aufgabe eins von 12.",
+          "prompt": "Sammle alle Zitronen und bringe Fill zum Ziel.",
+          "spoken": "Sammle die Zitronen und bringe Fill zum Ziel. Aufgabe eins von 12.",
           "hint": "Erst sammeln, dann weiter.",
           "start": {
             "x": 0,
@@ -463,15 +747,34 @@
               "y": 2
             }
           ],
-          "max_commands": 6
+          "max_commands": 6,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 5,
+          "map": 1
         },
         {
           "id": "code_k3_s02_t02",
           "type": "code",
           "mode": "collect",
           "level": 4,
-          "prompt": "Sammle alle Sterne und bringe Fill zum Ziel.",
-          "spoken": "Sammle die Sterne und bringe Fill zum Ziel. Aufgabe 2 von 12.",
+          "prompt": "Sammle alle Zitronen und bringe Fill zum Ziel.",
+          "spoken": "Sammle die Zitronen und bringe Fill zum Ziel. Aufgabe 2 von 12.",
           "hint": "Erst sammeln, dann weiter.",
           "start": {
             "x": 2,
@@ -497,15 +800,37 @@
               "y": 4
             }
           ],
-          "max_commands": 7
+          "max_commands": 7,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 6,
+          "map": 2
         },
         {
           "id": "code_k3_s02_t03",
           "type": "code",
           "mode": "collect",
           "level": 4,
-          "prompt": "Sammle alle Sterne und bringe Fill zum Ziel.",
-          "spoken": "Sammle die Sterne und bringe Fill zum Ziel. Aufgabe 3 von 12.",
+          "prompt": "Sammle alle Zitronen und bringe Fill zum Ziel.",
+          "spoken": "Sammle die Zitronen und bringe Fill zum Ziel. Aufgabe 3 von 12.",
           "hint": "Erst sammeln, dann weiter.",
           "start": {
             "x": 4,
@@ -531,15 +856,39 @@
               "y": 4
             }
           ],
-          "max_commands": 8
+          "max_commands": 8,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 7
         },
         {
           "id": "code_k3_s02_t04",
           "type": "code",
           "mode": "collect",
           "level": 4,
-          "prompt": "Sammle alle Sterne und bringe Fill zum Ziel.",
-          "spoken": "Sammle die Sterne und bringe Fill zum Ziel. Aufgabe 4 von 12.",
+          "prompt": "Sammle alle Zitronen und bringe Fill zum Ziel.",
+          "spoken": "Sammle die Zitronen und bringe Fill zum Ziel. Aufgabe 4 von 12.",
           "hint": "Erst sammeln, dann weiter.",
           "start": {
             "x": 0,
@@ -565,15 +914,43 @@
               "y": 1
             }
           ],
-          "max_commands": 9
+          "max_commands": 9,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 8,
+          "map": 3
         },
         {
           "id": "code_k3_s02_t05",
           "type": "code",
           "mode": "collect",
           "level": 4,
-          "prompt": "Sammle alle Sterne und bringe Fill zum Ziel.",
-          "spoken": "Sammle die Sterne und bringe Fill zum Ziel. Aufgabe 5 von 12.",
+          "prompt": "Sammle alle Zitronen und bringe Fill zum Ziel.",
+          "spoken": "Sammle die Zitronen und bringe Fill zum Ziel. Aufgabe 5 von 12.",
           "hint": "Erst sammeln, dann weiter.",
           "start": {
             "x": 2,
@@ -599,15 +976,43 @@
               "y": 1
             }
           ],
-          "max_commands": 9
+          "max_commands": 9,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 8,
+          "map": 4
         },
         {
           "id": "code_k3_s02_t06",
           "type": "code",
           "mode": "collect",
           "level": 4,
-          "prompt": "Sammle alle Sterne und bringe Fill zum Ziel.",
-          "spoken": "Sammle die Sterne und bringe Fill zum Ziel. Aufgabe 6 von 12.",
+          "prompt": "Sammle alle Zitronen und bringe Fill zum Ziel.",
+          "spoken": "Sammle die Zitronen und bringe Fill zum Ziel. Aufgabe 6 von 12.",
           "hint": "Erst sammeln, dann weiter.",
           "start": {
             "x": 0,
@@ -633,15 +1038,46 @@
               "y": 2
             }
           ],
-          "max_commands": 10
+          "max_commands": 10,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 9,
+          "map": 5
         },
         {
           "id": "code_k3_s02_t07",
           "type": "code",
           "mode": "collect",
           "level": 4,
-          "prompt": "Sammle alle Sterne und bringe Fill zum Ziel.",
-          "spoken": "Sammle die Sterne und bringe Fill zum Ziel. Aufgabe 7 von 12.",
+          "prompt": "Sammle alle Zitronen und bringe Fill zum Ziel.",
+          "spoken": "Sammle die Zitronen und bringe Fill zum Ziel. Aufgabe 7 von 12.",
           "hint": "Erst sammeln, dann weiter.",
           "start": {
             "x": 2,
@@ -667,15 +1103,46 @@
               "y": 1
             }
           ],
-          "max_commands": 10
+          "max_commands": 10,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 9,
+          "map": 6
         },
         {
           "id": "code_k3_s02_t08",
           "type": "code",
           "mode": "collect",
           "level": 4,
-          "prompt": "Sammle alle Sterne und bringe Fill zum Ziel.",
-          "spoken": "Sammle die Sterne und bringe Fill zum Ziel. Aufgabe 8 von 12.",
+          "prompt": "Sammle alle Zitronen und bringe Fill zum Ziel.",
+          "spoken": "Sammle die Zitronen und bringe Fill zum Ziel. Aufgabe 8 von 12.",
           "hint": "Erst sammeln, dann weiter.",
           "start": {
             "x": 4,
@@ -701,15 +1168,46 @@
               "y": 1
             }
           ],
-          "max_commands": 10
+          "max_commands": 10,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 9,
+          "map": 7
         },
         {
           "id": "code_k3_s02_t09",
           "type": "code",
           "mode": "collect",
           "level": 4,
-          "prompt": "Sammle alle Sterne und bringe Fill zum Ziel.",
-          "spoken": "Sammle die Sterne und bringe Fill zum Ziel. Aufgabe 9 von 12.",
+          "prompt": "Sammle alle Zitronen und bringe Fill zum Ziel.",
+          "spoken": "Sammle die Zitronen und bringe Fill zum Ziel. Aufgabe 9 von 12.",
           "hint": "Erst sammeln, dann weiter.",
           "start": {
             "x": 1,
@@ -735,15 +1233,48 @@
               "y": 1
             }
           ],
-          "max_commands": 11
+          "max_commands": 11,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 10
         },
         {
           "id": "code_k3_s02_t10",
           "type": "code",
           "mode": "collect",
           "level": 4,
-          "prompt": "Sammle alle Sterne und bringe Fill zum Ziel.",
-          "spoken": "Sammle die Sterne und bringe Fill zum Ziel. Aufgabe 10 von 12.",
+          "prompt": "Sammle alle Zitronen und bringe Fill zum Ziel.",
+          "spoken": "Sammle die Zitronen und bringe Fill zum Ziel. Aufgabe 10 von 12.",
           "hint": "Erst sammeln, dann weiter.",
           "start": {
             "x": 4,
@@ -769,15 +1300,49 @@
               "y": 2
             }
           ],
-          "max_commands": 11
+          "max_commands": 11,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 10,
+          "map": 8
         },
         {
           "id": "code_k3_s02_t11",
           "type": "code",
           "mode": "collect",
           "level": 4,
-          "prompt": "Sammle alle Sterne und bringe Fill zum Ziel.",
-          "spoken": "Sammle die Sterne und bringe Fill zum Ziel. Aufgabe 11 von 12.",
+          "prompt": "Sammle alle Zitronen und bringe Fill zum Ziel.",
+          "spoken": "Sammle die Zitronen und bringe Fill zum Ziel. Aufgabe 11 von 12.",
           "hint": "Erst sammeln, dann weiter.",
           "start": {
             "x": 3,
@@ -803,15 +1368,52 @@
               "y": 2
             }
           ],
-          "max_commands": 12
+          "max_commands": 12,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 11,
+          "map": 9
         },
         {
           "id": "code_k3_s02_t12",
           "type": "code",
           "mode": "collect",
           "level": 4,
-          "prompt": "Sammle alle Sterne und bringe Fill zum Ziel.",
-          "spoken": "Sammle die Sterne und bringe Fill zum Ziel. Aufgabe 12 von 12.",
+          "prompt": "Sammle alle Zitronen und bringe Fill zum Ziel.",
+          "spoken": "Sammle die Zitronen und bringe Fill zum Ziel. Aufgabe 12 von 12.",
           "hint": "Erst sammeln, dann weiter.",
           "start": {
             "x": 4,
@@ -837,7 +1439,50 @@
               "y": 4
             }
           ],
-          "max_commands": 14
+          "max_commands": 14,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 13,
+          "map": 10
         }
       ]
     },
@@ -845,19 +1490,21 @@
       "id": "code_k3_s03",
       "title": "Schleifen & Sammeln",
       "type": "code",
-      "instruction": "Sammle die Sterne mit Schleifen.",
+      "instruction": "Sammle die Zitronen mit Schleifen.",
       "level": 4,
       "mode": "loop",
-      "hint": "Die Sterne liegen auf einer geraden Strecke.",
+      "hint": "Die Zitronen liegen auf einer geraden Strecke.",
+      "story": "Sammle Zitronen auf langen Strecken und nutze Wiederhole-Blöcke.",
+      "story_done": "Kurz, schnell und alles eingesammelt!",
       "tasks": [
         {
           "id": "code_k3_s03_t01",
           "type": "code",
           "mode": "loop",
           "level": 4,
-          "prompt": "Sammle alle Sterne und erreiche das Ziel mit wenigen Befehlen.",
-          "spoken": "Sammle die Sterne mit Schleifen und erreiche das Ziel. Aufgabe eins von 12.",
-          "hint": "Die Sterne liegen auf einer geraden Strecke.",
+          "prompt": "Sammle alle Zitronen und erreiche das Ziel mit wenigen Befehlen.",
+          "spoken": "Sammle die Zitronen mit Schleifen und erreiche das Ziel. Aufgabe eins von 12.",
+          "hint": "Die Zitronen liegen auf einer geraden Strecke.",
           "start": {
             "x": 0,
             "y": 0
@@ -878,16 +1525,50 @@
               "y": 3
             }
           ],
-          "max_commands": 5
+          "max_commands": 5,
+          "solution": [
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "forward"
+                }
+              ]
+            },
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "forward"
+                },
+                {
+                  "kind": "left"
+                }
+              ]
+            },
+            {
+              "kind": "repeat",
+              "times": 3,
+              "body": [
+                {
+                  "kind": "forward"
+                }
+              ]
+            }
+          ],
+          "par": 4,
+          "map": 1
         },
         {
           "id": "code_k3_s03_t02",
           "type": "code",
           "mode": "loop",
           "level": 4,
-          "prompt": "Sammle alle Sterne und erreiche das Ziel mit wenigen Befehlen.",
-          "spoken": "Sammle die Sterne mit Schleifen und erreiche das Ziel. Aufgabe 2 von 12.",
-          "hint": "Die Sterne liegen auf einer geraden Strecke.",
+          "prompt": "Sammle alle Zitronen und erreiche das Ziel mit wenigen Befehlen.",
+          "spoken": "Sammle die Zitronen mit Schleifen und erreiche das Ziel. Aufgabe 2 von 12.",
+          "hint": "Die Zitronen liegen auf einer geraden Strecke.",
           "start": {
             "x": 0,
             "y": 2
@@ -908,16 +1589,50 @@
               "y": 1
             }
           ],
-          "max_commands": 5
+          "max_commands": 5,
+          "solution": [
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "forward"
+                }
+              ]
+            },
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "forward"
+                },
+                {
+                  "kind": "left"
+                }
+              ]
+            },
+            {
+              "kind": "repeat",
+              "times": 3,
+              "body": [
+                {
+                  "kind": "forward"
+                }
+              ]
+            }
+          ],
+          "par": 4,
+          "map": 2
         },
         {
           "id": "code_k3_s03_t03",
           "type": "code",
           "mode": "loop",
           "level": 4,
-          "prompt": "Sammle alle Sterne und erreiche das Ziel mit wenigen Befehlen.",
-          "spoken": "Sammle die Sterne mit Schleifen und erreiche das Ziel. Aufgabe 3 von 12.",
-          "hint": "Die Sterne liegen auf einer geraden Strecke.",
+          "prompt": "Sammle alle Zitronen und erreiche das Ziel mit wenigen Befehlen.",
+          "spoken": "Sammle die Zitronen mit Schleifen und erreiche das Ziel. Aufgabe 3 von 12.",
+          "hint": "Die Zitronen liegen auf einer geraden Strecke.",
           "start": {
             "x": 0,
             "y": 4
@@ -938,16 +1653,49 @@
               "y": 1
             }
           ],
-          "max_commands": 5
+          "max_commands": 5,
+          "solution": [
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "forward"
+                }
+              ]
+            },
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "forward"
+                },
+                {
+                  "kind": "right"
+                }
+              ]
+            },
+            {
+              "kind": "repeat",
+              "times": 3,
+              "body": [
+                {
+                  "kind": "forward"
+                }
+              ]
+            }
+          ],
+          "par": 4
         },
         {
           "id": "code_k3_s03_t04",
           "type": "code",
           "mode": "loop",
           "level": 4,
-          "prompt": "Sammle alle Sterne und erreiche das Ziel mit wenigen Befehlen.",
-          "spoken": "Sammle die Sterne mit Schleifen und erreiche das Ziel. Aufgabe 4 von 12.",
-          "hint": "Die Sterne liegen auf einer geraden Strecke.",
+          "prompt": "Sammle alle Zitronen und erreiche das Ziel mit wenigen Befehlen.",
+          "spoken": "Sammle die Zitronen mit Schleifen und erreiche das Ziel. Aufgabe 4 von 12.",
+          "hint": "Die Zitronen liegen auf einer geraden Strecke.",
           "start": {
             "x": 1,
             "y": 1
@@ -968,16 +1716,50 @@
               "y": 4
             }
           ],
-          "max_commands": 5
+          "max_commands": 5,
+          "solution": [
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "forward"
+                }
+              ]
+            },
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "forward"
+                },
+                {
+                  "kind": "left"
+                }
+              ]
+            },
+            {
+              "kind": "repeat",
+              "times": 3,
+              "body": [
+                {
+                  "kind": "forward"
+                }
+              ]
+            }
+          ],
+          "par": 4,
+          "map": 3
         },
         {
           "id": "code_k3_s03_t05",
           "type": "code",
           "mode": "loop",
           "level": 4,
-          "prompt": "Sammle alle Sterne und erreiche das Ziel mit wenigen Befehlen.",
-          "spoken": "Sammle die Sterne mit Schleifen und erreiche das Ziel. Aufgabe 5 von 12.",
-          "hint": "Die Sterne liegen auf einer geraden Strecke.",
+          "prompt": "Sammle alle Zitronen und erreiche das Ziel mit wenigen Befehlen.",
+          "spoken": "Sammle die Zitronen mit Schleifen und erreiche das Ziel. Aufgabe 5 von 12.",
+          "hint": "Die Zitronen liegen auf einer geraden Strecke.",
           "start": {
             "x": 1,
             "y": 3
@@ -998,16 +1780,50 @@
               "y": 4
             }
           ],
-          "max_commands": 5
+          "max_commands": 5,
+          "solution": [
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "forward"
+                }
+              ]
+            },
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "forward"
+                },
+                {
+                  "kind": "right"
+                }
+              ]
+            },
+            {
+              "kind": "repeat",
+              "times": 4,
+              "body": [
+                {
+                  "kind": "forward"
+                }
+              ]
+            }
+          ],
+          "par": 4,
+          "map": 4
         },
         {
           "id": "code_k3_s03_t06",
           "type": "code",
           "mode": "loop",
           "level": 4,
-          "prompt": "Sammle alle Sterne und erreiche das Ziel mit wenigen Befehlen.",
-          "spoken": "Sammle die Sterne mit Schleifen und erreiche das Ziel. Aufgabe 6 von 12.",
-          "hint": "Die Sterne liegen auf einer geraden Strecke.",
+          "prompt": "Sammle alle Zitronen und erreiche das Ziel mit wenigen Befehlen.",
+          "spoken": "Sammle die Zitronen mit Schleifen und erreiche das Ziel. Aufgabe 6 von 12.",
+          "hint": "Die Zitronen liegen auf einer geraden Strecke.",
           "start": {
             "x": 2,
             "y": 0
@@ -1028,16 +1844,50 @@
               "y": 1
             }
           ],
-          "max_commands": 5
+          "max_commands": 5,
+          "solution": [
+            {
+              "kind": "repeat",
+              "times": 3,
+              "body": [
+                {
+                  "kind": "forward"
+                }
+              ]
+            },
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "forward"
+                },
+                {
+                  "kind": "right"
+                }
+              ]
+            },
+            {
+              "kind": "repeat",
+              "times": 4,
+              "body": [
+                {
+                  "kind": "forward"
+                }
+              ]
+            }
+          ],
+          "par": 4,
+          "map": 5
         },
         {
           "id": "code_k3_s03_t07",
           "type": "code",
           "mode": "loop",
           "level": 4,
-          "prompt": "Sammle alle Sterne und erreiche das Ziel mit wenigen Befehlen.",
-          "spoken": "Sammle die Sterne mit Schleifen und erreiche das Ziel. Aufgabe 7 von 12.",
-          "hint": "Die Sterne liegen auf einer geraden Strecke.",
+          "prompt": "Sammle alle Zitronen und erreiche das Ziel mit wenigen Befehlen.",
+          "spoken": "Sammle die Zitronen mit Schleifen und erreiche das Ziel. Aufgabe 7 von 12.",
+          "hint": "Die Zitronen liegen auf einer geraden Strecke.",
           "start": {
             "x": 2,
             "y": 4
@@ -1058,16 +1908,50 @@
               "y": 3
             }
           ],
-          "max_commands": 5
+          "max_commands": 5,
+          "solution": [
+            {
+              "kind": "repeat",
+              "times": 3,
+              "body": [
+                {
+                  "kind": "forward"
+                }
+              ]
+            },
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "forward"
+                },
+                {
+                  "kind": "left"
+                }
+              ]
+            },
+            {
+              "kind": "repeat",
+              "times": 3,
+              "body": [
+                {
+                  "kind": "forward"
+                }
+              ]
+            }
+          ],
+          "par": 4,
+          "map": 6
         },
         {
           "id": "code_k3_s03_t08",
           "type": "code",
           "mode": "loop",
           "level": 4,
-          "prompt": "Sammle alle Sterne und erreiche das Ziel mit wenigen Befehlen.",
-          "spoken": "Sammle die Sterne mit Schleifen und erreiche das Ziel. Aufgabe 8 von 12.",
-          "hint": "Die Sterne liegen auf einer geraden Strecke.",
+          "prompt": "Sammle alle Zitronen und erreiche das Ziel mit wenigen Befehlen.",
+          "spoken": "Sammle die Zitronen mit Schleifen und erreiche das Ziel. Aufgabe 8 von 12.",
+          "hint": "Die Zitronen liegen auf einer geraden Strecke.",
           "start": {
             "x": 3,
             "y": 1
@@ -1088,16 +1972,50 @@
               "y": 1
             }
           ],
-          "max_commands": 5
+          "max_commands": 5,
+          "solution": [
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "forward"
+                }
+              ]
+            },
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "forward"
+                },
+                {
+                  "kind": "left"
+                }
+              ]
+            },
+            {
+              "kind": "repeat",
+              "times": 4,
+              "body": [
+                {
+                  "kind": "forward"
+                }
+              ]
+            }
+          ],
+          "par": 4,
+          "map": 7
         },
         {
           "id": "code_k3_s03_t09",
           "type": "code",
           "mode": "loop",
           "level": 4,
-          "prompt": "Sammle alle Sterne und erreiche das Ziel mit wenigen Befehlen.",
-          "spoken": "Sammle die Sterne mit Schleifen und erreiche das Ziel. Aufgabe 9 von 12.",
-          "hint": "Die Sterne liegen auf einer geraden Strecke.",
+          "prompt": "Sammle alle Zitronen und erreiche das Ziel mit wenigen Befehlen.",
+          "spoken": "Sammle die Zitronen mit Schleifen und erreiche das Ziel. Aufgabe 9 von 12.",
+          "hint": "Die Zitronen liegen auf einer geraden Strecke.",
           "start": {
             "x": 3,
             "y": 3
@@ -1118,16 +2036,46 @@
               "y": 2
             }
           ],
-          "max_commands": 5
+          "max_commands": 5,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "forward"
+                },
+                {
+                  "kind": "forward"
+                },
+                {
+                  "kind": "left"
+                }
+              ]
+            },
+            {
+              "kind": "repeat",
+              "times": 4,
+              "body": [
+                {
+                  "kind": "forward"
+                }
+              ]
+            }
+          ],
+          "par": 5
         },
         {
           "id": "code_k3_s03_t10",
           "type": "code",
           "mode": "loop",
           "level": 4,
-          "prompt": "Sammle alle Sterne und erreiche das Ziel mit wenigen Befehlen.",
-          "spoken": "Sammle die Sterne mit Schleifen und erreiche das Ziel. Aufgabe 10 von 12.",
-          "hint": "Die Sterne liegen auf einer geraden Strecke.",
+          "prompt": "Sammle alle Zitronen und erreiche das Ziel mit wenigen Befehlen.",
+          "spoken": "Sammle die Zitronen mit Schleifen und erreiche das Ziel. Aufgabe 10 von 12.",
+          "hint": "Die Zitronen liegen auf einer geraden Strecke.",
           "start": {
             "x": 4,
             "y": 0
@@ -1148,16 +2096,53 @@
               "y": 0
             }
           ],
-          "max_commands": 5
+          "max_commands": 5,
+          "solution": [
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "forward"
+                }
+              ]
+            },
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "forward"
+                },
+                {
+                  "kind": "forward"
+                },
+                {
+                  "kind": "left"
+                }
+              ]
+            },
+            {
+              "kind": "repeat",
+              "times": 4,
+              "body": [
+                {
+                  "kind": "forward"
+                }
+              ]
+            }
+          ],
+          "par": 5,
+          "map": 8
         },
         {
           "id": "code_k3_s03_t11",
           "type": "code",
           "mode": "loop",
           "level": 4,
-          "prompt": "Sammle alle Sterne und erreiche das Ziel mit wenigen Befehlen.",
-          "spoken": "Sammle die Sterne mit Schleifen und erreiche das Ziel. Aufgabe 11 von 12.",
-          "hint": "Die Sterne liegen auf einer geraden Strecke.",
+          "prompt": "Sammle alle Zitronen und erreiche das Ziel mit wenigen Befehlen.",
+          "spoken": "Sammle die Zitronen mit Schleifen und erreiche das Ziel. Aufgabe 11 von 12.",
+          "hint": "Die Zitronen liegen auf einer geraden Strecke.",
           "start": {
             "x": 4,
             "y": 2
@@ -1178,16 +2163,53 @@
               "y": 2
             }
           ],
-          "max_commands": 5
+          "max_commands": 5,
+          "solution": [
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "forward"
+                }
+              ]
+            },
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "forward"
+                },
+                {
+                  "kind": "forward"
+                },
+                {
+                  "kind": "right"
+                }
+              ]
+            },
+            {
+              "kind": "repeat",
+              "times": 4,
+              "body": [
+                {
+                  "kind": "forward"
+                }
+              ]
+            }
+          ],
+          "par": 5,
+          "map": 9
         },
         {
           "id": "code_k3_s03_t12",
           "type": "code",
           "mode": "loop",
           "level": 4,
-          "prompt": "Sammle alle Sterne und erreiche das Ziel mit wenigen Befehlen.",
-          "spoken": "Sammle die Sterne mit Schleifen und erreiche das Ziel. Aufgabe 12 von 12.",
-          "hint": "Die Sterne liegen auf einer geraden Strecke.",
+          "prompt": "Sammle alle Zitronen und erreiche das Ziel mit wenigen Befehlen.",
+          "spoken": "Sammle die Zitronen mit Schleifen und erreiche das Ziel. Aufgabe 12 von 12.",
+          "hint": "Die Zitronen liegen auf einer geraden Strecke.",
           "start": {
             "x": 4,
             "y": 4
@@ -1208,7 +2230,44 @@
               "y": 4
             }
           ],
-          "max_commands": 5
+          "max_commands": 5,
+          "solution": [
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "forward"
+                }
+              ]
+            },
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "forward"
+                },
+                {
+                  "kind": "forward"
+                },
+                {
+                  "kind": "right"
+                }
+              ]
+            },
+            {
+              "kind": "repeat",
+              "times": 4,
+              "body": [
+                {
+                  "kind": "forward"
+                }
+              ]
+            }
+          ],
+          "par": 5,
+          "map": 10
         }
       ]
     },
@@ -1220,6 +2279,8 @@
       "level": 4,
       "mode": "debug",
       "hint": "Prüfe jede Ecke.",
+      "story": "Gleich zwei Fehler haben sich versteckt. Finde beide.",
+      "story_done": "Beide Fehler sind repariert!",
       "tasks": [
         {
           "id": "code_k3_s04_t01",
@@ -1258,7 +2319,25 @@
               "kind": "right",
               "repeat": 1
             }
-          ]
+          ],
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "map": 1
         },
         {
           "id": "code_k3_s04_t02",
@@ -1301,7 +2380,28 @@
               "kind": "right",
               "repeat": 1
             }
-          ]
+          ],
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "map": 2
         },
         {
           "id": "code_k3_s04_t03",
@@ -1347,6 +2447,17 @@
             {
               "kind": "forward",
               "repeat": 1
+            }
+          ],
+          "solution": [
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
             }
           ]
         },
@@ -1399,7 +2510,31 @@
               "kind": "forward",
               "repeat": 1
             }
-          ]
+          ],
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "map": 3
         },
         {
           "id": "code_k3_s04_t05",
@@ -1450,7 +2585,16 @@
               "kind": "forward",
               "repeat": 1
             }
-          ]
+          ],
+          "solution": [
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "map": 4
         },
         {
           "id": "code_k3_s04_t06",
@@ -1505,7 +2649,31 @@
               "kind": "forward",
               "repeat": 1
             }
-          ]
+          ],
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "map": 5
         },
         {
           "id": "code_k3_s04_t07",
@@ -1560,7 +2728,25 @@
               "kind": "forward",
               "repeat": 1
             }
-          ]
+          ],
+          "solution": [
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "map": 6
         },
         {
           "id": "code_k3_s04_t08",
@@ -1619,7 +2805,31 @@
               "kind": "forward",
               "repeat": 1
             }
-          ]
+          ],
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "map": 7
         },
         {
           "id": "code_k3_s04_t09",
@@ -1677,6 +2887,17 @@
             {
               "kind": "forward",
               "repeat": 1
+            }
+          ],
+          "solution": [
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
             }
           ]
         },
@@ -1737,7 +2958,22 @@
               "kind": "forward",
               "repeat": 1
             }
-          ]
+          ],
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "map": 8
         },
         {
           "id": "code_k3_s04_t11",
@@ -1800,7 +3036,28 @@
               "kind": "forward",
               "repeat": 1
             }
-          ]
+          ],
+          "solution": [
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "map": 9
         },
         {
           "id": "code_k3_s04_t12",
@@ -1871,7 +3128,25 @@
               "kind": "forward",
               "repeat": 1
             }
-          ]
+          ],
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "map": 10
         }
       ]
     },
@@ -1882,7 +3157,9 @@
       "instruction": "Ein Muster aus geraden Stücken. Nutze Schleifen.",
       "level": 4,
       "mode": "loop",
-      "hint": "Jede gerade Strecke ist eine Schleife.",
+      "hint": "Jede gerade Strecke ist ein Wiederhole-Block.",
+      "story": "Erkennst du das Muster? Schreibe es nur einmal auf und wiederhole es.",
+      "story_done": "Muster erkannt!",
       "tasks": [
         {
           "id": "code_k3_s05_t01",
@@ -1891,7 +3168,7 @@
           "level": 4,
           "prompt": "Erreiche das Ziel mit wenigen Befehlen.",
           "spoken": "Nutze Schleifen für das Muster und erreiche das Ziel. Aufgabe eins von 12.",
-          "hint": "Jede gerade Strecke ist eine Schleife.",
+          "hint": "Jede gerade Strecke ist ein Wiederhole-Block.",
           "start": {
             "x": 0,
             "y": 1
@@ -1903,7 +3180,29 @@
           "facing": "south",
           "walls": [],
           "collectibles": [],
-          "max_commands": 4
+          "max_commands": 4,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "left"
+                },
+                {
+                  "kind": "forward"
+                },
+                {
+                  "kind": "forward"
+                }
+              ]
+            }
+          ],
+          "par": 4,
+          "map": 1
         },
         {
           "id": "code_k3_s05_t02",
@@ -1912,7 +3211,7 @@
           "level": 4,
           "prompt": "Erreiche das Ziel mit wenigen Befehlen.",
           "spoken": "Nutze Schleifen für das Muster und erreiche das Ziel. Aufgabe 2 von 12.",
-          "hint": "Jede gerade Strecke ist eine Schleife.",
+          "hint": "Jede gerade Strecke ist ein Wiederhole-Block.",
           "start": {
             "x": 1,
             "y": 0
@@ -1924,7 +3223,29 @@
           "facing": "east",
           "walls": [],
           "collectibles": [],
-          "max_commands": 4
+          "max_commands": 4,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "right"
+                },
+                {
+                  "kind": "forward"
+                },
+                {
+                  "kind": "forward"
+                }
+              ]
+            }
+          ],
+          "par": 4,
+          "map": 2
         },
         {
           "id": "code_k3_s05_t03",
@@ -1933,7 +3254,7 @@
           "level": 4,
           "prompt": "Erreiche das Ziel mit wenigen Befehlen.",
           "spoken": "Nutze Schleifen für das Muster und erreiche das Ziel. Aufgabe 3 von 12.",
-          "hint": "Jede gerade Strecke ist eine Schleife.",
+          "hint": "Jede gerade Strecke ist ein Wiederhole-Block.",
           "start": {
             "x": 1,
             "y": 1
@@ -1945,7 +3266,31 @@
           "facing": "east",
           "walls": [],
           "collectibles": [],
-          "max_commands": 4
+          "max_commands": 4,
+          "solution": [
+            {
+              "kind": "repeat",
+              "times": 3,
+              "body": [
+                {
+                  "kind": "left"
+                },
+                {
+                  "kind": "forward"
+                }
+              ]
+            },
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "forward"
+                }
+              ]
+            }
+          ],
+          "par": 3
         },
         {
           "id": "code_k3_s05_t04",
@@ -1954,7 +3299,7 @@
           "level": 4,
           "prompt": "Erreiche das Ziel mit wenigen Befehlen.",
           "spoken": "Nutze Schleifen für das Muster und erreiche das Ziel. Aufgabe 4 von 12.",
-          "hint": "Jede gerade Strecke ist eine Schleife.",
+          "hint": "Jede gerade Strecke ist ein Wiederhole-Block.",
           "start": {
             "x": 1,
             "y": 2
@@ -1966,7 +3311,32 @@
           "facing": "east",
           "walls": [],
           "collectibles": [],
-          "max_commands": 4
+          "max_commands": 4,
+          "solution": [
+            {
+              "kind": "repeat",
+              "times": 3,
+              "body": [
+                {
+                  "kind": "left"
+                },
+                {
+                  "kind": "forward"
+                }
+              ]
+            },
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "forward"
+                }
+              ]
+            }
+          ],
+          "par": 3,
+          "map": 3
         },
         {
           "id": "code_k3_s05_t05",
@@ -1975,7 +3345,7 @@
           "level": 4,
           "prompt": "Erreiche das Ziel mit wenigen Befehlen.",
           "spoken": "Nutze Schleifen für das Muster und erreiche das Ziel. Aufgabe 5 von 12.",
-          "hint": "Jede gerade Strecke ist eine Schleife.",
+          "hint": "Jede gerade Strecke ist ein Wiederhole-Block.",
           "start": {
             "x": 1,
             "y": 3
@@ -1987,7 +3357,32 @@
           "facing": "north",
           "walls": [],
           "collectibles": [],
-          "max_commands": 4
+          "max_commands": 4,
+          "solution": [
+            {
+              "kind": "repeat",
+              "times": 3,
+              "body": [
+                {
+                  "kind": "left"
+                },
+                {
+                  "kind": "forward"
+                }
+              ]
+            },
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "forward"
+                }
+              ]
+            }
+          ],
+          "par": 3,
+          "map": 4
         },
         {
           "id": "code_k3_s05_t06",
@@ -1996,7 +3391,7 @@
           "level": 4,
           "prompt": "Erreiche das Ziel mit wenigen Befehlen.",
           "spoken": "Nutze Schleifen für das Muster und erreiche das Ziel. Aufgabe 6 von 12.",
-          "hint": "Jede gerade Strecke ist eine Schleife.",
+          "hint": "Jede gerade Strecke ist ein Wiederhole-Block.",
           "start": {
             "x": 2,
             "y": 1
@@ -2008,7 +3403,32 @@
           "facing": "south",
           "walls": [],
           "collectibles": [],
-          "max_commands": 4
+          "max_commands": 4,
+          "solution": [
+            {
+              "kind": "repeat",
+              "times": 3,
+              "body": [
+                {
+                  "kind": "right"
+                },
+                {
+                  "kind": "forward"
+                }
+              ]
+            },
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "forward"
+                }
+              ]
+            }
+          ],
+          "par": 3,
+          "map": 5
         },
         {
           "id": "code_k3_s05_t07",
@@ -2017,7 +3437,7 @@
           "level": 4,
           "prompt": "Erreiche das Ziel mit wenigen Befehlen.",
           "spoken": "Nutze Schleifen für das Muster und erreiche das Ziel. Aufgabe 7 von 12.",
-          "hint": "Jede gerade Strecke ist eine Schleife.",
+          "hint": "Jede gerade Strecke ist ein Wiederhole-Block.",
           "start": {
             "x": 2,
             "y": 3
@@ -2029,7 +3449,32 @@
           "facing": "north",
           "walls": [],
           "collectibles": [],
-          "max_commands": 4
+          "max_commands": 4,
+          "solution": [
+            {
+              "kind": "repeat",
+              "times": 3,
+              "body": [
+                {
+                  "kind": "left"
+                },
+                {
+                  "kind": "forward"
+                }
+              ]
+            },
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "forward"
+                }
+              ]
+            }
+          ],
+          "par": 3,
+          "map": 6
         },
         {
           "id": "code_k3_s05_t08",
@@ -2038,7 +3483,7 @@
           "level": 4,
           "prompt": "Erreiche das Ziel mit wenigen Befehlen.",
           "spoken": "Nutze Schleifen für das Muster und erreiche das Ziel. Aufgabe 8 von 12.",
-          "hint": "Jede gerade Strecke ist eine Schleife.",
+          "hint": "Jede gerade Strecke ist ein Wiederhole-Block.",
           "start": {
             "x": 3,
             "y": 1
@@ -2050,7 +3495,32 @@
           "facing": "west",
           "walls": [],
           "collectibles": [],
-          "max_commands": 4
+          "max_commands": 4,
+          "solution": [
+            {
+              "kind": "repeat",
+              "times": 3,
+              "body": [
+                {
+                  "kind": "right"
+                },
+                {
+                  "kind": "forward"
+                }
+              ]
+            },
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "forward"
+                }
+              ]
+            }
+          ],
+          "par": 3,
+          "map": 7
         },
         {
           "id": "code_k3_s05_t09",
@@ -2059,7 +3529,7 @@
           "level": 4,
           "prompt": "Erreiche das Ziel mit wenigen Befehlen.",
           "spoken": "Nutze Schleifen für das Muster und erreiche das Ziel. Aufgabe 9 von 12.",
-          "hint": "Jede gerade Strecke ist eine Schleife.",
+          "hint": "Jede gerade Strecke ist ein Wiederhole-Block.",
           "start": {
             "x": 3,
             "y": 2
@@ -2071,7 +3541,31 @@
           "facing": "west",
           "walls": [],
           "collectibles": [],
-          "max_commands": 4
+          "max_commands": 4,
+          "solution": [
+            {
+              "kind": "repeat",
+              "times": 3,
+              "body": [
+                {
+                  "kind": "right"
+                },
+                {
+                  "kind": "forward"
+                }
+              ]
+            },
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "forward"
+                }
+              ]
+            }
+          ],
+          "par": 3
         },
         {
           "id": "code_k3_s05_t10",
@@ -2080,7 +3574,7 @@
           "level": 4,
           "prompt": "Erreiche das Ziel mit wenigen Befehlen.",
           "spoken": "Nutze Schleifen für das Muster und erreiche das Ziel. Aufgabe 10 von 12.",
-          "hint": "Jede gerade Strecke ist eine Schleife.",
+          "hint": "Jede gerade Strecke ist ein Wiederhole-Block.",
           "start": {
             "x": 3,
             "y": 3
@@ -2092,7 +3586,32 @@
           "facing": "north",
           "walls": [],
           "collectibles": [],
-          "max_commands": 4
+          "max_commands": 4,
+          "solution": [
+            {
+              "kind": "repeat",
+              "times": 3,
+              "body": [
+                {
+                  "kind": "right"
+                },
+                {
+                  "kind": "forward"
+                }
+              ]
+            },
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "forward"
+                }
+              ]
+            }
+          ],
+          "par": 3,
+          "map": 8
         },
         {
           "id": "code_k3_s05_t11",
@@ -2101,7 +3620,7 @@
           "level": 4,
           "prompt": "Erreiche das Ziel mit wenigen Befehlen.",
           "spoken": "Nutze Schleifen für das Muster und erreiche das Ziel. Aufgabe 11 von 12.",
-          "hint": "Jede gerade Strecke ist eine Schleife.",
+          "hint": "Jede gerade Strecke ist ein Wiederhole-Block.",
           "start": {
             "x": 3,
             "y": 4
@@ -2113,7 +3632,29 @@
           "facing": "west",
           "walls": [],
           "collectibles": [],
-          "max_commands": 4
+          "max_commands": 4,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "right"
+                },
+                {
+                  "kind": "forward"
+                },
+                {
+                  "kind": "forward"
+                }
+              ]
+            }
+          ],
+          "par": 4,
+          "map": 9
         },
         {
           "id": "code_k3_s05_t12",
@@ -2122,7 +3663,7 @@
           "level": 4,
           "prompt": "Erreiche das Ziel mit wenigen Befehlen.",
           "spoken": "Nutze Schleifen für das Muster und erreiche das Ziel. Aufgabe 12 von 12.",
-          "hint": "Jede gerade Strecke ist eine Schleife.",
+          "hint": "Jede gerade Strecke ist ein Wiederhole-Block.",
           "start": {
             "x": 4,
             "y": 3
@@ -2134,7 +3675,29 @@
           "facing": "north",
           "walls": [],
           "collectibles": [],
-          "max_commands": 4
+          "max_commands": 4,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "left"
+                },
+                {
+                  "kind": "forward"
+                },
+                {
+                  "kind": "forward"
+                }
+              ]
+            }
+          ],
+          "par": 4,
+          "map": 10
         }
       ]
     },
@@ -2142,6 +3705,8 @@
       "id": "code_k3_s06",
       "title": "Vorhersagen & Wege",
       "type": "mixed",
+      "story": "Was macht dieses Programm? Sag es voraus und baue neue Wege.",
+      "story_done": "Du denkst wie ein Profi!",
       "tasks": [
         {
           "id": "code_k3_s06_t01",
@@ -2172,7 +3737,8 @@
               "kind": "forward",
               "repeat": 4
             }
-          ]
+          ],
+          "map": 1
         },
         {
           "id": "code_k3_s06_t02",
@@ -2219,7 +3785,8 @@
               "kind": "forward",
               "repeat": 1
             }
-          ]
+          ],
+          "map": 2
         },
         {
           "id": "code_k3_s06_t03",
@@ -2289,7 +3856,8 @@
               "kind": "forward",
               "repeat": 4
             }
-          ]
+          ],
+          "map": 3
         },
         {
           "id": "code_k3_s06_t05",
@@ -2320,7 +3888,8 @@
             "Wand",
             "Nicht am Ziel"
           ],
-          "answer": "Ziel"
+          "answer": "Ziel",
+          "map": 4
         },
         {
           "id": "code_k3_s06_t06",
@@ -2361,7 +3930,8 @@
               2,
               0
             ]
-          ]
+          ],
+          "map": 5
         },
         {
           "id": "code_k3_s06_t07",
@@ -2400,7 +3970,8 @@
             "Wand",
             "Nicht am Ziel"
           ],
-          "answer": "Ziel"
+          "answer": "Ziel",
+          "map": 6
         },
         {
           "id": "code_k3_s06_t08",
@@ -2431,7 +4002,8 @@
             "Wand",
             "Nicht am Ziel"
           ],
-          "answer": "Nicht am Ziel"
+          "answer": "Nicht am Ziel",
+          "map": 7
         },
         {
           "id": "code_k3_s06_t09",
@@ -2513,7 +4085,8 @@
               3,
               1
             ]
-          ]
+          ],
+          "map": 8
         },
         {
           "id": "code_k3_s06_t11",
@@ -2550,7 +4123,8 @@
               1,
               0
             ]
-          ]
+          ],
+          "map": 9
         },
         {
           "id": "code_k3_s06_t12",
@@ -2591,7 +4165,2184 @@
               0,
               4
             ]
-          ]
+          ],
+          "map": 10
+        }
+      ]
+    },
+    {
+      "id": "code_k3_s07",
+      "title": "Schleifen-Muster",
+      "type": "code",
+      "instruction": "Sammle die Zitronen. Ein Block darf mehrere Befehle enthalten.",
+      "level": 4,
+      "mode": "loop",
+      "hint": "Welche Befehle kommen immer wieder? Lege sie gemeinsam in einen Block.",
+      "story": "Zitronen, Büsche und ein Muster. Ein Wiederhole-Block mit mehreren Befehlen hilft dir.",
+      "story_done": "Muster-Meister am Werk!",
+      "tasks": [
+        {
+          "id": "code_k3_s07_t01",
+          "type": "code",
+          "mode": "loop",
+          "level": 4,
+          "prompt": "Sammle alle Zitronen und erreiche das Ziel mit wenigen Befehlen.",
+          "spoken": "Sammle die Zitronen und nutze einen Wiederhole-Block mit mehreren Befehlen. Aufgabe eins von 12.",
+          "hint": "Welche Befehle kommen immer wieder? Lege sie gemeinsam in einen Block.",
+          "start": {
+            "x": 3,
+            "y": 1
+          },
+          "goal": {
+            "x": 0,
+            "y": 1
+          },
+          "facing": "west",
+          "walls": [
+            {
+              "x": 4,
+              "y": 1
+            },
+            {
+              "x": 3,
+              "y": 2
+            }
+          ],
+          "collectibles": [
+            {
+              "x": 2,
+              "y": 1
+            },
+            {
+              "x": 1,
+              "y": 1
+            },
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 1,
+              "y": 0
+            }
+          ],
+          "max_commands": 4,
+          "solution": [
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "forward"
+                }
+              ]
+            },
+            {
+              "kind": "repeat",
+              "times": 5,
+              "body": [
+                {
+                  "kind": "forward"
+                },
+                {
+                  "kind": "right"
+                }
+              ]
+            }
+          ],
+          "par": 3,
+          "map": 1
+        },
+        {
+          "id": "code_k3_s07_t02",
+          "type": "code",
+          "mode": "loop",
+          "level": 4,
+          "prompt": "Sammle alle Zitronen und erreiche das Ziel mit wenigen Befehlen.",
+          "spoken": "Sammle die Zitronen und nutze einen Wiederhole-Block mit mehreren Befehlen. Aufgabe 2 von 12.",
+          "hint": "Welche Befehle kommen immer wieder? Lege sie gemeinsam in einen Block.",
+          "start": {
+            "x": 3,
+            "y": 3
+          },
+          "goal": {
+            "x": 1,
+            "y": 3
+          },
+          "facing": "north",
+          "walls": [
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 1,
+              "y": 4
+            }
+          ],
+          "collectibles": [
+            {
+              "x": 3,
+              "y": 2
+            },
+            {
+              "x": 3,
+              "y": 1
+            },
+            {
+              "x": 2,
+              "y": 1
+            },
+            {
+              "x": 1,
+              "y": 1
+            },
+            {
+              "x": 1,
+              "y": 2
+            }
+          ],
+          "max_commands": 4,
+          "solution": [
+            {
+              "kind": "repeat",
+              "times": 3,
+              "body": [
+                {
+                  "kind": "forward"
+                },
+                {
+                  "kind": "forward"
+                },
+                {
+                  "kind": "left"
+                }
+              ]
+            }
+          ],
+          "par": 3,
+          "map": 2
+        },
+        {
+          "id": "code_k3_s07_t03",
+          "type": "code",
+          "mode": "loop",
+          "level": 4,
+          "prompt": "Sammle alle Zitronen und erreiche das Ziel mit wenigen Befehlen.",
+          "spoken": "Sammle die Zitronen und nutze einen Wiederhole-Block mit mehreren Befehlen. Aufgabe 3 von 12.",
+          "hint": "Welche Befehle kommen immer wieder? Lege sie gemeinsam in einen Block.",
+          "start": {
+            "x": 0,
+            "y": 3
+          },
+          "goal": {
+            "x": 1,
+            "y": 2
+          },
+          "facing": "east",
+          "walls": [
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 3,
+              "y": 3
+            }
+          ],
+          "collectibles": [
+            {
+              "x": 1,
+              "y": 3
+            },
+            {
+              "x": 2,
+              "y": 3
+            },
+            {
+              "x": 2,
+              "y": 4
+            },
+            {
+              "x": 1,
+              "y": 4
+            }
+          ],
+          "max_commands": 5,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "repeat",
+              "times": 3,
+              "body": [
+                {
+                  "kind": "forward"
+                },
+                {
+                  "kind": "right"
+                }
+              ]
+            },
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "forward"
+                }
+              ]
+            }
+          ],
+          "par": 4
+        },
+        {
+          "id": "code_k3_s07_t04",
+          "type": "code",
+          "mode": "loop",
+          "level": 4,
+          "prompt": "Sammle alle Zitronen und erreiche das Ziel mit wenigen Befehlen.",
+          "spoken": "Sammle die Zitronen und nutze einen Wiederhole-Block mit mehreren Befehlen. Aufgabe 4 von 12.",
+          "hint": "Welche Befehle kommen immer wieder? Lege sie gemeinsam in einen Block.",
+          "start": {
+            "x": 1,
+            "y": 2
+          },
+          "goal": {
+            "x": 2,
+            "y": 0
+          },
+          "facing": "east",
+          "walls": [
+            {
+              "x": 2,
+              "y": 3
+            },
+            {
+              "x": 4,
+              "y": 1
+            }
+          ],
+          "collectibles": [
+            {
+              "x": 2,
+              "y": 2
+            },
+            {
+              "x": 3,
+              "y": 2
+            },
+            {
+              "x": 3,
+              "y": 1
+            },
+            {
+              "x": 3,
+              "y": 0
+            }
+          ],
+          "max_commands": 5,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "forward"
+                },
+                {
+                  "kind": "left"
+                },
+                {
+                  "kind": "forward"
+                }
+              ]
+            }
+          ],
+          "par": 4,
+          "map": 3
+        },
+        {
+          "id": "code_k3_s07_t05",
+          "type": "code",
+          "mode": "loop",
+          "level": 4,
+          "prompt": "Sammle alle Zitronen und erreiche das Ziel mit wenigen Befehlen.",
+          "spoken": "Sammle die Zitronen und nutze einen Wiederhole-Block mit mehreren Befehlen. Aufgabe 5 von 12.",
+          "hint": "Welche Befehle kommen immer wieder? Lege sie gemeinsam in einen Block.",
+          "start": {
+            "x": 3,
+            "y": 0
+          },
+          "goal": {
+            "x": 4,
+            "y": 2
+          },
+          "facing": "south",
+          "walls": [
+            {
+              "x": 1,
+              "y": 2
+            },
+            {
+              "x": 2,
+              "y": 1
+            }
+          ],
+          "collectibles": [
+            {
+              "x": 3,
+              "y": 1
+            },
+            {
+              "x": 3,
+              "y": 2
+            },
+            {
+              "x": 3,
+              "y": 3
+            },
+            {
+              "x": 2,
+              "y": 3
+            },
+            {
+              "x": 2,
+              "y": 2
+            }
+          ],
+          "max_commands": 5,
+          "solution": [
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "forward"
+                }
+              ]
+            },
+            {
+              "kind": "repeat",
+              "times": 3,
+              "body": [
+                {
+                  "kind": "forward"
+                },
+                {
+                  "kind": "right"
+                }
+              ]
+            },
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "forward"
+                }
+              ]
+            }
+          ],
+          "par": 4,
+          "map": 4
+        },
+        {
+          "id": "code_k3_s07_t06",
+          "type": "code",
+          "mode": "loop",
+          "level": 4,
+          "prompt": "Sammle alle Zitronen und erreiche das Ziel mit wenigen Befehlen.",
+          "spoken": "Sammle die Zitronen und nutze einen Wiederhole-Block mit mehreren Befehlen. Aufgabe 6 von 12.",
+          "hint": "Welche Befehle kommen immer wieder? Lege sie gemeinsam in einen Block.",
+          "start": {
+            "x": 3,
+            "y": 3
+          },
+          "goal": {
+            "x": 2,
+            "y": 3
+          },
+          "facing": "west",
+          "walls": [
+            {
+              "x": 2,
+              "y": 0
+            },
+            {
+              "x": 2,
+              "y": 2
+            }
+          ],
+          "collectibles": [
+            {
+              "x": 1,
+              "y": 3
+            },
+            {
+              "x": 1,
+              "y": 2
+            },
+            {
+              "x": 1,
+              "y": 1
+            },
+            {
+              "x": 2,
+              "y": 1
+            },
+            {
+              "x": 3,
+              "y": 1
+            }
+          ],
+          "max_commands": 5,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "repeat",
+              "times": 4,
+              "body": [
+                {
+                  "kind": "forward"
+                },
+                {
+                  "kind": "right"
+                },
+                {
+                  "kind": "forward"
+                }
+              ]
+            }
+          ],
+          "par": 4,
+          "map": 5
+        },
+        {
+          "id": "code_k3_s07_t07",
+          "type": "code",
+          "mode": "loop",
+          "level": 4,
+          "prompt": "Sammle alle Zitronen und erreiche das Ziel mit wenigen Befehlen.",
+          "spoken": "Sammle die Zitronen und nutze einen Wiederhole-Block mit mehreren Befehlen. Aufgabe 7 von 12.",
+          "hint": "Welche Befehle kommen immer wieder? Lege sie gemeinsam in einen Block.",
+          "start": {
+            "x": 1,
+            "y": 4
+          },
+          "goal": {
+            "x": 3,
+            "y": 3
+          },
+          "facing": "west",
+          "walls": [
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 1,
+              "y": 1
+            }
+          ],
+          "collectibles": [
+            {
+              "x": 1,
+              "y": 3
+            },
+            {
+              "x": 1,
+              "y": 2
+            },
+            {
+              "x": 2,
+              "y": 2
+            },
+            {
+              "x": 3,
+              "y": 2
+            }
+          ],
+          "max_commands": 6,
+          "solution": [
+            {
+              "kind": "repeat",
+              "times": 5,
+              "body": [
+                {
+                  "kind": "right"
+                },
+                {
+                  "kind": "forward"
+                }
+              ]
+            },
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "forward"
+                },
+                {
+                  "kind": "right"
+                },
+                {
+                  "kind": "forward"
+                }
+              ]
+            }
+          ],
+          "par": 5,
+          "map": 6
+        },
+        {
+          "id": "code_k3_s07_t08",
+          "type": "code",
+          "mode": "loop",
+          "level": 4,
+          "prompt": "Sammle alle Zitronen und erreiche das Ziel mit wenigen Befehlen.",
+          "spoken": "Sammle die Zitronen und nutze einen Wiederhole-Block mit mehreren Befehlen. Aufgabe 8 von 12.",
+          "hint": "Welche Befehle kommen immer wieder? Lege sie gemeinsam in einen Block.",
+          "start": {
+            "x": 2,
+            "y": 1
+          },
+          "goal": {
+            "x": 1,
+            "y": 3
+          },
+          "facing": "south",
+          "walls": [
+            {
+              "x": 1,
+              "y": 2
+            },
+            {
+              "x": 2,
+              "y": 0
+            }
+          ],
+          "collectibles": [
+            {
+              "x": 3,
+              "y": 1
+            },
+            {
+              "x": 4,
+              "y": 1
+            },
+            {
+              "x": 4,
+              "y": 2
+            },
+            {
+              "x": 4,
+              "y": 3
+            },
+            {
+              "x": 3,
+              "y": 3
+            }
+          ],
+          "max_commands": 6,
+          "solution": [
+            {
+              "kind": "repeat",
+              "times": 5,
+              "body": [
+                {
+                  "kind": "forward"
+                },
+                {
+                  "kind": "forward"
+                },
+                {
+                  "kind": "left"
+                }
+              ]
+            },
+            {
+              "kind": "repeat",
+              "times": 3,
+              "body": [
+                {
+                  "kind": "right"
+                },
+                {
+                  "kind": "forward"
+                }
+              ]
+            }
+          ],
+          "par": 5,
+          "map": 7
+        },
+        {
+          "id": "code_k3_s07_t09",
+          "type": "code",
+          "mode": "loop",
+          "level": 4,
+          "prompt": "Sammle alle Zitronen und erreiche das Ziel mit wenigen Befehlen.",
+          "spoken": "Sammle die Zitronen und nutze einen Wiederhole-Block mit mehreren Befehlen. Aufgabe 9 von 12.",
+          "hint": "Welche Befehle kommen immer wieder? Lege sie gemeinsam in einen Block.",
+          "start": {
+            "x": 4,
+            "y": 0
+          },
+          "goal": {
+            "x": 4,
+            "y": 1
+          },
+          "facing": "north",
+          "walls": [
+            {
+              "x": 2,
+              "y": 3
+            },
+            {
+              "x": 1,
+              "y": 0
+            }
+          ],
+          "collectibles": [
+            {
+              "x": 3,
+              "y": 0
+            },
+            {
+              "x": 2,
+              "y": 0
+            },
+            {
+              "x": 2,
+              "y": 1
+            },
+            {
+              "x": 2,
+              "y": 2
+            },
+            {
+              "x": 3,
+              "y": 2
+            }
+          ],
+          "max_commands": 6,
+          "solution": [
+            {
+              "kind": "repeat",
+              "times": 5,
+              "body": [
+                {
+                  "kind": "left"
+                },
+                {
+                  "kind": "forward"
+                }
+              ]
+            },
+            {
+              "kind": "repeat",
+              "times": 3,
+              "body": [
+                {
+                  "kind": "forward"
+                },
+                {
+                  "kind": "left"
+                },
+                {
+                  "kind": "forward"
+                }
+              ]
+            }
+          ],
+          "par": 5
+        },
+        {
+          "id": "code_k3_s07_t10",
+          "type": "code",
+          "mode": "loop",
+          "level": 4,
+          "prompt": "Sammle alle Zitronen und erreiche das Ziel mit wenigen Befehlen.",
+          "spoken": "Sammle die Zitronen und nutze einen Wiederhole-Block mit mehreren Befehlen. Aufgabe 10 von 12.",
+          "hint": "Welche Befehle kommen immer wieder? Lege sie gemeinsam in einen Block.",
+          "start": {
+            "x": 0,
+            "y": 3
+          },
+          "goal": {
+            "x": 3,
+            "y": 0
+          },
+          "facing": "north",
+          "walls": [
+            {
+              "x": 2,
+              "y": 2
+            },
+            {
+              "x": 4,
+              "y": 0
+            }
+          ],
+          "collectibles": [
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 1,
+              "y": 2
+            },
+            {
+              "x": 1,
+              "y": 1
+            },
+            {
+              "x": 2,
+              "y": 1
+            },
+            {
+              "x": 2,
+              "y": 0
+            }
+          ],
+          "max_commands": 7,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "repeat",
+              "times": 5,
+              "body": [
+                {
+                  "kind": "forward"
+                },
+                {
+                  "kind": "right"
+                }
+              ]
+            },
+            {
+              "kind": "repeat",
+              "times": 3,
+              "body": [
+                {
+                  "kind": "forward"
+                }
+              ]
+            },
+            {
+              "kind": "repeat",
+              "times": 5,
+              "body": [
+                {
+                  "kind": "left"
+                },
+                {
+                  "kind": "forward"
+                }
+              ]
+            }
+          ],
+          "par": 6,
+          "map": 8
+        },
+        {
+          "id": "code_k3_s07_t11",
+          "type": "code",
+          "mode": "loop",
+          "level": 4,
+          "prompt": "Sammle alle Zitronen und erreiche das Ziel mit wenigen Befehlen.",
+          "spoken": "Sammle die Zitronen und nutze einen Wiederhole-Block mit mehreren Befehlen. Aufgabe 11 von 12.",
+          "hint": "Welche Befehle kommen immer wieder? Lege sie gemeinsam in einen Block.",
+          "start": {
+            "x": 4,
+            "y": 2
+          },
+          "goal": {
+            "x": 2,
+            "y": 3
+          },
+          "facing": "west",
+          "walls": [
+            {
+              "x": 1,
+              "y": 3
+            },
+            {
+              "x": 3,
+              "y": 2
+            }
+          ],
+          "collectibles": [
+            {
+              "x": 4,
+              "y": 3
+            },
+            {
+              "x": 4,
+              "y": 4
+            },
+            {
+              "x": 3,
+              "y": 4
+            },
+            {
+              "x": 2,
+              "y": 4
+            },
+            {
+              "x": 2,
+              "y": 2
+            }
+          ],
+          "max_commands": 7,
+          "solution": [
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "repeat",
+              "times": 3,
+              "body": [
+                {
+                  "kind": "forward"
+                },
+                {
+                  "kind": "forward"
+                },
+                {
+                  "kind": "right"
+                }
+              ]
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 6,
+          "map": 9
+        },
+        {
+          "id": "code_k3_s07_t12",
+          "type": "code",
+          "mode": "loop",
+          "level": 4,
+          "prompt": "Sammle alle Zitronen und erreiche das Ziel mit wenigen Befehlen.",
+          "spoken": "Sammle die Zitronen und nutze einen Wiederhole-Block mit mehreren Befehlen. Aufgabe 12 von 12.",
+          "hint": "Welche Befehle kommen immer wieder? Lege sie gemeinsam in einen Block.",
+          "start": {
+            "x": 4,
+            "y": 4
+          },
+          "goal": {
+            "x": 1,
+            "y": 1
+          },
+          "facing": "west",
+          "walls": [
+            {
+              "x": 1,
+              "y": 4
+            },
+            {
+              "x": 2,
+              "y": 1
+            }
+          ],
+          "collectibles": [
+            {
+              "x": 3,
+              "y": 4
+            },
+            {
+              "x": 2,
+              "y": 4
+            },
+            {
+              "x": 2,
+              "y": 3
+            },
+            {
+              "x": 1,
+              "y": 3
+            },
+            {
+              "x": 1,
+              "y": 2
+            }
+          ],
+          "max_commands": 7,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "repeat",
+              "times": 3,
+              "body": [
+                {
+                  "kind": "forward"
+                },
+                {
+                  "kind": "right"
+                }
+              ]
+            },
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "right"
+                },
+                {
+                  "kind": "forward"
+                },
+                {
+                  "kind": "forward"
+                }
+              ]
+            }
+          ],
+          "par": 6,
+          "map": 10
+        }
+      ]
+    },
+    {
+      "id": "code_k3_s08",
+      "title": "Winter: Eisfuchs",
+      "type": "code",
+      "instruction": "Der Eisfuchs läuft durch den Garten. Mit „Warten“ lässt Fill ihn vorbei.",
+      "level": 4,
+      "mode": "move",
+      "hint": "Plane den Weg Schritt für Schritt und starte dann das Programm.",
+      "world": "winter",
+      "wait": true,
+      "story": "Im Schnee wohnt ein Eisfuchs. Er zieht nach jedem Schritt weiter. Mit „Warten“ lässt Fill ihn vorbei.",
+      "story_done": "Fill und der Eisfuchs sind Freunde geworden!",
+      "tasks": [
+        {
+          "id": "code_k3_s08_t01",
+          "type": "code",
+          "mode": "collect",
+          "level": 4,
+          "prompt": "Hol den Schlüssel, sammle die Zitrone und bring Fill zum Ziel.",
+          "spoken": "Hol den Schlüssel, sammle die Zitrone und bring Fill zum Ziel. Aufgabe eins von 12.",
+          "hint": "Schlüssel, Zitrone, Tür: Plane die Reihenfolge.",
+          "start": {
+            "x": 0,
+            "y": 3
+          },
+          "goal": {
+            "x": 4,
+            "y": 0
+          },
+          "facing": "south",
+          "walls": [
+            {
+              "x": 2,
+              "y": 0
+            },
+            {
+              "x": 3,
+              "y": 0
+            },
+            {
+              "x": 2,
+              "y": 1
+            },
+            {
+              "x": 2,
+              "y": 3
+            },
+            {
+              "x": 2,
+              "y": 4
+            }
+          ],
+          "collectibles": [
+            {
+              "x": 1,
+              "y": 2
+            }
+          ],
+          "keys": [
+            {
+              "x": 0,
+              "y": 2
+            }
+          ],
+          "doors": [
+            {
+              "x": 2,
+              "y": 2
+            }
+          ],
+          "max_commands": 14,
+          "solution": [
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 11,
+          "map": 1
+        },
+        {
+          "id": "code_k3_s08_t02",
+          "type": "code",
+          "mode": "collect",
+          "level": 4,
+          "prompt": "Hol den Schlüssel, sammle die Zitrone und bring Fill zum Ziel.",
+          "spoken": "Hol den Schlüssel, sammle die Zitrone und bring Fill zum Ziel. Aufgabe zwei von 12.",
+          "hint": "Schlüssel, Zitrone, Tür: Plane die Reihenfolge.",
+          "start": {
+            "x": 0,
+            "y": 0
+          },
+          "goal": {
+            "x": 0,
+            "y": 4
+          },
+          "facing": "west",
+          "walls": [
+            {
+              "x": 0,
+              "y": 3
+            },
+            {
+              "x": 1,
+              "y": 3
+            },
+            {
+              "x": 3,
+              "y": 3
+            },
+            {
+              "x": 4,
+              "y": 3
+            }
+          ],
+          "collectibles": [
+            {
+              "x": 2,
+              "y": 4
+            }
+          ],
+          "keys": [
+            {
+              "x": 1,
+              "y": 1
+            }
+          ],
+          "doors": [
+            {
+              "x": 2,
+              "y": 3
+            }
+          ],
+          "max_commands": 15,
+          "solution": [
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 12,
+          "map": 2
+        },
+        {
+          "id": "code_k3_s08_t03",
+          "type": "code",
+          "mode": "move",
+          "level": 4,
+          "prompt": "Schalter für die Brücke, Schlüssel für die Tür: Bring Fill zum Ziel.",
+          "spoken": "Schalter für die Brücke, Schlüssel für die Tür: Bring Fill zum Ziel. Aufgabe drei von 12.",
+          "hint": "Erst der Schalter, dann der Schlüssel, dann die Tür.",
+          "start": {
+            "x": 3,
+            "y": 4
+          },
+          "goal": {
+            "x": 2,
+            "y": 0
+          },
+          "facing": "east",
+          "walls": [
+            {
+              "x": 0,
+              "y": 1
+            },
+            {
+              "x": 1,
+              "y": 1
+            },
+            {
+              "x": 2,
+              "y": 1
+            },
+            {
+              "x": 4,
+              "y": 1
+            }
+          ],
+          "collectibles": [],
+          "water": [
+            {
+              "x": 0,
+              "y": 3
+            },
+            {
+              "x": 1,
+              "y": 3
+            },
+            {
+              "x": 2,
+              "y": 3
+            },
+            {
+              "x": 3,
+              "y": 3
+            }
+          ],
+          "keys": [
+            {
+              "x": 4,
+              "y": 2
+            }
+          ],
+          "doors": [
+            {
+              "x": 3,
+              "y": 1
+            }
+          ],
+          "switches": [
+            {
+              "x": 4,
+              "y": 4
+            }
+          ],
+          "bridges": [
+            {
+              "x": 4,
+              "y": 3
+            }
+          ],
+          "max_commands": 14,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 11
+        },
+        {
+          "id": "code_k3_s08_t04",
+          "type": "code",
+          "mode": "move",
+          "level": 4,
+          "prompt": "Schalter für die Brücke, Schlüssel für die Tür: Bring Fill zum Ziel.",
+          "spoken": "Schalter für die Brücke, Schlüssel für die Tür: Bring Fill zum Ziel. Aufgabe vier von 12.",
+          "hint": "Erst der Schalter, dann der Schlüssel, dann die Tür.",
+          "start": {
+            "x": 3,
+            "y": 0
+          },
+          "goal": {
+            "x": 2,
+            "y": 4
+          },
+          "facing": "west",
+          "walls": [
+            {
+              "x": 4,
+              "y": 0
+            },
+            {
+              "x": 0,
+              "y": 3
+            },
+            {
+              "x": 1,
+              "y": 3
+            },
+            {
+              "x": 3,
+              "y": 3
+            },
+            {
+              "x": 4,
+              "y": 3
+            }
+          ],
+          "collectibles": [],
+          "water": [
+            {
+              "x": 0,
+              "y": 1
+            },
+            {
+              "x": 1,
+              "y": 1
+            },
+            {
+              "x": 3,
+              "y": 1
+            },
+            {
+              "x": 4,
+              "y": 1
+            }
+          ],
+          "keys": [
+            {
+              "x": 2,
+              "y": 2
+            }
+          ],
+          "doors": [
+            {
+              "x": 2,
+              "y": 3
+            }
+          ],
+          "switches": [
+            {
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "bridges": [
+            {
+              "x": 2,
+              "y": 1
+            }
+          ],
+          "max_commands": 15,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 12,
+          "map": 3
+        },
+        {
+          "id": "code_k3_s08_t05",
+          "type": "code",
+          "mode": "move",
+          "level": 4,
+          "prompt": "Weiche dem Eisfuchs aus. Mit „Warten“ bleibt Fill stehen.",
+          "spoken": "Weiche dem Eisfuchs aus. Mit „Warten“ bleibt Fill stehen. Aufgabe fünf von 12.",
+          "hint": "Der Fuchs zieht nach jedem Schritt weiter. Warte, bis der Weg frei ist.",
+          "start": {
+            "x": 1,
+            "y": 0
+          },
+          "goal": {
+            "x": 3,
+            "y": 3
+          },
+          "facing": "north",
+          "walls": [
+            {
+              "x": 0,
+              "y": 1
+            },
+            {
+              "x": 1,
+              "y": 1
+            },
+            {
+              "x": 0,
+              "y": 3
+            },
+            {
+              "x": 4,
+              "y": 3
+            }
+          ],
+          "collectibles": [],
+          "fox_path": [
+            {
+              "x": 2,
+              "y": 1
+            },
+            {
+              "x": 3,
+              "y": 1
+            },
+            {
+              "x": 3,
+              "y": 2
+            },
+            {
+              "x": 3,
+              "y": 1
+            }
+          ],
+          "max_commands": 11,
+          "solution": [
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "wait"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 8,
+          "map": 4
+        },
+        {
+          "id": "code_k3_s08_t06",
+          "type": "code",
+          "mode": "move",
+          "level": 4,
+          "prompt": "Weiche dem Eisfuchs aus. Mit „Warten“ bleibt Fill stehen.",
+          "spoken": "Weiche dem Eisfuchs aus. Mit „Warten“ bleibt Fill stehen. Aufgabe sechs von 12.",
+          "hint": "Der Fuchs zieht nach jedem Schritt weiter. Warte, bis der Weg frei ist.",
+          "start": {
+            "x": 0,
+            "y": 4
+          },
+          "goal": {
+            "x": 4,
+            "y": 2
+          },
+          "facing": "north",
+          "walls": [
+            {
+              "x": 4,
+              "y": 0
+            },
+            {
+              "x": 1,
+              "y": 1
+            },
+            {
+              "x": 2,
+              "y": 1
+            },
+            {
+              "x": 4,
+              "y": 1
+            },
+            {
+              "x": 1,
+              "y": 4
+            }
+          ],
+          "collectibles": [],
+          "fox_path": [
+            {
+              "x": 2,
+              "y": 2
+            },
+            {
+              "x": 3,
+              "y": 2
+            },
+            {
+              "x": 3,
+              "y": 3
+            },
+            {
+              "x": 3,
+              "y": 2
+            }
+          ],
+          "max_commands": 11,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "wait"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 8,
+          "map": 5
+        },
+        {
+          "id": "code_k3_s08_t07",
+          "type": "code",
+          "mode": "move",
+          "level": 4,
+          "prompt": "Weiche dem Eisfuchs aus. Mit „Warten“ bleibt Fill stehen.",
+          "spoken": "Weiche dem Eisfuchs aus. Mit „Warten“ bleibt Fill stehen. Aufgabe sieben von 12.",
+          "hint": "Der Fuchs zieht nach jedem Schritt weiter. Warte, bis der Weg frei ist.",
+          "start": {
+            "x": 0,
+            "y": 2
+          },
+          "goal": {
+            "x": 4,
+            "y": 0
+          },
+          "facing": "north",
+          "walls": [
+            {
+              "x": 1,
+              "y": 0
+            },
+            {
+              "x": 2,
+              "y": 2
+            },
+            {
+              "x": 2,
+              "y": 3
+            },
+            {
+              "x": 4,
+              "y": 3
+            }
+          ],
+          "collectibles": [],
+          "fox_path": [
+            {
+              "x": 2,
+              "y": 0
+            },
+            {
+              "x": 3,
+              "y": 0
+            },
+            {
+              "x": 3,
+              "y": 1
+            },
+            {
+              "x": 2,
+              "y": 1
+            }
+          ],
+          "max_commands": 12,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "wait"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 9,
+          "map": 6
+        },
+        {
+          "id": "code_k3_s08_t08",
+          "type": "code",
+          "mode": "move",
+          "level": 4,
+          "prompt": "Weiche dem Eisfuchs aus. Mit „Warten“ bleibt Fill stehen.",
+          "spoken": "Weiche dem Eisfuchs aus. Mit „Warten“ bleibt Fill stehen. Aufgabe acht von 12.",
+          "hint": "Der Fuchs zieht nach jedem Schritt weiter. Warte, bis der Weg frei ist.",
+          "start": {
+            "x": 3,
+            "y": 1
+          },
+          "goal": {
+            "x": 1,
+            "y": 3
+          },
+          "facing": "east",
+          "walls": [
+            {
+              "x": 4,
+              "y": 0
+            },
+            {
+              "x": 1,
+              "y": 2
+            },
+            {
+              "x": 2,
+              "y": 3
+            },
+            {
+              "x": 3,
+              "y": 4
+            }
+          ],
+          "collectibles": [],
+          "fox_path": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 1,
+              "y": 0
+            },
+            {
+              "x": 1,
+              "y": 1
+            },
+            {
+              "x": 1,
+              "y": 0
+            }
+          ],
+          "max_commands": 14,
+          "solution": [
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "wait"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 11,
+          "map": 7
+        },
+        {
+          "id": "code_k3_s08_t09",
+          "type": "code",
+          "mode": "move",
+          "level": 4,
+          "prompt": "Hol den Schlüssel und weiche dem Eisfuchs aus.",
+          "spoken": "Hol den Schlüssel und weiche dem Eisfuchs aus. Aufgabe neun von 12.",
+          "hint": "Der Fuchs zieht nach jedem Schritt weiter. Warte, bis der Weg frei ist.",
+          "start": {
+            "x": 4,
+            "y": 3
+          },
+          "goal": {
+            "x": 0,
+            "y": 0
+          },
+          "facing": "east",
+          "walls": [
+            {
+              "x": 3,
+              "y": 1
+            },
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 1,
+              "y": 2
+            },
+            {
+              "x": 3,
+              "y": 2
+            },
+            {
+              "x": 3,
+              "y": 3
+            },
+            {
+              "x": 3,
+              "y": 4
+            }
+          ],
+          "collectibles": [],
+          "keys": [
+            {
+              "x": 4,
+              "y": 2
+            }
+          ],
+          "doors": [
+            {
+              "x": 3,
+              "y": 0
+            }
+          ],
+          "fox_path": [
+            {
+              "x": 1,
+              "y": 0
+            },
+            {
+              "x": 2,
+              "y": 0
+            },
+            {
+              "x": 2,
+              "y": 1
+            },
+            {
+              "x": 1,
+              "y": 1
+            }
+          ],
+          "max_commands": 13,
+          "solution": [
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "wait"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 10
+        },
+        {
+          "id": "code_k3_s08_t10",
+          "type": "code",
+          "mode": "move",
+          "level": 4,
+          "prompt": "Hol den Schlüssel und weiche dem Eisfuchs aus.",
+          "spoken": "Hol den Schlüssel und weiche dem Eisfuchs aus. Aufgabe zehn von 12.",
+          "hint": "Der Fuchs zieht nach jedem Schritt weiter. Warte, bis der Weg frei ist.",
+          "start": {
+            "x": 4,
+            "y": 0
+          },
+          "goal": {
+            "x": 0,
+            "y": 4
+          },
+          "facing": "north",
+          "walls": [
+            {
+              "x": 3,
+              "y": 0
+            },
+            {
+              "x": 1,
+              "y": 1
+            },
+            {
+              "x": 3,
+              "y": 1
+            },
+            {
+              "x": 1,
+              "y": 2
+            },
+            {
+              "x": 3,
+              "y": 2
+            },
+            {
+              "x": 3,
+              "y": 3
+            }
+          ],
+          "collectibles": [],
+          "keys": [
+            {
+              "x": 4,
+              "y": 1
+            }
+          ],
+          "doors": [
+            {
+              "x": 3,
+              "y": 4
+            }
+          ],
+          "fox_path": [
+            {
+              "x": 1,
+              "y": 3
+            },
+            {
+              "x": 2,
+              "y": 3
+            },
+            {
+              "x": 2,
+              "y": 4
+            },
+            {
+              "x": 1,
+              "y": 4
+            }
+          ],
+          "max_commands": 15,
+          "solution": [
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "wait"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 12,
+          "map": 8
+        },
+        {
+          "id": "code_k3_s08_t11",
+          "type": "code",
+          "mode": "collect",
+          "level": 4,
+          "prompt": "Sammle die Zitrone und weiche dem Eisfuchs aus.",
+          "spoken": "Sammle die Zitrone und weiche dem Eisfuchs aus. Aufgabe elf von 12.",
+          "hint": "Der Fuchs zieht nach jedem Schritt weiter. Warte, bis der Weg frei ist.",
+          "start": {
+            "x": 0,
+            "y": 3
+          },
+          "goal": {
+            "x": 4,
+            "y": 1
+          },
+          "facing": "north",
+          "walls": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 1,
+              "y": 1
+            },
+            {
+              "x": 2,
+              "y": 1
+            },
+            {
+              "x": 1,
+              "y": 2
+            },
+            {
+              "x": 2,
+              "y": 4
+            }
+          ],
+          "collectibles": [
+            {
+              "x": 1,
+              "y": 3
+            }
+          ],
+          "fox_path": [
+            {
+              "x": 3,
+              "y": 2
+            },
+            {
+              "x": 4,
+              "y": 2
+            },
+            {
+              "x": 4,
+              "y": 3
+            },
+            {
+              "x": 3,
+              "y": 3
+            }
+          ],
+          "max_commands": 13,
+          "solution": [
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "wait"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 10,
+          "map": 9
+        },
+        {
+          "id": "code_k3_s08_t12",
+          "type": "code",
+          "mode": "collect",
+          "level": 4,
+          "prompt": "Sammle die Zitrone und weiche dem Eisfuchs aus.",
+          "spoken": "Sammle die Zitrone und weiche dem Eisfuchs aus. Aufgabe zwölf von 12.",
+          "hint": "Der Fuchs zieht nach jedem Schritt weiter. Warte, bis der Weg frei ist.",
+          "start": {
+            "x": 3,
+            "y": 4
+          },
+          "goal": {
+            "x": 3,
+            "y": 0
+          },
+          "facing": "south",
+          "walls": [
+            {
+              "x": 2,
+              "y": 0
+            },
+            {
+              "x": 0,
+              "y": 1
+            },
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 4,
+              "y": 2
+            },
+            {
+              "x": 0,
+              "y": 3
+            }
+          ],
+          "collectibles": [
+            {
+              "x": 2,
+              "y": 4
+            }
+          ],
+          "fox_path": [
+            {
+              "x": 2,
+              "y": 1
+            },
+            {
+              "x": 3,
+              "y": 1
+            },
+            {
+              "x": 3,
+              "y": 2
+            },
+            {
+              "x": 3,
+              "y": 1
+            }
+          ],
+          "max_commands": 14,
+          "solution": [
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "wait"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 11,
+          "map": 10
         }
       ]
     }

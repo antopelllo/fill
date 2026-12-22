@@ -3,9 +3,14 @@
 
 Die Rahmen, Medaillen und Trophäen stammen als freigestellte Recraft-Assets
 aus `assets/ui/stickers/source/`. Hier werden sie zugeschnitten und mit den
-Fach-Icons, Klassen-Kürzeln und Seltenheits-Rahmen zu 40 eigenständigen
-Stickern komponiert. Gleichzeitig entsteht `data/stickers.json` als Katalog
-für das Album und die Belohnungslogik.
+Fach-Icons bzw. den handgezeichneten Motiven (Mathe_Trophaee, Kamera_Trophaee,
+radio_Trophaee für den Medien-Meister-Sticker, Sprechblase allein im
+Medien-Fach-Sticker Klasse 1, Roboter allein im Code-Fach-Sticker Klasse 1,
+Sonne und Tipi in Sachunterricht, Lautsprecherbox in Medien sowie den
+Sticker-Laptop von Dante Filippello für die übrigen Code-Sticker), den
+Klassen-Kürzeln und Seltenheits-Rahmen zu 44 eigenständigen Stickern
+komponiert. Gleichzeitig entsteht `data/stickers.json` als Katalog für das
+Album und die Belohnungslogik.
 
 Aufruf:
     python3 tools/generate_sticker_assets.py
@@ -26,14 +31,28 @@ FONT = ROOT / "assets" / "fonts" / "NotoSans-Bold.ttf"
 
 GRADE_LABELS = ["Vorschule", "Klasse 1", "Klasse 2", "Klasse 3", "Klasse 4"]
 GRADE_SHORT = ["K0", "K1", "K2", "K3", "K4"]
+CODE_STICKER_ICON = "res://assets/ui/source/laptop_sticker_drawn_original.png"
 SUBJECTS = [
-    ("math", "fill_math", "Mathe", "res://assets/ui/subjects/subject_math.png", [0, 1, 2, 3, 4]),
-    ("deutsch", "fill_deutsch", "Deutsch", "res://assets/ui/subjects/subject_deutsch.png", [0, 1, 2, 3, 4]),
-    ("english", "fill_english", "Englisch", "res://assets/ui/subjects/subject_english.png", [1, 2, 3, 4]),
-    ("sach", "fill_sachunterricht", "Sachunterricht", "res://assets/ui/subjects/subject_sach.png", [0, 1, 2, 3, 4]),
-    ("code", "fill_code", "Code", "res://assets/ui/subjects/subject_code.png", [0, 1, 2, 3, 4]),
-    ("medien", "fill_medienkompetenz", "Medien", "res://assets/ui/subjects/subject_medien.png", [0, 1, 2, 3, 4]),
+    ("math", "fill_math", "Mathe", "res://assets/ui/source/mathe_trophaee_drawn_original.png", [0, 1, 2, 3, 4]),
+    ("deutsch", "fill_deutsch", "Deutsch", "res://assets/ui/home/icons/animated/deutsch.png", [0, 1, 2, 3, 4]),
+    ("english", "fill_english", "Englisch", "res://assets/ui/home/icons/animated/englisch.png", [1, 2, 3, 4]),
+    ("sach", "fill_sachunterricht", "Sachunterricht", "res://assets/ui/home/icons/animated/sach.png", [0, 1, 2, 3, 4]),
+    ("code", "fill_code", "Code", CODE_STICKER_ICON, [0, 1, 2, 3, 4]),
+    ("medien", "fill_medienkompetenz", "Medien", "res://assets/ui/source/kamera_trophaee_drawn_original.png", [0, 1, 2, 3, 4]),
 ]
+# Eigene Meister-Trophäe für Medien (Radio); Mathe nutzt Mathe_Trophaee bereits
+# für Fach- und Meister-Sticker.
+MASTERY_ICONS = {
+    "medien": "res://assets/ui/source/radio_trophaee_drawn_original.png",
+}
+# Handzeichnungen von Dante Filippello (MIT) für einzelne Fach-Sticker.
+GRADE_ICON_OVERRIDES = {
+    ("sach", 1): "res://assets/ui/source/sonne_sticker_drawn_original.png",
+    ("sach", 4): "res://assets/ui/source/tippi_drawn_original.png",
+    ("code", 1): "res://assets/ui/source/roboter_drawn_original.png",
+    ("medien", 0): "res://assets/ui/source/box_sticker_drawn_original.png",
+    ("medien", 1): "res://assets/ui/source/sprechblase_medien_drawn_original.png",
+}
 RARITY_BY_GRADE = ["common", "common", "rare", "rare", "legendary"]
 GRADE_COINS = [2, 3, 4, 5, 6]
 RARITY_FRAMES = {
@@ -44,6 +63,9 @@ RARITY_FRAMES = {
 RARITY_GRADE = ["rare", "rare", "rare", "legendary", "legendary"]
 GRADE_BADGE_COINS = 15
 MASTERY_COINS = 30
+CODE_STAR_COINS = 5
+CODE_STAR_GRADES = [1, 2, 3, 4]
+CODE_STAR_MIN = 25
 
 
 def _trim(image: Image.Image, threshold: int = 24) -> Image.Image:
@@ -84,7 +106,7 @@ def _draw_text(canvas: Image.Image, text: str, size: int, y: int, fill: str) -> 
 
 def _subject_icon(path: str, size: int = 190) -> Image.Image:
     icon = Image.open(ROOT / path.removeprefix("res://")).convert("RGBA")
-    return icon.resize((size, size), Image.Resampling.LANCZOS)
+    return _fit(_trim(icon), size)
 
 
 def _frame(rarity: str) -> Image.Image:
@@ -112,8 +134,27 @@ def _compose_mastery(icon: Image.Image) -> Image.Image:
     canvas = Image.new("RGBA", (512, 512), (0, 0, 0, 0))
     laurel = Image.open(SOURCE / "mastery_laurel.png").convert("RGBA")
     _paste_center(canvas, _fit(_trim(laurel), 480))
-    icon = icon.resize((210, 210), Image.Resampling.LANCZOS)
+    icon = _fit(icon, 210)
     canvas.alpha_composite(icon, ((512 - icon.width) // 2, 145))
+    return canvas.resize((256, 256), Image.Resampling.LANCZOS)
+
+
+def _compose_code_stars(icon: Image.Image, grade: int) -> Image.Image:
+    """Klassen-Medaille mit Code-Icon, Stern und Klassenkürzel (aus vorhandenen Basen)."""
+    canvas = Image.new("RGBA", (512, 512), (0, 0, 0, 0))
+    medal = Image.open(SOURCE / "grade_medal.png").convert("RGBA")
+    _paste_center(canvas, _fit(_trim(medal), 480))
+    icon = _fit(icon, 170)
+    canvas.alpha_composite(icon, ((512 - icon.width) // 2, 118))
+    draw = ImageDraw.Draw(canvas)
+    center_x, center_y, outer = 256, 330, 46
+    points = []
+    for index in range(10):
+        angle = -math.pi / 2 + math.pi / 5 * index
+        radius = outer if index % 2 == 0 else outer * 0.48
+        points.append((center_x + math.cos(angle) * radius, center_y + math.sin(angle) * radius))
+    draw.polygon(points, fill="#FFC21A", outline="#B87800")
+    _draw_text(canvas, GRADE_SHORT[grade], 52, 372, "#5A3A18")
     return canvas.resize((256, 256), Image.Resampling.LANCZOS)
 
 
@@ -162,7 +203,9 @@ def main() -> None:
         for grade in grades:
             sticker_id = f"set_{key}_k{grade}"
             rarity = RARITY_BY_GRADE[grade]
-            image = _compose_subject_grade(rarity, icon, grade)
+            override = GRADE_ICON_OVERRIDES.get((key, grade))
+            grade_icon = _subject_icon(override) if override else icon
+            image = _compose_subject_grade(rarity, grade_icon, grade)
             image.save(OUT / f"{sticker_id}.png", optimize=True)
             stickers.append(
                 {
@@ -198,7 +241,8 @@ def main() -> None:
 
     for key, subject_id, name, icon_path, _grades in SUBJECTS:
         sticker_id = f"mastery_{key}"
-        image = _compose_mastery(_subject_icon(icon_path))
+        mastery_icon_path = MASTERY_ICONS.get(key, icon_path)
+        image = _compose_mastery(_subject_icon(mastery_icon_path))
         image.save(OUT / f"{sticker_id}.png", optimize=True)
         stickers.append(
             {
@@ -210,6 +254,27 @@ def main() -> None:
                 "short_title": f"{name}-Meister",
                 "rarity": "legendary",
                 "coins": MASTERY_COINS,
+                "art": f"res://assets/ui/stickers/{sticker_id}.png",
+            }
+        )
+
+    code_icon = _subject_icon(CODE_STICKER_ICON)
+    for grade in CODE_STAR_GRADES:
+        sticker_id = f"code_stars_k{grade}"
+        image = _compose_code_stars(code_icon, grade)
+        image.save(OUT / f"{sticker_id}.png", optimize=True)
+        stickers.append(
+            {
+                "id": sticker_id,
+                "kind": "code_stars",
+                "subject_key": "code",
+                "subject_id": "fill_code",
+                "grade": grade,
+                "min_stars": CODE_STAR_MIN,
+                "title": f"Code-Sterne · {GRADE_LABELS[grade]}",
+                "short_title": f"Sterne {GRADE_SHORT[grade]}",
+                "rarity": RARITY_GRADE[grade],
+                "coins": CODE_STAR_COINS,
                 "art": f"res://assets/ui/stickers/{sticker_id}.png",
             }
         )

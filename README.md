@@ -13,7 +13,7 @@ Android (APK/AAB), Web (HTML5/itch.io) und F-Droid gedacht.
   Medaillen, Sammelobjekten, Combos/Fieber-Modus, Partikeln und Screenshake;
   neue Wasserfarben-Bühnen und animierter Fill, auf Desktop im Retro-TV-Gehäuse;
   Lemon Jump und Fill Catcher steuern auf Android zusätzlich per Neigungssensor;
-  eigene Mini-Game-Musik-Loops (mit Ardour produziert) und 20 synthetische
+  eigene Mini-Game-Musik-Loops (mit Ardour produziert) und 21 synthetische
   Soundeffekte unter `assets/audio/minigames/`
 - **Fills Wimmelwelt:** Suchen, finden, Fakten hören, Sterne sammeln; dazu die
   PIN-geschützte **Wimmel-Werkstatt** für eigene Bilder. Eigene Wimmelbilder
@@ -27,7 +27,7 @@ Android (APK/AAB), Web (HTML5/itch.io) und F-Droid gedacht.
 - Keine Werbung, keine In-App-Käufe, keine Netzwerk-/Tracking-Dienste
 - Sprache der Oberfläche: Deutsch
 
-<img src="store/feature-graphic-1024x500.png" alt="Fill 1.4.0 – Fills Limonaden-Garten, Wimmelwelt und Medien-Führerschein im Wasserfarben-Stil." width="100%">
+<img src="store/feature-graphic-1024x500.png" alt="Fill 1.5.0 – Fills Limonaden-Garten, Wimmelwelt und Medien-Führerschein im Wasserfarben-Stil." width="100%">
 
 Die verbindliche Modul- und Pfadübersicht steht in [`ARCHITECTURE.md`](ARCHITECTURE.md).
 Der aktuelle Arbeitsstand, Builds und nächste Schritte stehen in
@@ -41,32 +41,32 @@ Der aktuelle Arbeitsstand, Builds und nächste Schritte stehen in
 
 ---
 
-## Neu in 1.4.0
+## Neu in 1.5.0
 
-- **Neues Hauptmenü:** Fills Limonaden-Garten mit Namensschildern und
-  Fortschrittsbalken an allen sechs Fächern, großer Wimmel-Tür, „Weiter“-Schild
-  mit Startknopf und beschrifteter Leiste (Lektionen, Sticker, Spiele, Üben,
-  Eltern). Alle Elemente sind im Godot-Editor verschiebbar; gemalte Bildränder
-  füllen auch 4:3-, 16:10- und 20:9-Geräte ohne Unschärfe.
-- **Fills Wimmelwelt:** fünf dichte Wasserfarben-Szenen („Am Hafen“, „Wald und
-  Wiese“, „Unsere Stadt“, „Wasser, Energie und Klima“, „Medienwerkstatt“) mit
-  Hörsuche, Wissenskarten und Sternen zum Suchen und Finden – dazu die
-  PIN-geschützte Wimmel-Werkstatt für eigene Bilder.
-- **Elternbereich neu aufgebaut:** drei Tabs **Bericht**, **Einstellungen** und
-  **Werkzeuge**. Der Bericht erklärt in Alltagssprache („Lena ist gut dabei!“),
-  zeigt Stärken und Lücken, Kompetenz-Heatmap, adaptiven Wochenplan sowie
-  CSV-/Markdown-Export – für bis zu vier Kinder mit eigenen Spielständen.
-- **Handgezeichnete Minigames & Musik:** Fill Flight mit Röhren, Biene, Wolken
-  und Ballon; Lemon Jump mit gezeichneten Plattformen, Stern, Bonuszitrone und
-  Schmetterling; Fill Catcher mit Bombe, Goldzitrone und Herzen. Dazu drei
-  eigene Musik-Loops, 20 neue Sounds, handgezeichnete Münze/Stern/Gamepad/Schloss
-  und 20 % Standardlautstärke für Musik und Systemtöne.
-- **16 neue Produkt-Screenshots** und ein aufgeräumtes, modulares Code-Fundament
-  mit zusätzlichen Golden-Master- und Aufgabentests.
+- **Handgezeichnete Kunst in der ganzen App:** neue Fill-Posen (Jubel,
+  Standard, Rückansicht), alle sechs Fächer-Icons, Haus/Glühbirne/Lautsprecher,
+  Play/Haken/Kreuz/Schloss/Wiederholen/Herz, Bildbibliotheks-Motive,
+  Führerschein-Icons, Badges und Nummernschild, Schneemann- und
+  Organe-Puzzle-Teile, Sticker, Fill-Catcher-Items und die Lemon-Jump-
+  Bruchplattform sind eigene Zeichnungen unter MIT. Alte Fassungen liegen im
+  Archiv `assets/alt/`.
+- **FillCode, zweite Ausbaustufe:** Garten-Spielfeld mit Fill als Figur,
+  Block-Programmleiste mit Einfügemarke, drei Hilfestufen, Vorführung,
+  Level-Karte mit 10 Leveln und Münz-Bonus, vier Code-Sterne-Sticker,
+  „Wiederhole bis Ziel“ und „Wenn-Dann“ in Klasse 4, Winter-Welt,
+  „Bau dein Level“ für Kinder und 18 eigene `code_*`-Töne. Insgesamt
+  **2.262 Aufgaben in 197 Abschnitten**.
+- **Fill Catcher mit Zeituhren:** handgezeichnete Zitrone, Stern, regelmäßige
+  Uhr (+2 s) und seltene Uhr (+10 s) mit eigenem Sound und Leuchteffekt;
+  Lemon Jump zeigt beim Trampolin eine Bounce-Animation und bleibt über
+  200 geprüfte Plattformen sicher erreichbar.
+- **44 Sammel-Sticker**, einheitliche Fächer-Icons in allen Ansichten, eine
+  Karte „Fill unterstützen“ im Elternbereich (Spendenlink folgt) und ein mit
+  dem Finger scrollbares Sticker-Album.
 
 ## Screenshots
 
-Echte Aufnahmen aus Fill 1.4.0 (1280 × 720), aufgenommen mit
+Echte Aufnahmen aus Fill 1.5.0 (1280 × 720), aufgenommen mit
 `tools/_shot_product.gd`:
 
 <img src="store/screenshots/01-hauptmenue.png" alt="Fills Limonaden-Garten: Startbildschirm mit Namensschildern, Wimmel-Tür, Tagesziel, Münzen, Lektionen, Stickern, Spielen und Elternbereich." width="100%">
@@ -83,7 +83,7 @@ Echte Aufnahmen aus Fill 1.4.0 (1280 × 720), aufgenommen mit
     <td width="50%"><img src="store/screenshots/05-tierstimme.png" alt="Sachunterricht: Tierstimme anhören und das richtige Tier auswählen." width="100%"><br><sub>FillSach: echte Tierstimmen hören und Tiere erkennen.</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="store/screenshots/06-code.png" alt="FillCode: 5x5-Raster mit Start, Ziel, Wänden und Programmbefehlen." width="100%"><br><sub>FillCode: Wege programmieren mit Vorwärts, Links, Rechts und Schleifen.</sub></td>
+    <td width="50%"><img src="store/screenshots/06-code.png" alt="FillCode: Fill läuft durch den Garten, das Programm besteht aus Blöcken mit einem Wiederhole-Block, der gerade abläuft." width="100%"><br><sub>FillCode: Wege programmieren mit Blöcken, Wiederholungen und Zitronen sammeln.</sub></td>
     <td width="50%"><img src="store/screenshots/08-minigames.png" alt="Minigame-Auswahl mit Fill Flight, Lemon Jump, Fill Catcher und Fills Wimmelwelt." width="100%"><br><sub>Minigames und Wimmelwelt im Spielplatz.</sub></td>
   </tr>
 </table>
@@ -102,7 +102,7 @@ Echte Aufnahmen aus Fill 1.4.0 (1280 × 720), aufgenommen mit
     <td width="50%"><img src="store/screenshots/11-avatar-editor.png" alt="Avatar-Editor: Dein Profil mit Live-Vorschau, Klasse und Kleidungsauswahl." width="100%"><br><sub>Avatar-Editor: 379 Bausteine, Live-Vorschau und 300 Presets.</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="store/screenshots/12-sticker-album.png" alt="Sticker-Album mit goldenen Sammel-Stickern, NEU-Badges und Fortschritt 13 von 40." width="100%"><br><sub>40 Sammel-Sticker mit Gold-Glanz, NEU-Badges und Münzbelohnung.</sub></td>
+    <td width="50%"><img src="store/screenshots/12-sticker-album.png" alt="Sticker-Album mit goldenen Sammel-Stickern, NEU-Badges und Fortschritt 13 von 44." width="100%"><br><sub>44 Sammel-Sticker mit Gold-Glanz, NEU-Badges und Münzbelohnung.</sub></td>
     <td width="50%"><img src="store/screenshots/13-elternbereich.png" alt="Elternbereich: neuer Bericht mit Zusammenfassung „Lena ist gut dabei!“, Fächerstatus und Stärken." width="100%"><br><sub>Elternbereich: neuer Bericht in Alltagssprache mit Ampel, Fächerstatus und Tipps.</sub></td>
   </tr>
 </table>
@@ -162,7 +162,7 @@ godot --path .
 res://
 ├── ARCHITECTURE.md        Datei-Map, APIs, Save-Schema, Fahrplan
 ├── README.md              diese Anleitung
-├── LICENSE                MIT-Lizenz (Code + eigene Pixelart + eigene Musik)
+├── LICENSE                MIT-Lizenz (Code + eigene Pixelart + Handzeichnungen + eigene Musik)
 ├── NOTICE                 Lizenzübersicht: Code/Musik MIT, Kunst-Assets FAL
 ├── LICENSES/              Volltexte (MIT, OFL, GPL-3.0, Fill Art License) + ART-ASSETS.md + MUSIC.md
 ├── THIRD-PARTY-NOTICES.md Fremdlizenzen und optionale Pakete
@@ -439,18 +439,18 @@ Checkliste:
 > ```bash
 > FILL_KEYSTORE="$HOME/.config/fill/fill-release.keystore" \
 > FILL_KEYSTORE_PASSWORD="$(cat "$HOME/.config/fill/keystore-password.txt")" \
-> GODOT_BIN=/pfad/zu/godot tools/package_releases.sh --with-piper
-> # → dist/fill-1.4.0/ (GitHub-APK, Play-AAB, F-Droid-APK, itch-ZIP, SHA256)
+> GODOT_BIN=/pfad/zu/godot tools/package_releases.sh
+> # → dist/fill-1.5.0/ (GitHub-APK, Play-AAB, F-Droid-APK, itch-ZIP, SHA256)
 > ```
 >
-> Der itch.io-Web-Build enthält das Piper-Paket mit den beiden
-> **Medium-Stimmen** (ca. **247 MB**): Piper-WASM, ONNX Runtime,
-> `de_DE-thorsten-medium` und `en_GB-cori-medium`. Das Paket enthält
-> **espeak-ng (GPLv3+)**; Quellenangebot und Lizenztexte liegen im Build
-> (`SOURCE-OFFER.md`, `LICENSES/`). Für einen rein permissiven Web-Build:
-> `FILL_NO_PIPER=1 tools/build_web.sh` (ca. 43 MB, nur Browser-Stimme).
-> Die Piper-Stimmen werden erst nach der ersten Interaktion geladen;
-> der Seitenstart lädt keine 63-MB-Stimme im Hintergrund.
+> Der Standard-Web-Build ist permissiv (nur Browser-TTS, ca. **118 MB**,
+> ZIP ca. **87 MB**). Optional baut `tools/package_releases.sh --with-piper`
+> den Web-Build mit den beiden **Medium-Piper-Stimmen** (ca. **247 MB**):
+> Piper-WASM, ONNX Runtime, `de_DE-thorsten-medium` und `en_GB-cori-medium`.
+> Das Paket enthält **espeak-ng (GPLv3+)**; Quellenangebot und Lizenztexte
+> liegen im Build (`SOURCE-OFFER.md`, `LICENSES/`). Die Piper-Stimmen werden
+> erst nach der ersten Interaktion geladen; der Seitenstart lädt keine
+> 63-MB-Stimme im Hintergrund.
 
 ### 6.1 Web (HTML5)
 
@@ -565,7 +565,7 @@ In den Presets für Release zusätzlich setzen:
 1. Kostenlosen itch.io-Account erstellen → **Dashboard → Create new project**.
 2. Titel, Beschreibung, Screenshots und Cover hochladen.
 3. **Kind of project:** HTML (für den Web-Build) oder Download (APK).
-4. Web-Build: `fill-1.4.0-itch-web.zip` aus `dist/` im Dashboard hochladen
+4. Web-Build: `fill-1.5.0-itch-web.zip` aus `dist/` im Dashboard hochladen
    („This file will be played in the browser“, Viewport 1280×720) – oder direkt
    per butler: `tools/install_butler.sh`, einmalig `butler login`, dann
    `tools/publish_itch.sh --build --with-apk`. Beim ersten Push die Channels
@@ -579,8 +579,9 @@ In den Presets für Release zusätzlich setzen:
 F-Droid verlangt freie Software; für Artwork sind „less restrictive“ Lizenzen
 möglich, solange die Weitergabe erlaubt ist. Voraussetzungen:
 
-1. **Lizenz:** Der Quellcode, die eigene Pixelart und die eigene Lern-Musik
-   stehen unter der MIT-Lizenz (`LICENSE`, `LICENSES/MUSIC.md`). Die mit
+1. **Lizenz:** Der Quellcode, die eigene Pixelart, die eigenen
+   Handzeichnungen und die eigene Lern-Musik stehen unter der MIT-Lizenz
+   (`LICENSE`, `LICENSES/MUSIC.md`, `LICENSES/ART-ASSETS.md`). Die mit
    Recraft erstellten Kunst-Assets stehen
    unter der Fill Art License 1.0 (`LICENSES/FILL-ART-LICENSE-1.0.txt`):
    Nutzung, Bearbeitung, Weitergabe und kommerzielle Nutzung sind erlaubt;
@@ -624,7 +625,7 @@ abhängige Binärblobs (z. B. Audio) nur mit freier Lizenz aufnehmen.
    - Keine Werbung, keine In-App-Käufe
    - Datensicherheit: „Es werden keine Daten erhoben/übertragen“
    - Inhaltsbewertung: Fragebogen ausfüllen
-5. **Signierung:** AAB aus `dist/fill-1.4.0/fill-1.4.0-play.aab` (oder
+5. **Signierung:** AAB aus `dist/fill-1.5.0/fill-1.5.0-play.aab` (oder
    `tools/package_releases.sh`) in der Play Console unter **App-Bundle**
    hochladen. Der Keystore liegt außerhalb des Repos; Backup nicht vergessen.
 6. **Test:** Interner Testtrack → Tester einladen → Feedback abwarten.
@@ -666,9 +667,11 @@ vollständig lokal. Ein Fortschritts-Reset ist im Elternbereich möglich.
 
 ## 9. Lizenz & Credits
 
-Der **Quellcode, die eigene Pixelart und die eigene Lern-Musik** stehen unter
-der **MIT-Lizenz** (siehe `LICENSE`), soweit in `LICENSES/ART-ASSETS.md` nicht
-anders angegeben. Die Lern-Musik „Fill's Lernzeit“ ist zusätzlich in
+Der **Quellcode, die eigene Pixelart, die eigenen Handzeichnungen und die
+eigene Lern-Musik** stehen unter der **MIT-Lizenz** (siehe `LICENSE`), soweit
+in `LICENSES/ART-ASSETS.md` nicht anders angegeben. Die handgezeichneten
+Icons und Motive des Projektauftraggebers sind MIT; die Sticker mit
+Recraft-Rahmen sind FAL-1.0-Mischkompositionen (Motive MIT). Die Lern-Musik „Fill's Lernzeit“ ist zusätzlich in
 `LICENSES/MUSIC.md` und `assets/audio/music/LICENSE` ausdrücklich als
 MIT-lizenziert eingetragen (Copyright (c) 2026 Fill contributors); das gilt
 auch für die MIDI-Quelle `music_source/fill_study_loop.mid`.
@@ -689,14 +692,15 @@ Lizenztexte liegen unter `LICENSES/` und werden in die Builds kopiert. In der
 App sind sie unter **Elternbereich → Über Fill & Lizenzen** einsehbar; der
 Herkunftsnachweis für die Medien steht in `ASSET_PROVENANCE.md`.
 
-**Die App ist damit „MIT-Code + MIT-Musik + Fill Art License 1.0 für die
-KI-gestützten Illustrationen“ – nicht komplett MIT, weil die Kunst-Assets
-unter der FAL stehen.** Die FAL ist keine OSI-Lizenz; Code und Musik bleiben
+**Die App ist damit „MIT-Code + MIT-Musik + MIT-Handzeichnungen + Fill Art
+License 1.0 für die KI-gestützten Illustrationen und Sticker-Mischkompositionen“
+– nicht komplett MIT, weil die Kunst-Assets unter der FAL stehen.** Die FAL ist keine OSI-Lizenz; Code und Musik bleiben
 OSI-konform MIT.
 
 **Enthalten:**
-- MIT-Lizenz für Code, eigene Pixelart und die Lern-Musik
-  (`LICENSE`, `LICENSES/MUSIC.md`, `assets/audio/music/LICENSE`).
+- MIT-Lizenz für Code, eigene Pixelart, eigene Handzeichnungen und die
+  Lern-Musik (`LICENSE`, `LICENSES/ART-ASSETS.md`, `LICENSES/MUSIC.md`,
+  `assets/audio/music/LICENSE`).
 - Fill Art License 1.0 für die Recraft-Kunst-Assets
   (`LICENSES/FILL-ART-LICENSE-1.0.txt`) und die Dateiliste
   `LICENSES/ART-ASSETS.md`.

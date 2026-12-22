@@ -5,6 +5,18 @@ aktive Bühne ist ein **einziges gebackenes Bild** mit Stand, Fill links
 daneben und sieben leeren Schildern; Text, Icons, Fortschritt und
 Klickflächen werden in Godot darübergelegt.
 
+> **Altbestand (19.12.2026, ergänzt 22.12.2026):** Nicht mehr aktive Bühnen,
+> Kandidaten, alte Welt-Requisiten/Layer, flache Icons und Platzhalter wurden
+> nach `assets/alt/ui/home/` verschoben (siehe `assets/alt/README.md`). Die
+> aktiven Bühnen- und Generator-Eingaben (`home_bg_garden_mainmenu*.webp`,
+> `limonadenstand.png`, `fill_standard_drawn.png`, `world/cta_weiter.png`,
+> `source/mainmenu_outpaint_*`) bleiben hier. Am 22.12.2026 wurden die
+> frühere Recraft-Cheer-Pose (`fill_cheer_watercolor.png`) und die alten
+> Fassungen von `home_bg_garden_mainmenu_baked.webp` bzw.
+> `home_bg_garden_mainmenu_bleed.webp` unter `assets/alt/ui/home/` archiviert;
+> die aktive Fill-Pose im Hauptmenü ist jetzt die handgezeichnete
+> Standard-Pose (`fill_standard_drawn.png`, MIT, aus `fillStandard`).
+
 ## Aktive Bühne
 
 | Datei | Größe | Verwendung |
@@ -14,14 +26,11 @@ Klickflächen werden in Godot darübergelegt.
 | `source/mainmenu_outpaint_input.webp` | 1728×972 | Eingabe fürs Weitermalen: Bühne 1280×720 mittig auf weißem Rand |
 | `home_bg_garden_mainmenu_baked.webp` | 2752×1536 | 16:9-Sicherheitsbereich der Hauptmenü-Bühne: ausgewähltes Gartenbild mit sechs leeren Schildern + Stand/Fill/leerem Weiter-Schild – ohne Schrift/Icons/UI |
 | `home_bg_garden_mainmenu.webp` | 2752×1536 | ausgewähltes Quellbild mit den sechs leeren Schildern (ohne Stand/Fill/CTA) |
-| `home_bg_garden_baked.webp` | 2560×1440 | vorherige Baked Stage, nur noch Altbestand |
-| `home_bg_garden.webp` | 2560×1440 | saubere Quell-Bühne ohne Stand/Fill/Schilder/UI |
 | `limonadenstand.png` | 1024×1024, transparent | Quell-Asset für den Stand |
-| `fill_cheer_watercolor.png` | 513×640, transparent | eng zugeschnittene Cheer-Pose der neuen Wasserfarben-Fill-Serie |
+| `fill_standard_drawn.png` | 513×640, transparent | handgezeichnete Standard-Pose (`fillStandard`, MIT, 22.12.2026); Quell-Asset für die Home-Bühne, frühere Recraft-Cheer-Pose unter `assets/alt/ui/home/` |
 | `world/cta_weiter.png` | 1421×742, transparent | Quell-Asset für das leere Weiter-Schild |
 | `world/brush_dab.png` | 128×128 | Wasserfarben-Kreis für optionale Icon-Medaillons |
-| `icons/*.png` | 512×512, transparent | ältere, flache Fächer-Icons (weiterhin als Alternativen im Repo) |
-| `icons/animated/*.png` | 481×512 – 512×355, transparent | **aktive** sechs Wasserfarben-Fächer-Icons, tight zugeschnitten und leicht nachgeschärft |
+| `icons/animated/*.png` | ca. 391×512 – 512×480, transparent | **aktive** Fächer-Icons: alle sechs handgezeichnet (Deutsch, Englisch, Mathe, Sachunterricht, Medien, Code als Laptop), mit 29 px Rand; alte Wasserfarben-Icons und Rohquellen unter `assets/alt/ui/home/icons/animated/` |
 | `icons/animated/source/` | 1024×1024 | Recraft-Rohbilder und Freisteller (nicht im Build, `.gdignore`) |
 | `world/glow_soft.png` | 512×512 | Fokus-/Hover-Glow der Code-Overlays |
 | `tools/generate_home_mainmenu_stage.py` | – | reproduzierbare Komposition der aktiven Hauptmenü-Bühne |
@@ -108,24 +117,36 @@ ist die bisherige Szene; der Rand besteht aus gespiegelten, weichgezeichneten
 Bildkanten. Dadurch füllt der Hintergrund 16:9, 16:10, 4:3 und 20:9, ohne dass
 die Szene doppelt erscheint oder HUD/Schalter beschnitten werden.
 
-## Quell- und Alternativ-Assets
+## Aktive Quell-Assets
 
 | Datei | Größe | Verwendung |
 |---|---|---|
-| `world/button_*.png` | Requisitengröße | Quell-Requisiten der alten Baked Stage; nicht mehr die aktiven Hauptmenü-Schilder |
+| `source/mainmenu_outpaint_recraft.webp`, `source/mainmenu_outpaint_input.webp` | 4096×2286 / 1728×972 | Recraft-Rohbild und Eingabe für den gemalten Rand (nicht im Build, `.gdignore`) |
 | `world/cta_weiter.png` | 1421×742 | Quelle für das aktive leere Weiter-Schild |
-| `world/plate_*.png` | 140×36 – 340×114 | **Alternative:** Wasserfarben-Platten, nicht im aktiven Home |
-| `world/foreground_*.png` | – | Quell-Layer der alten Baked Stage |
-| `world/shadow_*.png`, `shadow_soft.png`, `nail_iron.png` | – | Quell-Schatten/Nagel der alten Baked Stage |
-| `sign_frame_wood.png` | 512×573, transparent | älterer modularer Holzschild-Rahmen; für andere Screens |
-| `ornament_leaf.png` | 128×128, transparent | Blatt-Ornament für ältere Screens |
-| `garden_bg_watercolor.webp` | 2752×1536 | ältere belebte Karte, Alternativ-Kandidat |
-| `candidates/garden_bg_watercolor_b.webp` | 2752×1536 | alternative belebte Karte |
-| `candidates/home_bg_garden_signs_blank.webp` | 2752×1536 | **ausgewähltes Quellbild**; als `home_bg_garden_mainmenu.webp` übernommen |
-| `candidates/home_bg_garden_signs_blank_with_cta.webp` | 2752×1536 | früherer KI-Kandidat mit Halbkreis + Weiter-Schild, nicht aktiv |
-| `candidates/sach_fallen_log_sign_blank.png` | 640×288, transparent | Fallen-Log-Kandidat; nicht im ausgewählten Hauptmenü aktiv |
-| `candidates/fill_point_watercolor.png` | 398×512, transparent | Zeige-Pose der neuen Wasserfarben-Serie als Kandidat für Lektionsbühnen |
-| `garden_bg.png`, `garden_foreground.png`, `location_*.png` | – | alte Platzhalter/Fallbacks |
+| `sign_frame_wood.png` | 512×573, transparent | älterer modularer Holzschild-Rahmen; für `HomeSignButton`/andere Screens |
+| `ornament_leaf.png` | 128×128, transparent | Blatt-Ornament (u. a. für `HomeSignOverlay`) |
+
+## Archivierter Altbestand (`assets/alt/ui/home/`)
+
+Die folgenden früheren Dateien sind nicht mehr im aktiven Spiel oder in den
+aktiven Generatoren referenziert und wurden am 19.12.2026 nach
+`assets/alt/ui/home/` verschoben:
+
+- `home_bg_garden.webp`, `home_bg_garden2.png`, `home_bg_garden_baked.webp`:
+  frühere Bühnen
+- `garden_bg.png`, `garden_foreground.png`, `location_*.png`: alte
+  Platzhalter/Fallbacks
+- `garden_bg_watercolor.webp` und `candidates/*`: frühere Karten- und
+  Poskandidaten (inklusive des ausgewählten Quellbilds
+  `candidates/home_bg_garden_signs_blank.webp`, das als
+  `home_bg_garden_mainmenu.webp` übernommen wurde)
+- `world/button_*.png`, `world/plate_*.png`, `world/shadow_*.png`,
+  `world/foreground_*.png`, `world/nail_iron.png`: alte Welt-Requisiten und
+  Layer der früheren Baked Stage
+- `icons/*.png`: ältere, flache Fächer-Icons
+- `icons/animated/code.png`, `icons/animated/code_gear.png`: nicht verwendete
+  Icon-Alternativen; ihre Rohquellen und Freisteller (`code-*`, `code_gear-*`)
+  liegen ebenfalls archiviert unter `assets/alt/ui/home/icons/animated/source/`
 
 ## Austausch-Regeln
 
@@ -157,42 +178,54 @@ die Szene doppelt erscheint oder HUD/Schalter beschnitten werden.
   („Weiter mit Mathe?“).
 - **Sachunterricht:** Im ausgewählten Bild ist es der Stumpf-Schild; die
   optionale Beschriftung ist zweizeilig („Sach- / unterricht“), damit sie in
-  die kleine Fläche passt. Der Fallen-Log-Kandidat ist separat vorhanden, aber
-  nicht aktiv.
+  die kleine Fläche passt. Der Fallen-Log-Kandidat ist archiviert
+  (`assets/alt/ui/home/candidates/sach_fallen_log_sign_blank.png`) und nicht
+  aktiv.
 - **Englisch/Code:** Das größere untere Wandbrett trägt Englisch, das kleinere
   obere Wandbrett Code. Beide zeigen aktuell nur ihr Icon; Code nutzt den
   kleinen Laptop mit `<`/`>` auf dem Schirm, Englisch den Globus mit
   Sprechblase.
-- **Icons:** Die aktiven Fächer-Icons liegen unter `icons/animated/` als
-  tight zugeschnittene Wasserfarben-PNGs. Die älteren flachen Icons unter
-  `icons/*.png` sind weiterhin als Alternativen vorhanden
-  (`tools/generate_home_icons.py`, MIT).
+- **Icons:** Alle sechs aktiven Fächer-Icons unter `icons/animated/` sind
+  handgezeichnete PNGs (Originale unter `assets/ui/source/`): Deutsch (Buch),
+  Englisch (Erde + Sprechblase), Mathe (Abakus), Sachunterricht (Lupe +
+  Blatt), Medien (Kamera) und Code (Laptop). Die älteren flachen Icons, die
+  früheren Wasserfarben-Icons samt Rohquellen und die nicht verwendeten
+  Alternativen liegen unter `assets/alt/ui/home/`.
 - **Animationen:** `HomeSignOverlay.play_showcase()` spielt pro Schild eine
   eigene kurze Bewegung; `HomeView._start_attention_loop()` taktet sie
   nacheinander. Reduced Motion schaltet sie ab.
 - **HUD:** dynamisch in Godot; nicht in die Bühne backen.
 - **Fill/Stand:** im gebackenen Bild; Fill hat eine unsichtbare Klickfläche.
 - Die Quell-Requisiten und die Bühne sind **Recraft-KI-Assets**; Herkunft und
-  Credits stehen in `ASSET_PROVENANCE.md`. Die neuen Fächer-Icons sind
-  ebenfalls Recraft-Assets (FAL); die älteren flachen Icons und
-  Wasserfarben-Kreise sind eigene, deterministische Pillow-Artefakte (MIT).
-- **Lizenz:** Die Recraft-basierten Bühnen, Requisiten, Icons und Fill-Posen
+  Credits stehen in `ASSET_PROVENANCE.md`. Die sechs aktiven Fächer-Icons
+  sind eigene Handzeichnungen (MIT), ebenso die älteren flachen Icons und
+  Wasserfarben-Kreise (Pillow, MIT).
+- **Lizenz:** Die handgezeichnete Fill-Pose `fill_standard_drawn.png` steht
+  unter MIT; die Recraft-basierten Bühnen, Requisiten und übrigen Fill-Posen
   stehen unter der Fill Art License 1.0
-  (`../../../LICENSES/FILL-ART-LICENSE-1.0.txt`); eigene Icons/Layer unter MIT.
+  (`../../../LICENSES/FILL-ART-LICENSE-1.0.txt`);
+  die handgezeichneten Icons und eigenen Layer unter MIT.
   Der gelieferte Limonadenstand ist separat freizugeben. Dateiliste:
   `../../../LICENSES/ART-ASSETS.md`.
 
-Reproduktion:
+Reproduktion der aktiven Home-Bühne:
 
 ```bash
 python3 tools/generate_home_mainmenu_stage.py
-python3 tools/generate_home_baked_stage.py
-python3 tools/generate_home_assets.py
-python3 tools/generate_home_icons.py
-python3 tools/generate_home_world_layers.py
+python3 tools/generate_home_painted_bleed.py
 ```
 
-Die sechs aktiven Wasserfarben-Icons unter `icons/animated/` werden mit
-Recraft erzeugt (Rohbilder in `icons/animated/source/`) und anschließend
-zugeschnitten/nachgeschärft. Die genauen Prompts, Credits und Freisteller
-stehen in `ASSET_PROVENANCE.md`.
+Die Skripte `generate_home_baked_stage.py`, `generate_home_assets.py`,
+`generate_home_icons.py` und `generate_home_world_layers.py` gehören zum
+archivierten Altbestand; ihre früheren Ergebnisse liegen unter
+`assets/alt/ui/home/`.
+
+Alle sechs handgezeichneten Icons werden aus ihren Originalen in
+`assets/ui/source/` (`.gdignore`) auf ca. 454 px Inhaltsbreite gebracht und
+mit 29 px transparentem Rand versehen; die Kombinationen Englisch (Erde +
+Sprechblase) und Sachunterricht (Lupe + Blatt) sind Pillow-Kompositionen.
+Für den Laptop liegt das Original unter
+`assets/ui/source/laptop_drawn_original.png` (Scan
+`assets/scan/scan0020/Laptop.png`). Die früheren Wasserfarben-Rohbilder
+liegen unter `assets/alt/ui/home/icons/animated/source/`. Genaue Herkunft
+und Credits stehen in `ASSET_PROVENANCE.md`.

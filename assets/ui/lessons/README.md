@@ -12,7 +12,7 @@ werden in Godot darübergelegt.
 | `lesson_room_bleed.webp` | 3456×1944 | übergroßer Hintergrund mit gespiegeltem, weichem Rand für 16:10, 4:3 und 20:9 |
 | `lesson_card.png` | 1024×600, transparent | Wasserfarben-Papier für die Lektionskarten; der Gold-Shine liegt als Shader darüber |
 | `source/lesson_room_recraft_a.webp` | 1344×768 | gewählter Recraft-Entwurf (Quelle) |
-| `source/lesson_room_recraft_b.webp` | 1344×768 | verworfener Recraft-Entwurf |
+| `assets/alt/ui/lessons/source/lesson_room_recraft_b.webp` | 1344×768 | verworfener Recraft-Entwurf (archiviert) |
 
 ## Regeln
 

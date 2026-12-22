@@ -72,6 +72,25 @@ func _run() -> void:
 			overlay = dashboard.get("_credits_overlay")
 			if overlay != null and is_instance_valid(overlay):
 				errors.append("Credits-Overlay schließt nicht.")
+		# Spendenhinweis im Elternbereich: Text, Knopf und Hinweis ohne eingetragenen Link.
+		var donate_button: Button = dashboard.get("_donate_button")
+		var donate_text: Label = null
+		for label in dashboard.find_children("*", "Label", true, false):
+			if str(label.name) == "DonationText":
+				donate_text = label
+		if donate_text == null or not "Hobbyprojekt" in donate_text.text:
+			errors.append("Spendenhinweis fehlt im Elternbereich.")
+		if donate_button == null:
+			errors.append("Spenden-Knopf fehlt im Elternbereich.")
+		else:
+			donate_button.emit_signal("pressed")
+			var donate_hint := dashboard.get("_donate_hint") as Label
+			var donate_url := str(dashboard.get_script().DONATION_URL)
+			if donate_url.is_empty():
+				if donate_hint == null or not donate_hint.visible or not "noch ergänzt" in donate_hint.text:
+					errors.append("Spenden-Knopf ohne Link zeigt keinen Hinweis.")
+			else:
+				errors.append("Spendenlink ist gesetzt – bitte Spendenhinweis im Test prüfen: %s" % donate_url)
 		# Pausen-Banner baut sich auf und schließt wieder.
 		var reminder: Variant = root.get_node_or_null("/root/BreakReminder")
 		if reminder == null:

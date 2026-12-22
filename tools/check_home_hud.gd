@@ -64,6 +64,27 @@ func _run() -> void:
 		return
 	if bar.size.y < MIN_BAR:
 		failures.append("HUD-Leiste zu niedrig: %.1f" % bar.size.y)
+	if bar.size.y > 82.5:
+		failures.append("HUD-Leiste durch größere Tagesziel-Zitronen gewachsen: %.1f" % bar.size.y)
+	var daily_lemons: Array = home.get("_daily_lemons")
+	if daily_lemons.size() != 10:
+		failures.append("Tagesziel zeigt %d statt 10 Zitronen." % daily_lemons.size())
+	for lemon_value in daily_lemons:
+		var lemon := lemon_value as TextureRect
+		if lemon == null or lemon.texture == null or lemon.texture.resource_path != "res://assets/ui/icon_zitrone_gezeichnet.png":
+			failures.append("Tagesziel nutzt nicht die handgezeichnete Zitrone mit Krone.")
+			break
+		if lemon.texture_filter != CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS:
+			failures.append("Tagesziel-Zitrone wird nicht linear mit Mipmaps gefiltert.")
+			break
+		if lemon.custom_minimum_size.x < 40.0 or lemon.custom_minimum_size.y < 40.0:
+			failures.append("Tagesziel-Zitrone ist zu klein: %s" % str(lemon.custom_minimum_size))
+			break
+	var lessons_icon := home.get_node_or_null("HudLayer/HudBar/Margin/Row/Right/LessonsButton/Box/Icon") as TextureRect
+	if lessons_icon == null or lessons_icon.texture == null or lessons_icon.texture.resource_path != "res://assets/ui/icon_lektionen_gezeichnet.png":
+		failures.append("Lektionen-Button nutzt nicht das handgezeichnete Buch-Icon.")
+	elif lessons_icon.texture_filter != CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS:
+		failures.append("Lektionen-Buch-Icon wird nicht linear mit Mipmaps gefiltert.")
 	var icon_buttons: Array[Button] = []
 	for tooltip in ["Sticker", "Spielplatz", "Meine Lektionen (0)"]:
 		var button := _find_button_by_tooltip(bar, tooltip)

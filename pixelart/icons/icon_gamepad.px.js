@@ -1,6 +1,6 @@
 // icon_gamepad – 32×32 UI-Icon (Spielplatz/Spielen), eigene Pixelart (MIT).
 // Build (pxl): node <pxl>/bin/pxl.js build pixelart/icons/icon_gamepad.px.js --only icon_gamepad
-// Ergebnis: out/sprites/icon_gamepad.png (32×32) nach assets/ui/icon_gamepad.png kopieren.
+// Ergebnis: out/sprites/icon_gamepad.png (32×32) nach assets/alt/ui/icon_gamepad.png kopieren (Altbestand).
 pal({
   k: "#174952", // outline / deep teal
   d: "#4BA3A1", // mid teal shade

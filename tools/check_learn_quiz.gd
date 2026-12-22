@@ -107,6 +107,10 @@ func _run() -> void:
 		if knowledge == null or not knowledge.visible:
 			errors.append("Wissen-Button fehlt oder ist unsichtbar.")
 		else:
+			if knowledge.icon == null or knowledge.icon.resource_path != "res://assets/ui/icon_wissen_gezeichnet.png":
+				errors.append("Wissen-Button nutzt nicht das handgezeichnete Buch-Icon.")
+			if knowledge.texture_filter != CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS:
+				errors.append("Wissen-Buch-Icon wird nicht linear mit Mipmaps gefiltert.")
 			knowledge.pressed.emit()
 			await process_frame
 			await process_frame

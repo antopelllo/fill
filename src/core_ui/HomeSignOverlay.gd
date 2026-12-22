@@ -385,6 +385,7 @@ func _spawn_fx(kind: String, offset: Vector2, drift: Vector2) -> void:
 		"leaf":
 			var leaf := TextureRect.new()
 			leaf.texture = LEAF_TEXTURE
+			leaf.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 			leaf.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 			leaf.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 			leaf.size = Vector2(14, 14)

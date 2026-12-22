@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 """Erzeugt abgeleitete Welt-Layer für den Home-Screen.
 
-Die Datei ist bewusst getrennt von den Platzhalter-Zeichnungen, weil sie aus
-vorhandenen Assets arbeitet:
+Die alten Welt-Layer der früheren Baked Stage sind archiviert und werden aus
+den archivierten Quellen unter `assets/alt/ui/home/` reproduziert:
 
 - verlängert den Mathe-Pfosten aus `button_mathe.png` zu `button_mathe_long.png`
 - erzeugt weiche Wandschatten für Deutsch, Englisch und Programmieren
 - schneidet Vordergrund-Zitronen und -Blumen aus der Home-Bühne, damit die
   Schilder dahinter eingebettet wirken
-- zeichnet den Niet/Nagel für das Deutsch-Seil, den Wasserfarben-Icon-Kreis
-  und einen weichen Bodenschatten
+- zeichnet den Niet/Nagel für das Deutsch-Seil und einen weichen Bodenschein
+- zeichnet den aktiven Wasserfarben-Icon-Kreis `brush_dab.png` weiterhin unter
+  `assets/ui/home/world/`
 
 Aufruf:
     python3 tools/generate_home_world_layers.py
@@ -24,7 +25,9 @@ from PIL import Image, ImageDraw, ImageFilter
 ROOT = Path(__file__).resolve().parents[1]
 HOME = ROOT / "assets" / "ui" / "home"
 WORLD = HOME / "world"
-BACKGROUND = HOME / "home_bg_garden.webp"
+ARCHIVE = ROOT / "assets" / "alt" / "ui" / "home"
+ARCHIVE_WORLD = ARCHIVE / "world"
+BACKGROUND = ARCHIVE / "home_bg_garden.webp"
 
 
 def _hash01(x: int, y: int, seed: int) -> float:
@@ -38,7 +41,7 @@ def _hash01(x: int, y: int, seed: int) -> float:
 
 def make_math_post() -> None:
     """Verlängert den kurzen Pfosten unter dem Mathe-Kranz zu einem Bodenpfosten."""
-    source_path = WORLD / "button_mathe.png"
+    source_path = ARCHIVE_WORLD / "button_mathe.png"
     source = Image.open(source_path).convert("RGBA")
     width, height = source.size
     target_height = 1400
@@ -106,18 +109,18 @@ def make_math_post() -> None:
             shade = 0.82 + 0.18 * (1.0 - progress)
             pixels[x, y] = (round(red * shade), round(green * shade), round(blue * shade), 255)
 
-    result.save(WORLD / "button_mathe_long.png")
-    print("  assets/ui/home/world/button_mathe_long.png")
+    result.save(ARCHIVE_WORLD / "button_mathe_long.png")
+    print("  assets/alt/ui/home/world/button_mathe_long.png")
 
 
 def make_shadow(source_name: str, target_name: str, blur: float, strength: float) -> None:
-    source = Image.open(WORLD / source_name).convert("RGBA")
+    source = Image.open(ARCHIVE_WORLD / source_name).convert("RGBA")
     alpha = source.getchannel("A").filter(ImageFilter.GaussianBlur(blur))
     alpha = alpha.point(lambda value: int(value * strength))
     shadow = Image.new("RGBA", source.size, (34, 22, 14, 0))
     shadow.putalpha(alpha)
-    shadow.save(WORLD / target_name)
-    print("  assets/ui/home/world/" + target_name)
+    shadow.save(ARCHIVE_WORLD / target_name)
+    print("  assets/alt/ui/home/world/" + target_name)
 
 
 def make_foreground(name: str, box: tuple[int, int, int, int]) -> None:
@@ -134,8 +137,8 @@ def make_foreground(name: str, box: tuple[int, int, int, int]) -> None:
             if edge < feather:
                 mask_pixels[px, py] = int(255 * edge / feather)
     crop.putalpha(mask)
-    crop.save(WORLD / name)
-    print("  assets/ui/home/world/" + name)
+    crop.save(ARCHIVE_WORLD / name)
+    print("  assets/alt/ui/home/world/" + name)
 
 
 def make_brush_dab() -> None:
@@ -170,7 +173,7 @@ def make_brush_dab() -> None:
             pixels[x, y] = (value, value, value, alpha)
     image = image.filter(ImageFilter.GaussianBlur(0.5))
     image.save(WORLD / "brush_dab.png")
-    print("  assets/ui/home/world/brush_dab.png")
+    print("  assets/ui/home/world/brush_dab.png (aktiv)")
 
 
 def make_nail() -> None:
@@ -185,8 +188,8 @@ def make_nail() -> None:
     draw.line((16, 9, 16, 22), fill=(43, 43, 38, 255), width=2)
     draw.line((10, 15, 22, 17), fill=(43, 43, 38, 255), width=2)
     draw.line((8, 8, 13, 11), fill=(198, 194, 172, 180), width=2)
-    image.save(WORLD / "nail_iron.png")
-    print("  assets/ui/home/world/nail_iron.png")
+    image.save(ARCHIVE_WORLD / "nail_iron.png")
+    print("  assets/alt/ui/home/world/nail_iron.png")
 
 
 def make_soft_shadow() -> None:
@@ -201,12 +204,13 @@ def make_soft_shadow() -> None:
             if distance < 1.0:
                 alpha = int(120 * (1.0 - distance) ** 2)
                 pixels[x, y] = (34, 22, 14, alpha)
-    image.save(WORLD / "shadow_soft.png")
-    print("  assets/ui/home/world/shadow_soft.png")
+    image.save(ARCHIVE_WORLD / "shadow_soft.png")
+    print("  assets/alt/ui/home/world/shadow_soft.png")
 
 
 def main() -> None:
     WORLD.mkdir(parents=True, exist_ok=True)
+    ARCHIVE_WORLD.mkdir(parents=True, exist_ok=True)
     make_math_post()
     make_shadow("button_deutsch.png", "shadow_deutsch.png", blur=10, strength=0.55)
     make_shadow("button_englisch.png", "shadow_englisch.png", blur=14, strength=0.60)

@@ -14,6 +14,9 @@ const MY_LESSONS_SCENE := preload("res://src/core_ui/MyLessonsView.tscn")
 
 const GLOW_TEXTURE := preload("res://assets/ui/home/world/glow_soft.png")
 const ICON_LEMON := preload("res://assets/ui/icon_lemon.png")
+const ICON_DAILY_LEMON := preload("res://assets/ui/icon_zitrone_gezeichnet.png")
+const DAILY_LEMON_SIZE := 40.0
+const DAILY_LEMON_GAP := 4.0
 
 const ATTENTION_ORDER := [
 	"fill_deutsch",
@@ -220,14 +223,16 @@ func _setup_daily_lemons() -> void:
 		child.queue_free()
 	_daily_lemons.clear()
 	var goal := maxi(1, SaveManager.get_daily_goal())
-	var width := maxf(270.0, _daily_section.custom_minimum_size.x)
-	var edge := clampf(floor((width - 3.0 * float(goal - 1)) / float(goal)), 12.0, 26.0)
+	var needed := DAILY_LEMON_SIZE * float(goal) + DAILY_LEMON_GAP * float(goal - 1)
+	var width := maxf(needed, _daily_section.custom_minimum_size.x)
+	var edge := clampf(floor((width - DAILY_LEMON_GAP * float(goal - 1)) / float(goal)), 12.0, DAILY_LEMON_SIZE)
 	for index in goal:
 		var lemon := TextureRect.new()
 		lemon.custom_minimum_size = Vector2(edge, edge)
 		lemon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		lemon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		lemon.texture = ICON_LEMON
+		lemon.texture = ICON_DAILY_LEMON
+		FillTheme.apply_icon_filter(lemon, ICON_DAILY_LEMON)
 		lemon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_daily_lemons_box.add_child(lemon)
 		_daily_lemons.append(lemon)

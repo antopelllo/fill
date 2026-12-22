@@ -5,6 +5,7 @@ const PLAYER_POOL_SIZE := 6
 const ANIMAL_DIR := "res://assets/audio/animals/"
 const SOUND_DIR := "res://assets/audio/sounds/"
 const MINIGAME_DIR := "res://assets/audio/minigames/"
+const CODE_DIR := "res://assets/audio/code/"
 
 var _players: Array[AudioStreamPlayer] = []
 var _next_player := 0
@@ -34,6 +35,17 @@ func play(sound_name: String, extra_volume_db: float = 0.0) -> void:
 
 ## Spielt eine Tierstimme oder ein Geräusch aus data/animal_sounds.json
 ## (z. B. "hund", "auto", "feuerwehrmann"). Ohne Datei passiert nichts.
+## Spielt einen FillCode-Ton (`code_*`). Fehlt die Datei, läuft stattdessen der
+## Ersatzton `fallback` (ein eingebauter Name) mit `fallback_db`.
+func play_code(sound_name: String, fallback: String = "click", fallback_db: float = 0.0, extra_volume_db: float = 0.0) -> void:
+	var stream := _get_stream(sound_name)
+	if stream != null:
+		_play_stream(stream, extra_volume_db)
+		return
+	if not fallback.is_empty():
+		play(fallback, fallback_db)
+
+
 func play_animal(sound_id: String, extra_volume_db: float = 0.0) -> void:
 	var stream := _get_animal_stream(sound_id)
 	if stream == null:
@@ -255,6 +267,13 @@ func _load_custom_stream(sound_name: String) -> AudioStream:
 	# Mini-Game-Sounds liegen gebündelt in assets/audio/minigames/ (Namen
 	# beginnen mit "mg_"), damit sie nicht die allgemeinen Built-in-Töne
 	# für Lektionen und UI überschreiben.
+	if sound_name.begins_with("code_"):
+		for extension in ["ogg", "wav"]:
+			var code_path := "%s%s.%s" % [CODE_DIR, sound_name, extension]
+			if ResourceLoader.exists(code_path):
+				var code_resource := load(code_path)
+				if code_resource is AudioStream:
+					return code_resource as AudioStream
 	for extension in ["ogg", "wav"]:
 		var minigame_path := "%s%s.%s" % [MINIGAME_DIR, sound_name, extension]
 		if ResourceLoader.exists(minigame_path):

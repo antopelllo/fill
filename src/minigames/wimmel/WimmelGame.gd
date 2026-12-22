@@ -196,10 +196,13 @@ func _build_ui() -> void:
 	top_bar.add_theme_constant_override("separation", 8)
 	root.add_child(top_bar)
 
-	var back_button := _make_button("←", FillTheme.WHITE, FillTheme.TEAL_DEEP, 46)
+	var back_button := _make_button("", FillTheme.WHITE, FillTheme.TEAL_DEEP, 50)
+	back_button.name = "BackButton"
+	back_button.custom_minimum_size = Vector2(56, 50)
 	back_button.tooltip_text = "Zurück"
 	back_button.accessibility_name = "Zurück"
 	back_button.pressed.connect(_on_back_pressed)
+	GameKit.add_home_icon(back_button, 5.0)
 	top_bar.add_child(back_button)
 
 	_title_label = Label.new()
@@ -1241,6 +1244,7 @@ func _refresh_tray() -> void:
 		if found:
 			var check := TextureRect.new()
 			check.texture = CHECK_ICON
+			FillTheme.apply_icon_filter(check, CHECK_ICON)
 			check.custom_minimum_size = Vector2(26, 26)
 			check.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 			check.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -1310,6 +1314,7 @@ func _refresh_listen_tray() -> void:
 		box.add_child(icon_wrap)
 		var icon := TextureRect.new()
 		icon.texture = CHECK_ICON if found else SPEAKER_ICON
+		FillTheme.apply_icon_filter(icon, icon.texture)
 		icon.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED

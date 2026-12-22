@@ -1,9 +1,10 @@
 # Third-Party Notices – Fill
 
-Der **Quellcode, die eigene Pixelart und die Texte** stehen unter der
-**MIT-Lizenz** (siehe `LICENSE`). Die mit Recraft erstellten Kunst-Assets
-(Fill-Posen, Home-Bühnen, Führerschein- und Zertifikatsbilder,
-Welt-Requisiten) stehen unter der **Fill Art License 1.0**
+Der **Quellcode, die eigene Pixelart, die Handzeichnungen und die Texte**
+stehen unter der **MIT-Lizenz** (siehe `LICENSE`). Die mit Recraft erstellten
+Kunst-Assets (die verbliebenen Wasserfarben-Fill-Posen, Home-Bühnen,
+Führerschein- und Zertifikatsbilder, Welt-Requisiten) stehen unter der
+**Fill Art License 1.0**
 (`LICENSES/FILL-ART-LICENSE-1.0.txt`). Diese Lizenz erlaubt Nutzung,
 Bearbeitung, Weitergabe und kommerzielle Nutzung, untersagt aber das Training
 von KI-Modellen mit den Assets. Die vollständige Dateiliste, Modelle und
@@ -26,7 +27,7 @@ Die folgenden Bestandteile gehören Dritten und stehen unter eigenen Lizenzen.
 | Tierstimmen | `assets/audio/animals/` | CC0 1.0, Public Domain, CC BY 3.0, CC BY 4.0 | Quellen, Urheber und Lizenzen: `LICENSES/ANIMAL-SOUNDS.md`, maschinenlesbar: `data/animal_sounds.json` |
 | Geräusche | `assets/audio/sounds/` | CC0 1.0 | Quellen und Lizenzen: `LICENSES/SOUNDS.md`, maschinenlesbar: `data/animal_sounds.json` |
 | Wimmel-Suchgeräusche | `assets/audio/wimmel/` (9 weitere Töne aus `animals/` und `sounds/` wiederverwendet) | CC0 1.0, CC BY-SA 3.0, CC BY-SA 4.0, Public Domain | Quellen, Urheber, Bearbeitung und Lizenz pro Datei: `LICENSES/WIMMEL_SOUNDS.md` |
-| Recraft-basierte Kunst-Assets | `assets/mascot/`, `assets/ui/home/`, `assets/ui/fuehrerschein/`, `assets/ui/minigames/`, `assets/wimmel/` | Fill Art License 1.0 | Dateiliste: `LICENSES/ART-ASSETS.md`; Nutzung/Weitergabe erlaubt, kein KI-Training |
+| Recraft-basierte Kunst-Assets | `assets/mascot/` (nur die verbliebenen FAL-Posen), `assets/ui/home/`, `assets/ui/fuehrerschein/`, `assets/ui/minigames/`, `assets/wimmel/` | Fill Art License 1.0 | Dateiliste: `LICENSES/ART-ASSETS.md`; Nutzung/Weitergabe erlaubt, kein KI-Training |
 
 Die eigene Lern-Musik „Fill's Lernzeit“ ist keine Fremdkomponente. Sie ist
 eine vollständig synthetische Eigenproduktion und steht unter **MIT**
@@ -34,8 +35,10 @@ eine vollständig synthetische Eigenproduktion und steht unter **MIT**
 
 ## Recraft-basierte Kunst-Assets
 
-Die Fill-Posen, Home-Bühnen, Führerschein- und Zertifikatsbilder, die
-Welt-Requisiten, die drei Mini-Game-Hintergründe sowie die fünf Wimmel-Szenen
+Die Wasserfarben-Fill-Posen (außer den drei seit 22.12.2026 handgezeichneten
+Posen `fill_cheer`, `fill_idle`, `fill_back`), Home-Bühnen,
+Führerschein- und Zertifikatsbilder, die Welt-Requisiten, die drei
+Mini-Game-Hintergründe sowie die fünf Wimmel-Szenen
 („Am Hafen“, „Wald und Wiese“, „Unsere Stadt“, „Wasser, Energie und Klima“,
 „Medienwerkstatt“; Recraft `image_edit` mit `nano_banana_pro_4k`) wurden im
 Dezember 2026 mit **Recraft** auf einem **Basic-/Paid-Plan** erstellt. Die zusätzlichen
@@ -150,19 +153,33 @@ durchgeführt und wird vor einer kommerziellen Veröffentlichung empfohlen.
 ## Herkunft der Medien
 
 - `assets/ui/animals/`, `assets/ui/pictures/`, `assets/ui/place/`,
-  `assets/ui/subjects/`, `assets/ui/profile/`: eigene Pixelart, mit Aseprite
+  `assets/alt/ui/subjects/`, `assets/ui/profile/`: eigene Pixelart, mit Aseprite
   bzw. deterministischen Pillow-Skripten erstellt; die `.aseprite`-Quellen
-  liegen, soweit vorhanden, daneben.
-- `assets/mascot/**` (Wasserfarben-Serie inkl. `.aseprite`-Arbeitsquellen) und
-  die Recraft-basierten Home-/Führerschein-Assets: **Fill Art License 1.0**;
-  Dateiliste und Herkunft in `LICENSES/ART-ASSETS.md`.
+  liegen, soweit vorhanden, daneben. Die Schneemann-Puzzle-Teile unter
+  `assets/ui/place/snowman/` und die Organe-Teile
+  `assets/ui/place/organs/{brain,heart,lungs,stomach}.png` sind seit 22.12.2026
+  handgezeichnete Zeichnungen des Projektauftraggebers (MIT; Originale unter
+  `assets/ui/source/`).
+- `assets/mascot/**`: Die verbliebenen Wasserfarben-Posen (`fill_wave`,
+  `fill_sad`, `fill_thinking`, `fill_sign`, `fill_point`), die Mini-Game-Posen
+  (`fill_flight`, `fill_run_side`, `fill_jump_side`), ihre
+  `.aseprite`/`.json`-Quellen und die archivierten Altfassungen unter
+  `assets/alt/mascot/**` stehen unter **Fill Art License 1.0**. Die drei
+  handgezeichneten Posen `fill_cheer`, `fill_idle` und `fill_back` (samt
+  `hd/`), ihre Originale unter `assets/mascot/source/*_drawn_original.png`
+  und `assets/ui/home/fill_standard_drawn.png` sind eigene Zeichnungen des
+  Projektauftraggebers unter **MIT**. Die Recraft-basierten
+  Home-/Führerschein-Assets stehen unter **Fill Art License 1.0**; Dateiliste
+  und Herkunft in `LICENSES/ART-ASSETS.md` und `ASSET_PROVENANCE.md`.
 - `assets/ui/icon_app_192.png` ist die 192-px-Exportversion von
   `icon_app.aseprite` (Launcher-Icon).
 - `assets/ui/animals/pinguin.png`: in Aseprite neu gezeichnet (10-Farben-
   Palette, `.aseprite`-Quelle daneben). Ein PixelLab-Entwurf diente nur als
   Vorlage und ist nicht enthalten.
-- `assets/ui/subjects/*.png`: Fächer-Kacheln (Buch, Chip, Abakus, Sprechblasen,
-  Globus, Kopfhörer), in Aseprite neu gezeichnet (140×140 px, 70×70-Quellen).
+- `assets/alt/ui/subjects/*.png`: frühere Fächer-Kacheln (Buch, Chip, Abakus,
+  Sprechblasen, Globus, Kopfhörer), in Aseprite neu gezeichnet (140×140 px,
+  70×70-Quellen); app-weit durch die Wasserfarben-Icons aus dem Hauptmenü
+  ersetzt.
 - `assets/audio/`: Tierstimmen (17 Dateien, Herkunft und Lizenzen siehe
   `LICENSES/ANIMAL-SOUNDS.md`) und Geräusche (18 Dateien, siehe
   `LICENSES/SOUNDS.md`); alle übrigen Soundeffekte werden prozedural in

@@ -9,6 +9,7 @@ const CHECK_BADGE := preload("res://assets/ui/fuehrerschein/badges/check.png")
 const LOCK_BADGE := preload("res://assets/ui/fuehrerschein/badges/lock.png")
 const LEAF_SPRIG := preload("res://assets/ui/fuehrerschein/decor/leaf_sprig.png")
 const NODE_GLOW := preload("res://assets/ui/fuehrerschein/decor/node_glow.png")
+const NUMBER_PLATE := preload("res://assets/ui/fuehrerschein/decor/nummernschild.png")
 
 var _glow: TextureRect
 var _leaf: TextureRect
@@ -17,6 +18,7 @@ var _icon_back: Panel
 var _icon: TextureRect
 var _number: Label
 var _badge: TextureRect
+var _stars: Label
 var _data: Dictionary = {}
 var _pulse: Tween
 var _built := false
@@ -55,6 +57,7 @@ func _ensure_built() -> void:
 	_glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_glow.visible = false
 	add_child(_glow)
+	# Blattwerk um 90° nach links gedreht unter dem Knoten.
 	_leaf = TextureRect.new()
 	_leaf.position = Vector2(13, 78)
 	_leaf.size = Vector2(78, 52)
@@ -87,9 +90,11 @@ func _ensure_built() -> void:
 	_icon.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_icon)
+	# Handgezeichnetes Nummernschild als Hintergrund für die Modulnummer.
 	_number = Label.new()
-	_number.position = Vector2(32, 78)
-	_number.size = Vector2(40, 20)
+	_number.position = Vector2(30.5, 77)
+	_number.size = Vector2(43, 21)
+	_number.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	_number.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_number.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_number.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -103,6 +108,18 @@ func _ensure_built() -> void:
 	_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_badge.visible = false
 	add_child(_badge)
+	_stars = Label.new()
+	_stars.position = Vector2(10, 98)
+	_stars.size = Vector2(84, 22)
+	_stars.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_stars.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_stars.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_stars.add_theme_font_override("font", FillTheme.bold_font())
+	_stars.add_theme_font_size_override("font_size", 13)
+	_stars.add_theme_color_override("font_color", Color("#7A5200"))
+	_stars.add_theme_stylebox_override("normal", FillTheme.rounded_style(Color(1.0, 0.97, 0.82, 0.95), 11, 4, 0))
+	_stars.visible = false
+	add_child(_stars)
 	resized.connect(_update_pivot)
 	_update_pivot()
 
@@ -126,6 +143,9 @@ func _apply() -> void:
 	_icon_back.visible = false
 	_number.visible = false
 	_badge.visible = false
+	var stars_text := str(_data.get("stars_text", ""))
+	_stars.text = stars_text
+	_stars.visible = not stars_text.is_empty()
 	_icon.modulate = Color.WHITE
 	modulate = Color.WHITE
 	disabled = false
@@ -145,9 +165,13 @@ func _apply() -> void:
 		_icon_back.visible = true
 		_number.text = str(index + 1)
 		_number.add_theme_font_override("font", FillTheme.bold_font())
-		_number.add_theme_font_size_override("font_size", 12)
+		_number.add_theme_font_size_override("font_size", 13)
 		_number.add_theme_color_override("font_color", FillTheme.WHITE)
-		_number.add_theme_stylebox_override("normal", FillTheme.rounded_style(FillTheme.TEAL_DEEP, 10, 5, 1))
+		_number.add_theme_color_override("font_outline_color", FillTheme.TEAL_DEEP)
+		_number.add_theme_constant_override("outline_size", 4)
+		var number_plate := StyleBoxTexture.new()
+		number_plate.texture = NUMBER_PLATE
+		_number.add_theme_stylebox_override("normal", number_plate)
 		_number.visible = true
 		_start_pulse()
 		state_text = "Jetzt"
@@ -163,6 +187,8 @@ func _apply() -> void:
 	if state != "open":
 		_badge.size = Vector2(30, 30)
 	_base.texture = _load_texture(base_path)
+	if not stars_text.is_empty():
+		state_text += ", " + stars_text.replace("★", "Sterne:")
 	tooltip_text = "%s · %s" % [title, state_text]
 	accessibility_name = "%s, %s" % [title, state_text]
 

@@ -63,6 +63,7 @@ func _apply() -> void:
 	FillTheme.apply_button_skin(self, bg, accent, 24)
 	_build_content()
 	_illustration.texture = FillTheme.subject_illustration(subject_id)
+	FillTheme.apply_icon_filter(_illustration, _illustration.texture)
 	_name_label.text = FillTheme.subject_display_name(subject_id, str(_subject.get("display_name", "Fach")))
 	_subtitle_label.text = str(_style.get("subtitle", _subject.get("tagline", "")))
 	_name_label.add_theme_color_override("font_color", accent)

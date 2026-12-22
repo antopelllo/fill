@@ -29,6 +29,7 @@ func _make_drag_box(options: Array) -> VBoxContainer:
 		var audio_label = shell._spoken_button_label(spoken_target)
 		var audio_button = shell._make_wide_button(audio_label, FillTheme.TEAL_DEEP, FillTheme.WHITE)
 		audio_button.icon = shell.SPEAKER_ICON
+		FillTheme.apply_icon_filter(audio_button, shell.SPEAKER_ICON)
 		audio_button.accessibility_name = audio_label
 		audio_button.add_theme_color_override("icon_normal_color", FillTheme.WHITE)
 		audio_button.add_theme_color_override("icon_hover_color", FillTheme.WHITE)

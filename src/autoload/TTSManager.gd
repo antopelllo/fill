@@ -20,6 +20,11 @@ const PIPER_VOICE_FILES := {
 const PIPER_WRAPPER_PATH := "user://fill_piper_wrapper.sh"
 const NATIVE_VOLUME_MAX := 70.0
 
+# Arbeitsdateien der klaren Stimme. Prüfläufe (FILL_SAVE_DIR gesetzt) nutzen eigene Dateien,
+# damit sie nie die Sprachausgabe eines gleichzeitig laufenden Spiels stören.
+var _input_path := TTS_INPUT_PATH
+var _output_path := TTS_OUTPUT_PATH
+var _wrapper_path := PIPER_WRAPPER_PATH
 var _speaking := false
 var _volume := 1.0
 var _started_at_ms := 0
@@ -42,6 +47,12 @@ var _piper_player: AudioStreamPlayer
 
 
 func _ready() -> void:
+	var test_dir := OS.get_environment("FILL_SAVE_DIR")
+	if not test_dir.is_empty():
+		DirAccess.make_dir_recursive_absolute(test_dir)
+		_input_path = test_dir.path_join("fill_tts_input.txt")
+		_output_path = test_dir.path_join("fill_tts_output.wav")
+		_wrapper_path = test_dir.path_join("fill_piper_wrapper.sh")
 	_watchdog = Timer.new()
 	_watchdog.name = "TTSWatchdog"
 	_watchdog.one_shot = true
@@ -272,9 +283,9 @@ func _load_piper_base(base: String) -> bool:
 	if voices.is_empty():
 		return false
 	_piper_dir = ProjectSettings.globalize_path(base + "/linux-x86_64")
-	_piper_wrapper = ProjectSettings.globalize_path(PIPER_WRAPPER_PATH)
+	_piper_wrapper = ProjectSettings.globalize_path(_wrapper_path)
 	_write_piper_wrapper()
-	if not FileAccess.file_exists(PIPER_WRAPPER_PATH):
+	if not FileAccess.file_exists(_wrapper_path):
 		return false
 	_piper_voices = voices
 	return true
@@ -318,10 +329,14 @@ func refresh_neural_voice() -> void:
 
 
 func _write_piper_wrapper() -> void:
-	var file := FileAccess.open(PIPER_WRAPPER_PATH, FileAccess.WRITE)
+	var content := "#!/bin/sh\nexport LD_LIBRARY_PATH=\"$1${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}\"\nexport ESPEAK_DATA_PATH=\"$1/espeak-ng-data\"\ncat \"$2\" | \"$1/piper\" -q --espeak_data \"$1/espeak-ng-data\" --length_scale 1.05 -m \"$3\" -c \"$4\" -f \"$5\" >/dev/null 2>&1\n"
+	# Nur schreiben, wenn sich etwas ändert: ein Skript, das gerade läuft, wird nie überschrieben.
+	if FileAccess.file_exists(_wrapper_path) and FileAccess.get_file_as_string(_wrapper_path) == content:
+		return
+	var file := FileAccess.open(_wrapper_path, FileAccess.WRITE)
 	if file == null:
 		return
-	file.store_string("#!/bin/sh\nexport LD_LIBRARY_PATH=\"$1${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}\"\nexport ESPEAK_DATA_PATH=\"$1/espeak-ng-data\"\ncat \"$2\" | \"$1/piper\" -q --espeak_data \"$1/espeak-ng-data\" --length_scale 1.05 -m \"$3\" -c \"$4\" -f \"$5\" >/dev/null 2>&1\n")
+	file.store_string(content)
 	file.close()
 
 
@@ -330,15 +345,15 @@ func _speak_piper(text: String, language: String) -> bool:
 	if not _piper_voices.has(language_key):
 		return false
 	var voice: Dictionary = _piper_voices[language_key]
-	var input_file := FileAccess.open(TTS_INPUT_PATH, FileAccess.WRITE)
+	var input_file := FileAccess.open(_input_path, FileAccess.WRITE)
 	if input_file == null:
 		return false
 	input_file.store_string(text)
 	input_file.close()
-	if FileAccess.file_exists(TTS_OUTPUT_PATH):
-		DirAccess.remove_absolute(ProjectSettings.globalize_path(TTS_OUTPUT_PATH))
-	var input_abs := ProjectSettings.globalize_path(TTS_INPUT_PATH)
-	var output_abs := ProjectSettings.globalize_path(TTS_OUTPUT_PATH)
+	if FileAccess.file_exists(_output_path):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(_output_path))
+	var input_abs := ProjectSettings.globalize_path(_input_path)
+	var output_abs := ProjectSettings.globalize_path(_output_path)
 	var pid := OS.create_process("/bin/sh", PackedStringArray([
 		_piper_wrapper,
 		_piper_dir,
@@ -356,9 +371,9 @@ func _speak_piper(text: String, language: String) -> bool:
 
 
 func _start_piper_playback() -> bool:
-	if not FileAccess.file_exists(TTS_OUTPUT_PATH):
+	if not FileAccess.file_exists(_output_path):
 		return false
-	var stream := AudioStreamWAV.load_from_file(ProjectSettings.globalize_path(TTS_OUTPUT_PATH))
+	var stream := AudioStreamWAV.load_from_file(ProjectSettings.globalize_path(_output_path))
 	if stream == null:
 		return false
 	_piper_player.stream = stream

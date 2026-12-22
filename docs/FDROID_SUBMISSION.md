@@ -1,6 +1,6 @@
 # F-Droid-Einreichung: Copy-and-paste
 
-Vorher `tools/set_repo_url.sh` ausführen und den Tag `v1.4.0` pushen.
+Vorher `tools/set_repo_url.sh` ausführen und den Tag `v1.5.0` pushen.
 Das RFP-Issue #4891 ist angelegt; dort den neuen Tag/Kommentar ergänzen.
 
 ## RFP-Issue (Text)
@@ -20,8 +20,8 @@ Das RFP-Issue #4891 ist angelegt; dort den neuen Tag/Kommentar ergänzen.
 - **Category:** Education
 - **Source:** https://github.com/antopelllo/fill
 - **Mirror:** (optional) https://codeberg.org/DEINNAME/fill
-- **Tag:** v1.4.0
-- **Version:** 1.4.0 (versionCode 12)
+- **Tag:** v1.5.0
+- **Version:** 1.5.0 (versionCode 13)
 
 ### Beschreibung
 
@@ -30,6 +30,9 @@ Mathematik, Deutsch, Englisch, erste Programmierkonzepte, Sachunterricht und
 Medienkompetenz – mit Vorlesefunktion, echten Tierstimmen und drei
 handgezeichneten Minigames. **Fills Wimmelwelt** bietet fünf Wasserfarben-
 Szenen mit Hörsuche, Wissenskarten und Wimmel-Werkstatt für eigene Bilder.
+FillCode bringt ein Garten-Spielfeld mit Block-Programmen, Hilfestufen,
+Level-Karte, Bedingungen, Winter-Welt und „Bau dein Level“; Fill Catcher hat
+Zeituhren für Extrazeit.
 Der neue Limonaden-Garten führt mit Namensschildern, Wimmel-Tür und
 beschrifteter Leiste durch die App; der Elternbereich enthält Lernbericht,
 Kompetenz-Heatmap, Wochenplan und Export für bis zu vier Kinder. Die App ist
@@ -68,6 +71,29 @@ eine Einzelfallentscheidung. Der Quellcode bleibt MIT.
 Keine Tracking-/Werbefeatures. Der Code ist MIT; die Kunst-Assets stehen unter
 der Fill Art License 1.0. Falls F-Droid die FAL als „Non-Free Asset“ einstuft,
 ist das die einzige Einschränkung.
+```
+
+## Kommentar zum RFP-Issue #4891 (1.5.0)
+
+```markdown
+Update: Fill 1.5.0 ist veröffentlicht.
+
+- Tag: v1.5.0
+- Version: 1.5.0 (versionCode 13)
+- Änderungen: handgezeichnete Fill-Posen, Fächer-Icons, Icons, Bildbibliothek,
+  Führerschein, Schneemann-/Organe-Puzzle, Sticker und Minigame-Items (MIT);
+  FillCode zweite Ausbaustufe mit Garten-Spielfeld, Block-Programmleiste,
+  Hilfestufen, Vorführung, Level-Karte, Code-Sternen, Bedingungen, Winter-Welt,
+  „Bau dein Level“ und 18 eigenen Tönen; Fill-Catcher-Zeituhren (+2 s und
+  seltene Uhr +10 s); Lemon-Jump-Trampolin und sichere Plattformen;
+  44 Sammel-Sticker; 2.262 Aufgaben in 197 Abschnitten.
+- Lizenzen: Quellcode, Handzeichnungen und eigene Lern-Musik MIT;
+  Recraft-Kunst-Assets unter Fill Art License 1.0 (Weitergabe und kommerzielle
+  Nutzung erlaubt, kein KI-Training).
+- Android weiterhin ohne Internet-Berechtigung, ohne Tracking, System-TTS.
+
+Die aktualisierten Metadaten liegen im Repo unter
+`fdroid/org.fill.learning.yml` (Build für v1.5.0/versionCode 13).
 ```
 
 ## Kommentar zum RFP-Issue #4891 (1.4.0)

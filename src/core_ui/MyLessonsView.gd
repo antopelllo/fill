@@ -419,6 +419,7 @@ func _make_card(entry: Dictionary) -> Button:
 	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	icon.texture = FillTheme.subject_icon(subject_id)
+	FillTheme.apply_icon_filter(icon, icon.texture)
 	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	medallion.add_child(icon)
 	var title := Label.new()
@@ -484,6 +485,7 @@ func _make_card(entry: Dictionary) -> Button:
 	play.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	play.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	play.texture = ICON_PLAY
+	play.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	play.modulate = accent
 	play.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bottom.add_child(play)
@@ -612,5 +614,6 @@ func _add_button_icon(button: Button, texture: Texture2D, inset: float) -> void:
 	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	icon.texture = texture
+	FillTheme.apply_icon_filter(icon, texture)
 	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	button.add_child(icon)

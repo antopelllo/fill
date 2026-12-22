@@ -27,6 +27,8 @@ func _run() -> void:
 		_finish("SaveManager fehlt.")
 		return
 	save_manager.complete_profile_setup("Testkind", "neutral", 0)
+	save_manager.set_code_tutorials_enabled(false)
+	save_manager.set_reduced_motion(true)
 	var scene := load("res://src/subjects/fill_code/CodeRunner.tscn") as PackedScene
 	var loader: Variant = load("res://src/subjects/fill_code/CodeLessonLoader.gd")
 	if scene == null or loader == null:
@@ -72,30 +74,22 @@ func _check_tap_section(runner: Node, loader: Variant, section_index: int, label
 	var task: Dictionary = tasks[0]
 	if str(task.get("mode", "")) != "tap_path":
 		_errors.append("%s: Modus ist nicht tap_path." % label)
-	if not bool(runner.get("_special_row").visible):
-		_errors.append("%s: Spezialstein-Leiste ist nicht sichtbar." % label)
+	var palette_card := runner.get("palette_card") as Control
+	if palette_card == null or not palette_card.visible:
+		_errors.append("%s: Stein-Palette ist nicht sichtbar." % label)
 	if not (runner.get("_reset_button") as Button).visible:
 		_errors.append("%s: Neu-Button fehlt." % label)
-	var queue_card := runner.get_node_or_null("RootMargin/VBox/Content/TaskColumn/QueueCard") as Control
-	if queue_card != null and queue_card.visible:
-		_errors.append("%s: Programmkarte sollte im Tipp-Modus ausgeblendet sein." % label)
-	var panel := runner.get("_special_panel") as Control
-	if panel == null or not panel.visible:
-		_errors.append("%s: Spezialstein-Panel ist nicht sichtbar." % label)
+	var bar: Control = runner.get("program_bar")
+	if bar != null and bar.visible:
+		_errors.append("%s: Programmleiste sollte im Tipp-Modus ausgeblendet sein." % label)
 	var water: Dictionary = runner.get("_water")
 	var ice: Dictionary = runner.get("_ice")
 	var jump: Dictionary = runner.get("_jump_tiles")
 	if water.is_empty() and ice.is_empty() and jump.is_empty():
 		_errors.append("%s: Keine Spezialfelder geladen." % label)
-	if not water.is_empty() or not ice.is_empty() or not jump.is_empty():
-		var labels: Array = runner.get("_grid_labels")
-		var has_symbol := false
-		for grid_label in labels:
-			if grid_label is Label and (grid_label as Label).text in ["≈", "❄", "⇧"]:
-				has_symbol = true
-				break
-		if not has_symbol:
-			_errors.append("%s: Keine Spezialfeld-Symbole gezeichnet." % label)
+	var board: Control = runner.get("board")
+	if (board.get("water") as Dictionary).is_empty() and (board.get("ice") as Dictionary).is_empty() and (board.get("jump_tiles") as Dictionary).is_empty():
+		_errors.append("%s: Das Spielfeld zeigt keine Spezialfelder." % label)
 
 	# Falsches Eisstein-Ziel darf nichts verändern.
 	var ice_button := (runner.get("_special_buttons") as Dictionary).get("ice") as Button
@@ -169,14 +163,14 @@ func _check_tap_section(runner: Node, loader: Variant, section_index: int, label
 				button.pressed.emit()
 				await process_frame
 			runner.call("_on_tap_path_cell", _index(_cell((action as Dictionary).get("at"))))
-			await create_timer(0.1).timeout
+			await create_timer(0.4).timeout
 		elif kind == "place_jump":
 			var button := (runner.get("_special_buttons") as Dictionary).get("jump") as Button
 			if not button.disabled:
 				button.pressed.emit()
 				await process_frame
 			runner.call("_on_tap_path_cell", _index(_cell((action as Dictionary).get("at"))))
-			await create_timer(0.1).timeout
+			await create_timer(0.4).timeout
 		else:
 			_errors.append("%s: Unbekannte Lösungsaktion %s." % [label, kind])
 			break
@@ -194,45 +188,33 @@ func _check_code_section(runner: Node, loader: Variant) -> void:
 	var task: Dictionary = tasks[0]
 	if str(task.get("mode", "")) != "move":
 		_errors.append("Code-Fluss: Modus ist nicht move.")
-	var queue_card := runner.get_node_or_null("RootMargin/VBox/Content/TaskColumn/QueueCard") as Control
-	if queue_card == null or not queue_card.visible:
-		_errors.append("Code-Fluss: Programmkarte ist nicht sichtbar.")
-	if not bool(runner.get("_special_row").visible):
-		_errors.append("Code-Fluss: Spezialstein-Leiste ist nicht sichtbar.")
-	var panel := runner.get("_special_panel") as Control
-	if panel == null or not panel.visible:
-		_errors.append("Code-Fluss: Spezialstein-Panel ist nicht sichtbar.")
-	var forward_button := runner.get_node_or_null("RootMargin/VBox/Content/SideColumn/ForwardButton") as Button
-	if forward_button == null or not forward_button.visible:
-		_errors.append("Code-Fluss: Vorwärts-Knopf fehlt.")
+	var bar: Control = runner.get("program_bar")
+	if bar == null or not bar.visible:
+		_errors.append("Code-Fluss: Programmleiste ist nicht sichtbar.")
+	var palette: Dictionary = runner.get("palette_blocks")
+	for key in ["forward", "left", "right", "place_ice"]:
+		if not palette.has(key):
+			_errors.append("Code-Fluss: Palette ohne %s." % key)
 	var solution: Array = task.get("solution", [])
 	for raw_command in solution:
 		var command: Dictionary = raw_command
-		var kind := str(command.get("kind", ""))
-		if kind == "forward":
-			forward_button.pressed.emit()
-		elif kind == "left":
-			(runner.get_node("RootMargin/VBox/Content/SideColumn/TurnRow/LeftButton") as Button).pressed.emit()
-		elif kind == "right":
-			(runner.get_node("RootMargin/VBox/Content/SideColumn/TurnRow/RightButton") as Button).pressed.emit()
-		elif kind == "place_ice":
-			var ice_button := (runner.get("_special_buttons") as Dictionary).get("ice") as Button
-			if ice_button.disabled:
-				_errors.append("Code-Fluss: Eisstein-Karte ist deaktiviert.")
-				break
-			ice_button.pressed.emit()
-		elif kind == "place_jump":
-			var jump_button := (runner.get("_special_buttons") as Dictionary).get("jump") as Button
-			if jump_button.disabled:
-				_errors.append("Code-Fluss: Sprungstein-Karte ist deaktiviert.")
-				break
-			jump_button.pressed.emit()
+		var key := str(command.get("kind", ""))
+		var block := palette.get(key) as Button
+		if block == null:
+			_errors.append("Code-Fluss: Kein Block für %s." % key)
+			break
+		if block.disabled:
+			_errors.append("Code-Fluss: Block %s ist deaktiviert." % key)
+			break
+		block.pressed.emit()
 		await process_frame
-	var commands: Array = runner.get("_commands")
-	if commands.size() != solution.size():
-		_errors.append("Code-Fluss: %d statt %d Befehle gebaut." % [commands.size(), solution.size()])
-	(runner.get_node("RootMargin/VBox/Content/SideColumn/RunButton") as Button).pressed.emit()
-	await create_timer(2.6).timeout
+	if int(bar.call("count")) != solution.size():
+		_errors.append("Code-Fluss: %d statt %d Befehle gebaut." % [int(bar.call("count")), solution.size()])
+	(runner.get("run_button") as Button).pressed.emit()
+	for _i in 40:
+		await create_timer(0.2).timeout
+		if int(runner.get("_correct")) >= 1:
+			break
 	if int(runner.get("_correct")) < 1:
 		_errors.append("Code-Fluss: Programm wurde nicht als richtig gewertet.")
 

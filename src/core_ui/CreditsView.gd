@@ -274,6 +274,7 @@ func _add_credit_section(parent: VBoxContainer) -> void:
 
 	var heart := TextureRect.new()
 	heart.texture = load("res://assets/ui/icon_herz_gezeichnet.png") as Texture2D
+	FillTheme.apply_icon_filter(heart, heart.texture)
 	heart.custom_minimum_size = Vector2(48, 64)
 	heart.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	heart.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED

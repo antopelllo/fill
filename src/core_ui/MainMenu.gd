@@ -357,6 +357,7 @@ func _build_hero() -> void:
 	_continue_button = Button.new()
 	_continue_button.text = "Weiterlernen"
 	_continue_button.icon = ICON_PLAY_WHITE
+	_continue_button.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	_continue_button.custom_minimum_size = Vector2(0, 40)
 	_continue_button.focus_mode = Control.FOCUS_ALL
 	_continue_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
@@ -557,6 +558,7 @@ func _refresh_hero() -> void:
 	_next_title.text = display_name
 	_next_subtitle.text = section_title if not section_title.is_empty() else "Neue Aufgaben warten auf dich"
 	_next_icon.texture = FillTheme.subject_illustration(_next_subject_id)
+	FillTheme.apply_icon_filter(_next_icon, _next_icon.texture)
 	var total := SubjectRegistry.get_section_count(_next_subject_id, grade)
 	if total <= 0:
 		total = 10

@@ -91,7 +91,8 @@ offset_right = 76.0
 offset_bottom = 72.0
 focus_mode = 2
 mouse_default_cursor_shape = 2
-text = "←"
+tooltip_text = "Zurück zur Auswahl"
+accessibility_name = "Zurück zur Auswahl"
 
 [node name="StatsRow" type="HBoxContainer" parent="HUD"]
 layout_mode = 1
@@ -269,7 +270,7 @@ stretch_mode = 5
 
 [node name="Message" type="Label" parent="Overlay/Center/Card/VBox"]
 layout_mode = 2
-text = "Fange Sterne, Zitronen und Münzen. Weiche den Stacheln aus! 30 Sekunden oder 3 Leben. Eine Münze pro Versuch."
+text = "Fange Sterne, Zitronen, Münzen und die Zeituhr für Extrazeit. Weiche den Bomben aus! 30 Sekunden oder 3 Leben. Eine Münze pro Versuch."
 horizontal_alignment = 1
 autowrap_mode = 3
 

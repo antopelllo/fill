@@ -5,7 +5,9 @@ const GRID_SIZE := 5
 const FACINGS := ["east", "south", "west", "north"]
 const MODES := ["move", "collect", "debug", "loop", "parsons", "predict", "trace_path", "tap_path", "modify"]
 const MAX_INITIAL_COMMANDS := 20
+const CONTROLS := ["turn", "absolute"]
 const TASKS_PER_SESSION := 10
+const MAP_LEVELS := 10
 
 
 static func get_lesson_path(grade: int) -> String:
@@ -53,7 +55,7 @@ static func load_exam_tasks(grade: int, section_ids: Array[String], count: int) 
 	for section_id in section_ids:
 		if not by_id.has(section_id):
 			continue
-		var tasks := _tasks_from_section(by_id[section_id] as Dictionary)
+		var tasks := _tasks_from_section(by_id[section_id] as Dictionary, false)
 		if not tasks.is_empty():
 			tasks.shuffle()
 			pools.append(tasks)
@@ -72,7 +74,9 @@ static func load_exam_tasks(grade: int, section_ids: Array[String], count: int) 
 	return selected
 
 
-static func _tasks_from_section(section: Dictionary) -> Array[Dictionary]:
+## `use_map`: Abschnitte mit nummerierten Leveln (`map` 1–10) liefern genau diese
+## 10 Aufgaben in fester Reihenfolge; Prüfungen nutzen alle Aufgaben (`false`).
+static func _tasks_from_section(section: Dictionary, use_map: bool = true) -> Array[Dictionary]:
 	var tasks: Array[Dictionary] = []
 	var raw_tasks: Variant = section.get("tasks", [])
 	if not (raw_tasks is Array):
@@ -83,11 +87,43 @@ static func _tasks_from_section(section: Dictionary) -> Array[Dictionary]:
 		var task := _normalize_task(raw_task as Dictionary, section)
 		if not task.is_empty():
 			tasks.append(task)
+	if use_map:
+		var mapped := _mapped_tasks(tasks)
+		if not mapped.is_empty():
+			return mapped
 	tasks = _select_tasks(tasks, bool(section.get("ordered", false)))
 	tasks.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
 		return int(a.get("level", 1)) < int(b.get("level", 1))
 	)
 	return tasks
+
+
+## Die Level 1–10 in fester Reihenfolge, oder [] wenn der Abschnitt keine vollständige Karte hat.
+static func _mapped_tasks(tasks: Array[Dictionary]) -> Array[Dictionary]:
+	var by_number: Dictionary = {}
+	for task in tasks:
+		var number := int(task.get("map", 0))
+		if number >= 1 and number <= MAP_LEVELS:
+			by_number[number] = task
+	var result: Array[Dictionary] = []
+	if by_number.size() != MAP_LEVELS:
+		return result
+	for number in range(1, MAP_LEVELS + 1):
+		result.append(by_number[number])
+	return result
+
+
+## Hat dieser Abschnitt eine feste Level-Karte?
+static func section_has_map(section: Dictionary) -> bool:
+	var tasks: Array[Dictionary] = []
+	var raw_tasks: Variant = section.get("tasks", [])
+	if raw_tasks is Array:
+		for raw_task in raw_tasks:
+			if raw_task is Dictionary:
+				var task := _normalize_task(raw_task as Dictionary, section)
+				if not task.is_empty():
+					tasks.append(task)
+	return not _mapped_tasks(tasks).is_empty()
 
 
 static func _select_tasks(tasks: Array[Dictionary], ordered: bool) -> Array[Dictionary]:
@@ -132,7 +168,51 @@ static func _load_sections(grade: int) -> Array[Dictionary]:
 	return sections
 
 
+## Macht aus einem gebauten Level (`SaveManager.get_code_my_levels`) eine spielbare Aufgabe.
+static func task_from_my_level(level: Dictionary) -> Dictionary:
+	var collectibles: Array = level.get("collectibles", [])
+	var raw := {
+		"id": str(level.get("id", "my_level")),
+		"type": "code",
+		"mode": "collect" if not collectibles.is_empty() else "move",
+		"level": 2,
+		"prompt": "Dein Level „%s“: Bring Fill zum Ziel." % str(level.get("name", "Mein Level")),
+		"spoken": "Dein Level %s. Bring Fill zum Ziel." % str(level.get("name", "Mein Level")),
+		"hint": "Das hast du selbst gebaut. Plane den Weg und starte das Programm.",
+		"start": level.get("start", {}),
+		"goal": level.get("goal", {}),
+		"facing": str(level.get("facing", "east")),
+		"walls": level.get("walls", []),
+		"water": level.get("water", []),
+		"collectibles": collectibles,
+		"solution": level.get("solution", []),
+		"par": int(level.get("par", 0)),
+		"max_commands": int(level.get("max_commands", 8))
+	}
+	var section := {"id": "code_my_levels", "title": "Meine Level"}
+	return _normalize_single(raw, section)
+
+
 static func _normalize_task(raw: Dictionary, section: Dictionary) -> Dictionary:
+	# Mehrere Gärten (`starts`): jede Variante wird einzeln normalisiert; die Aufgabe
+	# selbst ist der erste Garten und trägt alle unter `variants`.
+	var starts: Variant = raw.get("starts", null)
+	if starts is Array and (starts as Array).size() > 1:
+		var variants: Array = []
+		for merged in CodeSimulator.variant_tasks(raw):
+			var variant := _normalize_single(merged as Dictionary, section)
+			if variant.is_empty():
+				return {}
+			variants.append(variant)
+		if variants.size() < 2:
+			return {}
+		var base: Dictionary = (variants[0] as Dictionary).duplicate(true)
+		base["variants"] = variants
+		return base
+	return _normalize_single(raw, section)
+
+
+static func _normalize_single(raw: Dictionary, section: Dictionary) -> Dictionary:
 	var start := _parse_cell(raw.get("start", null))
 	var goal := _parse_cell(raw.get("goal", null))
 	if start.x < 0 or goal.x < 0 or start == goal:
@@ -186,25 +266,24 @@ static func _normalize_task(raw: Dictionary, section: Dictionary) -> Dictionary:
 	if inventory_value is Dictionary:
 		inventory["jump"] = clampi(int((inventory_value as Dictionary).get("jump", 0)), 0, 9)
 		inventory["ice"] = clampi(int((inventory_value as Dictionary).get("ice", 0)), 0, 9)
+	var keys := _parse_special_cells(raw.get("keys", []), special_used)
+	var doors := _parse_special_cells(raw.get("doors", []), special_used)
+	var switches := _parse_special_cells(raw.get("switches", []), special_used)
+	var bridges := _parse_special_cells(raw.get("bridges", []), special_used)
+	var fox_path: Array[Vector2i] = []
+	var raw_fox: Variant = raw.get("fox_path", [])
+	if raw_fox is Array:
+		for raw_fox_cell in (raw_fox as Array):
+			var fox_cell := _parse_cell(raw_fox_cell)
+			if fox_cell.x >= 0 and fox_cell.x < GRID_SIZE and fox_cell.y >= 0 and fox_cell.y < GRID_SIZE:
+				fox_path.append(fox_cell)
+	var world := "winter" if str(raw.get("world", section.get("world", "garden"))) == "winter" else "garden"
+	var wait_allowed := bool(raw.get("wait", section.get("wait", false))) and not fox_path.is_empty()
 	var solution: Array = []
 	var raw_solution: Variant = raw.get("solution", [])
 	if raw_solution is Array:
 		solution = (raw_solution as Array).duplicate(true)
-	var initial_commands: Array[Dictionary] = []
-	var raw_initial: Variant = raw.get("initial_commands", [])
-	if raw_initial is Array:
-		for raw_command in raw_initial:
-			if not (raw_command is Dictionary):
-				continue
-			if initial_commands.size() >= MAX_INITIAL_COMMANDS:
-				break
-			var kind := str((raw_command as Dictionary).get("kind", "")).to_lower()
-			if kind != "forward" and kind != "left" and kind != "right":
-				continue
-			initial_commands.append({
-				"kind": kind,
-				"repeat": clampi(int((raw_command as Dictionary).get("repeat", 1)), 1, 4)
-			})
+	var initial_commands: Array = _parse_program(raw.get("initial_commands", []))
 	if mode == "debug" and initial_commands.is_empty():
 		mode = "move"
 	var prompt := str(raw.get("prompt", section.get("instruction", "Bringe Fill zum Ziel."))).strip_edges()
@@ -215,32 +294,20 @@ static func _normalize_task(raw: Dictionary, section: Dictionary) -> Dictionary:
 		spoken = prompt
 	if mode == "modify":
 		mode = "debug"
-	var chips: Array[Dictionary] = []
-	var raw_chips: Variant = raw.get("chips", [])
-	if raw_chips is Array:
-		for raw_command in raw_chips:
-			if not (raw_command is Dictionary):
-				continue
-			var kind := str((raw_command as Dictionary).get("kind", "")).to_lower()
-			if kind != "forward" and kind != "left" and kind != "right":
-				continue
-			chips.append({
-				"kind": kind,
-				"repeat": clampi(int((raw_command as Dictionary).get("repeat", 1)), 1, 4)
-			})
-	var program: Array[Dictionary] = []
-	var raw_program: Variant = raw.get("program", [])
-	if raw_program is Array:
-		for raw_command in raw_program:
-			if not (raw_command is Dictionary):
-				continue
-			var kind := str((raw_command as Dictionary).get("kind", "")).to_lower()
-			if kind != "forward" and kind != "left" and kind != "right":
-				continue
-			program.append({
-				"kind": kind,
-				"repeat": clampi(int((raw_command as Dictionary).get("repeat", 1)), 1, 4)
-			})
+	var chips: Array = _parse_program(raw.get("chips", []))
+	var program: Array = _parse_program(raw.get("program", []))
+	var controls := str(raw.get("controls", section.get("controls", "turn"))).to_lower()
+	if not CONTROLS.has(controls):
+		controls = "turn"
+	var loops := bool(raw.get("loops", section.get("loops", true)))
+	var until_goal := bool(raw.get("until_goal", section.get("until_goal", false)))
+	var conditions: Array = []
+	var raw_conditions: Variant = raw.get("conditions", section.get("conditions", []))
+	if raw_conditions is Array:
+		for cond in (raw_conditions as Array):
+			if str(cond) in CodeSimulator.CONDITIONS and not conditions.has(str(cond)):
+				conditions.append(str(cond))
+	var function_body: Array = _parse_program(raw.get("function", section.get("function", [])))
 	var path: Array[Vector2i] = []
 	var raw_path: Variant = raw.get("path", [])
 	if raw_path is Array:
@@ -264,7 +331,24 @@ static func _normalize_task(raw: Dictionary, section: Dictionary) -> Dictionary:
 		"ice": ice,
 		"jump": jump_tiles,
 		"inventory": inventory,
+		"keys": keys,
+		"doors": doors,
+		"switches": switches,
+		"bridges": bridges,
+		"fox_path": fox_path,
+		"world": world,
+		"wait": wait_allowed,
 		"solution": solution,
+		"controls": controls,
+		"loops": loops,
+		"until_goal": until_goal,
+		"conditions": conditions,
+		"variants": [],
+		"function": function_body,
+		"solution_function": _parse_program(raw.get("solution_function", [])),
+		"function_limit": clampi(int(raw.get("function_limit", section.get("function_limit", 0))), 0, 6),
+		"par": maxi(0, int(raw.get("par", 0))),
+		"map": clampi(int(raw.get("map", 0)), 0, 99),
 		"collectibles": collectibles,
 		"initial_commands": initial_commands,
 		"max_commands": maxi(1, int(raw.get("max_commands", 8))),
@@ -274,9 +358,27 @@ static func _normalize_task(raw: Dictionary, section: Dictionary) -> Dictionary:
 		"choices": raw.get("choices", []),
 		"answer": str(raw.get("answer", "")),
 		"section_id": str(section.get("id", "")),
-		"section_title": str(section.get("title", ""))
+		"section_title": str(section.get("title", "")),
+		"section_story": str(section.get("story", "")).strip_edges(),
+		"section_story_done": str(section.get("story_done", "")).strip_edges()
 	}
 	return task
+
+
+## Liest eine Befehlsliste (Altformat oder Blöcke) und begrenzt sie.
+static func _parse_program(raw_value: Variant) -> Array:
+	if not (raw_value is Array):
+		return []
+	var program := CodeSimulator.normalize_program(raw_value as Array)
+	var limited: Array = []
+	var used := 0
+	for command in program:
+		var cost := CodeSimulator.count_commands([command])
+		if used + cost > MAX_INITIAL_COMMANDS:
+			break
+		used += cost
+		limited.append(command)
+	return limited
 
 
 static func _parse_special_cells(raw_value: Variant, used: Dictionary) -> Array[Vector2i]:

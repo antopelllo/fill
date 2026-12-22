@@ -161,6 +161,7 @@ func _build_sound_picture() -> void:
 	var sound_id = str(shell._task.get("animal", "")).strip_edges()
 	var audio_button = shell._make_wide_button(AnimalSounds.audio_label(sound_id), FillTheme.TEAL_DEEP, FillTheme.WHITE)
 	audio_button.icon = shell.SPEAKER_ICON
+	FillTheme.apply_icon_filter(audio_button, shell.SPEAKER_ICON)
 	audio_button.add_theme_color_override("icon_normal_color", FillTheme.WHITE)
 	audio_button.add_theme_color_override("icon_hover_color", FillTheme.WHITE)
 	audio_button.add_theme_color_override("icon_pressed_color", FillTheme.WHITE)

@@ -1,6 +1,7 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://src/core_ui/StickerAlbum.gd" id="1_album"]
+[ext_resource type="Script" path="res://src/core_ui/TouchScrollContainer.gd" id="2_touch_scroll"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBox_card"]
 content_margin_left = 22.0
@@ -65,6 +66,7 @@ autowrap_mode = 3
 [node name="Scroll" type="ScrollContainer" parent="Center/Card/VBox"]
 custom_minimum_size = Vector2(0, 390)
 layout_mode = 2
+script = ExtResource("2_touch_scroll")
 horizontal_scroll_mode = 0
 vertical_scroll_mode = 2
 

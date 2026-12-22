@@ -656,6 +656,20 @@ def sfx_golden():
     return normalize_peak(buf, 0.7)
 
 
+def sfx_time():
+    buf = _sfx_buf(0.55)
+    # Drei helle Glockentöne wie ein Uhrschlag, darunter zwei leise Tick-Laute.
+    for note, at, pan in (("D6", 0.0, -0.14), ("F#6", 0.08, 0.14), ("A6", 0.16, -0.06)):
+        place(buf, _bell(midi_hz(note), 0.42, 8.0, 0.72), at, pan, 1.0)
+        place(buf, glock(note_to_midi(note), 0.22, 0.55), at, pan * 0.5, 0.65)
+    for at, pan in ((0.0, -0.12), (0.22, 0.12)):
+        n = int(0.028 * SR)
+        t = np.arange(n) / SR
+        tick = bandpass(RNG.standard_normal(n), 1700, 5200) * np.exp(-t * 130)
+        place(buf, tick * 0.35, at, pan, 1.0)
+    return normalize_peak(buf, 0.68)
+
+
 def sfx_hit():
     buf = _sfx_buf(0.32)
     place(buf, _tone(_freq_glide(230, 85, 0.22, 0.65), 0.22, 15, "sine", 0.9), 0.0, 0.0, 1.0)
@@ -727,6 +741,7 @@ SFX_DEFS = [
     ("mg_error", sfx_error, "Fill Catcher: Letztes Leben verloren"),
     ("mg_fever", sfx_fever, "Fill Catcher: Fieber-Modus"),
     ("mg_fanfare", sfx_fanfare, "Fill Catcher: Zeit-um-Fanfare"),
+    ("mg_time", sfx_time, "Fill Catcher: Zeituhr (+2 s; seltene Uhr +10 s)"),
 ]
 
 

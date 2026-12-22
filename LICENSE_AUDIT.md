@@ -11,12 +11,12 @@ Dies ist eine technische Prüfung, keine Rechtsberatung.
 
 | Bereich | Status |
 |---|---|
-| Quellcode + eigene Pixelart + eigene Lern-Musik | MIT (`LICENSE`; Musik: `LICENSES/MUSIC.md`) |
+| Quellcode + eigene Pixelart + eigene Handzeichnungen + eigene Lern-Musik | MIT (`LICENSE`, `LICENSES/ART-ASSETS.md`; Musik: `LICENSES/MUSIC.md`) |
 | Recraft-Kunst-Assets | Fill Art License 1.0 (`LICENSES/FILL-ART-LICENSE-1.0.txt`); Dateiliste `LICENSES/ART-ASSETS.md` |
 | Gelieferte Aquarelle | separate Freigabe des Projektauftraggebers erforderlich (`ASSET_PROVENANCE.md`) |
 | Standard-Builds (Web/Android) | keine GPL-Binaries; dokumentierte Recraft-/Client-Assets (keine undokumentierten Fremdbilder) |
 | Schriften | Noto, SIL OFL 1.1, Lizenz + Copyright in `LICENSES/` und APK/Web |
-| Bilder | eigene Pixelart (MIT), Recraft-Assets (FAL 1.0), gelieferte Aquarelle (Client-Freigabe erforderlich); Quellen in `ASSET_PROVENANCE.md` und `LICENSES/ART-ASSETS.md` |
+| Bilder | eigene Pixelart und Handzeichnungen (MIT), Recraft-Assets (FAL 1.0), gelieferte Aquarelle (Client-Freigabe erforderlich); Quellen in `ASSET_PROVENANCE.md` und `LICENSES/ART-ASSETS.md` |
 | Audio | Lern-Musik und Mini-Game-Musik/-Sounds: eigene Produktionen unter MIT (`LICENSES/MUSIC.md`; Mini-Game-Audio mit Ardour gemischt/exportiert); Tierstimmen: 17 freie Aufnahmen (14× CC0, 1× PD, 2× CC BY); Geräusche: 18× CC0; Wimmel-Suchgeräusche: 16 neue (13× CC0, 2× CC BY-SA, 1× PD) + 9 CC0-Wiederverwendungen (`LICENSES/WIMMEL_SOUNDS.md`); übrige SFX prozedural (`SFXManager.gd`) |
 | Mini-Game-Name | „Flappy Fill“ → **„Fill Flight“** (Code, UI, Pfade, Save-Key) |
 | Marken-Check | `tools/check_brands.py`: 0 Treffer |
@@ -32,8 +32,8 @@ Der Web-Release erfüllt die GPLv3-Pflichten mit `LICENSES/GPL-3.0.txt` und
 
 | Komponente | Lizenz | Im Repo? | Web-Build | Android-Build |
 |---|---|---|---|---|
-| Fill-Code, eigene Pixelart | MIT | ja | ja | ja |
-| Eigene Musik („Fill's Lernzeit“, drei Mini-Game-Loops, `mg_*`-Sounds) | MIT | ja | ja | ja |
+| Fill-Code, eigene Pixelart, eigene Handzeichnungen | MIT | ja | ja | ja |
+| Eigene Musik („Fill's Lernzeit“, drei Mini-Game-Loops, `mg_*`- und `code_*`-Sounds) | MIT | ja | ja | ja |
 | Recraft-Kunst-Assets | Fill Art License 1.0 (kein KI-Training) | ja | ja | ja |
 | Gelieferte Aquarelle | separate Client-Freigabe erforderlich | ja | ja | ja |
 | Godot Engine | MIT | Build-Tool | ja (Lizenz) | ja (Lizenz) |
@@ -64,14 +64,31 @@ Prüfungen an den Artefakten:
   `assets/fonts/LICENSE-NotoSans.txt`.
 - `assets/ui/`, `assets/ui/animals/`: 96/128/192/512-px-Pixelart mit
   `.aseprite`-Quellen, soweit vorhanden (offene Quellen siehe Abschnitt 7),
-  MIT. `assets/mascot/` enthält die aktuelle
-  Wasserfarben-Fill-Serie (256/512 px) inklusive `.aseprite`-Arbeitsquellen;
-  diese sind aus den Recraft-Posen abgeleitet und stehen unter der Fill Art
-  License 1.0. Die früheren Pixelart-Posen sind nur noch in der Git-Historie.
+  MIT. `assets/mascot/` enthält die verbliebene Wasserfarben-Fill-Serie
+  (256/512 px) inklusive `.aseprite`-Arbeitsquellen; diese sind aus den
+  Recraft-Posen abgeleitet und stehen unter der Fill Art License 1.0. Die
+  drei Posen `fill_cheer`, `fill_idle` und `fill_back` (samt `hd/`), ihre
+  Originale unter `assets/mascot/source/*_drawn_original.png` und die
+  Home-Standard-Pose `assets/ui/home/fill_standard_drawn.png` sind seit
+  22.12.2026 eigene Handzeichnungen des Projektauftraggebers unter MIT; die
+  früheren Recraft-Fassungen liegen unter `assets/alt/mascot/` bzw.
+  `assets/alt/ui/home/`. Die früheren Pixelart-Posen sind nur noch in der
+  Git-Historie.
   `icon_app_192.png` ist die 192-px-Exportversion von `icon_app.aseprite`.
+- Die vier von **Dante Filippello** handgezeichneten Sticker-Motive
+  (`assets/ui/source/laptop_sticker_drawn_original.png`,
+  `box_sticker_drawn_original.png`, `sonne_sticker_drawn_original.png`,
+  `tippi_drawn_original.png`; Originale aus `assets/scan/scan0005`) stehen
+  unter **MIT**, Copyright (c) 2026 Dante Filippello. Sie sind in den
+  Sticker-PNGs `set_code_k0`, `set_code_k2`–`k4`, `mastery_code`,
+  `code_stars_k1`–`k4`, `set_medien_k0`, `set_sach_k1` und `set_sach_k4`
+  verarbeitet; die Sticker-Kompositionen selbst bleiben wegen der
+  Recraft-Rahmen FAL-1.0-Mischkompositionen (`ASSET_PROVENANCE.md`,
+  Hinweis 22.12.2026; `LICENSES/ART-ASSETS.md`, Abschnitte 2.5 und 4).
 - `assets/audio/`: Lern-Musik „Fill's Lernzeit“ sowie die drei
-  Mini-Game-Loops und 20 `mg_*`-Soundeffekte als eigene synthetische
+  Mini-Game-Loops, 21 `mg_*`- und 18 `code_*`-Soundeffekte als eigene synthetische
   Produktionen unter MIT (`assets/audio/music/`, `assets/audio/minigames/`,
+  `assets/audio/code/`,
   `LICENSES/MUSIC.md`, `assets/audio/music/LICENSE`; Mini-Game-Audio mit
   Ardour 9 gemischt/exportiert); Tierstimmen mit freien
   Lizenzen (`assets/audio/animals/`, 17 Dateien; Quellen und Urheber in
@@ -86,10 +103,13 @@ Prüfungen an den Artefakten:
   SA-Lizenz wie ihre Originale.
 - `beispiel bilder/` (Gemini-Mockups) und `bug screenshots/`: keine App-Assets;
   per `.gitignore` und Exportfilter ausgeschlossen.
-- **Aquarell- und Fill-Assets (10.12.2026):** Der Limonadenstand wurde vom
-  Projektauftraggeber geliefert; die sieben Fill-Posen wurden mit Recraft aus
-  der gelieferten Wasserfarben-Referenz erzeugt und per `remove_background`
-  freigestellt. Home-Bühne, Holzschild-Rahmen, Pflanzen-Bühnen der
+- **Aquarell- und Fill-Assets (10.12.2026, aktualisiert 22.12.2026):** Der
+  Limonadenstand wurde vom Projektauftraggeber geliefert; die sieben
+  Fill-Posen wurden mit Recraft aus der gelieferten Wasserfarben-Referenz
+  erzeugt und per `remove_background` freigestellt. Seit 22.12.2026 sind
+  `fill_cheer`, `fill_idle` und `fill_back` (inkl. HD und Home-Cheer-Pose)
+  durch eigene Handzeichnungen unter MIT ersetzt; die übrigen Posen bleiben
+  bis zum Ersatz unter FAL. Home-Bühne, Holzschild-Rahmen, Pflanzen-Bühnen der
   Führerschein-Reise, Zertifikat-Embleme, Knotenbasen und Zertifikatspapiere
   sind Recraft-Assets; der Reise-Weg wurde mit Recraft `image_edit` direkt in
   die Bühnen gemalt. Die Knotenkurve wird mit Pillow aus den weißen Strichen

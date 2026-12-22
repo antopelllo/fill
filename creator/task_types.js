@@ -1219,7 +1219,7 @@ window.FILL_TASK_TYPES = {
     },
     "code": {
       "label": "Programmieraufgabe (FillCode)",
-      "description": "Lege Start und Ziel im 5×5-Feld fest. Alles Weitere ist optional.",
+      "description": "Lege Start und Ziel im 5×5-Feld fest. Alles Weitere ist optional. Programme (initial_commands, chips, program, solution) bestehen aus Befehlen wie {\"kind\":\"forward\"}, {\"kind\":\"left\"}, {\"kind\":\"right\"}, bei Richtungspfeilen {\"kind\":\"go\",\"dir\":\"east\"}, aus Wiederhole-Blöcken {\"kind\":\"repeat\",\"times\":3,\"body\":[…]}, mit \"until_goal\" aus {\"kind\":\"until_goal\",\"body\":[…]} (wiederhole bis zum Ziel) oder aus Wenn-Blöcken {\"kind\":\"if\",\"cond\":\"bush_ahead\",\"then\":[{\"kind\":\"left\"}],\"else\":[{\"kind\":\"forward\"}]} (Bedingungen: path_ahead, bush_ahead, water_ahead, lemon_ahead). Mit \"starts\" (Liste von {x, y, facing, walls …}) probiert Fill mehrere Gärten nacheinander; das Programm muss in allen gewinnen.",
       "default_prompt": "Bringe Fill zum Ziel.",
       "fields": [
         {
@@ -1234,7 +1234,7 @@ window.FILL_TASK_TYPES = {
             },
             {
               "value": "collect",
-              "label": "Sterne sammeln und Ziel erreichen"
+              "label": "Zitronen sammeln und Ziel erreichen"
             },
             {
               "value": "debug",
@@ -1242,7 +1242,7 @@ window.FILL_TASK_TYPES = {
             },
             {
               "value": "loop",
-              "label": "Mit Schleife lösen"
+              "label": "Mit Wiederhole-Block lösen"
             },
             {
               "value": "parsons",
@@ -1309,12 +1309,48 @@ window.FILL_TASK_TYPES = {
           ]
         },
         {
+          "key": "controls",
+          "label": "Steuerung",
+          "kind": "dropdown",
+          "default": "turn",
+          "options": [
+            {
+              "value": "turn",
+              "label": "Drehen (Links/Rechts)"
+            },
+            {
+              "value": "absolute",
+              "label": "Richtungspfeile"
+            }
+          ]
+        },
+        {
+          "key": "loops",
+          "label": "Wiederhole-Block erlauben",
+          "kind": "bool",
+          "default": true
+        },
+        {
+          "key": "until_goal",
+          "label": "Block „Wiederhole bis Ziel“ erlauben",
+          "kind": "bool",
+          "default": false
+        },
+        {
           "key": "max_commands",
           "label": "Maximale Befehle",
           "kind": "int",
           "default": 8,
           "min": 1,
           "max": 20
+        },
+        {
+          "key": "function_limit",
+          "label": "Zauberspruch: Befehle (0 = kein Zauberspruch)",
+          "kind": "int",
+          "default": 0,
+          "min": 0,
+          "max": 6
         }
       ],
       "extras": {
@@ -1323,8 +1359,12 @@ window.FILL_TASK_TYPES = {
         "initial_commands": [],
         "chips": [],
         "program": [],
+        "solution": [],
+        "function": [],
         "path": [],
-        "choices": []
+        "choices": [],
+        "starts": [],
+        "conditions": []
       }
     }
   }

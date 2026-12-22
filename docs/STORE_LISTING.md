@@ -1,6 +1,6 @@
 # Store-Texte (Play Store, F-Droid, itch.io)
 
-Stand: 19.12.2026 · Version 1.4.0
+Stand: 23.12.2026 · Version 1.5.0
 
 ## Google Play
 
@@ -35,20 +35,20 @@ Lernen mit Wimmelwelt: Vorschule bis Klasse 4 – offline, werbefrei.
 > - **FillMath:** Zahlen, Rechnen, Formen, Uhrzeit und Geld
 > - **FillDeutsch:** Buchstaben, Silben, Lesen, Schreiben und Grammatik
 > - **FillEnglish:** Hören, Sprechen, Wörter und erste Sätze
-> - **FillCode:** Programmieren ab Klasse 0 – Wege tippen, Sequenzen,
->   Schleifen und Fehlersuche
+> - **FillCode:** Programmieren ab Klasse 0 – Garten-Spielfeld, Block-Programme,
+>   Wiederholungen, Fehlersuche, Bedingungen, Winter-Welt und „Bau dein Level“
 > - **FillSach:** Natur, Tiere, Wetter, Körper und Medienkompetenz
 > - **FillMedien:** sicher und kreativ mit digitalen Medien umgehen
 >
 > **Lernen & Üben**
-> 2.142 Aufgaben in 187 Abschnitten plus 35.500 generierte Mathe-Aufgaben,
+> 2.262 Aufgaben in 197 Abschnitten plus 35.500 generierte Mathe-Aufgaben,
 > Notizblatt für Rechenwege, echte Tierstimmen, Vorlesefunktion,
-> kindgerechtes Feedback und 40 Sammel-Sticker.
+> kindgerechtes Feedback und 44 Sammel-Sticker.
 >
 > **Minigames**
 > Fill Flight, Lemon Jump und Fill Catcher – handgezeichnet mit eigenen
-> Musik-Loops, Medaillen, Combos, Fieber-Modus, TV-Gehäuse und auf Android
-> optionaler Neigungssteuerung.
+> Musik-Loops, Zeituhren, Medaillen, Combos, Fieber-Modus, TV-Gehäuse und auf
+> Android optionaler Neigungssteuerung.
 >
 > **Für Eltern**
 > - neuer Lernbericht in Alltagssprache: Ampel, Stärken und Lücken,
@@ -69,8 +69,8 @@ Lernen mit Wimmelwelt: Vorschule bis Klasse 4 – offline, werbefrei.
 > Beschäftigung zu Hause. Querformat, große Schaltflächen, Vorlesefunktion.
 >
 > **Lizenz und KI-Transparenz**
-> Der Quellcode und die eigene Lern-Musik sind freie Software unter der
-> MIT-Lizenz. Ein Teil der Illustrationen (Fill-Posen, Home- und
+> Der Quellcode, die eigenen Handzeichnungen und die eigene Lern-Musik sind
+> freie Software unter der MIT-Lizenz. Ein Teil der Illustrationen (Home- und
 > Wimmel-Bühnen, Führerschein, Zertifikat) wurde mit KI-Unterstützung
 > (Recraft) erstellt und steht unter der Fill Art License 1.0: Nutzung,
 > Bearbeitung, Weitergabe und kommerzielle Nutzung sind erlaubt; untersagt
@@ -93,7 +93,7 @@ werbefrei
 3. `03-deutsch.png` – FillDeutsch: Bild zum Wort „Ente“ auswählen
 4. `04-englisch.png` – FillEnglish: „Listen and drag the correct picture“
 5. `05-tierstimme.png` – Sachunterricht: Tierstimme hören und Tier erkennen
-6. `06-code.png` – FillCode: 5×5-Raster mit Programmbefehlen
+6. `06-code.png` – FillCode: Garten-Spielfeld mit Block-Programm und Wiederhole-Block
 7. `07-wimmelwelt.png` – Fills Wimmelwelt: „Am Hafen“ mit Suchauftrag
 8. `08-minigames.png` – Fill Flight, Lemon Jump, Fill Catcher und Fills Wimmelwelt
 9. `09-fuehrerschein.png` – Medien-Führerschein: Wasserfarben-Reise mit Modulen
@@ -135,17 +135,21 @@ Für Play (maximal 8 pro Gerätetyp) empfiehlt sich die Auswahl 01, 07, 13, 02,
 >
 > Dazu kommen echte Tierstimmen (Hund, Katze, Kuh, Löwe und mehr), drei
 > handgezeichnete Minigames mit eigenen Musik-Loops und 20 % Standardlautstärke
-> für Musik und Systemtöne.
+> für Musik und Systemtöne. FillCode bietet ein Garten-Spielfeld mit
+> Block-Programmen, Hilfestufen, Level-Karte, Bedingungen, Winter-Welt und
+> „Bau dein Level“; Fill Catcher hat Zeituhren für Extrazeit. 44 Sammel-Sticker
+> und handgezeichnete Figuren, Icons und Puzzleteile runden die App ab.
 >
 > Die App ist vollständig offline nutzbar, zeigt keine Werbung, sammelt keine
 > Daten und hat keine Internet-Berechtigung. Auf Android wird die
 > System-Sprachausgabe verwendet; das optionale Piper-Stimmenpaket ist nicht
 > Teil der APK.
 >
-> Der Quellcode und die eigene Lern-Musik sind freie Software unter der
-> MIT-Lizenz. Ein Teil der Illustrationen wurde mit KI-Unterstützung (Recraft)
-> erstellt und steht unter der Fill Art License 1.0 (Nutzung/Weitergabe erlaubt,
-> kein KI-Training). Der Quellcode ist im Repository verfügbar.
+> Der Quellcode, die eigenen Handzeichnungen und die eigene Lern-Musik sind
+> freie Software unter der MIT-Lizenz. Ein Teil der Illustrationen wurde mit
+> KI-Unterstützung (Recraft) erstellt und steht unter der Fill Art License 1.0
+> (Nutzung/Weitergabe erlaubt, kein KI-Training). Der Quellcode ist im
+> Repository verfügbar.
 
 **Kategorie:** Education
 **Lizenz:** Quellcode und eigene Lern-Musik MIT; Recraft-Kunst-Assets Fill Art License 1.0; gelieferte Aquarelle mit separater Freigabe
@@ -168,8 +172,8 @@ Für Play (maximal 8 pro Gerätetyp) empfiehlt sich die Auswahl 01, 07, 13, 02,
 
 **Tags:** education, kids, learning, offline, godot, german, elementary-school, wimmelbild, lernspiel
 
-**Upload:** `fill-1.4.0-itch-web.zip` (HTML5, 1280×720, Fullscreen).
-Optional zusätzlich `fill-1.4.0-release.apk` als Download.
+**Upload:** `fill-1.5.0-itch-web.zip` (HTML5, 1280×720, Fullscreen).
+Optional zusätzlich `fill-1.5.0-release.apk` als Download.
 
 **Hinweis:** butler aktualisiert nur die Builds. Beschreibung und Screenshots
 müssen im itch.io-Dashboard unter *Edit game* gepflegt werden.
@@ -177,32 +181,56 @@ müssen im itch.io-Dashboard unter *Edit game* gepflegt werden.
 **Seitentext (Copy-and-paste):**
 
 ```html
-<p><strong>Fills Wimmelwelt</strong> ist da: fünf Wasserfarben-Szenen zum Suchen
-und Finden, eine Hörsuche und die Wimmel-Werkstatt für eigene Bilder.</p>
+<p><strong>Fill – Lernabenteuer</strong> ist eine werbefreie Offline-Lern-App
+für Vorschule bis Klasse 4: Mathe, Deutsch, Englisch, Programmieren,
+Sachunterricht und Medienkompetenz – mit einer freundlichen Zitrone, klaren
+Aufgaben und viel Lob.</p>
+<p><strong>Fills Wimmelwelt</strong> lädt zum Suchen und Finden ein: fünf dichte
+Wasserfarben-Szenen mit Hörsuche, Wissenskarten und Sternen – dazu eine
+PIN-geschützte Wimmel-Werkstatt für eigene Bilder.</p>
 <ul>
-  <li><strong>Wimmelwelt:</strong> Am Hafen, Wald und Wiese, Unsere Stadt,
-      Wasser/Energie/Klima und Medienwerkstatt – mit Sternen, Wissenskarten und
-      Hörsuche</li>
-  <li><strong>Neues Hauptmenü:</strong> Namensschilder mit Fortschritt,
-      Wimmel-Tür, „Weiter“-Schild und beschriftete Leiste (Lektionen, Sticker,
-      Spiele, Üben, Eltern)</li>
-  <li><strong>Elternbereich:</strong> Lernbericht in Alltagssprache, Ampel,
-      Stärken und Lücken, Kompetenz-Heatmap, adaptiver Wochenplan, Export und
-      bis zu vier Kinder</li>
+  <li><strong>Fills Wimmelwelt:</strong> „Am Hafen“, „Wald und Wiese“, „Unsere
+      Stadt“, „Wasser, Energie und Klima“ und „Medienwerkstatt“ – Ziele suchen,
+      Fakten anhören, Sterne und Münzen sammeln; in der Hörsuche ein Geräusch
+      abspielen und das passende Ding finden</li>
+  <li><strong>Neues Hauptmenü „Fills Limonaden-Garten“:</strong> Namensschilder
+      mit Fortschritt an allen sechs Fächern, Wimmel-Tür, „Weiter“-Schild mit
+      Startknopf und beschriftete Leiste (Lektionen, Sticker, Spiele, Üben,
+      Eltern)</li>
+  <li><strong>FillCode, zweite Ausbaustufe:</strong> Garten-Spielfeld mit Fill
+      als Figur, Block-Programmleiste, drei Hilfestufen, Vorführung,
+      Level-Karte mit 10 Leveln und Münz-Bonus, Code-Sterne-Sticker,
+      „Wiederhole bis Ziel“ und „Wenn-Dann“ in Klasse 4, Winter-Welt mit
+      Schlüssel/Tür und Eisfuchs sowie „Bau dein Level“ für Kinder</li>
+  <li><strong>Elternbereich:</strong> Lernbericht in Alltagssprache mit Ampel,
+      Stärken und Lücken, Kompetenz-Heatmap, adaptivem Wochenplan,
+      CSV-/Markdown-Export und bis zu vier Kindern; dazu eine Karte
+      „Programmieren genauer“ und eine Spendenhinweis-Karte</li>
   <li><strong>Handgezeichnete Minigames:</strong> Fill Flight, Lemon Jump und
-      Fill Catcher mit neuen Figuren, drei eigenen Musik-Loops und 20
-      Soundeffekten</li>
+      Fill Catcher mit eigenen Figuren, drei Musik-Loops, Zeituhren in Fill
+      Catcher (+2 s, seltene Uhr +10 s), Trampolin-Bounce und
+      Bruch-Shader in Lemon Jump</li>
   <li><strong>Führerschein:</strong> Medien- und Code-Führerschein mit fünf
-      Stufen, Prüfungen und Zertifikat</li>
-  <li>Sechs Fächer, 2.142 Aufgaben plus 35.500 generierte Mathe-Aufgaben</li>
-  <li>Echte Tierstimmen: Hund, Katze, Kuh, Löwe und mehr</li>
-  <li>Notizblatt fürs Rechnen, 40 Sammel-Sticker, Avatar-Editor mit 379
-      Bausteinen</li>
+      Stufen, Prüfungen, Stempeln und Zertifikat zum Speichern</li>
+  <li><strong>Handgezeichnete Kunst:</strong> Fill-Posen, alle sechs
+      Fächer-Icons, Haus/Glühbirne/Lautsprecher, Play/Haken/Kreuz, Schloss,
+      Wiederholen, Herz, Bildbibliotheks-Motive, Führerschein-Icons, Badges,
+      Nummernschild, Schneemann- und Organe-Puzzle, Sticker und Minigame-Items
+      sind eigene Zeichnungen (MIT)</li>
+  <li>Sechs Fächer, <strong>2.262 Aufgaben in 197 Abschnitten</strong> plus
+      35.500 generierte Mathe-Aufgaben</li>
+  <li>Echte Tierstimmen: Hund, Katze, Kuh, Löwe und mehr; 18 eigene
+      Programmier-Töne</li>
+  <li>Notizblatt fürs Rechnen, <strong>44 Sammel-Sticker</strong>,
+      Avatar-Editor mit 379 Bausteinen und 300 Presets</li>
   <li>PIN-geschützter Elternbereich, Bildschirmzeit-Erinnerung, eigene Aufgaben
       und Offline-Pakete</li>
+  <li>Vorlesefunktion: im Browser über die Browser-Stimme, auf Android über die
+      System-Sprachausgabe</li>
   <li>Werbefrei, kein Tracking, keine Internet-Berechtigung auf Android</li>
-  <li>Quellcode und eigene Lern-Musik MIT; Kunst-Assets unter Fill Art License
-      1.0 (Nutzung/Weitergabe erlaubt, kein KI-Training)</li>
+  <li>Quellcode, eigene Handzeichnungen und eigene Lern-Musik unter MIT;
+      Recraft-Kunst-Assets unter Fill Art License 1.0 (Nutzung/Weitergabe
+      erlaubt, kein KI-Training)</li>
 </ul>
 <p>Android-APK als zusätzlicher Download. Datenschutz:
 <a href="https://antopelllo.github.io/fill/privacy.html">antopelllo.github.io/fill/privacy.html</a><br>
@@ -210,6 +238,20 @@ Quellcode: <a href="https://github.com/antopelllo/fill">github.com/antopelllo/fi
 ```
 
 ## Textbausteine für Release-Notes
+
+**1.5.0:**
+
+> Handgezeichnete Kunst in der ganzen App: neue Fill-Posen, alle sechs
+> Fächer-Icons, Icons, Bildbibliotheks-Motive, Führerschein, Schneemann- und
+> Organe-Puzzle, Sticker und Minigame-Items sind eigene Zeichnungen. FillCode
+> ist in der zweiten Ausbaustufe mit Garten-Spielfeld, Block-Programmleiste,
+> Hilfestufen, Vorführung, Level-Karte, Code-Sternen, Bedingungen in Klasse 4,
+> Winter-Welt, „Bau dein Level“ und 18 eigenen Tönen. Fill Catcher bekommt
+> Zeituhren (+2 s und seltene Uhr +10 s), Lemon Jump ein Trampolin mit
+> Bounce-Animation und sicher erreichbare Plattformen. Dazu 44 Sammel-Sticker,
+> 2.262 Aufgaben in 197 Abschnitten, ein per Finger scrollbares Sticker-Album
+> und die Spendenhinweis-Karte im Elternbereich. Keine Änderungen an
+> Berechtigungen, Netzwerk oder Tracking.
 
 **1.4.0:**
 

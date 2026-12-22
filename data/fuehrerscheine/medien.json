@@ -4,7 +4,7 @@
   "short_title": "Medien",
   "subject_id": "fill_medienkompetenz",
   "color": "#6C5CE7",
-  "icon": "res://assets/ui/subjects/subject_medien.png",
+  "icon": "res://assets/ui/home/icons/animated/medien.png",
   "claim": "Werbung erkennen, Quellen prüfen und sicher online sein.",
   "certificate_note": "Fill-Spaß-Zertifikat – kein offizieller Abschluss.",
   "levels": [

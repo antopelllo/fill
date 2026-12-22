@@ -71,7 +71,7 @@ integriert und True Peak ≤ −1 dBFS:
   und Stem-Summe. Der Mix wird über `ardour9-export` exportiert und mit
   ffmpeg/libvorbis als OGG kodiert. Die bearbeitbaren Ardour-Projekte liegen
   unter `~/FillAudioArdour` (per `FILL_ARDOUR_DIR` änderbar, nicht im Repo).
-- **Soundeffekte:** 20 kurze `mg_*.ogg`-Sounds liegen unter
+- **Soundeffekte:** 21 kurze `mg_*.ogg`-Sounds liegen unter
   `assets/audio/minigames/`; Aufbau, Liste und Ardour-Pipeline stehen in
   `assets/audio/minigames/README.md`.
 - **Reproduktion:** benötigt `numpy`, `scipy`, `soundfile` sowie `ffmpeg`

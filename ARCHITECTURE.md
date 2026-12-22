@@ -44,7 +44,7 @@ res://
 │   │                                      Zertifikat-Glanz, Szenen-Reveal)
 │   ├── audio/                          ✅ Ordner (Custom-Sounds: <name>.ogg/.wav)
 │   ├── fonts/                          ✅ NotoSans + Symbol-/Mathe-Fallbacks (OFL)
-│   ├── mascot/                         ✅ Wasserfarben-Fill: idle, wave, cheer, thinking, sad, sign, point (256/512 px)
+│   ├── mascot/                         ✅ Fill: cheer/idle/back handgezeichnet (MIT), wave/sad/thinking/sign/point Wasserfarben (FAL), je 256/512 px
 │   ├── tts/piper/                      ◐ Linux: Piper + Stimmen (GPLv3/Modelle)
 │   ├── tts/web/                        ✅ Web-Build: Piper-WASM/Stimmen + fill_tts.js
 │   └── ui/                             ✅ Logo, App-Icon, Fächer-Icons, Check/Cross,
@@ -77,10 +77,10 @@ res://
 │       ├── english_k2.json             ✅ 9 Abschnitte: Numbers 11–20, Clothes, School, Fruit, Classroom, Feelings
 │       ├── english_k3.json             ✅ 9 Abschnitte: Food, Body, Weather, Days, Months, House, Spelling
 │       ├── english_k4.json             ✅ 11 Abschnitte: Jobs, Hobbies, Sentences, Questions, Time, Shopping, Places, Reading, Spelling II
-│       ├── code_k1.json                ✅ 6 Abschnitte: Sequenzen, Ecken, Schleifen, Links/Rechts, kurze Wege
-│       ├── code_k2.json                ✅ 6 Abschnitte: Slalom, Sammeln, Schleifen, Fehlersuche, Sparprogramm
-│       ├── code_k3.json                ✅ 6 Abschnitte: Sammeln, Debug, große Reise, Sammeln mit Schleifen, doppelte Fehlersuche
-│       ├── code_k4.json                ✅ 6 Abschnitte: Debug, Sammeln, Meisterpfad, Labyrinth, Meister-Challenge
+│       ├── code_k1.json                ✅ 8 Abschnitte: Pfeile, Drehen, Ecken, Wiederholen, Fehlersuche, Puzzle, Fluss, Pfeil-Wege
+│       ├── code_k2.json                ✅ 7 Abschnitte: Hindernisse, Zitronen sammeln, Schleifen, Fehlersuche, Sparprogramm, Puzzle, Treppen-Muster
+│       ├── code_k3.json                ✅ 7 Abschnitte: lange Wege, Sammeln & Drehen, Schleifen & Sammeln, zwei Fehler, Muster, Vorhersagen, Schleifen-Muster
+│       ├── code_k4.json                ✅ 11 Abschnitte: Labyrinth, Sammelpfad, Debug-Profi, Kurz und knapp, Meisterpfad, Puzzle, Muster-Meister, Zaubersprüche, Bis zum Ziel, Wenn-Dann, Winter: Meisterweg
 │       ├── sachunterricht_k0–k4.json   ✅ 5/7/7/7/7 Abschnitte: Sinne, Wetter, Tiere, Lebensräume, Magnete, Karten, Recycling + place_parts (Schneemann, Körper, Organe, Auto, Computer)
 │       └── medien_k0–k4.json           ✅ 4/5/5/6/6 Abschnitte: Medienarten, Werbung, Privatsphäre, Quellen, Netiquette, KI
 │
@@ -92,7 +92,7 @@ res://
 │   ├── build_android_release.sh        ✅ signiertes AAB über GODOT_ANDROID_KEYSTORE_RELEASE_*
 │   ├── create_release_keystore.sh      ✅ Release-Keystore anlegen (PKCS12, 100 Jahre)
 │   ├── install_android_template.sh     ✅ Gradle-Buildvorlage aus den Export-Templates
-│   ├── generate_place_assets.py        ✅ Boards/Teile für place_parts zeichnen (Pillow)
+│   ├── generate_place_assets.py        ✅ Boards/übrige place_parts-Teile zeichnen (Pillow); Schneemann- und Organe-Teile handgezeichnet (MIT)
 │   ├── generate_home_assets.py         ✅ Garten-/Führerschein-Platzhalter und alternative Welt-Platten zeichnen
 │   ├── generate_home_icons.py          ✅ sechs separate 512×512-Fächer-Icons zeichnen
 │   ├── generate_fuehrerschein_icons.py ✅ Modul-Icons, Badges, Blattwerk und Flagge zeichnen
@@ -120,6 +120,14 @@ res://
 │   ├── check_my_lessons.gd             ✅ Katalog, neueste Eltern-Lektion, Creator, Shine
 │   ├── check_lesson_launch.gd          ✅ Direktstart einer Eltern-Lektion
 │   ├── check_lesson_launch_code.gd     ✅ Direktstart einer Creator-Code-Lektion
+│   ├── check_code_simulator.gd         ✅ CodeSimulator: Regeln, Löser, par-Gleichheit mit Python, Zauberspruch, Pfeile
+│   ├── check_code_program_bar.gd       ✅ Programmleiste: Felder, Einfügemarke, Blöcke, Drag-and-Drop, Zurück
+│   ├── check_code_retry.gd             ✅ Versuche, Analytics, Hilfe, Stopp, Einzelschritt, Sterne, Prüfung
+│   ├── check_code_blocks.gd            ✅ Wiederhole-Block und Zauberspruch im echten Runner
+│   ├── check_code_board.gd             ✅ Spielfeld: Grafiken, alle Aufgaben, Ersatzgrafik, Ereignisse
+│   ├── code_model.py                   ✅ Python-Spiegel der FillCode-Regeln und des Lösers
+│   ├── generate_code_content.py        ✅ Lösungen, par, Geschichten, Pfeil-/Muster-/Zauberspruch-Abschnitte
+│   ├── generate_code_board_assets.py   ✅ Spielfeld-Grafiken aus den Recraft-Quellen schneiden
 │   ├── check_task_preview.gd           ✅ Testmodus im Aufgaben-Generator
 │   ├── check_task_generator_scroll.gd  ✅ Touch-Scroll im Aufgaben-Editor
 │   ├── check_learning_report.gd        ✅ Wochenreport, Kinderwechsel, Export
@@ -193,6 +201,9 @@ res://
     │   ├── ScratchpadOverlay.gd         ✅ Vollbild-Notizblatt mit Stift/Radieren/Löschen/Fertig
     │   ├── NumberHouse.gd               ✅ gezeichnetes Zahlenhaus für puzzle
     │   └── CreditsView.tscn / .gd       ✅ „Über Fill & Lizenzen“ (Version, Reiter, Lizenztexte)
+    │                                     Hinweis: Eltern-Einstellungen zeigen die Karte
+    │                                     „Fill unterstützen“ (Spendenlink-Platzhalter
+    │                                     `DONATION_URL` in `ParentDashboard.gd`)
     │
     ├── parent_zone/
     │   ├── PinPad.tscn / .gd            ✅ wiederverwendbares 4-Ziffern-Pad
@@ -227,8 +238,18 @@ res://
     │   │   ├── EnglishRunner.tscn       ✅ Lektions-Runner (Choice)
     │   │   └── EnglishRunner.gd         ✅ Runner-Logik
     │   └── fill_code/
-    │       ├── CodeRunner.tscn / .gd    ✅ 5x5-Grid, Stufen 1–5, Sammeln/Debug, Vorlesen
-    │       └── CodeLessonLoader.gd      ✅ Code-Lehrpfade laden/validieren (Level, Modi, Collectibles)
+    │       ├── CodeRunner.tscn / .gd    ✅ Orchestrierung: Versuche, Sterne, Hilfe, Einzelschritt, Tipp-/Spurmodus
+    │       ├── CodeSimulator.gd         ✅ reine Spielregeln, Ereignisse, Löser (Dijkstra)
+    │       ├── CodeBoard.gd             ✅ Garten-Spielfeld, Fill als Figur, Animationen
+    │       ├── CodeProgramBar.gd        ✅ Programmleiste: Felder, Marke, Blöcke, Ziehen, Zurück
+    │       ├── CodeBlock.gd             ✅ gezeichneter Symbol-Block (Palette, Chip, Kopf, Feld)
+    │       ├── CodeStarRow.gd           ✅ Bewertungssterne
+    │       ├── CodeTutorial.gd          ✅ Vorführung mit Hand (einmal pro Konzept und Kind, „?“-Knopf)
+    │       ├── CodeLevelMap.gd          ✅ Level-Karte: 10 feste Level je Abschnitt, Sterne, „Level bauen“
+    │       ├── CodeBonusView.gd         ✅ Feier-Bildschirm: 10 perfekte Level = 3 Münzen
+    │       ├── CodeLevelEditor.gd       ✅ „Bau dein Level“: Werkzeuge, Löser-Prüfung, Speichern pro Kind
+    │       ├── CodeConcepts.gd          ✅ Konzepte und Ampel für „Programmieren genauer“ (Elternbericht)
+    │       └── CodeLessonLoader.gd      ✅ Code-Lehrpfade laden/validieren, Gärten (`starts`), eigene Level
     │
     ├── minigames/
     │   ├── shared/
@@ -244,7 +265,7 @@ res://
     │   │   └── JumpPlatform.gd          ✅ statisch/bewegt/zerbrechlich/Feder
     │   ├── fill_catcher/
     │   │   ├── FillCatcher.tscn / .gd   ✅ Drop-Catcher, Timer/Leben, Score
-    │   │   └── FallingItem.gd           ✅ Zitrone/Stern/Münze/Hindernis
+    │   │   └── FallingItem.gd           ✅ Zitrone/Stern/Münze/Zeituhr/Hindernis
     │   └── wimmel/
     │       ├── WimmelWorld.tscn / .gd    ✅ Katalog, Fundbuch, eigener Spielstart
     │       ├── WimmelGame.tscn / .gd     ✅ Suche, Hörsuche, Faktenkarten, Sterne, Fortschritt
@@ -278,7 +299,8 @@ res://
     `get_pending_entries()`/`get_weakest_entries()` die konkrete Aufgabenliste
     für das Eltern-Cockpit.
 13. `RewardManager` – sammelt Abschnittsfortschritt, vergibt 29 Fach-Sticker,
-    5 Klassen-Medaillen und 6 Meister-Sticker (einmalige Münzbelohnung),
+    5 Klassen-Medaillen, 6 Meister-Sticker und 4 Code-Sterne-Sticker
+    (`check_code_star_stickers`, einmalige Münzbelohnung),
     Wochenauftrag (3 Abschnitte → Wochen-Trophäe + Münzen), Wochenstatistik;
     `StickerAlbum` zeigt Katalog, gesperrte Plätze und neue Sticker mit Shader;
     `StickerUnlockView` inszeniert neue Sticker nach der Aufgabe.
@@ -512,10 +534,18 @@ SubjectRegistry.register_subject({
 })
 ```
 
-Icon-Konvention: `res://assets/ui/icon_<id-ohne-"fill_">.png` (z. B.
-`icon_english.png`). Die Kachel und der Analytics-Tab erscheinen automatisch;
-fehlt das Icon, bleibt die Kachel ohne Icon. Erst nach `active = true` wird die
-Runner-Szene geladen, sonst öffnet sich `ComingSoonView`.
+Icon-Konvention: Die sichtbaren Fächer-Icons sind app-weit dieselben sechs
+Wasserfarben-Icons wie im Hauptmenü
+(`res://assets/ui/home/icons/animated/{deutsch,englisch,mathe,code_small,sach,medien}.png`).
+Sie stehen zentral in `FillTheme.SUBJECT_STYLES[subject_id]["illustration"]`
+und werden über `FillTheme.subject_icon(subject_id)` bzw.
+`FillTheme.subject_illustration(subject_id)` geladen (Klassenauswahl,
+Lektionskopf, Fachkacheln, „Weiter“-Karte, eigene Lektionen, Sticker,
+Lernbericht und Führerschein). Für Erweiterungen mit eigener Fach-ID greift
+`res://assets/ui/icon_<id-ohne-"fill_">.png` als Fallback. Die Kachel und der
+Analytics-Tab erscheinen automatisch; fehlt das Icon, bleibt die Kachel ohne
+Icon. Erst nach `active = true` wird die Runner-Szene geladen, sonst öffnet
+sich `ComingSoonView`.
 
 ### AnalyticsManager
 
@@ -729,11 +759,14 @@ Hinweise:
 - Jede UI-Szene setzt in `_ready()` `theme = FillTheme.get_theme()`.
 - Schriften: `assets/fonts/NotoSans-Regular.ttf` (Standard) und
   `NotoSans-Bold.ttf` (Titel/Buttons).
-- Die Fill-Posen sind eine Wasserfarben-Serie (256/512 px, Mipmaps). Ihre
+- Die Fill-Posen sind eine Mischung aus drei handgezeichneten Posen
+  (`fill_cheer`, `fill_idle`, `fill_back`; MIT, 22.12.2026) und der
+  bisherigen Wasserfarben-Serie (256/512 px, Mipmaps). Ihre
   Nodes nutzen `TEXTURE_FILTER_LINEAR_WITH_MIPMAPS`; der globale
   Nearest-Filter bleibt für Pixelart-Icons erhalten. Die früheren
-  `.aseprite`-Posen sind Altbestand, die aktuellen PNGs werden mit Recraft
-  erzeugt (siehe `assets/mascot/README.md`).
+  `.aseprite`-Posen der ersetzten Handzeichnungen sind Altbestand; die
+  verbliebenen Wasserfarben-PNGs werden mit Recraft erzeugt (siehe
+  `assets/mascot/README.md`).
 - `PaperEffects.gd` erzeugt kleine Rauschtexturen und ShaderMaterialien für
   `paper_grain`, `certificate_shine` und `watercolor_reveal`. Die Shader
   nutzen keine Screen-Textur und respektieren `reduced_motion` (Glanz wird
@@ -834,8 +867,14 @@ eine Münze + Belohnungsanimation; sonst 0 Münzen und Neustart-Aufforderung.
   die Bildschirmausrichtung. Kalibrierung 0,35 s, Deadzone 0,045, weiche
   Rückstellung; ohne Sensordaten erscheinen die Touch-Buttons wieder.
 - Prozedurale Plattformen: statisch (Gras), horizontal bewegt
-  (`AnimatableBody2D`), zerbrechlich, Federplattform (starker Sprung).
-  Kamera folgt nur nach oben; Wolken parallaxen zur Kamera.
+  (`AnimatableBody2D`), zerbrechlich (wechselt beim Landen auf
+  `platform_breakable_broken.png` und löst sich per
+  `break_dissolve.gdshader` sichtbar auf), Trampolin/Federplattform (gerade rosa
+  im Ruhezustand, Bounce-Animation mit gebogener Federplattform, starker
+  Sprung). Höhenabstand 96–132 px und waagerechter Versatz werden anhand der
+  Sprungphysik (inkl. Schwingbereich beweglicher Plattformen) begrenzt, damit
+  jede Folgeplattform erreichbar bleibt. Kamera folgt nur nach oben; Wolken
+  parallaxen zur Kamera.
 - Sterne über Plattformen (+2), perfekte Landungen (+2 und höherer Sprung),
   Meilensteine alle 250 Höhenpunkte; Countdown, Pause, Medaillen (80/200/400),
   Kamerashake, Partikel und „Neuer Bestwert!“.
@@ -850,18 +889,25 @@ eine Münze + Belohnungsanimation; sonst 0 Münzen und Neustart-Aufforderung.
   `input_devices/sensors/enable_gravity`; Kalibrierung 0,35 s, Deadzone
   0,045, weiche Rückstellung. Touch-Pfeile bleiben als Alternative sichtbar.
 - Countdown, Pause, Medaillen (30/70/120), „Neuer Bestwert!“.
-- Fallende Objekte: Zitrone +1, Stern +2, Münze +3, goldene Zitrone +5 und
-  +1 Leben, Hindernis −1 Leben.
+- Fallende Objekte (alle handgezeichnet in `FallingItem.gd`): Zitrone +1
+  (`item_lemon.png`), Stern +2 (`item_star.png`), Münze +3, goldene Zitrone
+  +5 und +1 Leben, Zeituhr +1 Punkt und +2 s Extrazeit (12 % der Spawns nach
+  1,5 s), seltene Zeituhr +1 Punkt und +10 s Extrazeit (3 % der Spawns nach
+  5 s; beide Uhren mit wachsendem Zeitbalken und Sound `mg_time`), Hindernis
+  −1 Leben.
 - Combo-Multiplikator bis ×5; ab 12 Fängen 6 s Fieber-Modus (×2, Gold-Tint).
   Beste Serie im Ergebnis; Glow/Wobble der Objekte, Fangkurz-Partikel,
   Screenshake/Blitz, Hintergrund mit Sonne, Wolken und Theke.
-- 30 Sekunden oder 3 Leben; danach `highscores.fill_catcher`.
-- SFX `point`/`coin` beim Fangen, `success` bei golden, `hit`/`error` bei
-  Treffern, `gameover` am Ende.
+- 30 Sekunden (durch Zeituhren verlängerbar) oder 3 Leben; danach
+  `highscores.fill_catcher`.
+- SFX `mg_catch_lemon`/`mg_catch_star` beim Fangen, `mg_coin` bei Münzen,
+  `mg_golden` bei golden, `mg_time` bei der Zeituhr, `mg_hit`/`mg_error` bei
+  Treffern, `mg_fever` beim Fieber, `mg_fanfare` am Ende.
 
 ### 6.5 FillCode-Lehrpfad
 
-- Vier Lehrpfade `code_k1`–`code_k4`, je 6 Abschnitte à 12 Aufgaben (288 Level).
+- Vier Lehrpfade `code_k1`–`code_k4`, je 6–8 Abschnitte à 12 Aufgaben; neu:
+  Pfeil-Wege (K1), Muster mit Wiederhole-Blöcken (K2–K4) und Zaubersprüche (K4).
 - Progression: Sequenz → Drehen → Ecken → Schleifen → Fehlersuche; ab Klasse 2
   Hindernisse/Sammeln/Sparprogramm, ab Klasse 3 längere Wege/Sammeln+Schleifen/
   zwei Fehler, ab Klasse 4 Labyrinth/Sammelpfad/Debug-Profi/enge Limits.
@@ -872,6 +918,86 @@ eine Münze + Belohnungsanimation; sonst 0 Münzen und Neustart-Aufforderung.
 - Jeder Abschnitt ist aufsteigend sortiert; der Validator prüft Lösbarkeit,
   Debug-Startprogramme (dürfen nicht lösen) und ob Loop-Aufgaben ohne Schleife
   lösbar wären.
+
+#### Bedienung und Ablauf (seit der Überarbeitung)
+
+- **Aufbau:** `CodeRunner` verbindet `CodeSimulator` (reine Regeln), `CodeBoard`
+  (Garten-Spielfeld mit Fill als freier Figur), `CodeProgramBar` (feste Felder,
+  Einfügemarke, Wiederhole-Blöcke) und die Palette aus `CodeBlock`-Symbolen.
+  Der Simulator berechnet einen Lauf vorab als Ereignisliste (`turn`, `move`,
+  `place_*`, `crash` mit `path`/`scope`); der Runner spielt sie ab und
+  hebt den laufenden Befehl hervor.
+- **Programm-Format:** Befehle `forward`, `left`, `right`, `go` (feste Pfeile,
+  `dir`), `place_jump`, `place_ice`, `call` (Zauberspruch) und der
+  Wiederhole-Block `{"kind":"repeat","times":2–5,"body":[…]}` (eine Ebene, kein
+  `call` darin). Das Altformat `"repeat": n` an einem Einzelbefehl wird beim
+  Laden in einen Block umgewandelt. **Zählregel:** der Block zählt selbst nicht
+  gegen `max_commands`, nur seine Befehle.
+- **Versuche:** bis zu 3 (`MAX_ATTEMPTS`); ein Fehlversuch lässt Fill
+  zurückgleiten, das Programm bleibt stehen (nach dem 2. kommt der Tipp).
+  Danach „Lösung zeigen“ oder „Weiter“. Prüfungen und Vorhersagen: 1 Versuch.
+  `AnalyticsManager.record_answer` wird pro Aufgabe **einmal** aufgerufen und
+  zählt nur den ersten Versuch; Münzen/60-%-Regel zählen „innerhalb der
+  Versuche gelöst“.
+- **Sterne:** `par` (kürzestes Programm) pro Aufgabe; ≤ par = 3, ≤ par+2 = 2,
+  sonst 1 Stern, nur Bonus. Bestwert pro Kind in `SaveManager` (`code_stars`).
+- **Steuerung/Tempo:** „Los!“ ↔ „Stopp“, „Schritt“ (ab Klasse 3: ein Ereignis
+  pro Tippen), drei Tempi (`settings.code_speed`), `reduced_motion` ohne Hüpfer,
+  Konfetti und Wackeln.
+- **Neue Aufgabenfelder:** `controls` (`turn`|`absolute`), `loops` (Bool,
+  Abschnitt oder Aufgabe), `par`, `solution` (auch für normale Aufgaben),
+  `function_limit` (Zauberspruch-Leiste, 0 = keiner), `function` (vorgegebener
+  Zauberspruch), `solution_function`, Abschnittsfelder `story` und
+  `story_done`. Die Sammelobjekte heißen jetzt **Zitronen**.
+- **Inhalte erzeugen:** `tools/generate_code_content.py` (Lösungen, `par`,
+  Geschichten, neue Abschnitte; `--check`, `--regenerate`) und
+  `tools/generate_code_specials.py` (Fluss-Abschnitte). Beide teilen
+  `tools/code_content_data.py`; `tools/code_model.py` spiegelt den Simulator,
+  `check_code_simulator.gd` vergleicht `par` mit dem GDScript-Löser.
+
+#### Erweiterungen (Plan 2)
+
+- **Hilfe-Leiter:** Glühbirne = Stufe 1 Text, Stufe 2 ein Befehl pulsiert
+  (`CodeSimulator.first_off_track`), Stufe 3 Fill legt die ersten Befehle hin.
+  Stufe 3 begrenzt auf 2 Sterne, „Lösung zeigen“ gibt 0. Bei Bedingungs-Aufgaben nur Stufe 1.
+- **Vorführung:** `CodeTutorial` zeigt pro Konzept (`program`, `turn`, `edit`, `repeat`,
+  `until_goal`, `if`, `winter`, `wait`, `stones`, `function`, `step`) einmal eine Hand
+  (`assets/ui/code/hand_point.png`), gespeichert pro Kind (`code_tutorials`). Tempo:
+  Standard „Selbst weiter“ (wartet auf **Weiter**, für langsame Leser); **Vorlesen**
+  liest den Satz jederzeit, **Automatisch: An/Aus** (`settings.code_tutorial_auto`)
+  lässt die Vorführung mit textlängenabhängiger Wartezeit von selbst laufen.
+- **Level-Karte:** Jeder eingebaute Abschnitt hat genau 10 feste Level (`map` 1–10,
+  Reserve-Aufgaben nur für Prüfungen). `SaveManager.record_code_level` speichert
+  gelöst/perfekt/Sterne pro Kind (`code_levels`, `code_perfect`). **Perfekt** = erster
+  Versuch, 3 Sterne, keine Hilfe ab Stufe 2. Je 10 perfekte Level gibt
+  `claim_code_bonus` einmalig +3 Münzen (`CodeBonusView`). Code-Sterne-Sticker
+  (`code_stars_k1`–`k4`): alle Abschnitte einer Klasse mit ≥ 25 Sternen
+  (`RewardManager.check_code_star_stickers`).
+- **Bedingungen (K4):** `until_goal` (Körper wiederholt, bis Fill am Ziel steht; Schutz
+  nach 40 Durchläufen: „im_kreis“) und `if` (`cond` = `path_ahead|bush_ahead|water_ahead|
+  lemon_ahead`, `then`/`else` mit höchstens einem Einzelbefehl; Ereignis `check`). Aufgaben
+  können mehrere Gärten haben (`starts`); das Programm muss in allen gewinnen
+  (`CodeSimulator.variant_tasks`, `CodeRunner._execute_program`). Zählregel: `if` zählt
+  seine Zweigbefehle (mindestens 1). Der Validator verlangt, dass die Aufgabe ohne
+  Bedingungen im Limit nicht lösbar ist (`code_model.solve_all`).
+- **Winter-Welt** (`world: winter`, Abschnitte K2 s08, K3 s08, K4 s11): `keys`/`doors`
+  (ein Schlüssel öffnet alle Türen), `switches`/`bridges`, Eisfuchs `fox_path`
+  (zyklisch, zieht nach jedem Bewegungs- oder Warten-Befehl ein Feld; gleiches Feld
+  oder Tausch = Zusammenstoß „fuchs“) und der Block `wait` (Abschnittsfeld `wait: true`).
+  Ereignisse `fox_move`, `wait`; Zustand und Löser in `code_model.solve_winter`;
+  Generator `tools/code_winter.py`; Grafiken `assets/ui/code/board/winter_*.webp`.
+- **Bau dein Level:** `CodeLevelEditor` (Fill, Glas, Busch, Zitrone, Teich, Radierer;
+  Name aus vorgegebenen Wörtern). Speichern nur, wenn `CodeSimulator.solve` ein
+  Programm findet; `max_commands` = kürzeste Lösung + 2. Ablage `code_my_levels`
+  (pro Kind, höchstens 12), Export als Content-Pack für Eltern. Gespielt über
+  `CodeRunner._on_my_level_play` als eigene Sitzung (kein Bonus, keine Sterne).
+- **Elternbericht:** `AnalyticsManager.record_code_task` zählt je Aufgabe Konzept,
+  Erstversuch, Tipps und gezeigte Lösung (`grade_analytics.fill_code.<Klasse>.concepts`).
+  `CodeConcepts` leitet Ampel („sitzt“, „übt noch“, „hakt“; ab 3 Aufgaben) ab;
+  `LearningReport` zeigt „Programmieren genauer“ samt Satz und Übungstipp, der Export
+  enthält die Tabelle, `WeeklyPlanManager.get_code_focus` nennt das schwächste Konzept.
+- **Töne:** 18 `code_*`-Töne (`assets/audio/code/`, `tools/generate_code_audio.py`,
+  `SFXManager.play_code` mit Ersatzton). Fill hat eine Rückansicht (`fill_back.png`).
 
 ## 7. Lesson-JSON-Schema (`data/lessons/<subject>_k<grade>.json`)
 
@@ -960,8 +1086,14 @@ FillCode-JSONs (`code_k1`–`code_k4.json`) verwenden `type: code` mit `start`,
 `goal`, `facing`, `walls`, `max_commands`, `level` (1–5), `mode`
 (`move`, `collect`, `debug`, `loop`, `parsons`, `predict`, `trace_path`,
 `modify`), `hint` sowie optional `collectibles`
-(Zielfelder zum Einsammeln) und `initial_commands` (vorbelegtes, fehlerhaftes
-Programm für Debug-Aufgaben).
+(Zitronen zum Einsammeln) und `initial_commands` (vorbelegtes, fehlerhaftes
+Programm für Debug-Aufgaben). Befehle sind `{"kind":"forward|left|right"}`,
+`{"kind":"go","dir":"east"}` (feste Pfeile, `controls: "absolute"`),
+`{"kind":"call"}` und Wiederhole-Blöcke
+`{"kind":"repeat","times":3,"body":[…]}`; ältere Dateien nutzen `"repeat": n` am
+Einzelbefehl. Zusätzlich möglich: `solution`, `par`, `loops`, `controls`,
+`function_limit`, `function`, `solution_function` und je Abschnitt `story`,
+`story_done`.
 `choices` dürfen Strings oder Objekte `{"value","label","image","color","hide_label"}` sein. `spoken`
 ist der Vorlesetext für Diktate; fehlt er bei `dictation` (z. B. bei
 Eltern-Generator-Aufgaben), wird `answer` als Diktatwort gesprochen. `context`
@@ -1078,8 +1210,8 @@ fünf `place_parts`-Abschnitte (Schneemann K0, Körperteile K1, Organe K2,
 Auto-Teile K3, Computer/Programmieren K4).
 Medienkompetenz (260 Aufgaben in 26 Abschnitten): Medienarten, Werbung,
 Privatsphäre, Passwörter, Quellen, Fake News, Netiquette, KI.
-Gesamt: **2.142 Aufgaben in 187 Abschnitten** (Deutsch 712, Englisch 483,
-Code 338, Sach 349, Medien 260).
+Gesamt: **2.262 Aufgaben in 197 Abschnitten** (Deutsch 712, Englisch 483,
+Code 458, Sach 349, Medien 260).
 Deutsch-Inhalte (712 Aufgaben in 58 Abschnitten, didaktisch geprüft): phonologische Bewusstheit
 (Anlaute, Silben, Reime), Bild-Wort-Zuordnung, Hörverstehen, Diktate im
 Kontextsatz, Drag-and-Drop-Satzbausteine, Wortarten/Wortfamilien,
@@ -1091,9 +1223,11 @@ Bildungsbibel/Fluxlernen) – siehe Web-Recherche vom 14.11.2026.
 Englisch-Inhalte (483 Aufgaben in 40 Abschnitten): K1/K2 Hören mit englischer
 TTS und Bildern/Farbfeldern, ab K3 Lesen, Order, Questions, Reading, Spelling,
 Phonics/TPR/Memory/Story-Prototyp.
-Code-Inhalte (338 Aufgaben in 29 Abschnitten): Labyrinth, Sammeln mit
-Schleifen, Fehlersuche, Sparprogramm sowie Programm-Puzzle (Parsons,
-Vorhersage, Weg-Tippen). Math ist mit 71 generativen
+Code-Inhalte (458 Aufgaben in 39 Abschnitten): Labyrinth, Sammeln mit
+Schleifen, Fehlersuche, Sparprogramm, Pfeil-Wege, Muster mit Wiederhole-Blöcken,
+Zaubersprüche (Unterprogramm), Bedingungen („Bis zum Ziel“, „Wenn-Dann“
+mit mehreren Gärten), Winter-Welt (Schlüssel/Tür, Schalter/Brücke, Eisfuchs)
+sowie Programm-Puzzle (Parsons, Vorhersage, Weg-Tippen). Math ist mit 71 generativen
 Themenabschnitten im `CURRICULUM` strukturiert; `tools/check_math.gd` prüft
 3.550 Abschnitte/35.500 Aufgaben.
 

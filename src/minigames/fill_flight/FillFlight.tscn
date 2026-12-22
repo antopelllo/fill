@@ -98,7 +98,8 @@ offset_right = 76.0
 offset_bottom = 72.0
 focus_mode = 2
 mouse_default_cursor_shape = 2
-text = "←"
+tooltip_text = "Zurück zur Auswahl"
+accessibility_name = "Zurück zur Auswahl"
 
 [node name="ScoreLabel" type="Label" parent="HUD"]
 layout_mode = 1

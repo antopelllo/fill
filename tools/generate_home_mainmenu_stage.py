@@ -61,7 +61,7 @@ def main() -> None:
     base.alpha_composite(shadow, (int(490 * scale_x), int(595 * scale_y)))
 
     paste(HOME / "limonadenstand.png", 480, 250, 380, 380)
-    paste(HOME / "fill_cheer_watercolor.png", 330, 360, 170, 190, shadow=0.22)
+    paste(HOME / "fill_standard_drawn.png", 330, 360, 170, 190, shadow=0.22)
     paste(HOME / "world" / "cta_weiter.png", 430, 500, 420, 220, shadow=0.30)
 
     out = HOME / "home_bg_garden_mainmenu_baked.webp"

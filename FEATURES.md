@@ -20,7 +20,7 @@ Pose und sechs leeren, in das Bild gemalten Schildern für Deutsch, Mathe,
 Englisch, Programmieren, Sachunterricht und Medien plus leerem
 Weiter-Schild. Text, Icons, Fokus-Glow und Klickflächen kommen aus Code. Eine
 durchgängige HUD-Leiste enthält Profil, Tagesziel mit 10
-Zitronen-Segmenten, Münzen, Führerschein, Sticker, Spielplatz, das
+handgezeichneten Zitronen mit Krone, Münzen, Führerschein, Sticker, Spielplatz, das
 Wiederholen-Icon für fällige Aufgaben und Eltern. Der
 große „Weiter“-Button ist die Hauptaktion; auf eine Sprechblase wird bewusst
 verzichtet. Das klassische Fächer-Grid bleibt als `MainMenu` für Tests
@@ -44,7 +44,7 @@ eigenen Vektor-Illustrationen.
   nächste Station des zuletzt genutzten Fachs.
 - **Sechs Fächer-Schilder:** Deutsch, Mathe, Englisch, Programmieren,
   Sachunterricht und Medien sind leere, in die Bühne gemalte Schilder. Jedes
-  Schild bekommt in Godot ein großes Wasserfarben-Icon, Fokus-Glow, eine
+  Schild bekommt in Godot ein großes handgezeichnetes Fächer-Icon, Fokus-Glow, eine
   eigene Showcase-Animation und Klickfläche. Die Titel sind standardmäßig
   ausgeblendet und bleiben für Tooltip/Vorlesen/Barrierefreiheit erhalten
   (`show_label: true` blendet sie wieder ein). Die Fortschrittsbalken sind
@@ -57,10 +57,13 @@ eigenen Vektor-Illustrationen.
 - **Aquarell-Bühne:** Ruhiger Garten mit Stand, neuer Wasserfarben-Fill-Pose
   links daneben und leerem Weiter-Schild in einem gebackenen Bild. Keine
   schwebenden Hotspot-Pillen und keine Sprechblase.
-- **Tagesziel:** 10 Segmente, gefüllt durch richtige Antworten; kein Streak-
-  oder Verlustdruck.
-- **Schnellzugriff:** Sticker-Album, Mini-Spiele und Elternbereich (PIN) sind
-  direkt erreichbar.
+- **Tagesziel:** 10 handgezeichnete Zitronen mit Krone
+  (`assets/ui/icon_zitrone_gezeichnet.png`, je 40 × 40 px in der bestehenden
+  HUD-Leiste), gefüllt durch richtige Antworten; kein Streak- oder
+  Verlustdruck.
+- **Schnellzugriff:** Lektionen (mit handgezeichnetem blauem Buch-Icon
+  `assets/ui/icon_lektionen_gezeichnet.png`), Sticker-Album, Mini-Spiele und
+  Elternbereich (PIN) sind direkt erreichbar.
 
 ### Meine Lektionen
 
@@ -85,7 +88,7 @@ eigenen Vektor-Illustrationen.
 - **5 Stufen pro Programm:** K0–K4, jeweils ein eigener Zertifikatstitel
   (Medien-Entdecker bis Medien-Profi, Code-Entdecker bis Code-Meister).
 - **Module = bestehende Abschnitte:** `medien.json`/`code.json` referenzieren
-  die vorhandenen 260 Medien- und 338 Code-Aufgaben; es werden keine Aufgaben
+  die vorhandenen 260 Medien- und 398 Code-Aufgaben; es werden keine Aufgaben
   dupliziert.
 - **Wasserfarben-Reise:** breiter, warm gelber gemalter Weg mit weißen
   Strichen und Papier-Schatten, gelben erledigten Modulen (Haken), violettem
@@ -94,7 +97,7 @@ eigenen Vektor-Illustrationen.
   Scheme-Tab und kein Modul-starten-Button; das aktuelle Modul startet direkt
   über den Kreis, zukünftige sind gesperrt. Wiederholen erledigter Module ist
   jederzeit möglich. Oben rechts benennt eine kleine Papier-Pille das
-  Programm („Medien“ bzw. „Code“) samt Wasserfarben-Icon und dem Zusatz
+  Programm („Medien“ bzw. „Code“) samt handgezeichnetem Fächer-Icon und dem Zusatz
   „Führerschein“.
 - **Prüfungs-Flagge:** am Wegende, wird erst nach allen Modulen aktiv und
   startet die Prüfung. Nach Bestehen wird sie gold mit Haken.
@@ -207,8 +210,11 @@ und Analytics-Tabs entstehen automatisch aus der Registry.
   Lebensräume, Magnete/Strom, Schwimmen/Sinken, Verkehr, Wasserkreislauf,
   Kräfte, Karten, Berufe, Recycling, Ernährung, Ökosysteme und Technik.
 - **An die richtige Stelle (`place_parts`):** Fünf eigene Bildpuzzle-Boards mit
-  Schattenbildern und drag-/antippbaren Teilen – Schneemann (K0), Körperteile
-  (K1), Organe (K2), Auto-Teile (K3) und Computer/Programmieren (K4). Jede
+  Schattenbildern und drag-/antippbaren Teilen – Schneemann (K0, seit
+  22.12.2026 mit handgezeichneten Teilen: Kopf, Hut, Nase, Kugeln und Arme),
+  Körperteile (K1), Organe (K2, seit 22.12.2026 mit handgezeichneten Teilen
+  für Gehirn, Lunge, Herz und Magen), Auto-Teile (K3) und
+  Computer/Programmieren (K4). Jede
   Aufgabe hat eine kindgerechte „Warum?“-Erklärung; die Lösung zeigt das
   vollständig zusammengesetzte Board. Bei den Körperteilen sind beide Arme
   bzw. Beine gleichwertig und dürfen beliebig in den beiden passenden Feldern
@@ -236,9 +242,39 @@ und Analytics-Tabs entstehen automatisch aus der Registry.
 
 ### FillCode (`fill_code`) – aktiv, Klassen 0–4
 
-- Fünf Lehrpfade `code_k0.json` … `code_k4.json`: **29 Abschnitte mit 338
-  Programmieraufgaben** (K0: 4, K1–K4 je 6–7, K2 zusätzlich „Programm-Puzzle“)
-  mit aufsteigender **Stufe 1–5**.
+- Fünf Lehrpfade `code_k0.json` … `code_k4.json`: **34 Abschnitte mit 398
+  Programmieraufgaben** (K0: 4, K1: 8, K2–K3: je 7, K4: 8) mit aufsteigender
+  **Stufe 1–5**.
+- **Bedienung wie bei Lightbot/Code.org:** Fill läuft als Figur durch einen
+  Garten (Büsche/Felsen, Teiche, Zitronen, Limonadenglas) und gleitet,
+  dreht sich, stößt an, rutscht, springt und jubelt. Das Programm besteht aus
+  festen Feldern mit Einfügemarke; Befehle lassen sich antippen (Weg, Tauschen,
+  Davor), ziehen und per „Zurück“/„Alles weg“ ändern. Beim Ablauf leuchtet der
+  laufende Befehl, der fehlerhafte wird rot. „Los!“/„Stopp“, drei Tempi und ein
+  **Einzelschritt** (ab Klasse 3).
+- **Mehrere Versuche:** bis zu drei, Prüfungen einer; danach „Lösung zeigen“.
+  Der Lernreport zählt nur den ersten Versuch. **Bis zu 3 Sterne** für kurze
+  Programme, pro Kind gespeichert.
+- **Wiederhole-Block** mit mehreren Befehlen (nur die Befehle darin zählen
+  gegen das Limit), **Richtungspfeile** in Klasse 1 und **Zaubersprüche**
+  (Unterprogramm mit eigener Leiste) in Klasse 4. Jeder Abschnitt beginnt mit
+  einer kleinen Geschichte von Fill.
+- **Hilfe, Vorführung, Level-Karte:** Die Glühbirne hilft in drei Stufen (mehr Hilfe =
+  weniger Sterne). Neue Konzepte zeigt eine Hand einmal vor (mit „?“ wiederholbar). Langsame Leser klicken
+  selbst mit „Weiter“ durch, „Vorlesen“ liest jeden Satz vor, „Automatisch“ lässt die
+  Vorführung von selbst laufen.
+  Jeder Abschnitt ist eine Karte mit **10 festen Leveln** und Sternen; 10 perfekte Level
+  bringen **3 Münzen** mit eigenem Feier-Bildschirm, volle Klassen gibt es als
+  Code-Sterne-Sticker.
+- **Bedingungen (Klasse 4):** „Wiederhole bis Ziel“ und „Wenn … dann … sonst …“ mit
+  mehreren Gärten, die Fill nacheinander ausprobiert. Abschnitte „Bis zum Ziel“ und
+  „Wenn-Dann“.
+- **Winter im Garten:** Schlüssel und Tür, Schalter und Brücke, der Eisfuchs und der
+  Warten-Block (Abschnitte in Klasse 2, 3 und 4).
+- **Bau dein Level:** Kinder bauen eigene Level (nur lösbare werden gespeichert) und
+  spielen sie; Eltern bekommen sie als Paket.
+- **Elternbericht „Programmieren genauer“:** Ampel je Konzept, ein Satz in Alltagssprache,
+  Übungstipp und Export (CSV/Markdown).
 - **Spezialsteine:** Wasser, Eis und Sprungstein als neue Felder. Der Eisstein
   friert Wasser ein, Fill rutscht über Eis; der Sprungstein trägt über ein Feld.
   Die Leiste zeigt Anzahl und Beschreibung; im Programmaufbau lassen sich
@@ -248,15 +284,17 @@ und Analytics-Tabs entstehen automatisch aus der Registry.
   sich automatisch in die Laufrichtung. Mauern blockieren den Weg, die
   nächsten gültigen Felder sind hervorgehoben. Keine Befehlseingabe, keine
   Wiederholungen – nur tippen bis zum Ziel.
-- **Klasse 1:** Schritt für Schritt (Sequenz), Dreh dich (Links/Rechts), Um die
-  Ecke, Wiederholen (erste Schleife), Erster Fehler (Debug).
-- **Klasse 2:** Wege mit Hindernissen, Sterne sammeln, Schleifen, Fehlersuche,
+- **Klasse 1:** Schritt für Schritt (Richtungspfeile), Dreh dich (Links/Rechts),
+  Um die Ecke, Wiederholen (erster Wiederhole-Block), Erster Fehler (Debug),
+  Der Fluss, Pfeil-Wege.
+- **Klasse 2:** Wege mit Hindernissen, Zitronen sammeln, Schleifen, Fehlersuche,
   Sparprogramm (enge Limits), Programm-Puzzle (Parsons, Vorhersage, Weg
-  nachtippen).
+  nachtippen), Treppen-Muster.
 - **Klasse 3:** Längere Wege, Sammeln & Drehen, Schleifen & Sammeln, Zwei Fehler,
-  Muster.
+  Muster, Vorhersagen & Wege, Schleifen-Muster.
 - **Klasse 4:** Labyrinth, Sammelpfad, Debug-Profi, Kurz und knapp (Schleifen),
-  Meisterpfad (Sammeln + Schleifen).
+  Meisterpfad (Sammeln + Schleifen), Meister-Puzzle, Muster-Meister,
+  Zaubersprüche (Unterprogramm), Bis zum Ziel, Wenn-Dann, Winter: Meisterweg.
 - Didaktische Orientierung: **Code.org CS Fundamentals** (Happy Maps, Maze
   Sequence/Debugging, Bee Loops) und **Bee-Bot**-Progression (DTH), angepasst an
   die 5×5-Engine.
@@ -297,7 +335,7 @@ vorgesehen, weil sie für die 5×5-Befehlsleiste eigene UI-Konzepte brauchen.
 | `visual_numpad` | Icon-Gruppen + Ziffernblock | Vorschul-Bilder-Rechnen |
 | `visual_choice` | Icon-Gruppen + Zahlenauswahl (Text-Buttons, keine Bild-Antworten; bei `?` auch links/rechts/gleich viele) | Vorschul-Bilder-Rechnen, Mengenvergleich |
 | `drag_count` | Mehrere DragTiles → zählende DropZone | Vorschul-Mengenaufgaben |
-| `code` | Befehlsleiste + Code-Grid, Stufe 1–5 | FillCode (Sequenz, Sammeln, Debug, Schleife) |
+| `code` | Programmleiste + Garten-Spielfeld, Stufe 1–5 | FillCode (Sequenz, Sammeln, Debug, Wiederhole-Block, Zauberspruch) |
 | `code: parsons` | Befehlsteile antippen | Programm aus Teilen bauen |
 | `code: predict` | Vorhersage wählen, Programm starten | Folgen von Code einschätzen |
 | `code: trace_path` | Grid-Felder antippen | Weg lesen/nachvollziehen |
@@ -339,7 +377,9 @@ Zahlen numerisch (führende Nullen erlaubt).
   kleinen Auflösungen innerhalb der Karte.
 - Rechts: Fill mit Sprechblase („Du schaffst das!“, „Hör gut zu!“ usw.),
   **Vorlesen** (mit Stopp-Status), **Tipp** und bei Lernkarten zusätzlich
-  **Wissen**. Der Tipp zeigt und liest einen praktischen Denkanstoß, ohne die
+  **Wissen** (mit handgezeichnetem aufgeschlagenem Buch-Icon
+  `assets/ui/icon_wissen_gezeichnet.png`, ebenso am „Warum?“-Button bei
+  Erklärungen). Der Tipp zeigt und liest einen praktischen Denkanstoß, ohne die
   Lösung zu nennen (z. B. Stellenwerte, Rechenweg, Silben, Ausschlussverfahren).
   Fehlt in einer Aufgabe ein hinterlegter Hinweis, wird automatisch ein
   passender Tipp aus Aufgabentyp und Fach erzeugt.
@@ -362,8 +402,8 @@ Zahlen numerisch (führende Nullen erlaubt).
   Klassenauswahl und beim Öffnen von „Meine Lektionen“. Die Effekte nutzen
   keine Screen-Textur; bei reduzierter Bewegung bleibt der Glanz statisch und
   Szenenwechsel erfolgen direkt.
-- Untere Leiste: **„Dein Übungsziel: x von 3 Aufgaben“** mit Fortschrittspunkten
-  aus der Tagesstatistik.
+- **Tagesziel nur im Hauptmenü:** Die Lektionsansicht hat keine untere
+  „Dein Übungsziel“-Leiste mehr; die Aufgabenkarte nutzt die volle Höhe.
 - Feedback: Fortschrittssegment wird grün/rot, Fill jubelt bzw. schaut traurig,
   Fehlerdialog mit „Nochmal versuchen“, „Lösung zeigen“ und „Weiter“.
 - Zurück/Start fragt vor dem Verlassen der Runde nach; die Ergebnis-Karte zeigt
@@ -384,8 +424,9 @@ braucht keine Münze. Der Eltern-Toggle blockiert Start und Retry.
   Standfuß, Knöpfe, Glasreflexion). Mobil/kleine Fenster spielen
   bildschirmfüllend; die Spiellogik bleibt überall 1280×720.
 - **Touch & Android:** Safe-Area für Zurück/Pause/Münze/Lenkung, großer
-  Zurück-Pfeil zum Mini-Spiele-Hub, Android-System-Zurück (Spiel pausiert
-  bzw. kehrt zum Hub zurück) und Auto-Pause bei App-/Fokuswechsel.
+  Haus-Icon-Button (`icon_home.png`) als Zurück zum Mini-Spiele-Hub, Android-
+  System-Zurück (Spiel pausiert bzw. kehrt zum Hub zurück) und Auto-Pause bei
+  App-/Fokuswechsel.
 - **Ergebnis:** Medaillen-Icon (Bronze/Silber/Gold), „Neuer Bestwert!“,
   Ergebnis-Vorlesen und einheitlicher Weg „Nochmal“ oder „Zum Hauptmenü“.
 - **Sicherheitsnetz:** kurzer In-Game-Hinweis beim ersten Start („Tippe immer
@@ -472,11 +513,19 @@ braucht keine Münze. Der Eltern-Toggle blockiert Start und Retry.
   (Grasplattform `platform_static.png`), beweglich (Wolkenplattform
   `platform_moving.png`, schwingt horizontal und ist begehbar),
   zerbrechlich (angerissene Grasplattform `platform_breakable.png`, bricht
-  nach einem Sprung), Federplattform (gebogene rosa Plattform
-  `platform_spring.png`, stärkerer Sprung, ab Score 140). Alle sichtbaren
+  nach einem Sprung und zeigt kurz die Bruchfassung
+  `platform_breakable_broken.png`, die sich mit dem Shader
+  `break_dissolve.gdshader` auflöst), Trampolin/Federplattform (gerade rosa Plattform
+  `platform_extra_pink.png` im Ruhezustand, stärkerer Sprung, ab Score 140;
+  beim Landen Animation `platform_spring.png` nach unten → flach →
+  `platform_spring.png` um 180° gedreht → flach). Alle sichtbaren
   Plattformen sind benutzbar; es gibt keine wolkenförmige Deko im
   Hintergrund. Dazu flattert ein handgezeichneter Schmetterling
   (`butterfly.png`, `ButterflyDecor.gd`) im Garten-Hintergrund.
+- Alle Plattformen werden so erzeugt, dass der nächste Höhenabstand
+  (96–132 px) und der waagerechte Versatz inklusive Schwingbereich
+  beweglicher Plattformen sicher mit einem normalen Sprung erreichbar sind;
+  `check_lemon_jump.gd` prüft die Kette über 200 Plattformen.
 - Handgezeichneter Sammelstern (`star_pickup.png`, +2) und seltene
   Bonuszitrone (`pickup_lemon.png`, +4, Sound `mg_lemon`). Perfekte
   Landungen in der Plattformmitte geben +2 und einen höheren Sprung; alle
@@ -506,10 +555,14 @@ braucht keine Münze. Der Eltern-Toggle blockiert Start und Retry.
   mit Beschleunigungssensor-Fallback (Kalibrierung, Deadzone, weiche
   Rückstellung); Touch und Pfeile bleiben parallel nutzbar. Neue
   Limonadenstand-Bühne, Atem-Bob und weicher Bodenschatten.
-- Fallende Objekte: Zitrone +1, Stern +2, Münze +3 (als handgezeichnete
-  Münze `assets/ui/minigames/sprites/item_coin.png`), goldene Zitrone +5 und
-  +1 Leben (handgezeichnet mit Krone `item_golden.png`), handgezeichnete
-  Bombe als Hindernis (`item_obstacle.png`) −1 Leben. Die Lebensanzeige
+- Fallende Objekte: Zitrone +1 (`item_lemon.png`), Stern +2 (`item_star.png`),
+  Münze +3 (als handgezeichnete Münze `assets/ui/minigames/sprites/item_coin.png`),
+  goldene Zitrone +5 und +1 Leben (handgezeichnet mit Krone `item_golden.png`),
+  Zeituhr +1 Punkt und +2 Sekunden Extrazeit (handgezeichnete Uhr
+  `item_clock.png`, 12 % der Spawns nach 1,5 s), seltene Zeituhr +1 Punkt und
+  +10 Sekunden Extrazeit (zweite handgezeichnete Uhr `item_clock_rare.png`,
+  3 % der Spawns nach 5 s), handgezeichnete Bombe als Hindernis
+  (`item_obstacle.png`) −1 Leben. Die Lebensanzeige
   nutzt drei handgezeichnete Herzen (`heart_full.png`/`heart_empty.png` in
   `HeartArt.gd`). Dieselbe Münze ersetzt als
   `assets/ui/icon_coin.png` die frühere Pixelart-Münze app-weit (HUD in Fill
@@ -522,13 +575,15 @@ braucht keine Münze. Der Eltern-Toggle blockiert Start und Retry.
 - 3-2-1-Countdown, Pause (Button/Esc/P), Medaillen (30/70/120), „Neuer
   Bestwert!“, Glow/Wobble der Objekte, Fangkurz-Partikel, Screenshake und
   roter Blitz bei Treffern, Hintergrund mit Sonne, Wolken und Theke.
-- 30-Sekunden-Timer oder 3 Leben; bei 0 Leben oder Zeitablauf ist das Spiel
-  vorbei.
+- 30-Sekunden-Timer oder 3 Leben; die Zeituhr verlängert die Restzeit um je
+  2 Sekunden, die seltene Uhr um je 10 Sekunden, und der Zeitbalken wächst
+  mit. Bei 0 Leben oder Zeitablauf ist das Spiel vorbei.
 - Audio: eigener Loop `minigame_catcher_loop.ogg` (112 BPM, F-Dur) und
   Mini-Game-Sounds `mg_catch_lemon`/`mg_catch_star` beim Fangen von
   Zitrone/Stern, `mg_coin` bei Münzen, `mg_golden` bei der goldenen Zitrone,
-  `mg_hit` bei Hindernissen, `mg_error` beim letzten Leben, `mg_fever` beim
-  Fieber-Start und `mg_fanfare` bei Zeitablauf.
+  `mg_time` bei den Zeituhren, `mg_hit` bei Hindernissen, `mg_error` beim
+  letzten Leben, `mg_fever` beim Fieber-Start und `mg_fanfare` bei
+  Zeitablauf.
 - Eigene Marktstand-Bühne: Zeltdach mit Streifen, Lichterkette, Gläser, Korb
   und Sonne; Zeitbalken oben, Leben als drei Herzen, Drag-/Tipp-Hinweis und
   Fieber-/Serien-Anzeige.
@@ -556,6 +611,14 @@ braucht keine Münze. Der Eltern-Toggle blockiert Start und Retry.
   `PinDialog`; PIN ist eine Kindersicherung, keine Kryptografie.
 - **PIN vergessen:** Rechen-Hürde 17 × 4 = 68 (`AdultMathReset`), danach neue
   PIN setzen.
+- **Fill unterstützen (Spendenhinweis):** Karte in den Einstellungen unter
+  „Info & Daten“: „Fill ist ein Hobbyprojekt. Wenn du etwas Gutes tun möchtest,
+  spende doch an den Förderverein der Theodor-Heuss-Schule Hanau-Steinheim e. V.“
+  mit Knopf „Spendenlink öffnen“. Der Link ist noch nicht eingetragen
+  (`DONATION_URL` in `ParentDashboard.gd`); bis dahin zeigt der Knopf nur
+  „Der Spendenlink wird noch ergänzt.“ Ist ein Link eingetragen, öffnet erst
+  der Klick den Browser – Fill selbst bleibt offline. Provisorischer
+  Wortlaut und Ansprechpartner, vor Veröffentlichung mit dem Verein abstimmen.
 - **Dashboard:** Münzstand, abgeschlossene Abschnitte, Lernzeit,
   Gesamt-Erfolgsquote, PIN-Status und aktives Kind.
 - **Wochenreport:** Der erste Analytics-Tab „Übersicht“ zeigt die letzten
@@ -592,12 +655,12 @@ braucht keine Münze. Der Eltern-Toggle blockiert Start und Retry.
   Aufgaben/Abschnitte/Lernzeit; `grade_analytics` hält die Werte pro Fach und
   Klasse getrennt.
 - **Touch-Scrollen:** `TouchScrollContainer` macht die Seitenleiste, die
-  Info-Ansicht, den Wochenreport und die Eltern-Editoren auch auf Touchscreens
-  scrollbar, wenn der Finger auf einem Button, Panel oder Formularelement
-  beginnt. Das gilt u. a. für Sammlungsliste, Aufgaben-Formular und Vorschau
-  im Aufgaben-Generator, den Paket-Editor, die Asset-Auswahl, Content-Pakete
-  und die Analytics-Seiten. Eine Deadzone trennt Tipp und Drag;
-  Slider/Textfelder bleiben eigenständig bedienbar.
+  Info-Ansicht, das Sticker-Album, den Wochenreport und die Eltern-Editoren
+  auch auf Touchscreens scrollbar, wenn der Finger auf einem Button, Panel
+  oder Formularelement beginnt. Das gilt u. a. für Sammlungsliste,
+  Aufgaben-Formular und Vorschau im Aufgaben-Generator, den Paket-Editor,
+  die Asset-Auswahl, Content-Pakete und die Analytics-Seiten. Eine Deadzone
+  trennt Tipp und Drag; Slider/Textfelder bleiben eigenständig bedienbar.
 - **Toggles:** Mini-Games an/aus (`SaveManager.is_minigames_enabled()` /
   `set_minigames_enabled()`); bei „Aus“ zeigen Hauptmenü und Minigame-Hub
   „Von Eltern gesperrt“.
@@ -613,8 +676,8 @@ braucht keine Münze. Der Eltern-Toggle blockiert Start und Retry.
 - **Analytics-Tabs:** pro Fach automatisch aus der `SubjectRegistry`, mit
   Abschnitten (abgeschlossen/versucht), Aufgaben, richtigen Antworten,
   Erfolgsquote, Lernzeit und Datum; Fortschrittsbalken.
-- **Sammel-Sticker & Wochenauftrag:** 40 feste Sammel-Sticker (29 Fach-Sticker,
-  5 Klassen-Medaillen, 6 Meister-Sticker) plus wiederholbare Wochen-Trophäen.
+- **Sammel-Sticker & Wochenauftrag:** 44 feste Sammel-Sticker (29 Fach-Sticker,
+  5 Klassen-Medaillen, 6 Meister-Sticker, 4 Code-Sterne-Sticker) plus wiederholbare Wochen-Trophäen.
   Fach-Sticker schalten sich frei, wenn alle Abschnitte eines Fachs in einer
   Klasse geschafft sind; Klassen- und Meister-Sticker bauen darauf auf. Jeder
   Sticker gibt einmalig Münzen; neue Sticker tragen im Album einen Gold-Shader,
@@ -701,11 +764,12 @@ braucht keine Münze. Der Eltern-Toggle blockiert Start und Retry.
   `error`, `coin`, `jump`, `point`, `hit`.
 - Minigame-Erweiterungen (prozedural): `spring`, `break`, `fall`, `catch`,
   `gameover`; werden von den drei Mini-Games nicht mehr direkt verwendet.
-- **Mini-Game-Sounds:** 20 eigene, mit Ardour exportierte OGG-Effekte unter
+- **Mini-Game-Sounds:** 21 eigene, mit Ardour exportierte OGG-Effekte unter
   `assets/audio/minigames/mg_*.ogg` (`mg_countdown`, `mg_go`, `mg_flap`,
   `mg_pipe`, `mg_lemon`, `mg_jump`, `mg_spring`, `mg_break`, `mg_fall`,
   `mg_star`, `mg_perfect`, `mg_milestone`, `mg_catch_lemon`, `mg_catch_star`,
-  `mg_coin`, `mg_golden`, `mg_hit`, `mg_error`, `mg_fever`, `mg_fanfare`).
+  `mg_coin`, `mg_golden`, `mg_time`, `mg_hit`, `mg_error`, `mg_fever`,
+  `mg_fanfare`).
   `SFXManager` sucht zuerst in `res://assets/audio/minigames/` und erst
   danach unter `res://assets/audio/`; die allgemeinen Built-in-Töne für
   Lektionen/UI bleiben unverändert. Details:

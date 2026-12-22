@@ -28,9 +28,11 @@ Limonadenstand-Illustration neu zu bauen.
   Blumenschild unten rechts, plus das leere Weiter-Schild unten mittig
 - Stand und Fill sind in der Baked Stage statisch; Fill hat eine unsichtbare
   Klickfläche für die Vorlese-Funktion. Die HUD-Leiste bleibt dynamisch.
-- **Sieben konsistente Fill-Posen** (idle, wave, cheer, thinking, sad, sign,
-  point) als Wasserfarben-Serie unter `assets/mascot/` (256 px) und
-  `assets/mascot/hd/` (512 px); die Home-Cheer-Pose ist separat eng
+- **Fill-Posen** unter `assets/mascot/` (256 px) und `assets/mascot/hd/`
+  (512 px): `fill_cheer`, `fill_idle` und `fill_back` sind seit 22.12.2026
+  handgezeichnet (MIT); die übrigen Wasserfarben-Posen (wave, thinking, sad,
+  sign, point) bleiben vorerst Recraft/FAL. Für das Hauptmenü ist die
+  Standard-Pose separat als `assets/ui/home/fill_standard_drawn.png` eng
   zugeschnitten. Ersetzt die früheren Pixelart-Posen in allen Screens und
   Mini-Spielen.
 - **Führerschein-Reise:** ruhige Wasserfarben-Reise mit breitem, warm gelbem
@@ -53,11 +55,12 @@ Limonadenstand-Illustration neu zu bauen.
   Recraft `image_edit`/`nano_banana_pro`, 20 Credits) ist die Kopie des
   ausgewählten Kandidaten mit sechs leeren Schildern. Es ist die Grundlage der
   aktiven Hauptmenü-Bühne.
-- **Nicht aktiv:** Der frühere Kandidat mit Halbkreis/Weiter-Schild
-  (`candidates/home_bg_garden_signs_blank_with_cta.webp`) und das
-  Fallen-Log-Sach-Schild (`candidates/sach_fallen_log_sign_blank.png`) bleiben
-  als Alternativen erhalten; im ausgewählten Bild ist das Sach-Schild der
-  Stumpf-Schild.
+- **Nicht aktiv/archiviert:** Der frühere Kandidat mit Halbkreis/Weiter-Schild
+  (`assets/alt/ui/home/candidates/home_bg_garden_signs_blank_with_cta.webp`)
+  und das Fallen-Log-Sach-Schild
+  (`assets/alt/ui/home/candidates/sach_fallen_log_sign_blank.png`) bleiben
+  als Alternativen im Alt-Archiv erhalten; im ausgewählten Bild ist das
+  Sach-Schild der Stumpf-Schild.
 - Durchgängige HUD-Leiste mit Profil, Tagesziel, Münzen, Führerschein,
   Sticker, Spielplatz und Eltern
 - Aktive Zertifikatspapiere pro Programm
@@ -118,7 +121,7 @@ Die sechs Fächer sind in die Bühne gemalte Schilder; Text, Icons und
 Klickflächen bleiben Code. Die Bühne bleibt ruhig.
 
 Eine erste spielbare Fassung ist bereits per Recraft entstanden:
-`assets/ui/home/home_bg_garden.webp` (2560×1440). Sie ist für die
+`assets/alt/ui/home/home_bg_garden.webp` (2560×1440). Sie ist für die
 Veröffentlichung freigegeben (Fill Art License 1.0). Langfristig wäre eine
 handgemalte, idealerweise mehrschichtige Fassung wünschenswert:
 
@@ -132,7 +135,7 @@ handgemalte, idealerweise mehrschichtige Fassung wünschenswert:
    Tiefe und erlaubt eine kleine Parallaxe.
 3. Optional: **`home_bg_sky`** getrennt für Wolkenparallaxe.
 
-Die ältere, belebte Karte `garden_bg_watercolor.webp` bleibt als Alternativ-
+Die ältere, belebte Karte `assets/alt/ui/home/garden_bg_watercolor.webp` bleibt als Alternativ-
 Kandidat, ist aber nicht mehr die Zielrichtung.
 
 ## 3. Prioritätenliste
@@ -172,7 +175,7 @@ Kandidat, ist aber nicht mehr die Zielrichtung.
       Screens; auf dem Home-Screen nicht mehr verwendet
 - [ ] Sekundär-/Ghost-Button-Set
 - [~] Sprechblase – bewusst entfernt, der CTA trägt die Hauptaktion
-- [x] Tagesziel mit 10 Lemon-Segmenten in der durchgängigen HUD-Leiste
+- [x] Tagesziel mit 10 handgezeichneten Zitronen mit Krone in der durchgängigen HUD-Leiste
 - [ ] Fortschritts-/Pfadknoten: leer, aktiv, erledigt, Prüfung
 - [ ] Kleine Aquarell-Icons (128×128): Buch, Münze, Anker, Roboter, Blatt,
       Kamera, Kopfhörer, Mikrofon, Play, Stern, Haken, Kreuz, Schloss,
@@ -245,7 +248,7 @@ Fill; keine wichtigen Details hinter Text oder Buttons.
   Zertifikat-Embleme, gelbe Knotenbasis und CTA-Button (nicht aktiv) mit
   `recraftv4_1_raster` erzeugt. Modul-Icons, Badges, Blattwerk und Flagge
   sind Pillow-Assets aus `tools/generate_fuehrerschein_icons.py`.
-- Ruhige Quell-Bühne: `assets/ui/home/home_bg_garden.webp` (2560×1440).
+- Ruhige Quell-Bühne: `assets/alt/ui/home/home_bg_garden.webp` (2560×1440).
   Mit dem Stil `Fill Watercolor Storybook` neu generiert (4 Credits),
   anschließend per `crisp_upscale` auf 4096×2341 hochskaliert (1 Credit) und
   auf 2560×1440 heruntergerechnet. Kein Stand/Fill/Schild/UI im Bild.
@@ -276,7 +279,7 @@ Fill; keine wichtigen Details hinter Text oder Buttons.
   (512×573), mit dem Stil generiert (4 Credits) und per `remove_background`
   freigestellt (1 Credit). Auf dem Home-Screen durch die Welt-Requisiten
   ersetzt, bleibt aber für andere Screens nutzbar.
-- Ältere, belebte Home-Karte: `assets/ui/home/garden_bg_watercolor.webp`
+- Ältere, belebte Home-Karte: `assets/alt/ui/home/garden_bg_watercolor.webp`
   (2752×1536, aus der gelieferten Orientierung per `image_edit` mit
   `nano_banana_pro`, 40 Credits). Bleibt als Alternativ-Kandidat.
 - Fill-Posen: Sieben Wasserfarben-Posen (idle, wave, cheer, thinking, sad,
@@ -285,7 +288,7 @@ Fill; keine wichtigen Details hinter Text oder Buttons.
   freigestellt; insgesamt 147 Credits. Laufzeit-Assets unter
   `assets/mascot/` (256 px) und `assets/mascot/hd/` (512 px), Home-Cheer und
   Zeige-Pose zusätzlich eng zugeschnitten unter `assets/ui/home/` bzw.
-  `assets/ui/home/candidates/`. Details: `assets/mascot/README.md`.
+  `assets/alt/ui/home/candidates/`. Details: `assets/mascot/README.md`.
 - Führerschein-Reise: Pflanzen-Bühnen `bg_journey_*.webp` (nur Pflanzen in
   den Ecken), farbige und graue Zertifikat-Embleme, gelbe Knotenbasis mit
   abgeleiteten Papier-/Violett-Varianten, CTA-Button (nicht aktiv) und
@@ -302,8 +305,10 @@ Fill; keine wichtigen Details hinter Text oder Buttons.
 
 ## 6. Nächster sinnvoller Produktionsschritt
 
-1. Optional: handgemalte Überarbeitung der sieben Fill-Posen; bis dahin
-   stehen sie unter der Fill Art License 1.0.
+1. Optional: handgemalte Überarbeitung der übrigen Fill-Posen (`fill_wave`,
+   `fill_sad`, `fill_thinking`, `fill_sign`, `fill_point` sowie der
+   Mini-Game-Posen); `fill_cheer`, `fill_idle` und `fill_back` sind bereits
+   handgezeichnet (MIT), die übrigen stehen bis dahin unter FAL 1.0.
 2. Optional: handgemalte Fassungen der Baked Stage und der Quell-Requisiten;
    die aktuellen Recraft-Fassungen sind dokumentiert und dürfen bleiben.
    Icons, Tinte und Klickflächen sind als Code-Overlays separat austauschbar.

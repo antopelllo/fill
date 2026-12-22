@@ -12,7 +12,7 @@
 [ext_resource type="Script" uid="uid://bx871pnem4dul" path="res://src/core_ui/HomeNameTag.gd" id="10_x8ye6"]
 [ext_resource type="FontFile" uid="uid://dxslr2gm7b1ut" path="res://assets/fonts/NotoSans-Bold.ttf" id="11_2et35"]
 [ext_resource type="FontFile" uid="uid://bchmggljnq2ab" path="res://assets/fonts/NotoSans-Regular.ttf" id="12_uu07e"]
-[ext_resource type="Texture2D" uid="uid://4nai87x1l7bc" path="res://assets/ui/icon_lemon.png" id="13_3y5j4"]
+[ext_resource type="Texture2D" uid="uid://b5d3s2hsexnnh" path="res://assets/ui/icon_zitrone_gezeichnet.png" id="13_3y5j4"]
 [ext_resource type="Texture2D" uid="uid://damf1i22yuhjj" path="res://assets/ui/icon_coin.png" id="14_oirvm"]
 [ext_resource type="Texture2D" uid="uid://cn4xagatnnuk4" path="res://assets/ui/icon_wiederholen_gezeichnet.png" id="15_k0khb"]
 [ext_resource type="Texture2D" uid="uid://c0s6x43wbplyx" path="res://assets/ui/icon_lektionen_gezeichnet.png" id="16_rvjj6"]
@@ -1134,6 +1134,7 @@ offset_left = 334.0
 offset_top = 175.0
 offset_right = 455.0
 offset_bottom = 245.0
+scale = Vector2(1.2507936, 1.2188945)
 pivot_offset = Vector2(60.5, 35)
 tooltip_text = "Deutsch"
 mouse_default_cursor_shape = 2
@@ -1156,9 +1157,10 @@ label_size = 18
 custom_minimum_size = Vector2(120, 110)
 layout_mode = 0
 offset_left = 1051.0
-offset_top = 340.0
+offset_top = 343.99997
 offset_right = 1171.0
-offset_bottom = 450.0
+offset_bottom = 453.99997
+scale = Vector2(1.3099942, 1.2629807)
 pivot_offset = Vector2(60, 55)
 tooltip_text = "Englisch"
 mouse_default_cursor_shape = 2
@@ -1180,10 +1182,10 @@ label_size = 17
 [node name="SignMathe" type="Button" parent="Stage" unique_id=144114901]
 custom_minimum_size = Vector2(160, 145)
 layout_mode = 0
-offset_left = 19.0
-offset_top = 196.0
-offset_right = 179.0
-offset_bottom = 341.0
+offset_left = 22.0
+offset_top = 195.0
+offset_right = 182.0
+offset_bottom = 340.0
 pivot_offset = Vector2(80, 72.5)
 tooltip_text = "Mathe"
 mouse_default_cursor_shape = 2
@@ -1232,11 +1234,11 @@ hover_kind = "spin"
 [node name="SignSachunterricht" type="Button" parent="Stage" unique_id=43624717]
 custom_minimum_size = Vector2(155, 117)
 layout_mode = 0
-offset_left = 190.0
-offset_top = 452.99997
-offset_right = 345.0
-offset_bottom = 570.0
-scale = Vector2(1.3199999, 1.4400012)
+offset_left = 182.0
+offset_top = 443.0
+offset_right = 337.0
+offset_bottom = 560.0
+scale = Vector2(0.97675765, 1.0929106)
 pivot_offset = Vector2(77.5, 58.500015)
 tooltip_text = "Sachunterricht"
 mouse_default_cursor_shape = 2
@@ -1260,9 +1262,9 @@ label_size = 16
 custom_minimum_size = Vector2(160, 112)
 layout_mode = 0
 offset_left = 1004.0
-offset_top = 445.0
+offset_top = 449.0
 offset_right = 1164.0
-offset_bottom = 557.0
+offset_bottom = 561.0
 pivot_offset = Vector2(80, 56)
 tooltip_text = "Medien"
 mouse_default_cursor_shape = 2
@@ -1793,11 +1795,11 @@ theme_override_font_sizes/font_size = 15
 text = "Klasse 2"
 
 [node name="DailySection" type="VBoxContainer" parent="HudLayer/HudBar/Margin/Row" unique_id=1041291628]
-custom_minimum_size = Vector2(270, 64)
+custom_minimum_size = Vector2(436, 72)
 layout_mode = 2
 size_flags_vertical = 4
 tooltip_text = "Tagesziel: 6 von 10 Aufgaben geschafft."
-theme_override_constants/separation = 3
+theme_override_constants/separation = 2
 
 [node name="Header" type="HBoxContainer" parent="HudLayer/HudBar/Margin/Row/DailySection" unique_id=1611664599]
 layout_mode = 2
@@ -1826,11 +1828,11 @@ text = "6 von 10"
 [node name="Lemons" type="HBoxContainer" parent="HudLayer/HudBar/Margin/Row/DailySection" unique_id=216298543]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 3
+theme_override_constants/separation = 4
 
 [node name="Lemon1" type="TextureRect" parent="HudLayer/HudBar/Margin/Row/DailySection/Lemons" unique_id=348441166]
 texture_filter = 4
-custom_minimum_size = Vector2(24, 24)
+custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
 mouse_filter = 2
 texture = ExtResource("13_3y5j4")
@@ -1839,7 +1841,7 @@ stretch_mode = 5
 
 [node name="Lemon2" type="TextureRect" parent="HudLayer/HudBar/Margin/Row/DailySection/Lemons" unique_id=1712100607]
 texture_filter = 4
-custom_minimum_size = Vector2(24, 24)
+custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
 mouse_filter = 2
 texture = ExtResource("13_3y5j4")
@@ -1848,7 +1850,7 @@ stretch_mode = 5
 
 [node name="Lemon3" type="TextureRect" parent="HudLayer/HudBar/Margin/Row/DailySection/Lemons" unique_id=588059076]
 texture_filter = 4
-custom_minimum_size = Vector2(24, 24)
+custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
 mouse_filter = 2
 texture = ExtResource("13_3y5j4")
@@ -1857,7 +1859,7 @@ stretch_mode = 5
 
 [node name="Lemon4" type="TextureRect" parent="HudLayer/HudBar/Margin/Row/DailySection/Lemons" unique_id=499141860]
 texture_filter = 4
-custom_minimum_size = Vector2(24, 24)
+custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
 mouse_filter = 2
 texture = ExtResource("13_3y5j4")
@@ -1866,7 +1868,7 @@ stretch_mode = 5
 
 [node name="Lemon5" type="TextureRect" parent="HudLayer/HudBar/Margin/Row/DailySection/Lemons" unique_id=914376589]
 texture_filter = 4
-custom_minimum_size = Vector2(24, 24)
+custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
 mouse_filter = 2
 texture = ExtResource("13_3y5j4")
@@ -1875,7 +1877,7 @@ stretch_mode = 5
 
 [node name="Lemon6" type="TextureRect" parent="HudLayer/HudBar/Margin/Row/DailySection/Lemons" unique_id=1765595405]
 texture_filter = 4
-custom_minimum_size = Vector2(24, 24)
+custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
 mouse_filter = 2
 texture = ExtResource("13_3y5j4")
@@ -1885,7 +1887,7 @@ stretch_mode = 5
 [node name="Lemon7" type="TextureRect" parent="HudLayer/HudBar/Margin/Row/DailySection/Lemons" unique_id=1285216290]
 modulate = Color(0.62, 0.58, 0.45, 0.32)
 texture_filter = 4
-custom_minimum_size = Vector2(24, 24)
+custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
 mouse_filter = 2
 texture = ExtResource("13_3y5j4")
@@ -1895,7 +1897,7 @@ stretch_mode = 5
 [node name="Lemon8" type="TextureRect" parent="HudLayer/HudBar/Margin/Row/DailySection/Lemons" unique_id=1339159557]
 modulate = Color(0.62, 0.58, 0.45, 0.32)
 texture_filter = 4
-custom_minimum_size = Vector2(24, 24)
+custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
 mouse_filter = 2
 texture = ExtResource("13_3y5j4")
@@ -1905,7 +1907,7 @@ stretch_mode = 5
 [node name="Lemon9" type="TextureRect" parent="HudLayer/HudBar/Margin/Row/DailySection/Lemons" unique_id=1790229064]
 modulate = Color(0.62, 0.58, 0.45, 0.32)
 texture_filter = 4
-custom_minimum_size = Vector2(24, 24)
+custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
 mouse_filter = 2
 texture = ExtResource("13_3y5j4")
@@ -1915,7 +1917,7 @@ stretch_mode = 5
 [node name="Lemon10" type="TextureRect" parent="HudLayer/HudBar/Margin/Row/DailySection/Lemons" unique_id=1882779523]
 modulate = Color(0.62, 0.58, 0.45, 0.32)
 texture_filter = 4
-custom_minimum_size = Vector2(24, 24)
+custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
 mouse_filter = 2
 texture = ExtResource("13_3y5j4")

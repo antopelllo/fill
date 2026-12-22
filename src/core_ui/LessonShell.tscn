@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://src/core_ui/LessonShell.gd" id="1_shell"]
 [ext_resource type="Texture2D" path="res://assets/mascot/hd/fill_wave.png" id="2_fill"]
@@ -7,7 +7,6 @@
 [ext_resource type="PackedScene" path="res://src/core_ui/ProgressTracker.tscn" id="5_progress"]
 [ext_resource type="Texture2D" path="res://assets/ui/icon_coin.png" id="6_coin"]
 [ext_resource type="Texture2D" path="res://assets/ui/icon_home.png" id="7_home"]
-[ext_resource type="Texture2D" path="res://assets/ui/icon_target.png" id="8_target"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBox_pill"]
 content_margin_left = 14.0
@@ -70,17 +69,6 @@ content_margin_top = 10.0
 content_margin_right = 16.0
 content_margin_bottom = 10.0
 bg_color = Color(0.867, 0.957, 0.969, 1)
-corner_radius_top_left = 22
-corner_radius_top_right = 22
-corner_radius_bottom_right = 22
-corner_radius_bottom_left = 22
-
-[sub_resource type="StyleBoxFlat" id="StyleBox_goal"]
-content_margin_left = 16.0
-content_margin_top = 8.0
-content_margin_right = 16.0
-content_margin_bottom = 8.0
-bg_color = Color(0.918, 0.969, 0.976, 1)
 corner_radius_top_left = 22
 corner_radius_top_right = 22
 corner_radius_bottom_right = 22
@@ -229,7 +217,7 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_top = 76.0
-offset_bottom = -78.0
+offset_bottom = -12.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_left = 18
@@ -399,51 +387,6 @@ size_flags_horizontal = 3
 layout_mode = 2
 theme_override_constants/separation = 8
 
-
-[node name="GoalBar" type="PanelContainer" parent="."]
-layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 18.0
-offset_top = -70.0
-offset_right = -18.0
-offset_bottom = -12.0
-grow_horizontal = 2
-grow_vertical = 0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBox_goal")
-
-[node name="HBox" type="HBoxContainer" parent="GoalBar"]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 10
-
-[node name="GoalIcon" type="TextureRect" parent="GoalBar/HBox"]
-custom_minimum_size = Vector2(26, 26)
-layout_mode = 2
-size_flags_vertical = 4
-mouse_filter = 2
-texture = ExtResource("8_target")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="GoalLabel" type="Label" parent="GoalBar/HBox"]
-layout_mode = 2
-size_flags_vertical = 4
-theme_override_colors/font_color = Color(0.059, 0.29, 0.329, 1)
-theme_override_font_sizes/font_size = 17
-text = "Dein Übungsziel: 0 von 3 Aufgaben"
-
-[node name="Spacer" type="Control" parent="GoalBar/HBox"]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="GoalDots" type="HBoxContainer" parent="GoalBar/HBox"]
-layout_mode = 2
-size_flags_vertical = 4
-theme_override_constants/separation = 6
 
 [node name="FeedbackLayer" type="Control" parent="."]
 z_index = 20

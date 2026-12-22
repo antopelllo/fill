@@ -55,10 +55,13 @@ func _build() -> void:
 	header.custom_minimum_size = Vector2(0, 58)
 	header.add_theme_constant_override("separation", 12)
 	root.add_child(header)
-	var back := _make_button("←", FillTheme.WHITE, FillTheme.TEAL_DEEP, 54)
+	var back := _make_button("", FillTheme.WHITE, FillTheme.TEAL_DEEP, 54)
+	back.name = "BackButton"
+	back.custom_minimum_size = Vector2(58, 54)
 	back.tooltip_text = "Zurück zum Spielplatz"
 	back.accessibility_name = "Zurück zum Spielplatz"
 	back.pressed.connect(_on_back_pressed)
+	GameKit.add_home_icon(back, 7.0)
 	header.add_child(back)
 	var title_box := VBoxContainer.new()
 	title_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL

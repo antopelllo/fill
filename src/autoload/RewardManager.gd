@@ -7,7 +7,7 @@ const WEEK_SECONDS := 604800
 const QUEST_TARGET := 3
 const QUEST_COINS := 3
 const STICKER_CATALOG := "res://data/stickers.json"
-const COLLECTIBLE_KINDS := ["subject_grade", "grade", "mastery"]
+const COLLECTIBLE_KINDS := ["subject_grade", "grade", "mastery", "code_stars"]
 const SUBJECT_IDS := {
 	"math": "fill_math",
 	"deutsch": "fill_deutsch",
@@ -319,6 +319,43 @@ func _migrate_legacy_stickers() -> void:
 		SaveManager.set_root("stickers", stickers)
 	_migrating = false
 	rewards_changed.emit()
+
+
+## Code-Sterne-Sticker einer Klasse: jeder Abschnitt mit fester Level-Karte hat
+## mindestens `min_stars` Sterne. Wird nach jedem Level geprüft.
+func check_code_star_stickers(grade: int) -> bool:
+	_ensure_catalog()
+	var stickers_value: Variant = SaveManager.get_root("stickers", {})
+	var stickers: Dictionary = stickers_value if stickers_value is Dictionary else {}
+	var changed := false
+	for entry in _catalog:
+		if str(entry.get("kind", "")) != "code_stars" or int(entry.get("grade", -1)) != grade:
+			continue
+		if stickers.has(str(entry.get("id", ""))):
+			continue
+		if _code_stars_complete(grade, int(entry.get("min_stars", 25))) and _award_entry(stickers, entry, false):
+			changed = true
+	if changed:
+		SaveManager.set_root("stickers", stickers)
+		rewards_changed.emit()
+	return changed
+
+
+func _code_stars_complete(grade: int, min_stars: int) -> bool:
+	var loader: Variant = load("res://src/subjects/fill_code/CodeLessonLoader.gd")
+	var sections: int = int(loader.get_section_count(grade))
+	if sections <= 0:
+		return false
+	for section_index in sections:
+		var tasks: Array = loader.load_tasks(grade, section_index)
+		if tasks.is_empty() or int((tasks[0] as Dictionary).get("map", 0)) <= 0:
+			return false
+		var total := 0
+		for task in tasks:
+			total += SaveManager.get_code_stars(str((task as Dictionary).get("id", "")))
+		if total < min_stars:
+			return false
+	return true
 
 
 func record_section_completed(subject_id: String, section_id: String, section_title: String, grade: int = -1) -> void:

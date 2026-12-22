@@ -28,6 +28,7 @@ python3 tools/check_docs_sync.py
 python3 tools/check_repo_hygiene.py
 python3 tools/check_internal_contract.py
 python3 tools/generate_creator_task_types.py --check
+python3 tools/check_code_conditions.py
 python3 tools/check_avatars.py
 python3 tools/generate_avatar_data.py --check
 
@@ -174,11 +175,37 @@ FILL_SAVE_DIR="$CHECK_TMP/code-grades" timeout 120 "$GODOT_BIN" --headless --pat
   --script res://tools/check_code_grades.gd
 FILL_SAVE_DIR="$CHECK_TMP/code-specials" timeout 180 "$GODOT_BIN" --headless --path . \
   --script res://tools/check_code_specials.gd
+FILL_SAVE_DIR="$CHECK_TMP/code-simulator" timeout 180 "$GODOT_BIN" --headless --path . \
+  --script res://tools/check_code_simulator.gd
+FILL_SAVE_DIR="$CHECK_TMP/code-program-bar" timeout 120 "$GODOT_BIN" --headless --path . \
+  --script res://tools/check_code_program_bar.gd
+FILL_SAVE_DIR="$CHECK_TMP/code-retry" timeout 240 "$GODOT_BIN" --headless --path . \
+  --script res://tools/check_code_retry.gd
+FILL_SAVE_DIR="$CHECK_TMP/code-blocks" timeout 240 "$GODOT_BIN" --headless --path . \
+  --script res://tools/check_code_blocks.gd
+FILL_SAVE_DIR="$CHECK_TMP/code-board" timeout 240 "$GODOT_BIN" --headless --path . \
+  --script res://tools/check_code_board.gd
+FILL_SAVE_DIR="$CHECK_TMP/code-hints" timeout 240 "$GODOT_BIN" --headless --path . \
+  --script res://tools/check_code_hints.gd
+FILL_SAVE_DIR="$CHECK_TMP/code-tutorial" timeout 240 "$GODOT_BIN" --headless --path . \
+  --script res://tools/check_code_tutorial.gd
+FILL_SAVE_DIR="$CHECK_TMP/code-levelmap" timeout 300 "$GODOT_BIN" --headless --path . \
+  --script res://tools/check_code_levelmap.gd
+FILL_SAVE_DIR="$CHECK_TMP/code-conditions" timeout 300 "$GODOT_BIN" --headless --path . \
+  --script res://tools/check_code_conditions.gd
+FILL_SAVE_DIR="$CHECK_TMP/code-level-editor" timeout 300 "$GODOT_BIN" --headless --path . \
+  --script res://tools/check_code_level_editor.gd
+FILL_SAVE_DIR="$CHECK_TMP/code-concepts" timeout 300 "$GODOT_BIN" --headless --path . \
+  --script res://tools/check_code_concepts.gd
+FILL_SAVE_DIR="$CHECK_TMP/code-bonus" timeout 300 "$GODOT_BIN" --headless --path . \
+  --script res://tools/check_code_bonus.gd
 
 echo "[10/10] Führerschein, Sticker + Garten"
 FILL_SAVE_DIR="$CHECK_TMP/fuehrerschein" timeout 180 "$GODOT_BIN" --headless --path . \
   --script res://tools/check_fuehrerschein.gd
 FILL_SAVE_DIR="$CHECK_TMP/stickers" timeout 120 "$GODOT_BIN" --headless --path . \
   --script res://tools/check_stickers.gd
+FILL_SAVE_DIR="$CHECK_TMP/sticker-scroll" timeout 120 "$GODOT_BIN" --headless --path . \
+  --script res://tools/check_sticker_scroll.gd
 
 echo "Alle Prüfungen bestanden."

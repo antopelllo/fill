@@ -24,7 +24,7 @@ const GAMES := [
 	{
 		"id": "fill_catcher",
 		"title": "Fill Catcher",
-		"tagline": "Fange Sterne und Zitronen, weiche den Stacheln aus.",
+		"tagline": "Fange Sterne, Zitronen und die Zeituhr. Weiche den Bomben aus.",
 		"icon_mode": "catch",
 		"thumbnail": "res://assets/ui/minigames/fill_catcher.png",
 		"scene": "res://src/minigames/fill_catcher/FillCatcher.tscn"
@@ -44,7 +44,7 @@ const SPEAK_TEXT := ("Wähle ein Spiel. Die drei Mini-Spiele kosten eine Münze.
 	"Fills Wimmelwelt ist kostenlos. " +
 	"Fill Flight: Fliege durch die Röhren. " +
 	"Lemon Jump: Hüpfe immer höher. " +
-	"Fill Catcher: Fange Sterne und weiche den Stacheln aus. " +
+	"Fill Catcher: Fange Sterne und Zitronen, die Zeituhr gibt Extrazeit. Weiche den Bomben aus. " +
 	"Wimmelwelt: Suche Dinge und höre Fakten.")
 
 var _play_buttons: Dictionary = {}
@@ -69,8 +69,7 @@ func _ready() -> void:
 	FillTheme.style_label(lock_label, 19, Color("#8A3B00"), true)
 	FillTheme.style_label(footer_label, 16, FillTheme.INK, true)
 	FillTheme.apply_button_skin(back_button, FillTheme.WHITE, FillTheme.TEAL_DEEP, 27)
-	back_button.add_theme_font_override("font", FillTheme.bold_font())
-	back_button.add_theme_font_size_override("font_size", 28)
+	GameKit.add_home_icon(back_button)
 	lock_banner.add_theme_stylebox_override("panel", FillTheme.rounded_style(Color("#FFE9A3"), 18, 20, 10))
 	back_button.pressed.connect(_on_back_pressed)
 	_add_speaker()

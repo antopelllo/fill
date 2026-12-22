@@ -4,7 +4,7 @@
   "short_title": "Code",
   "subject_id": "fill_code",
   "color": "#5B5BD6",
-  "icon": "res://assets/ui/subjects/subject_code.png",
+  "icon": "res://assets/ui/home/icons/animated/code_small.png",
   "claim": "Schritt für Schritt programmieren, Fehler finden und Muster bauen.",
   "certificate_note": "Fill-Spaß-Zertifikat – kein offizieller Abschluss.",
   "levels": [
@@ -53,7 +53,7 @@
         {
           "section_id": "code_k1_s01",
           "title": "Schritt für Schritt",
-          "description": "Ein Programm aus Vorwärts-Befehlen bauen.",
+          "description": "Mit Richtungspfeilen einen geraden Weg bauen.",
           "icon": "path"
         },
         {
@@ -91,11 +91,17 @@
           "title": "Der Fluss",
           "description": "Spezialfelder in einen sicheren Weg einbauen.",
           "icon": "river"
+        },
+        {
+          "section_id": "code_k1_s08",
+          "title": "Pfeil-Wege",
+          "description": "Mit Richtungspfeilen Wege um die Ecken bauen.",
+          "icon": "path"
         }
       ],
       "exam": {
         "title": "Prüfung: Code-Kenner",
-        "description": "10 gemischte Aufgaben aus allen sieben Modulen.",
+        "description": "10 gemischte Aufgaben aus allen acht Modulen.",
         "question_count": 10,
         "pass_ratio": 0.6
       }
@@ -113,8 +119,8 @@
         },
         {
           "section_id": "code_k2_s02",
-          "title": "Sterne sammeln",
-          "description": "Alle Sterne einsammeln und zum Ziel laufen.",
+          "title": "Zitronen sammeln",
+          "description": "Alle Zitronen einsammeln und zum Ziel laufen.",
           "icon": "star"
         },
         {
@@ -140,11 +146,23 @@
           "title": "Programm-Puzzle",
           "description": "Ein Programm aus Bausteinen zusammensetzen.",
           "icon": "puzzle"
+        },
+        {
+          "section_id": "code_k2_s07",
+          "title": "Treppen-Muster",
+          "description": "Muster aus mehreren Befehlen in einen Block packen.",
+          "icon": "loop"
+        },
+        {
+          "section_id": "code_k2_s08",
+          "title": "Winter: Schlüssel & Schalter",
+          "description": "Mit Schlüssel und Schalter durch den verschneiten Garten.",
+          "icon": "river"
         }
       ],
       "exam": {
         "title": "Prüfung: Code-Forscher",
-        "description": "10 gemischte Aufgaben aus allen sechs Modulen.",
+        "description": "10 gemischte Aufgaben aus allen acht Modulen.",
         "question_count": 10,
         "pass_ratio": 0.6
       }
@@ -163,7 +181,7 @@
         {
           "section_id": "code_k3_s02",
           "title": "Sammeln & Drehen",
-          "description": "Sterne sammeln und dabei die Richtung wechseln.",
+          "description": "Zitronen sammeln und dabei die Richtung wechseln.",
           "icon": "star"
         },
         {
@@ -189,11 +207,23 @@
           "title": "Vorhersagen & Wege",
           "description": "Vorhersagen, wohin ein Programm läuft.",
           "icon": "target"
+        },
+        {
+          "section_id": "code_k3_s07",
+          "title": "Schleifen-Muster",
+          "description": "Zitronen sammeln und Muster wiederholen.",
+          "icon": "puzzle"
+        },
+        {
+          "section_id": "code_k3_s08",
+          "title": "Winter: Eisfuchs",
+          "description": "Dem Eisfuchs ausweichen und im richtigen Moment warten.",
+          "icon": "target"
         }
       ],
       "exam": {
         "title": "Prüfung: Code-Profi",
-        "description": "10 gemischte Aufgaben aus allen sechs Modulen.",
+        "description": "10 gemischte Aufgaben aus allen acht Modulen.",
         "question_count": 10,
         "pass_ratio": 0.6
       }
@@ -238,11 +268,41 @@
           "title": "Meister-Puzzle",
           "description": "Ein großes Programm-Puzzle lösen.",
           "icon": "puzzle"
+        },
+        {
+          "section_id": "code_k4_s07",
+          "title": "Muster-Meister",
+          "description": "Lange Muster mit Hindernissen knapp programmieren.",
+          "icon": "gear"
+        },
+        {
+          "section_id": "code_k4_s08",
+          "title": "Zaubersprüche",
+          "description": "Einen eigenen Zauberspruch bauen und mehrfach aufrufen.",
+          "icon": "star"
+        },
+        {
+          "section_id": "code_k4_s09",
+          "title": "Bis zum Ziel",
+          "description": "Wiederholen, bis Fill am Ziel ist – in mehreren Gärten.",
+          "icon": "loop"
+        },
+        {
+          "section_id": "code_k4_s10",
+          "title": "Wenn-Dann",
+          "description": "Fill schaut vor sich und entscheidet: Wenn Busch, dann abbiegen.",
+          "icon": "puzzle"
+        },
+        {
+          "section_id": "code_k4_s11",
+          "title": "Winter: Meisterweg",
+          "description": "Schlüssel, Schalter und der Eisfuchs im verschneiten Garten.",
+          "icon": "flag"
         }
       ],
       "exam": {
         "title": "Prüfung: Code-Meister",
-        "description": "10 gemischte Aufgaben aus allen sechs Modulen.",
+        "description": "10 gemischte Aufgaben aus allen 11 Modulen.",
         "question_count": 10,
         "pass_ratio": 0.6
       }

@@ -5,18 +5,19 @@ Alle Motive sind bewusst einfache, deterministisch gezeichnete Platzhalter in
 der Fill-Palette. Sie können später 1:1 durch gelieferte Profi-Assets ersetzt
 werden, ohne dass sich Szenen oder Skripte ändern:
 
-- Hintergrund-Fallback: assets/ui/home/garden_bg.png (1280x720)
-- Vordergrund-Fallback: assets/ui/home/garden_foreground.png (1280x720)
-- Orts-Icons: assets/ui/home/location_*.png (96x96)
-- Weltbutton-Flächen: assets/ui/home/world/plate_*.png
-- Weltbutton-Glow: assets/ui/home/world/glow_soft.png
-- Blattornament: assets/ui/home/ornament_leaf.png (128x128)
-- Führerschein-Stempel/Siegel: assets/ui/fuehrerschein/
-- Zertifikat-Papier: assets/ui/fuehrerschein/certificate_bg.png
+- Hintergrund-Fallback (alt): assets/alt/ui/home/garden_bg.png (1280x720)
+- Vordergrund-Fallback (alt): assets/alt/ui/home/garden_foreground.png (1280x720)
+- Orts-Icons (alt): assets/alt/ui/home/location_*.png (96x96)
+- Weltbutton-Flächen (alt): assets/alt/ui/home/world/plate_*.png
+- Weltbutton-Glow (aktiv): assets/ui/home/world/glow_soft.png
+- Blattornament (aktiv): assets/ui/home/ornament_leaf.png (128x128)
+- Führerschein-Stempel (alt) / Siegel (aktiv): assets/alt/ui/fuehrerschein/, assets/ui/fuehrerschein/
+- Zertifikat-Papier (alt): assets/alt/ui/fuehrerschein/certificate_bg.png
 
-Die aktive Home-Karte ist `assets/ui/home/home_bg_garden.webp` (Recraft);
-dieses Skript erzeugt weiterhin die alten Platzhalter, die Wasserfarben-Platten
-für die Weltbuttons und den weichen Fokus-Glow als reproduzierbare Assets.
+Die aktive Home-Bühne liegt unter `assets/ui/home/`; die alten Platzhalter
+werden nur noch im Alt-Archiv `assets/alt/ui/home/` reproduziert. Der weiche
+Fokus-Glow, das Blattornament und das Zertifikatssiegel bleiben aktive
+Ausgaben dieses Skripts.
 
 Aufruf:
     python3 tools/generate_home_assets.py
@@ -33,6 +34,9 @@ ROOT = Path(__file__).resolve().parents[1]
 HOME_DIR = ROOT / "assets" / "ui" / "home"
 WORLD_DIR = HOME_DIR / "world"
 FS_DIR = ROOT / "assets" / "ui" / "fuehrerschein"
+ALT_HOME_DIR = ROOT / "assets" / "alt" / "ui" / "home"
+ALT_WORLD_DIR = ALT_HOME_DIR / "world"
+ALT_FS_DIR = ROOT / "assets" / "alt" / "ui" / "fuehrerschein"
 
 # Fill-Palette (Art Bible)
 TEAL = "#0F4A54"
@@ -457,18 +461,17 @@ def draw_certificate_bg() -> Image.Image:
 
 
 def main() -> None:
-    HOME_DIR.mkdir(parents=True, exist_ok=True)
-    WORLD_DIR.mkdir(parents=True, exist_ok=True)
-    FS_DIR.mkdir(parents=True, exist_ok=True)
+    for folder in (HOME_DIR, WORLD_DIR, FS_DIR, ALT_HOME_DIR, ALT_WORLD_DIR, ALT_FS_DIR):
+        folder.mkdir(parents=True, exist_ok=True)
 
     # Hintergrund in 640x360 zeichnen und 2x nearest skalieren.
     small = canvas(640, 360)
     draw_sky(small, 640, 360)
-    small.resize((1280, 720), Image.Resampling.NEAREST).save(HOME_DIR / "garden_bg.png")
+    small.resize((1280, 720), Image.Resampling.NEAREST).save(ALT_HOME_DIR / "garden_bg.png")
 
     foreground = canvas(640, 360)
     draw_foreground(foreground, 640, 360)
-    foreground.resize((1280, 720), Image.Resampling.NEAREST).save(HOME_DIR / "garden_foreground.png")
+    foreground.resize((1280, 720), Image.Resampling.NEAREST).save(ALT_HOME_DIR / "garden_foreground.png")
 
     icons = {
         "location_bibliothek.png": draw_icon_book,
@@ -479,7 +482,7 @@ def main() -> None:
         "location_medienstudio.png": draw_icon_studio,
     }
     for name, builder in icons.items():
-        builder().save(HOME_DIR / name)
+        builder().save(ALT_HOME_DIR / name)
 
     plates = {
         "plate_deutsch.png": (204, 80, "#A9563F", 11),
@@ -491,16 +494,18 @@ def main() -> None:
         "plate_cta.png": (340, 105, "#46603A", 79),
     }
     for name, (width, height, color, seed) in plates.items():
-        draw_watercolor_plate(width, height, color, seed).save(WORLD_DIR / name)
+        draw_watercolor_plate(width, height, color, seed).save(ALT_WORLD_DIR / name)
 
     draw_leaf_ornament().save(HOME_DIR / "ornament_leaf.png")
     draw_glow().save(WORLD_DIR / "glow_soft.png")
-    draw_stamp().save(FS_DIR / "stamp_done.png")
+    draw_stamp().save(ALT_FS_DIR / "stamp_done.png")
     draw_seal().save(FS_DIR / "certificate_seal.png")
-    draw_certificate_bg().save(FS_DIR / "certificate_bg.png")
+    draw_certificate_bg().save(ALT_FS_DIR / "certificate_bg.png")
 
     print("generate_home_assets: Platzhalter geschrieben")
-    for path in sorted(list(HOME_DIR.glob("*.png")) + list(FS_DIR.glob("*.png"))):
+    active_paths = [WORLD_DIR / "glow_soft.png", HOME_DIR / "ornament_leaf.png", FS_DIR / "certificate_seal.png"]
+    archived_paths = list(ALT_HOME_DIR.glob("*.png")) + list(ALT_WORLD_DIR.glob("*.png")) + list(ALT_FS_DIR.glob("*.png"))
+    for path in sorted(active_paths + archived_paths):
         print("  " + str(path.relative_to(ROOT)))
 
 

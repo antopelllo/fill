@@ -1,10 +1,80 @@
-# HANDOFF – Fill (Stand 19.12.2026)
+# HANDOFF – Fill (Stand 23.12.2026)
 
 Diese Datei ist der Einstieg für eine neue Sitzung. Für Details nur zusätzlich
 `ARCHITECTURE.md` lesen; nicht den gesamten Quellbaum scannen.
 Für Release/Aktualisierung/Uploads: `MAINTENANCE.md` (Abhakliste).
 
 ## Projektstatus
+
+- **Fill Catcher: Zitrone, Stern & seltene Uhr (23.12.2026):** Die
+  handgezeichneten fallenden Items sind jetzt vollständig eingebaut:
+  `item_lemon.png` (96×185 px, dieselbe Zeichnung wie `pickup_lemon.png`) und
+  `item_star.png` (128×128 px, wie `icon_stern_gezeichnet.png`) ersetzen in
+  `FallingItem.gd` die Code-Zeichnungen (Punkte unverändert +1/+2). Die neue
+  seltene Uhr `item_clock_rare.png` (`uhrDante.png` aus
+  `assets/scan/scan0008/`, 128×166 px, Mipmaps) fällt als
+  `FallingItem.Kind.RARE_CLOCK` mit 3 % der Spawns nach 5 s und gibt
+  +10 Sekunden Extrazeit und +1 Punkt (Meldungen „Zeit +10“/„Seltene Uhr!“,
+  violetter Lichthof, 20 Partikel). Die bisherige `item_clock.png` bleibt als
+  `Kind.CLOCK` (12 % nach 1,5 s), wurde aber auf +2 Sekunden Extrazeit
+  abgeschwächt. Originale zusätzlich unter
+  `assets/ui/minigames/sprites/source/item_{lemon,star,clock_rare}_original.png`
+  (nicht im Build); Details `assets/ui/minigames/sprites/README.md`,
+  `ASSET_PROVENANCE.md`; `test_minigame_animations` prüft Assets, Spawns,
+  +2 s/+10 s und Zeitbalken.
+- **Organe-Puzzle handgezeichnet (22.12.2026):** Vier Teile des
+  `place_parts`-Puzzles „Wo sitzen die Organe?“ (K2) sind durch die
+  Zeichnungen des Projektauftraggebers ersetzt: `brain.png` (104×100),
+  `heart.png` (82×104), `lungs.png` (128×164) und `stomach.png` (116×70) unter
+  `assets/ui/place/organs/` (72×91, 120×154, 104×63). Originale unter
+  `assets/ui/source/organ_*_drawn_original.png` (MIT); alte Pillow-Teile unter
+  `assets/alt/ui/place/organs/`. `board_organs.png` und `intestines.png`
+  (Darm) bleiben unverändert, da für den Darm keine Zeichnung geliefert wurde;
+  `tools/generate_place_assets.py` erzeugt für die Organe nur noch den Darm.
+  Die Organ-Slots in `data/lessons/sachunterricht_k2.json` /
+  `tools/author_place_sections.py` wurden an die neuen Seitenverhältnisse
+  angepasst und überlappungsfrei von oben nach unten angeordnet: Gehirn im
+  Kopf, Lunge in der Brust, Herz mittig unter der Lunge, Magen rechts
+  darunter, Darm ganz unten. Geprüft mit `check_placement` und Screenshot.
+- **Schneemann-Puzzle handgezeichnet (22.12.2026):** Alle sechs Teile des
+  `place_parts`-Puzzles „Schneemann bauen“ (K0) sind durch die Zeichnungen des
+  Projektauftraggebers ersetzt: `head.png`, `hat.png`, `nose.png`,
+  `ball_bottom.png` (mit drei Knöpfen), `ball_middle.png` und `arms.png`
+  (aus linkem und rechtem Arm komponiert), jeweils unter
+  `assets/ui/place/snowman/` in den bisherigen Zielgrößen. Originale unter
+  `assets/ui/source/schneemann_*_drawn_original.png` (MIT); alte Pillow-Teile
+  unter `assets/alt/ui/place/snowman/`. `board_snowman.png` bleibt
+  unverändert; `tools/generate_place_assets.py` überschreibt die
+  handgezeichneten Teile nicht mehr. `nose.png` ist 88° gedreht
+  (dickes Ende oben mittig, Spitze nach unten zum Mund) und sitzt mit Slot
+  `[0,499, 0,3137, 0,0164, 0,0628]` (Karotte ca. 50 px lang; Trefferfläche bleibt per `MIN_HIT_SIZE` 56 px) zentriert im Gesicht (Original unverändert in `assets/ui/source/`). Geprüft mit `check_placement`.
+- **Handgezeichnete Fill-Posen (22.12.2026):** Die drei gelieferten
+  Zeichnungen (`filljubel`, `fillStandard`, `fillVonHinten`) ersetzen die
+  bisherigen Recraft-Posen `fill_cheer`, `fill_idle` und `fill_back` samt
+  HD-Fassungen unter `assets/mascot/` bzw. `assets/mascot/hd/` (256/512 px
+  mit Mipmaps, MIT). Die transparenten Vollauflösungen liegen unter
+  `assets/mascot/source/*_drawn_original.png`; alte Recraft-PNGs, `.aseprite`-
+  und `.json`-Quellen unter `assets/alt/mascot/`. Im Hauptmenü steht Fill
+  jetzt in der handgezeichneten Standard-Pose (`fillStandard`, als
+  `assets/ui/home/fill_standard_drawn.png`, 513×640 px, MIT);
+  `home_bg_garden_mainmenu_baked.webp` sowie `..._bleed.webp` wurden neu
+  gebacken (frühere Home-Cheer-Pose und alte Bühnenfassungen unter
+  `assets/alt/ui/home/`). Die neuen Posen sind in FillCode (`CodeBoard`),
+  Erfolgs-/Ergebnis-Overlays, Lernreport und Hauptmenü sichtbar; die übrigen
+  Wasserfarben-Posen bleiben bis zum Ersatz unter FAL 1.0. Details: `assets/mascot/README.md`,
+  `ASSET_PROVENANCE.md`, `LICENSES/ART-ASSETS.md`.
+- **Fill Catcher: Zeituhr (21.12.2026):** Neues fallendes Item
+  `FallingItem.Kind.CLOCK` mit der handgezeichneten Uhr
+  (`assets/ui/minigames/sprites/item_clock.png`, 128×128, Mipmaps; Original
+  `source/item_clock_original.png` bzw. `assets/ui/source/uhr_drawn_original.png`).
+  Sie erscheint nach 1,5 s mit 12 % Wahrscheinlichkeit, gibt +5 Sekunden
+  Extrazeit und +1 Punkt, zeigt „Zeit +5“, lässt den Zeit-Zähler pulsieren
+  und spielt den neuen Sound `mg_time.ogg`; der Zeitbalken wächst mit und
+  wird beim Neustart zurückgesetzt. Tutorial, Starttext und Mini-Spiele-Hub
+  nennen jetzt Zeituhr und Bombe. Tests: `test_minigame_animations`
+  (Asset, Spawn, Extrazeit, Punkte, Zeitbalken) und `check_audio`
+  (`mg_time`). Details: `assets/ui/minigames/sprites/README.md`,
+  `ASSET_PROVENANCE.md`.
 
 Die komplette MVP-App ist umgesetzt:
 
@@ -18,9 +88,9 @@ Die komplette MVP-App ist umgesetzt:
   Fächer-Schilder: Mathe am runden Kranz, Deutsch hängend über der Baumtür,
   Sachunterricht am Stumpf-Schild, Code am kleineren oberen Wandbrett,
   Englisch am größeren unteren Wandbrett, Medien am Blumenschild. Jedes
-  Schild trägt jetzt ein **großes, eigenes Wasserfarben-Icon** (Buch, Abakus,
-  Globus, Lupe, Laptop, Kamera) ohne Titel; Tooltip, Vorlesen und
-  Accessibility nennen weiterhin das Fach. `HomeSignOverlay` legt Icon,
+  Schild trägt jetzt ein **großes eigenes handgezeichnetes Fächer-Icon**
+  (Buch, Abakus, Erde+Sprechblase, Lupe+Blatt – um 180° gedreht –, Laptop, Kamera) ohne Titel.
+  Tooltip, Vorlesen und Accessibility nennen weiterhin das Fach. `HomeSignOverlay` legt Icon,
   Fokus-Glow, Klickfläche und eine fachspezifische Showcase-Animation über
   die Bühne. Die Titel lassen sich mit `show_label: true` und dem dann
   automatisch genutzten `icon_rect_with_label` schnell wieder einblenden.
@@ -29,17 +99,52 @@ Die komplette MVP-App ist umgesetzt:
   unsichtbare Klickfläche für die Vorlese-Funktion.
   Die Hauptmenü-Bühne ist über `tools/generate_home_mainmenu_stage.py`
   reproduzierbar. Die aktiven Icons liegen unter
-  `assets/ui/home/icons/animated/` (Recraft, Quelle + Freisteller unter
-  `source/`; Herkunft in `ASSET_PROVENANCE.md`). Der frühere Satz flacher
-  Icons unter `icons/*.png` bleibt als Alternative.
+  `assets/ui/home/icons/animated/`: alle sechs (Deutsch, Englisch, Mathe,
+  Sachunterricht, Medien, Code) sind handgezeichnete Ersetzungen (Originale
+  unter `assets/ui/source/`, alte Wasserfarben-Fassungen samt Rohquellen
+  unter `assets/alt/`; Herkunft in `ASSET_PROVENANCE.md`). Der frühere Satz
+  flacher Icons unter `icons/*.png` bleibt als Alternative.
   Eine Aufmerksamkeits-Schleife spielt die sechs Icon-Animationen **einzeln
   nacheinander** ab (Deutsch → Code → Englisch → Medien → Sachunterricht →
   Mathe), pausiert bei Interaktion und respektiert `reduced_motion`.
-  Durchgängige HUD-Leiste mit Profil, Tagesziel (10 Segmente), Münzen,
+  Durchgängige HUD-Leiste mit Profil, Tagesziel (10 handgezeichneten Zitronen
+  mit Krone), Münzen,
   Sticker, Spielplatz, Wiederholen-Icon für fällige Aufgaben und Eltern; der
   große „Weiter“-Button ist Teil der gebackenen Bühne. Keine Sprechblase. Das
   klassische Fächer-Grid (`MainMenu`) bleibt testbar, ist aber nicht mehr der
   Einstieg.
+- **Weitere Handzeichnungen (21.12.2026):** Zusätzlich zu den bereits
+  ersetzten Icons sind jetzt auch Play, Haken/Kreuz, Schloss, Wiederholen,
+  Herz, alle sechs Hauptmenü-Fachicons (inkl. Code-Laptop), fünf
+  Bildbibliotheks-Motive, neun
+  Führerschein-Icons, beide Führerschein-Badges, Blattornament/-zweig und die
+  Führerschein-Flagge (`Fahne_schraeg` + `Wiese`) handgezeichnet; alte
+  Dateien liegen gespiegelt unter `assets/alt/`. Die Sticker wurden mit
+  `Mathe_Trophaee`, `Kamera_Trophaee`, `radio_Trophaee` (allein im
+  Medien-Meister), der rechteckigen Sprechblase (allein in `set_medien_k1`)
+  sowie dem neuen Laptop neu komponiert. Details in `ASSET_PROVENANCE.md`.
+- **FillCode Plan 2 (20.12.2026):** Hilfe-Leiter, Vorführung (`CodeTutorial`), Level-Karte
+  (`CodeLevelMap`, `map` 1–10) mit Münz-Bonus (`CodeBonusView`, `claim_code_bonus`),
+  Code-Sterne-Sticker, Bedingungen K4 (`until_goal`, `if`, `starts`), Winter-Welt
+  (`code_winter.py`, `world: winter`), Level-Editor (`CodeLevelEditor`), Konzept-Bericht
+  (`CodeConcepts`), 18 `code_*`-Töne (`generate_code_audio.py`, braucht numpy, scipy,
+  soundfile, imageio-ffmpeg und das Ardour-Flatpak). Details: `ARCHITECTURE.md` §6.5
+  „Erweiterungen (Plan 2)“. **Offen:** Gerätetest auf Handy/Tablet (Touch, Größen, Töne).
+- **FillCode (Programmieren) neu (20.12.2026):** Fill läuft als Figur durch
+  einen Garten-Spielfeld (`CodeBoard`, Grafiken `assets/ui/code/board/`); das
+  Programm besteht aus festen Feldern mit Einfügemarke (`CodeProgramBar`) und
+  Symbol-Blöcken (`CodeBlock`). Spielregeln stehen in `CodeSimulator`, der
+  einen Lauf vorab als Ereignisliste berechnet; `CodeRunner` spielt sie ab
+  (aktiver Befehl leuchtet, Fehler rot). Bis zu 3 Versuche (Prüfung 1), danach
+  „Lösung zeigen“/„Weiter“; Analytics nur erster Versuch. Wiederhole-Block mit
+  mehreren Befehlen (zählt selbst nicht gegen `max_commands`), Richtungspfeile
+  in K1 (`controls: absolute`), Zaubersprüche in K4 (`function_limit`),
+  Einzelschritt ab K3, drei Tempi, bis zu 3 Sterne (`par`, `SaveManager.
+  get_code_stars`). Neue Abschnitte K1 s08, K2–K4 s07, K4 s08; jeder Abschnitt
+  hat `story`/`story_done`; Sammelobjekte heißen Zitronen. Inhalte erzeugen:
+  `tools/generate_code_content.py` (+ `generate_code_specials.py`), Regeln in
+  Python: `tools/code_model.py`. Tests: `check_code_simulator/program_bar/retry/
+  blocks/board/grades/tap/specials`. Details: `ARCHITECTURE.md` §6.5.
 - **Meine Lektionen:** Das kleine Schild unter dem Medien-Blumenschild öffnet
   `MyLessonsView` mit allen aktiven Eltern-Sammlungen und Creator-Paketen als
   Wasserfarben-Karten. Der neue Autoload `LessonLaunchManager` vereinigt
@@ -142,7 +247,7 @@ Die komplette MVP-App ist umgesetzt:
   gesperrt. Oben rechts benennt eine Papier-Pille das Programm („Medien“ bzw.
   „Code“) mit Wasserfarben-Icon und dem Zusatz „Führerschein“. Klassenwechsel
   K0–K4 bleibt. 5 Stufen pro Programm, Module referenzieren die bestehenden
-  598 Medien-/Code-Aufgaben, Prüfungen mit 10 gemischten Aufgaben, lokale
+  658 Medien-/Code-Aufgaben, Prüfungen mit 10 gemischten Aufgaben, lokale
   Stempel und Zertifikate. Kein neuer Content, keine neue Engine.
 - Lesson Runner: 10 Zitronen, Numpad, Voll-Tastatur, Choice, Bild-Choice,
   Drag-and-Drop (Text/Bild), Audio-Modus, Größen-Tipp (`size_tap`),
@@ -151,13 +256,14 @@ Die komplette MVP-App ist umgesetzt:
   inkl. neuem `puzzle`-Abschnitt „Tierstimmen ziehen“ (Geräusch zu Bild)
 - Englisch-Inhalte: **483 Aufgaben in 40 Abschnitten** (Audio/Bild in K1–K2,
   Lesen/Schreiben ab K3, neuer Phonics/TPR/Story-Prototyp, Wochentage in K1);
-  Code: **338 Aufgaben in 29 Abschnitten** (inkl. Vorschule „Tippe den Weg“
-  sowie Fluss/Spezialsteine)
+  Code: **458 Aufgaben in 39 Abschnitten** (inkl. Vorschule „Tippe den Weg“,
+  Fluss/Spezialsteine, Pfeil-Wege, Muster-Abschnitte, Zaubersprüche,
+  Bedingungen „Bis Ziel“/„Wenn-Dann“ und drei Winter-Abschnitte)
 - Sachunterricht: **349 Aufgaben in 34 Abschnitten** (`sachunterricht_k0–k4`),
   inkl. fünf `place_parts`-Abschnitte (Schneemann, Körperteile, Organe,
   Auto-Teile, Computer/Programmieren)
 - Medienkompetenz: **260 Aufgaben in 26 Abschnitten** (`medien_k0–k4`)
-- Gesamt: **2.142 JSON-Aufgaben in 187 Abschnitten**
+- Gesamt: **2.262 JSON-Aufgaben in 197 Abschnitten**
 - Bildbibliothek: **159 Bilder** (127 Basis + 15 neue Medien-/Forschungs-Icons + 1 Pinguin + 16 Obst/Gemüse; 21 Tiere in
   `assets/ui/animals/`, weitere in `assets/ui/pictures/<kategorie>/`) für
   Bild-Auswahl und Bild-Drag; Diktate besitzen `context`, den der Vorlese-Button
@@ -184,27 +290,104 @@ Die komplette MVP-App ist umgesetzt:
 
 ## Builds
 
-- Web: `build/web/` – itch.io-Build 1.4.0 **118 MB** permissiv (nur
-  Browser-TTS), ZIP 87 MB; Quellenangebot `SOURCE-OFFER.md`, Lizenzen in
+- Web: `build/web/` – itch.io-Build 1.5.0 **120 MB** permissiv (nur
+  Browser-TTS), ZIP 88 MB; Quellenangebot `SOURCE-OFFER.md`, Lizenzen in
   `LICENSES/`. Piper-Medium-Build (GPLv3) weiterhin über
   `tools/build_web.sh` ohne `FILL_NO_PIPER=1` reproduzierbar.
 - Android Debug: `build/android/fill-debug.apk` – **30 MB** (Stand 1.1.0; ohne TTS-Paket,
   mit `LICENSES/`, Credits-Screen), Debug-signiert, arm64, System-TTS,
   Package `org.fill.learning`, targetSdk 36, keine Internet-Berechtigung.
-- F-Droid: `build/android/fill-unsigned.apk` – **103 MB**, unsigniert (F-Droid
+- F-Droid: `build/android/fill-unsigned.apk` – **105 MB**, unsigniert (F-Droid
   signiert), keine GPL-Binaries, System-TTS; Preset `Android F-Droid`,
   Metadaten/Build-Skripte unter `fdroid/`.
 - AAB/APK: Gradle-Buildvorlage installiert (`android/build/`, per `.gitignore`
   ausgeschlossen); Release-Keystore liegt unter
   `~/.config/fill/fill-release.keystore` (Alias `fill`, Passwort separat).
-  1.4.0 signiert gebaut und geprüft (`apksigner`/`jarsigner`), siehe
-  `dist/fill-1.4.0/` und `RELEASE.md`; Release-APK 104 MB, Play-AAB/F-Droid 103 MB, itch-ZIP 87 MB, Web 118 MB, Store-Screenshot-ZIP 6,8 MB.
+  1.5.0 signiert gebaut und geprüft (`apksigner`/`jarsigner`), siehe
+  `dist/fill-1.5.0/` und `RELEASE.md`; Release-APK 105 MB, Play-AAB/F-Droid 105 MB, itch-ZIP 88 MB, Web 120 MB.
 - Export-Templates installiert unter `~/.local/share/godot/export_templates/4.7.2.stable`
 - Java-SDK in Godot: `/home/anto/android-studio/jbr`
 - Debug-Keystore: `~/.local/share/godot/keystores/debug.keystore`
 
 ## Letzte Änderungen
 
+- **Release 1.5.0 (23.12.2026):** versionCode 13. Handgezeichnete Kunst in der
+  ganzen App (Fill-Posen, Fächer-Icons, Icons, Bildbibliothek, Führerschein,
+  Schneemann-/Organe-Puzzle, Sticker, Minigame-Items, Bruchplattform); FillCode
+  zweite Ausbaustufe (Garten-Spielfeld, Block-Programmleiste, Hilfestufen,
+  Vorführung, Level-Karte, Code-Sterne, Bedingungen, Winter-Welt, Level-Editor,
+  18 Töne); Fill-Catcher-Zeituhren (+2 s, seltene Uhr +10 s); Lemon-Jump-
+  Trampolin und sichere Plattformen; 44 Sammel-Sticker; 2.262 Aufgaben in 197
+  Abschnitten. Builds: Release-APK 105 MB, Play-AAB/F-Droid 105 MB, itch-ZIP
+  88 MB, Web-Build 120 MB (permissiv). GitHub-Tag/Release `v1.5.0`; itch.io
+  html5/android auf 1.5.0 und Beschreibung aktualisiert; F-Droid-Metadaten auf
+  1.5.0/`v1.5.0` (Einreichung braucht GitLab-Login).
+- **Lektionen-Button mit gezeichnetem blauem Buch (21.12.2026):** Das
+  Hauptmenü-HUD zeigt am Lektionen-Button (`HomeView.tscn`, `LessonsButton`)
+  jetzt das selbst gezeichnete blaue Buch mit Gesicht unter
+  `assets/ui/icon_lektionen_gezeichnet.png` (256×256, Mipmaps, linear
+  gefiltert; Original `assets/ui/source/lektionen_drawn_original.png`). Das
+  alte Recraft-Icon liegt archiviert unter
+  `assets/ui/source/lektionen_recraft_original.png`; Lizenz-/Herkunftsdoku
+  und Handzeichnungs-Checkliste sind angepasst. Geprüft in
+  `check_home_hud`.
+- **Wissen-Button mit gezeichnetem Buch-Icon (21.12.2026):** Der
+  „Wissen“-Button in Lernquiz-Aufgaben und der „Warum?“-Button bei
+  Erklärungen (`LessonShell._add_knowledge_button()`) zeigen jetzt das
+  aufgeschlagene gelbe Buch `assets/ui/icon_wissen_gezeichnet.png` (40×40,
+  Mipmaps, linear gefiltert; Original
+  `assets/ui/source/wissen_drawn_original.png`). Geprüft in
+  `check_learn_quiz`.
+- **Tagesziel-Zitrone & Lektionsleiste entfernt (21.12.2026):** Das Tagesziel
+  im Hauptmenü zeigt jetzt `assets/ui/icon_zitrone_gezeichnet.png` (128×128,
+  Mipmaps, linear gefiltert; Anzeige 40×40 px im vorhandenen Platz, HUD-Leiste
+  bleibt 1240×82 px; Original
+  `assets/ui/source/zitrone_drawn_original.png`) statt der kleinen
+  `icon_lemon.png`-Pixelart; `icon_lemon.png` bleibt für Aufgaben/Generator.
+  Die untere „Dein Übungsziel“-Leiste der `LessonShell` ist samt Code und
+  Stylebox entfernt; die Aufgabenkarte reicht bis unten. Tests prüfen Icons,
+  fehlende Leiste und Layout (`check_home_hud`, `check_lesson_ui`,
+  `check_puzzle`).
+- **Mini-Spiele: Haus-Icon als Zurück-Button (21.12.2026):** Im
+  Mini-Spiele-Hub, in Fill Flight, Lemon Jump, Fill Catcher sowie in Fills
+  Wimmelwelt und im Wimmel-Spiel ersetzen die Zurück-Buttons den „←“-Pfeil
+  durch `assets/ui/icon_home.png` (40×40, Mipmaps, linear gefiltert,
+  zentriert via `GameKit.add_home_icon()`); Tooltips/Barrierefreiheit
+  gesetzt, Links-/Rechts-Steuerpfeile unverändert. `test_minigame_animations`
+  und `check_wimmel` prüfen Icon, Filter und leeren Text.
+- **Gezeichnete Icons Haus/Glühbirne/Lautsprecher (21.12.2026):** Die drei
+  Handzeichnungen ersetzen app-weit `assets/ui/icon_home.png` (40×40),
+  `icon_bulb.png` (40×40) und `icon_speaker.png` (32×32); Mipmaps aktiv,
+  Filterung über `FillTheme.apply_icon_filter()`. Eingebaut in Start-/
+  Zurück-zum-Start-Buttons, Tipp-Buttons, Vorlesen-/Lautsprecher-Buttons in
+  Lektionen, Code-Runner, Wimmelwelt, Meine Lektionen, Führerschein, Klasse
+  und Profil. Originale + alte Pixelart-PNGs unter `assets/ui/source/`.
+- **Spendenhinweis im Elternbereich (21.12.2026, Platzhalter):** Karte
+  „Fill unterstützen“ unten in den Einstellungen (`ParentDashboard.gd`):
+  „Fill ist ein Hobbyprojekt. Wenn du etwas Gutes tun möchtest, spende doch an
+  den Förderverein der Theodor-Heuss-Schule Hanau-Steinheim e. V.“ mit Knopf
+  „Spendenlink öffnen“. **Offen:** `DONATION_URL` ist leer; der Knopf zeigt nur
+  „Der Spendenlink wird noch ergänzt.“ Später dort die URL eintragen (dann
+  öffnet erst der Klick den Browser, Fill bleibt offline). Verein vor
+  Veröffentlichung um Einverständnis bitten; Wortlaut ggf. anpassen.
+  Test: `check_credits.gd`. Siehe auch
+  `/home/anto/.opencode/plan/fill-produktionsplan.md`.
+- **Lemon Jump: erreichbare Plattformen & Trampolin (19.12.2026):** Die
+  Plattformabstände liegen jetzt bei 96–132 px Höhe; der waagerechte Versatz
+  wird aus Sprungzeit, Spielfigur-Tempo und Schwingbereich beweglicher
+  Plattformen berechnet, sodass jede Folgeplattform sicher erreichbar ist
+  (`_max_platform_offset` in `LemonJump.gd`). Das Trampolin nutzt im
+  Ruhezustand die gerade rosa Plattform `platform_extra_pink.png`
+  (aufbereitet aus `source/platform_extra_pink_original.png`, 512×62) und
+  spielt beim Landen `JumpPlatform.gd` ab: `platform_spring.png` (nach unten)
+  → `platform_extra_pink.png` → `platform_spring.png` um 180° gedreht →
+  `platform_extra_pink.png`. `check_lemon_jump.gd` prüft die Erreichbarkeit
+  über 200 Plattformen und die Trampolin-Bildfolge.
+- **Sticker-Album per Finger scrollbar (19.12.2026):** `StickerAlbum.tscn`
+  nutzt jetzt `TouchScrollContainer`; Wischgesten auf Sticker-Karten scrollen
+  das Album (nicht mehr nur am Scrollbalken), Tippen markiert einen Sticker
+  weiterhin als angesehen. Regressionstest `tools/check_sticker_scroll.gd`
+  (in `run_checks`).
 - **Release 1.4.0 (19.12.2026):** versionCode 12. Neues, im Editor
   verschiebbares Hauptmenü mit Namensschildern, Wimmel-Tür, „Weiter“-Schild
   und beschrifteter Leiste; gemalte Bildränder für 4:3/16:10/20:9. Fills
@@ -224,7 +407,7 @@ Die komplette MVP-App ist umgesetzt:
 - **Tennisball in der Bildbibliothek (19.12.2026):** Die zusätzliche
   Handzeichnung ersetzt `assets/ui/pictures/dinge/ball.png` (96×96,
   Mipmaps; Originale `assets/ui/source/tennisball_drawn_original.png` und
-  `ball_pixel_original.png`). Damit erscheint der Tennisball als „Ball“ in
+  `assets/alt/ui/source/ball_pixel_original.png`). Damit erscheint der Tennisball als „Ball“ in
   Lektionen (Deutsch/Englisch), Vorschauen und beim Geräusch „Ball“;
   `FillTheme.apply_icon_filter()` filtert ihn linear mit Mipmaps in
   Aufgaben-, Prompt- und Vorschau-Nodes.
@@ -240,14 +423,18 @@ Die komplette MVP-App ist umgesetzt:
   Handzeichnungen unter `assets/ui/minigames/sprites/` (Originale unter
   `source/`): vier Plattform-Texturen (`platform_static` = Gras,
   `platform_moving` = Wolkenplattform, begehbar, `platform_breakable` =
-  angerissene Grasplattform, `platform_spring` = gebogene rosa
+  angerissene Grasplattform mit Bruchfassung `platform_breakable_broken`
+  (aus `assets/scan/scan0006/Zerbrochene_platform.png`, löst sich per Shader
+  `break_dissolve.gdshader` auf), `platform_spring` = gebogene rosa
   Federplattform), `star_pickup.png` für den Sammelstern und
   `pickup_lemon.png` als seltene Bonuszitrone (+4, Sound `mg_lemon`).
   Keine Deko-Wolken im Hintergrund (alle sichtbaren Plattformen sind
-  benutzbar); die gerade rosa Plattform bleibt als Reserve-Original unter
-  `source/platform_extra_pink_original.png`. `JumpPlatform.gd` zeichnet die
+  benutzbar); die gerade rosa Plattform ist seit dem Trampolin-Umbau als
+  `platform_extra_pink.png` eingebaut (Original unter
+  `source/platform_extra_pink_original.png`). `JumpPlatform.gd` zeichnet die
   Texturen mit linearer Filterung/Mipmaps; `check_lemon_jump.gd` prüft
-  Asset-Dateien und Zitronen-Bonus.
+  Asset-Dateien, Zitronen-Bonus, Plattform-Erreichbarkeit und die
+  Trampolin-Bildfolge.
 - **Fill Catcher: gezeichnetes Hindernis (19.12.2026):** Die Bombe des
   Auftraggebers (zunächst für Lemon Jump geliefert) liegt als
   `assets/ui/minigames/sprites/item_obstacle.png` (128×176, Mipmaps) mit
@@ -1038,7 +1225,7 @@ ANDROID_HOME=/home/anto/Android/Sdk JAVA_HOME=/home/anto/android-studio/jbr \
    (35.500 Aufgaben), `check_size_tap.gd`, `check_code_tap.gd`,
    `check_code_grades.gd` und `check_code_specials.gd`. CI:
    `.github/workflows/ci.yml`. Visuelle Abnahme bleibt ad hoc.
-8. **Remote/Release-Tags:** `origin` zeigt auf GitHub; `v1.0.0`–`v1.1.0` sind
+8. **Remote/Release-Tags:** `origin` zeigt auf GitHub; `v1.0.0`–`v1.5.0` sind
    veröffentlicht. Die Content-Workflows laufen bei `content-*`-Tags.
 9. **Asset-Quellen:** 23 PNGs (u. a. App-/Ziel-/Glühbirnen-Icon,
    Minigame-Karten, Medien/Forschen) haben noch keine `.aseprite`-Quelle;
@@ -1047,11 +1234,10 @@ ANDROID_HOME=/home/anto/Android/Sdk JAVA_HOME=/home/anto/android-studio/jbr \
     `LessonShell.gd` (3.322) und `MathGenerator.gd` (1.901) in kleinere
     Services/Controls aufteilen; 409 `Color(...)`-Stellen in
     `FillTheme`-Tokens überführen; TaskGenerator/PackEditor funktional testen.
-11. **itch.io 1.1.0:** Der butler-Upload scheiterte am 03.12.2026 mit
-    `api.itch.io: HTTP 403 – not available in your location`. Web-Build und
-    APK liegen in `dist/fill-1.1.0/`; auf einem Rechner mit itch-Zugang
-    `tools/publish_itch.sh --with-apk` ausführen oder das ZIP im Dashboard
-    hochladen. Die Seite steht noch auf 1.0.6.
+11. **itch.io:** 1.5.0 ist per butler auf `html5` (#2781627) und `android`
+    (#2781630) veröffentlicht; die Seite hat jetzt die aktuelle Beschreibung
+    (Wimmelwelt, FillCode, Handzeichnungen, 44 Sticker). Der frühere
+    403-Fehler vom 03.12.2026 trat bei 1.4.0/1.5.0 nicht mehr auf.
 12. **Wimmelwelt (umgesetzt, fünf Launch-Szenen):** „Fills Wimmelwelt“ ist
     als Mini-Spiel und Aufgabentyp `wimmel` eingebaut: Suchen, Pan/Zoom,
     Wissenskarten mit TTS, Sterne/Münzen, Fortschritt, Fundbuch und die

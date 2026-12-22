@@ -6,6 +6,11 @@ deterministically so the sources can be reproduced without binary editors.
 The boards use a 640x400 logical canvas; pieces are drawn at 2x for crisp
 scaling on high-density screens.
 
+Die Schneemann-Teile (`snowman/arms.png`, `ball_bottom.png`, `ball_middle.png`,
+`head.png`, `hat.png`, `nose.png`) sind seit 22.12.2026 handgezeichnete Assets
+des Projektauftraggebers (MIT, Originale unter `assets/ui/source/`) und werden
+von diesem Skript nicht mehr überschrieben; nur das Board wird noch erzeugt.
+
 Run:
     python3 tools/generate_place_assets.py
 """
@@ -231,6 +236,9 @@ def snowman_board() -> None:
 
 
 def snowman_pieces() -> None:
+    # Referenz der früheren Pillow-Zeichnungen. Seit 22.12.2026 werden die
+    # Schneemann-Teile als handgezeichnete PNGs gepflegt (siehe Modul-Doku);
+    # `main()` ruft diese Funktion deshalb nicht mehr auf.
     # Bottom ball 160x150
     image, draw = canvas(160, 150)
     ellipse(draw, (4, 2, 156, 148), SNOW, OUTLINE, 3.5)
@@ -376,40 +384,10 @@ def organs_board() -> None:
 
 
 def organs_pieces() -> None:
-    # Brain
-    image, draw = canvas(52, 44)
-    ellipse(draw, (3, 5, 49, 41), BRAIN, OUTLINE, 2.4)
-    for pts in (
-        [(12, 22), (22, 14), (32, 22), (40, 15)],
-        [(10, 30), (20, 25), (30, 32), (42, 26)],
-        [(26, 8), (26, 36)],
-    ):
-        line(draw, pts, BRAIN_DARK, 1.8)
-    save(image, 52, 44, "organs/brain.png")
-
-    # Lungs
-    image, draw = canvas(88, 80)
-    rect(draw, (40, 4, 48, 34), "#F7B8C6", 6, OUTLINE, 2.0)
-    ellipse(draw, (6, 20, 42, 76), LUNG, OUTLINE, 2.4)
-    ellipse(draw, (46, 20, 82, 76), LUNG, OUTLINE, 2.4)
-    line(draw, [(18, 36), (18, 64)], LUNG_DARK, 1.6)
-    line(draw, [(70, 36), (70, 64)], LUNG_DARK, 1.6)
-    save(image, 88, 80, "organs/lungs.png")
-
-    # Heart
-    image, draw = canvas(44, 44)
-    ellipse(draw, (3, 5, 25, 27), HEART, OUTLINE, 2.2)
-    ellipse(draw, (19, 5, 41, 27), HEART, OUTLINE, 2.2)
-    poly(draw, [(5, 20), (39, 20), (22, 41)], HEART, OUTLINE, 2.2)
-    line(draw, [(13, 12), (18, 18)], HEART_DARK, 1.4)
-    save(image, 44, 44, "organs/heart.png")
-
-    # Stomach
-    image, draw = canvas(38, 34)
-    ellipse(draw, (3, 4, 35, 30), STOMACH, OUTLINE, 2.2)
-    line(draw, [(8, 16), (16, 22), (27, 18)], STOMACH_DARK, 1.6)
-    save(image, 38, 34, "organs/stomach.png")
-
+    # Gehirn, Lunge, Herz und Magen sind seit 22.12.2026 handgezeichnete
+    # Assets (MIT, Originale unter `assets/ui/source/organ_*_drawn_original.png`)
+    # und werden von diesem Skript nicht mehr überschrieben. Nur der Darm
+    # wird weiterhin deterministisch erzeugt.
     # Intestines
     image, draw = canvas(72, 62)
     line(
@@ -601,7 +579,8 @@ def computer_pieces() -> None:
 def main() -> int:
     print("Generating place_parts artwork ...")
     snowman_board()
-    snowman_pieces()
+    # snowman_pieces() bewusst nicht aufrufen: Die Schneemann-Teile sind
+    # handgezeichnete Assets (MIT) und bleiben unverändert.
     body_board()
     body_pieces()
     organs_board()

@@ -32,6 +32,7 @@ func _run() -> void:
 		quit(1)
 		return
 	save.reset_data()
+	save.set_code_tutorials_enabled(false)
 	_check_metadata(manager)
 	_check_progress(save, manager)
 	_check_exam_and_certificate(save, manager)
@@ -269,10 +270,28 @@ func _check_views(save: Node, manager: Node) -> void:
 	for i in 3:
 		await process_frame
 	path = view.get("_path") as Control
-	if path == null or path.get_node_count() != 7:
-		_errors.append("FuehrerscheinView Code K2: %d Pfadknoten, erwartet 7 (6 Module + Prüfungs-Flagge)." % (0 if path == null else path.get_node_count()))
+	var code_k2_modules: int = manager.get_level_module_ids("code", 2).size()
+	if path == null or path.get_node_count() != code_k2_modules + 1:
+		_errors.append("FuehrerscheinView Code K2: %d Pfadknoten, erwartet %d (%d Module + Prüfungs-Flagge)." % [0 if path == null else path.get_node_count(), code_k2_modules + 1, code_k2_modules])
 	view.queue_free()
 	await process_frame
+	# Alle Stationen müssen auf den Bildschirm passen (auch Klasse 4 mit den meisten Modulen).
+	for code_grade in [1, 2, 3, 4]:
+		save.set_selected_grade(code_grade)
+		view = load("res://src/core_ui/FuehrerscheinView.tscn").instantiate()
+		root.add_child(view)
+		for i in 4:
+			await process_frame
+		path = view.get("_path") as Control
+		if path != null:
+			var extent: Vector2 = path.call("get_extent")
+			var global_left := path.global_position.x + extent.x
+			var global_right := path.global_position.x + extent.y
+			if global_left < 150.0 or global_right > 1280.0 - 20.0:
+				_errors.append("FuehrerscheinView Code K%d: Stationen reichen von %.0f bis %.0f px, das passt nicht auf den Bildschirm." % [code_grade, global_left, global_right])
+		view.queue_free()
+		await process_frame
+	save.set_selected_grade(2)
 	manager.active_scheme_id = "medien"
 	var certificate_view: Control = load("res://src/core_ui/CertificateView.tscn").instantiate()
 	root.add_child(certificate_view)
@@ -468,6 +487,9 @@ func _check_completion(save: Node, manager: Node) -> void:
 		await process_frame
 	tasks = runner.get("_tasks")
 	runner.set("_correct", tasks.size())
+	# Abschnitte mit Level-Karte zählen die gespeicherten, gelösten Level.
+	for task in tasks:
+		save.record_code_level(str((task as Dictionary).get("id", "")), true, 3, false)
 	runner.call("_finish_section")
 	await process_frame
 	stickers = save.get_root("stickers", {})

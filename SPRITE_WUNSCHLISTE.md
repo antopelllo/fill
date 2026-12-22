@@ -60,29 +60,33 @@ das Sprite darf etwas höher/breiter überstehen (z. B. Grasbüschel, Füßchen)
 | ✅ | `platform_static.png` | **Wiese / Grasplattform** – geliefert (Gras mit Blumen) und eingebaut. | 1337 × 276 → 512 × 103 px | ca. 182 × 37 px |
 | ✅ | `platform_moving.png` | **Bewegliche Plattform** – geliefert als Wolkenplattform (begehbar) und eingebaut. | 1327 × 244 → 512 × 92 px | ca. 184 × 33 px |
 | ✅ | `platform_breakable.png` | **Zerbrechliche Plattform** – geliefert als angerissene Grasplattform und eingebaut. | 1269 × 222 → 512 × 100 px | ca. 182 × 36 px |
-| P2 | `platform_breakable_broken.png` | Optional: zwei auseinanderbrechende Hälften für den Moment des Zerbrechens (noch offen). | 336 × 96 px | ca. 168 × 48 px |
-| ✅ | `platform_spring.png` | **Feder-/Sprungplattform** – geliefert als gebogene rosa Plattform und eingebaut. | 1336 × 393 → 512 × 149 px | ca. 178 × 35 px |
+| ✅ | `platform_breakable_broken.png` | **Bruchfassung der zerbrechlichen Plattform** – geliefert als auseinandergebrochene Grasplattform mit zwei Hälften (`scan0006/Zerbrochene_platform.png`, ganzes Bild) und mit Shader-Auflösung beim Zerbrechen eingebaut. | 1190 × 270 → 512 × 122 px | ca. 182 × 43 px |
+| ✅ | `platform_spring.png` | **Feder-/Sprungplattform** – geliefert als gebogene rosa Plattform und als Aufprall-/Rückschwungphase des Trampolins eingebaut. | 1336 × 393 → 512 × 149 px | ca. 178 × 35 px |
+| ✅ | `platform_extra_pink.png` | **Trampolin im Ruhezustand** – die zusätzlich gelieferte gerade rosa Plattform wird als `platform_extra_pink.png` eingebaut. | 1335 × 169 → 512 × 62 px | ca. 182 × 22 px |
 | ✅ | `star_pickup.png` | **Sammelstern** – geliefert (gelber Stern) und eingebaut (+2). | 331 × 393 → 192 × 230 px | 38 × 46 px |
 | ✅ | `pickup_lemon.png` | **Bonuszitrone** – geliefert und eingebaut (+4, seltener als der Stern). | 185 × 343 → 96 × 185 px | 28 × 54 px |
 
-> Die zusätzlich gelieferte gerade rosa Plattform bleibt als Reserve-Original
-> unter `source/platform_extra_pink_original.png` archiviert (nicht eingebaut);
-> die Wolke ist die begehbare bewegliche Plattform, keine Hintergrund-Deko.
+> Die zusätzlich gelieferte gerade rosa Plattform ist als
+> `platform_extra_pink.png` für den Trampolin-Ruhezustand eingebaut (Original
+> unter `source/platform_extra_pink_original.png`); die Wolke ist die
+> begehbare bewegliche Plattform, keine Hintergrund-Deko.
 | P2 | `star_pickup_gold.png` | Optional: besonderer Gold-/Regenbogenstern (z. B. für Meilensteine oder größere Belohnung). | 96 × 96 px | ca. 36 × 36 px |
 | ✅ | `butterfly.png` | **Schmetterling für die Gartendeko** – geliefert als pinker Schmetterling; flattert animiert (Flügel-Skalierung) im Hintergrund von Lemon Jump. | 583 × 516 → 192 × 171 px | 42 × 37 px bzw. 34 × 30 px |
 
 ## 3. Fill Catcher
 
-Aktuell: Alle fallenden Objekte werden im Code gezeichnet (Zitrone, Stern,
-Münze, goldene Zitrone, roter Stachelball), und Fill winkt nur mit
-`fill_wave.png` am unteren Rand. Hier bringt eigene Kunst am meisten.
+Aktuell sind alle fallenden Objekte handgezeichnet eingebaut (Zitrone, Stern,
+Münze, goldene Zitrone, regelmäßige und seltene Zeituhr, Bombe); offen ist
+nur noch Fill in der Fänger-Pose (`fill_wave.png` winkt am unteren Rand).
 
 | Priorität | Dateiname | Was ich brauche | Quellgröße (ideal) | Anzeige im Spiel |
 |---|---|---|---|---|
-| **P1** | `item_lemon.png` | **Fallende Zitrone** (1 Punkt): ganze gelbe Zitrone mit Blatt, von schräg oben/leicht seitlich, freundlich und leuchtend. | 128 × 128 px | ca. 48 × 48 px |
-| **P1** | `item_star.png` | **Fallender Stern** (2 Punkte): goldener Wasserfarben-Stern, gern mit Glanz/Glitzer. | 128 × 128 px | ca. 52 × 52 px |
+| ✅ | `item_lemon.png` | **Fallende Zitrone** – geliefert und eingebaut als handgezeichnete Zitrone (1 Punkt, nutzt dieselbe Zeichnung wie `pickup_lemon.png`). | 185 × 343 → 96 × 185 px | ca. 34 × 65 px |
+| ✅ | `item_star.png` | **Fallender Stern** – geliefert und eingebaut als handgezeichneter Stern (2 Punkte, dieselbe Zeichnung wie `icon_stern_gezeichnet.png`). | 624 × 518 → 128 × 128 px | ca. 61 × 61 px |
 | ✅ | `item_coin.png` | **Fallende Münze** (3 Punkte): geliefert als handgezeichnete goldene Münze mit „G“; eingebaut in Fill Catcher sowie als HUD-Münze in allen Mini-Games/Hub. | 128 × 128 px | ca. 52 × 52 px |
 | ✅ | `item_golden.png` | **Goldene Spezial-Zitrone** – geliefert als goldene Zitrone mit Krone und Gesicht; eingebaut in Fill Catcher (+5 Punkte, +1 Leben). | 350 × 446 → 128 × 161 px | ca. 58 × 73 px |
+| ✅ | `item_clock.png` | **Zeituhr** – geliefert als handgezeichnete Uhr (gleiche Zeichnung wie das Bildbibliotheks-Motiv „Uhr“); eingebaut in Fill Catcher (+2 Sekunden Extrazeit, +1 Punkt). | 299 × 289 → 128 × 128 px | ca. 65 × 65 px |
+| ✅ | `item_clock_rare.png` | **Seltene Zeituhr** – geliefert als ovale handgezeichnete Uhr mit grünem Rand und violettem Zifferblatt (`uhrDante.png`); eingebaut in Fill Catcher (+10 Sekunden Extrazeit, +1 Punkt, 3 % der Spawns nach 5 s). | 591 × 779 → 128 × 166 px | ca. 56 × 73 px |
 | ✅ | `item_obstacle.png` | **Stachel-Hindernis** – geliefert als handgezeichnete Bombe (ursprünglich für Lemon Jump, dann Fill Catcher zugeordnet) und in `FallingItem.gd` eingebaut (−1 Leben bei Berührung). | 437 × 600 → 128 × 176 px | ca. 53 × 73 px |
 | **P1** | `fill_catch.png` | **Fill in Fänger-Pose**: Fill von vorn, mit ausgebreiteten Armen und/oder einem Korb bzw. einer Schale vor dem Bauch, bereit etwas zu fangen. Gleiche Wasserfarben-Serie und **gleiche 256×256-Leinwand/Ausrichtung wie `fill_wave.png`** (transparent, ganze Figur, kein abgeschnittener Rand). | 256 × 256 px (gern zusätzlich 512 × 512) | ca. 100 × 100 px |
 | ✅ | `heart_full.png` | **Volles Leben** – geliefert als pinkes Hand-Herz; ersetzt in `HeartArt.gd` die Code-Zeichnung. | 341 × 312 → 96 × 88 px | 22 × 20 px |
@@ -127,10 +131,10 @@ Die Audio-Seite ist bereits fertig und eingebaut:
   loopbar, −16,0 LUFS, True Peak ≤ −1 dBFS. Mit Ardour 9 gemischt und
   exportiert (`tools/generate_minigame_audio.py`, Projekte unter
   `~/FillAudioArdour`).
-- **Soundeffekte:** 20 eigene `mg_*.ogg`-Sounds unter
+- **Soundeffekte:** 21 eigene `mg_*.ogg`-Sounds unter
   `assets/audio/minigames/` (Countdown, „Los!“, Flug, Röhre, Zitrone, Sprung,
   Feder, Zerbrechen, Sturz, Stern, Perfekt, Meilenstein, Fangen, Münze,
-  Goldzitrone, Treffer, Fehler, Fieber, Fanfare).
+  Goldzitrone, Zeituhr, Treffer, Fehler, Fieber, Fanfare).
 - `MusicManager` wechselt pro Mini-Game den Loop und danach zurück zum
   Lern-Loop; `SFXManager` lädt die `mg_*`-Sounds aus dem eigenen Ordner.
 - Details: `assets/audio/music/README.md`, `assets/audio/minigames/README.md`,

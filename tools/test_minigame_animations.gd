@@ -11,6 +11,7 @@ func _check(condition: bool, message: String) -> void:
 
 func _ready() -> void:
 	await get_tree().process_frame
+	await _check_hub()
 	await _check_flight()
 	await _check_lemon()
 	await _check_catcher()
@@ -23,10 +24,31 @@ func _ready() -> void:
 		get_tree().quit(1)
 
 
+func _check_home_back(button: Button, label: String) -> void:
+	if button == null:
+		_check(false, label + ": Zurück-Button fehlt")
+		return
+	_check(str(button.text).is_empty(), label + ": Zurück-Button zeigt noch einen Pfeil oder Text")
+	var icon := button.get_node_or_null("HomeIcon") as TextureRect
+	_check(icon != null and icon.texture != null and icon.texture.resource_path == "res://assets/ui/icon_home.png", label + ": Haus-Icon am Zurück-Button fehlt")
+	_check(icon != null and icon.texture_filter == CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS, label + ": Haus-Icon wird nicht linear mit Mipmaps gefiltert")
+	_check(not str(button.tooltip_text).strip_edges().is_empty(), label + ": Tooltip am Zurück-Button fehlt")
+
+
+func _check_hub() -> void:
+	var hub := await _spawn("res://src/core_ui/MinigameHub.tscn")
+	if hub == null:
+		return
+	_check_home_back(hub.get("back_button") as Button, "Mini-Spiele-Hub")
+	hub.queue_free()
+	await get_tree().process_frame
+
+
 func _check_flight() -> void:
 	var game := await _spawn("res://src/minigames/fill_flight/FillFlight.tscn")
 	if game == null:
 		return
+	_check_home_back(game.get("back_button") as Button, "Fill Flight")
 	var overlay := game.get("overlay") as Control
 	if overlay != null:
 		overlay.visible = false
@@ -49,6 +71,7 @@ func _check_lemon() -> void:
 	var game := await _spawn("res://src/minigames/lemon_jump/LemonJump.tscn")
 	if game == null:
 		return
+	_check_home_back(game.get("back_button") as Button, "Lemon Jump")
 	var overlay := game.get("overlay") as Control
 	if overlay != null:
 		overlay.visible = false
@@ -69,6 +92,7 @@ func _check_catcher() -> void:
 	var game := await _spawn("res://src/minigames/fill_catcher/FillCatcher.tscn")
 	if game == null:
 		return
+	_check_home_back(game.get("back_button") as Button, "Fill Catcher")
 	var overlay := game.get("overlay") as Control
 	if overlay != null:
 		overlay.visible = false
@@ -77,12 +101,67 @@ func _check_catcher() -> void:
 	await get_tree().process_frame
 	var area := game.get_node_or_null("GameArea")
 	_check(area != null and area.get_node_or_null("PlayerShadow") != null, "Fill-Catcher-Schatten fehlt")
-	for asset_name in ["heart_full", "heart_empty", "item_golden", "item_obstacle", "item_coin"]:
+	for asset_name in ["heart_full", "heart_empty", "item_lemon", "item_star", "item_golden", "item_clock", "item_clock_rare", "item_obstacle", "item_coin"]:
 		_check(ResourceLoader.exists("res://assets/ui/minigames/sprites/%s.png" % asset_name), "Fill-Catcher-Asset fehlt: " + asset_name)
 	var hearts: Array = game.get("_hearts")
 	_check(hearts.size() == 3, "Drei handgezeichnete Lebensherzen fehlen")
-	# Gyro integration: force a positive tilt axis and expect Fill to move right.
+	_check(is_equal_approx(FillCatcher.TIME_BONUS, 2.0), "Normale Zeituhr muss +2 s Extrazeit geben")
+	_check(is_equal_approx(FillCatcher.RARE_TIME_BONUS, 10.0), "Seltene Uhr muss +10 s Extrazeit geben")
+	# Zeituhren: fallen regelmäßig bzw. selten, geben Extrazeit, Punkte und verlängern den Zeitbalken.
 	var catcher := game as FillCatcher
+	if area != null:
+		game.set("_elapsed", 10.0)
+		var rng := game.get("_rng") as RandomNumberGenerator
+		if rng != null:
+			rng.seed = 20261221
+		var clock_spawned := false
+		var rare_clock_spawned := false
+		for _index in 600:
+			game.call("_spawn_item")
+			var items: Array = game.get("_items")
+			if items.is_empty():
+				continue
+			var spawned_kind := (items[items.size() - 1] as FallingItem).kind
+			if spawned_kind == FallingItem.Kind.CLOCK:
+				clock_spawned = true
+			elif spawned_kind == FallingItem.Kind.RARE_CLOCK:
+				rare_clock_spawned = true
+			if clock_spawned and rare_clock_spawned:
+				break
+		_check(clock_spawned, "Zeituhr wird nicht gespawnt")
+		_check(rare_clock_spawned, "Seltene Uhr wird nicht gespawnt")
+		game.call("_reset_game")
+		var time_bar := game.get("_time_bar") as ProgressBar
+		var clock_item := FallingItem.new()
+		clock_item.setup(FallingItem.Kind.CLOCK, 26.0)
+		clock_item.position = Vector2(100, 100)
+		area.add_child(clock_item)
+		var time_before := float(game.get("_time_left"))
+		var score_before := int(game.get("_score"))
+		game.call("_handle_catch", clock_item)
+		_check(is_equal_approx(float(game.get("_time_left")), time_before + FillCatcher.TIME_BONUS), "Zeituhr gibt nicht genau +2 s Extrazeit")
+		_check(int(game.get("_score")) > score_before, "Zeituhr gibt keine Punkte")
+		_check(time_bar != null and time_bar.max_value >= float(game.get("_time_left")) - 0.01, "Zeitbalken wächst nicht mit der Extrazeit")
+		area.remove_child(clock_item)
+		clock_item.queue_free()
+		game.call("_reset_game")
+		_check(time_bar != null and is_equal_approx(time_bar.max_value, FillCatcher.GAME_DURATION), "Zeitbalken bleibt nach Neustart verlängert")
+		var rare_item := FallingItem.new()
+		rare_item.setup(FallingItem.Kind.RARE_CLOCK, 27.0)
+		rare_item.position = Vector2(200, 100)
+		area.add_child(rare_item)
+		time_before = float(game.get("_time_left"))
+		score_before = int(game.get("_score"))
+		game.call("_handle_catch", rare_item)
+		_check(is_equal_approx(float(game.get("_time_left")), time_before + FillCatcher.RARE_TIME_BONUS), "Seltene Uhr gibt nicht genau +10 s Extrazeit")
+		_check(int(game.get("_score")) > score_before, "Seltene Uhr gibt keine Punkte")
+		_check(time_bar != null and time_bar.max_value >= float(game.get("_time_left")) - 0.01, "Zeitbalken wächst bei der seltenen Uhr nicht mit")
+		area.remove_child(rare_item)
+		rare_item.queue_free()
+		game.call("_reset_game")
+		_check(time_bar != null and is_equal_approx(time_bar.max_value, FillCatcher.GAME_DURATION), "Zeitbalken bleibt nach Neustart mit seltener Uhr verlängert")
+		await get_tree().process_frame
+	# Gyro integration: force a positive tilt axis and expect Fill to move right.
 	var p := game.get_node_or_null("GameArea/Player") as TextureRect
 	if catcher != null and p != null:
 		var before := p.position.x

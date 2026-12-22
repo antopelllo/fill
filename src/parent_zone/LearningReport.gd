@@ -108,6 +108,7 @@ func _rebuild() -> void:
 	_build_summary()
 	_build_subjects()
 	_build_strengths_needs()
+	_build_code_concepts()
 	_build_trend()
 	_build_details_toggle()
 
@@ -581,6 +582,75 @@ func _build_strengths_needs() -> void:
 	tip_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	tip_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	tip_row.add_child(tip_label)
+
+
+## Karte „Programmieren genauer“: Ampel je Konzept, ein Satz in Alltagssprache, Übungstipp.
+func _build_code_concepts() -> void:
+	var rows := CodeConcepts.report_rows()
+	if rows.is_empty():
+		return
+	var name := SaveManager.get_profile_name()
+	var card := _card(Color.WHITE)
+	card.name = "CodeConceptsCard"
+	_target.add_child(card)
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 10)
+	card.add_child(box)
+	box.add_child(ParentUI.title_label("Programmieren genauer", ParentUI.SIZE_CARD_TITLE, FillTheme.TEAL_DEEP))
+	var summary := ParentUI.body_label(CodeConcepts.sentence(name, rows), ParentUI.SIZE_BODY, FillTheme.INK)
+	summary.name = "CodeConceptsSentence"
+	summary.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	box.add_child(summary)
+	for row in rows:
+		var level: Dictionary = ParentUI.LEVELS[str(row["level"])] as Dictionary
+		var line := HBoxContainer.new()
+		line.name = "Concept_%s" % str(row["id"])
+		line.add_theme_constant_override("separation", 12)
+		box.add_child(line)
+		var dot := Panel.new()
+		dot.custom_minimum_size = Vector2(14, 14)
+		dot.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		dot.add_theme_stylebox_override("panel", FillTheme.rounded_style(level["color"] as Color, 7, 0, 0))
+		line.add_child(dot)
+		var text := VBoxContainer.new()
+		text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		text.add_theme_constant_override("separation", 0)
+		line.add_child(text)
+		text.add_child(ParentUI.title_label(str(row["label"]), ParentUI.SIZE_ROW_TITLE, FillTheme.INK))
+		text.add_child(ParentUI.hint_label(_concept_caption(row), ParentUI.SIZE_SMALL))
+		line.add_child(ParentUI.pill(_concept_state_text(row), level["soft"] as Color, level["text"] as Color, ParentUI.SIZE_SMALL))
+	var focus := WeeklyPlanManager.get_code_focus()
+	if not focus.is_empty():
+		var tip := "Nächster Übungstipp: „%s“" % str(focus.get("label", ""))
+		if focus.has("section_title"):
+			tip += " – zum Beispiel im Abschnitt „%s“." % str(focus["section_title"])
+		else:
+			tip += "."
+		var tip_label := ParentUI.hint_label(tip, ParentUI.SIZE_BODY)
+		tip_label.name = "CodeFocusTip"
+		tip_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		box.add_child(tip_label)
+
+
+func _concept_state_text(row: Dictionary) -> String:
+	match str(row.get("state", "none")):
+		"sitzt":
+			return "Sitzt"
+		"uebt":
+			return "Übt noch"
+		"hakt":
+			return "Hakt"
+	return "Noch wenig geübt"
+
+
+func _concept_caption(row: Dictionary) -> String:
+	var tasks := int(row.get("tasks", 0))
+	var caption := "%d von %d im ersten Versuch" % [int(row.get("first_try", 0)), tasks]
+	if int(row.get("hint_tasks", 0)) > 0:
+		caption += " · %d× mit Tipps" % int(row.get("hint_tasks", 0))
+	if int(row.get("shown", 0)) > 0:
+		caption += " · %d× Lösung gezeigt" % int(row.get("shown", 0))
+	return caption
 
 
 func _topic_card(title_text: String, entries: Array[Dictionary], level: Dictionary, empty_text: String) -> PanelContainer:
@@ -1327,6 +1397,15 @@ func _build_export_data() -> Dictionary:
 	lines.append("Lernzeit;%s" % _format_short_time(int(totals.get("time_seconds", 0))))
 	lines.append("Aktive Tage;%d/%d" % [int(totals.get("active_days", 0)), DAYS])
 	lines.append("")
+	var concept_rows := CodeConcepts.report_rows()
+	if not concept_rows.is_empty():
+		lines.append("Programmier-Konzept;Aufgaben;Erster Versuch;Mit Tipps;Lösung gezeigt;Einschätzung")
+		for concept_row in concept_rows:
+			lines.append("%s;%d;%d;%d;%d;%s" % [
+				_csv_field(str(concept_row["label"])), int(concept_row["tasks"]), int(concept_row["first_try"]),
+				int(concept_row["hint_tasks"]), int(concept_row["shown"]), _concept_state_text(concept_row)
+			])
+		lines.append("")
 	lines.append("Datum;Wochentag;Aufgaben;Richtig;Abschnitte;Lernzeit (Sekunden)")
 	for day in days:
 		lines.append("%s;%s;%d;%d;%d;%d" % [
@@ -1484,6 +1563,20 @@ func _build_export_data() -> Dictionary:
 			else:
 				cells.append("–")
 		md.append("| %s | %s |" % [_subject_name(subject_id), " | ".join(cells)])
+	var code_rows := CodeConcepts.report_rows()
+	if not code_rows.is_empty():
+		md.append("")
+		md.append("## Programmieren genauer")
+		md.append("")
+		md.append(CodeConcepts.sentence(SaveManager.get_profile_name(), code_rows))
+		md.append("")
+		md.append("| Konzept | Aufgaben | Erster Versuch | Mit Tipps | Lösung gezeigt | Einschätzung |")
+		md.append("|---|---|---|---|---|---|")
+		for code_row in code_rows:
+			md.append("| %s | %d | %d | %d | %d | %s |" % [
+				str(code_row["label"]), int(code_row["tasks"]), int(code_row["first_try"]),
+				int(code_row["hint_tasks"]), int(code_row["shown"]), _concept_state_text(code_row)
+			])
 	md.append("")
 	md.append("## Aufgaben, die noch haken")
 	md.append("")

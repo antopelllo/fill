@@ -13,8 +13,12 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from collections import deque
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import code_content_data as content_data  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 CODE_K0 = ROOT / "data" / "lessons" / "code_k0.json"
@@ -482,6 +486,9 @@ def apply_sections(path: Path, sections: dict[str, dict]):
     existing = data.get("sections", [])
     by_id = {str(section.get("id", "")): index for index, section in enumerate(existing) if isinstance(section, dict)}
     for section_id, section in sections.items():
+        for task in section.get("tasks", []):
+            content_data.decorate_special_task(task)
+        content_data.decorate_section(section)
         if section_id in by_id:
             existing[by_id[section_id]] = section
         else:

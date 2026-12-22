@@ -10,6 +10,13 @@ const PAGE_REPORT := 0
 const PAGE_SETTINGS := 1
 const PAGE_TOOLS := 2
 const PAGE_TITLES := ["Bericht", "Einstellungen", "Werkzeuge"]
+const ICON_HOME := preload("res://assets/ui/icon_home.png")
+
+## Freiwilliger Spendenhinweis im Elternbereich. Solange DONATION_URL leer ist,
+## zeigt der Knopf nur einen Hinweis und öffnet nichts. Gefüllt wird ausschließlich
+## der Browser geöffnet – Fill selbst baut keine Verbindung auf und bleibt offline.
+const DONATION_URL := ""
+const DONATION_TEXT := "Fill ist ein Hobbyprojekt. Wenn du etwas Gutes tun möchtest, spende doch an den Förderverein der Theodor-Heuss-Schule Hanau-Steinheim e. V."
 
 const PROFILE_SCENE := preload("res://src/core_ui/ProfileSetup.tscn")
 const TASK_GENERATOR_SCENE := preload("res://src/parent_zone/TaskGenerator.tscn")
@@ -71,6 +78,8 @@ var _fs_status_labels: Dictionary = {}
 var _fs_bars: Dictionary = {}
 var _about_button: Button
 var reset_button: Button
+var _donate_button: Button
+var _donate_hint: Label
 
 # Werkzeuge
 var generator_toggle: ParentSwitch
@@ -94,9 +103,10 @@ func _ready() -> void:
 	theme = FillTheme.get_theme()
 	FillTheme.style_title(title_label, ParentUI.SIZE_PAGE, FillTheme.TEAL_DEEP)
 	FillTheme.style_label(subtitle_label, ParentUI.SIZE_HINT, FillTheme.MUTED, false)
+	back_button.tooltip_text = "Zurück zur App"
+	back_button.accessibility_name = "Zurück zur App"
 	FillTheme.apply_button_skin(back_button, FillTheme.WHITE, FillTheme.TEAL_DEEP, 27)
-	back_button.add_theme_font_override("font", FillTheme.bold_font())
-	back_button.add_theme_font_size_override("font_size", 24)
+	_add_button_icon(back_button, ICON_HOME, 7.0)
 	FillTheme.style_title($ResetOverlay/Center/Card/VBox/Title, 26, FillTheme.TEAL_DEEP)
 	FillTheme.style_label($ResetOverlay/Center/Card/VBox/Message, 17, FillTheme.INK, false)
 	FillTheme.apply_button_skin(reset_cancel, Color("#E4E9EC"), FillTheme.INK, 20)
@@ -251,6 +261,7 @@ func _build_settings_page() -> Control:
 	if fs != null:
 		right.add_child(fs)
 	right.add_child(_build_data_card())
+	right.add_child(_build_donation_card())
 	return scroll
 
 
@@ -438,6 +449,44 @@ func _build_data_card() -> PanelContainer:
 	reset_button.pressed.connect(_on_reset_pressed)
 	ParentUI.setting_row(body, "Fortschritt löschen", "Münzen, Fortschritt und Analysen des aktiven Kindes. Die PIN bleibt.", reset_button)
 	return card
+
+
+func _build_donation_card() -> PanelContainer:
+	var card := ParentUI.make_card("Fill unterstützen", "Freiwillig. Fill bleibt werbefrei und offline.")
+	card.name = "DonationCard"
+	var body := ParentUI.card_body(card)
+	var text := ParentUI.body_label(DONATION_TEXT, ParentUI.SIZE_BODY)
+	text.name = "DonationText"
+	body.add_child(text)
+	_donate_button = ParentUI.button("Spendenlink öffnen", "primary")
+	_donate_button.name = "DonateButton"
+	_donate_button.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	_donate_button.pressed.connect(_on_donate_pressed)
+	body.add_child(_donate_button)
+	_donate_hint = ParentUI.hint_label("", ParentUI.SIZE_SMALL)
+	_donate_hint.name = "DonateHint"
+	_donate_hint.visible = false
+	body.add_child(_donate_hint)
+	_refresh_donation_hint()
+	return card
+
+
+func _refresh_donation_hint() -> void:
+	if _donate_hint == null:
+		return
+	if DONATION_URL.is_empty():
+		_donate_hint.text = "Der Spendenlink wird noch ergänzt."
+	else:
+		_donate_hint.text = "Öffnet die Spendenseite im Browser. Fill selbst baut keine Verbindung auf."
+	_donate_hint.visible = true
+
+
+func _on_donate_pressed() -> void:
+	if DONATION_URL.is_empty():
+		_refresh_donation_hint()
+		return
+	SFXManager.play_click()
+	OS.shell_open(DONATION_URL)
 
 
 # --- Werkzeuge ----------------------------------------------------------------
@@ -1072,6 +1121,22 @@ func _on_analytics_updated(_subject_id: String) -> void:
 func _on_back_pressed() -> void:
 	SFXManager.play_click()
 	back_requested.emit()
+
+
+func _add_button_icon(button: Button, texture: Texture2D, inset: float) -> void:
+	var icon := TextureRect.new()
+	icon.name = "HomeIcon"
+	icon.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	icon.offset_left = inset
+	icon.offset_top = inset
+	icon.offset_right = -inset
+	icon.offset_bottom = -inset
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	icon.texture = texture
+	FillTheme.apply_icon_filter(icon, texture)
+	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	button.add_child(icon)
 
 
 func _show_toast(message: String) -> void:

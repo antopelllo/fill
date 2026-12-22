@@ -163,8 +163,26 @@ func build_weekly_plan(day_count: int = DAY_COUNT) -> Dictionary:
 			"open_reviews": open_tasks,
 			"unscheduled_reviews": unscheduled_reviews
 		},
-		"today": days[0]
+		"today": days[0],
+		"code_focus": get_code_focus()
 	}
+
+
+## Das schwächste Programmier-Konzept samt passendem Abschnitt der aktuellen Klasse, sonst {}.
+func get_code_focus() -> Dictionary:
+	var weakest := CodeConcepts.weakest(CodeConcepts.report_rows())
+	if weakest.is_empty():
+		return {}
+	var grade := clampi(SaveManager.get_selected_grade(), 0, 4)
+	if not SubjectRegistry.is_grade_supported("fill_code", grade):
+		grade = SubjectRegistry.nearest_supported_grade("fill_code", grade)
+	var focus := {"concept": str(weakest.get("id", "")), "label": str(weakest.get("label", "")), "state": str(weakest.get("state", ""))}
+	var section := CodeConcepts.section_for_concept(str(focus["concept"]), grade)
+	if not section.is_empty():
+		focus["section_title"] = str(section.get("section_title", ""))
+		focus["section_index"] = int(section.get("section_index", 0))
+		focus["grade"] = grade
+	return focus
 
 
 func _new_section_candidates() -> Array[Dictionary]:

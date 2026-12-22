@@ -4,6 +4,7 @@ extends Control
 signal back_requested
 signal start_requested(subject_id: String, grade: int)
 
+const ICON_HOME := preload("res://assets/ui/icon_home.png")
 const GRADE_LABELS := ["Vorschule", "Klasse 1", "Klasse 2", "Klasse 3", "Klasse 4"]
 
 
@@ -27,9 +28,10 @@ func _ready() -> void:
 	FillTheme.style_label(subtitle_label, 16, FillTheme.MUTED, false)
 	FillTheme.style_title(prompt_label, 26, FillTheme.INK)
 	FillTheme.style_label(prompt_hint, 14, FillTheme.MUTED, false)
-	back_button.add_theme_font_override("font", FillTheme.bold_font())
-	back_button.add_theme_font_size_override("font_size", 28)
+	back_button.tooltip_text = "Zurück zum Start"
+	back_button.accessibility_name = "Zurück zum Start"
 	FillTheme.apply_button_skin(back_button, FillTheme.WHITE, FillTheme.TEAL_DEEP, 26)
+	_add_button_icon(back_button, ICON_HOME, 7.0)
 	back_button.pressed.connect(_on_back_pressed)
 	start_button.pressed.connect(_on_start_pressed)
 	FillTheme.style_button_text(start_button, 24, FillTheme.WHITE)
@@ -46,6 +48,7 @@ func _add_speaker_button() -> void:
 	var speak := Button.new()
 	speak.text = "Vorlesen"
 	speak.icon = load("res://assets/ui/icon_speaker.png") as Texture2D
+	FillTheme.apply_icon_filter(speak, speak.icon)
 	speak.custom_minimum_size = Vector2(120, 44)
 	speak.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	speak.focus_mode = Control.FOCUS_ALL
@@ -72,6 +75,7 @@ func _apply_subject() -> void:
 	title_label.add_theme_color_override("font_color", base.darkened(0.08))
 	subtitle_label.text = str(FillTheme.subject_style(subject_id).get("subtitle", _subject.get("tagline", "")))
 	subject_icon.texture = FillTheme.subject_icon(subject_id)
+	FillTheme.apply_icon_filter(subject_icon, subject_icon.texture)
 	FillTheme.apply_button_skin(start_button, base, FillTheme.WHITE, 28)
 	FillTheme.style_button_text(start_button, 24, FillTheme.WHITE)
 	start_button.disabled = false
@@ -155,3 +159,19 @@ func _on_start_pressed() -> void:
 func _on_back_pressed() -> void:
 	SFXManager.play_click()
 	back_requested.emit()
+
+
+func _add_button_icon(button: Button, texture: Texture2D, inset: float) -> void:
+	var icon := TextureRect.new()
+	icon.name = "HomeIcon"
+	icon.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	icon.offset_left = inset
+	icon.offset_top = inset
+	icon.offset_right = -inset
+	icon.offset_bottom = -inset
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	icon.texture = texture
+	FillTheme.apply_icon_filter(icon, texture)
+	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	button.add_child(icon)

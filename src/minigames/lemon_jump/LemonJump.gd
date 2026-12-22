@@ -26,6 +26,10 @@ const TILT_GRAVITY_FILTER := 14.0
 const TILT_ACCEL_FILTER := 7.0
 const PLATFORM_WIDTH := 168.0
 const PLATFORM_HEIGHT := 24.0
+const PLATFORM_GAP_MIN := 96.0
+const PLATFORM_GAP_MAX := 132.0
+const JUMP_REACH_SAFETY := 0.72
+const ENGINE_JUMP_EFFICIENCY := 0.95
 # 256-px-Textur; 0.2625 ergibt dieselbe sichtbare Größe wie zuvor 96 px × 0.7.
 const BASE_SPRITE_SCALE := Vector2(0.29, 0.29)
 
@@ -40,6 +44,7 @@ var _score := 0
 var _height_points := 0
 var _start_y := START_Y
 var _highest_y := START_Y
+var _highest_x := 0.0
 var _last_type := "static"
 var _touch_axis := 0.0
 var _is_touching_left := false
@@ -120,8 +125,7 @@ func _ready() -> void:
 
 func _style_ui() -> void:
 	FillTheme.apply_button_skin(back_button, FillTheme.WHITE, FillTheme.TEAL_DEEP, 27)
-	back_button.add_theme_font_override("font", FillTheme.bold_font())
-	back_button.add_theme_font_size_override("font_size", 28)
+	GameKit.add_home_icon(back_button)
 	FillTheme.style_title(score_label, 52, FillTheme.WHITE)
 	score_label.add_theme_constant_override("outline_size", 12)
 	score_label.add_theme_color_override("font_outline_color", FillTheme.TEAL_DEEP)
@@ -203,6 +207,7 @@ func _reset_world() -> void:
 		_pause_layer.visible = false
 	_start_y = START_Y
 	_highest_y = START_Y
+	_highest_x = _view_width * 0.5
 	_last_type = "static"
 	_score = 0
 	_height_points = 0
@@ -216,7 +221,7 @@ func _reset_world() -> void:
 	_is_touching_left = false
 	_is_touching_right = false
 	_tilt_axis = 0.0
-	_create_platform(Vector2(_view_width * 0.5, START_Y), "static")
+	_create_platform(Vector2(_highest_x, START_Y), "static")
 	for _index in 6:
 		_spawn_next_platform()
 
@@ -320,10 +325,14 @@ func _create_platform(at_position: Vector2, type_name: String) -> void:
 	var platform := JumpPlatform.new()
 	platform.setup(type_name, PLATFORM_WIDTH, PLATFORM_HEIGHT, _rng)
 	platform.position = at_position
+	_register_platform(platform)
+
+
+func _register_platform(platform: JumpPlatform) -> void:
 	platforms.add_child(platform)
 	_platform_list.append(platform)
-	_last_type = type_name
-	if type_name != "breakable":
+	_last_type = platform.platform_type
+	if platform.platform_type != "breakable":
 		var pickup_roll := _rng.randf()
 		if pickup_roll < 0.58:
 			var star := PickupStar.new()
@@ -338,12 +347,37 @@ func _create_platform(at_position: Vector2, type_name: String) -> void:
 
 
 func _spawn_next_platform() -> void:
-	var gap := _rng.randf_range(112.0, 150.0)
+	var gap := _rng.randf_range(PLATFORM_GAP_MIN, PLATFORM_GAP_MAX)
 	_highest_y -= gap
 	var type_name := _pick_platform_type()
+	var platform := JumpPlatform.new()
+	platform.setup(type_name, PLATFORM_WIDTH, PLATFORM_HEIGHT, _rng)
+	var prev_move_range := 0.0
+	if not _platform_list.is_empty():
+		prev_move_range = _platform_list[_platform_list.size() - 1].get_move_range()
+	var max_offset := _max_platform_offset(gap, prev_move_range, platform.get_move_range())
 	var margin := PLATFORM_WIDTH * 0.5 + 150.0
-	var x := _rng.randf_range(margin, _view_width - margin)
-	_create_platform(Vector2(x, _highest_y), type_name)
+	var min_x := maxf(margin, _highest_x - max_offset)
+	var max_x := minf(_view_width - margin, _highest_x + max_offset)
+	var x := _rng.randf_range(min_x, max_x)
+	platform.position = Vector2(x, _highest_y)
+	_highest_x = x
+	_register_platform(platform)
+
+
+func _max_platform_offset(gap: float, prev_move_range: float, next_move_range: float) -> float:
+	# Waagerechter Abstand, den Fill bei diesem Höhenunterschied mit einem
+	# normalen Sprung sicher erreichen kann (inkl. etwas Puffer für Reaktion
+	# und Beschleunigung). Bewegliche Plattformen schwingen um ihre Startposition;
+	# ihre Hubweite wird vorher abgezogen, damit der Sprung immer klappt.
+	var jump_speed := absf(JUMP_VELOCITY) * ENGINE_JUMP_EFFICIENCY
+	var discriminant := jump_speed * jump_speed - 2.0 * GRAVITY * gap
+	if discriminant <= 0.0:
+		return PLATFORM_WIDTH * 0.5
+	var air_time := (jump_speed + sqrt(discriminant)) / GRAVITY
+	var reach := MOVE_SPEED * air_time * JUMP_REACH_SAFETY + PLATFORM_WIDTH * 0.5
+	reach -= prev_move_range + next_move_range
+	return maxf(reach, PLATFORM_WIDTH * 0.5)
 
 
 func _pick_platform_type() -> String:

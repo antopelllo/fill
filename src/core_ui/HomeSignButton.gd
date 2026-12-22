@@ -130,6 +130,7 @@ func _build() -> void:
 	_next_leaf = TextureRect.new()
 	_next_leaf.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_next_leaf.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_next_leaf.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	_next_leaf.texture = NEXT_LEAF
 	_next_leaf.position = Vector2(DESIGN_SIZE.x - 38.0, 22.0)
 	_next_leaf.size = Vector2(24, 24)
@@ -141,6 +142,7 @@ func _build() -> void:
 func _apply() -> void:
 	var icon := FillTheme.subject_icon(subject_id)
 	_icon.texture = icon
+	FillTheme.apply_icon_filter(_icon, icon)
 	_name_label.text = FillTheme.subject_display_name(subject_id, subject_id)
 	_name_label.add_theme_color_override("font_color", _accent)
 	var style := FillTheme.rounded_style(_bg, 12, 0, 0)

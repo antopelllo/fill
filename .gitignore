@@ -51,3 +51,7 @@ assets/tts/web/ort/
 beispiel bilder/
 bug screenshots/
 assets/tts/web/voices/
+
+# Lokale Rohscans und generierte Checkliste (nicht im Repo/Build)
+assets/scan/
+docs/Handzeichnungen_Checkliste.pdf

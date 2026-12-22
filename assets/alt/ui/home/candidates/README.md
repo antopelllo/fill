@@ -1,15 +1,20 @@
-# Recraft-Kartenvarianten
+# Recraft-Kartenvarianten (Altbestand)
+
+Dieser Ordner wurde am 19.12.2026 nach `assets/alt/ui/home/candidates/`
+verschoben. Die Bilder sind nicht mehr im aktiven Spiel oder in einem
+Generator referenziert.
 
 **Lizenz:** Alle Dateien in diesem Ordner sind Recraft-basiert und stehen unter
 der Fill Art License 1.0
-(`../../../../LICENSES/FILL-ART-LICENSE-1.0.txt`). Sie sind Quell-/
-Kandidatenbilder und werden per Exportfilter nicht in den Build ausgeliefert.
-Die gelieferte Orientierungskarte in `garden_bg_watercolor_b.webp` braucht
-zusätzlich die Client-Freigabe. Details:
-`../../../../LICENSES/ART-ASSETS.md`.
+(`../../../../../LICENSES/FILL-ART-LICENSE-1.0.txt`). Sie sind Quell-/
+Kandidatenbilder und werden per `.gdignore`/Exportfilter nicht in den Build
+ausgeliefert. Die gelieferte Orientierungskarte in `garden_bg_watercolor_b.webp`
+braucht zusätzlich die Client-Freigabe. Details:
+`../../../../../LICENSES/ART-ASSETS.md`.
 
-Die aktive Home-Karte liegt unter `../garden_bg_watercolor.webp`. Hier liegt
-die alternative Variante B.
+Die frühere alternative Karte `garden_bg_watercolor.webp` liegt archiviert
+unter `../garden_bg_watercolor.webp`; die aktive Home-Bühne ist
+`home_bg_garden_mainmenu_bleed.webp` im aktiven `assets/ui/home/`.
 
 ## `garden_bg_watercolor_b.webp`
 

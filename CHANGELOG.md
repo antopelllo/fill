@@ -4,6 +4,292 @@ Alle wichtigen Änderungen an Fill. Das Format orientiert sich an
 [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), die Versionen an
 [Semantic Versioning](https://semver.org/lang/de/).
 
+## [1.5.0] – 2026-12-23
+
+### Highlights
+
+- **Handgezeichnete Kunst durchgezogen:** Fill-Posen (Jubel, Standard,
+  Rückansicht), alle sechs Hauptmenü-Fächer-Icons, Haus/Glühbirne/Lautsprecher,
+  Play/Haken/Kreuz/Schloss/Wiederholen/Herz, fünf Bildbibliotheks-Motive,
+  Führerschein-Icons, Badges, Blattwerk und Nummernschild, Schneemann- und
+  Organe-Puzzle, Sticker sowie Fill-Catcher-Items und Lemon-Jump-Bruchplattform
+  sind jetzt eigene Zeichnungen (MIT). Alte Fassungen liegen unter `assets/alt/`.
+- **FillCode, zweite Ausbaustufe:** Garten-Spielfeld mit Fill als Figur,
+  Block-Programmleiste, drei Hilfestufen, Vorführung, Level-Karte mit
+  Münz-Bonus, Code-Sterne-Sticker, Bedingungen in Klasse 4, Winter-Welt,
+  Level-Editor „Bau dein Level“, 18 eigene `code_*`-Töne und
+  Programmieren-Karte im Elternbericht.
+- **Fill Catcher mit Zeituhren:** Regelmäßige Uhr (+2 s) und seltene Uhr
+  (+10 s) mit eigenem Sound; Zitrone und Stern als Handzeichnungen.
+- **44 Sammel-Sticker**, einheitliche Fächer-Icons in allen Ansichten,
+  Spendenhinweis-Karte im Elternbereich (Platzhalter) und weitere
+  Handzeichnungen in der ganzen App.
+
+### Features
+
+- **Fill Catcher: handgezeichnete Zitrone, Stern und seltene Uhr:** Die
+  gelieferten Zeichnungen sind in Fill Catcher eingebaut. `item_lemon.png`
+  (96×185 px, Original `source/item_lemon_original.png`, identisch mit
+  `pickup_lemon.png`) und `item_star.png` (128×128 px, Original
+  `source/item_star_original.png`, identisch mit
+  `assets/ui/source/stern_drawn_original.png`) ersetzen in `FallingItem.gd`
+  die Code-Zeichnungen (+1/+2 Punkte unverändert). Die neue seltene Uhr
+  `item_clock_rare.png` (128×166 px, Mipmaps; Original
+  `source/item_clock_rare_original.png` aus `assets/scan/scan0008/uhrDante.png`)
+  ist als `FallingItem.Kind.RARE_CLOCK` eingebaut: Sie fällt mit 3 % der
+  Spawns nach 5 s und gibt +10 Sekunden Extrazeit, +1 Punkt, die Meldungen
+  „Zeit +10“ und „Seltene Uhr!“, einen violetten Lichthof und einen
+  stärkeren Partikel-Burst. Die bestehende Zeituhr `item_clock.png` bleibt
+  regelmäßig (12 % nach 1,5 s), wurde aber auf +2 Sekunden Extrazeit
+  abgeschwächt; beide Uhren nutzen `mg_time`. Start-/Tutorial-Texte nennen
+  die seltene Uhr; `test_minigame_animations` prüft Assets, Spawns, +2 s,
+  +10 s und Zeitbalken. Details: `assets/ui/minigames/sprites/README.md`,
+  `ASSET_PROVENANCE.md`.
+- **Vier neue Sticker-Motive von Dante Filippello (MIT):** Die
+  handgezeichneten Zeichnungen aus `assets/scan/scan0005` liegen als
+  Originale unter `assets/ui/source/` und sind mit
+  `tools/generate_sticker_assets.py` in die Sammel-Sticker komponiert:
+  - `laptopSticker.png` → `laptop_sticker_drawn_original.png`: blauer Laptop
+    in `set_code_k0`, `set_code_k2`–`k4`, `mastery_code` und
+    `code_stars_k1`–`k4` (in `set_code_k1` bleibt der Roboter);
+  - `boxSticker.png` → `box_sticker_drawn_original.png`: Lautsprecherbox in
+    `set_medien_k0`;
+  - `sonneSticker.png` → `sonne_sticker_drawn_original.png`: Sonne in
+    `set_sach_k1` (Wetter);
+  - `tippi.png` → `tippi_drawn_original.png`: Tipi in `set_sach_k4`
+    (Zeit & Geschichte).
+
+  Die Zeichnungen von Dante Filippello stehen unter **MIT** (Copyright (c)
+  2026 Dante Filippello); die Sticker-Kompositionen bleiben wegen der
+  Recraft-Rahmen FAL-1.0-Mischkompositionen. Details:
+  `ASSET_PROVENANCE.md`, `LICENSES/ART-ASSETS.md`.
+- **Organe-Puzzle mit handgezeichneten Teilen (MIT):** Vier vom
+  Projektauftraggeber gelieferte Zeichnungen ersetzen die bisherigen
+  Pillow-Teile des Organe-Puzzles (Sachunterricht K2) unter
+  `assets/ui/place/organs/`: `brain.png` (Gehirn, 104×100 px), `heart.png`
+  (Herz, 72×91 px), `lungs.png` (Lunge, 120×154 px) und `stomach.png`
+  (Magen, 104×63 px). Die transparenten Originale liegen unter
+  `assets/ui/source/organ_*_drawn_original.png`; die früheren Pillow-Teile
+  unter `assets/alt/ui/place/organs/`. Die Slot-Rechtecke wurden an die neuen
+  Seitenverhältnisse angepasst und überschneidungsfrei angeordnet (Gehirn,
+  Lunge, Herz, Magen, Darm von oben nach unten; das Herz sitzt mittig unter
+  der Lunge statt neben dem Magen);
+  `board_organs.png` und der Darm `intestines.png` bleiben unverändert (für
+  den Darm wurde keine Zeichnung geliefert). `tools/generate_place_assets.py`
+  erzeugt für die Organe nur noch den Darm. Details:
+  `ASSET_PROVENANCE.md`, `LICENSES/ART-ASSETS.md`.
+- **Schneemann-Puzzle mit handgezeichneten Teilen (MIT):** Die sieben vom
+  Projektauftraggeber gelieferten Zeichnungen ersetzen alle Teile des
+  Schneemann-Puzzles unter `assets/ui/place/snowman/`: `head.png` (Kopf mit
+  Gesicht), `hat.png` (Hut mit rotem Band), `nose.png` (Karotte), `ball_bottom.png`
+  (untere Kugel mit drei Knöpfen), `ball_middle.png` (glatte Kugel) und
+  `arms.png` (Komposition aus linkem und rechtem Arm). Die Laufzeitfassungen
+  wurden auf die bisherigen Zielgrößen (168×168, 192×104, 88×36, 320×300,
+  232×230, 560×160 px) verkleinert; die transparenten Originale liegen unter
+  `assets/ui/source/schneemann_*_drawn_original.png`. Das Board
+  `board_snowman.png` bleibt unverändert, die früheren Pillow-Teile liegen
+  unter `assets/alt/ui/place/snowman/`; `tools/generate_place_assets.py`
+  überschreibt die handgezeichneten Teile nicht mehr, und
+  `generate_handdraw_checklist.py` führt sie als erledigt. Die Karottennase
+  ist um 88° gedreht: das dicke Ende sitzt mittig zwischen den Augen, die
+  dünne Spitze zeigt nach unten zum Mund (Slot `[0,499, 0,3137, 0,0164, 0,0628]`; Karotte ca. 50 px lang, damit sie auf dem kleinen Touch-Board gut sichtbar bleibt).
+  Details: `ASSET_PROVENANCE.md`, `LICENSES/ART-ASSETS.md`.
+- **Handgezeichnete Fill-Posen (MIT):** Die drei vom Projektauftraggeber
+  gelieferten Zeichnungen (Jubel-Pose mit Funkeln, Standard-/Idle-Pose,
+  Rückansicht) ersetzen die bisherigen Recraft-Fassungen unter denselben
+  Pfaden: `assets/mascot/fill_cheer.png`, `fill_idle.png`, `fill_back.png`
+  sowie die HD-Fassungen unter `assets/mascot/hd/` (256×256 bzw. 512×512 px
+  RGBA mit Mipmaps, Füße auf gemeinsamer Grundlinie). Die digitalisierten
+  Zeichnungen wurden freigestellt, entweißt und mit transparentem Rand
+  platziert; die transparenten Vollauflösungen liegen unter
+  `assets/mascot/source/*_drawn_original.png` (nicht im Build). Damit sind
+  diese drei Posen eigene Zeichnungen unter **MIT**; die alten
+  Recraft-Fassungen samt `.aseprite`-/`.json`-Quellen liegen unter
+  `assets/alt/mascot/`. Im Hauptmenü steht Fill jetzt in der handgezeichneten
+  Standard-Pose (`fillStandard`, als `assets/ui/home/fill_standard_drawn.png`,
+  513×640 px, MIT); die aktive Hauptmenü-Bühne
+  (`home_bg_garden_mainmenu_baked.webp` und
+  `home_bg_garden_mainmenu_bleed.webp`) wurde mit
+  `tools/generate_home_mainmenu_stage.py` bzw.
+  `tools/generate_home_painted_bleed.py` neu gebacken. Die frühere
+  Home-Cheer-Pose `assets/ui/home/fill_cheer_watercolor.png` und alte
+  Bühnenfassungen liegen unter `assets/alt/ui/home/`. Die übrigen Wasserfarben-Posen
+  (`fill_wave`, `fill_sad`, `fill_thinking`, `fill_sign`, `fill_point`) und
+  Mini-Game-Posen bleiben bis zum Ersatz unter FAL 1.0. Details:
+  `assets/mascot/README.md`, `ASSET_PROVENANCE.md`, `LICENSES/ART-ASSETS.md`.
+- **Medien-Führerschein: handgezeichnete Modul-Icons, Knotenkreise und Nummernschild:** Die Zeichnungen aus `assets/scan/scan0025` ersetzen die bisherigen Vorlagen: `icons/media.png` ← `Tablet.png`, `icons/photo.png` ← `Foto.png`, `icons/megaphone.png` ← `Megafon.png`, `icons/shield.png` ← `Schild.png` (Medien-Module), `node_exam.png` ← `Führerschein_aktiv.png` (aktuelles Modul, violett) sowie `node_current.png` und `node_paper.png` ← `Führerschein_Deaktiv.png` (erledigte und gesperrte Module, gelb; beide Führerscheine nutzen die gemeinsamen Knoten). Das neue `decor/nummernschild.png` ← `NummernschildFührerschein.png` bildet den Hintergrund des kleinen Modulnummer-Schilds am aktuellen Knoten (`FuehrerscheinNode.gd`, Ziffer weiß mit dunkler Kontur); das Programm-Badge oben rechts bleibt die weiße Pille. Originale unter `assets/ui/source/*_drawn_original.png`, alte Fassungen unter `assets/alt/ui/fuehrerschein/`; `tools/generate_fuehrerschein_icons.py` überspringt die Handzeichnungen, `tools/generate_handdraw_checklist.py` führt sie als erledigt.
+- **Roboter im Programmier-Sticker:** Die handgezeichnete Zeichnung „Kleiner
+  roboter“ (`assets/scan/scan0024/Kleiner roboter.png`, Original
+  `assets/ui/source/roboter_drawn_original.png`) ziert jetzt allein den
+  Code-Fach-Sticker `set_code_k1.png` (Programmieren · Klasse 1); die übrigen
+  Code-Sticker (`set_code_k*`, `mastery_code`, `code_stars_k1..k4`) zeigen
+  weiterhin den Laptop. Komponiert mit `tools/generate_sticker_assets.py`;
+  Details in `ASSET_PROVENANCE.md`.
+- **Lemon Jump: zerbrechliche Plattform zerbricht mit Bruch-Asset und Shader:**
+  Die unveränderte angerissene Grasplattform `platform_breakable.png`
+  wechselt beim Landen auf die neue handgezeichnete Bruchfassung
+  `platform_breakable_broken.png` (512×122 px mit Mipmaps; komplette Zeichnung mit beiden
+  Hälften aus `assets/scan/scan0006/Zerbrochene_platform.png`, Original unter `source/`). Statt sofort
+  zu verschwinden, bleibt die zerbrochene Plattform kurz sichtbar und löst
+  sich dann über den neuen Shader `assets/shaders/break_dissolve.gdshader`
+  mit kleinem Blitz beim Zerbrechen, goldener leuchtender Kante und Funken auf, während
+  sie leicht kippt und absinkt (`JumpPlatform._play_break_apart()`).
+  `check_lemon_jump.gd` prüft Bruch-Asset, Shader, Kollisionsausfall und
+  Ablauf.
+- **Fill Catcher: Zeituhr für Extrazeit:** Die handgezeichnete Uhr des
+  Projektauftraggebers (`assets/ui/minigames/sprites/item_clock.png`,
+  128×128 px mit Mipmaps; Original `source/item_clock_original.png` bzw.
+  `assets/ui/source/uhr_drawn_original.png`) fällt als neues Item
+  `FallingItem.Kind.CLOCK` herunter (12 % der Spawns nach 1,5 s Spielzeit).
+  Beim Fangen gibt sie +5 Sekunden Extrazeit, +1 Punkt, die Meldung
+  „Zeit +5“, einen pulsierenden Zeit-Zähler und den neuen Sound
+  `mg_time.ogg`; der Zeitbalken wächst mit der verlängerten Restzeit und
+  wird beim Neustart zurückgesetzt. Start-/Tutorial-Texte und der
+  Mini-Spiele-Hub erwähnen die Zeituhr und die Bombe;
+  `test_minigame_animations` prüft Asset, Spawn, Extrazeit, Punkte und
+  Zeitbalken, `check_audio` den neuen Sound. Details:
+  `assets/ui/minigames/sprites/README.md`.
+- **Sprechblase als eigener Medien-Sticker:** Die handgezeichnete rechteckige Sprechblase (`assets/scan/scan0023/Sprechblase.png`, Original `assets/ui/source/sprechblase_medien_drawn_original.png`) bildet jetzt allein den Fach-Sticker `set_medien_k1.png`; `mastery_medien.png` zeigt nur `radio_Trophaee` allein.
+- **Lupe im Medien-Führerschein gedreht:** `assets/ui/fuehrerschein/icons/magnifier.png` wurde um 180° gedreht, sodass die Linse oben links und der Griff unten rechts liegt – passend zur bereits gedrehten Lupe im Sachkunde-Icon.
+- **Herz-Icon im Bereich „Über Fill & Lizenzen“ gedreht:** `assets/ui/icon_herz_gezeichnet.png` wurde um 180° gedreht, sodass die Herzbögen oben und die Spitze unten liegen.
+- **Sachkunde-Icon gedreht:** Das kombinierte Sachunterricht-Icon (`assets/ui/home/icons/animated/sach.png`, Lupe + Blatt) wurde um 180° gedreht; die Sach-Sticker (`set_sach_k*`, `mastery_sach`) wurden entsprechend neu komponiert.
+- **Auch der Code-Laptop im Hauptmenü ist handgezeichnet:** Das gelbe Laptop-Icon mit grünem Bildschirm und `<`/`>` (Original `assets/ui/source/laptop_drawn_original.png`, Scan `assets/scan/scan0020/Laptop.png`) ersetzt `assets/ui/home/icons/animated/code_small.png` (424×512 px RGBA mit Mipmaps, linear gefiltert). Damit sind alle sechs Hauptmenü-Fächer-Icons handgezeichnet; das frühere Recraft-Icon und seine Rohquellen `code_laptop-*` liegen unter `assets/alt/ui/home/icons/animated/`. Die Code-Sticker (`set_code_k*`, `mastery_code`, `code_stars_k1..k4`) wurden neu komponiert; ihre alten Fassungen liegen unter `assets/alt/ui/stickers/`. `tools/generate_handdraw_checklist.py` führt das Icon als erledigt.
+- **Zweite Runde Handzeichnungen: Icons, Fächer, Bildbibliothek, Führerschein, Sticker:** Die neuen gelieferten Zeichnungen ersetzen app-weit die bisherigen Vorlagen: Play- und Haken-/Kreuz-Icons (`icon_play.png`, `icon_play_white.png`, `icon_check.png`, `icon_cross.png`), Schloss, Wiederholen und Herz (`icon_lock.png`, `icon_wiederholen_gezeichnet.png`, `icon_herz_gezeichnet.png`), die fünf Hauptmenü-Fachicons Deutsch (Buch), Englisch (Erde + Sprechblase), Mathe (Abakus), Sachunterricht (Lupe + Blatt) und Medien (Kamera), das Blattornament, fünf Bildbibliotheks-Motive (Buch, Uhr, Schlüssel, Handy, Radio) sowie neun Führerschein-Icons (Käfer, Sprechblase, Uhr, Urheberrecht, Flagge, Herz, Schlüssel, Schleife, Lupe), beide Führerschein-Badges, den Blattzweig und die Prüfungsflagge (Kombination aus `Fahne_schraeg` und `Wiese`). Die ersetzten Dateien und alten Rohquellen liegen unter `assets/alt/`, die unbearbeiteten Zeichnungen unter `assets/ui/source/`. `tools/generate_fuehrerschein_icons.py` überschreibt die handgezeichneten Dateien nicht mehr; `FillTheme.apply_icon_filter()` filtert die neuen Pfade linear mit Mipmaps. Die Sticker wurden mit `tools/generate_sticker_assets.py` neu komponiert: Mathe nutzt `Mathe_Trophaee`, Medien `Kamera_Trophaee` (Fach-Sticker) bzw. `radio_Trophaee` (Meister-Sticker). Details: `ASSET_PROVENANCE.md`.
+- **Lektionen-Button im Hauptmenü mit handgezeichnetem blauem Buch:** Das
+  selbst gezeichnete blaue Buch mit lächelndem Gesicht ersetzt im
+  Hauptmenü-HUD (`HomeView.tscn`, `LessonsButton`) das bisherige
+  Recraft-Lektionen-Icon unter demselben Pfad
+  (`assets/ui/icon_lektionen_gezeichnet.png`, 256×256 px mit Mipmaps, linear
+  gefiltert). Original unter `assets/ui/source/lektionen_drawn_original.png`;
+  das alte Recraft-Icon ist unter
+  `assets/ui/source/lektionen_recraft_original.png` archiviert. Geprüft in
+  `tools/check_home_hud.gd`.
+- **Wissen-Button mit handgezeichnetem Buch-Icon:** Der „Wissen“-Button in
+  Lernquiz-Aufgaben (und der „Warum?“-Button bei Erklärungen) zeigt jetzt das
+  handgezeichnete aufgeschlagene gelbe Buch
+  (`assets/ui/icon_wissen_gezeichnet.png`, 40×40 px mit Mipmaps, linear
+  gefiltert). Original unter `assets/ui/source/wissen_drawn_original.png`.
+  Geprüft in `tools/check_learn_quiz.gd`.
+- **Tagesziel mit gezeichneter Krone-Zitrone, aufgeräumte Lektionsansicht:**
+  Die zehn Tagesziel-Segmente im Hauptmenü-HUD nutzen jetzt die handgezeichnete
+  Zitrone mit Krone (`assets/ui/icon_zitrone_gezeichnet.png`, 128×128 px mit
+  Mipmaps, linear gefiltert), angezeigt in 40×40 px im freien Platz der
+  bestehenden HUD-Leiste (Leiste bleibt 1240×82 px);
+  `assets/ui/icon_lemon.png` bleibt für Aufgaben-
+  und Generator-Standardicons erhalten. Die untere Leiste „Dein Übungsziel“
+  in der Lektionsansicht entfällt, weil das Tagesziel bereits im Hauptmenü
+  angezeigt wird; die Aufgabenkarte nutzt den frei gewordenen Platz. Geprüft
+  in `tools/check_home_hud.gd`, `tools/check_lesson_ui.gd` und
+  `tools/check_puzzle.gd`.
+- **Handgezeichnete Icons für Haus, Tipp und Vorlesen:** Die drei neu
+  gelieferten Zeichnungen ersetzen app-weit die bisherigen Pixelart-Icons
+  unter demselben Pfad: `assets/ui/icon_home.png` (Haus, 40×40) für
+  Start-/Zurück-zum-Start-Buttons (`LessonShell`, `CodeRunner`,
+  `MyLessonsView`, `FuehrerscheinView`), `assets/ui/icon_bulb.png`
+  (Glühbirne, 40×40) für alle Tipp-Buttons (`LessonShell`, `CodeRunner`) und
+  `assets/ui/icon_speaker.png` (Lautsprecher mit Schallwellen, 32×32) für
+  alle Vorlesen-/Lautsprecher-Buttons (`SpeakerButton`, Lektionen-Handler,
+  `CodeRunner`, `GradeSelector`, `ProfileSetup`, `MyLessonsView`,
+  `FuehrerscheinView`, `WimmelGame`). Mipmaps importiert, linear gefiltert
+  über `FillTheme.apply_icon_filter()`; Originale und alte Pixelart-PNGs
+  unter `assets/ui/source/`.
+- **Spendenhinweis im Elternbereich (Platzhalter):** Karte „Fill unterstützen“
+  in den Einstellungen mit dem Text „Fill ist ein Hobbyprojekt. Wenn du etwas
+  Gutes tun möchtest, spende doch an den Förderverein der Theodor-Heuss-Schule
+  Hanau-Steinheim e. V.“ und dem Knopf „Spendenlink öffnen“. Der Link
+  (`DONATION_URL` in `ParentDashboard.gd`) ist noch leer; der Knopf meldet
+  „Der Spendenlink wird noch ergänzt.“ und öffnet nichts. Sobald ein Link
+  eingetragen ist, öffnet erst der Klick den Browser; Fill bleibt offline.
+  Geprüft in `tools/check_credits.gd`.
+
+### Bugfixes
+
+- **Führerschein-Knoten: Blattwerk gedreht:** In beiden Führerscheinen
+  (Medien und Code) ist das handgezeichnete Blattwerk
+  (`assets/ui/fuehrerschein/decor/leaf_sprig.png`) um 90° nach links gedreht
+  und sitzt wieder unter dem aktuellen bzw. erledigten Modul-Knoten
+  (`src/core_ui/FuehrerscheinNode.gd`).
+- **Mini-Spiele: Haus-Icon als Zurück-Button:** Im Mini-Spiele-Hub und in
+  Fill Flight, Lemon Jump, Fill Catcher sowie in Fills Wimmelwelt und im
+  Wimmel-Spiel ersetzen die Zurück-Buttons den bisherigen „←“-Pfeil durch
+  das handgezeichnete Haus-Icon (`assets/ui/icon_home.png`, 40×40 px,
+  linear mit Mipmaps gefiltert, zentriert über `GameKit.add_home_icon()`).
+  Tooltips und Barrierefreiheitsnamen sind gesetzt; die Links-/Rechts-
+  Steuerpfeile der Spiele bleiben unverändert.
+- **Lemon Jump: keine unerreichbaren Plattformen mehr:** Der Höhenabstand
+  zwischen aufeinanderfolgenden Plattformen sinkt auf 96–132 px, und der
+  waagerechte Versatz wird aus Sprungdauer, Lauftempo und Schwingbereich
+  beweglicher Plattformen begrenzt. Damit ist die nächste Plattform immer
+  sicher mit einem normalen Sprung erreichbar. `tools/check_lemon_jump.gd`
+  prüft die Erreichbarkeit über 200 erzeugte Plattformen.
+- **Sticker-Album mit dem Finger scrollbar:** Das Album nutzt jetzt den
+  `TouchScrollContainer` statt eines einfachen `ScrollContainer`. Damit lässt
+  sich die Sticker-Liste überall per Wischgeste scrollen – auch wenn der Finger
+  auf einer Sticker-Karte beginnt – und nicht mehr nur am Scrollbalken.
+  Tippen markiert einen Sticker weiterhin als angesehen. Neuer
+  Regressionstest `tools/check_sticker_scroll.gd` (in `run_checks`).
+
+### Features
+
+- **Einheitliche Fächer-Icons aus dem Hauptmenü:** Alle Ansichten nutzen jetzt
+  dieselben sechs Wasserfarben-Fächer-Icons wie das Hauptmenü
+  (`assets/ui/home/icons/animated/*.png`). `FillTheme.SUBJECT_STYLES`
+  (`illustration`) und `FillTheme.subject_icon()`/`subject_illustration()`
+  liefern zentral die Icons für Klassenauswahl, Lektionskopf, Fachkacheln,
+  „Weiter“-Karte, eigene Lektionen, Sticker-Album, Lernbericht und
+  Führerschein; die alten Pixelart-Icons `assets/ui/subjects/*.png` und
+  `assets/ui/icon_{math,deutsch,english,code,sachunterricht,medienkompetenz}.png`
+  sind Altbestand und nach `assets/alt/ui/` verschoben. Die Wasserfarben-Icons
+  sind mit Mipmaps importiert und werden linear gefiltert. Die Sticker unter
+  `assets/ui/stickers/` wurden mit `tools/generate_sticker_assets.py` neu
+  komponiert.
+- **Unbenutzte Assets ins Alt-Archiv verschoben:** Zusätzlich zu den alten
+  Fächer-Icons (samt `.aseprite`-Quellen) wanderten die veraltete
+  Coin-Quelle `ui/icon_coin.aseprite`, die Rohquellen der bereits archivierten
+  Icon-Alternativen (`ui/home/icons/animated/source/code-*` und `code_gear-*`)
+  sowie das Original des früheren Pixelart-Balls
+  (`ui/source/ball_pixel_original.png`) nach `assets/alt/`. Das Archiv ist per
+  `.gdignore` und Exportfilter vom Build ausgeschlossen; aktive Assets,
+  Quellen und Generator-Eingaben bleiben im aktiven Baum.
+- **FillCode, zweite Ausbaustufe:** Drei Hilfestufen (Glühbirne), Vorführung mit Hand
+  für jedes neue Konzept, Level-Karte mit 10 festen Leveln je Abschnitt, Münz-Bonus
+  für 10 perfekte Level und vier Code-Sterne-Sticker (Katalog: 44 Sticker). Fill hat
+  eine Rückansicht, wackelt beim Laufen und 18 eigene `code_*`-Töne (Ardour-Export,
+  MIT). Klasse 4: „Wiederhole bis Ziel“, „Wenn-Dann“ und mehrere Gärten je Aufgabe.
+  Neue Winter-Welt (Schlüssel/Tür, Schalter/Brücke, Eisfuchs, Warten-Block) mit drei
+  Abschnitten. „Bau dein Level“ für Kinder (nur lösbare Level, Eltern-Paket) und im
+  Elternbericht die Karte „Programmieren genauer“ mit Ampel, Satz, Export und
+  Wochenplan-Tipp. Neue Tests: `check_code_hints/tutorial/levelmap/bonus/conditions/
+  level_editor/concepts` (GDScript) und `check_code_conditions.py` (Regeln und
+  Validator-Negativtests).
+- **FillCode komplett überarbeitet (Programmieren):** Neues Spielfeld im
+  Garten-Stil mit Fill als Figur, Zitronen zum Sammeln und Limonadenglas als
+  Ziel (Recraft-Grafiken, `assets/ui/code/board/`). Fill gleitet, dreht sich,
+  stößt an Hindernisse, rutscht über Eis, springt und jubelt am Ziel; die
+  Befehlsleiste leuchtet beim Ablauf mit, der fehlerhafte Befehl wird rot.
+  Das Programm besteht aus festen Feldern mit Einfügemarke; Befehle lassen
+  sich antippen (Weg, Tauschen, Davor) und ziehen. Neuer Wiederhole-Block mit
+  mehreren Befehlen, „Zurück“, „Alles weg“, „Los!“/„Stopp“ und drei Tempi.
+  Ein Fehlversuch führt nicht mehr zur nächsten Aufgabe: bis zu drei
+  Versuche (Prüfungen einer), danach „Lösung zeigen“ oder „Weiter“;
+  der Lernreport zählt nur den ersten Versuch. Kurze Programme bringen bis zu
+  drei Sterne (`par`, pro Kind gespeichert). Klasse 1 beginnt mit
+  Richtungspfeilen. Neue Abschnitte: Pfeil-Wege (K1), Muster mit
+  Wiederhole-Blöcken (K2–K4) und Zaubersprüche mit Unterprogramm (K4); jede
+  Abschnitts-Geschichte spricht Fill zu Beginn. Spiellogik in
+  `CodeSimulator.gd`, Python-Spiegel `tools/code_model.py`; Inhalte und
+  Lösungen erzeugt `tools/generate_code_content.py`.
+  Gesamtstand: 2.262 JSON-Aufgaben in 197 Abschnitten.
+
+- **Lemon Jump: Trampolin mit Bounce-Animation:** Das Trampolin zeigt im
+  Ruhezustand die bisher ungenutzte gerade rosa Plattform
+  (`platform_extra_pink.png`, aufbereitet aus
+  `source/platform_extra_pink_original.png`, 512×62). Bei der Landung wechselt
+  die Darstellung nacheinander zu `platform_spring.png` (nach unten gewölbt),
+  zurück zur geraden Plattform, zu `platform_spring.png` um 180° gedreht
+  (Rückschwung nach oben) und wieder zur geraden Plattform. Der stärkere
+  Feder-Sprung bleibt unverändert.
+
 ## [1.4.0] – 2026-12-19
 
 ### Highlights

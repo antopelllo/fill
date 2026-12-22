@@ -24,6 +24,9 @@ func _run() -> void:
 	await process_frame
 	await process_frame
 
+	if shell.get_node_or_null("GoalBar") != null:
+		errors.append("LessonShell: untere Übungsziel-Leiste ist noch vorhanden.")
+
 	var toggle := shell.get_node_or_null("TopBar/HBox/HeaderToggle")
 	var restore := shell.get_node_or_null("HeaderRestore")
 	if toggle == null or restore == null:

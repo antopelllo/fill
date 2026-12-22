@@ -153,6 +153,7 @@ class Shooter extends Node:
 	func _prepare_save(save: Node, grade: int, with_stickers: bool) -> void:
 		save.reset_data()
 		save.complete_profile_setup("Lena", "girl", grade)
+		save.set_code_tutorials_enabled(false)
 		save.set_selected_grade(grade)
 		save.set_root("coins", 67, true)
 		save.set_minigames_enabled(true)
@@ -244,11 +245,35 @@ class Shooter extends Node:
 		vp.add_child(runner)
 		for _i in 20:
 			await get_tree().process_frame
-		runner.call("_on_add_forward")
-		runner.call("_on_add_forward")
-		runner.call("_on_add_right")
-		runner.call("_on_add_forward")
-		for _i in 24:
+		# Treppen-Muster (Klasse 2): Wiederhole-Block mitten im Ablauf.
+		var loader: Variant = load("res://src/subjects/fill_code/CodeLessonLoader.gd")
+		seed(2026)
+		var tasks: Array[Dictionary] = []
+		for task in loader.load_tasks(2, 6):
+			tasks.append(task)
+		var chosen := 0
+		for index in tasks.size():
+			var solution: Array = tasks[index].get("solution", [])
+			var blocks := 0
+			var wide_block := false
+			for command in solution:
+				if str((command as Dictionary).get("kind", "")) == "repeat":
+					blocks += 1
+					wide_block = wide_block or ((command as Dictionary).get("body", []) as Array).size() >= 2
+			if blocks == 1 and wide_block and int(tasks[index].get("par", 0)) >= 3:
+				chosen = index
+				break
+		runner.set("_tasks", tasks)
+		runner.set("_session_active", true)
+		runner.call("_load_task", chosen)
+		for _i in 8:
+			await get_tree().process_frame
+		var bar: Node = runner.get("program_bar")
+		bar.call("set_program", tasks[chosen].get("solution", []))
+		for _i in 6:
+			await get_tree().process_frame
+		runner.call("_on_run_pressed")
+		for _i in 84:
 			await get_tree().process_frame
 
 

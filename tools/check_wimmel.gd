@@ -68,6 +68,13 @@ func _run() -> void:
 	_check(cards_host != null, "WimmelWorld baut keinen Kartenbereich.")
 	if cards_host != null:
 		_check((cards_host as Node).get_child_count() >= 1, "WimmelWorld zeigt keine Karte.")
+	var world_back := world.find_child("BackButton", true, false) as Button
+	if world_back == null:
+		_check(false, "WimmelWorld: Zurück-Button fehlt.")
+	else:
+		var world_icon := world_back.get_node_or_null("HomeIcon") as TextureRect
+		_check(str(world_back.text).is_empty() and world_icon != null and world_icon.texture != null and world_icon.texture.resource_path == "res://assets/ui/icon_home.png", "WimmelWorld: Zurück-Button nutzt nicht das Haus-Icon.")
+		_check(world_icon != null and world_icon.texture_filter == CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS, "WimmelWorld: Haus-Icon wird nicht linear mit Mipmaps gefiltert.")
 	if cards_host != null:
 		world.call("_show_album")
 		await process_frame
@@ -84,6 +91,13 @@ func _run() -> void:
 	game.setup(scene, true, 0, true, false)
 	await process_frame
 	_check(bool(game.get("_ui_built")), "WimmelGame hat keine UI gebaut.")
+	var game_back := game.find_child("BackButton", true, false) as Button
+	if game_back == null:
+		_check(false, "WimmelGame: Zurück-Button fehlt.")
+	else:
+		var game_icon := game_back.get_node_or_null("HomeIcon") as TextureRect
+		_check(str(game_back.text).is_empty() and game_icon != null and game_icon.texture != null and game_icon.texture.resource_path == "res://assets/ui/icon_home.png", "WimmelGame: Zurück-Button nutzt nicht das Haus-Icon.")
+		_check(game_icon != null and game_icon.texture_filter == CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS, "WimmelGame: Haus-Icon wird nicht linear mit Mipmaps gefiltert.")
 	_check(bool(game.get("_intro_overlay").visible), "Intro ist nicht sichtbar.")
 	game._on_intro_start()
 	await process_frame

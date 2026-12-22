@@ -179,6 +179,7 @@ func _apply() -> void:
 		check.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		check.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		check.texture = ICON_CHECK
+		FillTheme.apply_icon_filter(check, ICON_CHECK)
 		check.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		row.add_child(check)
 		var label := Label.new()

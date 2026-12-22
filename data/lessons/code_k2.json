@@ -11,6 +11,8 @@
       "level": 3,
       "mode": "move",
       "hint": "Suche den freien Weg.",
+      "story": "Büsche und Steine stehen im Weg. Suche den freien Weg zum Limonadenglas.",
+      "story_done": "Fill hat den Weg durch den Garten gefunden!",
       "tasks": [
         {
           "id": "code_k2_s01_t01",
@@ -40,7 +42,23 @@
             }
           ],
           "collectibles": [],
-          "max_commands": 5
+          "max_commands": 5,
+          "solution": [
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 4,
+          "map": 1
         },
         {
           "id": "code_k2_s01_t02",
@@ -70,7 +88,23 @@
             }
           ],
           "collectibles": [],
-          "max_commands": 5
+          "max_commands": 5,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 4,
+          "map": 2
         },
         {
           "id": "code_k2_s01_t03",
@@ -100,7 +134,22 @@
             }
           ],
           "collectibles": [],
-          "max_commands": 5
+          "max_commands": 5,
+          "solution": [
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 4
         },
         {
           "id": "code_k2_s01_t04",
@@ -130,7 +179,23 @@
             }
           ],
           "collectibles": [],
-          "max_commands": 5
+          "max_commands": 5,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 4,
+          "map": 3
         },
         {
           "id": "code_k2_s01_t05",
@@ -160,7 +225,26 @@
             }
           ],
           "collectibles": [],
-          "max_commands": 6
+          "max_commands": 6,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 5,
+          "map": 4
         },
         {
           "id": "code_k2_s01_t06",
@@ -190,7 +274,26 @@
             }
           ],
           "collectibles": [],
-          "max_commands": 6
+          "max_commands": 6,
+          "solution": [
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 5,
+          "map": 5
         },
         {
           "id": "code_k2_s01_t07",
@@ -220,7 +323,29 @@
             }
           ],
           "collectibles": [],
-          "max_commands": 7
+          "max_commands": 7,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 6,
+          "map": 6
         },
         {
           "id": "code_k2_s01_t08",
@@ -250,7 +375,29 @@
             }
           ],
           "collectibles": [],
-          "max_commands": 7
+          "max_commands": 7,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 6,
+          "map": 7
         },
         {
           "id": "code_k2_s01_t09",
@@ -280,7 +427,28 @@
             }
           ],
           "collectibles": [],
-          "max_commands": 7
+          "max_commands": 7,
+          "solution": [
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 6
         },
         {
           "id": "code_k2_s01_t10",
@@ -310,7 +478,32 @@
             }
           ],
           "collectibles": [],
-          "max_commands": 8
+          "max_commands": 8,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 7,
+          "map": 8
         },
         {
           "id": "code_k2_s01_t11",
@@ -340,7 +533,32 @@
             }
           ],
           "collectibles": [],
-          "max_commands": 8
+          "max_commands": 8,
+          "solution": [
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 7,
+          "map": 9
         },
         {
           "id": "code_k2_s01_t12",
@@ -370,27 +588,60 @@
             }
           ],
           "collectibles": [],
-          "max_commands": 10
+          "max_commands": 10,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 9,
+          "map": 10
         }
       ]
     },
     {
       "id": "code_k2_s02",
-      "title": "Sterne sammeln",
+      "title": "Zitronen sammeln",
       "type": "code",
-      "instruction": "Sammle alle Sterne auf dem Weg zum Ziel.",
+      "instruction": "Sammle alle Zitronen auf dem Weg zum Ziel.",
       "level": 3,
       "mode": "collect",
-      "hint": "Fahre durch jedes Sternfeld.",
+      "hint": "Fahre durch jedes Zitronenfeld.",
+      "story": "Im Garten liegen Zitronen. Sammle sie alle, bevor du zum Glas gehst.",
+      "story_done": "Alle Zitronen sind im Korb!",
       "tasks": [
         {
           "id": "code_k2_s02_t01",
           "type": "code",
           "mode": "collect",
           "level": 3,
-          "prompt": "Sammle alle Sterne und bringe Fill zum Ziel.",
-          "spoken": "Sammle die Sterne und bringe Fill zum Ziel. Aufgabe eins von 12.",
-          "hint": "Fahre durch jedes Sternfeld.",
+          "prompt": "Sammle alle Zitronen und bringe Fill zum Ziel.",
+          "spoken": "Sammle die Zitronen und bringe Fill zum Ziel. Aufgabe eins von 12.",
+          "hint": "Fahre durch jedes Zitronenfeld.",
           "start": {
             "x": 0,
             "y": 0
@@ -411,16 +662,35 @@
               "y": 2
             }
           ],
-          "max_commands": 6
+          "max_commands": 6,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 5,
+          "map": 1
         },
         {
           "id": "code_k2_s02_t02",
           "type": "code",
           "mode": "collect",
           "level": 3,
-          "prompt": "Sammle alle Sterne und bringe Fill zum Ziel.",
-          "spoken": "Sammle die Sterne und bringe Fill zum Ziel. Aufgabe 2 von 12.",
-          "hint": "Fahre durch jedes Sternfeld.",
+          "prompt": "Sammle alle Zitronen und bringe Fill zum Ziel.",
+          "spoken": "Sammle die Zitronen und bringe Fill zum Ziel. Aufgabe 2 von 12.",
+          "hint": "Fahre durch jedes Zitronenfeld.",
           "start": {
             "x": 2,
             "y": 1
@@ -441,16 +711,38 @@
               "y": 4
             }
           ],
-          "max_commands": 7
+          "max_commands": 7,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 6,
+          "map": 2
         },
         {
           "id": "code_k2_s02_t03",
           "type": "code",
           "mode": "collect",
           "level": 3,
-          "prompt": "Sammle alle Sterne und bringe Fill zum Ziel.",
-          "spoken": "Sammle die Sterne und bringe Fill zum Ziel. Aufgabe 3 von 12.",
-          "hint": "Fahre durch jedes Sternfeld.",
+          "prompt": "Sammle alle Zitronen und bringe Fill zum Ziel.",
+          "spoken": "Sammle die Zitronen und bringe Fill zum Ziel. Aufgabe 3 von 12.",
+          "hint": "Fahre durch jedes Zitronenfeld.",
           "start": {
             "x": 4,
             "y": 2
@@ -471,16 +763,40 @@
               "y": 3
             }
           ],
-          "max_commands": 8
+          "max_commands": 8,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 7
         },
         {
           "id": "code_k2_s02_t04",
           "type": "code",
           "mode": "collect",
           "level": 3,
-          "prompt": "Sammle alle Sterne und bringe Fill zum Ziel.",
-          "spoken": "Sammle die Sterne und bringe Fill zum Ziel. Aufgabe 4 von 12.",
-          "hint": "Fahre durch jedes Sternfeld.",
+          "prompt": "Sammle alle Zitronen und bringe Fill zum Ziel.",
+          "spoken": "Sammle die Zitronen und bringe Fill zum Ziel. Aufgabe 4 von 12.",
+          "hint": "Fahre durch jedes Zitronenfeld.",
           "start": {
             "x": 3,
             "y": 3
@@ -501,16 +817,41 @@
               "y": 3
             }
           ],
-          "max_commands": 8
+          "max_commands": 8,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 7,
+          "map": 3
         },
         {
           "id": "code_k2_s02_t05",
           "type": "code",
           "mode": "collect",
           "level": 3,
-          "prompt": "Sammle alle Sterne und bringe Fill zum Ziel.",
-          "spoken": "Sammle die Sterne und bringe Fill zum Ziel. Aufgabe 5 von 12.",
-          "hint": "Fahre durch jedes Sternfeld.",
+          "prompt": "Sammle alle Zitronen und bringe Fill zum Ziel.",
+          "spoken": "Sammle die Zitronen und bringe Fill zum Ziel. Aufgabe 5 von 12.",
+          "hint": "Fahre durch jedes Zitronenfeld.",
           "start": {
             "x": 1,
             "y": 3
@@ -531,16 +872,44 @@
               "y": 2
             }
           ],
-          "max_commands": 9
+          "max_commands": 9,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 8,
+          "map": 4
         },
         {
           "id": "code_k2_s02_t06",
           "type": "code",
           "mode": "collect",
           "level": 3,
-          "prompt": "Sammle alle Sterne und bringe Fill zum Ziel.",
-          "spoken": "Sammle die Sterne und bringe Fill zum Ziel. Aufgabe 6 von 12.",
-          "hint": "Fahre durch jedes Sternfeld.",
+          "prompt": "Sammle alle Zitronen und bringe Fill zum Ziel.",
+          "spoken": "Sammle die Zitronen und bringe Fill zum Ziel. Aufgabe 6 von 12.",
+          "hint": "Fahre durch jedes Zitronenfeld.",
           "start": {
             "x": 4,
             "y": 1
@@ -561,16 +930,44 @@
               "y": 1
             }
           ],
-          "max_commands": 9
+          "max_commands": 9,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 8,
+          "map": 5
         },
         {
           "id": "code_k2_s02_t07",
           "type": "code",
           "mode": "collect",
           "level": 3,
-          "prompt": "Sammle alle Sterne und bringe Fill zum Ziel.",
-          "spoken": "Sammle die Sterne und bringe Fill zum Ziel. Aufgabe 7 von 12.",
-          "hint": "Fahre durch jedes Sternfeld.",
+          "prompt": "Sammle alle Zitronen und bringe Fill zum Ziel.",
+          "spoken": "Sammle die Zitronen und bringe Fill zum Ziel. Aufgabe 7 von 12.",
+          "hint": "Fahre durch jedes Zitronenfeld.",
           "start": {
             "x": 1,
             "y": 4
@@ -591,16 +988,47 @@
               "y": 3
             }
           ],
-          "max_commands": 10
+          "max_commands": 10,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 9,
+          "map": 6
         },
         {
           "id": "code_k2_s02_t08",
           "type": "code",
           "mode": "collect",
           "level": 3,
-          "prompt": "Sammle alle Sterne und bringe Fill zum Ziel.",
-          "spoken": "Sammle die Sterne und bringe Fill zum Ziel. Aufgabe 8 von 12.",
-          "hint": "Fahre durch jedes Sternfeld.",
+          "prompt": "Sammle alle Zitronen und bringe Fill zum Ziel.",
+          "spoken": "Sammle die Zitronen und bringe Fill zum Ziel. Aufgabe 8 von 12.",
+          "hint": "Fahre durch jedes Zitronenfeld.",
           "start": {
             "x": 4,
             "y": 1
@@ -621,16 +1049,47 @@
               "y": 1
             }
           ],
-          "max_commands": 10
+          "max_commands": 10,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 9,
+          "map": 7
         },
         {
           "id": "code_k2_s02_t09",
           "type": "code",
           "mode": "collect",
           "level": 3,
-          "prompt": "Sammle alle Sterne und bringe Fill zum Ziel.",
-          "spoken": "Sammle die Sterne und bringe Fill zum Ziel. Aufgabe 9 von 12.",
-          "hint": "Fahre durch jedes Sternfeld.",
+          "prompt": "Sammle alle Zitronen und bringe Fill zum Ziel.",
+          "spoken": "Sammle die Zitronen und bringe Fill zum Ziel. Aufgabe 9 von 12.",
+          "hint": "Fahre durch jedes Zitronenfeld.",
           "start": {
             "x": 1,
             "y": 4
@@ -651,16 +1110,49 @@
               "y": 1
             }
           ],
-          "max_commands": 11
+          "max_commands": 11,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 10
         },
         {
           "id": "code_k2_s02_t10",
           "type": "code",
           "mode": "collect",
           "level": 3,
-          "prompt": "Sammle alle Sterne und bringe Fill zum Ziel.",
-          "spoken": "Sammle die Sterne und bringe Fill zum Ziel. Aufgabe 10 von 12.",
-          "hint": "Fahre durch jedes Sternfeld.",
+          "prompt": "Sammle alle Zitronen und bringe Fill zum Ziel.",
+          "spoken": "Sammle die Zitronen und bringe Fill zum Ziel. Aufgabe 10 von 12.",
+          "hint": "Fahre durch jedes Zitronenfeld.",
           "start": {
             "x": 4,
             "y": 2
@@ -681,16 +1173,50 @@
               "y": 2
             }
           ],
-          "max_commands": 11
+          "max_commands": 11,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 10,
+          "map": 8
         },
         {
           "id": "code_k2_s02_t11",
           "type": "code",
           "mode": "collect",
           "level": 3,
-          "prompt": "Sammle alle Sterne und bringe Fill zum Ziel.",
-          "spoken": "Sammle die Sterne und bringe Fill zum Ziel. Aufgabe 11 von 12.",
-          "hint": "Fahre durch jedes Sternfeld.",
+          "prompt": "Sammle alle Zitronen und bringe Fill zum Ziel.",
+          "spoken": "Sammle die Zitronen und bringe Fill zum Ziel. Aufgabe 11 von 12.",
+          "hint": "Fahre durch jedes Zitronenfeld.",
           "start": {
             "x": 3,
             "y": 3
@@ -711,16 +1237,53 @@
               "y": 2
             }
           ],
-          "max_commands": 12
+          "max_commands": 12,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 11,
+          "map": 9
         },
         {
           "id": "code_k2_s02_t12",
           "type": "code",
           "mode": "collect",
           "level": 3,
-          "prompt": "Sammle alle Sterne und bringe Fill zum Ziel.",
-          "spoken": "Sammle die Sterne und bringe Fill zum Ziel. Aufgabe 12 von 12.",
-          "hint": "Fahre durch jedes Sternfeld.",
+          "prompt": "Sammle alle Zitronen und bringe Fill zum Ziel.",
+          "spoken": "Sammle die Zitronen und bringe Fill zum Ziel. Aufgabe 12 von 12.",
+          "hint": "Fahre durch jedes Zitronenfeld.",
           "start": {
             "x": 4,
             "y": 4
@@ -741,7 +1304,50 @@
               "y": 4
             }
           ],
-          "max_commands": 14
+          "max_commands": 14,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 13,
+          "map": 10
         }
       ]
     },
@@ -753,6 +1359,8 @@
       "level": 3,
       "mode": "loop",
       "hint": "Fasse gleiche Schritte zusammen.",
+      "story": "Wiederhole-Blöcke sind Fills Abkürzung. Packe gleiche Befehle zusammen.",
+      "story_done": "Kurz und schlau programmiert!",
       "tasks": [
         {
           "id": "code_k2_s03_t01",
@@ -773,7 +1381,32 @@
           "facing": "south",
           "walls": [],
           "collectibles": [],
-          "max_commands": 3
+          "max_commands": 3,
+          "solution": [
+            {
+              "kind": "repeat",
+              "times": 3,
+              "body": [
+                {
+                  "kind": "forward"
+                }
+              ]
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "repeat",
+              "times": 3,
+              "body": [
+                {
+                  "kind": "forward"
+                }
+              ]
+            }
+          ],
+          "par": 3,
+          "map": 1
         },
         {
           "id": "code_k2_s03_t02",
@@ -794,7 +1427,32 @@
           "facing": "north",
           "walls": [],
           "collectibles": [],
-          "max_commands": 3
+          "max_commands": 3,
+          "solution": [
+            {
+              "kind": "repeat",
+              "times": 3,
+              "body": [
+                {
+                  "kind": "forward"
+                }
+              ]
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "repeat",
+              "times": 4,
+              "body": [
+                {
+                  "kind": "forward"
+                }
+              ]
+            }
+          ],
+          "par": 3,
+          "map": 2
         },
         {
           "id": "code_k2_s03_t03",
@@ -815,7 +1473,31 @@
           "facing": "south",
           "walls": [],
           "collectibles": [],
-          "max_commands": 3
+          "max_commands": 3,
+          "solution": [
+            {
+              "kind": "repeat",
+              "times": 3,
+              "body": [
+                {
+                  "kind": "forward"
+                }
+              ]
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "repeat",
+              "times": 3,
+              "body": [
+                {
+                  "kind": "forward"
+                }
+              ]
+            }
+          ],
+          "par": 3
         },
         {
           "id": "code_k2_s03_t04",
@@ -836,7 +1518,32 @@
           "facing": "west",
           "walls": [],
           "collectibles": [],
-          "max_commands": 3
+          "max_commands": 3,
+          "solution": [
+            {
+              "kind": "repeat",
+              "times": 3,
+              "body": [
+                {
+                  "kind": "forward"
+                }
+              ]
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "repeat",
+              "times": 3,
+              "body": [
+                {
+                  "kind": "forward"
+                }
+              ]
+            }
+          ],
+          "par": 3,
+          "map": 3
         },
         {
           "id": "code_k2_s03_t05",
@@ -857,7 +1564,32 @@
           "facing": "south",
           "walls": [],
           "collectibles": [],
-          "max_commands": 3
+          "max_commands": 3,
+          "solution": [
+            {
+              "kind": "repeat",
+              "times": 3,
+              "body": [
+                {
+                  "kind": "forward"
+                }
+              ]
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "repeat",
+              "times": 3,
+              "body": [
+                {
+                  "kind": "forward"
+                }
+              ]
+            }
+          ],
+          "par": 3,
+          "map": 4
         },
         {
           "id": "code_k2_s03_t06",
@@ -878,7 +1610,32 @@
           "facing": "west",
           "walls": [],
           "collectibles": [],
-          "max_commands": 3
+          "max_commands": 3,
+          "solution": [
+            {
+              "kind": "repeat",
+              "times": 4,
+              "body": [
+                {
+                  "kind": "forward"
+                }
+              ]
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "repeat",
+              "times": 4,
+              "body": [
+                {
+                  "kind": "forward"
+                }
+              ]
+            }
+          ],
+          "par": 3,
+          "map": 5
         },
         {
           "id": "code_k2_s03_t07",
@@ -899,7 +1656,32 @@
           "facing": "south",
           "walls": [],
           "collectibles": [],
-          "max_commands": 3
+          "max_commands": 3,
+          "solution": [
+            {
+              "kind": "repeat",
+              "times": 5,
+              "body": [
+                {
+                  "kind": "forward"
+                },
+                {
+                  "kind": "left"
+                }
+              ]
+            },
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "forward"
+                }
+              ]
+            }
+          ],
+          "par": 3,
+          "map": 6
         },
         {
           "id": "code_k2_s03_t08",
@@ -920,7 +1702,32 @@
           "facing": "north",
           "walls": [],
           "collectibles": [],
-          "max_commands": 3
+          "max_commands": 3,
+          "solution": [
+            {
+              "kind": "repeat",
+              "times": 5,
+              "body": [
+                {
+                  "kind": "forward"
+                },
+                {
+                  "kind": "right"
+                }
+              ]
+            },
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "forward"
+                }
+              ]
+            }
+          ],
+          "par": 3,
+          "map": 7
         },
         {
           "id": "code_k2_s03_t09",
@@ -941,7 +1748,31 @@
           "facing": "west",
           "walls": [],
           "collectibles": [],
-          "max_commands": 3
+          "max_commands": 3,
+          "solution": [
+            {
+              "kind": "repeat",
+              "times": 5,
+              "body": [
+                {
+                  "kind": "forward"
+                },
+                {
+                  "kind": "left"
+                }
+              ]
+            },
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "forward"
+                }
+              ]
+            }
+          ],
+          "par": 3
         },
         {
           "id": "code_k2_s03_t10",
@@ -962,7 +1793,32 @@
           "facing": "east",
           "walls": [],
           "collectibles": [],
-          "max_commands": 4
+          "max_commands": 4,
+          "solution": [
+            {
+              "kind": "repeat",
+              "times": 3,
+              "body": [
+                {
+                  "kind": "left"
+                },
+                {
+                  "kind": "forward"
+                }
+              ]
+            },
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "forward"
+                }
+              ]
+            }
+          ],
+          "par": 3,
+          "map": 8
         },
         {
           "id": "code_k2_s03_t11",
@@ -983,7 +1839,29 @@
           "facing": "west",
           "walls": [],
           "collectibles": [],
-          "max_commands": 4
+          "max_commands": 4,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "left"
+                },
+                {
+                  "kind": "forward"
+                },
+                {
+                  "kind": "forward"
+                }
+              ]
+            }
+          ],
+          "par": 4,
+          "map": 9
         },
         {
           "id": "code_k2_s03_t12",
@@ -1004,7 +1882,29 @@
           "facing": "north",
           "walls": [],
           "collectibles": [],
-          "max_commands": 4
+          "max_commands": 4,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "left"
+                },
+                {
+                  "kind": "forward"
+                },
+                {
+                  "kind": "forward"
+                }
+              ]
+            }
+          ],
+          "par": 4,
+          "map": 10
         }
       ]
     },
@@ -1016,6 +1916,8 @@
       "level": 3,
       "mode": "debug",
       "hint": "Probiere Schritt für Schritt.",
+      "story": "Im Programm steckt ein Fehler. Prüfe jeden Befehl der Reihe nach.",
+      "story_done": "Fehler gefunden und repariert!",
       "tasks": [
         {
           "id": "code_k2_s04_t01",
@@ -1054,7 +1956,25 @@
               "kind": "forward",
               "repeat": 1
             }
-          ]
+          ],
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "map": 1
         },
         {
           "id": "code_k2_s04_t02",
@@ -1101,7 +2021,28 @@
               "kind": "forward",
               "repeat": 1
             }
-          ]
+          ],
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "map": 2
         },
         {
           "id": "code_k2_s04_t03",
@@ -1147,6 +2088,29 @@
             {
               "kind": "forward",
               "repeat": 1
+            }
+          ],
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
             }
           ]
         },
@@ -1199,7 +2163,16 @@
               "kind": "forward",
               "repeat": 1
             }
-          ]
+          ],
+          "solution": [
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "map": 3
         },
         {
           "id": "code_k2_s04_t05",
@@ -1250,7 +2223,22 @@
               "kind": "forward",
               "repeat": 1
             }
-          ]
+          ],
+          "solution": [
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "map": 4
         },
         {
           "id": "code_k2_s04_t06",
@@ -1301,7 +2289,34 @@
               "kind": "forward",
               "repeat": 1
             }
-          ]
+          ],
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "map": 5
         },
         {
           "id": "code_k2_s04_t07",
@@ -1356,7 +2371,25 @@
               "kind": "forward",
               "repeat": 1
             }
-          ]
+          ],
+          "solution": [
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "map": 6
         },
         {
           "id": "code_k2_s04_t08",
@@ -1411,7 +2444,19 @@
               "kind": "forward",
               "repeat": 1
             }
-          ]
+          ],
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "map": 7
         },
         {
           "id": "code_k2_s04_t09",
@@ -1469,6 +2514,20 @@
             {
               "kind": "forward",
               "repeat": 1
+            }
+          ],
+          "solution": [
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
             }
           ]
         },
@@ -1529,7 +2588,22 @@
               "kind": "forward",
               "repeat": 1
             }
-          ]
+          ],
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "map": 8
         },
         {
           "id": "code_k2_s04_t11",
@@ -1592,7 +2666,28 @@
               "kind": "forward",
               "repeat": 1
             }
-          ]
+          ],
+          "solution": [
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "map": 9
         },
         {
           "id": "code_k2_s04_t12",
@@ -1663,7 +2758,31 @@
               "kind": "forward",
               "repeat": 1
             }
-          ]
+          ],
+          "solution": [
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "map": 10
         }
       ]
     },
@@ -1675,6 +2794,8 @@
       "level": 3,
       "mode": "loop",
       "hint": "Wiederhole lange Strecken.",
+      "story": "Weniger Befehle sind besser! Spare mit Wiederhole-Blöcken.",
+      "story_done": "Was für ein kurzes Programm!",
       "tasks": [
         {
           "id": "code_k2_s05_t01",
@@ -1695,7 +2816,29 @@
           "facing": "south",
           "walls": [],
           "collectibles": [],
-          "max_commands": 4
+          "max_commands": 4,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "left"
+                },
+                {
+                  "kind": "forward"
+                },
+                {
+                  "kind": "forward"
+                }
+              ]
+            }
+          ],
+          "par": 4,
+          "map": 1
         },
         {
           "id": "code_k2_s05_t02",
@@ -1716,7 +2859,29 @@
           "facing": "east",
           "walls": [],
           "collectibles": [],
-          "max_commands": 4
+          "max_commands": 4,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "right"
+                },
+                {
+                  "kind": "forward"
+                },
+                {
+                  "kind": "forward"
+                }
+              ]
+            }
+          ],
+          "par": 4,
+          "map": 2
         },
         {
           "id": "code_k2_s05_t03",
@@ -1737,7 +2902,31 @@
           "facing": "east",
           "walls": [],
           "collectibles": [],
-          "max_commands": 4
+          "max_commands": 4,
+          "solution": [
+            {
+              "kind": "repeat",
+              "times": 3,
+              "body": [
+                {
+                  "kind": "left"
+                },
+                {
+                  "kind": "forward"
+                }
+              ]
+            },
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "forward"
+                }
+              ]
+            }
+          ],
+          "par": 3
         },
         {
           "id": "code_k2_s05_t04",
@@ -1758,7 +2947,32 @@
           "facing": "east",
           "walls": [],
           "collectibles": [],
-          "max_commands": 4
+          "max_commands": 4,
+          "solution": [
+            {
+              "kind": "repeat",
+              "times": 3,
+              "body": [
+                {
+                  "kind": "left"
+                },
+                {
+                  "kind": "forward"
+                }
+              ]
+            },
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "forward"
+                }
+              ]
+            }
+          ],
+          "par": 3,
+          "map": 3
         },
         {
           "id": "code_k2_s05_t05",
@@ -1779,7 +2993,32 @@
           "facing": "north",
           "walls": [],
           "collectibles": [],
-          "max_commands": 4
+          "max_commands": 4,
+          "solution": [
+            {
+              "kind": "repeat",
+              "times": 3,
+              "body": [
+                {
+                  "kind": "left"
+                },
+                {
+                  "kind": "forward"
+                }
+              ]
+            },
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "forward"
+                }
+              ]
+            }
+          ],
+          "par": 3,
+          "map": 4
         },
         {
           "id": "code_k2_s05_t06",
@@ -1800,7 +3039,32 @@
           "facing": "south",
           "walls": [],
           "collectibles": [],
-          "max_commands": 4
+          "max_commands": 4,
+          "solution": [
+            {
+              "kind": "repeat",
+              "times": 3,
+              "body": [
+                {
+                  "kind": "right"
+                },
+                {
+                  "kind": "forward"
+                }
+              ]
+            },
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "forward"
+                }
+              ]
+            }
+          ],
+          "par": 3,
+          "map": 5
         },
         {
           "id": "code_k2_s05_t07",
@@ -1821,7 +3085,32 @@
           "facing": "north",
           "walls": [],
           "collectibles": [],
-          "max_commands": 4
+          "max_commands": 4,
+          "solution": [
+            {
+              "kind": "repeat",
+              "times": 3,
+              "body": [
+                {
+                  "kind": "left"
+                },
+                {
+                  "kind": "forward"
+                }
+              ]
+            },
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "forward"
+                }
+              ]
+            }
+          ],
+          "par": 3,
+          "map": 6
         },
         {
           "id": "code_k2_s05_t08",
@@ -1842,7 +3131,32 @@
           "facing": "west",
           "walls": [],
           "collectibles": [],
-          "max_commands": 4
+          "max_commands": 4,
+          "solution": [
+            {
+              "kind": "repeat",
+              "times": 3,
+              "body": [
+                {
+                  "kind": "right"
+                },
+                {
+                  "kind": "forward"
+                }
+              ]
+            },
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "forward"
+                }
+              ]
+            }
+          ],
+          "par": 3,
+          "map": 7
         },
         {
           "id": "code_k2_s05_t09",
@@ -1863,7 +3177,31 @@
           "facing": "west",
           "walls": [],
           "collectibles": [],
-          "max_commands": 4
+          "max_commands": 4,
+          "solution": [
+            {
+              "kind": "repeat",
+              "times": 3,
+              "body": [
+                {
+                  "kind": "right"
+                },
+                {
+                  "kind": "forward"
+                }
+              ]
+            },
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "forward"
+                }
+              ]
+            }
+          ],
+          "par": 3
         },
         {
           "id": "code_k2_s05_t10",
@@ -1884,7 +3222,32 @@
           "facing": "north",
           "walls": [],
           "collectibles": [],
-          "max_commands": 4
+          "max_commands": 4,
+          "solution": [
+            {
+              "kind": "repeat",
+              "times": 3,
+              "body": [
+                {
+                  "kind": "right"
+                },
+                {
+                  "kind": "forward"
+                }
+              ]
+            },
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "forward"
+                }
+              ]
+            }
+          ],
+          "par": 3,
+          "map": 8
         },
         {
           "id": "code_k2_s05_t11",
@@ -1905,7 +3268,29 @@
           "facing": "west",
           "walls": [],
           "collectibles": [],
-          "max_commands": 4
+          "max_commands": 4,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "right"
+                },
+                {
+                  "kind": "forward"
+                },
+                {
+                  "kind": "forward"
+                }
+              ]
+            }
+          ],
+          "par": 4,
+          "map": 9
         },
         {
           "id": "code_k2_s05_t12",
@@ -1926,7 +3311,29 @@
           "facing": "north",
           "walls": [],
           "collectibles": [],
-          "max_commands": 4
+          "max_commands": 4,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "left"
+                },
+                {
+                  "kind": "forward"
+                },
+                {
+                  "kind": "forward"
+                }
+              ]
+            }
+          ],
+          "par": 4,
+          "map": 10
         }
       ]
     },
@@ -1934,6 +3341,8 @@
       "id": "code_k2_s06",
       "title": "Programm-Puzzle",
       "type": "mixed",
+      "story": "Die Teile liegen bereit. Baue daraus den richtigen Weg.",
+      "story_done": "Das Puzzle ist gelöst!",
       "tasks": [
         {
           "id": "code_k2_s06_t01",
@@ -1972,7 +3381,8 @@
               "kind": "forward",
               "repeat": 1
             }
-          ]
+          ],
+          "map": 1
         },
         {
           "id": "code_k2_s06_t02",
@@ -2019,7 +3429,8 @@
               "kind": "forward",
               "repeat": 1
             }
-          ]
+          ],
+          "map": 2
         },
         {
           "id": "code_k2_s06_t03",
@@ -2105,7 +3516,8 @@
               "kind": "forward",
               "repeat": 2
             }
-          ]
+          ],
+          "map": 3
         },
         {
           "id": "code_k2_s06_t05",
@@ -2136,7 +3548,8 @@
               "kind": "forward",
               "repeat": 2
             }
-          ]
+          ],
+          "map": 4
         },
         {
           "id": "code_k2_s06_t06",
@@ -2175,7 +3588,8 @@
               "kind": "forward",
               "repeat": 2
             }
-          ]
+          ],
+          "map": 5
         },
         {
           "id": "code_k2_s06_t07",
@@ -2210,7 +3624,8 @@
             "Wand",
             "Nicht am Ziel"
           ],
-          "answer": "Ziel"
+          "answer": "Ziel",
+          "map": 6
         },
         {
           "id": "code_k2_s06_t08",
@@ -2249,7 +3664,8 @@
             "Wand",
             "Nicht am Ziel"
           ],
-          "answer": "Wand"
+          "answer": "Wand",
+          "map": 7
         },
         {
           "id": "code_k2_s06_t09",
@@ -2317,7 +3733,8 @@
               3,
               0
             ]
-          ]
+          ],
+          "map": 8
         },
         {
           "id": "code_k2_s06_t11",
@@ -2354,7 +3771,8 @@
               1,
               2
             ]
-          ]
+          ],
+          "map": 9
         },
         {
           "id": "code_k2_s06_t12",
@@ -2387,7 +3805,1916 @@
               2,
               0
             ]
-          ]
+          ],
+          "map": 10
+        }
+      ]
+    },
+    {
+      "id": "code_k2_s07",
+      "title": "Treppen-Muster",
+      "type": "code",
+      "instruction": "Ein Muster wiederholt sich. Nutze einen Wiederhole-Block mit mehreren Befehlen.",
+      "level": 3,
+      "mode": "loop",
+      "hint": "Das Muster wiederholt sich. Packe die gleichen Befehle in einen Wiederhole-Block.",
+      "story": "Fill will Zitronen auf einer Treppe sammeln. Das Muster wiederholt sich – packe es in einen Block.",
+      "story_done": "Das Muster sitzt!",
+      "tasks": [
+        {
+          "id": "code_k2_s07_t01",
+          "type": "code",
+          "mode": "loop",
+          "level": 3,
+          "prompt": "Sammle alle Zitronen und erreiche das Ziel mit wenigen Befehlen.",
+          "spoken": "Sammle die Zitronen und nutze einen Wiederhole-Block mit mehreren Befehlen. Aufgabe eins von 12.",
+          "hint": "Das Muster wiederholt sich. Packe die gleichen Befehle in einen Wiederhole-Block.",
+          "start": {
+            "x": 1,
+            "y": 4
+          },
+          "goal": {
+            "x": 2,
+            "y": 2
+          },
+          "facing": "north",
+          "walls": [],
+          "collectibles": [
+            {
+              "x": 1,
+              "y": 3
+            },
+            {
+              "x": 1,
+              "y": 2
+            },
+            {
+              "x": 1,
+              "y": 1
+            },
+            {
+              "x": 2,
+              "y": 1
+            }
+          ],
+          "max_commands": 4,
+          "solution": [
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "forward"
+                }
+              ]
+            },
+            {
+              "kind": "repeat",
+              "times": 3,
+              "body": [
+                {
+                  "kind": "forward"
+                },
+                {
+                  "kind": "right"
+                }
+              ]
+            }
+          ],
+          "par": 3,
+          "map": 1
+        },
+        {
+          "id": "code_k2_s07_t02",
+          "type": "code",
+          "mode": "loop",
+          "level": 3,
+          "prompt": "Sammle alle Zitronen und erreiche das Ziel mit wenigen Befehlen.",
+          "spoken": "Sammle die Zitronen und nutze einen Wiederhole-Block mit mehreren Befehlen. Aufgabe 2 von 12.",
+          "hint": "Das Muster wiederholt sich. Packe die gleichen Befehle in einen Wiederhole-Block.",
+          "start": {
+            "x": 1,
+            "y": 1
+          },
+          "goal": {
+            "x": 0,
+            "y": 1
+          },
+          "facing": "south",
+          "walls": [],
+          "collectibles": [
+            {
+              "x": 1,
+              "y": 2
+            },
+            {
+              "x": 1,
+              "y": 3
+            },
+            {
+              "x": 0,
+              "y": 3
+            },
+            {
+              "x": 0,
+              "y": 2
+            }
+          ],
+          "max_commands": 5,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "forward"
+                },
+                {
+                  "kind": "right"
+                }
+              ]
+            },
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "forward"
+                }
+              ]
+            }
+          ],
+          "par": 4,
+          "map": 2
+        },
+        {
+          "id": "code_k2_s07_t03",
+          "type": "code",
+          "mode": "loop",
+          "level": 3,
+          "prompt": "Sammle alle Zitronen und erreiche das Ziel mit wenigen Befehlen.",
+          "spoken": "Sammle die Zitronen und nutze einen Wiederhole-Block mit mehreren Befehlen. Aufgabe 3 von 12.",
+          "hint": "Das Muster wiederholt sich. Packe die gleichen Befehle in einen Wiederhole-Block.",
+          "start": {
+            "x": 1,
+            "y": 2
+          },
+          "goal": {
+            "x": 3,
+            "y": 1
+          },
+          "facing": "east",
+          "walls": [],
+          "collectibles": [
+            {
+              "x": 2,
+              "y": 2
+            },
+            {
+              "x": 3,
+              "y": 2
+            },
+            {
+              "x": 4,
+              "y": 2
+            },
+            {
+              "x": 4,
+              "y": 3
+            },
+            {
+              "x": 3,
+              "y": 3
+            }
+          ],
+          "max_commands": 5,
+          "solution": [
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "forward"
+                }
+              ]
+            },
+            {
+              "kind": "repeat",
+              "times": 3,
+              "body": [
+                {
+                  "kind": "forward"
+                },
+                {
+                  "kind": "right"
+                }
+              ]
+            },
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "forward"
+                }
+              ]
+            }
+          ],
+          "par": 4
+        },
+        {
+          "id": "code_k2_s07_t04",
+          "type": "code",
+          "mode": "loop",
+          "level": 3,
+          "prompt": "Sammle alle Zitronen und erreiche das Ziel mit wenigen Befehlen.",
+          "spoken": "Sammle die Zitronen und nutze einen Wiederhole-Block mit mehreren Befehlen. Aufgabe 4 von 12.",
+          "hint": "Das Muster wiederholt sich. Packe die gleichen Befehle in einen Wiederhole-Block.",
+          "start": {
+            "x": 2,
+            "y": 1
+          },
+          "goal": {
+            "x": 3,
+            "y": 3
+          },
+          "facing": "south",
+          "walls": [],
+          "collectibles": [
+            {
+              "x": 2,
+              "y": 2
+            },
+            {
+              "x": 2,
+              "y": 3
+            },
+            {
+              "x": 2,
+              "y": 4
+            },
+            {
+              "x": 1,
+              "y": 4
+            },
+            {
+              "x": 1,
+              "y": 3
+            }
+          ],
+          "max_commands": 5,
+          "solution": [
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "forward"
+                }
+              ]
+            },
+            {
+              "kind": "repeat",
+              "times": 3,
+              "body": [
+                {
+                  "kind": "forward"
+                },
+                {
+                  "kind": "right"
+                }
+              ]
+            },
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "forward"
+                }
+              ]
+            }
+          ],
+          "par": 4,
+          "map": 3
+        },
+        {
+          "id": "code_k2_s07_t05",
+          "type": "code",
+          "mode": "loop",
+          "level": 3,
+          "prompt": "Sammle alle Zitronen und erreiche das Ziel mit wenigen Befehlen.",
+          "spoken": "Sammle die Zitronen und nutze einen Wiederhole-Block mit mehreren Befehlen. Aufgabe 5 von 12.",
+          "hint": "Das Muster wiederholt sich. Packe die gleichen Befehle in einen Wiederhole-Block.",
+          "start": {
+            "x": 2,
+            "y": 2
+          },
+          "goal": {
+            "x": 4,
+            "y": 3
+          },
+          "facing": "east",
+          "walls": [],
+          "collectibles": [
+            {
+              "x": 2,
+              "y": 3
+            },
+            {
+              "x": 2,
+              "y": 4
+            },
+            {
+              "x": 3,
+              "y": 4
+            },
+            {
+              "x": 4,
+              "y": 4
+            },
+            {
+              "x": 4,
+              "y": 2
+            }
+          ],
+          "max_commands": 5,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "repeat",
+              "times": 5,
+              "body": [
+                {
+                  "kind": "forward"
+                },
+                {
+                  "kind": "right"
+                },
+                {
+                  "kind": "forward"
+                }
+              ]
+            }
+          ],
+          "par": 4,
+          "map": 4
+        },
+        {
+          "id": "code_k2_s07_t06",
+          "type": "code",
+          "mode": "loop",
+          "level": 3,
+          "prompt": "Sammle alle Zitronen und erreiche das Ziel mit wenigen Befehlen.",
+          "spoken": "Sammle die Zitronen und nutze einen Wiederhole-Block mit mehreren Befehlen. Aufgabe 6 von 12.",
+          "hint": "Das Muster wiederholt sich. Packe die gleichen Befehle in einen Wiederhole-Block.",
+          "start": {
+            "x": 4,
+            "y": 4
+          },
+          "goal": {
+            "x": 2,
+            "y": 3
+          },
+          "facing": "west",
+          "walls": [],
+          "collectibles": [
+            {
+              "x": 4,
+              "y": 3
+            },
+            {
+              "x": 4,
+              "y": 2
+            },
+            {
+              "x": 3,
+              "y": 2
+            },
+            {
+              "x": 2,
+              "y": 2
+            },
+            {
+              "x": 2,
+              "y": 4
+            }
+          ],
+          "max_commands": 5,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "repeat",
+              "times": 5,
+              "body": [
+                {
+                  "kind": "forward"
+                },
+                {
+                  "kind": "right"
+                },
+                {
+                  "kind": "forward"
+                }
+              ]
+            }
+          ],
+          "par": 4,
+          "map": 5
+        },
+        {
+          "id": "code_k2_s07_t07",
+          "type": "code",
+          "mode": "loop",
+          "level": 3,
+          "prompt": "Sammle alle Zitronen und erreiche das Ziel mit wenigen Befehlen.",
+          "spoken": "Sammle die Zitronen und nutze einen Wiederhole-Block mit mehreren Befehlen. Aufgabe 7 von 12.",
+          "hint": "Das Muster wiederholt sich. Packe die gleichen Befehle in einen Wiederhole-Block.",
+          "start": {
+            "x": 2,
+            "y": 4
+          },
+          "goal": {
+            "x": 3,
+            "y": 4
+          },
+          "facing": "east",
+          "walls": [],
+          "collectibles": [
+            {
+              "x": 2,
+              "y": 3
+            },
+            {
+              "x": 2,
+              "y": 2
+            },
+            {
+              "x": 1,
+              "y": 2
+            },
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 0,
+              "y": 3
+            }
+          ],
+          "max_commands": 5,
+          "solution": [
+            {
+              "kind": "repeat",
+              "times": 4,
+              "body": [
+                {
+                  "kind": "left"
+                },
+                {
+                  "kind": "forward"
+                },
+                {
+                  "kind": "forward"
+                }
+              ]
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 4,
+          "map": 6
+        },
+        {
+          "id": "code_k2_s07_t08",
+          "type": "code",
+          "mode": "loop",
+          "level": 3,
+          "prompt": "Sammle alle Zitronen und erreiche das Ziel mit wenigen Befehlen.",
+          "spoken": "Sammle die Zitronen und nutze einen Wiederhole-Block mit mehreren Befehlen. Aufgabe 8 von 12.",
+          "hint": "Das Muster wiederholt sich. Packe die gleichen Befehle in einen Wiederhole-Block.",
+          "start": {
+            "x": 1,
+            "y": 3
+          },
+          "goal": {
+            "x": 4,
+            "y": 1
+          },
+          "facing": "east",
+          "walls": [],
+          "collectibles": [
+            {
+              "x": 1,
+              "y": 2
+            },
+            {
+              "x": 2,
+              "y": 2
+            },
+            {
+              "x": 2,
+              "y": 1
+            },
+            {
+              "x": 3,
+              "y": 1
+            }
+          ],
+          "max_commands": 6,
+          "solution": [
+            {
+              "kind": "repeat",
+              "times": 5,
+              "body": [
+                {
+                  "kind": "forward"
+                },
+                {
+                  "kind": "left"
+                }
+              ]
+            },
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "forward"
+                },
+                {
+                  "kind": "forward"
+                },
+                {
+                  "kind": "right"
+                }
+              ]
+            }
+          ],
+          "par": 5,
+          "map": 7
+        },
+        {
+          "id": "code_k2_s07_t09",
+          "type": "code",
+          "mode": "loop",
+          "level": 3,
+          "prompt": "Sammle alle Zitronen und erreiche das Ziel mit wenigen Befehlen.",
+          "spoken": "Sammle die Zitronen und nutze einen Wiederhole-Block mit mehreren Befehlen. Aufgabe 9 von 12.",
+          "hint": "Das Muster wiederholt sich. Packe die gleichen Befehle in einen Wiederhole-Block.",
+          "start": {
+            "x": 2,
+            "y": 0
+          },
+          "goal": {
+            "x": 4,
+            "y": 3
+          },
+          "facing": "west",
+          "walls": [],
+          "collectibles": [
+            {
+              "x": 2,
+              "y": 1
+            },
+            {
+              "x": 3,
+              "y": 1
+            },
+            {
+              "x": 3,
+              "y": 2
+            },
+            {
+              "x": 4,
+              "y": 2
+            }
+          ],
+          "max_commands": 6,
+          "solution": [
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "left"
+                },
+                {
+                  "kind": "forward"
+                }
+              ]
+            },
+            {
+              "kind": "repeat",
+              "times": 5,
+              "body": [
+                {
+                  "kind": "forward"
+                },
+                {
+                  "kind": "right"
+                }
+              ]
+            },
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "forward"
+                }
+              ]
+            }
+          ],
+          "par": 5
+        },
+        {
+          "id": "code_k2_s07_t10",
+          "type": "code",
+          "mode": "loop",
+          "level": 3,
+          "prompt": "Sammle alle Zitronen und erreiche das Ziel mit wenigen Befehlen.",
+          "spoken": "Sammle die Zitronen und nutze einen Wiederhole-Block mit mehreren Befehlen. Aufgabe 10 von 12.",
+          "hint": "Das Muster wiederholt sich. Packe die gleichen Befehle in einen Wiederhole-Block.",
+          "start": {
+            "x": 3,
+            "y": 3
+          },
+          "goal": {
+            "x": 2,
+            "y": 1
+          },
+          "facing": "south",
+          "walls": [],
+          "collectibles": [
+            {
+              "x": 2,
+              "y": 3
+            },
+            {
+              "x": 1,
+              "y": 3
+            },
+            {
+              "x": 1,
+              "y": 2
+            },
+            {
+              "x": 1,
+              "y": 1
+            },
+            {
+              "x": 3,
+              "y": 1
+            }
+          ],
+          "max_commands": 6,
+          "solution": [
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "left"
+                }
+              ]
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "repeat",
+              "times": 5,
+              "body": [
+                {
+                  "kind": "forward"
+                },
+                {
+                  "kind": "left"
+                },
+                {
+                  "kind": "forward"
+                }
+              ]
+            }
+          ],
+          "par": 5,
+          "map": 8
+        },
+        {
+          "id": "code_k2_s07_t11",
+          "type": "code",
+          "mode": "loop",
+          "level": 3,
+          "prompt": "Sammle alle Zitronen und erreiche das Ziel mit wenigen Befehlen.",
+          "spoken": "Sammle die Zitronen und nutze einen Wiederhole-Block mit mehreren Befehlen. Aufgabe 11 von 12.",
+          "hint": "Das Muster wiederholt sich. Packe die gleichen Befehle in einen Wiederhole-Block.",
+          "start": {
+            "x": 4,
+            "y": 1
+          },
+          "goal": {
+            "x": 2,
+            "y": 0
+          },
+          "facing": "west",
+          "walls": [],
+          "collectibles": [
+            {
+              "x": 4,
+              "y": 2
+            },
+            {
+              "x": 4,
+              "y": 3
+            },
+            {
+              "x": 3,
+              "y": 3
+            },
+            {
+              "x": 2,
+              "y": 3
+            },
+            {
+              "x": 2,
+              "y": 2
+            }
+          ],
+          "max_commands": 6,
+          "solution": [
+            {
+              "kind": "repeat",
+              "times": 5,
+              "body": [
+                {
+                  "kind": "forward"
+                },
+                {
+                  "kind": "forward"
+                },
+                {
+                  "kind": "left"
+                }
+              ]
+            },
+            {
+              "kind": "repeat",
+              "times": 3,
+              "body": [
+                {
+                  "kind": "left"
+                },
+                {
+                  "kind": "forward"
+                }
+              ]
+            }
+          ],
+          "par": 5,
+          "map": 9
+        },
+        {
+          "id": "code_k2_s07_t12",
+          "type": "code",
+          "mode": "loop",
+          "level": 3,
+          "prompt": "Sammle alle Zitronen und erreiche das Ziel mit wenigen Befehlen.",
+          "spoken": "Sammle die Zitronen und nutze einen Wiederhole-Block mit mehreren Befehlen. Aufgabe 12 von 12.",
+          "hint": "Das Muster wiederholt sich. Packe die gleichen Befehle in einen Wiederhole-Block.",
+          "start": {
+            "x": 1,
+            "y": 3
+          },
+          "goal": {
+            "x": 4,
+            "y": 1
+          },
+          "facing": "south",
+          "walls": [],
+          "collectibles": [
+            {
+              "x": 2,
+              "y": 3
+            },
+            {
+              "x": 2,
+              "y": 2
+            },
+            {
+              "x": 3,
+              "y": 2
+            },
+            {
+              "x": 3,
+              "y": 1
+            },
+            {
+              "x": 4,
+              "y": 0
+            }
+          ],
+          "max_commands": 8,
+          "solution": [
+            {
+              "kind": "repeat",
+              "times": 2,
+              "body": [
+                {
+                  "kind": "left"
+                },
+                {
+                  "kind": "forward"
+                }
+              ]
+            },
+            {
+              "kind": "repeat",
+              "times": 3,
+              "body": [
+                {
+                  "kind": "forward"
+                },
+                {
+                  "kind": "right"
+                }
+              ]
+            },
+            {
+              "kind": "repeat",
+              "times": 3,
+              "body": [
+                {
+                  "kind": "forward"
+                },
+                {
+                  "kind": "right"
+                },
+                {
+                  "kind": "forward"
+                }
+              ]
+            }
+          ],
+          "par": 7,
+          "map": 10
+        }
+      ]
+    },
+    {
+      "id": "code_k2_s08",
+      "title": "Winter: Schlüssel & Schalter",
+      "type": "code",
+      "instruction": "Im verschneiten Garten braucht Fill einen Schlüssel für die Tür und einen Schalter für die Brücke.",
+      "level": 3,
+      "mode": "move",
+      "hint": "Plane den Weg Schritt für Schritt und starte dann das Programm.",
+      "world": "winter",
+      "story": "Es hat geschneit! Fill braucht einen Schlüssel für die Tür und einen Schalter für die Brücke.",
+      "story_done": "Fill hat den Winter-Garten gemeistert!",
+      "tasks": [
+        {
+          "id": "code_k2_s08_t01",
+          "type": "code",
+          "mode": "move",
+          "level": 3,
+          "prompt": "Hol den Schlüssel, öffne die Tür und bring Fill zum Ziel.",
+          "spoken": "Hol den Schlüssel, öffne die Tür und bring Fill zum Ziel. Aufgabe eins von 12.",
+          "hint": "Der Schlüssel öffnet die Tür. Hol ihn zuerst.",
+          "start": {
+            "x": 4,
+            "y": 1
+          },
+          "goal": {
+            "x": 0,
+            "y": 3
+          },
+          "facing": "east",
+          "walls": [
+            {
+              "x": 3,
+              "y": 0
+            },
+            {
+              "x": 3,
+              "y": 1
+            },
+            {
+              "x": 3,
+              "y": 3
+            },
+            {
+              "x": 3,
+              "y": 4
+            }
+          ],
+          "collectibles": [],
+          "keys": [
+            {
+              "x": 4,
+              "y": 2
+            }
+          ],
+          "doors": [
+            {
+              "x": 3,
+              "y": 2
+            }
+          ],
+          "max_commands": 12,
+          "solution": [
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 9,
+          "map": 1
+        },
+        {
+          "id": "code_k2_s08_t02",
+          "type": "code",
+          "mode": "move",
+          "level": 3,
+          "prompt": "Hol den Schlüssel, öffne die Tür und bring Fill zum Ziel.",
+          "spoken": "Hol den Schlüssel, öffne die Tür und bring Fill zum Ziel. Aufgabe zwei von 12.",
+          "hint": "Der Schlüssel öffnet die Tür. Hol ihn zuerst.",
+          "start": {
+            "x": 4,
+            "y": 1
+          },
+          "goal": {
+            "x": 0,
+            "y": 0
+          },
+          "facing": "south",
+          "walls": [
+            {
+              "x": 4,
+              "y": 0
+            },
+            {
+              "x": 2,
+              "y": 1
+            },
+            {
+              "x": 2,
+              "y": 2
+            },
+            {
+              "x": 2,
+              "y": 3
+            },
+            {
+              "x": 2,
+              "y": 4
+            }
+          ],
+          "collectibles": [],
+          "keys": [
+            {
+              "x": 4,
+              "y": 2
+            }
+          ],
+          "doors": [
+            {
+              "x": 2,
+              "y": 0
+            }
+          ],
+          "max_commands": 13,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 10,
+          "map": 2
+        },
+        {
+          "id": "code_k2_s08_t03",
+          "type": "code",
+          "mode": "move",
+          "level": 3,
+          "prompt": "Hol den Schlüssel, öffne die Tür und bring Fill zum Ziel.",
+          "spoken": "Hol den Schlüssel, öffne die Tür und bring Fill zum Ziel. Aufgabe drei von 12.",
+          "hint": "Der Schlüssel öffnet die Tür. Hol ihn zuerst.",
+          "start": {
+            "x": 3,
+            "y": 0
+          },
+          "goal": {
+            "x": 0,
+            "y": 4
+          },
+          "facing": "west",
+          "walls": [
+            {
+              "x": 1,
+              "y": 2
+            },
+            {
+              "x": 2,
+              "y": 2
+            },
+            {
+              "x": 3,
+              "y": 2
+            },
+            {
+              "x": 4,
+              "y": 2
+            }
+          ],
+          "collectibles": [],
+          "keys": [
+            {
+              "x": 2,
+              "y": 1
+            }
+          ],
+          "doors": [
+            {
+              "x": 0,
+              "y": 2
+            }
+          ],
+          "max_commands": 13,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 10
+        },
+        {
+          "id": "code_k2_s08_t04",
+          "type": "code",
+          "mode": "move",
+          "level": 3,
+          "prompt": "Hol den Schlüssel, öffne die Tür und bring Fill zum Ziel.",
+          "spoken": "Hol den Schlüssel, öffne die Tür und bring Fill zum Ziel. Aufgabe vier von 12.",
+          "hint": "Der Schlüssel öffnet die Tür. Hol ihn zuerst.",
+          "start": {
+            "x": 0,
+            "y": 0
+          },
+          "goal": {
+            "x": 4,
+            "y": 2
+          },
+          "facing": "north",
+          "walls": [
+            {
+              "x": 2,
+              "y": 0
+            },
+            {
+              "x": 2,
+              "y": 2
+            },
+            {
+              "x": 2,
+              "y": 3
+            },
+            {
+              "x": 2,
+              "y": 4
+            },
+            {
+              "x": 4,
+              "y": 4
+            }
+          ],
+          "collectibles": [],
+          "keys": [
+            {
+              "x": 0,
+              "y": 1
+            }
+          ],
+          "doors": [
+            {
+              "x": 2,
+              "y": 1
+            }
+          ],
+          "max_commands": 13,
+          "solution": [
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 10,
+          "map": 3
+        },
+        {
+          "id": "code_k2_s08_t05",
+          "type": "code",
+          "mode": "move",
+          "level": 3,
+          "prompt": "Hol den Schlüssel, öffne die Tür und bring Fill zum Ziel.",
+          "spoken": "Hol den Schlüssel, öffne die Tür und bring Fill zum Ziel. Aufgabe fünf von 12.",
+          "hint": "Der Schlüssel öffnet die Tür. Hol ihn zuerst.",
+          "start": {
+            "x": 0,
+            "y": 4
+          },
+          "goal": {
+            "x": 4,
+            "y": 1
+          },
+          "facing": "south",
+          "walls": [
+            {
+              "x": 3,
+              "y": 0
+            },
+            {
+              "x": 1,
+              "y": 2
+            },
+            {
+              "x": 3,
+              "y": 2
+            },
+            {
+              "x": 0,
+              "y": 3
+            },
+            {
+              "x": 3,
+              "y": 3
+            },
+            {
+              "x": 3,
+              "y": 4
+            }
+          ],
+          "collectibles": [],
+          "keys": [
+            {
+              "x": 2,
+              "y": 3
+            }
+          ],
+          "doors": [
+            {
+              "x": 3,
+              "y": 1
+            }
+          ],
+          "max_commands": 13,
+          "solution": [
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 10,
+          "map": 4
+        },
+        {
+          "id": "code_k2_s08_t06",
+          "type": "code",
+          "mode": "move",
+          "level": 3,
+          "prompt": "Hol den Schlüssel, öffne die Tür und bring Fill zum Ziel.",
+          "spoken": "Hol den Schlüssel, öffne die Tür und bring Fill zum Ziel. Aufgabe sechs von 12.",
+          "hint": "Der Schlüssel öffnet die Tür. Hol ihn zuerst.",
+          "start": {
+            "x": 1,
+            "y": 4
+          },
+          "goal": {
+            "x": 4,
+            "y": 0
+          },
+          "facing": "north",
+          "walls": [
+            {
+              "x": 1,
+              "y": 0
+            },
+            {
+              "x": 0,
+              "y": 1
+            },
+            {
+              "x": 1,
+              "y": 1
+            },
+            {
+              "x": 2,
+              "y": 1
+            },
+            {
+              "x": 4,
+              "y": 1
+            }
+          ],
+          "collectibles": [],
+          "keys": [
+            {
+              "x": 3,
+              "y": 3
+            }
+          ],
+          "doors": [
+            {
+              "x": 3,
+              "y": 1
+            }
+          ],
+          "max_commands": 13,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 10,
+          "map": 5
+        },
+        {
+          "id": "code_k2_s08_t07",
+          "type": "code",
+          "mode": "move",
+          "level": 3,
+          "prompt": "Tritt auf den Schalter, damit die Brücke erscheint, und geh zum Ziel.",
+          "spoken": "Tritt auf den Schalter, damit die Brücke erscheint, und geh zum Ziel. Aufgabe sieben von 12.",
+          "hint": "Auf dem Schalter erscheint die Brücke über das Wasser.",
+          "start": {
+            "x": 2,
+            "y": 4
+          },
+          "goal": {
+            "x": 1,
+            "y": 0
+          },
+          "facing": "south",
+          "walls": [],
+          "collectibles": [],
+          "water": [
+            {
+              "x": 0,
+              "y": 1
+            },
+            {
+              "x": 1,
+              "y": 1
+            },
+            {
+              "x": 3,
+              "y": 1
+            },
+            {
+              "x": 4,
+              "y": 1
+            }
+          ],
+          "switches": [
+            {
+              "x": 2,
+              "y": 2
+            }
+          ],
+          "bridges": [
+            {
+              "x": 2,
+              "y": 1
+            }
+          ],
+          "max_commands": 11,
+          "solution": [
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 8,
+          "map": 6
+        },
+        {
+          "id": "code_k2_s08_t08",
+          "type": "code",
+          "mode": "move",
+          "level": 3,
+          "prompt": "Tritt auf den Schalter, damit die Brücke erscheint, und geh zum Ziel.",
+          "spoken": "Tritt auf den Schalter, damit die Brücke erscheint, und geh zum Ziel. Aufgabe acht von 12.",
+          "hint": "Auf dem Schalter erscheint die Brücke über das Wasser.",
+          "start": {
+            "x": 3,
+            "y": 0
+          },
+          "goal": {
+            "x": 2,
+            "y": 4
+          },
+          "facing": "north",
+          "walls": [
+            {
+              "x": 0,
+              "y": 1
+            },
+            {
+              "x": 0,
+              "y": 4
+            }
+          ],
+          "collectibles": [],
+          "water": [
+            {
+              "x": 0,
+              "y": 3
+            },
+            {
+              "x": 1,
+              "y": 3
+            },
+            {
+              "x": 2,
+              "y": 3
+            },
+            {
+              "x": 4,
+              "y": 3
+            }
+          ],
+          "switches": [
+            {
+              "x": 3,
+              "y": 1
+            }
+          ],
+          "bridges": [
+            {
+              "x": 3,
+              "y": 3
+            }
+          ],
+          "max_commands": 11,
+          "solution": [
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 8,
+          "map": 7
+        },
+        {
+          "id": "code_k2_s08_t09",
+          "type": "code",
+          "mode": "move",
+          "level": 3,
+          "prompt": "Tritt auf den Schalter, damit die Brücke erscheint, und geh zum Ziel.",
+          "spoken": "Tritt auf den Schalter, damit die Brücke erscheint, und geh zum Ziel. Aufgabe neun von 12.",
+          "hint": "Auf dem Schalter erscheint die Brücke über das Wasser.",
+          "start": {
+            "x": 0,
+            "y": 4
+          },
+          "goal": {
+            "x": 3,
+            "y": 0
+          },
+          "facing": "east",
+          "walls": [],
+          "collectibles": [],
+          "water": [
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 1,
+              "y": 2
+            },
+            {
+              "x": 2,
+              "y": 2
+            },
+            {
+              "x": 4,
+              "y": 2
+            }
+          ],
+          "switches": [
+            {
+              "x": 2,
+              "y": 4
+            }
+          ],
+          "bridges": [
+            {
+              "x": 3,
+              "y": 2
+            }
+          ],
+          "max_commands": 11,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 8
+        },
+        {
+          "id": "code_k2_s08_t10",
+          "type": "code",
+          "mode": "move",
+          "level": 3,
+          "prompt": "Tritt auf den Schalter, damit die Brücke erscheint, und geh zum Ziel.",
+          "spoken": "Tritt auf den Schalter, damit die Brücke erscheint, und geh zum Ziel. Aufgabe zehn von 12.",
+          "hint": "Auf dem Schalter erscheint die Brücke über das Wasser.",
+          "start": {
+            "x": 4,
+            "y": 1
+          },
+          "goal": {
+            "x": 0,
+            "y": 1
+          },
+          "facing": "west",
+          "walls": [
+            {
+              "x": 3,
+              "y": 0
+            },
+            {
+              "x": 2,
+              "y": 4
+            }
+          ],
+          "collectibles": [],
+          "water": [
+            {
+              "x": 1,
+              "y": 0
+            },
+            {
+              "x": 1,
+              "y": 1
+            },
+            {
+              "x": 1,
+              "y": 3
+            },
+            {
+              "x": 1,
+              "y": 4
+            }
+          ],
+          "switches": [
+            {
+              "x": 3,
+              "y": 2
+            }
+          ],
+          "bridges": [
+            {
+              "x": 1,
+              "y": 2
+            }
+          ],
+          "max_commands": 12,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 9,
+          "map": 8
+        },
+        {
+          "id": "code_k2_s08_t11",
+          "type": "code",
+          "mode": "move",
+          "level": 3,
+          "prompt": "Tritt auf den Schalter, damit die Brücke erscheint, und geh zum Ziel.",
+          "spoken": "Tritt auf den Schalter, damit die Brücke erscheint, und geh zum Ziel. Aufgabe elf von 12.",
+          "hint": "Auf dem Schalter erscheint die Brücke über das Wasser.",
+          "start": {
+            "x": 0,
+            "y": 2
+          },
+          "goal": {
+            "x": 4,
+            "y": 1
+          },
+          "facing": "south",
+          "walls": [
+            {
+              "x": 3,
+              "y": 0
+            },
+            {
+              "x": 3,
+              "y": 4
+            }
+          ],
+          "collectibles": [],
+          "water": [
+            {
+              "x": 1,
+              "y": 0
+            },
+            {
+              "x": 1,
+              "y": 2
+            },
+            {
+              "x": 1,
+              "y": 3
+            },
+            {
+              "x": 1,
+              "y": 4
+            }
+          ],
+          "switches": [
+            {
+              "x": 0,
+              "y": 3
+            }
+          ],
+          "bridges": [
+            {
+              "x": 1,
+              "y": 1
+            }
+          ],
+          "max_commands": 13,
+          "solution": [
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "left"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 10,
+          "map": 9
+        },
+        {
+          "id": "code_k2_s08_t12",
+          "type": "code",
+          "mode": "move",
+          "level": 3,
+          "prompt": "Tritt auf den Schalter, damit die Brücke erscheint, und geh zum Ziel.",
+          "spoken": "Tritt auf den Schalter, damit die Brücke erscheint, und geh zum Ziel. Aufgabe zwölf von 12.",
+          "hint": "Auf dem Schalter erscheint die Brücke über das Wasser.",
+          "start": {
+            "x": 0,
+            "y": 0
+          },
+          "goal": {
+            "x": 1,
+            "y": 4
+          },
+          "facing": "north",
+          "walls": [],
+          "collectibles": [],
+          "water": [
+            {
+              "x": 0,
+              "y": 1
+            },
+            {
+              "x": 1,
+              "y": 1
+            },
+            {
+              "x": 3,
+              "y": 1
+            },
+            {
+              "x": 4,
+              "y": 1
+            }
+          ],
+          "switches": [
+            {
+              "x": 2,
+              "y": 0
+            }
+          ],
+          "bridges": [
+            {
+              "x": 2,
+              "y": 1
+            }
+          ],
+          "max_commands": 13,
+          "solution": [
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "forward"
+            },
+            {
+              "kind": "right"
+            },
+            {
+              "kind": "forward"
+            }
+          ],
+          "par": 10,
+          "map": 10
         }
       ]
     }

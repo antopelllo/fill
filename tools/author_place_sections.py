@@ -79,7 +79,7 @@ SNOWMAN_SLOTS = [
     slot("unten", "Untere Kugel", [0.36, 0.58, 0.25, 0.375], "kugel_unten"),
     slot("mitte", "Mittlere Kugel", [0.405, 0.40, 0.18125, 0.2875], "kugel_mitte"),
     slot("kopf", "Kopf", [0.44, 0.22, 0.13125, 0.21], "kopf"),
-    slot("nase", "Nase", [0.49, 0.30, 0.06875, 0.045], "nase"),
+    slot("nase", "Nase", [0.499, 0.3137, 0.0164, 0.0628], "nase"),
     slot("hut", "Hut", [0.43, 0.14, 0.15, 0.13], "hut"),
 ]
 
@@ -108,11 +108,11 @@ ORGAN_PIECES = [
     piece("darm", "Darm", "organs/intestines.png"),
 ]
 ORGAN_SLOTS = [
-    slot("lunge", "Lunge", [0.43125, 0.32, 0.1375, 0.20], "lunge"),
-    slot("darm", "Darm", [0.44375, 0.67, 0.1125, 0.155], "darm"),
-    slot("magen", "Magen", [0.446875, 0.5875, 0.059375, 0.085], "magen"),
-    slot("herz", "Herz", [0.46875, 0.475, 0.06875, 0.11], "herz"),
-    slot("gehirn", "Gehirn", [0.459375, 0.095, 0.08125, 0.11], "gehirn"),
+    slot("lunge", "Lunge", [0.453125, 0.285, 0.09375, 0.1925], "lunge"),
+    slot("darm", "Darm", [0.45546875, 0.70375, 0.0890625, 0.1225], "darm"),
+    slot("magen", "Magen", [0.49375, 0.61375, 0.08125, 0.07875], "magen"),
+    slot("herz", "Herz", [0.4765625, 0.48875, 0.05625, 0.11375], "herz"),
+    slot("gehirn", "Gehirn", [0.459375, 0.1125, 0.08125, 0.125], "gehirn"),
 ]
 
 CAR_PIECES = [

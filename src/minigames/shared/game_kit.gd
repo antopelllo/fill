@@ -7,6 +7,27 @@ extends RefCounted
 const SPEAKER_SCENE := preload("res://src/core_ui/SpeakerButton.tscn")
 const HUB_SCENE := "res://src/core_ui/MinigameHubScreen.tscn"
 const MAIN_SCENE := "res://main.tscn"
+const ICON_HOME := preload("res://assets/ui/icon_home.png")
+
+
+## Ersetzt den Text eines Zurück-Buttons durch das handgezeichnete Haus-Icon.
+static func add_home_icon(button: Button, inset: float = 8.0) -> void:
+	if button == null:
+		return
+	button.text = ""
+	var icon := TextureRect.new()
+	icon.name = "HomeIcon"
+	icon.texture = ICON_HOME
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	icon.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	icon.offset_left = inset
+	icon.offset_top = inset
+	icon.offset_right = -inset
+	icon.offset_bottom = -inset
+	FillTheme.apply_icon_filter(icon, ICON_HOME)
+	button.add_child(icon)
 
 
 static func add_tutorial(parent: VBoxContainer, mode: String, lines: Array, speak_text: String, before: Control = null) -> PanelContainer:

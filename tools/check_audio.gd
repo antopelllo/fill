@@ -79,7 +79,7 @@ func _run() -> void:
 		"mg_countdown", "mg_go", "mg_flap", "mg_pipe", "mg_lemon",
 		"mg_jump", "mg_spring", "mg_break", "mg_fall", "mg_star",
 		"mg_perfect", "mg_milestone", "mg_catch_lemon", "mg_catch_star",
-		"mg_coin", "mg_golden", "mg_hit", "mg_error", "mg_fever", "mg_fanfare",
+		"mg_coin", "mg_golden", "mg_hit", "mg_error", "mg_fever", "mg_fanfare", "mg_time",
 	]
 	for sound_name in minigame_sounds:
 		var sound_path := "res://assets/audio/minigames/%s.ogg" % sound_name
@@ -87,6 +87,26 @@ func _run() -> void:
 			errors.append("Mini-Game-Sound fehlt: " + sound_path)
 		elif not (load(sound_path) is AudioStream):
 			errors.append("Mini-Game-Sound lädt nicht als Stream: " + sound_path)
+	var code_sounds := [
+		"code_step", "code_turn", "code_bump", "code_splash", "code_ice", "code_slide",
+		"code_jump", "code_lemon_1", "code_lemon_2", "code_lemon_3", "code_lemon_4",
+		"code_lemon_5", "code_goal", "code_block_place", "code_block_remove",
+		"code_hint", "code_bonus", "code_fox",
+	]
+	for sound_name in code_sounds:
+		var code_path := "res://assets/audio/code/%s.ogg" % sound_name
+		if not ResourceLoader.exists(code_path):
+			errors.append("FillCode-Ton fehlt: " + code_path)
+		elif not (load(code_path) is AudioStream):
+			errors.append("FillCode-Ton lädt nicht als Stream: " + code_path)
+		else:
+			var code_stream: Variant = sfx.call("_get_stream", sound_name)
+			if code_stream == null or not str((code_stream as AudioStream).resource_path).ends_with("assets/audio/code/%s.ogg" % sound_name):
+				errors.append("SFXManager lädt '%s' nicht aus assets/audio/code/." % sound_name)
+	if not sfx.has_method("play_code"):
+		errors.append("SFXManager hat kein play_code().")
+	else:
+		sfx.call("play_code", "code_gibt_es_nicht", "click")
 	var coin_stream: Variant = sfx.call("_get_stream", "mg_coin")
 	if coin_stream == null or not (coin_stream is AudioStream):
 		errors.append("SFXManager findet Mini-Game-Sound 'mg_coin' nicht.")

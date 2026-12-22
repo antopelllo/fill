@@ -1933,7 +1933,11 @@
 				"chips": [],
 				"choices": [],
 				"collectibles": [],
+				"conditions": [],
+				"controls": "turn",
 				"facing": "east",
+				"function": [],
+				"function_limit": 0.0,
 				"goal": {
 					"x": 4.0,
 					"y": 4.0
@@ -1941,6 +1945,7 @@
 				"hint": "",
 				"initial_commands": [],
 				"level": 1.0,
+				"loops": true,
 				"max_commands": 8.0,
 				"mode": "move",
 				"passage": "",
@@ -1950,12 +1955,15 @@
 				"prompt_image": "",
 				"scratchpad": false,
 				"shuffle": true,
+				"solution": [],
 				"spoken": "",
 				"start": {
 					"x": 0.0,
 					"y": 0.0
 				},
+				"starts": [],
 				"type": "code",
+				"until_goal": false,
 				"walls": []
 			},
 			"default_answer": "",
@@ -1974,7 +1982,7 @@
 							"value": "move"
 						},
 						{
-							"label": "Sterne sammeln und Ziel erreichen",
+							"label": "Zitronen sammeln und Ziel erreichen",
 							"value": "collect"
 						},
 						{
@@ -1982,7 +1990,7 @@
 							"value": "debug"
 						},
 						{
-							"label": "Mit Schleife lösen",
+							"label": "Mit Wiederhole-Block lösen",
 							"value": "loop"
 						},
 						{
@@ -2050,12 +2058,48 @@
 					]
 				},
 				{
+					"default": "turn",
+					"key": "controls",
+					"kind": "dropdown",
+					"label": "Steuerung",
+					"options": [
+						{
+							"label": "Drehen (Links/Rechts)",
+							"value": "turn"
+						},
+						{
+							"label": "Richtungspfeile",
+							"value": "absolute"
+						}
+					]
+				},
+				{
+					"default": true,
+					"key": "loops",
+					"kind": "bool",
+					"label": "Wiederhole-Block erlauben"
+				},
+				{
+					"default": false,
+					"key": "until_goal",
+					"kind": "bool",
+					"label": "Block „Wiederhole bis Ziel“ erlauben"
+				},
+				{
 					"default": 8.0,
 					"key": "max_commands",
 					"kind": "int",
 					"label": "Maximale Befehle",
 					"max": 20.0,
 					"min": 1.0
+				},
+				{
+					"default": 0.0,
+					"key": "function_limit",
+					"kind": "int",
+					"label": "Zauberspruch: Befehle (0 = kein Zauberspruch)",
+					"max": 6.0,
+					"min": 0.0
 				}
 			],
 			"type_label": "Programmieraufgabe (FillCode)"

@@ -27,8 +27,8 @@ func _run() -> void:
 	await process_frame
 
 	var catalog: Array = reward.call("get_catalog")
-	if catalog.size() != 40:
-		_errors.append("Katalog hat %d statt 40 Sticker." % catalog.size())
+	if catalog.size() != 44:
+		_errors.append("Katalog hat %d statt 44 Sticker." % catalog.size())
 	for entry in catalog:
 		var art := str((entry as Dictionary).get("art", ""))
 		if art.is_empty() or not ResourceLoader.exists(art):
@@ -65,6 +65,34 @@ func _run() -> void:
 		_errors.append("Mathe-Meister wurde nicht freigeschaltet.")
 	if int(coins.call("get_coins")) <= before_mastery:
 		_errors.append("Meister-Sticker hat keine Münzen gegeben.")
+
+	# Code-Sterne: erst wenn jeder Code-Abschnitt der Klasse 25+ Sterne hat.
+	var loader: Variant = load("res://src/subjects/fill_code/CodeLessonLoader.gd")
+	var sections: int = int(loader.call("get_section_count", 1))
+	var last_tasks: Array = []
+	for section_index in sections:
+		var tasks: Array = loader.call("load_tasks", 1, section_index)
+		last_tasks = tasks
+		for index in tasks.size():
+			# 8 Level mit 3 Sternen = 24 → noch zu wenig; der Rest kommt unten.
+			save.call("submit_code_stars", str((tasks[index] as Dictionary).get("id", "")), 3 if index < 8 else 0)
+	reward.call("check_code_star_stickers", 1)
+	if bool(reward.call("has_sticker", "code_stars_k1")):
+		_errors.append("Code-Sterne K1 schon mit 24 Sternen je Abschnitt freigeschaltet.")
+	var before_stars := int(coins.call("get_coins"))
+	for section_index in sections:
+		var tasks: Array = loader.call("load_tasks", 1, section_index)
+		save.call("submit_code_stars", str((tasks[8] as Dictionary).get("id", "")), 1)
+	if bool(reward.call("check_code_star_stickers", 1)) == false or not bool(reward.call("has_sticker", "code_stars_k1")):
+		_errors.append("Code-Sterne K1 wird mit 25 Sternen je Abschnitt nicht freigeschaltet.")
+	if int(coins.call("get_coins")) != before_stars + 5:
+		_errors.append("Code-Sterne K1 hat nicht 5 Münzen gegeben (%d)." % (int(coins.call("get_coins")) - before_stars))
+	if bool(reward.call("check_code_star_stickers", 1)) or int(coins.call("get_coins")) != before_stars + 5:
+		_errors.append("Code-Sterne K1 wird doppelt ausgezahlt.")
+	if bool(reward.call("has_sticker", "code_stars_k2")):
+		_errors.append("Code-Sterne K2 wird ohne Sterne freigeschaltet.")
+	if last_tasks.is_empty():
+		_errors.append("Klasse 1 hat keine Code-Level.")
 
 	# Migration: alte Abschnitts-Sticker dürfen Sets freischalten, aber keine
 	# Münzen rückwirkend gutschreiben und nicht als neu erscheinen.

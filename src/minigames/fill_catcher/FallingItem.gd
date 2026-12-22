@@ -1,16 +1,15 @@
 class_name FallingItem
 extends Control
 
-enum Kind { LEMON, STAR, COIN, GOLDEN, OBSTACLE }
+enum Kind { LEMON, STAR, COIN, GOLDEN, CLOCK, RARE_CLOCK, OBSTACLE }
 
+const LEMON_TEXTURE := preload("res://assets/ui/minigames/sprites/item_lemon.png")
+const STAR_TEXTURE := preload("res://assets/ui/minigames/sprites/item_star.png")
 const COIN_TEXTURE := preload("res://assets/ui/minigames/sprites/item_coin.png")
 const OBSTACLE_TEXTURE := preload("res://assets/ui/minigames/sprites/item_obstacle.png")
 const GOLDEN_TEXTURE := preload("res://assets/ui/minigames/sprites/item_golden.png")
-const LEMON_COLOR := Color("#FFE14D")
-const LEMON_OUTLINE := Color("#C99A00")
-const LEMON_LEAF := Color("#4CAF50")
-const STAR_COLOR := Color("#FFD54F")
-const STAR_OUTLINE := Color("#B8860B")
+const CLOCK_TEXTURE := preload("res://assets/ui/minigames/sprites/item_clock.png")
+const RARE_CLOCK_TEXTURE := preload("res://assets/ui/minigames/sprites/item_clock_rare.png")
 
 var kind: Kind = Kind.LEMON
 var points := 1
@@ -54,6 +53,10 @@ func _draw() -> void:
 		glow = Color(1.0, 0.2, 0.2, 0.10)
 	elif kind == Kind.GOLDEN:
 		glow = Color(1.0, 0.85, 0.25, 0.20)
+	elif kind == Kind.CLOCK:
+		glow = Color(1.0, 0.92, 0.55, 0.20)
+	elif kind == Kind.RARE_CLOCK:
+		glow = Color(0.76, 0.56, 1.0, 0.28)
 	draw_circle(center, radius * 1.18, glow)
 	match kind:
 		Kind.LEMON:
@@ -64,24 +67,27 @@ func _draw() -> void:
 			_draw_coin(center)
 		Kind.GOLDEN:
 			_draw_golden(center)
+		Kind.CLOCK:
+			_draw_clock(center)
+		Kind.RARE_CLOCK:
+			_draw_rare_clock(center)
 		Kind.OBSTACLE:
 			_draw_obstacle(center)
 
 
 func _draw_lemon(center: Vector2) -> void:
-	var body_radius := radius * 0.82
-	draw_circle(center, body_radius, LEMON_COLOR)
-	draw_arc(center, body_radius, 0.0, TAU, 40, LEMON_OUTLINE, 2.0)
-	draw_circle(center + Vector2(-radius * 0.28, -radius * 0.28), radius * 0.2, Color(1, 1, 1, 0.6))
-	draw_circle(center + Vector2(radius * 0.34, -radius * 0.58), radius * 0.2, LEMON_LEAF)
+	# Handgezeichnete Zitrone (1 Punkt, Sound mg_catch_lemon).
+	var draw_height := radius * 2.7
+	var draw_width := draw_height * (96.0 / 185.0)
+	var rect := Rect2(center - Vector2(draw_width, draw_height) * 0.5, Vector2(draw_width, draw_height))
+	draw_texture_rect(LEMON_TEXTURE, rect, false)
 
 
 func _draw_star(center: Vector2) -> void:
-	var points := _star_points(center, radius, radius * 0.46, 5)
-	draw_colored_polygon(points, STAR_COLOR)
-	var outline := points.duplicate()
-	outline.append(points[0])
-	draw_polyline(outline, STAR_OUTLINE, 2.0)
+	# Handgezeichneter Stern (2 Punkte, Sound mg_catch_star).
+	var draw_size := radius * 2.35
+	var rect := Rect2(center - Vector2(draw_size, draw_size) * 0.5, Vector2(draw_size, draw_size))
+	draw_texture_rect(STAR_TEXTURE, rect, false)
 
 
 func _draw_coin(center: Vector2) -> void:
@@ -104,19 +110,24 @@ func _draw_golden(center: Vector2) -> void:
 	draw_texture_rect(GOLDEN_TEXTURE, rect, false)
 
 
+func _draw_clock(center: Vector2) -> void:
+	# Handgezeichnete Uhr des Projektauftraggebers als Zeit-Bonus (+2 s).
+	var draw_size := radius * 2.5
+	var rect := Rect2(center - Vector2(draw_size, draw_size) * 0.5, Vector2(draw_size, draw_size))
+	draw_texture_rect(CLOCK_TEXTURE, rect, false)
+
+
+func _draw_rare_clock(center: Vector2) -> void:
+	# Seltene handgezeichnete Uhr (+10 s Extrazeit, +1 Punkt).
+	var draw_height := radius * 2.7
+	var draw_width := draw_height * (128.0 / 166.0)
+	var rect := Rect2(center - Vector2(draw_width, draw_height) * 0.5, Vector2(draw_width, draw_height))
+	draw_texture_rect(RARE_CLOCK_TEXTURE, rect, false)
+
+
 func _draw_obstacle(center: Vector2) -> void:
 	# Handgezeichnete Bombe des Projektauftraggebers als Hindernis.
 	var draw_height := radius * 2.6
 	var draw_width := draw_height * (128.0 / 176.0)
 	var rect := Rect2(center - Vector2(draw_width, draw_height) * 0.5, Vector2(draw_width, draw_height))
 	draw_texture_rect(OBSTACLE_TEXTURE, rect, false)
-
-
-func _star_points(center: Vector2, outer_radius: float, inner_radius: float, count: int) -> PackedVector2Array:
-	var points := PackedVector2Array()
-	var step := PI / float(count)
-	for index in count * 2:
-		var angle := -PI * 0.5 + step * float(index)
-		var current_radius := outer_radius if index % 2 == 0 else inner_radius
-		points.append(center + Vector2(cos(angle), sin(angle)) * current_radius)
-	return points

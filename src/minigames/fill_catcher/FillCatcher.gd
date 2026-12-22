@@ -7,6 +7,8 @@ const MAIN_SCENE := "res://main.tscn"
 const HUB_SCENE := "res://src/core_ui/MinigameHubScreen.tscn"
 const HIGHSCORE_ID := "fill_catcher"
 const GAME_DURATION := 30.0
+const TIME_BONUS := 2.0
+const RARE_TIME_BONUS := 10.0
 const MAX_LIVES := 3
 const PLAYER_SIZE := Vector2(100, 100)
 const PLAYER_SPEED := 660.0
@@ -122,8 +124,7 @@ func _ready() -> void:
 
 func _style_ui() -> void:
 	FillTheme.apply_button_skin(back_button, FillTheme.WHITE, FillTheme.TEAL_DEEP, 27)
-	back_button.add_theme_font_override("font", FillTheme.bold_font())
-	back_button.add_theme_font_size_override("font_size", 28)
+	GameKit.add_home_icon(back_button)
 	FillTheme.style_title(overlay_title, 34, FillTheme.TEAL_DEEP)
 	FillTheme.style_label(overlay_message, 18, FillTheme.INK, false)
 	FillTheme.style_title(overlay_score, 30, FillTheme.TEAL_DEEP)
@@ -176,6 +177,8 @@ func _reset_game() -> void:
 	_score = 0
 	_lives = MAX_LIVES
 	_time_left = GAME_DURATION
+	if _time_bar != null:
+		_time_bar.max_value = GAME_DURATION
 	_elapsed = 0.0
 	_combo = 0
 	_best_combo = 0
@@ -250,12 +253,16 @@ func _update_player(delta: float) -> void:
 func _spawn_item() -> void:
 	var roll := _rng.randf()
 	var kind := FallingItem.Kind.LEMON
-	if roll < 0.40:
+	if roll < 0.31:
 		kind = FallingItem.Kind.LEMON
-	elif roll < 0.62:
+	elif roll < 0.49:
 		kind = FallingItem.Kind.STAR
-	elif roll < 0.74:
+	elif roll < 0.60:
 		kind = FallingItem.Kind.COIN
+	elif roll < 0.72:
+		kind = FallingItem.Kind.CLOCK if _elapsed > 1.5 else FallingItem.Kind.LEMON
+	elif roll < 0.75:
+		kind = FallingItem.Kind.RARE_CLOCK if _elapsed > 5.0 else FallingItem.Kind.LEMON
 	elif roll < 0.80:
 		kind = FallingItem.Kind.GOLDEN if _elapsed > 6.0 else FallingItem.Kind.LEMON
 	else:
@@ -269,6 +276,10 @@ func _spawn_item() -> void:
 		FallingItem.Kind.COIN:
 			item_radius = 22.0
 		FallingItem.Kind.GOLDEN:
+			item_radius = 27.0
+		FallingItem.Kind.CLOCK:
+			item_radius = 26.0
+		FallingItem.Kind.RARE_CLOCK:
 			item_radius = 27.0
 		FallingItem.Kind.OBSTACLE:
 			item_radius = 28.0
@@ -340,16 +351,34 @@ func _handle_catch(item: FallingItem) -> void:
 			burst_color = Color("#FFC928")
 		FallingItem.Kind.GOLDEN:
 			burst_color = Color("#FFD700")
-	GameFx.burst(game_area, center, burst_color, 12, 180.0, 4.0)
+		FallingItem.Kind.CLOCK:
+			burst_color = Color("#FFE7A3")
+		FallingItem.Kind.RARE_CLOCK:
+			burst_color = Color("#D8B4FE")
+	var burst_count := 20 if item.kind == FallingItem.Kind.RARE_CLOCK else 12
+	GameFx.burst(game_area, center, burst_color, burst_count, 180.0, 4.0)
 	if item.kind == FallingItem.Kind.COIN:
 		SFXManager.play("mg_coin")
 	elif item.kind == FallingItem.Kind.GOLDEN:
 		SFXManager.play("mg_golden")
+	elif item.kind == FallingItem.Kind.CLOCK or item.kind == FallingItem.Kind.RARE_CLOCK:
+		SFXManager.play("mg_time")
 	elif item.kind == FallingItem.Kind.STAR:
 		SFXManager.play("mg_catch_star")
 	else:
 		SFXManager.play("mg_catch_lemon")
 	_spawn_floating_points(center, points)
+	if item.kind == FallingItem.Kind.CLOCK or item.kind == FallingItem.Kind.RARE_CLOCK:
+		var rare_clock := item.kind == FallingItem.Kind.RARE_CLOCK
+		var time_bonus := RARE_TIME_BONUS if rare_clock else TIME_BONUS
+		_time_left += time_bonus
+		if _time_bar != null:
+			_time_bar.max_value = maxf(GAME_DURATION, _time_left)
+		_update_hud()
+		GameFx.floating_text(game_area, center + Vector2(0, -30), "Zeit +%d" % int(time_bonus), FillTheme.SUCCESS, 20)
+		if rare_clock:
+			GameFx.floating_text(game_area, center + Vector2(0, -58), "Seltene Uhr!", Color("#B388FF"), 18)
+		GameFx.pulse(time_label, Vector2(1.18, 1.18), 0.1)
 	if item.kind == FallingItem.Kind.GOLDEN:
 		if _lives < MAX_LIVES:
 			_lives += 1
@@ -480,9 +509,9 @@ func _configure_overlay_content(mode: String) -> void:
 			var use_tilt := _tilt_supported and _tilt_active
 			if coins > 0:
 				if use_tilt:
-					overlay_message.text = "Ziehe Fill, nutze die Pfeile oder neige dein Gerät nach links und rechts. Fange Zitronen, Sterne und Münzen und weiche den Stacheln aus! 30 Sekunden oder 3 Leben."
+					overlay_message.text = "Ziehe Fill, nutze die Pfeile oder neige dein Gerät nach links und rechts. Fange Zitronen, Sterne, Münzen und Uhren für Extrazeit (seltene Uhr: +10 s) und weiche den Bomben aus! 30 Sekunden oder 3 Leben."
 				else:
-					overlay_message.text = "Ziehe Fill mit dem Finger nach links und rechts. Fange Zitronen, Sterne und Münzen und weiche den Stacheln aus! 30 Sekunden oder 3 Leben."
+					overlay_message.text = "Ziehe Fill mit dem Finger nach links und rechts. Fange Zitronen, Sterne, Münzen und Uhren für Extrazeit (seltene Uhr: +10 s) und weiche den Bomben aus! 30 Sekunden oder 3 Leben."
 				primary_button.text = "Spielen (eine Münze)"
 			else:
 				overlay_message.text = "Du brauchst eine Münze für einen Versuch. Verdiene sie in einer Lektion."
@@ -493,16 +522,16 @@ func _configure_overlay_content(mode: String) -> void:
 					GameKit.add_tutorial(
 						vbox,
 						"tilt",
-						["Gerät neigen", "Alternativ ziehen", "Stacheln meiden"],
-						"Neige dein Gerät nach links und rechts, um Fill zu bewegen. Du kannst Fill auch mit dem Finger ziehen oder die Pfeile nutzen. Fange Zitronen, Sterne und Münzen und weiche den Stacheln aus. Eine Münze pro Versuch.",
+						["Gerät neigen", "Uhr gibt Extrazeit", "Bomben meiden"],
+						"Neige dein Gerät nach links und rechts, um Fill zu bewegen. Du kannst Fill auch mit dem Finger ziehen oder die Pfeile nutzen. Fange Zitronen, Sterne, Münzen und Uhren für mehr Zeit – die seltene Uhr gibt +10 Sekunden – und weiche den Bomben aus. Eine Münze pro Versuch.",
 						overlay_highscore
 					)
 				else:
 					GameKit.add_tutorial(
 						vbox,
 						"drag",
-						["Finger ziehen", "Gute Sachen fangen", "Stacheln meiden"],
-						"Ziehe Fill mit dem Finger nach links und rechts. Fange Zitronen, Sterne und Münzen und weiche den Stacheln aus. Du hast 30 Sekunden oder drei Leben. Eine Münze pro Versuch.",
+						["Finger ziehen", "Uhr gibt Extrazeit", "Bomben meiden"],
+						"Ziehe Fill mit dem Finger nach links und rechts. Fange Zitronen, Sterne, Münzen und Uhren für mehr Zeit – die seltene Uhr gibt +10 Sekunden – und weiche den Bomben aus. Du hast 30 Sekunden oder drei Leben. Eine Münze pro Versuch.",
 						overlay_highscore
 					)
 	_fill_primary_style(coins)

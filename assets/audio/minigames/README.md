@@ -31,6 +31,7 @@ UI nicht überschreiben. `SFXManager` sucht zuerst in diesem Ordner.
 | `mg_error.ogg` | Fill Catcher: letztes Leben verloren | 0,58 s |
 | `mg_fever.ogg` | Fill Catcher: Fieber-Modus | 0,82 s |
 | `mg_fanfare.ogg` | Fill Catcher: Zeit-um-Fanfare | 1,55 s |
+| `mg_time.ogg` | Fill Catcher: Zeituhr (+2 s) / seltene Uhr (+10 s) | 0,55 s |
 
 - **Lautstärke:** über `SFXManager.set_volume()` (`settings.sfx_volume`),
   wie alle Systemtöne. Spitzenpegel ca. −3 bis −5 dBFS.

@@ -1,29 +1,29 @@
 # Release-Vorbereitung (P0)
 
-Diese Datei ist die Abhakliste für die Veröffentlichung. Stand: 19.12.2026.
+Diese Datei ist die Abhakliste für die Veröffentlichung. Stand: 23.12.2026.
 
 ## Status
 
 | Punkt | Status | Nachweis / nächster Schritt |
 |---|---|---|
-| Git-Repository | **erledigt** | `origin` = GitHub; 1.4.0 veröffentlicht (Tag `v1.4.0`) |
-| GitHub-Release | **erledigt** | <https://github.com/antopelllo/fill/releases/tag/v1.4.0> mit APK, AAB, itch-ZIP und SHA256 |
+| Git-Repository | **erledigt** | `origin` = GitHub; 1.5.0 veröffentlicht (Tag `v1.5.0`) |
+| GitHub-Release | **erledigt** | <https://github.com/antopelllo/fill/releases/tag/v1.5.0> mit APK, AAB, F-Droid-APK, itch-ZIP und SHA256 |
 | Web-Export-Hänger | **erledigt** | Export nach `/tmp` und `build/web/` je 2–3 s, Exit 0; Bauskript prüft jetzt zusätzlich die Artefakte |
-| Web-Build | **erledigt** | 118 MB permissiv (1.4.0, Browser-TTS), itch-ZIP 87 MB; Piper-Medium optional über `tools/build_web.sh` (GPLv3-Quellenangebot) |
+| Web-Build | **erledigt** | 120 MB permissiv (1.5.0, Browser-TTS), itch-ZIP 88 MB; Piper-Medium optional über `tools/build_web.sh` (GPLv3-Quellenangebot) |
 | Lizenz-/Credits-Bildschirm | **erledigt** | Elternbereich → „Über Fill & Lizenzen“, `tools/check_credits.gd` grün |
-| Versionsnummer | **erledigt** | `application/config/version="1.4.0"`, versionCode 12, im Credits-Screen sichtbar |
+| Versionsnummer | **erledigt** | `application/config/version="1.5.0"`, versionCode 13, im Credits-Screen sichtbar |
 | Herkunfts-/Lizenznachweis | **aktualisiert** | `ASSET_PROVENANCE.md` und `LICENSES/ART-ASSETS.md` auf FAL 1.0; separate Client-Freigabe für die gelieferten Aquarelle weiterhin einholen |
 | Android-Gerätetest | **offen** | Checkliste unten, Gerät per `adb` anschließen |
 | Android-Gradle-Vorlage | **erledigt** | `tools/install_android_template.sh` (entpackt `android_source.zip`, setzt `android/.build_version`) |
 | Release-Keystore | **erledigt (lokal)** | `~/.config/fill/fill-release.keystore`, Alias `fill`, Passwort separat; **sichern** |
-| Release-APK | **erledigt** | `dist/fill-1.4.0/fill-1.4.0-release.apk` (104 MB), `apksigner` gültig |
-| Play-AAB | **gebaut, wartet auf Upload** | `dist/fill-1.4.0/fill-1.4.0-play.aab` (103 MB), `jarsigner` gültig; Upload im Play-Login |
-| F-Droid-APK | **erledigt** | `dist/fill-1.4.0/fill-1.4.0-fdroid-unsigned.apk` (103 MB) |
-| itch.io-Web-ZIP | **erledigt** | `dist/fill-1.4.0/fill-1.4.0-itch-web.zip` (87 MB, `index.html` im Root) |
+| Release-APK | **erledigt** | `dist/fill-1.5.0/fill-1.5.0-release.apk` (105 MB), `apksigner` gültig |
+| Play-AAB | **gebaut, wartet auf Upload** | `dist/fill-1.5.0/fill-1.5.0-play.aab` (105 MB), `jarsigner` gültig; Upload im Play-Login |
+| F-Droid-APK | **erledigt** | `dist/fill-1.5.0/fill-1.5.0-fdroid-unsigned.apk` (105 MB) |
+| itch.io-Web-ZIP | **erledigt** | `dist/fill-1.5.0/fill-1.5.0-itch-web.zip` (88 MB, `index.html` im Root) |
 | itch.io-Seite | **veröffentlicht** | https://fill-a-gab-games.itch.io/fill-lernabenteuer |
-| itch.io 1.4.0 | **erledigt** | butler: `html5` (#2781627) und `android` (#2781630) auf 1.4.0 |
-| Store-Metadaten | **aktualisiert** | 16 neue Produkt-Screenshots (1280×720) in `store/` + `docs/`, Texte in `docs/STORE_LISTING.md`, Feature-Grafik/itch-Cover mit Wimmelwelt; Versionsangaben auf 1.4.0. itch-Seitentext, Galerie und Cover müssen im itch-Dashboard manuell übernommen werden (butler lädt nur Builds). |
-| F-Droid-Metadaten | **aktualisiert, Einreichung offen** | `fdroid/org.fill.learning.yml` auf 1.4.0/`v1.4.0`, versionCode 12; RFP #4891 kommentieren bzw. fdroiddata-MR stellen (GitLab-Login); Text in `docs/FDROID_SUBMISSION.md` |
+| itch.io 1.5.0 | **erledigt** | butler: `html5` (#2781627) und `android` (#2781630) auf 1.5.0; Beschreibung auf 1.5.0 aktualisiert (Wimmelwelt, FillCode, Handzeichnungen, 44 Sticker) |
+| Store-Metadaten | **aktualisiert** | 16 Produkt-Screenshots (1280×720) in `store/` + `docs/`, Texte in `docs/STORE_LISTING.md` auf 1.5.0 (inkl. Wimmelwelt, FillCode, Handzeichnungen, 44 Sticker); Feature-Grafik/itch-Cover mit Wimmelwelt. itch-Seitentext auf 1.5.0 aktualisiert. |
+| F-Droid-Metadaten | **aktualisiert, Einreichung offen** | `fdroid/org.fill.learning.yml` auf 1.5.0/`v1.5.0`, versionCode 13; RFP #4891 kommentieren bzw. fdroiddata-MR stellen (GitLab-Login); Text in `docs/FDROID_SUBMISSION.md` |
 | Markenrecherche „Fill“ | **offen** | Recherche links unten, vor kommerzieller Veröffentlichung |
 | Content-Updates | **erledigt** | Offline-Pakete, Import im Elternbereich; `CONTENT_UPDATES.md` |
 
@@ -66,7 +66,7 @@ tools/build_android_release.sh
 
 # Alle Upload-Dateien auf einmal:
 GODOT_BIN=/pfad/zu/godot tools/package_releases.sh
-# → dist/fill-1.4.0/ (APK, AAB, F-Droid-APK, itch-ZIP, SHA256)
+# → dist/fill-1.5.0/ (APK, AAB, F-Droid-APK, itch-ZIP, SHA256)
 ```
 
 Das Skript übergibt die Zugangsdaten nur über die von Godot unterstützten
@@ -90,18 +90,18 @@ jarsigner -verify -verbose build/android/fill-release.aab | head
 keytool -printcert -jarfile build/android/fill-release.aab
 ```
 
-### Getestet am 17.12.2026
+### Getestet am 23.12.2026
 
 - Vorlage installiert, `android/.build_version` = `4.7.2.stable`.
-- Signiertes AAB mit Release-Keystore gebaut (`fill-1.4.0-play.aab`, 103 MB).
+- Signiertes AAB mit Release-Keystore gebaut (`fill-1.5.0-play.aab`, 105 MB).
 - `jarsigner -verify`: gültig; `apksigner verify` für die Release-APK: gültig.
-- Package `org.fill.learning`, versionCode 12, versionName 1.4.0,
+- Package `org.fill.learning`, versionCode 13, versionName 1.5.0,
   minSdk 24, targetSdk 36.
 
 ## 3. Google-Play-Pflichten
 
 - [ ] `version/code` erhöht, `version/name` gesetzt
-      (`tools/bump_app_version.sh 1.4.0 12`).
+      (`tools/bump_app_version.sh 1.5.0 13`).
 - [ ] Content-Pakete für dieses Release geprüft (`CONTENT_UPDATES.md` §5).
 - [ ] Datenschutzerklärung: keine Datenerhebung, keine Netzwerkberechtigung,
       Daten bleiben lokal (`user://save_data.json`).

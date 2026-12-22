@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "total": 40,
+  "total": 44,
   "grade_labels": [
     "Vorschule",
     "Klasse 1",
@@ -545,6 +545,58 @@
       "rarity": "legendary",
       "coins": 30,
       "art": "res://assets/ui/stickers/mastery_medien.png"
+    },
+    {
+      "id": "code_stars_k1",
+      "kind": "code_stars",
+      "subject_key": "code",
+      "subject_id": "fill_code",
+      "grade": 1,
+      "min_stars": 25,
+      "title": "Code-Sterne · Klasse 1",
+      "short_title": "Sterne K1",
+      "rarity": "rare",
+      "coins": 5,
+      "art": "res://assets/ui/stickers/code_stars_k1.png"
+    },
+    {
+      "id": "code_stars_k2",
+      "kind": "code_stars",
+      "subject_key": "code",
+      "subject_id": "fill_code",
+      "grade": 2,
+      "min_stars": 25,
+      "title": "Code-Sterne · Klasse 2",
+      "short_title": "Sterne K2",
+      "rarity": "rare",
+      "coins": 5,
+      "art": "res://assets/ui/stickers/code_stars_k2.png"
+    },
+    {
+      "id": "code_stars_k3",
+      "kind": "code_stars",
+      "subject_key": "code",
+      "subject_id": "fill_code",
+      "grade": 3,
+      "min_stars": 25,
+      "title": "Code-Sterne · Klasse 3",
+      "short_title": "Sterne K3",
+      "rarity": "legendary",
+      "coins": 5,
+      "art": "res://assets/ui/stickers/code_stars_k3.png"
+    },
+    {
+      "id": "code_stars_k4",
+      "kind": "code_stars",
+      "subject_key": "code",
+      "subject_id": "fill_code",
+      "grade": 4,
+      "min_stars": 25,
+      "title": "Code-Sterne · Klasse 4",
+      "short_title": "Sterne K4",
+      "rarity": "legendary",
+      "coins": 5,
+      "art": "res://assets/ui/stickers/code_stars_k4.png"
     }
   ]
 }

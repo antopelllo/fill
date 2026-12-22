@@ -6,6 +6,12 @@ cremefarbene Flächen, dunkle Petrol-Kontur, kleine Farbakzente. Sie werden
 bewusst mit Pillow gezeichnet, damit sie reproduzierbar bleiben und nicht als
 Text oder UI in einen Hintergrund gebacken werden.
 
+Hinweis: Die inzwischen handgezeichneten Modul-Icons (bug, chat, clock,
+copyright, flag, heart, key, loop, magnifier, media, megaphone, photo,
+shield), die beiden Badges (check, lock) und der Blattzweig
+(`decor/leaf_sprig.png`) werden hier bewusst nicht mehr erzeugt, damit ein
+erneuter Lauf die Handzeichnungen nicht überschreibt.
+
 Aufruf:
     python3 tools/generate_fuehrerschein_icons.py
 """
@@ -402,8 +408,9 @@ def decor_node_glow() -> Image.Image:
 
 
 DECOR_OUT = ROOT / "assets" / "ui" / "fuehrerschein" / "decor"
+# `leaf_sprig` ist eine Handzeichnung vom Projektauftraggeber; die Funktion
+# bleibt als Nachweis erhalten, wird aber nicht mehr ausgegeben.
 DECOR = {
-    "leaf_sprig": decor_leaf_sprig,
     "node_glow": decor_node_glow,
 }
 
@@ -427,35 +434,23 @@ def badge_lock() -> Image.Image:
     return im
 
 
+# Handgezeichnete Ersetzungen (liegen unter assets/ui/fuehrerschein/):
+# icons/{bug,chat,clock,copyright,flag,heart,key,loop,magnifier,media,megaphone,photo,shield}.png
+# und badges/{check,lock}.png. Die alten Pillow-Funktionen bleiben als Nachweis
+# erhalten, werden aber nicht mehr in die Ausgabemengen aufgenommen.
 ICONS = {
-    "media": icon_media,
-    "photo": icon_photo,
-    "heart": icon_heart,
-    "shield": icon_shield,
-    "megaphone": icon_megaphone,
-    "clock": icon_clock,
-    "key": icon_key,
-    "chat": icon_chat,
-    "magnifier": icon_magnifier,
-    "copyright": icon_copyright,
     "robot": icon_robot,
     "path": icon_path,
     "river": icon_river,
     "spring": icon_spring,
-    "loop": icon_loop,
-    "bug": icon_bug,
     "puzzle": icon_puzzle,
     "star": icon_star,
     "wall": icon_wall,
     "gear": icon_gear,
-    "flag": icon_flag,
     "target": icon_target,
 }
 
-BADGES = {
-    "check": badge_check,
-    "lock": badge_lock,
-}
+BADGES = {}
 
 
 def main() -> None:
@@ -473,8 +468,10 @@ def main() -> None:
     for name, builder in DECOR.items():
         builder().save(DECOR_OUT / f"{name}.png", optimize=True)
         print("  " + str((DECOR_OUT / f"{name}.png").relative_to(ROOT)))
-    icon_play().save(ROOT / "assets" / "ui" / "fuehrerschein" / "play.png", optimize=True)
-    print("  assets/ui/fuehrerschein/play.png")
+    play_out = ROOT / "assets" / "alt" / "ui" / "fuehrerschein" / "play.png"
+    play_out.parent.mkdir(parents=True, exist_ok=True)
+    icon_play().save(play_out, optimize=True)
+    print("  assets/alt/ui/fuehrerschein/play.png")
     print(f"generate_fuehrerschein_icons: {len(ICONS)} Icons + {len(BADGES)} Badges + {len(DECOR)} Deko-Assets geschrieben")
 
 

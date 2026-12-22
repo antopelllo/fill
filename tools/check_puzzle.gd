@@ -7,7 +7,8 @@ extends SceneTree
 # - Geräusch zu Bild baut Zieh-Feld und Tierstimmen-Button,
 # - der Mathe-Generator erzeugt alle neuen Puzzle-Abschnitte,
 # - die Aufgabenkarte bleibt in jeder Puzzle-Art innerhalb des Hauptbereichs
-#   und verdeckt weder Seitenleiste noch Ziel-Leiste (Layout-Rückkopplung).
+#   und verdeckt weder Seitenleiste noch Bildschirmrand; die frühere untere
+#   Übungsziel-Leiste ist entfernt (Tagesziel steht im Hauptmenü).
 #
 # Aufruf:
 #   FILL_SAVE_DIR=/tmp/fill-puzzle godot --headless --path . \
@@ -305,9 +306,10 @@ func _check_layout(shell: Node, label: String) -> void:
 	var main := shell.get_node_or_null("Main") as Control
 	var card := shell.get_node_or_null("Main/HBox/TaskColumn/TaskCard") as Control
 	var mascot := shell.get_node_or_null("Main/HBox/MascotColumn") as Control
-	var goal := shell.get_node_or_null("GoalBar") as Control
 	var root_control := shell as Control
-	if main == null or card == null or mascot == null or goal == null or root_control == null:
+	if shell.get_node_or_null("GoalBar") != null:
+		_fail("%s: untere Übungsziel-Leiste ist noch vorhanden." % label)
+	if main == null or card == null or mascot == null or root_control == null:
 		_fail("%s: Layout-Knoten fehlen." % label)
 		return
 	var max_main_height := root_control.size.y - main.offset_top + main.offset_bottom
@@ -315,12 +317,11 @@ func _check_layout(shell: Node, label: String) -> void:
 		_fail("%s: Hauptbereich wächst über den Bildschirm (%d > %d px)." % [label, int(main.size.y), int(max_main_height)])
 	var card_rect := card.get_global_rect()
 	var main_rect := main.get_global_rect()
-	var goal_rect := goal.get_global_rect()
 	var mascot_rect := mascot.get_global_rect()
 	if card_rect.position.y < main_rect.position.y - 1.0 or card_rect.end.y > main_rect.end.y + 1.0:
 		_fail("%s: Aufgabenkarte verlässt den Hauptbereich." % label)
-	if card_rect.end.y > goal_rect.position.y + 1.0:
-		_fail("%s: Aufgabenkarte verdeckt die Ziel-Leiste." % label)
+	if card_rect.end.y > root_control.get_global_rect().end.y + 1.0:
+		_fail("%s: Aufgabenkarte verlässt den Bildschirm." % label)
 	if card_rect.end.x > mascot_rect.position.x + 1.0:
 		_fail("%s: Aufgabenkarte verdeckt die Seitenleiste." % label)
 
