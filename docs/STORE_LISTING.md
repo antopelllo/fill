@@ -161,6 +161,9 @@ Für Play (maximal 8 pro Gerätetyp) empfiehlt sich die Auswahl 01, 07, 13, 02,
 
 **Titel:** Fill – Lernabenteuer
 
+**Tagline (max. 120 Zeichen, itch.io-Feld „Short description“):**
+Offline-Lern-App für Vorschule bis Klasse 4: Fills Wimmelwelt, sechs Fächer, handgezeichnete Minigames – werbefrei.
+
 **Kurzbeschreibung:**
 
 > Offline-Lern-App für Vorschule bis Klasse 4 mit **Fills Wimmelwelt**:

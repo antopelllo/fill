@@ -25,8 +25,8 @@ Für Release/Aktualisierung/Uploads: `MAINTENANCE.md` (Abhakliste).
 - **Organe-Puzzle handgezeichnet (22.12.2026):** Vier Teile des
   `place_parts`-Puzzles „Wo sitzen die Organe?“ (K2) sind durch die
   Zeichnungen des Projektauftraggebers ersetzt: `brain.png` (104×100),
-  `heart.png` (82×104), `lungs.png` (128×164) und `stomach.png` (116×70) unter
-  `assets/ui/place/organs/` (72×91, 120×154, 104×63). Originale unter
+  `heart.png` (72×91), `lungs.png` (120×154) und `stomach.png` (104×63) unter
+  `assets/ui/place/organs/`. Originale unter
   `assets/ui/source/organ_*_drawn_original.png` (MIT); alte Pillow-Teile unter
   `assets/alt/ui/place/organs/`. `board_organs.png` und `intestines.png`
   (Darm) bleiben unverändert, da für den Darm keine Zeichnung geliefert wurde;
@@ -1236,8 +1236,10 @@ ANDROID_HOME=/home/anto/Android/Sdk JAVA_HOME=/home/anto/android-studio/jbr \
     `FillTheme`-Tokens überführen; TaskGenerator/PackEditor funktional testen.
 11. **itch.io:** 1.5.0 ist per butler auf `html5` (#2781627) und `android`
     (#2781630) veröffentlicht; die Seite hat jetzt die aktuelle Beschreibung
-    (Wimmelwelt, FillCode, Handzeichnungen, 44 Sticker). Der frühere
-    403-Fehler vom 03.12.2026 trat bei 1.4.0/1.5.0 nicht mehr auf.
+    (Wimmelwelt, FillCode, Handzeichnungen, 44 Sticker), 16 neue Screenshots
+    in Reihenfolge 01–16, das Wimmelwelt-Cover und die Tags `wimmelbild` und
+    `lernspiel`. Der frühere 403-Fehler vom 03.12.2026 trat bei 1.4.0/1.5.0
+    nicht mehr auf.
 12. **Wimmelwelt (umgesetzt, fünf Launch-Szenen):** „Fills Wimmelwelt“ ist
     als Mini-Spiel und Aufgabentyp `wimmel` eingebaut: Suchen, Pan/Zoom,
     Wissenskarten mit TTS, Sterne/Münzen, Fortschritt, Fundbuch und die

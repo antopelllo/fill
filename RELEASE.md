@@ -21,7 +21,7 @@ Diese Datei ist die Abhakliste für die Veröffentlichung. Stand: 23.12.2026.
 | F-Droid-APK | **erledigt** | `dist/fill-1.5.0/fill-1.5.0-fdroid-unsigned.apk` (105 MB) |
 | itch.io-Web-ZIP | **erledigt** | `dist/fill-1.5.0/fill-1.5.0-itch-web.zip` (88 MB, `index.html` im Root) |
 | itch.io-Seite | **veröffentlicht** | https://fill-a-gab-games.itch.io/fill-lernabenteuer |
-| itch.io 1.5.0 | **erledigt** | butler: `html5` (#2781627) und `android` (#2781630) auf 1.5.0; Beschreibung auf 1.5.0 aktualisiert (Wimmelwelt, FillCode, Handzeichnungen, 44 Sticker) |
+| itch.io 1.5.0 | **erledigt** | butler: `html5` (#2781627) und `android` (#2781630) auf 1.5.0; Beschreibung auf 1.5.0 aktualisiert (Wimmelwelt, FillCode, Handzeichnungen, 44 Sticker), 16 neue Screenshots und Wimmelwelt-Cover hochgeladen, Tags um `wimmelbild`/`lernspiel` ergänzt |
 | Store-Metadaten | **aktualisiert** | 16 Produkt-Screenshots (1280×720) in `store/` + `docs/`, Texte in `docs/STORE_LISTING.md` auf 1.5.0 (inkl. Wimmelwelt, FillCode, Handzeichnungen, 44 Sticker); Feature-Grafik/itch-Cover mit Wimmelwelt. itch-Seitentext auf 1.5.0 aktualisiert. |
 | F-Droid-Metadaten | **aktualisiert, Einreichung offen** | `fdroid/org.fill.learning.yml` auf 1.5.0/`v1.5.0`, versionCode 13; RFP #4891 kommentieren bzw. fdroiddata-MR stellen (GitLab-Login); Text in `docs/FDROID_SUBMISSION.md` |
 | Markenrecherche „Fill“ | **offen** | Recherche links unten, vor kommerzieller Veröffentlichung |
