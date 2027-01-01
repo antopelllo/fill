@@ -81,6 +81,25 @@ Mathe, Deutsch, Englisch, Programmieren, Kinder, offline, werbefrei
 **Feature-Grafik:** `store/feature-graphic-1024x500.png` ·
 **Icon:** `store/icon-512.png`
 
+**Erklärung zu KI-Assets** (Store-Eintrag → Bewerten): „Assets nicht
+kennzeichnen“ – Fill enthält keine KI-generierten Grafiken.
+
+**Website:** https://antopelllo.github.io/fill/
+
+**Anmeldedaten (App-Inhalte):** „Ja“, Eintrag „Parent area PIN (set on first
+use)“, Text auf Englisch (max. 500 Zeichen):
+
+> No account or login needed. Offline learning app for preschool to grade 4:
+> no ads, no purchases, no payment or donation links, no internet permission.
+>
+> Only the parent area is locked: tap the lock icon at the top right of the
+> home screen. On first use you set the PIN yourself: enter any 4-digit PIN
+> (e.g. 1234) and repeat it. Behind it: settings, learning report, own-content
+> tools, credits.
+>
+> If asked for a child profile, enter any name and grade. Landscape, made for
+> tablets, runs on phones.
+
 **Video:** `store/video/fill-promo-1080p.mp4` auf YouTube hochladen
 (öffentlich oder „nicht gelistet“, Werbung aus, „speziell für Kinder“) und die
 URL unter „Haupt-Store-Eintrag → Video“ eintragen.
