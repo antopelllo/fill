@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fill – Lern-App für Vorschule bis Klasse 4</title>
+<meta name="description" content="Fill ist eine werbefreie, offline nutzbare Lern-App für Vorschule bis Klasse 4 – mit Fills Wimmelwelt, Lernbericht, sechs Fächern, eigenen Minigames und Musik. Quellcode offen (MIT), Inhalte unter CC BY-NC-SA 4.0.">
+<meta property="og:title" content="Fill – Lern-App mit Wimmelwelt für Vorschule bis Klasse 4">
+<meta property="og:description" content="Fills Wimmelwelt mit handgezeichneten Szenen, die beim Finden bunt werden, Hörsuche und Wimmel-Werkstatt; sechs Fächer, handgezeichnete Minigames, Lernbericht für Eltern – werbefrei, offline, Quellcode offen.">
+<meta property="og:image" content="https://antopelllo.github.io/fill/screenshots/07-wimmelwelt.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root { --teal:#0e4a55; --cream:#fffaf0; --ink:#122a30; --gold:#f6c453; --muted:#5b747b; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:"Noto Sans",system-ui,-apple-system,Segoe UI,sans-serif; color:var(--ink); background:var(--cream); line-height:1.6; }
+  .hero { background:var(--teal); color:var(--cream); padding:64px 20px 56px; }
+  .wrap { max-width:900px; margin:0 auto; }
+  h1 { font-size:clamp(40px,7vw,72px); margin:0 0 8px; }
+  .lead { font-size:clamp(18px,2.4vw,24px); color:#cfe7ea; margin:0 0 24px; }
+  .badge { display:inline-block; background:var(--gold); color:#3b2c05; font-weight:700; padding:6px 12px; border-radius:999px; font-size:.9rem; }
+  main { padding:40px 20px 70px; }
+  .grid { display:grid; gap:18px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); margin:24px 0; }
+  .card { background:#fff; border:1px solid #dbe7ea; border-radius:16px; padding:20px; }
+  .card h2 { margin:0 0 8px; color:var(--teal); font-size:1.15rem; }
+  .shots { margin:8px 0 40px; }
+  .shots h2 { color:var(--teal); font-size:clamp(26px,3.5vw,36px); margin:0 0 6px; }
+  .shots > p { margin:0 0 20px; color:var(--muted); }
+  .gallery { display:grid; gap:18px; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .shot { margin:0; background:#fff; border:1px solid #dbe7ea; border-radius:16px; overflow:hidden; box-shadow:0 10px 24px rgba(14,74,85,.08); }
+  .shot img { display:block; width:100%; height:auto; }
+  .shot figcaption { padding:12px 16px; font-size:.95rem; color:var(--muted); }
+  .shot.featured { grid-column:1 / -1; }
+  .shot.featured figcaption { font-size:1rem; }
+  @media (max-width:640px) { .gallery { grid-template-columns:1fr; } }
+  a { color:#0f5c68; }
+  .links a { display:inline-block; margin:6px 14px 6px 0; font-weight:600; color:var(--cream); text-decoration-color:rgba(255,250,240,.45); }
+  .links a:hover { color:var(--gold); }
+  footer { border-top:1px solid #dbe7ea; padding-top:18px; margin-top:36px; color:var(--muted); font-size:.9rem; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="wrap">
+    <span class="badge">Quellcode offen (MIT) · werbefrei · offline</span>
+    <h1>Fill</h1>
+    <p class="lead">Lernen mit Freude – Vorschule bis Klasse 4.<br>
+    Mathe, Deutsch, Englisch, Code, Sachunterricht, Medien – und Fills Wimmelwelt.</p>
+    <p class="links">
+      <a href="https://fill-a-gab-games.itch.io/fill-lernabenteuer">Im Browser spielen (itch.io)</a>
+      <a href="https://github.com/antopelllo/fill/releases/latest">Download (Android/Web)</a>
+      <a href="https://github.com/antopelllo/fill">Quellcode</a>
+      <a href="privacy.html">Datenschutz</a>
+    </p>
+  </div>
+</div>
+<main>
+  <div class="wrap">
+    <section class="shots">
+      <h2>Ein Blick in die App</h2>
+      <p>Echte Screenshots aus Fill 1.0.0 – keine Mockups, 1280 × 720.</p>
+      <div class="gallery">
+        <figure class="shot featured">
+          <img src="screenshots/01-hauptmenue.png" width="1280" height="720" loading="lazy"
+               alt="Hauptmenü Mein Heft: Heft-Doppelseite auf Karopapier mit Gartenfoto, Fill, Wimmelwelt-Haftnotiz, Weiter-lernen-Zettel und sechs Fächer-Karteikarten.">
+          <figcaption>Mein Heft: der Startbildschirm als Heft-Doppelseite mit Gartenfoto, Fill, Wimmelwelt-Haftnotiz, „Weiter lernen“ und sechs Karteikarten.</figcaption>
+        </figure>
+        <figure class="shot featured">
+          <img src="screenshots/07-wimmelwelt.png" width="1280" height="720" loading="lazy"
+               alt="Fills Wimmelwelt „Im Zitronengarten“: schwarz-weiße Handzeichnung, die gefundenen Dinge (Zitronenbaum, Sonnenblume) sind schon bunt.">
+          <figcaption>Fills Wimmelwelt: Im „Zitronengarten“ suchen, finden, Fakten anhören – und jedes gefundene Ding wird bunt.</figcaption>
+        </figure>
+        <figure class="shot featured">
+          <img src="screenshots/18-wimmelwelt-auswahl.png" width="1280" height="720" loading="lazy"
+               alt="Fills Wimmelwelt-Auswahl im Heft-Look: Polaroids von „Im Zitronengarten“ und „Medienwerkstatt“, dahinter vier Karten „Coming soon“.">
+          <figcaption>Wimmelwelt-Auswahl im Heft-Look: jedes Bild als eingeklebtes Polaroid mit Papierknöpfen.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="screenshots/02-mathe.png" width="1280" height="720" loading="lazy"
+               alt="FillMath: Aufgabe 7 + 5 mit dem Zahlenblock.">
+          <figcaption>FillMath: Plus und Minus mit dem großen Zahlenblock.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="screenshots/03-deutsch.png" width="1280" height="720" loading="lazy"
+               alt="FillDeutsch: Wo ist die Ente? Tippe auf das richtige Bild unter vier Tierbildern.">
+          <figcaption>FillDeutsch: Bilder erkennen und auswählen.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="screenshots/04-englisch.png" width="1280" height="720" loading="lazy"
+               alt="FillEnglish: Listen and drag the correct picture mit Schuh, Hut und Hose.">
+          <figcaption>FillEnglish: Hören, verstehen und Bilder ziehen.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="screenshots/05-tierstimme.png" width="1280" height="720" loading="lazy"
+               alt="Sachunterricht: Tierstimme anhören und das richtige Tier auswählen.">
+          <figcaption>FillSach: echte Tierstimmen hören und Tiere erkennen.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="screenshots/06-code.png" width="1280" height="720" loading="lazy"
+               alt="FillCode im Heft-Look: eingeklebtes Buntstift-Spielfeld mit Fill, Limonadenglas und Papier-Befehlskärtchen.">
+          <figcaption>FillCode im Heft-Look: Wege programmieren mit Papierkärtchen, Wiederholungen und Zitronen sammeln.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="screenshots/08-minigames.png" width="1280" height="720" loading="lazy"
+               alt="Minigame-Auswahl im Heft-Look mit Papierkarten, echten Spiel-Covers und Fills Wimmelwelt.">
+          <figcaption>Fill Flight, Lemon Jump, Fill Catcher und Fills Wimmelwelt im Spielplatz – Karten und Cover im Heft-Look.</figcaption>
+        </figure>
+        <figure class="shot featured">
+          <img src="screenshots/17-minigame-karopapier.png" width="1280" height="720" loading="lazy"
+               alt="Fill Flight im Vollbild: Fill fliegt mit Jetpack über Karopapier mit Sonne, Wolken, Ballon und grünen Röhren.">
+          <figcaption>Fill Flight im Vollbild auf Karopapier – mit Tageszeiten, Sonne, Mond und Sternen.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="screenshots/09-fuehrerschein.png" width="1280" height="720" loading="lazy"
+               alt="Medien-Führerschein: Stadtrundfahrt durch die Medienstadt auf Karopapier mit Bus, Stationen und Führerscheinkarte.">
+          <figcaption>Medien- und Code-Führerschein: fünf Stufen auf gezeichneten Reisen im Heft-Look (Medienstadt bzw. Eisenbahn), Prüfungen mit Stempeln und ein Zertifikat zum Speichern.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="screenshots/10-zertifikat.png" width="1280" height="720" loading="lazy"
+               alt="Ausgestelltes Medien-Führerschein-Zertifikat als Papier-Heftzettel mit rotem Stempel und jubelndem Fill.">
+          <figcaption>Geschafft: Das Papier-Zertifikat im Heft-Look lässt sich direkt als Bild speichern – ohne Konto, ohne Cloud.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="screenshots/11-avatar-editor.png" width="1280" height="720" loading="lazy"
+               alt="Avatar-Editor: Dein Profil mit Live-Vorschau, Klasse und Kleidungsauswahl.">
+          <figcaption>Avatar-Editor: 379 Bausteine, Live-Vorschau und 300 Presets.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="screenshots/12-sticker-album.png" width="1280" height="720" loading="lazy"
+               alt="Stickerbuch mit Pappeinband, Spiralbindung, Karopapier-Seiten und eingeklebten Sticker-Zeichnungen.">
+          <figcaption>Stickerbuch zum Selbstbasteln: Blättern, Einkleben und 44 Sticker sammeln – inklusive handgezeichneter Wochen-Trophäen.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="screenshots/13-elternbereich.png" width="1280" height="720" loading="lazy"
+               alt="Elternbereich: Bericht mit „Lena ist gut dabei!“, Fächerstatus und Stärken.">
+          <figcaption>Elternbereich: Lernbericht in Alltagssprache mit Ampel, Fächerstatus und Tipps.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="screenshots/14-lernreport-heatmap.png" width="1280" height="720" loading="lazy"
+               alt="Lernreport mit Kompetenz-Heatmap pro Fach und Klasse.">
+          <figcaption>Kompetenz-Heatmap pro Fach und Klasse.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="screenshots/15-lernreport-aufgaben.png" width="1280" height="720" loading="lazy"
+               alt="Aufgaben, die noch haken: konkrete Aufgaben mit Fach, Thema, Fehlversuchen und Fälligkeit.">
+          <figcaption>Aufgaben, die noch haken: Eltern sehen konkret, welche Aufgaben noch nicht sitzen.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="screenshots/16-elternbereich-wochenplan.png" width="1280" height="720" loading="lazy"
+               alt="Elternbereich: adaptiver Wochenplan mit Wiederholungen, neuen Themen und Zeitbudget.">
+          <figcaption>Adaptiver Wochenplan: Wiederholungen zuerst, dann das nächste Lernziel – passend zur Lernzeit pro Tag.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <div class="grid">
+      <div class="card">
+        <h2>Mein Heft &amp; Führerschein</h2>
+        <p>Das Hauptmenü „Mein Heft“ führt als Heft-Doppelseite mit Gartenfoto und Karteikarten zu sechs Fächern. Medien- und Code-Führerschein belohnen fünf Stufen mit Stempeln und Zertifikat – dazu 2.262 Aufgaben in 197 Abschnitten und 35.500 generierte Mathe-Aufgaben.</p>
+      </div>
+      <div class="card">
+        <h2>Avatar-Editor &amp; Stickerbuch</h2>
+        <p>379 Avatar-Bausteine, 300 Presets und 44 Sammel-Sticker in einem selbst gebastelten Stickerbuch mit Einkleben, Fortschrittszetteln und „Seite voll!“-Stempel. Alle elf Fill-Posen sind handgezeichnet.</p>
+      </div>
+      <div class="card">
+        <h2>Tierstimmen</h2>
+        <p>Echte Tierstimmen in Hör-Aufgaben: Hund, Katze, Kuh, Löwe und mehr – frei lizenziert.</p>
+      </div>
+      <div class="card">
+        <h2>Minigames &amp; Wimmelwelt</h2>
+        <p>Fill Flight, Lemon Jump und Fill Catcher laufen im Vollbild auf Karopapier mit Tageszeiten, Heftkarten und animierter Spielvorschau. Dazu die handgezeichneten Wimmelbilder „Im Zitronengarten“ und „Medienwerkstatt“ mit Hörsuche – weitere Szenen folgen – und die Wimmel-Werkstatt für eigene Bilder. FillCode bringt Block-Programmierung im Heft-Look mit Papierkärtchen, Level-Karte auf Gleisen, Vorführung, Winter-Welt und „Bau dein Level“.</p>
+      </div>
+      <div class="card">
+        <h2>Für Eltern</h2>
+        <p>Lernbericht in Alltagssprache mit Ampel, Stärken und Lücken, Kompetenz-Heatmap, adaptivem Wochenplan, CSV-/Markdown-Export, bis zu vier Kindern und PIN-Schutz.</p>
+      </div>
+      <div class="card">
+        <h2>Offline &amp; privat</h2>
+        <p>Keine Werbung, keine Käufe, kein Tracking. Die Android-App hat keine Internet-Berechtigung.</p>
+      </div>
+      <div class="card">
+        <h2>Lizenz</h2>
+        <p>Der Quellcode ist offen (MIT). Bilder, eigene Musik und Aufgaben stehen unter <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de">CC BY-NC-SA 4.0</a>: teilen und bearbeiten mit Namensnennung, nicht kommerziell. Schriften stehen unter der SIL OFL, Tierstimmen und Geräusche unter CC0, CC BY, CC BY-SA oder Public Domain – alles dokumentiert im Repository.</p>
+      </div>
+    </div>
+    <footer>
+      <p>© 2026-2027 Antonino Filippello · <a href="https://github.com/antopelllo/fill">github.com/antopelllo/fill</a> ·
+      <a href="privacy.html">Datenschutzerklärung</a></p>
+    </footer>
+  </div>
+</main>
+</body>
+</html>

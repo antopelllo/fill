@@ -1,0 +1,1950 @@
+{
+  "subject": "fill_english",
+  "grade": 4,
+  "language": "en",
+  "sections": [
+    {
+      "id": "en_k4_s01",
+      "title": "Jobs",
+      "type": "choice",
+      "tasks": [
+        {
+          "type": "keyboard",
+          "prompt": "Schreibe das englische Wort für „Arzt“.",
+          "spoken": "Schreibe das englische Wort für „Arzt“.",
+          "answer": "doctor",
+          "id": "en_k4_s01_t01",
+          "keyboard_layout": "en",
+          "max_length": 40
+        },
+        {
+          "type": "drag",
+          "prompt": "Welches englische Wort bedeutet „Lehrerin“?",
+          "spoken": "Welches englische Wort bedeutet „Lehrerin“?",
+          "answer": "teacher",
+          "choices": [
+            "doctor",
+            "teacher",
+            "baker"
+          ],
+          "id": "en_k4_s01_t02"
+        },
+        {
+          "type": "drag",
+          "prompt": "Welches englische Wort bedeutet „Bäcker“?",
+          "spoken": "Welches englische Wort bedeutet „Bäcker“?",
+          "answer": "baker",
+          "choices": [
+            "doctor",
+            "teacher",
+            "baker"
+          ],
+          "id": "en_k4_s01_t03"
+        },
+        {
+          "type": "drag",
+          "prompt": "Welches englische Wort bedeutet „Koch“?",
+          "spoken": "Welches englische Wort bedeutet „Koch“?",
+          "answer": "cook",
+          "choices": [
+            "cook",
+            "doctor",
+            "teacher"
+          ],
+          "id": "en_k4_s01_t04"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches englische Wort bedeutet „Polizistin“?",
+          "spoken": "Welches englische Wort bedeutet „Polizistin“?",
+          "answer": "police officer",
+          "choices": [
+            "doctor",
+            "police officer",
+            "teacher"
+          ],
+          "id": "en_k4_s01_t05"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches englische Wort bedeutet „Feuerwehrmann“?",
+          "spoken": "Welches englische Wort bedeutet „Feuerwehrmann“?",
+          "answer": "firefighter",
+          "choices": [
+            "doctor",
+            "teacher",
+            "firefighter"
+          ],
+          "id": "en_k4_s01_t06"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches englische Wort bedeutet „Bauer“?",
+          "spoken": "Welches englische Wort bedeutet „Bauer“?",
+          "answer": "farmer",
+          "choices": [
+            "farmer",
+            "doctor",
+            "teacher"
+          ],
+          "id": "en_k4_s01_t07"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches englische Wort bedeutet „Pilot“?",
+          "spoken": "Welches englische Wort bedeutet „Pilot“?",
+          "answer": "pilot",
+          "choices": [
+            "doctor",
+            "pilot",
+            "teacher"
+          ],
+          "id": "en_k4_s01_t08"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches englische Wort bedeutet „Krankenpfleger“?",
+          "spoken": "Welches englische Wort bedeutet „Krankenpfleger“?",
+          "answer": "nurse",
+          "choices": [
+            "doctor",
+            "teacher",
+            "nurse"
+          ],
+          "id": "en_k4_s01_t09"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches englische Wort bedeutet „Zahnärztin“?",
+          "spoken": "Welches englische Wort bedeutet „Zahnärztin“?",
+          "answer": "dentist",
+          "choices": [
+            "dentist",
+            "doctor",
+            "teacher"
+          ],
+          "id": "en_k4_s01_t10"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches englische Wort bedeutet „Wissenschaftlerin“?",
+          "spoken": "Welches englische Wort bedeutet „Wissenschaftlerin“?",
+          "answer": "scientist",
+          "choices": [
+            "doctor",
+            "scientist",
+            "teacher"
+          ],
+          "id": "en_k4_s01_t11"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches englische Wort bedeutet „Ingenieur“?",
+          "spoken": "Welches englische Wort bedeutet „Ingenieur“?",
+          "answer": "engineer",
+          "choices": [
+            "doctor",
+            "teacher",
+            "engineer"
+          ],
+          "id": "en_k4_s01_t12"
+        }
+      ]
+    },
+    {
+      "id": "en_k4_s02",
+      "title": "Hobbies & Verbs",
+      "type": "choice",
+      "tasks": [
+        {
+          "type": "keyboard",
+          "prompt": "Schreibe das englische Wort für „schwimmen“.",
+          "spoken": "Schreibe das englische Wort für „schwimmen“.",
+          "answer": "swim",
+          "id": "en_k4_s02_t01",
+          "keyboard_layout": "en",
+          "max_length": 40
+        },
+        {
+          "type": "drag",
+          "prompt": "Welches englische Wort bedeutet „laufen“?",
+          "spoken": "Welches englische Wort bedeutet „laufen“?",
+          "answer": "run",
+          "choices": [
+            "swim",
+            "run",
+            "read"
+          ],
+          "id": "en_k4_s02_t02"
+        },
+        {
+          "type": "drag",
+          "prompt": "Welches englische Wort bedeutet „lesen“?",
+          "spoken": "Welches englische Wort bedeutet „lesen“?",
+          "answer": "read",
+          "choices": [
+            "swim",
+            "run",
+            "read"
+          ],
+          "id": "en_k4_s02_t03"
+        },
+        {
+          "type": "drag",
+          "prompt": "Welches englische Wort bedeutet „singen“?",
+          "spoken": "Welches englische Wort bedeutet „singen“?",
+          "answer": "sing",
+          "choices": [
+            "sing",
+            "swim",
+            "run"
+          ],
+          "id": "en_k4_s02_t04"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches englische Wort bedeutet „tanzen“?",
+          "spoken": "Welches englische Wort bedeutet „tanzen“?",
+          "answer": "dance",
+          "choices": [
+            "swim",
+            "dance",
+            "run"
+          ],
+          "id": "en_k4_s02_t05"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches englische Wort bedeutet „malen“?",
+          "spoken": "Welches englische Wort bedeutet „malen“?",
+          "answer": "paint",
+          "choices": [
+            "swim",
+            "run",
+            "paint"
+          ],
+          "id": "en_k4_s02_t06"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches englische Wort bedeutet „spielen“?",
+          "spoken": "Welches englische Wort bedeutet „spielen“?",
+          "answer": "play",
+          "choices": [
+            "play",
+            "swim",
+            "run"
+          ],
+          "id": "en_k4_s02_t07"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches englische Wort bedeutet „essen“?",
+          "spoken": "Welches englische Wort bedeutet „essen“?",
+          "answer": "eat",
+          "choices": [
+            "swim",
+            "eat",
+            "run"
+          ],
+          "id": "en_k4_s02_t08"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches englische Wort bedeutet „trinken“?",
+          "spoken": "Welches englische Wort bedeutet „trinken“?",
+          "answer": "drink",
+          "choices": [
+            "swim",
+            "run",
+            "drink"
+          ],
+          "id": "en_k4_s02_t09"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches englische Wort bedeutet „schlafen“?",
+          "spoken": "Welches englische Wort bedeutet „schlafen“?",
+          "answer": "sleep",
+          "choices": [
+            "sleep",
+            "swim",
+            "run"
+          ],
+          "id": "en_k4_s02_t10"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches englische Wort bedeutet „springen“?",
+          "spoken": "Welches englische Wort bedeutet „springen“?",
+          "answer": "jump",
+          "choices": [
+            "swim",
+            "jump",
+            "run"
+          ],
+          "id": "en_k4_s02_t11"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches englische Wort bedeutet „schreiben“?",
+          "spoken": "Welches englische Wort bedeutet „schreiben“?",
+          "answer": "write",
+          "choices": [
+            "swim",
+            "run",
+            "write"
+          ],
+          "id": "en_k4_s02_t12"
+        }
+      ]
+    },
+    {
+      "id": "en_k4_s03",
+      "title": "Sentences",
+      "type": "choice",
+      "tasks": [
+        {
+          "type": "keyboard",
+          "prompt": "Schreibe auf Englisch: „Ich mag Äpfel.“",
+          "spoken": "Schreibe auf Englisch: „Ich mag Äpfel.“",
+          "answer": "I like apples.",
+          "id": "en_k4_s03_t01",
+          "keyboard_layout": "en",
+          "max_length": 40,
+          "answers": [
+            "I like apples"
+          ]
+        },
+        {
+          "type": "order",
+          "prompt": "Bringe die Wörter in die richtige Reihenfolge.",
+          "spoken": "Bringe die Wörter in die richtige Reihenfolge.",
+          "answer": "I have a dog.",
+          "id": "en_k4_s03_t02",
+          "tiles": [
+            "I",
+            "have",
+            "a",
+            "dog."
+          ],
+          "joiner": " "
+        },
+        {
+          "type": "order",
+          "prompt": "Bringe die Wörter in die richtige Reihenfolge.",
+          "spoken": "Bringe die Wörter in die richtige Reihenfolge.",
+          "answer": "Where is the school?",
+          "id": "en_k4_s03_t03",
+          "tiles": [
+            "Where",
+            "is",
+            "the",
+            "school?"
+          ],
+          "joiner": " "
+        },
+        {
+          "type": "drag",
+          "prompt": "Wie sagt man „Ich bin sieben Jahre alt.“ auf Englisch?",
+          "spoken": "Wie sagt man „Ich bin sieben Jahre alt.“ auf Englisch?",
+          "answer": "I am seven years old.",
+          "choices": [
+            "I am seven years old.",
+            "I like apples.",
+            "I have a dog."
+          ],
+          "id": "en_k4_s03_t04"
+        },
+        {
+          "type": "drag",
+          "prompt": "Wie sagt man „Wie heißt du?“ auf Englisch?",
+          "spoken": "Wie sagt man „Wie heißt du?“ auf Englisch?",
+          "answer": "What is your name?",
+          "choices": [
+            "I like apples.",
+            "What is your name?",
+            "I have a dog."
+          ],
+          "id": "en_k4_s03_t05"
+        },
+        {
+          "type": "drag",
+          "prompt": "Wie sagt man „Ich gehe schlafen.“ auf Englisch?",
+          "spoken": "Wie sagt man „Ich gehe schlafen.“ auf Englisch?",
+          "answer": "I go to sleep.",
+          "choices": [
+            "I like apples.",
+            "I have a dog.",
+            "I go to sleep."
+          ],
+          "id": "en_k4_s03_t06"
+        },
+        {
+          "type": "choice",
+          "prompt": "Wie sagt man „Das Wetter ist schön.“ auf Englisch?",
+          "spoken": "Wie sagt man „Das Wetter ist schön.“ auf Englisch?",
+          "answer": "The weather is nice.",
+          "choices": [
+            "The weather is nice.",
+            "I like apples.",
+            "I have a dog."
+          ],
+          "id": "en_k4_s03_t07"
+        },
+        {
+          "type": "choice",
+          "prompt": "Wie sagt man „Ich kann schwimmen.“ auf Englisch?",
+          "spoken": "Wie sagt man „Ich kann schwimmen.“ auf Englisch?",
+          "answer": "I can swim.",
+          "choices": [
+            "I like apples.",
+            "I can swim.",
+            "I have a dog."
+          ],
+          "id": "en_k4_s03_t08"
+        },
+        {
+          "type": "choice",
+          "prompt": "Wie sagt man „Mein Lieblingsfach ist Englisch.“ auf Englisch?",
+          "spoken": "Wie sagt man „Mein Lieblingsfach ist Englisch.“ auf Englisch?",
+          "answer": "My favourite subject is English.",
+          "choices": [
+            "I like apples.",
+            "I have a dog.",
+            "My favourite subject is English."
+          ],
+          "id": "en_k4_s03_t09"
+        },
+        {
+          "type": "choice",
+          "prompt": "Wie sagt man „Guten Morgen!“ auf Englisch?",
+          "spoken": "Wie sagt man „Guten Morgen!“ auf Englisch?",
+          "answer": "Good morning!",
+          "choices": [
+            "Good morning!",
+            "I like apples.",
+            "I have a dog."
+          ],
+          "id": "en_k4_s03_t10"
+        },
+        {
+          "type": "choice",
+          "prompt": "Wie sagt man „Bis morgen!“ auf Englisch?",
+          "spoken": "Wie sagt man „Bis morgen!“ auf Englisch?",
+          "answer": "See you tomorrow!",
+          "choices": [
+            "I like apples.",
+            "See you tomorrow!",
+            "I have a dog."
+          ],
+          "id": "en_k4_s03_t11"
+        },
+        {
+          "type": "choice",
+          "prompt": "Wie sagt man „Ich habe Hunger.“ auf Englisch?",
+          "spoken": "Wie sagt man „Ich habe Hunger.“ auf Englisch?",
+          "answer": "I am hungry.",
+          "choices": [
+            "I like apples.",
+            "I have a dog.",
+            "I am hungry."
+          ],
+          "id": "en_k4_s03_t12"
+        }
+      ]
+    },
+    {
+      "id": "en_k4_s04",
+      "title": "Questions & answers",
+      "type": "choice",
+      "tasks": [
+        {
+          "type": "order",
+          "prompt": "Bringe die Wörter in die richtige Reihenfolge.",
+          "spoken": "Bringe die Wörter in die richtige Reihenfolge.",
+          "answer": "My name is Mia.",
+          "id": "en_k4_s04_t01",
+          "tiles": [
+            "My",
+            "name",
+            "is",
+            "Mia."
+          ],
+          "joiner": " "
+        },
+        {
+          "type": "order",
+          "prompt": "Bringe die Wörter in die richtige Reihenfolge.",
+          "spoken": "Bringe die Wörter in die richtige Reihenfolge.",
+          "answer": "I am nine years old.",
+          "id": "en_k4_s04_t02",
+          "tiles": [
+            "I",
+            "am",
+            "nine",
+            "years",
+            "old."
+          ],
+          "joiner": " "
+        },
+        {
+          "type": "choice",
+          "prompt": "Welche Antwort passt? „Where do you live?“",
+          "spoken": "Welche Antwort passt? „Where do you live?“",
+          "answer": "I live in Berlin.",
+          "choices": [
+            "My name is Mia.",
+            "I am nine years old.",
+            "I live in Berlin."
+          ],
+          "id": "en_k4_s04_t03"
+        },
+        {
+          "type": "drag",
+          "prompt": "Welche Antwort passt? „What is your favourite colour?“",
+          "spoken": "Welche Antwort passt? „What is your favourite colour?“",
+          "answer": "My favourite colour is blue.",
+          "choices": [
+            "My favourite colour is blue.",
+            "My name is Mia.",
+            "I am nine years old."
+          ],
+          "id": "en_k4_s04_t04"
+        },
+        {
+          "type": "drag",
+          "prompt": "Welche Antwort passt? „Do you like apples?“",
+          "spoken": "Welche Antwort passt? „Do you like apples?“",
+          "answer": "Yes, I do.",
+          "choices": [
+            "My name is Mia.",
+            "Yes, I do.",
+            "I am nine years old."
+          ],
+          "id": "en_k4_s04_t05"
+        },
+        {
+          "type": "drag",
+          "prompt": "Welche Antwort passt? „Can you swim?“",
+          "spoken": "Welche Antwort passt? „Can you swim?“",
+          "answer": "Yes, I can.",
+          "choices": [
+            "My name is Mia.",
+            "I am nine years old.",
+            "Yes, I can."
+          ],
+          "id": "en_k4_s04_t06"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welche Antwort passt? „What time is it?“",
+          "spoken": "Welche Antwort passt? „What time is it?“",
+          "answer": "It's seven o'clock.",
+          "choices": [
+            "It's seven o'clock.",
+            "My name is Mia.",
+            "I am nine years old."
+          ],
+          "id": "en_k4_s04_t07"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welche Antwort passt? „How are you?“",
+          "spoken": "Welche Antwort passt? „How are you?“",
+          "answer": "I am fine, thank you.",
+          "choices": [
+            "My name is Mia.",
+            "I am fine, thank you.",
+            "I am nine years old."
+          ],
+          "id": "en_k4_s04_t08"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welche Antwort passt? „What is this?“",
+          "spoken": "Welche Antwort passt? „What is this?“",
+          "answer": "It's a book.",
+          "choices": [
+            "My name is Mia.",
+            "I am nine years old.",
+            "It's a book."
+          ],
+          "id": "en_k4_s04_t09"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welche Antwort passt? „Where is the cat?“",
+          "spoken": "Welche Antwort passt? „Where is the cat?“",
+          "answer": "The cat is under the table.",
+          "choices": [
+            "The cat is under the table.",
+            "My name is Mia.",
+            "I am nine years old."
+          ],
+          "id": "en_k4_s04_t10"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welche Antwort passt? „How many books are there?“",
+          "spoken": "Welche Antwort passt? „How many books are there?“",
+          "answer": "There are three books.",
+          "choices": [
+            "My name is Mia.",
+            "There are three books.",
+            "I am nine years old."
+          ],
+          "id": "en_k4_s04_t11"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welche Antwort passt? „Goodbye!“",
+          "spoken": "Welche Antwort passt? „Goodbye!“",
+          "answer": "See you tomorrow!",
+          "choices": [
+            "My name is Mia.",
+            "I am nine years old.",
+            "See you tomorrow!"
+          ],
+          "id": "en_k4_s04_t12"
+        }
+      ]
+    },
+    {
+      "id": "en_k4_s05",
+      "title": "Telling the time",
+      "type": "choice",
+      "tasks": [
+        {
+          "type": "drag",
+          "prompt": "Welche Uhrzeit bedeutet „seven o'clock“?",
+          "spoken": "Welche Uhrzeit bedeutet „seven o'clock“?",
+          "answer": "7:00",
+          "choices": [
+            "7:00",
+            "7:30",
+            "8:00"
+          ],
+          "id": "en_k4_s05_t01"
+        },
+        {
+          "type": "drag",
+          "prompt": "Welche Uhrzeit bedeutet „half past seven“?",
+          "spoken": "Welche Uhrzeit bedeutet „half past seven“?",
+          "answer": "7:30",
+          "choices": [
+            "7:00",
+            "7:30",
+            "8:00"
+          ],
+          "id": "en_k4_s05_t02"
+        },
+        {
+          "type": "drag",
+          "prompt": "Welche Uhrzeit bedeutet „eight o'clock“?",
+          "spoken": "Welche Uhrzeit bedeutet „eight o'clock“?",
+          "answer": "8:00",
+          "choices": [
+            "7:00",
+            "7:30",
+            "8:00"
+          ],
+          "id": "en_k4_s05_t03"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welche Uhrzeit bedeutet „half past eight“?",
+          "spoken": "Welche Uhrzeit bedeutet „half past eight“?",
+          "answer": "8:30",
+          "choices": [
+            "8:30",
+            "7:00",
+            "7:30"
+          ],
+          "id": "en_k4_s05_t04"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welche Uhrzeit bedeutet „nine o'clock“?",
+          "spoken": "Welche Uhrzeit bedeutet „nine o'clock“?",
+          "answer": "9:00",
+          "choices": [
+            "7:00",
+            "9:00",
+            "7:30"
+          ],
+          "id": "en_k4_s05_t05"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welche Uhrzeit bedeutet „half past nine“?",
+          "spoken": "Welche Uhrzeit bedeutet „half past nine“?",
+          "answer": "9:30",
+          "choices": [
+            "7:00",
+            "7:30",
+            "9:30"
+          ],
+          "id": "en_k4_s05_t06"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welche Uhrzeit bedeutet „ten o'clock“?",
+          "spoken": "Welche Uhrzeit bedeutet „ten o'clock“?",
+          "answer": "10:00",
+          "choices": [
+            "10:00",
+            "7:00",
+            "7:30"
+          ],
+          "id": "en_k4_s05_t07"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welche Uhrzeit bedeutet „half past ten“?",
+          "spoken": "Welche Uhrzeit bedeutet „half past ten“?",
+          "answer": "10:30",
+          "choices": [
+            "7:00",
+            "10:30",
+            "7:30"
+          ],
+          "id": "en_k4_s05_t08"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welche Uhrzeit bedeutet „eleven o'clock“?",
+          "spoken": "Welche Uhrzeit bedeutet „eleven o'clock“?",
+          "answer": "11:00",
+          "choices": [
+            "7:00",
+            "7:30",
+            "11:00"
+          ],
+          "id": "en_k4_s05_t09"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welche Uhrzeit bedeutet „half past eleven“?",
+          "spoken": "Welche Uhrzeit bedeutet „half past eleven“?",
+          "answer": "11:30",
+          "choices": [
+            "11:30",
+            "7:00",
+            "7:30"
+          ],
+          "id": "en_k4_s05_t10"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welche Uhrzeit bedeutet „twelve o'clock“?",
+          "spoken": "Welche Uhrzeit bedeutet „twelve o'clock“?",
+          "answer": "12:00",
+          "choices": [
+            "7:00",
+            "12:00",
+            "7:30"
+          ],
+          "id": "en_k4_s05_t11"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welche Uhrzeit bedeutet „half past twelve“?",
+          "spoken": "Welche Uhrzeit bedeutet „half past twelve“?",
+          "answer": "12:30",
+          "choices": [
+            "7:00",
+            "7:30",
+            "12:30"
+          ],
+          "id": "en_k4_s05_t12"
+        }
+      ]
+    },
+    {
+      "id": "en_k4_s06",
+      "title": "Shopping",
+      "type": "choice",
+      "tasks": [
+        {
+          "type": "order",
+          "prompt": "Bringe die Wörter in die richtige Reihenfolge.",
+          "spoken": "Bringe die Wörter in die richtige Reihenfolge.",
+          "answer": "It is two euros.",
+          "id": "en_k4_s06_t01",
+          "tiles": [
+            "It",
+            "is",
+            "two",
+            "euros."
+          ],
+          "joiner": " "
+        },
+        {
+          "type": "order",
+          "prompt": "Bringe die Wörter in die richtige Reihenfolge.",
+          "spoken": "Bringe die Wörter in die richtige Reihenfolge.",
+          "answer": "They are three euros.",
+          "id": "en_k4_s06_t02",
+          "tiles": [
+            "They",
+            "are",
+            "three",
+            "euros."
+          ],
+          "joiner": " "
+        },
+        {
+          "type": "choice",
+          "prompt": "Das Buch kostet 5 €. Welche Antwort passt zu „How much is the book?“",
+          "spoken": "Das Buch kostet 5 €. Welche Antwort passt zu „How much is the book?“",
+          "answer": "It is five euros.",
+          "choices": [
+            "It is two euros.",
+            "They are three euros.",
+            "It is five euros."
+          ],
+          "id": "en_k4_s06_t03"
+        },
+        {
+          "type": "drag",
+          "prompt": "Der Teddy kostet 4 €. Welche Antwort passt zu „How much is the teddy?“",
+          "spoken": "Der Teddy kostet 4 €. Welche Antwort passt zu „How much is the teddy?“",
+          "answer": "It is four euros.",
+          "choices": [
+            "It is four euros.",
+            "They are four euros.",
+            "It is two euros."
+          ],
+          "id": "en_k4_s06_t04"
+        },
+        {
+          "type": "drag",
+          "prompt": "Die Schuhe kosten 10 €. Welche Antwort passt zu „How much are the shoes?“",
+          "spoken": "Die Schuhe kosten 10 €. Welche Antwort passt zu „How much are the shoes?“",
+          "answer": "They are ten euros.",
+          "choices": [
+            "It is ten euros.",
+            "They are ten euros.",
+            "They are three euros."
+          ],
+          "id": "en_k4_s06_t05"
+        },
+        {
+          "type": "drag",
+          "prompt": "Die Milch kostet 1 €. Welche Antwort passt zu „How much is the milk?“",
+          "spoken": "Die Milch kostet 1 €. Welche Antwort passt zu „How much is the milk?“",
+          "answer": "It is one euro.",
+          "choices": [
+            "It is two euros.",
+            "They are three euros.",
+            "It is one euro."
+          ],
+          "id": "en_k4_s06_t06"
+        },
+        {
+          "type": "choice",
+          "prompt": "Das Brot kostet 2 €. Welche Antwort passt zu „How much is the bread?“",
+          "spoken": "Das Brot kostet 2 €. Welche Antwort passt zu „How much is the bread?“",
+          "answer": "It is two euros.",
+          "choices": [
+            "It is two euros.",
+            "They are two euros.",
+            "It is five euros."
+          ],
+          "id": "en_k4_s06_t07"
+        },
+        {
+          "type": "choice",
+          "prompt": "Die Socken kosten 3 €. Welche Antwort passt zu „How much are the socks?“",
+          "spoken": "Die Socken kosten 3 €. Welche Antwort passt zu „How much are the socks?“",
+          "answer": "They are three euros.",
+          "choices": [
+            "It is three euros.",
+            "They are three euros.",
+            "It is five euros."
+          ],
+          "id": "en_k4_s06_t08"
+        },
+        {
+          "type": "choice",
+          "prompt": "Das Spielzeugauto kostet 12 €. Welche Antwort passt zu „How much is the toy car?“",
+          "spoken": "Das Spielzeugauto kostet 12 €. Welche Antwort passt zu „How much is the toy car?“",
+          "answer": "It is twelve euros.",
+          "choices": [
+            "It is two euros.",
+            "They are three euros.",
+            "It is twelve euros."
+          ],
+          "id": "en_k4_s06_t09"
+        },
+        {
+          "type": "choice",
+          "prompt": "Der Kuchen kostet 6 €. Welche Antwort passt zu „How much is the cake?“",
+          "spoken": "Der Kuchen kostet 6 €. Welche Antwort passt zu „How much is the cake?“",
+          "answer": "It is six euros.",
+          "choices": [
+            "It is six euros.",
+            "It is two euros.",
+            "They are three euros."
+          ],
+          "id": "en_k4_s06_t10"
+        },
+        {
+          "type": "choice",
+          "prompt": "Der Stift kostet 1 €. Welche Antwort passt zu „How much is the pen?“",
+          "spoken": "Der Stift kostet 1 €. Welche Antwort passt zu „How much is the pen?“",
+          "answer": "It is one euro.",
+          "choices": [
+            "It is two euros.",
+            "It is one euro.",
+            "It is three euros."
+          ],
+          "id": "en_k4_s06_t11"
+        },
+        {
+          "type": "choice",
+          "prompt": "Die Bananen kosten 2 €. Welche Antwort passt zu „How much are the bananas?“",
+          "spoken": "Die Bananen kosten 2 €. Welche Antwort passt zu „How much are the bananas?“",
+          "answer": "They are two euros.",
+          "choices": [
+            "It is two euros.",
+            "They are three euros.",
+            "They are two euros."
+          ],
+          "id": "en_k4_s06_t12"
+        }
+      ]
+    },
+    {
+      "id": "en_k4_s07",
+      "title": "Where is it?",
+      "type": "choice",
+      "tasks": [
+        {
+          "type": "keyboard",
+          "prompt": "Die Katze ist unter dem Tisch. Schreibe das fehlende Wort: „The cat is ___ the table.“",
+          "spoken": "Die Katze ist unter dem Tisch. Schreibe das fehlende Wort: „The cat is ___ the table.“",
+          "answer": "under",
+          "id": "en_k4_s07_t01",
+          "keyboard_layout": "en",
+          "max_length": 40
+        },
+        {
+          "type": "drag",
+          "prompt": "Das Buch liegt auf dem Tisch. Ziehe das passende Wort: „The book is ___ the table.“",
+          "spoken": "Das Buch liegt auf dem Tisch. Ziehe das passende Wort: „The book is ___ the table.“",
+          "answer": "on",
+          "choices": [
+            "under",
+            "on",
+            "in"
+          ],
+          "id": "en_k4_s07_t02"
+        },
+        {
+          "type": "drag",
+          "prompt": "Der Ball ist in der Kiste. Ziehe das passende Wort: „The ball is ___ the box.“",
+          "spoken": "Der Ball ist in der Kiste. Ziehe das passende Wort: „The ball is ___ the box.“",
+          "answer": "in",
+          "choices": [
+            "on",
+            "under",
+            "in"
+          ],
+          "id": "en_k4_s07_t03"
+        },
+        {
+          "type": "drag",
+          "prompt": "Der Hund ist neben dem Haus. Ziehe das passende Wort: „The dog is ___ the house.“",
+          "spoken": "Der Hund ist neben dem Haus. Ziehe das passende Wort: „The dog is ___ the house.“",
+          "answer": "next to",
+          "choices": [
+            "next to",
+            "under",
+            "in"
+          ],
+          "id": "en_k4_s07_t04"
+        },
+        {
+          "type": "choice",
+          "prompt": "Der Baum steht im Garten. Welches Wort passt? „The tree is ___ the garden.“",
+          "spoken": "Der Baum steht im Garten. Welches Wort passt? „The tree is ___ the garden.“",
+          "answer": "in",
+          "choices": [
+            "on",
+            "in",
+            "behind"
+          ],
+          "id": "en_k4_s07_t05"
+        },
+        {
+          "type": "choice",
+          "prompt": "Die Sonne ist am Himmel. Welches Wort passt? „The sun is ___ the sky.“",
+          "spoken": "Die Sonne ist am Himmel. Welches Wort passt? „The sun is ___ the sky.“",
+          "answer": "in",
+          "choices": [
+            "under",
+            "next to",
+            "in"
+          ],
+          "id": "en_k4_s07_t06"
+        },
+        {
+          "type": "choice",
+          "prompt": "Die Katze liegt auf dem Sofa. Welches Wort passt? „The cat is ___ the sofa.“",
+          "spoken": "Die Katze liegt auf dem Sofa. Welches Wort passt? „The cat is ___ the sofa.“",
+          "answer": "on",
+          "choices": [
+            "on",
+            "in",
+            "under"
+          ],
+          "id": "en_k4_s07_t07"
+        },
+        {
+          "type": "choice",
+          "prompt": "Die Schuhe sind unter dem Bett. Welches Wort passt? „The shoes are ___ the bed.“",
+          "spoken": "Die Schuhe sind unter dem Bett. Welches Wort passt? „The shoes are ___ the bed.“",
+          "answer": "under",
+          "choices": [
+            "on",
+            "under",
+            "next to"
+          ],
+          "id": "en_k4_s07_t08"
+        },
+        {
+          "type": "choice",
+          "prompt": "Der Garten ist hinter dem Haus. Welches Wort passt? „The garden is ___ the house.“",
+          "spoken": "Der Garten ist hinter dem Haus. Welches Wort passt? „The garden is ___ the house.“",
+          "answer": "behind",
+          "choices": [
+            "in",
+            "on",
+            "behind"
+          ],
+          "id": "en_k4_s07_t09"
+        },
+        {
+          "type": "choice",
+          "prompt": "Das Bild hängt an der Wand. Welches Wort passt? „The picture is ___ the wall.“",
+          "spoken": "Das Bild hängt an der Wand. Welches Wort passt? „The picture is ___ the wall.“",
+          "answer": "on",
+          "choices": [
+            "on",
+            "under",
+            "in"
+          ],
+          "id": "en_k4_s07_t10"
+        },
+        {
+          "type": "choice",
+          "prompt": "Der Vogel sitzt im Baum. Welches Wort passt? „The bird is ___ the tree.“",
+          "spoken": "Der Vogel sitzt im Baum. Welches Wort passt? „The bird is ___ the tree.“",
+          "answer": "in",
+          "choices": [
+            "on",
+            "in",
+            "under"
+          ],
+          "id": "en_k4_s07_t11"
+        },
+        {
+          "type": "choice",
+          "prompt": "Der Ball liegt neben dem Stuhl. Welches Wort passt? „The ball is ___ the chair.“",
+          "spoken": "Der Ball liegt neben dem Stuhl. Welches Wort passt? „The ball is ___ the chair.“",
+          "answer": "next to",
+          "choices": [
+            "in",
+            "on",
+            "next to"
+          ],
+          "id": "en_k4_s07_t12"
+        }
+      ]
+    },
+    {
+      "id": "en_k4_s08",
+      "title": "Reading",
+      "type": "choice",
+      "tasks": [
+        {
+          "type": "drag",
+          "prompt": "Wann steht Mia auf?",
+          "spoken": "Wann steht Mia auf?",
+          "answer": "at seven o'clock",
+          "choices": [
+            "at seven o'clock",
+            "at eight o'clock",
+            "at nine o'clock"
+          ],
+          "passage": "Mia gets up at seven o'clock. She eats breakfast and packs her bag. Then she walks to school with her brother. They arrive at eight o'clock.",
+          "id": "en_k4_s08_t01"
+        },
+        {
+          "type": "keyboard",
+          "prompt": "Wie heißt der Hund? Schreibe den Namen.",
+          "spoken": "Wie heißt der Hund? Schreibe den Namen.",
+          "answer": "Max",
+          "passage": "Ben has a dog called Max. Max likes to play in the garden. Every morning Ben feeds Max and gives him water. After school they go for a walk.",
+          "id": "en_k4_s08_t02",
+          "keyboard_layout": "en",
+          "max_length": 40
+        },
+        {
+          "type": "drag",
+          "prompt": "Wie ist das Wetter?",
+          "spoken": "Wie ist das Wetter?",
+          "answer": "cold and snowy",
+          "choices": [
+            "hot and sunny",
+            "warm and rainy",
+            "cold and snowy"
+          ],
+          "passage": "The weather is cold today. It is snowing. Lea puts on her hat, coat and boots. She goes outside and builds a snowman with her friends.",
+          "id": "en_k4_s08_t03"
+        },
+        {
+          "type": "drag",
+          "prompt": "Was bereitet Tom zu?",
+          "spoken": "Was bereitet Tom zu?",
+          "answer": "a sandwich",
+          "choices": [
+            "a sandwich",
+            "a cake",
+            "a salad"
+          ],
+          "passage": "Tom is in the kitchen. He wants to make a sandwich. He takes bread, cheese and a tomato. Then he cuts the sandwich in half.",
+          "id": "en_k4_s08_t04"
+        },
+        {
+          "type": "choice",
+          "prompt": "Was machen die Kinder?",
+          "spoken": "Was machen die Kinder?",
+          "answer": "reading books",
+          "choices": [
+            "playing football",
+            "reading books",
+            "sleeping"
+          ],
+          "passage": "The classroom is quiet. The children are reading books. Their teacher is writing on the board. In ten minutes they will have a break.",
+          "id": "en_k4_s08_t05"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Tier mag Sofia am liebsten?",
+          "spoken": "Welches Tier mag Sofia am liebsten?",
+          "answer": "the penguin",
+          "choices": [
+            "the lion",
+            "the monkey",
+            "the penguin"
+          ],
+          "passage": "Sofia visits the zoo with her family. She sees lions, elephants and monkeys. Her favourite animal is the penguin. It swims in the water.",
+          "id": "en_k4_s08_t06"
+        },
+        {
+          "type": "order",
+          "prompt": "Was kaufen Finn und seine Mutter? Bringe die Wörter in die richtige Reihenfolge.",
+          "spoken": "Was kaufen Finn und seine Mutter? Bringe die Wörter in die richtige Reihenfolge.",
+          "answer": "They buy apples, bread and milk.",
+          "passage": "It is Saturday morning. Finn goes to the market with his mother. They buy apples, bread and milk. Finn carries the bag home.",
+          "id": "en_k4_s08_t07",
+          "tiles": [
+            "They",
+            "buy",
+            "apples,",
+            "bread",
+            "and",
+            "milk."
+          ],
+          "joiner": " "
+        },
+        {
+          "type": "order",
+          "prompt": "Wo sitzt Aylin? Bringe die Wörter in die richtige Reihenfolge.",
+          "spoken": "Wo sitzt Aylin? Bringe die Wörter in die richtige Reihenfolge.",
+          "answer": "She sits next to the window.",
+          "passage": "The bus stops in front of the school. Aylin gets on the bus. She sits next to the window. At the next stop, her friend Emre gets on.",
+          "id": "en_k4_s08_t08",
+          "tiles": [
+            "She",
+            "sits",
+            "next",
+            "to",
+            "the",
+            "window."
+          ],
+          "joiner": " "
+        },
+        {
+          "type": "choice",
+          "prompt": "Warum bleibt Noah drinnen?",
+          "spoken": "Warum bleibt Noah drinnen?",
+          "answer": "because it is raining",
+          "choices": [
+            "because it is snowing",
+            "because it is sunny",
+            "because it is raining"
+          ],
+          "passage": "It is raining outside. Noah cannot play football. He stays inside and plays a board game with his sister. They have fun together.",
+          "id": "en_k4_s08_t09"
+        },
+        {
+          "type": "choice",
+          "prompt": "Wovon handelt Milas Buch?",
+          "spoken": "Wovon handelt Milas Buch?",
+          "answer": "animals",
+          "choices": [
+            "animals",
+            "cars",
+            "cooking"
+          ],
+          "passage": "The library is open after school. Mila chooses a book about animals. She reads about tigers and elephants. Then she borrows the book.",
+          "id": "en_k4_s08_t10"
+        },
+        {
+          "type": "scene_tap",
+          "prompt": "Was legt der Bäcker in das Regal? Tippe auf das richtige Bild.",
+          "spoken": "Was legt der Bäcker in das Regal?",
+          "answer": "bread",
+          "passage": "At the bakery, the bread smells fresh. The baker puts the bread on the shelf. People come in to buy bread and cakes. The baker smiles at them.",
+          "id": "en_k4_s08_t11",
+          "items": [
+            {
+              "id": "books",
+              "label": "books",
+              "image": "res://assets/ui/pictures/schule/buch.png"
+            },
+            {
+              "id": "bread",
+              "label": "bread",
+              "image": "res://assets/ui/pictures/essen/brot.png"
+            },
+            {
+              "id": "shoes",
+              "label": "shoes",
+              "image": "res://assets/ui/pictures/dinge/schuh.png"
+            }
+          ]
+        },
+        {
+          "type": "choice",
+          "prompt": "Wann beginnt das Fußballspiel?",
+          "spoken": "Wann beginnt das Fußballspiel?",
+          "answer": "at three o'clock",
+          "choices": [
+            "at two o'clock",
+            "at four o'clock",
+            "at three o'clock"
+          ],
+          "passage": "The football match starts at three o'clock. The children wear blue shirts. They run and kick the ball. At the end, both teams are happy.",
+          "id": "en_k4_s08_t12"
+        }
+      ]
+    },
+    {
+      "id": "en_k4_s09",
+      "title": "Spelling II",
+      "type": "dictation",
+      "tasks": [
+        {
+          "id": "en_k4_s09_t01",
+          "type": "keyboard",
+          "prompt": "Schreibe die Vergangenheitsform von „go“.",
+          "spoken": "Schreibe die Vergangenheitsform von „go“.",
+          "language": "de",
+          "answer": "went",
+          "keyboard_layout": "en",
+          "max_length": 40
+        },
+        {
+          "id": "en_k4_s09_t02",
+          "type": "keyboard",
+          "prompt": "Schreibe das Gegenteil von „always“.",
+          "spoken": "Schreibe das Gegenteil von „always“.",
+          "language": "de",
+          "answer": "never",
+          "keyboard_layout": "en",
+          "max_length": 40
+        },
+        {
+          "id": "en_k4_s09_t03",
+          "type": "keyboard",
+          "prompt": "Schreibe die Mehrzahl von „child“.",
+          "spoken": "Schreibe die Mehrzahl von „child“.",
+          "language": "de",
+          "answer": "children",
+          "keyboard_layout": "en",
+          "max_length": 40
+        },
+        {
+          "id": "en_k4_s09_t04",
+          "type": "choice",
+          "prompt": "Hör zu und tippe auf das richtige Wort.",
+          "spoken": "Monday",
+          "language": "de",
+          "choice_language": "en",
+          "choices": [
+            "Sunday",
+            "Tuesday",
+            "Monday"
+          ],
+          "answer": "Monday",
+          "spoken_language": "en"
+        },
+        {
+          "id": "en_k4_s09_t05",
+          "type": "choice",
+          "prompt": "Hör zu und tippe auf das richtige Wort.",
+          "spoken": "Friday",
+          "language": "de",
+          "choice_language": "en",
+          "choices": [
+            "Friday",
+            "Thursday",
+            "Saturday"
+          ],
+          "answer": "Friday",
+          "spoken_language": "en"
+        },
+        {
+          "id": "en_k4_s09_t06",
+          "type": "choice",
+          "prompt": "Hör zu und tippe auf das richtige Wort.",
+          "spoken": "apple",
+          "language": "de",
+          "choice_language": "en",
+          "choices": [
+            "orange",
+            "apple",
+            "April"
+          ],
+          "answer": "apple",
+          "spoken_language": "en"
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "bread",
+          "spoken_language": "en",
+          "answer": "bread",
+          "id": "en_k4_s09_t07",
+          "context": "The bread is fresh."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "water",
+          "spoken_language": "en",
+          "answer": "water",
+          "id": "en_k4_s09_t08",
+          "context": "I drink water."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "cheese",
+          "spoken_language": "en",
+          "answer": "cheese",
+          "id": "en_k4_s09_t09",
+          "context": "The cheese is yellow."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "egg",
+          "spoken_language": "en",
+          "answer": "egg",
+          "id": "en_k4_s09_t10",
+          "context": "I eat an egg for breakfast."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "cake",
+          "spoken_language": "en",
+          "answer": "cake",
+          "id": "en_k4_s09_t11",
+          "context": "The cake is sweet."
+        },
+        {
+          "type": "dictation",
+          "prompt": "Schreibe das Wort, das Fill vorliest.",
+          "spoken": "juice",
+          "spoken_language": "en",
+          "answer": "juice",
+          "id": "en_k4_s09_t12",
+          "context": "I like orange juice."
+        }
+      ]
+    },
+    {
+      "id": "en_k4_s10",
+      "title": "Reading: Why?",
+      "type": "mixed",
+      "tasks": [
+        {
+          "type": "story",
+          "prompt": "Bringe die Geschichte in die richtige Reihenfolge.",
+          "language": "en",
+          "choice_language": "en",
+          "cards": [
+            {
+              "value": "It is cold.",
+              "label": "It is cold."
+            },
+            {
+              "value": "Lea puts on a coat.",
+              "label": "Lea puts on a coat."
+            },
+            {
+              "value": "She goes outside.",
+              "label": "She goes outside."
+            }
+          ],
+          "questions": [
+            {
+              "prompt": "Why does Lea put on a coat?",
+              "choices": [
+                "Because it is cold.",
+                "Because it is hot."
+              ],
+              "answer": "Because it is cold."
+            },
+            {
+              "prompt": "Where does Lea go?",
+              "choices": [
+                "Outside.",
+                "To bed."
+              ],
+              "answer": "Outside."
+            }
+          ],
+          "answer": "It is cold.>Lea puts on a coat.>She goes outside.|Because it is cold.>Outside.",
+          "id": "en_k4_s10_t01"
+        },
+        {
+          "type": "story",
+          "prompt": "Bringe die Geschichte in die richtige Reihenfolge.",
+          "language": "en",
+          "choice_language": "en",
+          "cards": [
+            {
+              "value": "The cat is hungry.",
+              "label": "The cat is hungry."
+            },
+            {
+              "value": "Mia feeds the cat.",
+              "label": "Mia feeds the cat."
+            },
+            {
+              "value": "The cat eats.",
+              "label": "The cat eats."
+            }
+          ],
+          "questions": [
+            {
+              "prompt": "Why does Mia feed the cat?",
+              "choices": [
+                "Because it is hungry.",
+                "Because it is tired."
+              ],
+              "answer": "Because it is hungry."
+            },
+            {
+              "prompt": "What does the cat do?",
+              "choices": [
+                "It eats.",
+                "It sleeps."
+              ],
+              "answer": "It eats."
+            }
+          ],
+          "answer": "The cat is hungry.>Mia feeds the cat.>The cat eats.|Because it is hungry.>It eats.",
+          "id": "en_k4_s10_t02"
+        },
+        {
+          "type": "story",
+          "prompt": "Bringe die Geschichte in die richtige Reihenfolge.",
+          "language": "en",
+          "choice_language": "en",
+          "cards": [
+            {
+              "value": "It is raining.",
+              "label": "It is raining."
+            },
+            {
+              "value": "Tom takes an umbrella.",
+              "label": "Tom takes an umbrella."
+            },
+            {
+              "value": "He stays dry.",
+              "label": "He stays dry."
+            }
+          ],
+          "questions": [
+            {
+              "prompt": "Why does Tom take an umbrella?",
+              "choices": [
+                "Because it is raining.",
+                "Because it is sunny."
+              ],
+              "answer": "Because it is raining."
+            },
+            {
+              "prompt": "Does Tom stay dry?",
+              "choices": [
+                "Yes.",
+                "No."
+              ],
+              "answer": "Yes."
+            }
+          ],
+          "answer": "It is raining.>Tom takes an umbrella.>He stays dry.|Because it is raining.>Yes.",
+          "id": "en_k4_s10_t03"
+        },
+        {
+          "type": "story",
+          "prompt": "Bringe die Geschichte in die richtige Reihenfolge.",
+          "language": "en",
+          "choice_language": "en",
+          "cards": [
+            {
+              "value": "The plant is dry.",
+              "label": "The plant is dry."
+            },
+            {
+              "value": "Ben waters it.",
+              "label": "Ben waters it."
+            },
+            {
+              "value": "It grows.",
+              "label": "It grows."
+            }
+          ],
+          "questions": [
+            {
+              "prompt": "Why does Ben water the plant?",
+              "choices": [
+                "Because it is dry.",
+                "Because it is cold."
+              ],
+              "answer": "Because it is dry."
+            },
+            {
+              "prompt": "What happens to the plant?",
+              "choices": [
+                "It grows.",
+                "It flies."
+              ],
+              "answer": "It grows."
+            }
+          ],
+          "answer": "The plant is dry.>Ben waters it.>It grows.|Because it is dry.>It grows.",
+          "id": "en_k4_s10_t04"
+        },
+        {
+          "type": "story",
+          "prompt": "Bringe die Geschichte in die richtige Reihenfolge.",
+          "language": "en",
+          "choice_language": "en",
+          "cards": [
+            {
+              "value": "The bus is late.",
+              "label": "The bus is late."
+            },
+            {
+              "value": "Aylin waits.",
+              "label": "Aylin waits."
+            },
+            {
+              "value": "She reads a book.",
+              "label": "She reads a book."
+            }
+          ],
+          "questions": [
+            {
+              "prompt": "Why does Aylin wait?",
+              "choices": [
+                "Because the bus is late.",
+                "Because the bus is early."
+              ],
+              "answer": "Because the bus is late."
+            },
+            {
+              "prompt": "What does Aylin do?",
+              "choices": [
+                "She reads a book.",
+                "She swims."
+              ],
+              "answer": "She reads a book."
+            }
+          ],
+          "answer": "The bus is late.>Aylin waits.>She reads a book.|Because the bus is late.>She reads a book.",
+          "id": "en_k4_s10_t05"
+        },
+        {
+          "type": "story",
+          "prompt": "Bringe die Geschichte in die richtige Reihenfolge.",
+          "language": "en",
+          "choice_language": "en",
+          "cards": [
+            {
+              "value": "The baby is tired.",
+              "label": "The baby is tired."
+            },
+            {
+              "value": "Dad sings a song.",
+              "label": "Dad sings a song."
+            },
+            {
+              "value": "The baby sleeps.",
+              "label": "The baby sleeps."
+            }
+          ],
+          "questions": [
+            {
+              "prompt": "Why does Dad sing?",
+              "choices": [
+                "Because the baby is tired.",
+                "Because the baby is hungry."
+              ],
+              "answer": "Because the baby is tired."
+            },
+            {
+              "prompt": "What does the baby do?",
+              "choices": [
+                "It sleeps.",
+                "It runs."
+              ],
+              "answer": "It sleeps."
+            }
+          ],
+          "answer": "The baby is tired.>Dad sings a song.>The baby sleeps.|Because the baby is tired.>It sleeps.",
+          "id": "en_k4_s10_t06"
+        },
+        {
+          "id": "en_k4_s10_t07",
+          "type": "spot_error",
+          "prompt": "Finde den Fehler und verbessere ihn.",
+          "spoken": "Finde den Fehler und verbessere ihn.",
+          "language": "de",
+          "choice_language": "en",
+          "tokens": [
+            "She",
+            "don't",
+            "like",
+            "the",
+            "video",
+            "."
+          ],
+          "wrong_index": 1,
+          "fix_choices": [
+            "doesn't",
+            "aren't",
+            "not"
+          ],
+          "answer": "1:doesn't"
+        },
+        {
+          "id": "en_k4_s10_t08",
+          "type": "keyboard",
+          "prompt": "Schreibe das englische Wort für „weil“.",
+          "spoken": "Schreibe das englische Wort für „weil“.",
+          "language": "de",
+          "answer": "because",
+          "keyboard_layout": "en",
+          "max_length": 40
+        },
+        {
+          "type": "teach_fill",
+          "prompt": "Warum heißt es „He is happy“ und nicht „He are happy“?",
+          "spoken": "Warum heißt es „He is happy“ und nicht „He are happy“?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Weil happy ein Nomen ist.",
+            "Weil zu he, she und it die Form is gehört."
+          ],
+          "answer": "Weil zu he, she und it die Form is gehört.",
+          "id": "en_k4_s10_t09"
+        },
+        {
+          "type": "teach_fill",
+          "prompt": "Warum heißt es „I like apples“ und nicht „I likes apples“?",
+          "spoken": "Warum heißt es „I like apples“ und nicht „I likes apples“?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Weil das -s nur bei he, she und it angehängt wird.",
+            "Weil apples ein Verb ist."
+          ],
+          "answer": "Weil das -s nur bei he, she und it angehängt wird.",
+          "id": "en_k4_s10_t10"
+        },
+        {
+          "type": "teach_fill",
+          "prompt": "Warum heißt es „a book“ und nicht „an book“?",
+          "spoken": "Warum heißt es „a book“ und nicht „an book“?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Weil book mit einem Vokal beginnt.",
+            "Weil book mit einem Konsonanten beginnt."
+          ],
+          "answer": "Weil book mit einem Konsonanten beginnt.",
+          "id": "en_k4_s10_t11"
+        },
+        {
+          "type": "teach_fill",
+          "prompt": "Warum heißt es „an egg“ und nicht „a egg“?",
+          "spoken": "Warum heißt es „an egg“ und nicht „a egg“?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Weil egg mit einem Vokal beginnt.",
+            "Weil egg mit einem Konsonanten beginnt."
+          ],
+          "answer": "Weil egg mit einem Vokal beginnt.",
+          "id": "en_k4_s10_t12"
+        }
+      ]
+    },
+    {
+      "id": "en_k4_s11",
+      "title": "Write & Explain",
+      "type": "mixed",
+      "tasks": [
+        {
+          "type": "keyboard",
+          "prompt": "Schreibe auf Englisch: Ich mag Hunde.",
+          "spoken": "Ich mag Hunde.",
+          "language": "en",
+          "spoken_language": "de",
+          "keyboard_layout": "en",
+          "max_length": 40,
+          "case_sensitive": true,
+          "answer": "I like dogs.",
+          "id": "en_k4_s11_t01",
+          "answers": [
+            "I like dogs"
+          ]
+        },
+        {
+          "type": "keyboard",
+          "prompt": "Schreibe auf Englisch: Die Katze ist schwarz.",
+          "spoken": "Die Katze ist schwarz.",
+          "language": "en",
+          "spoken_language": "de",
+          "keyboard_layout": "en",
+          "max_length": 40,
+          "case_sensitive": true,
+          "answer": "The cat is black.",
+          "id": "en_k4_s11_t02",
+          "answers": [
+            "The cat is black"
+          ]
+        },
+        {
+          "type": "keyboard",
+          "prompt": "Schreibe auf Englisch: Mein Hund ist groß.",
+          "spoken": "Mein Hund ist groß.",
+          "language": "en",
+          "spoken_language": "de",
+          "keyboard_layout": "en",
+          "max_length": 40,
+          "case_sensitive": true,
+          "answer": "My dog is big.",
+          "id": "en_k4_s11_t03",
+          "answers": [
+            "My dog is large.",
+            "My dog is big",
+            "My dog is large"
+          ]
+        },
+        {
+          "type": "keyboard",
+          "prompt": "Schreibe auf Englisch: Ich kann schwimmen.",
+          "spoken": "Ich kann schwimmen.",
+          "language": "en",
+          "spoken_language": "de",
+          "keyboard_layout": "en",
+          "max_length": 40,
+          "case_sensitive": true,
+          "answer": "I can swim.",
+          "id": "en_k4_s11_t04",
+          "answers": [
+            "I can swim"
+          ]
+        },
+        {
+          "type": "keyboard",
+          "prompt": "Schreibe auf Englisch: Die Sonne ist heiß.",
+          "spoken": "Die Sonne ist heiß.",
+          "language": "en",
+          "spoken_language": "de",
+          "keyboard_layout": "en",
+          "max_length": 40,
+          "case_sensitive": true,
+          "answer": "The sun is hot.",
+          "id": "en_k4_s11_t05",
+          "answers": [
+            "The sun is hot"
+          ]
+        },
+        {
+          "type": "keyboard",
+          "prompt": "Schreibe auf Englisch: Wir gehen zur Schule.",
+          "spoken": "Wir gehen zur Schule.",
+          "language": "en",
+          "spoken_language": "de",
+          "keyboard_layout": "en",
+          "max_length": 40,
+          "case_sensitive": true,
+          "answer": "We go to school.",
+          "id": "en_k4_s11_t06",
+          "answers": [
+            "We are going to school.",
+            "We're going to school.",
+            "We go to school",
+            "We are going to school",
+            "We're going to school"
+          ]
+        },
+        {
+          "id": "en_k4_s11_t07",
+          "type": "story",
+          "prompt": "Bringe die Geschichte in die richtige Reihenfolge.",
+          "spoken": "Bringe die Geschichte in die richtige Reihenfolge.",
+          "language": "de",
+          "choice_language": "en",
+          "cards": [
+            {
+              "value": "Noah has an idea.",
+              "label": "Noah has an idea."
+            },
+            {
+              "value": "He draws a plan.",
+              "label": "He draws a plan."
+            },
+            {
+              "value": "He builds a model.",
+              "label": "He builds a model."
+            }
+          ],
+          "questions": [
+            {
+              "prompt": "What does Noah draw?",
+              "choices": [
+                "A plan.",
+                "A cake."
+              ],
+              "answer": "A plan."
+            }
+          ],
+          "answer": "Noah has an idea.>He draws a plan.>He builds a model.|A plan."
+        },
+        {
+          "id": "en_k4_s11_t08",
+          "type": "order",
+          "prompt": "Bringe die Wörter in die richtige Reihenfolge.",
+          "spoken": "Bringe die Wörter in die richtige Reihenfolge.",
+          "language": "de",
+          "tiles": [
+            "She",
+            "reads",
+            "the",
+            "book."
+          ],
+          "joiner": " ",
+          "answer": "She reads the book."
+        },
+        {
+          "type": "spot_error",
+          "prompt": "Finde den Fehler und verbessere ihn.",
+          "language": "en",
+          "choice_language": "en",
+          "tokens": [
+            "She",
+            "like",
+            "cats",
+            "."
+          ],
+          "wrong_index": 1,
+          "fix_choices": [
+            "like",
+            "likes"
+          ],
+          "answer": "1:likes",
+          "id": "en_k4_s11_t09",
+          "spoken": "Finde den Fehler und verbessere ihn."
+        },
+        {
+          "type": "spot_error",
+          "prompt": "Finde den Fehler und verbessere ihn.",
+          "language": "en",
+          "choice_language": "en",
+          "tokens": [
+            "The",
+            "dog",
+            "are",
+            "big",
+            "."
+          ],
+          "wrong_index": 2,
+          "fix_choices": [
+            "is",
+            "are"
+          ],
+          "answer": "2:is",
+          "id": "en_k4_s11_t10",
+          "spoken": "Finde den Fehler und verbessere ihn."
+        },
+        {
+          "type": "spot_error",
+          "prompt": "Finde den Fehler und verbessere ihn.",
+          "language": "en",
+          "choice_language": "en",
+          "tokens": [
+            "I",
+            "see",
+            "two",
+            "cat",
+            "."
+          ],
+          "wrong_index": 3,
+          "fix_choices": [
+            "cat",
+            "cats"
+          ],
+          "answer": "3:cats",
+          "id": "en_k4_s11_t11",
+          "spoken": "Finde den Fehler und verbessere ihn."
+        },
+        {
+          "type": "spot_error",
+          "prompt": "Finde den Fehler und verbessere ihn.",
+          "language": "en",
+          "choice_language": "en",
+          "tokens": [
+            "A",
+            "apple",
+            "is",
+            "red",
+            "."
+          ],
+          "wrong_index": 0,
+          "fix_choices": [
+            "A",
+            "An"
+          ],
+          "answer": "0:An",
+          "id": "en_k4_s11_t12",
+          "spoken": "Finde den Fehler und verbessere ihn."
+        }
+      ]
+    }
+  ]
+}

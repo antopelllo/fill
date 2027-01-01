@@ -1,0 +1,1797 @@
+{
+  "subject": "fill_medienkompetenz",
+  "language": "de",
+  "grade": 4,
+  "sections": [
+    {
+      "id": "me_k4_s01",
+      "title": "Datenschutz & Spuren",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "me_k4_s01_t01",
+          "type": "teach_fill",
+          "prompt": "Welche Aussage über Datenspuren stimmt?",
+          "spoken": "Welche Aussage über Datenspuren stimmt?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Man sollte überall alle Daten angeben.",
+            "Online hinterlässt man Datenspuren.",
+            "Datenspuren verschwinden sofort."
+          ],
+          "answer": "Online hinterlässt man Datenspuren."
+        },
+        {
+          "id": "me_k4_s01_t02",
+          "type": "choice",
+          "prompt": "Welche Information gehört zu deinen persönlichen Daten?",
+          "spoken": "Welche Information gehört zu deinen persönlichen Daten?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Das Wetter von heute.",
+            "Der Name eines Planeten.",
+            "Deine Wohnadresse."
+          ],
+          "answer": "Deine Wohnadresse."
+        },
+        {
+          "id": "me_k4_s01_t03",
+          "type": "sort_bins",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
+          "language": "de",
+          "choice_language": "de",
+          "passage": "Online hinterlässt man Datenspuren. Privatsphäre-Einstellungen helfen, Daten zu schützen. Man gibt möglichst wenige persönliche Daten preis.",
+          "bins": [
+            {
+              "id": "stimmt",
+              "label": "stimmt"
+            },
+            {
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Online hinterlässt man Datenspuren.",
+              "label": "Online hinterlässt man Datenspuren.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Privatsphäre-Einstellungen helfen, Daten zu schützen.",
+              "label": "Privatsphäre-Einstellungen helfen, Daten zu schützen.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Man gibt möglichst wenige persönliche Daten preis.",
+              "label": "Man gibt möglichst wenige persönliche Daten preis.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Man sollte überall alle Daten angeben.",
+              "label": "Man sollte überall alle Daten angeben.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Datenspuren verschwinden sofort.",
+              "label": "Datenspuren verschwinden sofort.",
+              "bin": "stimmt_nicht"
+            }
+          ],
+          "answer": "stimmt:Online hinterlässt man Datenspuren.,Privatsphäre-Einstellungen helfen, Daten zu schützen.,Man gibt möglichst wenige persönliche Daten preis.|stimmt_nicht:Man sollte überall alle Daten angeben.,Datenspuren verschwinden sofort."
+        },
+        {
+          "id": "me_k4_s01_t04",
+          "type": "scenario",
+          "prompt": "Eine App will deine Kontakte und deinen Standort.",
+          "spoken": "Eine App will deine Kontakte und deinen Standort. Was machst du?",
+          "language": "de",
+          "steps": [
+            {
+              "prompt": "Was machst du?",
+              "choices": [
+                "Ich erlaube alles.",
+                "Ich erlaube nur, was nötig ist.",
+                "Ich gebe mein Passwort ein."
+              ],
+              "answer": "Ich erlaube nur, was nötig ist."
+            },
+            {
+              "prompt": "Wo kannst du das prüfen?",
+              "choices": [
+                "In den Einstellungen.",
+                "Im Chat.",
+                "Im Spiel."
+              ],
+              "answer": "In den Einstellungen."
+            },
+            {
+              "prompt": "Was machst du bei Unsicherheit?",
+              "choices": [
+                "Ich frage einen Erwachsenen.",
+                "Ich rate.",
+                "Ich erlaube alles."
+              ],
+              "answer": "Ich frage einen Erwachsenen."
+            }
+          ],
+          "answer": "Ich erlaube nur, was nötig ist.|In den Einstellungen.|Ich frage einen Erwachsenen."
+        },
+        {
+          "id": "me_k4_s01_t05",
+          "type": "scenario",
+          "prompt": "Du willst ein Konto löschen.",
+          "spoken": "Du willst ein Konto löschen. Was machst du?",
+          "language": "de",
+          "steps": [
+            {
+              "prompt": "Was machst du zuerst?",
+              "choices": [
+                "Ich lese, welche Daten gespeichert sind.",
+                "Ich lösche sofort.",
+                "Ich poste es."
+              ],
+              "answer": "Ich lese, welche Daten gespeichert sind."
+            },
+            {
+              "prompt": "Was ist mit deinen Spuren?",
+              "choices": [
+                "Sie können gespeichert bleiben.",
+                "Sie sind sofort weg.",
+                "Sie sind egal."
+              ],
+              "answer": "Sie können gespeichert bleiben."
+            },
+            {
+              "prompt": "Was hilft dir?",
+              "choices": [
+                "Die Datenschutz-Einstellungen.",
+                "Ein neues Passwort.",
+                "Ein Foto."
+              ],
+              "answer": "Die Datenschutz-Einstellungen."
+            }
+          ],
+          "answer": "Ich lese, welche Daten gespeichert sind.|Sie können gespeichert bleiben.|Die Datenschutz-Einstellungen."
+        },
+        {
+          "id": "me_k4_s01_t06",
+          "type": "source_check",
+          "prompt": "Prüfe die Quelle.",
+          "spoken": "Prüfe die Quelle. Was muss man prüfen?",
+          "language": "de",
+          "claim": "Eine App behauptet: „Wir speichern keine Daten.“",
+          "source": "Die Datenschutzseite der App, ohne Datum.",
+          "criteria": [
+            {
+              "id": "autor",
+              "label": "Steht dabei, wer hinter der App steckt?",
+              "correct": true
+            },
+            {
+              "id": "datum",
+              "label": "Ist ein Datum angegeben?",
+              "correct": true
+            },
+            {
+              "id": "berechtigung",
+              "label": "Fragt die App trotzdem nach Daten, zum Beispiel nach dem Standort?",
+              "correct": true
+            },
+            {
+              "id": "logo",
+              "label": "Hat die App ein schönes Logo?",
+              "correct": false
+            },
+            {
+              "id": "beliebt",
+              "label": "Ist die App beliebt?",
+              "correct": false
+            }
+          ],
+          "answer": "autor|berechtigung|datum"
+        },
+        {
+          "id": "me_k4_s01_t07",
+          "type": "source_check",
+          "prompt": "Prüfe die Quelle.",
+          "spoken": "Prüfe die Quelle. Was muss man prüfen?",
+          "language": "de",
+          "claim": "Eine Seite sagt: „Deine Daten sind bei uns sicher.“",
+          "source": "Eine Werbeseite ohne Impressum.",
+          "criteria": [
+            {
+              "id": "autor",
+              "label": "Gibt es ein Impressum mit Absender?",
+              "correct": true
+            },
+            {
+              "id": "beweis",
+              "label": "Wird erklärt, wie die Daten geschützt werden?",
+              "correct": true
+            },
+            {
+              "id": "werbung",
+              "label": "Ist es Werbung?",
+              "correct": true
+            },
+            {
+              "id": "bilder",
+              "label": "Hat die Seite viele Bilder?",
+              "correct": false
+            },
+            {
+              "id": "farbe",
+              "label": "Ist die Seite bunt?",
+              "correct": false
+            }
+          ],
+          "answer": "autor|beweis|werbung"
+        },
+        {
+          "id": "me_k4_s01_t08",
+          "type": "learn_quiz",
+          "prompt": "Was hilft, deine Daten zu schützen?",
+          "spoken": "Was hilft, deine Daten zu schützen?",
+          "info_title": "Medienwissen",
+          "info": "Online hinterlässt man Datenspuren. Privatsphäre-Einstellungen helfen, Daten zu schützen. Man gibt möglichst wenige persönliche Daten preis.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein öffentliches Profil schützt Daten.",
+            "Privatsphäre-Einstellungen helfen, Daten zu schützen.",
+            "Man sollte überall alle Daten angeben."
+          ],
+          "answer": "Privatsphäre-Einstellungen helfen, Daten zu schützen.",
+          "info_items": [
+            "Online hinterlässt man Datenspuren.",
+            "Privatsphäre-Einstellungen helfen, Daten zu schützen.",
+            "Man gibt möglichst wenige persönliche Daten preis."
+          ]
+        },
+        {
+          "id": "me_k4_s01_t09",
+          "type": "learn_quiz",
+          "prompt": "Wie viele persönliche Daten gibt man im Netz an?",
+          "spoken": "Wie viele persönliche Daten gibt man im Netz an?",
+          "info_title": "Medienwissen",
+          "info": "Online hinterlässt man Datenspuren. Privatsphäre-Einstellungen helfen, Daten zu schützen. Man gibt möglichst wenige persönliche Daten preis.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Man gibt überall seinen vollen Namen und die Adresse an.",
+            "Man gibt so viele Daten wie möglich an.",
+            "Man gibt möglichst wenige persönliche Daten preis."
+          ],
+          "answer": "Man gibt möglichst wenige persönliche Daten preis.",
+          "info_items": [
+            "Online hinterlässt man Datenspuren.",
+            "Privatsphäre-Einstellungen helfen, Daten zu schützen.",
+            "Man gibt möglichst wenige persönliche Daten preis."
+          ]
+        },
+        {
+          "id": "me_k4_s01_t10",
+          "type": "learn_quiz",
+          "prompt": "Was ist eine Datenspur?",
+          "spoken": "Was ist eine Datenspur?",
+          "info_title": "Medienwissen",
+          "info": "Online hinterlässt man Datenspuren. Privatsphäre-Einstellungen helfen, Daten zu schützen. Man gibt möglichst wenige persönliche Daten preis.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Eine Information, die du online hinterlässt.",
+            "Ein Fußabdruck im Schnee.",
+            "Ein gelöschtes Spiel."
+          ],
+          "answer": "Eine Information, die du online hinterlässt.",
+          "info_items": [
+            "Online hinterlässt man Datenspuren.",
+            "Privatsphäre-Einstellungen helfen, Daten zu schützen.",
+            "Man gibt möglichst wenige persönliche Daten preis."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "me_k4_s02",
+      "title": "Starke Passwörter & 2FA",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "me_k4_s02_t01",
+          "type": "teach_fill",
+          "prompt": "Welche Aussage über Passwörter stimmt?",
+          "spoken": "Welche Aussage über Passwörter stimmt?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Man nutzt überall dasselbe Passwort.",
+            "Ein starkes Passwort ist lang und einzigartig.",
+            "2FA macht ein Konto unsicherer."
+          ],
+          "answer": "Ein starkes Passwort ist lang und einzigartig."
+        },
+        {
+          "id": "me_k4_s02_t02",
+          "type": "choice",
+          "prompt": "Warum nutzt man für jedes Konto ein anderes Passwort?",
+          "spoken": "Warum nutzt man für jedes Konto ein anderes Passwort?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Damit man sich mehr merken muss.",
+            "Weil Passwörter sonst ablaufen.",
+            "Damit ein geklautes Passwort nicht alle Konten öffnet."
+          ],
+          "answer": "Damit ein geklautes Passwort nicht alle Konten öffnet."
+        },
+        {
+          "id": "me_k4_s02_t03",
+          "type": "sort_bins",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
+          "language": "de",
+          "choice_language": "de",
+          "passage": "Ein starkes Passwort ist lang und einzigartig. Die Zwei-Faktor-Anmeldung (2FA) schützt zusätzlich. Ein Passwort hält man geheim.",
+          "bins": [
+            {
+              "id": "stimmt",
+              "label": "stimmt"
+            },
+            {
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Ein starkes Passwort ist lang und einzigartig.",
+              "label": "Ein starkes Passwort ist lang und einzigartig.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Die Zwei-Faktor-Anmeldung (2FA) schützt zusätzlich.",
+              "label": "Die Zwei-Faktor-Anmeldung (2FA) schützt zusätzlich.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Ein Passwort hält man geheim.",
+              "label": "Ein Passwort hält man geheim.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "2FA macht ein Konto unsicherer.",
+              "label": "2FA macht ein Konto unsicherer.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Man nutzt überall dasselbe Passwort.",
+              "label": "Man nutzt überall dasselbe Passwort.",
+              "bin": "stimmt_nicht"
+            }
+          ],
+          "answer": "stimmt:Ein starkes Passwort ist lang und einzigartig.,Die Zwei-Faktor-Anmeldung (2FA) schützt zusätzlich.,Ein Passwort hält man geheim.|stimmt_nicht:2FA macht ein Konto unsicherer.,Man nutzt überall dasselbe Passwort."
+        },
+        {
+          "id": "me_k4_s02_t04",
+          "type": "scenario",
+          "prompt": "Du legst ein neues Konto an.",
+          "spoken": "Du legst ein neues Konto an. Was machst du?",
+          "language": "de",
+          "steps": [
+            {
+              "prompt": "Welches Passwort wählst du?",
+              "choices": [
+                "1234",
+                "Ein langes Passwort mit Zahlen und Zeichen",
+                "Deinen Namen"
+              ],
+              "answer": "Ein langes Passwort mit Zahlen und Zeichen"
+            },
+            {
+              "prompt": "Was schaltest du ein?",
+              "choices": [
+                "Zwei-Faktor-Anmeldung.",
+                "Keine Sicherheit.",
+                "Einen öffentlichen Namen."
+              ],
+              "answer": "Zwei-Faktor-Anmeldung."
+            },
+            {
+              "prompt": "Was machst du mit dem Passwort?",
+              "choices": [
+                "Ich behalte es geheim.",
+                "Ich teile es.",
+                "Ich schreibe es in den Chat."
+              ],
+              "answer": "Ich behalte es geheim."
+            }
+          ],
+          "answer": "Ein langes Passwort mit Zahlen und Zeichen|Zwei-Faktor-Anmeldung.|Ich behalte es geheim."
+        },
+        {
+          "id": "me_k4_s02_t05",
+          "type": "scenario",
+          "prompt": "Du bekommst einen Code für die Anmeldung.",
+          "spoken": "Du bekommst einen Code für die Anmeldung. Was machst du?",
+          "language": "de",
+          "steps": [
+            {
+              "prompt": "Was ist der Code?",
+              "choices": [
+                "Ein Schutz für mein Konto.",
+                "Ein Spiel.",
+                "Ein Passwort für alle."
+              ],
+              "answer": "Ein Schutz für mein Konto."
+            },
+            {
+              "prompt": "Darfst du ihn weitergeben?",
+              "choices": [
+                "Nein.",
+                "Ja, an Freunde.",
+                "Ja, an alle."
+              ],
+              "answer": "Nein."
+            },
+            {
+              "prompt": "Was machst du, wenn jemand danach fragt?",
+              "choices": [
+                "Ich verrate ihn nicht und sage es einem Erwachsenen.",
+                "Ich schicke ihn.",
+                "Ich lese ihn laut vor."
+              ],
+              "answer": "Ich verrate ihn nicht und sage es einem Erwachsenen."
+            }
+          ],
+          "answer": "Ein Schutz für mein Konto.|Nein.|Ich verrate ihn nicht und sage es einem Erwachsenen."
+        },
+        {
+          "id": "me_k4_s02_t06",
+          "type": "source_check",
+          "prompt": "Prüfe die Quelle.",
+          "spoken": "Prüfe die Quelle. Was muss man prüfen?",
+          "language": "de",
+          "claim": "Eine E-Mail sagt: „Klicke hier und bestätige dein Passwort.“",
+          "source": "Eine E-Mail ohne Absender.",
+          "criteria": [
+            {
+              "id": "autor",
+              "label": "Ist der Absender bekannt und echt?",
+              "correct": true
+            },
+            {
+              "id": "passwort",
+              "label": "Wird nach meinem Passwort gefragt?",
+              "correct": true
+            },
+            {
+              "id": "link",
+              "label": "Führt der Link zu einer fremden Adresse?",
+              "correct": true
+            },
+            {
+              "id": "hoeflich",
+              "label": "Ist die E-Mail höflich geschrieben?",
+              "correct": false
+            },
+            {
+              "id": "farbe",
+              "label": "Ist die E-Mail bunt?",
+              "correct": false
+            }
+          ],
+          "answer": "autor|link|passwort"
+        },
+        {
+          "id": "me_k4_s02_t07",
+          "type": "source_check",
+          "prompt": "Prüfe die Quelle.",
+          "spoken": "Prüfe die Quelle. Was muss man prüfen?",
+          "language": "de",
+          "claim": "Eine Seite behauptet: „1234 ist ein sicheres Passwort.“",
+          "source": "Ein anonymer Blogpost.",
+          "criteria": [
+            {
+              "id": "autor",
+              "label": "Ist ein Autor oder Absender genannt?",
+              "correct": true
+            },
+            {
+              "id": "beweis",
+              "label": "Gibt es Beweise oder Tests?",
+              "correct": true
+            },
+            {
+              "id": "vergleich",
+              "label": "Sagen andere, bekannte Quellen dasselbe?",
+              "correct": true
+            },
+            {
+              "id": "merken",
+              "label": "Kann man sich 1234 leicht merken?",
+              "correct": false
+            },
+            {
+              "id": "farbe",
+              "label": "Ist die Seite bunt?",
+              "correct": false
+            }
+          ],
+          "answer": "autor|beweis|vergleich"
+        },
+        {
+          "id": "me_k4_s02_t08",
+          "type": "learn_quiz",
+          "prompt": "Was bringt die Zwei-Faktor-Anmeldung (2FA)?",
+          "spoken": "Was bringt die Zwei-Faktor-Anmeldung (2FA)?",
+          "info_title": "Medienwissen",
+          "info": "Ein starkes Passwort ist lang und einzigartig. Die Zwei-Faktor-Anmeldung (2FA) schützt zusätzlich. Ein Passwort hält man geheim.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "2FA macht ein Konto unsicherer.",
+            "Die Zwei-Faktor-Anmeldung (2FA) schützt zusätzlich.",
+            "Mit 2FA braucht man kein Passwort mehr."
+          ],
+          "answer": "Die Zwei-Faktor-Anmeldung (2FA) schützt zusätzlich.",
+          "info_items": [
+            "Ein starkes Passwort ist lang und einzigartig.",
+            "Die Zwei-Faktor-Anmeldung (2FA) schützt zusätzlich.",
+            "Ein Passwort hält man geheim."
+          ]
+        },
+        {
+          "id": "me_k4_s02_t09",
+          "type": "learn_quiz",
+          "prompt": "Was macht man mit seinem Passwort?",
+          "spoken": "Was macht man mit seinem Passwort?",
+          "info_title": "Medienwissen",
+          "info": "Ein starkes Passwort ist lang und einzigartig. Die Zwei-Faktor-Anmeldung (2FA) schützt zusätzlich. Ein Passwort hält man geheim.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Man schreibt es in den Klassenchat.",
+            "Ein Passwort hält man geheim.",
+            "Man verrät es allen Freunden."
+          ],
+          "answer": "Ein Passwort hält man geheim.",
+          "info_items": [
+            "Ein starkes Passwort ist lang und einzigartig.",
+            "Die Zwei-Faktor-Anmeldung (2FA) schützt zusätzlich.",
+            "Ein Passwort hält man geheim."
+          ]
+        },
+        {
+          "id": "me_k4_s02_t10",
+          "type": "learn_quiz",
+          "prompt": "Welches Passwort ist am sichersten?",
+          "spoken": "Welches Passwort ist am sichersten?",
+          "info_title": "Medienwissen",
+          "info": "Ein starkes Passwort ist lang und einzigartig. Die Zwei-Faktor-Anmeldung (2FA) schützt zusätzlich. Ein Passwort hält man geheim.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "12345678",
+            "Lena2015",
+            "Blaue-Katze-tanzt-im-Regen!7"
+          ],
+          "answer": "Blaue-Katze-tanzt-im-Regen!7",
+          "info_items": [
+            "Ein starkes Passwort ist lang und einzigartig.",
+            "Die Zwei-Faktor-Anmeldung (2FA) schützt zusätzlich.",
+            "Ein Passwort hält man geheim."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "me_k4_s03",
+      "title": "KI & Deepfakes",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "me_k4_s03_t01",
+          "type": "teach_fill",
+          "prompt": "Welche Aussage über Deepfakes stimmt?",
+          "spoken": "Welche Aussage über Deepfakes stimmt?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Deepfakes sind immer echte Fotos.",
+            "Deepfakes sind mit KI gefälschte Bilder, Videos oder Stimmen.",
+            "Deepfakes brauchen keine Prüfung."
+          ],
+          "answer": "Deepfakes sind mit KI gefälschte Bilder, Videos oder Stimmen."
+        },
+        {
+          "id": "me_k4_s03_t02",
+          "type": "choice",
+          "prompt": "Welche Aussage über KI-Chatbots stimmt?",
+          "spoken": "Welche Aussage über KI-Chatbots stimmt?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "KI weiß immer alles richtig.",
+            "KI-Antworten muss man nie prüfen.",
+            "KI kann sich irren und Dinge erfinden."
+          ],
+          "answer": "KI kann sich irren und Dinge erfinden."
+        },
+        {
+          "id": "me_k4_s03_t03",
+          "type": "sort_bins",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
+          "language": "de",
+          "choice_language": "de",
+          "passage": "Deepfakes sind mit KI gefälschte Bilder, Videos oder Stimmen. Man prüft die Quelle eines Videos. Deepfakes können täuschend echt wirken.",
+          "bins": [
+            {
+              "id": "stimmt",
+              "label": "stimmt"
+            },
+            {
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Deepfakes sind mit KI gefälschte Bilder, Videos oder Stimmen.",
+              "label": "Deepfakes sind mit KI gefälschte Bilder, Videos oder Stimmen.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Man prüft die Quelle eines Videos.",
+              "label": "Man prüft die Quelle eines Videos.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Deepfakes können täuschend echt wirken.",
+              "label": "Deepfakes können täuschend echt wirken.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Deepfakes sind immer echte Fotos.",
+              "label": "Deepfakes sind immer echte Fotos.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Deepfakes brauchen keine Prüfung.",
+              "label": "Deepfakes brauchen keine Prüfung.",
+              "bin": "stimmt_nicht"
+            }
+          ],
+          "answer": "stimmt:Deepfakes sind mit KI gefälschte Bilder, Videos oder Stimmen.,Man prüft die Quelle eines Videos.,Deepfakes können täuschend echt wirken.|stimmt_nicht:Deepfakes sind immer echte Fotos.,Deepfakes brauchen keine Prüfung."
+        },
+        {
+          "id": "me_k4_s03_t04",
+          "type": "scenario",
+          "prompt": "Ein Video zeigt einen Promi, der etwas Unglaubliches sagt.",
+          "spoken": "Ein Video zeigt einen Promi, der etwas Unglaubliches sagt. Was machst du?",
+          "language": "de",
+          "steps": [
+            {
+              "prompt": "Was machst du zuerst?",
+              "choices": [
+                "Ich prüfe die Quelle.",
+                "Ich teile das Video.",
+                "Ich glaube es sofort."
+              ],
+              "answer": "Ich prüfe die Quelle."
+            },
+            {
+              "prompt": "Was ist ein Deepfake?",
+              "choices": [
+                "Ein mit KI gefälschtes Video.",
+                "Ein echtes Foto.",
+                "Ein Lied."
+              ],
+              "answer": "Ein mit KI gefälschtes Video."
+            },
+            {
+              "prompt": "Was machst du, wenn du unsicher bist?",
+              "choices": [
+                "Ich suche weitere Berichte und frage einen Erwachsenen.",
+                "Ich rate.",
+                "Ich schweige."
+              ],
+              "answer": "Ich suche weitere Berichte und frage einen Erwachsenen."
+            }
+          ],
+          "answer": "Ich prüfe die Quelle.|Ein mit KI gefälschtes Video.|Ich suche weitere Berichte und frage einen Erwachsenen."
+        },
+        {
+          "id": "me_k4_s03_t05",
+          "type": "scenario",
+          "prompt": "Du fragst einen KI-Chatbot nach Infos für dein Referat.",
+          "spoken": "Du fragst einen KI-Chatbot nach Infos für dein Referat. Was machst du?",
+          "language": "de",
+          "steps": [
+            {
+              "prompt": "Stimmt alles, was die KI schreibt?",
+              "choices": [
+                "Ja, KI weiß alles.",
+                "Nein, KI kann Fehler machen.",
+                "Ja, wenn die Antwort lang ist."
+              ],
+              "answer": "Nein, KI kann Fehler machen."
+            },
+            {
+              "prompt": "Was machst du mit der Antwort?",
+              "choices": [
+                "Ich prüfe sie in einem Buch oder auf einer Fachseite.",
+                "Ich schreibe alles ab.",
+                "Ich glaube alles."
+              ],
+              "answer": "Ich prüfe sie in einem Buch oder auf einer Fachseite."
+            },
+            {
+              "prompt": "Was verrätst du der KI nicht?",
+              "choices": [
+                "Mein Referatsthema.",
+                "Meine Lieblingsfarbe.",
+                "Meine Adresse und mein Passwort."
+              ],
+              "answer": "Meine Adresse und mein Passwort."
+            }
+          ],
+          "answer": "Nein, KI kann Fehler machen.|Ich prüfe sie in einem Buch oder auf einer Fachseite.|Meine Adresse und mein Passwort."
+        },
+        {
+          "id": "me_k4_s03_t06",
+          "type": "source_check",
+          "prompt": "Prüfe die Quelle.",
+          "spoken": "Prüfe die Quelle. Was muss man prüfen?",
+          "language": "de",
+          "claim": "Ein Video zeigt eine berühmte Sportlerin. Sie sagt: „Dieses Getränk macht dich zum Mathe-Profi.“",
+          "source": "Ein Werbevideo ohne Absender. Die Stimme klingt etwas seltsam.",
+          "criteria": [
+            {
+              "id": "autor",
+              "label": "Ist ein Autor oder Absender genannt?",
+              "correct": true
+            },
+            {
+              "id": "details",
+              "label": "Passen Mund und Stimme zusammen?",
+              "correct": true
+            },
+            {
+              "id": "quelle",
+              "label": "Berichten andere Quellen darüber?",
+              "correct": true
+            },
+            {
+              "id": "likes",
+              "label": "Hat das Video viele Likes?",
+              "correct": false
+            },
+            {
+              "id": "musik",
+              "label": "Ist die Musik schön?",
+              "correct": false
+            }
+          ],
+          "answer": "autor|details|quelle"
+        },
+        {
+          "id": "me_k4_s03_t07",
+          "type": "source_check",
+          "prompt": "Prüfe die Quelle.",
+          "spoken": "Prüfe die Quelle. Was muss man prüfen?",
+          "language": "de",
+          "claim": "Ein Video zeigt einen Promi mit einer unglaublichen Aussage.",
+          "source": "Ein Video ohne Absender, aber mit vielen Likes.",
+          "criteria": [
+            {
+              "id": "autor",
+              "label": "Ist ein Autor oder Absender genannt?",
+              "correct": true
+            },
+            {
+              "id": "beweis",
+              "label": "Gibt es Belege, dass der Promi das wirklich gesagt hat?",
+              "correct": true
+            },
+            {
+              "id": "offiziell",
+              "label": "Steht es auch auf der offiziellen Seite des Promis?",
+              "correct": true
+            },
+            {
+              "id": "likes",
+              "label": "Hat das Video viele Likes?",
+              "correct": false
+            },
+            {
+              "id": "lustig",
+              "label": "Ist das Video lustig?",
+              "correct": false
+            }
+          ],
+          "answer": "autor|beweis|offiziell"
+        },
+        {
+          "id": "me_k4_s03_t08",
+          "type": "story",
+          "prompt": "Bringe die Deepfake-Prüfung in die richtige Reihenfolge.",
+          "spoken": "Bringe die Deepfake-Prüfung in die richtige Reihenfolge.",
+          "language": "de",
+          "choice_language": "de",
+          "cards": [
+            {
+              "value": "Video ansehen",
+              "label": "Video ansehen"
+            },
+            {
+              "value": "Auf Details achten",
+              "label": "Auf Details achten"
+            },
+            {
+              "value": "Weitere Quellen suchen",
+              "label": "Weitere Quellen suchen"
+            },
+            {
+              "value": "Erst dann über das Teilen entscheiden",
+              "label": "Erst dann über das Teilen entscheiden"
+            }
+          ],
+          "questions": [
+            {
+              "prompt": "Was macht man mit einem verdächtigen Video?",
+              "choices": [
+                "Nicht sofort teilen.",
+                "Sofort teilen."
+              ],
+              "answer": "Nicht sofort teilen."
+            }
+          ],
+          "answer": "Video ansehen>Auf Details achten>Weitere Quellen suchen>Erst dann über das Teilen entscheiden|Nicht sofort teilen."
+        },
+        {
+          "id": "me_k4_s03_t09",
+          "type": "learn_quiz",
+          "prompt": "Warum sind Deepfakes gefährlich?",
+          "spoken": "Warum sind Deepfakes gefährlich?",
+          "info_title": "Medienwissen",
+          "info": "Deepfakes sind mit KI gefälschte Bilder, Videos oder Stimmen. Man prüft die Quelle eines Videos. Deepfakes können täuschend echt wirken.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Deepfakes können täuschend echt wirken.",
+            "Deepfakes erkennt man immer sofort.",
+            "Deepfakes sind immer echte Fotos."
+          ],
+          "answer": "Deepfakes können täuschend echt wirken.",
+          "info_items": [
+            "Deepfakes sind mit KI gefälschte Bilder, Videos oder Stimmen.",
+            "Man prüft die Quelle eines Videos.",
+            "Deepfakes können täuschend echt wirken."
+          ]
+        },
+        {
+          "id": "me_k4_s03_t10",
+          "type": "learn_quiz",
+          "prompt": "Ein Video zeigt etwas Unglaubliches. Was tust du?",
+          "spoken": "Ein Video zeigt etwas Unglaubliches. Was tust du?",
+          "info_title": "Medienwissen",
+          "info": "Deepfakes sind mit KI gefälschte Bilder, Videos oder Stimmen. Man prüft die Quelle eines Videos. Deepfakes können täuschend echt wirken.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ich teile es sofort.",
+            "Ich glaube es, weil es echt aussieht.",
+            "Ich prüfe die Quelle des Videos."
+          ],
+          "answer": "Ich prüfe die Quelle des Videos.",
+          "info_items": [
+            "Deepfakes sind mit KI gefälschte Bilder, Videos oder Stimmen.",
+            "Man prüft die Quelle eines Videos.",
+            "Deepfakes können täuschend echt wirken."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "me_k4_s04",
+      "title": "Werbung & Manipulation",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "me_k4_s04_t01",
+          "type": "teach_fill",
+          "prompt": "Welche Aussage über Werbung stimmt?",
+          "spoken": "Welche Aussage über Werbung stimmt?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Werbung ist immer neutral.",
+            "Werbung kann Gefühle beeinflussen.",
+            "Influencer machen nie Werbung."
+          ],
+          "answer": "Werbung kann Gefühle beeinflussen."
+        },
+        {
+          "id": "me_k4_s04_t02",
+          "type": "choice",
+          "prompt": "Welcher Hinweis zeigt, dass ein Beitrag Werbung ist?",
+          "spoken": "Welcher Hinweis zeigt, dass ein Beitrag Werbung ist?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "„Neu“",
+            "„Lustig“",
+            "„Anzeige“"
+          ],
+          "answer": "„Anzeige“"
+        },
+        {
+          "id": "me_k4_s04_t03",
+          "type": "sort_bins",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
+          "language": "de",
+          "choice_language": "de",
+          "passage": "Werbung kann Gefühle beeinflussen. Influencer machen oft Werbung. Werbung muss gekennzeichnet sein.",
+          "bins": [
+            {
+              "id": "stimmt",
+              "label": "stimmt"
+            },
+            {
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Werbung kann Gefühle beeinflussen.",
+              "label": "Werbung kann Gefühle beeinflussen.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Influencer machen oft Werbung.",
+              "label": "Influencer machen oft Werbung.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Werbung muss gekennzeichnet sein.",
+              "label": "Werbung muss gekennzeichnet sein.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Influencer machen nie Werbung.",
+              "label": "Influencer machen nie Werbung.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Werbung ist immer neutral.",
+              "label": "Werbung ist immer neutral.",
+              "bin": "stimmt_nicht"
+            }
+          ],
+          "answer": "stimmt:Werbung kann Gefühle beeinflussen.,Influencer machen oft Werbung.,Werbung muss gekennzeichnet sein.|stimmt_nicht:Influencer machen nie Werbung.,Werbung ist immer neutral."
+        },
+        {
+          "id": "me_k4_s04_t04",
+          "type": "scenario",
+          "prompt": "Eine Werbung sagt: „Nur heute! Alle kaufen es!“",
+          "spoken": "Eine Werbung sagt: Nur heute. Alle kaufen es. Was machst du?",
+          "language": "de",
+          "steps": [
+            {
+              "prompt": "Was will die Werbung?",
+              "choices": [
+                "Dass du in Ruhe überlegst.",
+                "Dass du schnell kaufst.",
+                "Dass du Geld sparst."
+              ],
+              "answer": "Dass du schnell kaufst."
+            },
+            {
+              "prompt": "Was machst du?",
+              "choices": [
+                "Ich entscheide später.",
+                "Ich kaufe sofort.",
+                "Ich gebe mein Passwort ein."
+              ],
+              "answer": "Ich entscheide später."
+            },
+            {
+              "prompt": "Was prüfst du?",
+              "choices": [
+                "Ob ich es wirklich brauche.",
+                "Ob es bunt ist.",
+                "Ob es laut ist."
+              ],
+              "answer": "Ob ich es wirklich brauche."
+            }
+          ],
+          "answer": "Dass du schnell kaufst.|Ich entscheide später.|Ob ich es wirklich brauche."
+        },
+        {
+          "id": "me_k4_s04_t05",
+          "type": "scenario",
+          "prompt": "Eine Influencerin hält ein Produkt in die Kamera und sagt: „Das müsst ihr haben!“",
+          "spoken": "Eine Influencerin hält ein Produkt in die Kamera und sagt: Das müsst ihr haben. Was machst du?",
+          "language": "de",
+          "steps": [
+            {
+              "prompt": "Was könnte das sein?",
+              "choices": [
+                "Eine Nachricht.",
+                "Werbung.",
+                "Ein Lexikon-Eintrag."
+              ],
+              "answer": "Werbung."
+            },
+            {
+              "prompt": "Woran erkennst du Werbung?",
+              "choices": [
+                "An der Farbe.",
+                "Am Hinweis „Werbung“ oder „Anzeige“.",
+                "An der Länge."
+              ],
+              "answer": "Am Hinweis „Werbung“ oder „Anzeige“."
+            },
+            {
+              "prompt": "Was machst du?",
+              "choices": [
+                "Ich prüfe unabhängige Informationen.",
+                "Ich kaufe sofort.",
+                "Ich teile es."
+              ],
+              "answer": "Ich prüfe unabhängige Informationen."
+            }
+          ],
+          "answer": "Werbung.|Am Hinweis „Werbung“ oder „Anzeige“.|Ich prüfe unabhängige Informationen."
+        },
+        {
+          "id": "me_k4_s04_t06",
+          "type": "source_check",
+          "prompt": "Prüfe die Quelle.",
+          "spoken": "Prüfe die Quelle. Was muss man prüfen?",
+          "language": "de",
+          "claim": "Eine Werbung sagt: „Nur heute! Alle kaufen es!“",
+          "source": "Eine Anzeige ohne Absender.",
+          "criteria": [
+            {
+              "id": "autor",
+              "label": "Ist ein Autor oder Absender genannt?",
+              "correct": true
+            },
+            {
+              "id": "druck",
+              "label": "Will die Werbung Zeitdruck machen?",
+              "correct": true
+            },
+            {
+              "id": "beweis",
+              "label": "Stimmt „Alle kaufen es“ wirklich?",
+              "correct": true
+            },
+            {
+              "id": "laut",
+              "label": "Ist die Werbung laut?",
+              "correct": false
+            },
+            {
+              "id": "farbe",
+              "label": "Ist die Anzeige bunt?",
+              "correct": false
+            }
+          ],
+          "answer": "autor|beweis|druck"
+        },
+        {
+          "id": "me_k4_s04_t07",
+          "type": "source_check",
+          "prompt": "Prüfe die Quelle.",
+          "spoken": "Prüfe die Quelle. Was muss man prüfen?",
+          "language": "de",
+          "claim": "Ein Video empfiehlt ein Produkt ohne Test.",
+          "source": "Ein gesponsertes Video ohne Datum.",
+          "criteria": [
+            {
+              "id": "werbung",
+              "label": "Ist das Video als Werbung gekennzeichnet?",
+              "correct": true
+            },
+            {
+              "id": "beweis",
+              "label": "Gibt es unabhängige Tests?",
+              "correct": true
+            },
+            {
+              "id": "geld",
+              "label": "Bekommt die Person Geld oder Geschenke dafür?",
+              "correct": true
+            },
+            {
+              "id": "nett",
+              "label": "Ist die Person sympathisch?",
+              "correct": false
+            },
+            {
+              "id": "farbe",
+              "label": "Ist das Video bunt?",
+              "correct": false
+            }
+          ],
+          "answer": "beweis|geld|werbung"
+        },
+        {
+          "id": "me_k4_s04_t08",
+          "type": "learn_quiz",
+          "prompt": "Welche Aussage über Influencer stimmt?",
+          "spoken": "Welche Aussage über Influencer stimmt?",
+          "info_title": "Medienwissen",
+          "info": "Werbung kann Gefühle beeinflussen. Influencer machen oft Werbung. Werbung muss gekennzeichnet sein.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Influencer machen oft Werbung.",
+            "Influencer machen nie Werbung.",
+            "Influencer bekommen nie Geld oder Geschenke."
+          ],
+          "answer": "Influencer machen oft Werbung.",
+          "info_items": [
+            "Werbung kann Gefühle beeinflussen.",
+            "Influencer machen oft Werbung.",
+            "Werbung muss gekennzeichnet sein."
+          ]
+        },
+        {
+          "id": "me_k4_s04_t09",
+          "type": "learn_quiz",
+          "prompt": "Welche Regel gilt für Werbung?",
+          "spoken": "Welche Regel gilt für Werbung?",
+          "info_title": "Medienwissen",
+          "info": "Werbung kann Gefühle beeinflussen. Influencer machen oft Werbung. Werbung muss gekennzeichnet sein.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Werbung darf sich verstecken.",
+            "Werbung ist immer neutral.",
+            "Werbung muss gekennzeichnet sein."
+          ],
+          "answer": "Werbung muss gekennzeichnet sein.",
+          "info_items": [
+            "Werbung kann Gefühle beeinflussen.",
+            "Influencer machen oft Werbung.",
+            "Werbung muss gekennzeichnet sein."
+          ]
+        },
+        {
+          "id": "me_k4_s04_t10",
+          "type": "learn_quiz",
+          "prompt": "Eine Werbung zeigt glückliche Kinder mit einem Spielzeug. Was will sie erreichen?",
+          "spoken": "Eine Werbung zeigt glückliche Kinder mit einem Spielzeug. Was will sie erreichen?",
+          "info_title": "Medienwissen",
+          "info": "Werbung kann Gefühle beeinflussen. Influencer machen oft Werbung. Werbung muss gekennzeichnet sein.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Dass du traurig wirst.",
+            "Dass du das Spielzeug haben willst.",
+            "Dass du weniger kaufst."
+          ],
+          "answer": "Dass du das Spielzeug haben willst.",
+          "info_items": [
+            "Werbung kann Gefühle beeinflussen.",
+            "Influencer machen oft Werbung.",
+            "Werbung muss gekennzeichnet sein."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "me_k4_s05",
+      "title": "Urheberrecht & Kreativität",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "me_k4_s05_t01",
+          "type": "teach_fill",
+          "prompt": "Welche Aussage über das Urheberrecht stimmt?",
+          "spoken": "Welche Aussage über das Urheberrecht stimmt?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Man darf alles kopieren.",
+            "Wer ein Werk erschafft, ist sein Urheber.",
+            "Fremde Werke sind immer gratis."
+          ],
+          "answer": "Wer ein Werk erschafft, ist sein Urheber."
+        },
+        {
+          "id": "me_k4_s05_t02",
+          "type": "choice",
+          "prompt": "Was bedeutet es, wenn ein Bild eine freie Lizenz hat?",
+          "spoken": "Was bedeutet es, wenn ein Bild eine freie Lizenz hat?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Man darf behaupten, man hätte es selbst gemacht.",
+            "Man darf es nach bestimmten Regeln nutzen, oft mit Namensnennung.",
+            "Man darf es nie benutzen."
+          ],
+          "answer": "Man darf es nach bestimmten Regeln nutzen, oft mit Namensnennung."
+        },
+        {
+          "id": "me_k4_s05_t03",
+          "type": "sort_bins",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
+          "language": "de",
+          "choice_language": "de",
+          "passage": "Wer ein Werk erschafft, ist sein Urheber. Bei fremden Werken nennt man die Quelle. Lizenzen sagen, was erlaubt ist.",
+          "bins": [
+            {
+              "id": "stimmt",
+              "label": "stimmt"
+            },
+            {
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Wer ein Werk erschafft, ist sein Urheber.",
+              "label": "Wer ein Werk erschafft, ist sein Urheber.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Bei fremden Werken nennt man die Quelle.",
+              "label": "Bei fremden Werken nennt man die Quelle.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Lizenzen sagen, was erlaubt ist.",
+              "label": "Lizenzen sagen, was erlaubt ist.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Man darf alles kopieren.",
+              "label": "Man darf alles kopieren.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Fremde Werke sind immer gratis.",
+              "label": "Fremde Werke sind immer gratis.",
+              "bin": "stimmt_nicht"
+            }
+          ],
+          "answer": "stimmt:Wer ein Werk erschafft, ist sein Urheber.,Bei fremden Werken nennt man die Quelle.,Lizenzen sagen, was erlaubt ist.|stimmt_nicht:Man darf alles kopieren.,Fremde Werke sind immer gratis."
+        },
+        {
+          "id": "me_k4_s05_t04",
+          "type": "scenario",
+          "prompt": "Du willst ein Lied in deinem Video verwenden.",
+          "spoken": "Du willst ein Lied in deinem Video verwenden. Was machst du?",
+          "language": "de",
+          "steps": [
+            {
+              "prompt": "Was prüfst du?",
+              "choices": [
+                "Die Lizenz.",
+                "Die Lautstärke.",
+                "Die Farbe."
+              ],
+              "answer": "Die Lizenz."
+            },
+            {
+              "prompt": "Was ist eine gute Wahl?",
+              "choices": [
+                "Freie Musik mit Lizenz.",
+                "Ein bekanntes Lied.",
+                "Ein Lied ohne Quelle."
+              ],
+              "answer": "Freie Musik mit Lizenz."
+            },
+            {
+              "prompt": "Was schreibst du dazu?",
+              "choices": [
+                "Den Namen und die Lizenz.",
+                "Nichts.",
+                "Einen falschen Namen."
+              ],
+              "answer": "Den Namen und die Lizenz."
+            }
+          ],
+          "answer": "Die Lizenz.|Freie Musik mit Lizenz.|Den Namen und die Lizenz."
+        },
+        {
+          "id": "me_k4_s05_t05",
+          "type": "scenario",
+          "prompt": "Du findest ein tolles Bild.",
+          "spoken": "Du findest ein tolles Bild. Was machst du?",
+          "language": "de",
+          "steps": [
+            {
+              "prompt": "Darfst du es verwenden?",
+              "choices": [
+                "Nur mit Erlaubnis oder Lizenz.",
+                "Immer.",
+                "Wenn es klein ist."
+              ],
+              "answer": "Nur mit Erlaubnis oder Lizenz."
+            },
+            {
+              "prompt": "Was machst du, wenn du keine Erlaubnis findest?",
+              "choices": [
+                "Ich suche ein freies Bild.",
+                "Ich nehme es trotzdem.",
+                "Ich verändere es."
+              ],
+              "answer": "Ich suche ein freies Bild."
+            },
+            {
+              "prompt": "Was ist wichtig?",
+              "choices": [
+                "Die Quelle nennen.",
+                "Die Quelle verstecken.",
+                "Das Bild löschen."
+              ],
+              "answer": "Die Quelle nennen."
+            }
+          ],
+          "answer": "Nur mit Erlaubnis oder Lizenz.|Ich suche ein freies Bild.|Die Quelle nennen."
+        },
+        {
+          "id": "me_k4_s05_t06",
+          "type": "source_check",
+          "prompt": "Prüfe die Quelle.",
+          "spoken": "Prüfe die Quelle. Was muss man prüfen?",
+          "language": "de",
+          "claim": "Eine Seite sagt: „Du darfst dieses Lied überall verwenden.“",
+          "source": "Eine Musikseite ohne Lizenz.",
+          "criteria": [
+            {
+              "id": "autor",
+              "label": "Ist der Urheber genannt?",
+              "correct": true
+            },
+            {
+              "id": "lizenz",
+              "label": "Ist eine Lizenz angegeben?",
+              "correct": true
+            },
+            {
+              "id": "namensnennung",
+              "label": "Steht dabei, wie man den Namen nennen muss?",
+              "correct": true
+            },
+            {
+              "id": "hit",
+              "label": "Ist das Lied ein Hit?",
+              "correct": false
+            },
+            {
+              "id": "laenge",
+              "label": "Ist das Lied lang?",
+              "correct": false
+            }
+          ],
+          "answer": "autor|lizenz|namensnennung"
+        },
+        {
+          "id": "me_k4_s05_t07",
+          "type": "source_check",
+          "prompt": "Prüfe die Quelle.",
+          "spoken": "Prüfe die Quelle. Was muss man prüfen?",
+          "language": "de",
+          "claim": "Ein Bild sagt: „Kostenlos für alle.“",
+          "source": "Ein Bild ohne Quelle und ohne Lizenz.",
+          "criteria": [
+            {
+              "id": "autor",
+              "label": "Ist der Urheber genannt?",
+              "correct": true
+            },
+            {
+              "id": "lizenz",
+              "label": "Ist eine Lizenz angegeben?",
+              "correct": true
+            },
+            {
+              "id": "quelle",
+              "label": "Ist eine Quelle genannt?",
+              "correct": true
+            },
+            {
+              "id": "schoen",
+              "label": "Ist das Bild schön?",
+              "correct": false
+            },
+            {
+              "id": "groesse",
+              "label": "Ist das Bild groß genug?",
+              "correct": false
+            }
+          ],
+          "answer": "autor|lizenz|quelle"
+        },
+        {
+          "id": "me_k4_s05_t08",
+          "type": "learn_quiz",
+          "prompt": "Was macht man, wenn man ein fremdes Werk nutzt?",
+          "spoken": "Was macht man, wenn man ein fremdes Werk nutzt?",
+          "info_title": "Medienwissen",
+          "info": "Wer ein Werk erschafft, ist sein Urheber. Bei fremden Werken nennt man die Quelle. Lizenzen sagen, was erlaubt ist.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Man gibt es als eigenes Werk aus.",
+            "Man schneidet den Namen des Urhebers ab.",
+            "Bei fremden Werken nennt man die Quelle."
+          ],
+          "answer": "Bei fremden Werken nennt man die Quelle.",
+          "info_items": [
+            "Wer ein Werk erschafft, ist sein Urheber.",
+            "Bei fremden Werken nennt man die Quelle.",
+            "Lizenzen sagen, was erlaubt ist."
+          ]
+        },
+        {
+          "id": "me_k4_s05_t09",
+          "type": "learn_quiz",
+          "prompt": "Wozu gibt es Lizenzen?",
+          "spoken": "Wozu gibt es Lizenzen?",
+          "info_title": "Medienwissen",
+          "info": "Wer ein Werk erschafft, ist sein Urheber. Bei fremden Werken nennt man die Quelle. Lizenzen sagen, was erlaubt ist.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Lizenzen machen Bilder bunter.",
+            "Lizenzen sagen, was erlaubt ist.",
+            "Lizenzen erlauben immer, alles zu kopieren."
+          ],
+          "answer": "Lizenzen sagen, was erlaubt ist.",
+          "info_items": [
+            "Wer ein Werk erschafft, ist sein Urheber.",
+            "Bei fremden Werken nennt man die Quelle.",
+            "Lizenzen sagen, was erlaubt ist."
+          ]
+        },
+        {
+          "id": "me_k4_s05_t10",
+          "type": "learn_quiz",
+          "prompt": "Mia malt ein Bild. Wer ist die Urheberin?",
+          "spoken": "Mia malt ein Bild. Wer ist die Urheberin?",
+          "info_title": "Medienwissen",
+          "info": "Wer ein Werk erschafft, ist sein Urheber. Bei fremden Werken nennt man die Quelle. Lizenzen sagen, was erlaubt ist.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Der Hersteller der Stifte.",
+            "Mia.",
+            "Ihre Lehrerin."
+          ],
+          "answer": "Mia.",
+          "info_items": [
+            "Wer ein Werk erschafft, ist sein Urheber.",
+            "Bei fremden Werken nennt man die Quelle.",
+            "Lizenzen sagen, was erlaubt ist."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "me_k4_s06",
+      "title": "Medienzeit & Wohlbefinden",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "me_k4_s06_t01",
+          "type": "teach_fill",
+          "prompt": "Welche Aussage über Medienzeit stimmt?",
+          "spoken": "Welche Aussage über Medienzeit stimmt?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Mehr Medienzeit ist immer besser.",
+            "Medienzeit sollte ausgewogen sein.",
+            "Schlaf ist bei Medienzeit egal."
+          ],
+          "answer": "Medienzeit sollte ausgewogen sein."
+        },
+        {
+          "id": "me_k4_s06_t02",
+          "type": "choice",
+          "prompt": "Was ist ein guter Ausgleich zur Bildschirmzeit?",
+          "spoken": "Was ist ein guter Ausgleich zur Bildschirmzeit?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Draußen spielen oder Sport machen.",
+            "Noch ein Video schauen.",
+            "Auf dem Handy weiterspielen."
+          ],
+          "answer": "Draußen spielen oder Sport machen."
+        },
+        {
+          "id": "me_k4_s06_t03",
+          "type": "sort_bins",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
+          "language": "de",
+          "choice_language": "de",
+          "passage": "Medienzeit sollte ausgewogen sein. Zu viel Bildschirmzeit kann den Schlaf stören. Man achtet auf die eigenen Gefühle.",
+          "bins": [
+            {
+              "id": "stimmt",
+              "label": "stimmt"
+            },
+            {
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Medienzeit sollte ausgewogen sein.",
+              "label": "Medienzeit sollte ausgewogen sein.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Zu viel Bildschirmzeit kann den Schlaf stören.",
+              "label": "Zu viel Bildschirmzeit kann den Schlaf stören.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Man achtet auf die eigenen Gefühle.",
+              "label": "Man achtet auf die eigenen Gefühle.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Mehr Medienzeit ist immer besser.",
+              "label": "Mehr Medienzeit ist immer besser.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Schlaf ist bei Medienzeit egal.",
+              "label": "Schlaf ist bei Medienzeit egal.",
+              "bin": "stimmt_nicht"
+            }
+          ],
+          "answer": "stimmt:Medienzeit sollte ausgewogen sein.,Zu viel Bildschirmzeit kann den Schlaf stören.,Man achtet auf die eigenen Gefühle.|stimmt_nicht:Mehr Medienzeit ist immer besser.,Schlaf ist bei Medienzeit egal."
+        },
+        {
+          "id": "me_k4_s06_t04",
+          "type": "scenario",
+          "prompt": "Du merkst, dass du schlecht schläfst, weil du abends Videos schaust.",
+          "spoken": "Du merkst, dass du schlecht schläfst, weil du abends Videos schaust. Was machst du?",
+          "language": "de",
+          "steps": [
+            {
+              "prompt": "Was machst du?",
+              "choices": [
+                "Ich schaue weiter.",
+                "Ich setze eine Regel für den Abend.",
+                "Ich schaue heimlich unter der Bettdecke weiter."
+              ],
+              "answer": "Ich setze eine Regel für den Abend."
+            },
+            {
+              "prompt": "Was hilft dir?",
+              "choices": [
+                "Eine Bildschirmpause vor dem Schlafen.",
+                "Mehr Videos.",
+                "Lauter Ton."
+              ],
+              "answer": "Eine Bildschirmpause vor dem Schlafen."
+            },
+            {
+              "prompt": "Mit wem sprichst du?",
+              "choices": [
+                "Mit meinen Eltern.",
+                "Mit niemandem.",
+                "Mit dem Tablet."
+              ],
+              "answer": "Mit meinen Eltern."
+            }
+          ],
+          "answer": "Ich setze eine Regel für den Abend.|Eine Bildschirmpause vor dem Schlafen.|Mit meinen Eltern."
+        },
+        {
+          "id": "me_k4_s06_t05",
+          "type": "scenario",
+          "prompt": "Du bist nach dem Spielen gereizt.",
+          "spoken": "Du bist nach dem Spielen gereizt. Was machst du?",
+          "language": "de",
+          "steps": [
+            {
+              "prompt": "Was könnte der Grund sein?",
+              "choices": [
+                "Zu viel Bildschirmzeit.",
+                "Zu viel Wasser.",
+                "Zu viel Schlaf."
+              ],
+              "answer": "Zu viel Bildschirmzeit."
+            },
+            {
+              "prompt": "Was machst du?",
+              "choices": [
+                "Ich mache eine Pause.",
+                "Ich spiele weiter.",
+                "Ich schreie."
+              ],
+              "answer": "Ich mache eine Pause."
+            },
+            {
+              "prompt": "Was ist gut für dich?",
+              "choices": [
+                "Bewegung und Ruhe.",
+                "Mehr Lautstärke.",
+                "Mehr Licht."
+              ],
+              "answer": "Bewegung und Ruhe."
+            }
+          ],
+          "answer": "Zu viel Bildschirmzeit.|Ich mache eine Pause.|Bewegung und Ruhe."
+        },
+        {
+          "id": "me_k4_s06_t06",
+          "type": "source_check",
+          "prompt": "Prüfe die Quelle.",
+          "spoken": "Prüfe die Quelle. Was muss man prüfen?",
+          "language": "de",
+          "claim": "Eine App behauptet: „Mehr Bildschirmzeit macht dich glücklich.“",
+          "source": "Eine Werbung ohne Autor und Datum.",
+          "criteria": [
+            {
+              "id": "autor",
+              "label": "Ist ein Autor oder Absender genannt?",
+              "correct": true
+            },
+            {
+              "id": "beweis",
+              "label": "Gibt es Beweise oder Tests?",
+              "correct": true
+            },
+            {
+              "id": "werbung",
+              "label": "Will die App, dass ich sie länger nutze?",
+              "correct": true
+            },
+            {
+              "id": "lustig",
+              "label": "Ist die App lustig?",
+              "correct": false
+            },
+            {
+              "id": "farbe",
+              "label": "Ist die Werbung bunt?",
+              "correct": false
+            }
+          ],
+          "answer": "autor|beweis|werbung"
+        },
+        {
+          "id": "me_k4_s06_t07",
+          "type": "source_check",
+          "prompt": "Prüfe die Quelle.",
+          "spoken": "Prüfe die Quelle. Was muss man prüfen?",
+          "language": "de",
+          "claim": "Ein Video sagt: „Du brauchst keine Pausen.“",
+          "source": "Ein Video ohne Quelle.",
+          "criteria": [
+            {
+              "id": "autor",
+              "label": "Ist ein Autor oder Absender genannt?",
+              "correct": true
+            },
+            {
+              "id": "quelle",
+              "label": "Ist eine Quelle genannt?",
+              "correct": true
+            },
+            {
+              "id": "fachleute",
+              "label": "Sagen Ärztinnen und Ärzte das auch?",
+              "correct": true
+            },
+            {
+              "id": "spannend",
+              "label": "Ist das Video spannend?",
+              "correct": false
+            },
+            {
+              "id": "aufrufe",
+              "label": "Hat das Video viele Aufrufe?",
+              "correct": false
+            }
+          ],
+          "answer": "autor|fachleute|quelle"
+        },
+        {
+          "id": "me_k4_s06_t08",
+          "type": "story",
+          "prompt": "Bringe die Schritte für eine gute Medienzeit in die richtige Reihenfolge.",
+          "spoken": "Bringe die Schritte für eine gute Medienzeit in die richtige Reihenfolge.",
+          "language": "de",
+          "choice_language": "de",
+          "cards": [
+            {
+              "value": "Bildschirmzeit vorher festlegen",
+              "label": "Bildschirmzeit vorher festlegen"
+            },
+            {
+              "value": "Einen Timer stellen",
+              "label": "Einen Timer stellen"
+            },
+            {
+              "value": "Bei Zeitende das Gerät ausschalten",
+              "label": "Bei Zeitende das Gerät ausschalten"
+            },
+            {
+              "value": "Etwas ohne Bildschirm machen",
+              "label": "Etwas ohne Bildschirm machen"
+            }
+          ],
+          "questions": [
+            {
+              "prompt": "Was hilft gegen zu viel Bildschirmzeit?",
+              "choices": [
+                "Noch ein Video.",
+                "Ein Timer."
+              ],
+              "answer": "Ein Timer."
+            }
+          ],
+          "answer": "Bildschirmzeit vorher festlegen>Einen Timer stellen>Bei Zeitende das Gerät ausschalten>Etwas ohne Bildschirm machen|Ein Timer."
+        },
+        {
+          "id": "me_k4_s06_t09",
+          "type": "learn_quiz",
+          "prompt": "Welcher Tipp für die Medienzeit stimmt?",
+          "spoken": "Welcher Tipp für die Medienzeit stimmt?",
+          "info_title": "Medienwissen",
+          "info": "Medienzeit sollte ausgewogen sein. Zu viel Bildschirmzeit kann den Schlaf stören. Man achtet auf die eigenen Gefühle.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Man achtet nur auf den Punktestand.",
+            "Mehr Medienzeit ist immer besser.",
+            "Man achtet auf die eigenen Gefühle."
+          ],
+          "answer": "Man achtet auf die eigenen Gefühle.",
+          "info_items": [
+            "Medienzeit sollte ausgewogen sein.",
+            "Zu viel Bildschirmzeit kann den Schlaf stören.",
+            "Man achtet auf die eigenen Gefühle."
+          ]
+        },
+        {
+          "id": "me_k4_s06_t10",
+          "type": "learn_quiz",
+          "prompt": "Was kann passieren, wenn du abends lange auf den Bildschirm schaust?",
+          "spoken": "Was kann passieren, wenn du abends lange auf den Bildschirm schaust?",
+          "info_title": "Medienwissen",
+          "info": "Medienzeit sollte ausgewogen sein. Zu viel Bildschirmzeit kann den Schlaf stören. Man achtet auf die eigenen Gefühle.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Du wirst sofort müde und schläfst besser.",
+            "Du schläfst schlechter ein.",
+            "Gar nichts."
+          ],
+          "answer": "Du schläfst schlechter ein.",
+          "info_items": [
+            "Medienzeit sollte ausgewogen sein.",
+            "Zu viel Bildschirmzeit kann den Schlaf stören.",
+            "Man achtet auf die eigenen Gefühle."
+          ]
+        }
+      ]
+    }
+  ]
+}

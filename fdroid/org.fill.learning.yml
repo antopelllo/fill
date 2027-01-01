@@ -1,0 +1,102 @@
+# F-Droid-Metadaten für Fill (org.fill.learning)
+#
+# Diese Datei gehört nach metadata/org.fill.learning.yml im fdroiddata-Repo.
+# Platzhalter vor der Einreichung ersetzen:
+#   tools/set_repo_url.sh https://github.com/antopelllo/fill
+#
+# F-Droid baut aus dem in "Builds" genannten Tag (aktuell v1.0.0). Die
+# Android-APK enthält kein Piper/espeak-ng
+# (System-TTS); der Web-Build mit Piper ist nicht Teil der APK.
+#
+# Lizenz: Quellcode MIT. Bilder, Musik, eigene Sounds und Lerninhalte
+# CC BY-NC-SA 4.0 (nicht kommerziell) -> Anti-Feature NonFreeAssets.
+# Fremdkomponenten (Schriften, Audio, Sprachausgabe): LICENSES/ und
+# THIRD-PARTY-NOTICES.md; Übersicht: NOTICE.
+
+Categories:
+  - Education
+
+License: MIT
+
+AuthorName: Antonino Filippello
+
+WebSite: https://github.com/antopelllo/fill
+SourceCode: https://github.com/antopelllo/fill
+IssueTracker: https://github.com/antopelllo/fill/issues
+Changelog: https://github.com/antopelllo/fill/blob/main/CHANGELOG.md
+
+AutoName: Fill
+
+Summary: Lern-App mit Wimmelwelt für Vorschule bis Klasse 4
+
+Description: |
+  Fill ist eine kindgerechte Lern-App für Vorschule bis Klasse 4. Sie übt
+  Mathematik, Deutsch, Englisch, erste Programmierkonzepte, Sachunterricht und
+  Medienkompetenz – mit klaren Aufgaben, Vorlesefunktion und tierischen
+  Belohnungen.
+
+  Fills Wimmelwelt lädt zum Suchen und Finden ein: handgezeichnete Szenen
+  („Im Zitronengarten“ für die Vorschule, „Medienwerkstatt“) mit Hörsuche,
+  Wissenskarten und Sternen – jedes gefundene Ding wird bunt. Weitere Szenen
+  folgen. Dazu eine PIN-geschützte Wimmel-Werkstatt für eigene Bilder.
+
+  Das Hauptmenü „Mein Heft“ ist eine Heft-Doppelseite auf Karopapier mit
+  handgezeichnetem Gartenfoto, Fill, Wimmelwelt-Haftnotiz, „Weiter lernen“ und
+  sechs Fächer-Karteikarten. Führerschein, FillCode, Meine Lektionen,
+  Wimmelwelt- und Spiele-Auswahl, Klassenauswahl, Aufgabenfeld, Stickerbuch
+  und Wochen-Trophäen sind im Heft-Look gezeichnet; alle elf Fill-Posen sind
+  Handzeichnungen. Der Elternbereich bietet einen
+  Lernbericht in Alltagssprache mit Ampel, Stärken und Lücken,
+  Kompetenz-Heatmap, adaptivem Wochenplan und Export für bis zu vier Kinder.
+  Medien- und Code-Führerschein belohnen fünf Stufen mit Prüfungsstempeln und
+  Zertifikat.
+
+  Dazu kommen echte Tierstimmen und Alltagsgeräusche, drei handgezeichnete
+  Minigames im Vollbild auf Karopapier mit Tageszeiten und eigenen
+  Musik-Loops sowie 20 % Standardlautstärke für Musik und Systemtöne. FillCode
+  bietet ein Garten-Spielfeld mit Block-Programmen, Hilfestufen, Level-Karte,
+  Bedingungen, Winter-Welt und „Bau dein Level“; Fill Catcher hat Zeituhren
+  für Extrazeit. 44 Sammel-Sticker warten in einem selbst gebastelten
+  Stickerbuch zum Einkleben; handgezeichnete Figuren, Icons und Puzzleteile
+  runden die App ab.
+
+  Die App ist vollständig offline nutzbar, zeigt keine Werbung, sammelt keine
+  Daten und hat keine Internet-Berechtigung. Auf Android wird die
+  System-Sprachausgabe verwendet; das optionale Piper-Stimmenpaket ist nicht
+  Teil der APK.
+
+  Der Quellcode steht unter der MIT-Lizenz. Bilder, Musik und Lerninhalte
+  stehen unter CC BY-NC-SA 4.0 (Namensnennung, nicht kommerziell);
+  Schriften, Tierstimmen und Geräusche unter freien Fremdlizenzen (Details in
+  LICENSES/). Quellcode: https://github.com/antopelllo/fill
+
+RepoType: git
+
+Repo: https://github.com/antopelllo/fill.git
+
+Builds:
+  - versionName: "1.0.0"
+    versionCode: 17
+    commit: v1.0.0
+    subdir: .
+    prebuild: ./fdroid/prebuild.sh
+    build: ./fdroid/build.sh
+    output: build/android/fill-unsigned.apk
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+CurrentVersion: "1.0.0"
+CurrentVersionCode: 17
+
+AntiFeatures:
+  NonFreeAssets:
+    de: Bilder, Musik und Lerninhalte stehen unter CC BY-NC-SA 4.0 (nicht kommerziell); der Quellcode ist MIT.
+    en-US: Artwork, music and learning content are licensed CC BY-NC-SA 4.0 (non-commercial); the source code is MIT.
+
+MaintainerNotes: |
+  Godot 4.7.2 wird im prebuild von GitHub geladen, die Export-Templates
+  ebenfalls. Der Build ist ein unsigniertes Release-APK (Preset
+  "Android F-Droid"); F-Droid signiert selbst. Piper/espeak-ng (GPLv3+) ist
+  per Exportfilter aus der Android-APK ausgeschlossen. Tierstimmen: 14x CC0,
+  1x Public Domain, 2x CC BY (Namensnennung in LICENSES/ANIMAL-SOUNDS.md);
+  Geräusche: 18x CC0 (LICENSES/SOUNDS.md).

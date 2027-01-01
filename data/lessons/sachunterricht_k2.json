@@ -1,0 +1,2002 @@
+{
+  "subject": "fill_sachunterricht",
+  "language": "de",
+  "grade": 2,
+  "sections": [
+    {
+      "id": "su_k2_s01",
+      "title": "Lebensräume",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "su_k2_s01_t01",
+          "type": "sort_bins",
+          "prompt": "Sortiere die Tiere nach ihrem Lebensraum.",
+          "spoken": "Sortiere die Tiere nach ihrem Lebensraum.",
+          "language": "de",
+          "choice_language": "de",
+          "bins": [
+            {
+              "id": "wald",
+              "label": "Wald"
+            },
+            {
+              "id": "wasser",
+              "label": "Wasser"
+            },
+            {
+              "id": "wueste",
+              "label": "Wüste"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Reh",
+              "label": "Reh",
+              "bin": "wald"
+            },
+            {
+              "value": "Eichhörnchen",
+              "label": "Eichhörnchen",
+              "bin": "wald"
+            },
+            {
+              "value": "Fisch",
+              "label": "Fisch",
+              "bin": "wasser"
+            },
+            {
+              "value": "Ente",
+              "label": "Ente",
+              "bin": "wasser"
+            },
+            {
+              "value": "Kamel",
+              "label": "Kamel",
+              "bin": "wueste"
+            },
+            {
+              "value": "Wüstenfuchs",
+              "label": "Wüstenfuchs",
+              "bin": "wueste"
+            }
+          ],
+          "answer": "wald:Reh,Eichhörnchen|wasser:Fisch,Ente|wueste:Kamel,Wüstenfuchs"
+        },
+        {
+          "id": "su_k2_s01_t02",
+          "type": "teach_fill",
+          "prompt": "Fill fragt: Welcher Satz über Lebensräume stimmt?",
+          "spoken": "Fill fragt: Welcher Satz über Lebensräume stimmt?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "In einem Lebensraum gibt es nie Nahrung.",
+            "Der Wald ist ein Lebensraum.",
+            "Tiere leben nur in Häusern."
+          ],
+          "answer": "Der Wald ist ein Lebensraum."
+        },
+        {
+          "id": "su_k2_s01_t03",
+          "type": "spot_error",
+          "prompt": "Finde den Fehler und verbessere ihn.",
+          "spoken": "Ein Fisch lebt im Wald.",
+          "language": "de",
+          "choice_language": "de",
+          "tokens": [
+            "Ein",
+            "Fisch",
+            "lebt",
+            "im",
+            "Wald",
+            "."
+          ],
+          "wrong_index": 4,
+          "fix_choices": [
+            "Wasser",
+            "Baum",
+            "Sand"
+          ],
+          "answer": "4:Wasser"
+        },
+        {
+          "id": "su_k2_s01_t04",
+          "type": "choice",
+          "prompt": "Was ist ein Lebensraum?",
+          "spoken": "Was ist ein Lebensraum?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Zimmer nur für Menschen.",
+            "Ein Spielzeug für Tiere.",
+            "Ein Ort, an dem Tiere und Pflanzen leben."
+          ],
+          "answer": "Ein Ort, an dem Tiere und Pflanzen leben."
+        },
+        {
+          "id": "su_k2_s01_t05",
+          "type": "choice",
+          "prompt": "Wo leben viele Heuschrecken und Schmetterlinge?",
+          "spoken": "Wo leben viele Heuschrecken und Schmetterlinge?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Im Kühlschrank.",
+            "Auf der Wiese.",
+            "Tief im Meer."
+          ],
+          "answer": "Auf der Wiese."
+        },
+        {
+          "id": "su_k2_s01_t06",
+          "type": "teach_fill",
+          "prompt": "Fill fragt: Warum kann ein Fisch nicht im Wald leben?",
+          "spoken": "Fill fragt: Warum kann ein Fisch nicht im Wald leben?",
+          "info_title": "Forscherwissen",
+          "info": "Fische atmen im Wasser mit Kiemen. Der Teich ist ein Lebensraum. Tiere finden in ihrem Lebensraum Nahrung und Schutz. Ein Kamel kommt in der Wüste lange ohne Wasser aus. Ein Eichhörnchen baut sein Nest in Bäumen.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Er braucht Wasser zum Atmen.",
+            "Er mag keine Bäume.",
+            "Im Wald ist es zu hell."
+          ],
+          "answer": "Er braucht Wasser zum Atmen.",
+          "info_items": [
+            "Fische atmen im Wasser mit Kiemen.",
+            "Der Teich ist ein Lebensraum.",
+            "Tiere finden in ihrem Lebensraum Nahrung und Schutz.",
+            "Ein Kamel kommt in der Wüste lange ohne Wasser aus.",
+            "Ein Eichhörnchen baut sein Nest in Bäumen."
+          ]
+        },
+        {
+          "id": "su_k2_s01_t07",
+          "type": "learn_quiz",
+          "prompt": "Welche Aussage über den Teich stimmt?",
+          "spoken": "Welche Aussage über den Teich stimmt?",
+          "info_title": "Forscherwissen",
+          "info": "Fische atmen im Wasser mit Kiemen. Der Teich ist ein Lebensraum. Tiere finden in ihrem Lebensraum Nahrung und Schutz. Ein Kamel kommt in der Wüste lange ohne Wasser aus. Ein Eichhörnchen baut sein Nest in Bäumen.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Der Teich ist ein Wüstengebiet.",
+            "Am Teich lebt kein einziges Tier.",
+            "Der Teich ist ein Lebensraum."
+          ],
+          "answer": "Der Teich ist ein Lebensraum.",
+          "info_items": [
+            "Fische atmen im Wasser mit Kiemen.",
+            "Der Teich ist ein Lebensraum.",
+            "Tiere finden in ihrem Lebensraum Nahrung und Schutz.",
+            "Ein Kamel kommt in der Wüste lange ohne Wasser aus.",
+            "Ein Eichhörnchen baut sein Nest in Bäumen."
+          ]
+        },
+        {
+          "id": "su_k2_s01_t08",
+          "type": "learn_quiz",
+          "prompt": "Was finden Tiere in ihrem Lebensraum?",
+          "spoken": "Was finden Tiere in ihrem Lebensraum?",
+          "info_title": "Forscherwissen",
+          "info": "Fische atmen im Wasser mit Kiemen. Der Teich ist ein Lebensraum. Tiere finden in ihrem Lebensraum Nahrung und Schutz. Ein Kamel kommt in der Wüste lange ohne Wasser aus. Ein Eichhörnchen baut sein Nest in Bäumen.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Nahrung und Schutz.",
+            "Nur Spielzeug.",
+            "Gar nichts."
+          ],
+          "answer": "Nahrung und Schutz.",
+          "info_items": [
+            "Fische atmen im Wasser mit Kiemen.",
+            "Der Teich ist ein Lebensraum.",
+            "Tiere finden in ihrem Lebensraum Nahrung und Schutz.",
+            "Ein Kamel kommt in der Wüste lange ohne Wasser aus.",
+            "Ein Eichhörnchen baut sein Nest in Bäumen."
+          ]
+        },
+        {
+          "id": "su_k2_s01_t09",
+          "type": "learn_quiz",
+          "prompt": "Welches Tier kommt in der Wüste lange ohne Wasser aus?",
+          "spoken": "Welches Tier kommt in der Wüste lange ohne Wasser aus?",
+          "info_title": "Forscherwissen",
+          "info": "Fische atmen im Wasser mit Kiemen. Der Teich ist ein Lebensraum. Tiere finden in ihrem Lebensraum Nahrung und Schutz. Ein Kamel kommt in der Wüste lange ohne Wasser aus. Ein Eichhörnchen baut sein Nest in Bäumen.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Der Fisch.",
+            "Das Kamel.",
+            "Die Ente."
+          ],
+          "answer": "Das Kamel.",
+          "info_items": [
+            "Fische atmen im Wasser mit Kiemen.",
+            "Der Teich ist ein Lebensraum.",
+            "Tiere finden in ihrem Lebensraum Nahrung und Schutz.",
+            "Ein Kamel kommt in der Wüste lange ohne Wasser aus.",
+            "Ein Eichhörnchen baut sein Nest in Bäumen."
+          ]
+        },
+        {
+          "id": "su_k2_s01_t10",
+          "type": "learn_quiz",
+          "prompt": "Wo baut ein Eichhörnchen sein Nest?",
+          "spoken": "Wo baut ein Eichhörnchen sein Nest?",
+          "info_title": "Forscherwissen",
+          "info": "Fische atmen im Wasser mit Kiemen. Der Teich ist ein Lebensraum. Tiere finden in ihrem Lebensraum Nahrung und Schutz. Ein Kamel kommt in der Wüste lange ohne Wasser aus. Ein Eichhörnchen baut sein Nest in Bäumen.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Im Teich.",
+            "Im Wüstensand.",
+            "In einem Baum."
+          ],
+          "answer": "In einem Baum.",
+          "info_items": [
+            "Fische atmen im Wasser mit Kiemen.",
+            "Der Teich ist ein Lebensraum.",
+            "Tiere finden in ihrem Lebensraum Nahrung und Schutz.",
+            "Ein Kamel kommt in der Wüste lange ohne Wasser aus.",
+            "Ein Eichhörnchen baut sein Nest in Bäumen."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "su_k2_s02",
+      "title": "Wetter messen",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "su_k2_s02_t01",
+          "type": "sort_bins",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
+          "language": "de",
+          "choice_language": "de",
+          "passage": "Ein Thermometer misst die Temperatur. Ein Regenmesser misst die Regenmenge. Eine Windfahne zeigt die Windrichtung.",
+          "bins": [
+            {
+              "id": "stimmt",
+              "label": "stimmt"
+            },
+            {
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Ein Thermometer misst die Temperatur.",
+              "label": "Ein Thermometer misst die Temperatur.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Ein Regenmesser misst die Regenmenge.",
+              "label": "Ein Regenmesser misst die Regenmenge.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Eine Windfahne zeigt die Windrichtung.",
+              "label": "Eine Windfahne zeigt die Windrichtung.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Ein Thermometer misst Wind.",
+              "label": "Ein Thermometer misst Wind.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Ein Regenmesser misst Sonne.",
+              "label": "Ein Regenmesser misst Sonne.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Wetter kann man nicht beobachten.",
+              "label": "Wetter kann man nicht beobachten.",
+              "bin": "stimmt_nicht"
+            }
+          ],
+          "answer": "stimmt:Ein Thermometer misst die Temperatur.,Ein Regenmesser misst die Regenmenge.,Eine Windfahne zeigt die Windrichtung.|stimmt_nicht:Ein Thermometer misst Wind.,Ein Regenmesser misst Sonne.,Wetter kann man nicht beobachten."
+        },
+        {
+          "id": "su_k2_s02_t02",
+          "type": "teach_fill",
+          "prompt": "Fill fragt: Was misst ein Thermometer?",
+          "spoken": "Fill fragt: Was misst ein Thermometer?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Thermometer misst Wind.",
+            "Ein Thermometer misst die Temperatur.",
+            "Ein Thermometer misst Regen."
+          ],
+          "answer": "Ein Thermometer misst die Temperatur."
+        },
+        {
+          "id": "su_k2_s02_t03",
+          "type": "experiment",
+          "prompt": "Was passiert mit einem nassen Tuch in der Sonne?",
+          "spoken": "Was passiert mit einem nassen Tuch in der Sonne?",
+          "language": "de",
+          "predict_choices": [
+            "Es bleibt nass.",
+            "Es trocknet.",
+            "Es friert."
+          ],
+          "predict_answer": "Es trocknet.",
+          "observation": "Das Tuch wird nach einiger Zeit trocken.",
+          "explain_choices": [
+            "Die Sonne macht das Tuch nass.",
+            "Das Wasser verdunstet in der Wärme.",
+            "Das Tuch trinkt das Wasser."
+          ],
+          "explain_answer": "Das Wasser verdunstet in der Wärme.",
+          "answer": "Es trocknet.|Das Wasser verdunstet in der Wärme."
+        },
+        {
+          "id": "su_k2_s02_t04",
+          "type": "experiment",
+          "prompt": "Ein Thermometer liegt im Schatten, ein anderes in der Sonne. Was zeigt das Thermometer im Schatten?",
+          "spoken": "Ein Thermometer liegt im Schatten, ein anderes in der Sonne. Was zeigt das Thermometer im Schatten?",
+          "language": "de",
+          "predict_choices": [
+            "Eine höhere Temperatur.",
+            "Eine niedrigere Temperatur.",
+            "Wie viel Regen fällt."
+          ],
+          "predict_answer": "Eine niedrigere Temperatur.",
+          "observation": "Im Schatten ist es kühler als in der Sonne.",
+          "explain_choices": [
+            "Der Schatten macht Wärme.",
+            "Das Thermometer ist kaputt.",
+            "Im Schatten wärmt die Sonne nicht direkt."
+          ],
+          "explain_answer": "Im Schatten wärmt die Sonne nicht direkt.",
+          "answer": "Eine niedrigere Temperatur.|Im Schatten wärmt die Sonne nicht direkt."
+        },
+        {
+          "id": "su_k2_s02_t05",
+          "type": "place_parts",
+          "prompt": "Setze das Wetterbild zusammen.",
+          "spoken": "Setze das Wetterbild zusammen.",
+          "language": "de",
+          "board_color": "#BFE3F5",
+          "board_aspect": 1.6,
+          "show_ghosts": true,
+          "explanation": "Die Sonne steht oben. Die Wolke bringt Regen. Danach kommt der Regenbogen.",
+          "pieces": [
+            {
+              "id": "sonne",
+              "label": "Sonne",
+              "image": "res://assets/ui/pictures/dinge/sonne.png"
+            },
+            {
+              "id": "wolke",
+              "label": "Wolke",
+              "image": "res://assets/ui/pictures/wetter/wolke.png"
+            },
+            {
+              "id": "regen",
+              "label": "Regen",
+              "image": "res://assets/ui/pictures/wetter/regen.png"
+            },
+            {
+              "id": "regenbogen",
+              "label": "Regenbogen",
+              "image": "res://assets/ui/pictures/wetter/regenbogen.png"
+            }
+          ],
+          "slots": [
+            {
+              "id": "oben_links",
+              "label": "oben links",
+              "rect": [
+                0.05,
+                0.05,
+                0.2,
+                0.3
+              ],
+              "piece": "sonne"
+            },
+            {
+              "id": "oben_rechts",
+              "label": "oben rechts",
+              "rect": [
+                0.65,
+                0.1,
+                0.25,
+                0.25
+              ],
+              "piece": "wolke"
+            },
+            {
+              "id": "mitte",
+              "label": "Mitte",
+              "rect": [
+                0.3,
+                0.4,
+                0.25,
+                0.3
+              ],
+              "piece": "regen"
+            },
+            {
+              "id": "unten",
+              "label": "unten",
+              "rect": [
+                0.1,
+                0.7,
+                0.5,
+                0.2
+              ],
+              "piece": "regenbogen"
+            }
+          ],
+          "answer": "mitte:regen|oben_links:sonne|oben_rechts:wolke|unten:regenbogen"
+        },
+        {
+          "id": "su_k2_s02_t06",
+          "type": "teach_fill",
+          "prompt": "Fill fragt: Was zeigt ein Regenmesser?",
+          "spoken": "Fill fragt: Was zeigt ein Regenmesser?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Regenmesser zeigt, wie viel Regen gefallen ist. Eine Windfahne zeigt, woher der Wind weht. Wetterbeobachtungen helfen bei der Wettervorhersage. Die Temperatur misst man in Grad Celsius. Bei 0 Grad Celsius gefriert Wasser zu Eis.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Wie warm es ist.",
+            "Wie viel Regen gefallen ist.",
+            "Woher der Wind weht."
+          ],
+          "answer": "Wie viel Regen gefallen ist.",
+          "info_items": [
+            "Ein Regenmesser zeigt, wie viel Regen gefallen ist.",
+            "Eine Windfahne zeigt, woher der Wind weht.",
+            "Wetterbeobachtungen helfen bei der Wettervorhersage.",
+            "Die Temperatur misst man in Grad Celsius.",
+            "Bei 0 Grad Celsius gefriert Wasser zu Eis."
+          ]
+        },
+        {
+          "id": "su_k2_s02_t07",
+          "type": "learn_quiz",
+          "prompt": "Was zeigt eine Windfahne?",
+          "spoken": "Was zeigt eine Windfahne?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Regenmesser zeigt, wie viel Regen gefallen ist. Eine Windfahne zeigt, woher der Wind weht. Wetterbeobachtungen helfen bei der Wettervorhersage. Die Temperatur misst man in Grad Celsius. Bei 0 Grad Celsius gefriert Wasser zu Eis.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Woher der Wind weht.",
+            "Wie viel Regen fällt.",
+            "Wie spät es ist."
+          ],
+          "answer": "Woher der Wind weht.",
+          "info_items": [
+            "Ein Regenmesser zeigt, wie viel Regen gefallen ist.",
+            "Eine Windfahne zeigt, woher der Wind weht.",
+            "Wetterbeobachtungen helfen bei der Wettervorhersage.",
+            "Die Temperatur misst man in Grad Celsius.",
+            "Bei 0 Grad Celsius gefriert Wasser zu Eis."
+          ]
+        },
+        {
+          "id": "su_k2_s02_t08",
+          "type": "learn_quiz",
+          "prompt": "Wobei helfen Wetterbeobachtungen?",
+          "spoken": "Wobei helfen Wetterbeobachtungen?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Regenmesser zeigt, wie viel Regen gefallen ist. Eine Windfahne zeigt, woher der Wind weht. Wetterbeobachtungen helfen bei der Wettervorhersage. Die Temperatur misst man in Grad Celsius. Bei 0 Grad Celsius gefriert Wasser zu Eis.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Beim Zähneputzen.",
+            "Bei der Wettervorhersage.",
+            "Beim Schuhebinden."
+          ],
+          "answer": "Bei der Wettervorhersage.",
+          "info_items": [
+            "Ein Regenmesser zeigt, wie viel Regen gefallen ist.",
+            "Eine Windfahne zeigt, woher der Wind weht.",
+            "Wetterbeobachtungen helfen bei der Wettervorhersage.",
+            "Die Temperatur misst man in Grad Celsius.",
+            "Bei 0 Grad Celsius gefriert Wasser zu Eis."
+          ]
+        },
+        {
+          "id": "su_k2_s02_t09",
+          "type": "learn_quiz",
+          "prompt": "In welcher Einheit misst man die Temperatur?",
+          "spoken": "In welcher Einheit misst man die Temperatur?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Regenmesser zeigt, wie viel Regen gefallen ist. Eine Windfahne zeigt, woher der Wind weht. Wetterbeobachtungen helfen bei der Wettervorhersage. Die Temperatur misst man in Grad Celsius. Bei 0 Grad Celsius gefriert Wasser zu Eis.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "In Metern.",
+            "In Litern.",
+            "In Grad Celsius."
+          ],
+          "answer": "In Grad Celsius.",
+          "info_items": [
+            "Ein Regenmesser zeigt, wie viel Regen gefallen ist.",
+            "Eine Windfahne zeigt, woher der Wind weht.",
+            "Wetterbeobachtungen helfen bei der Wettervorhersage.",
+            "Die Temperatur misst man in Grad Celsius.",
+            "Bei 0 Grad Celsius gefriert Wasser zu Eis."
+          ]
+        },
+        {
+          "id": "su_k2_s02_t10",
+          "type": "learn_quiz",
+          "prompt": "Bei wie viel Grad Celsius gefriert Wasser zu Eis?",
+          "spoken": "Bei wie viel Grad Celsius gefriert Wasser zu Eis?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Regenmesser zeigt, wie viel Regen gefallen ist. Eine Windfahne zeigt, woher der Wind weht. Wetterbeobachtungen helfen bei der Wettervorhersage. Die Temperatur misst man in Grad Celsius. Bei 0 Grad Celsius gefriert Wasser zu Eis.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Bei 0 Grad Celsius.",
+            "Bei 50 Grad Celsius.",
+            "Bei 100 Grad Celsius."
+          ],
+          "answer": "Bei 0 Grad Celsius.",
+          "info_items": [
+            "Ein Regenmesser zeigt, wie viel Regen gefallen ist.",
+            "Eine Windfahne zeigt, woher der Wind weht.",
+            "Wetterbeobachtungen helfen bei der Wettervorhersage.",
+            "Die Temperatur misst man in Grad Celsius.",
+            "Bei 0 Grad Celsius gefriert Wasser zu Eis."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "su_k2_s03",
+      "title": "Magnete & Strom",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "su_k2_s03_t01",
+          "type": "sort_bins",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
+          "language": "de",
+          "choice_language": "de",
+          "passage": "Ein Magnet zieht Eisen an. Eine Batterie liefert Strom. Ein geschlossener Stromkreis lässt Strom fließen.",
+          "bins": [
+            {
+              "id": "stimmt",
+              "label": "stimmt"
+            },
+            {
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Ein Magnet zieht Eisen an.",
+              "label": "Ein Magnet zieht Eisen an.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Eine Batterie liefert Strom.",
+              "label": "Eine Batterie liefert Strom.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Ein geschlossener Stromkreis lässt Strom fließen.",
+              "label": "Ein geschlossener Stromkreis lässt Strom fließen.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Ein Magnet zieht Holz immer an.",
+              "label": "Ein Magnet zieht Holz immer an.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Eine Batterie ist ein Magnet.",
+              "label": "Eine Batterie ist ein Magnet.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Bei einem offenen Stromkreis leuchtet die Lampe.",
+              "label": "Bei einem offenen Stromkreis leuchtet die Lampe.",
+              "bin": "stimmt_nicht"
+            }
+          ],
+          "answer": "stimmt:Ein Magnet zieht Eisen an.,Eine Batterie liefert Strom.,Ein geschlossener Stromkreis lässt Strom fließen.|stimmt_nicht:Ein Magnet zieht Holz immer an.,Eine Batterie ist ein Magnet.,Bei einem offenen Stromkreis leuchtet die Lampe."
+        },
+        {
+          "id": "su_k2_s03_t02",
+          "type": "teach_fill",
+          "prompt": "Fill fragt: Was zieht ein Magnet an?",
+          "spoken": "Fill fragt: Was zieht ein Magnet an?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Magnet zieht Holz immer an.",
+            "Ein Magnet zieht Eisen an.",
+            "Ein Magnet zieht Papier an."
+          ],
+          "answer": "Ein Magnet zieht Eisen an."
+        },
+        {
+          "id": "su_k2_s03_t03",
+          "type": "experiment",
+          "prompt": "Was macht ein Magnet mit einer Büroklammer?",
+          "spoken": "Was macht ein Magnet mit einer Büroklammer?",
+          "language": "de",
+          "predict_choices": [
+            "Er stößt sie ab.",
+            "Er zieht sie an.",
+            "Er macht sie nass."
+          ],
+          "predict_answer": "Er zieht sie an.",
+          "observation": "Die Büroklammer bleibt am Magneten hängen.",
+          "explain_choices": [
+            "Ein Magnet zieht nur Holz an.",
+            "Ein Magnet braucht Wasser.",
+            "Die Büroklammer enthält Eisen."
+          ],
+          "explain_answer": "Die Büroklammer enthält Eisen.",
+          "answer": "Er zieht sie an.|Die Büroklammer enthält Eisen."
+        },
+        {
+          "id": "su_k2_s03_t04",
+          "type": "experiment",
+          "prompt": "Was braucht eine Lampe, damit sie leuchtet?",
+          "spoken": "Was braucht eine Lampe, damit sie leuchtet?",
+          "language": "de",
+          "predict_choices": [
+            "Ein Buch.",
+            "Eine Batterie.",
+            "Ein Glas Wasser."
+          ],
+          "predict_answer": "Eine Batterie.",
+          "observation": "Mit der Batterie leuchtet die Lampe, wenn der Stromkreis geschlossen ist.",
+          "explain_choices": [
+            "Die Lampe braucht nur Licht.",
+            "Die Lampe braucht Sand.",
+            "Strom fließt durch den geschlossenen Stromkreis."
+          ],
+          "explain_answer": "Strom fließt durch den geschlossenen Stromkreis.",
+          "answer": "Eine Batterie.|Strom fließt durch den geschlossenen Stromkreis."
+        },
+        {
+          "id": "su_k2_s03_t05",
+          "type": "choice",
+          "prompt": "Du hältst die Nordpole von zwei Magneten aneinander. Was passiert?",
+          "spoken": "Du hältst die Nordpole von zwei Magneten aneinander. Was passiert?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Sie ziehen sich an.",
+            "Sie leuchten.",
+            "Sie stoßen sich ab."
+          ],
+          "answer": "Sie stoßen sich ab."
+        },
+        {
+          "id": "su_k2_s03_t06",
+          "type": "teach_fill",
+          "prompt": "Fill fragt: Warum darf man nicht an der Steckdose spielen?",
+          "spoken": "Fill fragt: Warum darf man nicht an der Steckdose spielen?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Magnet hat einen Nordpol und einen Südpol. Eine Batterie liefert Strom. Ein Schalter öffnet und schließt den Stromkreis. Eine Lampe leuchtet nur, wenn Strom fließt. Strom aus der Steckdose ist gefährlich.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Strom aus der Steckdose ist gefährlich.",
+            "Die Steckdose ist zu laut.",
+            "Die Steckdose ist aus Holz."
+          ],
+          "answer": "Strom aus der Steckdose ist gefährlich.",
+          "info_items": [
+            "Ein Magnet hat einen Nordpol und einen Südpol.",
+            "Eine Batterie liefert Strom.",
+            "Ein Schalter öffnet und schließt den Stromkreis.",
+            "Eine Lampe leuchtet nur, wenn Strom fließt.",
+            "Strom aus der Steckdose ist gefährlich."
+          ]
+        },
+        {
+          "id": "su_k2_s03_t07",
+          "type": "learn_quiz",
+          "prompt": "Was macht ein Schalter?",
+          "spoken": "Was macht ein Schalter?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Magnet hat einen Nordpol und einen Südpol. Eine Batterie liefert Strom. Ein Schalter öffnet und schließt den Stromkreis. Eine Lampe leuchtet nur, wenn Strom fließt. Strom aus der Steckdose ist gefährlich.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Er zieht Eisen an.",
+            "Er öffnet und schließt den Stromkreis.",
+            "Er macht Strom aus Wasser."
+          ],
+          "answer": "Er öffnet und schließt den Stromkreis.",
+          "info_items": [
+            "Ein Magnet hat einen Nordpol und einen Südpol.",
+            "Eine Batterie liefert Strom.",
+            "Ein Schalter öffnet und schließt den Stromkreis.",
+            "Eine Lampe leuchtet nur, wenn Strom fließt.",
+            "Strom aus der Steckdose ist gefährlich."
+          ]
+        },
+        {
+          "id": "su_k2_s03_t08",
+          "type": "learn_quiz",
+          "prompt": "Welche Pole hat ein Magnet?",
+          "spoken": "Welche Pole hat ein Magnet?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Magnet hat einen Nordpol und einen Südpol. Eine Batterie liefert Strom. Ein Schalter öffnet und schließt den Stromkreis. Eine Lampe leuchtet nur, wenn Strom fließt. Strom aus der Steckdose ist gefährlich.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Einen Holzpol und einen Glaspol.",
+            "Gar keine Pole.",
+            "Einen Nordpol und einen Südpol."
+          ],
+          "answer": "Einen Nordpol und einen Südpol.",
+          "info_items": [
+            "Ein Magnet hat einen Nordpol und einen Südpol.",
+            "Eine Batterie liefert Strom.",
+            "Ein Schalter öffnet und schließt den Stromkreis.",
+            "Eine Lampe leuchtet nur, wenn Strom fließt.",
+            "Strom aus der Steckdose ist gefährlich."
+          ]
+        },
+        {
+          "id": "su_k2_s03_t09",
+          "type": "learn_quiz",
+          "prompt": "Was liefert eine Batterie?",
+          "spoken": "Was liefert eine Batterie?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Magnet hat einen Nordpol und einen Südpol. Eine Batterie liefert Strom. Ein Schalter öffnet und schließt den Stromkreis. Eine Lampe leuchtet nur, wenn Strom fließt. Strom aus der Steckdose ist gefährlich.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Strom.",
+            "Wasser.",
+            "Sand."
+          ],
+          "answer": "Strom.",
+          "info_items": [
+            "Ein Magnet hat einen Nordpol und einen Südpol.",
+            "Eine Batterie liefert Strom.",
+            "Ein Schalter öffnet und schließt den Stromkreis.",
+            "Eine Lampe leuchtet nur, wenn Strom fließt.",
+            "Strom aus der Steckdose ist gefährlich."
+          ]
+        },
+        {
+          "id": "su_k2_s03_t10",
+          "type": "learn_quiz",
+          "prompt": "Wann leuchtet eine Lampe?",
+          "spoken": "Wann leuchtet eine Lampe?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Magnet hat einen Nordpol und einen Südpol. Eine Batterie liefert Strom. Ein Schalter öffnet und schließt den Stromkreis. Eine Lampe leuchtet nur, wenn Strom fließt. Strom aus der Steckdose ist gefährlich.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Wenn der Stromkreis offen ist.",
+            "Wenn Strom durch sie fließt.",
+            "Wenn ein Magnet daneben liegt."
+          ],
+          "answer": "Wenn Strom durch sie fließt.",
+          "info_items": [
+            "Ein Magnet hat einen Nordpol und einen Südpol.",
+            "Eine Batterie liefert Strom.",
+            "Ein Schalter öffnet und schließt den Stromkreis.",
+            "Eine Lampe leuchtet nur, wenn Strom fließt.",
+            "Strom aus der Steckdose ist gefährlich."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "su_k2_s04",
+      "title": "Schwimmen & Sinken",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "su_k2_s04_t01",
+          "type": "sort_bins",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
+          "language": "de",
+          "choice_language": "de",
+          "passage": "Ein Kieselstein sinkt im Wasser. Ein hohles Schiff schwimmt. Leichte Dinge schwimmen oft.",
+          "bins": [
+            {
+              "id": "stimmt",
+              "label": "stimmt"
+            },
+            {
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Ein Kieselstein sinkt im Wasser.",
+              "label": "Ein Kieselstein sinkt im Wasser.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Ein hohles Schiff schwimmt.",
+              "label": "Ein hohles Schiff schwimmt.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Leichte Dinge schwimmen oft.",
+              "label": "Leichte Dinge schwimmen oft.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Ein Stein schwimmt immer.",
+              "label": "Ein Stein schwimmt immer.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Ein Schiff ist massiv und sinkt.",
+              "label": "Ein Schiff ist massiv und sinkt.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Wasser drückt nur nach unten.",
+              "label": "Wasser drückt nur nach unten.",
+              "bin": "stimmt_nicht"
+            }
+          ],
+          "answer": "stimmt:Ein Kieselstein sinkt im Wasser.,Ein hohles Schiff schwimmt.,Leichte Dinge schwimmen oft.|stimmt_nicht:Ein Stein schwimmt immer.,Ein Schiff ist massiv und sinkt.,Wasser drückt nur nach unten."
+        },
+        {
+          "id": "su_k2_s04_t02",
+          "type": "teach_fill",
+          "prompt": "Fill fragt: Warum schwimmt ein großes Schiff aus Metall?",
+          "spoken": "Fill fragt: Warum schwimmt ein großes Schiff aus Metall?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Metall ist leichter als Wasser.",
+            "Es ist innen hohl und voller Luft.",
+            "Es hält sich am Ufer fest."
+          ],
+          "answer": "Es ist innen hohl und voller Luft."
+        },
+        {
+          "id": "su_k2_s04_t03",
+          "type": "experiment",
+          "prompt": "Was passiert mit einem Stein im Wasser?",
+          "spoken": "Was passiert mit einem Stein im Wasser?",
+          "language": "de",
+          "predict_choices": [
+            "Der Stein schwimmt.",
+            "Der Stein bleibt in der Mitte.",
+            "Der Stein sinkt."
+          ],
+          "predict_answer": "Der Stein sinkt.",
+          "observation": "Der Stein sinkt nach unten. Das Wasser steigt ein kleines Stück.",
+          "explain_choices": [
+            "Der Stein ist leichter als gleich viel Wasser.",
+            "Der Stein ist schwerer als gleich viel Wasser.",
+            "Das Wasser ist zu kalt."
+          ],
+          "explain_answer": "Der Stein ist schwerer als gleich viel Wasser.",
+          "answer": "Der Stein sinkt.|Der Stein ist schwerer als gleich viel Wasser."
+        },
+        {
+          "id": "su_k2_s04_t04",
+          "type": "experiment",
+          "prompt": "Was passiert mit einem Apfel im Wasser?",
+          "spoken": "Was passiert mit einem Apfel im Wasser?",
+          "language": "de",
+          "predict_choices": [
+            "Der Apfel sinkt.",
+            "Der Apfel schwimmt.",
+            "Der Apfel löst sich auf."
+          ],
+          "predict_answer": "Der Apfel schwimmt.",
+          "observation": "Der Apfel bleibt oben auf dem Wasser.",
+          "explain_choices": [
+            "Der Apfel ist schwerer als gleich viel Wasser.",
+            "Wasser zieht Äpfel an.",
+            "Der Apfel ist leichter als gleich viel Wasser."
+          ],
+          "explain_answer": "Der Apfel ist leichter als gleich viel Wasser.",
+          "answer": "Der Apfel schwimmt.|Der Apfel ist leichter als gleich viel Wasser."
+        },
+        {
+          "id": "su_k2_s04_t05",
+          "type": "choice",
+          "prompt": "Was schwimmt auf dem Wasser?",
+          "spoken": "Was schwimmt auf dem Wasser?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Schlüssel.",
+            "Eine Münze.",
+            "Ein Korken."
+          ],
+          "answer": "Ein Korken."
+        },
+        {
+          "id": "su_k2_s04_t06",
+          "type": "teach_fill",
+          "prompt": "Fill fragt: Eine Knetkugel sinkt. Wie kann die Knete schwimmen?",
+          "spoken": "Fill fragt: Eine Knetkugel sinkt. Wie kann die Knete schwimmen?",
+          "info_title": "Forscherwissen",
+          "info": "Leichte Dinge schwimmen oft. Wasser drückt Gegenstände nach oben. Die meisten Holzstücke schwimmen. Auch ein schwerer Baumstamm kann schwimmen. Eine Knetkugel sinkt, ein Knetschiff kann schwimmen.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Man formt sie zu einem Schiffchen.",
+            "Man rollt sie noch fester.",
+            "Man malt sie bunt an."
+          ],
+          "answer": "Man formt sie zu einem Schiffchen.",
+          "info_items": [
+            "Leichte Dinge schwimmen oft.",
+            "Wasser drückt Gegenstände nach oben.",
+            "Die meisten Holzstücke schwimmen.",
+            "Auch ein schwerer Baumstamm kann schwimmen.",
+            "Eine Knetkugel sinkt, ein Knetschiff kann schwimmen."
+          ]
+        },
+        {
+          "id": "su_k2_s04_t07",
+          "type": "learn_quiz",
+          "prompt": "Was stimmt über leichte Dinge?",
+          "spoken": "Was stimmt über leichte Dinge?",
+          "info_title": "Forscherwissen",
+          "info": "Leichte Dinge schwimmen oft. Wasser drückt Gegenstände nach oben. Die meisten Holzstücke schwimmen. Auch ein schwerer Baumstamm kann schwimmen. Eine Knetkugel sinkt, ein Knetschiff kann schwimmen.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Sie sinken immer.",
+            "Sie schwimmen oft.",
+            "Sie lösen sich im Wasser auf."
+          ],
+          "answer": "Sie schwimmen oft.",
+          "info_items": [
+            "Leichte Dinge schwimmen oft.",
+            "Wasser drückt Gegenstände nach oben.",
+            "Die meisten Holzstücke schwimmen.",
+            "Auch ein schwerer Baumstamm kann schwimmen.",
+            "Eine Knetkugel sinkt, ein Knetschiff kann schwimmen."
+          ]
+        },
+        {
+          "id": "su_k2_s04_t08",
+          "type": "learn_quiz",
+          "prompt": "Was macht das Wasser mit Gegenständen, die darin liegen?",
+          "spoken": "Was macht das Wasser mit Gegenständen, die darin liegen?",
+          "info_title": "Forscherwissen",
+          "info": "Leichte Dinge schwimmen oft. Wasser drückt Gegenstände nach oben. Die meisten Holzstücke schwimmen. Auch ein schwerer Baumstamm kann schwimmen. Eine Knetkugel sinkt, ein Knetschiff kann schwimmen.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Es zieht sie nur nach unten.",
+            "Es macht sie zu Eis.",
+            "Es drückt sie nach oben."
+          ],
+          "answer": "Es drückt sie nach oben.",
+          "info_items": [
+            "Leichte Dinge schwimmen oft.",
+            "Wasser drückt Gegenstände nach oben.",
+            "Die meisten Holzstücke schwimmen.",
+            "Auch ein schwerer Baumstamm kann schwimmen.",
+            "Eine Knetkugel sinkt, ein Knetschiff kann schwimmen."
+          ]
+        },
+        {
+          "id": "su_k2_s04_t09",
+          "type": "learn_quiz",
+          "prompt": "Was passiert mit den meisten Holzstücken im Wasser?",
+          "spoken": "Was passiert mit den meisten Holzstücken im Wasser?",
+          "info_title": "Forscherwissen",
+          "info": "Leichte Dinge schwimmen oft. Wasser drückt Gegenstände nach oben. Die meisten Holzstücke schwimmen. Auch ein schwerer Baumstamm kann schwimmen. Eine Knetkugel sinkt, ein Knetschiff kann schwimmen.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Sie schwimmen.",
+            "Sie sinken sofort.",
+            "Sie schmelzen."
+          ],
+          "answer": "Sie schwimmen.",
+          "info_items": [
+            "Leichte Dinge schwimmen oft.",
+            "Wasser drückt Gegenstände nach oben.",
+            "Die meisten Holzstücke schwimmen.",
+            "Auch ein schwerer Baumstamm kann schwimmen.",
+            "Eine Knetkugel sinkt, ein Knetschiff kann schwimmen."
+          ]
+        },
+        {
+          "id": "su_k2_s04_t10",
+          "type": "learn_quiz",
+          "prompt": "Welche Aussage über das Schwimmen stimmt?",
+          "spoken": "Welche Aussage über das Schwimmen stimmt?",
+          "info_title": "Forscherwissen",
+          "info": "Leichte Dinge schwimmen oft. Wasser drückt Gegenstände nach oben. Die meisten Holzstücke schwimmen. Auch ein schwerer Baumstamm kann schwimmen. Eine Knetkugel sinkt, ein Knetschiff kann schwimmen.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Nur winzige Dinge können schwimmen.",
+            "Auch ein schwerer Baumstamm kann schwimmen.",
+            "Eine Münze schwimmt immer."
+          ],
+          "answer": "Auch ein schwerer Baumstamm kann schwimmen.",
+          "info_items": [
+            "Leichte Dinge schwimmen oft.",
+            "Wasser drückt Gegenstände nach oben.",
+            "Die meisten Holzstücke schwimmen.",
+            "Auch ein schwerer Baumstamm kann schwimmen.",
+            "Eine Knetkugel sinkt, ein Knetschiff kann schwimmen."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "su_k2_s05",
+      "title": "Zähne & Gesundheit",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "su_k2_s05_t01",
+          "type": "sort_bins",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
+          "language": "de",
+          "choice_language": "de",
+          "passage": "Zähneputzen schützt die Zähne. Zucker kann Zähnen schaden. Der Zahnarzt prüft die Zähne.",
+          "bins": [
+            {
+              "id": "stimmt",
+              "label": "stimmt"
+            },
+            {
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Zähneputzen schützt die Zähne.",
+              "label": "Zähneputzen schützt die Zähne.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Zucker kann Zähnen schaden.",
+              "label": "Zucker kann Zähnen schaden.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Der Zahnarzt prüft die Zähne.",
+              "label": "Der Zahnarzt prüft die Zähne.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Zucker putzt die Zähne.",
+              "label": "Zucker putzt die Zähne.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Zähneputzen schadet den Zähnen.",
+              "label": "Zähneputzen schadet den Zähnen.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Der Zahnarzt entfernt alle Zähne.",
+              "label": "Der Zahnarzt entfernt alle Zähne.",
+              "bin": "stimmt_nicht"
+            }
+          ],
+          "answer": "stimmt:Zähneputzen schützt die Zähne.,Zucker kann Zähnen schaden.,Der Zahnarzt prüft die Zähne.|stimmt_nicht:Zucker putzt die Zähne.,Zähneputzen schadet den Zähnen.,Der Zahnarzt entfernt alle Zähne."
+        },
+        {
+          "id": "su_k2_s05_t02",
+          "type": "teach_fill",
+          "prompt": "Fill fragt: Warum putzt man sich die Zähne?",
+          "spoken": "Fill fragt: Warum putzt man sich die Zähne?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Damit die Zähne gesund bleiben.",
+            "Damit die Zähne bunt werden.",
+            "Damit die Zähne schneller wachsen."
+          ],
+          "answer": "Damit die Zähne gesund bleiben."
+        },
+        {
+          "id": "su_k2_s05_t03",
+          "type": "spot_error",
+          "prompt": "Finde den Fehler und verbessere ihn.",
+          "spoken": "Zucker ist gut für die Zähne.",
+          "language": "de",
+          "choice_language": "de",
+          "tokens": [
+            "Zucker",
+            "ist",
+            "gut",
+            "für",
+            "die",
+            "Zähne",
+            "."
+          ],
+          "wrong_index": 2,
+          "fix_choices": [
+            "schlecht",
+            "wichtig",
+            "toll"
+          ],
+          "answer": "2:schlecht"
+        },
+        {
+          "id": "su_k2_s05_t04",
+          "type": "numpad",
+          "prompt": "Wie viele Zähne hat ein vollständiges Milchgebiss?",
+          "spoken": "Wie viele Zähne hat ein vollständiges Milchgebiss?",
+          "language": "de",
+          "answer": "20"
+        },
+        {
+          "id": "su_k2_s05_t05",
+          "type": "choice",
+          "prompt": "Wie lange solltest du deine Zähne ungefähr putzen?",
+          "spoken": "Wie lange solltest du deine Zähne ungefähr putzen?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Zwei Sekunden.",
+            "Zwei Minuten.",
+            "Zwei Stunden."
+          ],
+          "answer": "Zwei Minuten."
+        },
+        {
+          "id": "su_k2_s05_t06",
+          "type": "teach_fill",
+          "prompt": "Fill fragt: Warum ist Obst ein besserer Snack als Süßigkeiten?",
+          "spoken": "Fill fragt: Warum ist Obst ein besserer Snack als Süßigkeiten?",
+          "info_title": "Forscherwissen",
+          "info": "Zucker kann Zähnen schaden. Der Zahnarzt prüft die Zähne. Man putzt die Zähne morgens und abends. Milchzähne fallen aus, dann wachsen bleibende Zähne. Obst hat weniger Zucker als Süßigkeiten.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Obst klebt mehr an den Zähnen.",
+            "Obst hat weniger Zucker und viele Vitamine.",
+            "Obst macht die Zähne bunt."
+          ],
+          "answer": "Obst hat weniger Zucker und viele Vitamine.",
+          "info_items": [
+            "Zucker kann Zähnen schaden.",
+            "Der Zahnarzt prüft die Zähne.",
+            "Man putzt die Zähne morgens und abends.",
+            "Milchzähne fallen aus, dann wachsen bleibende Zähne.",
+            "Obst hat weniger Zucker als Süßigkeiten."
+          ]
+        },
+        {
+          "id": "su_k2_s05_t07",
+          "type": "learn_quiz",
+          "prompt": "Was macht der Zahnarzt?",
+          "spoken": "Was macht der Zahnarzt?",
+          "info_title": "Forscherwissen",
+          "info": "Zucker kann Zähnen schaden. Der Zahnarzt prüft die Zähne. Man putzt die Zähne morgens und abends. Milchzähne fallen aus, dann wachsen bleibende Zähne. Obst hat weniger Zucker als Süßigkeiten.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Er entfernt alle Zähne.",
+            "Er prüft die Zähne.",
+            "Er malt die Zähne an."
+          ],
+          "answer": "Er prüft die Zähne.",
+          "info_items": [
+            "Zucker kann Zähnen schaden.",
+            "Der Zahnarzt prüft die Zähne.",
+            "Man putzt die Zähne morgens und abends.",
+            "Milchzähne fallen aus, dann wachsen bleibende Zähne.",
+            "Obst hat weniger Zucker als Süßigkeiten."
+          ]
+        },
+        {
+          "id": "su_k2_s05_t08",
+          "type": "learn_quiz",
+          "prompt": "Was kann Zähnen schaden?",
+          "spoken": "Was kann Zähnen schaden?",
+          "info_title": "Forscherwissen",
+          "info": "Zucker kann Zähnen schaden. Der Zahnarzt prüft die Zähne. Man putzt die Zähne morgens und abends. Milchzähne fallen aus, dann wachsen bleibende Zähne. Obst hat weniger Zucker als Süßigkeiten.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Wasser.",
+            "Zahnpasta.",
+            "Viel Zucker."
+          ],
+          "answer": "Viel Zucker.",
+          "info_items": [
+            "Zucker kann Zähnen schaden.",
+            "Der Zahnarzt prüft die Zähne.",
+            "Man putzt die Zähne morgens und abends.",
+            "Milchzähne fallen aus, dann wachsen bleibende Zähne.",
+            "Obst hat weniger Zucker als Süßigkeiten."
+          ]
+        },
+        {
+          "id": "su_k2_s05_t09",
+          "type": "learn_quiz",
+          "prompt": "Wann putzt man die Zähne?",
+          "spoken": "Wann putzt man die Zähne?",
+          "info_title": "Forscherwissen",
+          "info": "Zucker kann Zähnen schaden. Der Zahnarzt prüft die Zähne. Man putzt die Zähne morgens und abends. Milchzähne fallen aus, dann wachsen bleibende Zähne. Obst hat weniger Zucker als Süßigkeiten.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Morgens und abends.",
+            "Nur am Geburtstag.",
+            "Nie."
+          ],
+          "answer": "Morgens und abends.",
+          "info_items": [
+            "Zucker kann Zähnen schaden.",
+            "Der Zahnarzt prüft die Zähne.",
+            "Man putzt die Zähne morgens und abends.",
+            "Milchzähne fallen aus, dann wachsen bleibende Zähne.",
+            "Obst hat weniger Zucker als Süßigkeiten."
+          ]
+        },
+        {
+          "id": "su_k2_s05_t10",
+          "type": "learn_quiz",
+          "prompt": "Was passiert mit den Milchzähnen?",
+          "spoken": "Was passiert mit den Milchzähnen?",
+          "info_title": "Forscherwissen",
+          "info": "Zucker kann Zähnen schaden. Der Zahnarzt prüft die Zähne. Man putzt die Zähne morgens und abends. Milchzähne fallen aus, dann wachsen bleibende Zähne. Obst hat weniger Zucker als Süßigkeiten.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Sie bleiben für immer.",
+            "Sie fallen aus, dann wachsen bleibende Zähne.",
+            "Sie werden zu Zucker."
+          ],
+          "answer": "Sie fallen aus, dann wachsen bleibende Zähne.",
+          "info_items": [
+            "Zucker kann Zähnen schaden.",
+            "Der Zahnarzt prüft die Zähne.",
+            "Man putzt die Zähne morgens und abends.",
+            "Milchzähne fallen aus, dann wachsen bleibende Zähne.",
+            "Obst hat weniger Zucker als Süßigkeiten."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "su_k2_s06",
+      "title": "Verkehr & Sicherheit",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "su_k2_s06_t01",
+          "type": "sort_bins",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
+          "language": "de",
+          "choice_language": "de",
+          "passage": "Eine Ampel regelt den Verkehr. Ein Helm schützt den Kopf. Ein Zebrastreifen hilft beim Überqueren der Straße.",
+          "bins": [
+            {
+              "id": "stimmt",
+              "label": "stimmt"
+            },
+            {
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Eine Ampel regelt den Verkehr.",
+              "label": "Eine Ampel regelt den Verkehr.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Ein Helm schützt den Kopf.",
+              "label": "Ein Helm schützt den Kopf.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Ein Zebrastreifen hilft beim Überqueren der Straße.",
+              "label": "Ein Zebrastreifen hilft beim Überqueren der Straße.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Eine Ampel ist ein Spielzeug.",
+              "label": "Eine Ampel ist ein Spielzeug.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Ein Helm schützt die Füße.",
+              "label": "Ein Helm schützt die Füße.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Man rennt ohne zu schauen über die Straße.",
+              "label": "Man rennt ohne zu schauen über die Straße.",
+              "bin": "stimmt_nicht"
+            }
+          ],
+          "answer": "stimmt:Eine Ampel regelt den Verkehr.,Ein Helm schützt den Kopf.,Ein Zebrastreifen hilft beim Überqueren der Straße.|stimmt_nicht:Eine Ampel ist ein Spielzeug.,Ein Helm schützt die Füße.,Man rennt ohne zu schauen über die Straße."
+        },
+        {
+          "id": "su_k2_s06_t02",
+          "type": "teach_fill",
+          "prompt": "Fill fragt: Wozu gibt es Ampeln?",
+          "spoken": "Fill fragt: Wozu gibt es Ampeln?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Eine Ampel ist ein Spielzeug.",
+            "Eine Ampel macht Musik.",
+            "Eine Ampel regelt den Verkehr."
+          ],
+          "answer": "Eine Ampel regelt den Verkehr."
+        },
+        {
+          "id": "su_k2_s06_t03",
+          "type": "numpad",
+          "prompt": "Wie viele Farben hat eine Ampel für Autos?",
+          "spoken": "Wie viele Farben hat eine Ampel für Autos?",
+          "language": "de",
+          "answer": "3"
+        },
+        {
+          "id": "su_k2_s06_t04",
+          "type": "choice",
+          "prompt": "Die Fußgängerampel zeigt Rot. Was machst du?",
+          "spoken": "Die Fußgängerampel zeigt Rot. Was machst du?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ich laufe schnell über die Straße.",
+            "Ich bleibe stehen und warte.",
+            "Ich renne los."
+          ],
+          "answer": "Ich bleibe stehen und warte."
+        },
+        {
+          "id": "su_k2_s06_t05",
+          "type": "choice",
+          "prompt": "Was schützt beim Radfahren den Kopf?",
+          "spoken": "Was schützt beim Radfahren den Kopf?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Eine Sonnenbrille.",
+            "Ein Schal.",
+            "Ein Helm."
+          ],
+          "answer": "Ein Helm."
+        },
+        {
+          "id": "su_k2_s06_t06",
+          "type": "teach_fill",
+          "prompt": "Fill fragt: Warum trägt man im Dunkeln Reflektoren?",
+          "spoken": "Fill fragt: Warum trägt man im Dunkeln Reflektoren?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Zebrastreifen hilft beim Überqueren der Straße. Vor dem Überqueren schaut man nach links, nach rechts und wieder nach links. Zwischen parkenden Autos sieht man dich schlecht. Im Auto schnallt man sich immer an. Reflektoren machen dich im Dunkeln sichtbar.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Damit Autofahrer dich gut sehen.",
+            "Damit es wärmer ist.",
+            "Damit man schneller läuft."
+          ],
+          "answer": "Damit Autofahrer dich gut sehen.",
+          "info_items": [
+            "Ein Zebrastreifen hilft beim Überqueren der Straße.",
+            "Vor dem Überqueren schaut man nach links, nach rechts und wieder nach links.",
+            "Zwischen parkenden Autos sieht man dich schlecht.",
+            "Im Auto schnallt man sich immer an.",
+            "Reflektoren machen dich im Dunkeln sichtbar."
+          ]
+        },
+        {
+          "id": "su_k2_s06_t07",
+          "type": "learn_quiz",
+          "prompt": "Wobei hilft ein Zebrastreifen?",
+          "spoken": "Wobei hilft ein Zebrastreifen?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Zebrastreifen hilft beim Überqueren der Straße. Vor dem Überqueren schaut man nach links, nach rechts und wieder nach links. Zwischen parkenden Autos sieht man dich schlecht. Im Auto schnallt man sich immer an. Reflektoren machen dich im Dunkeln sichtbar.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Beim Parken.",
+            "Beim Überqueren der Straße.",
+            "Beim Radfahren im Wald."
+          ],
+          "answer": "Beim Überqueren der Straße.",
+          "info_items": [
+            "Ein Zebrastreifen hilft beim Überqueren der Straße.",
+            "Vor dem Überqueren schaut man nach links, nach rechts und wieder nach links.",
+            "Zwischen parkenden Autos sieht man dich schlecht.",
+            "Im Auto schnallt man sich immer an.",
+            "Reflektoren machen dich im Dunkeln sichtbar."
+          ]
+        },
+        {
+          "id": "su_k2_s06_t08",
+          "type": "learn_quiz",
+          "prompt": "Wohin schaust du, bevor du über die Straße gehst?",
+          "spoken": "Wohin schaust du, bevor du über die Straße gehst?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Zebrastreifen hilft beim Überqueren der Straße. Vor dem Überqueren schaut man nach links, nach rechts und wieder nach links. Zwischen parkenden Autos sieht man dich schlecht. Im Auto schnallt man sich immer an. Reflektoren machen dich im Dunkeln sichtbar.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Nur nach oben.",
+            "Nur auf den Boden.",
+            "Nach links, nach rechts und wieder nach links."
+          ],
+          "answer": "Nach links, nach rechts und wieder nach links.",
+          "info_items": [
+            "Ein Zebrastreifen hilft beim Überqueren der Straße.",
+            "Vor dem Überqueren schaut man nach links, nach rechts und wieder nach links.",
+            "Zwischen parkenden Autos sieht man dich schlecht.",
+            "Im Auto schnallt man sich immer an.",
+            "Reflektoren machen dich im Dunkeln sichtbar."
+          ]
+        },
+        {
+          "id": "su_k2_s06_t09",
+          "type": "learn_quiz",
+          "prompt": "Warum ist es gefährlich, zwischen parkenden Autos auf die Straße zu gehen?",
+          "spoken": "Warum ist es gefährlich, zwischen parkenden Autos auf die Straße zu gehen?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Zebrastreifen hilft beim Überqueren der Straße. Vor dem Überqueren schaut man nach links, nach rechts und wieder nach links. Zwischen parkenden Autos sieht man dich schlecht. Im Auto schnallt man sich immer an. Reflektoren machen dich im Dunkeln sichtbar.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Autofahrer sehen dich dort schlecht.",
+            "Die Autos sind dort zu sauber.",
+            "Dort ist die Straße zu breit."
+          ],
+          "answer": "Autofahrer sehen dich dort schlecht.",
+          "info_items": [
+            "Ein Zebrastreifen hilft beim Überqueren der Straße.",
+            "Vor dem Überqueren schaut man nach links, nach rechts und wieder nach links.",
+            "Zwischen parkenden Autos sieht man dich schlecht.",
+            "Im Auto schnallt man sich immer an.",
+            "Reflektoren machen dich im Dunkeln sichtbar."
+          ]
+        },
+        {
+          "id": "su_k2_s06_t10",
+          "type": "learn_quiz",
+          "prompt": "Was machst du, wenn du im Auto mitfährst?",
+          "spoken": "Was machst du, wenn du im Auto mitfährst?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Zebrastreifen hilft beim Überqueren der Straße. Vor dem Überqueren schaut man nach links, nach rechts und wieder nach links. Zwischen parkenden Autos sieht man dich schlecht. Im Auto schnallt man sich immer an. Reflektoren machen dich im Dunkeln sichtbar.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ich stehe auf dem Sitz.",
+            "Ich schnalle mich an.",
+            "Ich öffne während der Fahrt die Tür."
+          ],
+          "answer": "Ich schnalle mich an.",
+          "info_items": [
+            "Ein Zebrastreifen hilft beim Überqueren der Straße.",
+            "Vor dem Überqueren schaut man nach links, nach rechts und wieder nach links.",
+            "Zwischen parkenden Autos sieht man dich schlecht.",
+            "Im Auto schnallt man sich immer an.",
+            "Reflektoren machen dich im Dunkeln sichtbar."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "su_k2_s07",
+      "title": "Organe an die richtige Stelle",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "su_k2_s07_t01",
+          "type": "place_parts",
+          "prompt": "Wo sitzen die Organe? Setze sie ein.",
+          "spoken": "Ziehe die Organe an die richtige Stelle im Körper.",
+          "answer": "darm:darm|gehirn:gehirn|herz:herz|lunge:lunge|magen:magen",
+          "board_image": "res://assets/ui/place/organs/board_organs.png",
+          "board_aspect": 1.6,
+          "show_ghosts": true,
+          "pieces": [
+            {
+              "id": "gehirn",
+              "label": "Gehirn",
+              "image": "res://assets/ui/place/organs/brain.png"
+            },
+            {
+              "id": "lunge",
+              "label": "Lunge",
+              "image": "res://assets/ui/place/organs/lungs.png"
+            },
+            {
+              "id": "herz",
+              "label": "Herz",
+              "image": "res://assets/ui/place/organs/heart.png"
+            },
+            {
+              "id": "magen",
+              "label": "Magen",
+              "image": "res://assets/ui/place/organs/stomach.png"
+            },
+            {
+              "id": "darm",
+              "label": "Darm",
+              "image": "res://assets/ui/place/organs/intestines.png"
+            }
+          ],
+          "slots": [
+            {
+              "id": "lunge",
+              "label": "Lunge",
+              "rect": [
+                0.453125,
+                0.285,
+                0.09375,
+                0.1925
+              ],
+              "piece": "lunge"
+            },
+            {
+              "id": "darm",
+              "label": "Darm",
+              "rect": [
+                0.45546875,
+                0.70375,
+                0.0890625,
+                0.1225
+              ],
+              "piece": "darm"
+            },
+            {
+              "id": "magen",
+              "label": "Magen",
+              "rect": [
+                0.49375,
+                0.61375,
+                0.08125,
+                0.07875
+              ],
+              "piece": "magen"
+            },
+            {
+              "id": "herz",
+              "label": "Herz",
+              "rect": [
+                0.4765625,
+                0.48875,
+                0.05625,
+                0.11375
+              ],
+              "piece": "herz"
+            },
+            {
+              "id": "gehirn",
+              "label": "Gehirn",
+              "rect": [
+                0.459375,
+                0.1125,
+                0.08125,
+                0.125
+              ],
+              "piece": "gehirn"
+            }
+          ],
+          "prefilled": [],
+          "explanation": "Das Gehirn sitzt im Kopf und steuert den Körper. Die Lunge liegt in der Brust und holt Luft. Das Herz pumpt Blut durch den Körper. Magen und Darm verdauen das Essen."
+        },
+        {
+          "id": "su_k2_s07_t02",
+          "type": "place_parts",
+          "prompt": "Lunge und Darm sind schon da. Setze den Rest ein.",
+          "spoken": "Lunge und Darm sind schon da. Setze Gehirn, Herz und Magen ein.",
+          "answer": "darm:darm|gehirn:gehirn|herz:herz|lunge:lunge|magen:magen",
+          "board_image": "res://assets/ui/place/organs/board_organs.png",
+          "board_aspect": 1.6,
+          "show_ghosts": true,
+          "pieces": [
+            {
+              "id": "gehirn",
+              "label": "Gehirn",
+              "image": "res://assets/ui/place/organs/brain.png"
+            },
+            {
+              "id": "lunge",
+              "label": "Lunge",
+              "image": "res://assets/ui/place/organs/lungs.png"
+            },
+            {
+              "id": "herz",
+              "label": "Herz",
+              "image": "res://assets/ui/place/organs/heart.png"
+            },
+            {
+              "id": "magen",
+              "label": "Magen",
+              "image": "res://assets/ui/place/organs/stomach.png"
+            },
+            {
+              "id": "darm",
+              "label": "Darm",
+              "image": "res://assets/ui/place/organs/intestines.png"
+            }
+          ],
+          "slots": [
+            {
+              "id": "lunge",
+              "label": "Lunge",
+              "rect": [
+                0.453125,
+                0.285,
+                0.09375,
+                0.1925
+              ],
+              "piece": "lunge"
+            },
+            {
+              "id": "darm",
+              "label": "Darm",
+              "rect": [
+                0.45546875,
+                0.70375,
+                0.0890625,
+                0.1225
+              ],
+              "piece": "darm"
+            },
+            {
+              "id": "magen",
+              "label": "Magen",
+              "rect": [
+                0.49375,
+                0.61375,
+                0.08125,
+                0.07875
+              ],
+              "piece": "magen"
+            },
+            {
+              "id": "herz",
+              "label": "Herz",
+              "rect": [
+                0.4765625,
+                0.48875,
+                0.05625,
+                0.11375
+              ],
+              "piece": "herz"
+            },
+            {
+              "id": "gehirn",
+              "label": "Gehirn",
+              "rect": [
+                0.459375,
+                0.1125,
+                0.08125,
+                0.125
+              ],
+              "piece": "gehirn"
+            }
+          ],
+          "prefilled": [
+            "lunge",
+            "darm"
+          ],
+          "explanation": "Das Gehirn sitzt im Kopf und steuert den Körper. Die Lunge liegt in der Brust und holt Luft. Das Herz pumpt Blut durch den Körper. Magen und Darm verdauen das Essen."
+        },
+        {
+          "id": "su_k2_s07_t03",
+          "type": "place_parts",
+          "prompt": "Gehirn und Herz sind schon da. Setze den Rest ein.",
+          "spoken": "Gehirn und Herz sind schon da. Setze Lunge, Magen und Darm ein.",
+          "answer": "darm:darm|gehirn:gehirn|herz:herz|lunge:lunge|magen:magen",
+          "board_image": "res://assets/ui/place/organs/board_organs.png",
+          "board_aspect": 1.6,
+          "show_ghosts": true,
+          "pieces": [
+            {
+              "id": "gehirn",
+              "label": "Gehirn",
+              "image": "res://assets/ui/place/organs/brain.png"
+            },
+            {
+              "id": "lunge",
+              "label": "Lunge",
+              "image": "res://assets/ui/place/organs/lungs.png"
+            },
+            {
+              "id": "herz",
+              "label": "Herz",
+              "image": "res://assets/ui/place/organs/heart.png"
+            },
+            {
+              "id": "magen",
+              "label": "Magen",
+              "image": "res://assets/ui/place/organs/stomach.png"
+            },
+            {
+              "id": "darm",
+              "label": "Darm",
+              "image": "res://assets/ui/place/organs/intestines.png"
+            }
+          ],
+          "slots": [
+            {
+              "id": "lunge",
+              "label": "Lunge",
+              "rect": [
+                0.453125,
+                0.285,
+                0.09375,
+                0.1925
+              ],
+              "piece": "lunge"
+            },
+            {
+              "id": "darm",
+              "label": "Darm",
+              "rect": [
+                0.45546875,
+                0.70375,
+                0.0890625,
+                0.1225
+              ],
+              "piece": "darm"
+            },
+            {
+              "id": "magen",
+              "label": "Magen",
+              "rect": [
+                0.49375,
+                0.61375,
+                0.08125,
+                0.07875
+              ],
+              "piece": "magen"
+            },
+            {
+              "id": "herz",
+              "label": "Herz",
+              "rect": [
+                0.4765625,
+                0.48875,
+                0.05625,
+                0.11375
+              ],
+              "piece": "herz"
+            },
+            {
+              "id": "gehirn",
+              "label": "Gehirn",
+              "rect": [
+                0.459375,
+                0.1125,
+                0.08125,
+                0.125
+              ],
+              "piece": "gehirn"
+            }
+          ],
+          "prefilled": [
+            "gehirn",
+            "herz"
+          ],
+          "explanation": "Das Gehirn sitzt im Kopf und steuert den Körper. Die Lunge liegt in der Brust und holt Luft. Das Herz pumpt Blut durch den Körper. Magen und Darm verdauen das Essen."
+        },
+        {
+          "id": "su_k2_s07_t04",
+          "type": "place_parts",
+          "prompt": "Herz und Magen sind schon da. Setze den Rest ein.",
+          "spoken": "Herz und Magen sind schon da. Setze Gehirn, Lunge und Darm ein.",
+          "answer": "darm:darm|gehirn:gehirn|herz:herz|lunge:lunge|magen:magen",
+          "board_image": "res://assets/ui/place/organs/board_organs.png",
+          "board_aspect": 1.6,
+          "show_ghosts": true,
+          "pieces": [
+            {
+              "id": "gehirn",
+              "label": "Gehirn",
+              "image": "res://assets/ui/place/organs/brain.png"
+            },
+            {
+              "id": "lunge",
+              "label": "Lunge",
+              "image": "res://assets/ui/place/organs/lungs.png"
+            },
+            {
+              "id": "herz",
+              "label": "Herz",
+              "image": "res://assets/ui/place/organs/heart.png"
+            },
+            {
+              "id": "magen",
+              "label": "Magen",
+              "image": "res://assets/ui/place/organs/stomach.png"
+            },
+            {
+              "id": "darm",
+              "label": "Darm",
+              "image": "res://assets/ui/place/organs/intestines.png"
+            }
+          ],
+          "slots": [
+            {
+              "id": "lunge",
+              "label": "Lunge",
+              "rect": [
+                0.453125,
+                0.285,
+                0.09375,
+                0.1925
+              ],
+              "piece": "lunge"
+            },
+            {
+              "id": "darm",
+              "label": "Darm",
+              "rect": [
+                0.45546875,
+                0.70375,
+                0.0890625,
+                0.1225
+              ],
+              "piece": "darm"
+            },
+            {
+              "id": "magen",
+              "label": "Magen",
+              "rect": [
+                0.49375,
+                0.61375,
+                0.08125,
+                0.07875
+              ],
+              "piece": "magen"
+            },
+            {
+              "id": "herz",
+              "label": "Herz",
+              "rect": [
+                0.4765625,
+                0.48875,
+                0.05625,
+                0.11375
+              ],
+              "piece": "herz"
+            },
+            {
+              "id": "gehirn",
+              "label": "Gehirn",
+              "rect": [
+                0.459375,
+                0.1125,
+                0.08125,
+                0.125
+              ],
+              "piece": "gehirn"
+            }
+          ],
+          "prefilled": [
+            "herz",
+            "magen"
+          ],
+          "explanation": "Das Gehirn sitzt im Kopf und steuert den Körper. Die Lunge liegt in der Brust und holt Luft. Das Herz pumpt Blut durch den Körper. Magen und Darm verdauen das Essen."
+        },
+        {
+          "id": "su_k2_s07_t05",
+          "type": "choice",
+          "prompt": "Welches Organ pumpt das Blut?",
+          "spoken": "Welches Organ pumpt das Blut?",
+          "answer": "Herz",
+          "choices": [
+            "Magen",
+            "Herz",
+            "Lunge"
+          ]
+        },
+        {
+          "id": "su_k2_s07_t06",
+          "type": "choice",
+          "prompt": "Womit atmest du?",
+          "spoken": "Womit atmest du?",
+          "answer": "Lunge",
+          "choices": [
+            "Darm",
+            "Gehirn",
+            "Lunge"
+          ]
+        },
+        {
+          "id": "su_k2_s07_t07",
+          "type": "choice",
+          "prompt": "Was steuert deinen Körper?",
+          "spoken": "Was steuert deinen Körper?",
+          "answer": "Gehirn",
+          "choices": [
+            "Magen",
+            "Gehirn",
+            "Herz"
+          ]
+        },
+        {
+          "id": "su_k2_s07_t08",
+          "type": "choice",
+          "prompt": "In welches Organ rutscht das Essen nach dem Schlucken?",
+          "spoken": "In welches Organ rutscht das Essen nach dem Schlucken?",
+          "answer": "Magen",
+          "choices": [
+            "Lunge",
+            "Gehirn",
+            "Magen"
+          ]
+        },
+        {
+          "id": "su_k2_s07_t09",
+          "type": "choice",
+          "prompt": "Was nimmt die Nährstoffe aus dem Essen auf?",
+          "spoken": "Was nimmt die Nährstoffe aus dem Essen auf?",
+          "answer": "Darm",
+          "choices": [
+            "Herz",
+            "Darm",
+            "Lunge"
+          ]
+        },
+        {
+          "id": "su_k2_s07_t10",
+          "type": "sort_bins",
+          "prompt": "Sortiere: Was stimmt über das Herz?",
+          "spoken": "Sortiere die Aussagen über das Herz: stimmt oder stimmt nicht?",
+          "language": "de",
+          "choice_language": "de",
+          "passage": "Das Herz pumpt Blut durch den ganzen Körper. Das Blut bringt Sauerstoff und Nährstoffe zu den Organen.",
+          "bins": [
+            {
+              "id": "stimmt",
+              "label": "stimmt"
+            },
+            {
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Das Herz pumpt Blut durch den Körper.",
+              "label": "Das Herz pumpt Blut durch den Körper.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Das Herz holt Luft.",
+              "label": "Das Herz holt Luft.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Das Herz verdaut Essen.",
+              "label": "Das Herz verdaut Essen.",
+              "bin": "stimmt_nicht"
+            }
+          ],
+          "answer": "stimmt:Das Herz pumpt Blut durch den Körper.|stimmt_nicht:Das Herz holt Luft.,Das Herz verdaut Essen."
+        }
+      ]
+    }
+  ]
+}

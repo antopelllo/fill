@@ -1,0 +1,696 @@
+{
+	"encouragement": {
+		"audio": "Hör genau hin!",
+		"balance": "Du schaffst das!",
+		"bar_model": "Du schaffst das!",
+		"choice": "Schau genau hin!",
+		"clock_set": "Du schaffst das!",
+		"code": "Du schaffst das!",
+		"color_choice": "Schau genau hin!",
+		"dictation": "Hör gut zu!",
+		"drag": "Schau genau hin!",
+		"drag_count": "Schau genau hin!",
+		"experiment": "Du schaffst das!",
+		"keyboard": "Hör gut zu!",
+		"learn_quiz": "Lies erst die Merksätze.",
+		"match_pairs": "Schau genau hin!",
+		"memory": "Schau genau hin!",
+		"money_pay": "Du schaffst das!",
+		"number_line": "Du schaffst das!",
+		"numpad": "Du schaffst das!",
+		"order": "Schau genau hin!",
+		"place_parts": "Ordne die Teile!",
+		"puzzle": "Knoble weiter!",
+		"scenario": "Du schaffst das!",
+		"scene_tap": "Hör genau hin!",
+		"size_tap": "Schau genau hin!",
+		"sort_bins": "Schau genau hin!",
+		"source_check": "Du schaffst das!",
+		"spot_error": "Du schaffst das!",
+		"story": "Bring die Bilder in Ordnung.",
+		"tap_rhythm": "Du schaffst das!",
+		"teach_fill": "Du schaffst das!",
+		"trace": "Du schaffst das!",
+		"visual_choice": "Schau genau hin!",
+		"visual_numpad": "Du schaffst das!",
+		"wimmel": "Du schaffst das!"
+	},
+	"grades": {
+		"-2": "Vorschule",
+		"0": "Vorschule",
+		"1": "Klasse 1",
+		"2": "Klasse 2",
+		"3": "Klasse 3",
+		"4": "Klasse 4",
+		"9": "Klasse 4"
+	},
+	"grammar_hints": {
+		"Ist das Einzahl oder Mehrzahl?": {
+			"generated": "Lies alle Antworten genau durch. Schließe zuerst die aus, die eindeutig nicht passen.",
+			"hint": "Einzahl = ein Ding, Mehrzahl = mehrere. Prüfe, wie viele gemeint sind."
+		},
+		"Ist das ein Vokal?": {
+			"generated": "Lies alle Antworten genau durch. Schließe zuerst die aus, die eindeutig nicht passen.",
+			"hint": "Vokale sind a, e, i, o, u (und ä, ö, ü). Konsonanten sind alle anderen Buchstaben."
+		},
+		"Was ist das Objekt?": {
+			"generated": "Lies alle Antworten genau durch. Schließe zuerst die aus, die eindeutig nicht passen.",
+			"hint": "Das Objekt ergänzt den Satz. Frage: Wen oder was?"
+		},
+		"Was ist das Prädikat?": {
+			"generated": "Lies alle Antworten genau durch. Schließe zuerst die aus, die eindeutig nicht passen.",
+			"hint": "Das Prädikat ist das Verb im Satz. Frage: Was tut das Subjekt?"
+		},
+		"Was ist das Subjekt?": {
+			"generated": "Lies alle Antworten genau durch. Schließe zuerst die aus, die eindeutig nicht passen.",
+			"hint": "Das Subjekt ist der Handelnde im Satz. Frage: Wer oder was tut etwas?"
+		},
+		"Welche Konjunktion verbindet die Sätze?": {
+			"generated": "Lies alle Antworten genau durch. Schließe zuerst die aus, die eindeutig nicht passen.",
+			"hint": "Konjunktionen verbinden Wörter oder Sätze: und, oder, aber, weil, dass. Sie kleben Sätze zusammen."
+		},
+		"Welche Wortart ist „schnell“?": {
+			"generated": "Lies alle Antworten genau durch. Schließe zuerst die aus, die eindeutig nicht passen.",
+			"hint": "Die wichtigsten Wortarten: Nomen (Namenwörter), Verben (Tunwörter), Adjektive (Wiewörter) und Artikel (Begleiter)."
+		},
+		"Welche Wörter reimen sich?": {
+			"generated": "Lies alle Antworten genau durch. Schließe zuerst die aus, die eindeutig nicht passen.",
+			"hint": "Wörter reimen sich, wenn sie am Ende gleich klingen. Höre auf die letzten Laute."
+		},
+		"Welche Zeitform ist das?": {
+			"generated": "Lies alle Antworten genau durch. Schließe zuerst die aus, die eindeutig nicht passen.",
+			"hint": "Zeitformen: Präsens (jetzt), Präteritum (gestern), Perfekt (habe gemacht), Futur (werde machen)."
+		},
+		"Welcher Anlaut ist zu hören?": {
+			"generated": "Lies alle Antworten genau durch. Schließe zuerst die aus, die eindeutig nicht passen.",
+			"hint": "Der Anlaut ist der erste Laut eines Wortes. Höre genau auf den ersten Laut."
+		},
+		"Welcher Artikel passt?": {
+			"generated": "Lies alle Antworten genau durch. Schließe zuerst die aus, die eindeutig nicht passen.",
+			"hint": "Artikel begleiten Nomen: der, die, das, ein, eine. Sie zeigen das Geschlecht des Nomens."
+		},
+		"Welches Satzglied ist „der Hund“?": {
+			"generated": "Lies alle Antworten genau durch. Schließe zuerst die aus, die eindeutig nicht passen.",
+			"hint": "Satzglieder sind Teile eines Satzes: Subjekt, Prädikat und Objekt. Frage: Wer? Was tut? Wen oder was?"
+		},
+		"Welches Wort ist ein Adjektiv?": {
+			"generated": "Lies alle Antworten genau durch. Schließe zuerst die aus, die eindeutig nicht passen.",
+			"hint": "Adjektive sind Wiewörter. Sie beschreiben, wie jemand oder etwas ist. Frage: Wie ist das Haus? – Das Haus ist groß."
+		},
+		"Welches Wort ist ein Nomen?": {
+			"generated": "Lies alle Antworten genau durch. Schließe zuerst die aus, die eindeutig nicht passen.",
+			"hint": "Nomen sind Namenwörter für Menschen, Tiere, Dinge und Gedanken. Man schreibt sie groß. Prüfe, ob „der“, „die“ oder „das“ davor passt."
+		},
+		"Welches Wort ist ein Verb?": {
+			"generated": "Lies alle Antworten genau durch. Schließe zuerst die aus, die eindeutig nicht passen.",
+			"hint": "Verben sind Tunwörter. Sie sagen, was jemand tut. Prüfe, ob du „ich ...“, „du ...“ oder „er ...“ davor setzen kannst."
+		},
+		"Wie viele Silben hat das Wort?": {
+			"generated": "Lies alle Antworten genau durch. Schließe zuerst die aus, die eindeutig nicht passen.",
+			"hint": "Silben sind Sprechstücke. Klatsche das Wort langsam und zähle die Klatscher."
+		},
+		"fremdfach": "Rechne Schritt für Schritt. Zerlege die Aufgabe in kleine Teile, wenn es hilft."
+	},
+	"math_hints": {
+		"Eine ganz andere Aufgabe.": "Rechne Schritt für Schritt. Zerlege die Aufgabe in kleine Teile, wenn es hilft.",
+		"Erkenne den Bruch.": "Der Nenner sagt, in wie viele Teile geteilt wird. Der Zähler zählt die Teile.",
+		"Ist die Zahl gerade?": "Gerade Zahlen lassen sich in zwei gleiche Teile teilen, ungerade nicht.",
+		"Ordne die Zahlen.": "Vergleiche die Zahlen und ordne sie von klein nach groß.",
+		"Rechne schriftlich.": "Rechne von rechts nach links, Stelle für Stelle. Denke an den Übertrag.",
+		"Runde auf die Zehnerstelle.": "Schau genau auf die Stelle der Zahl: Einer stehen ganz rechts, davor kommen Zehner, Hunderter und Tausender.",
+		"Setze die Reihe fort.": "Schau, wie sich die Zahlen von Schritt zu Schritt verändern.",
+		"Verdopple die Zahl.": "Verdoppeln heißt zweimal die Zahl, halbieren heißt in zwei gleiche Teile teilen.",
+		"Was fehlt?": "Zähle von der bekannten Zahl bis zur Zielzahl.",
+		"Welche Zahl ist größer?": "Vergleiche zuerst die größere Stelle, dann die nächste.",
+		"Wie groß ist der Rest?": "Teile so oft wie möglich. Was übrig bleibt, ist der Rest.",
+		"Wie groß ist der Umfang?": "Addiere alle Seitenlängen der Form.",
+		"Wie groß ist die Fläche?": "Rechne Länge mal Breite.",
+		"Wie heißt der Nachfolger?": "Zähle in Gedanken einen Schritt weiter oder zurück.",
+		"Wie ist der Durchschnitt?": "Zähle alle Werte zusammen und teile durch die Anzahl der Werte.",
+		"Wie lang ist der Streifen?": "Der ganze Streifen ist die Gesamtzahl. Überlege, welcher Teil gesucht ist.",
+		"Wie viel Geld brauchst du in Cent?": "Rechne Euro und Cent getrennt. Achte auf die Umrechnung zwischen Euro und Cent.",
+		"Wie viel Uhr ist es?": "Der kleine Zeiger zeigt die Stunde, der große die Minuten. Zähle in Fünf-Minuten-Schritten.",
+		"Wie viel fehlt bis zur Waage?": "Auf beiden Seiten der Waage muss am Ende gleich viel liegen.",
+		"Wie viel ist 10 minus 4?": "Zerlege die Zahl in leichte Teile oder zähle rückwärts. Du kannst auch erst bis zur Zehnerzahl rechnen.",
+		"Wie viel ist 10 plus 4?": "Zerlege die Zahlen in leichte Teile. Rechne zuerst bis zur nächsten Zehnerzahl und dann weiter.",
+		"Wie viel ist 12 geteilt durch 3?": "Überlege, wie oft die zweite Zahl in die erste passt. Teilen ist das Gegenteil von Malnehmen.",
+		"Wie viel ist 4 mal 3?": "Nutze eine Reihe, die du schon sicher kannst, und zähle die Schritte.",
+		"Wie viele Ecken hat die Form?": "Zähle Ecken und Seiten genau ab. Schau dir die Form Schritt für Schritt an.",
+		"Wie viele Einer hat die Zahl?": "Schau genau auf die Stelle der Zahl: Einer stehen ganz rechts, davor kommen Zehner, Hunderter und Tausender.",
+		"Wie viele Meter sind das?": "Achte auf die Einheit und wandle in die kleinere Einheit um.",
+		"Wo liegt die Zahl am Zahlenstrahl?": "Schau, zwischen welchen beiden Markierungen die gesuchte Zahl liegt.",
+		"Zähle die Punkte.": "Zähle langsam und in kleinen Gruppen. Tippe die Dinge an und streiche sie ab.",
+		"zaehlen_ohne_marken": "Zähle langsam und in kleinen Gruppen."
+	},
+	"solution_cases": {
+		"empty": "",
+		"place_parts": "s1:p1 · s2:p2",
+		"plain": "a · b",
+		"sort_bins": "Nomen: a, c · Verben: d"
+	},
+	"speech_cases": {
+		"audio_language": {
+			"choice_language": "en",
+			"prompt_is_listening": true,
+			"speech_language": "de",
+			"speech_text": "Hör zu.",
+			"spoken_button_label": "Listen",
+			"spoken_language": "en",
+			"spoken_target": ""
+		},
+		"choice_english": {
+			"choice_language": "en",
+			"prompt_is_listening": false,
+			"speech_language": "de",
+			"speech_text": "What is the color?",
+			"spoken_button_label": "Listen",
+			"spoken_language": "de",
+			"spoken_target": ""
+		},
+		"choice_spoken_not_answer": {
+			"choice_language": "de",
+			"prompt_is_listening": true,
+			"speech_language": "de",
+			"speech_text": "Welches Wort hörst du?",
+			"spoken_button_label": "Wort anhören",
+			"spoken_language": "de",
+			"spoken_target": ""
+		},
+		"choice_spoken_target": {
+			"choice_language": "de",
+			"prompt_is_listening": true,
+			"speech_language": "de",
+			"speech_text": "Welches Wort hörst du? Hund",
+			"spoken_button_label": "Wort anhören",
+			"spoken_language": "de",
+			"spoken_target": "Hund"
+		},
+		"dictation_answer_fallback": {
+			"choice_language": "de",
+			"prompt_is_listening": false,
+			"speech_language": "de",
+			"speech_text": "Hund",
+			"spoken_button_label": "Wort anhören",
+			"spoken_language": "de",
+			"spoken_target": ""
+		},
+		"dictation_context": {
+			"choice_language": "de",
+			"prompt_is_listening": false,
+			"speech_language": "de",
+			"speech_text": "Tiergeschichte Der Hund bellt. bellt.",
+			"spoken_button_label": "Wort anhören",
+			"spoken_language": "de",
+			"spoken_target": ""
+		},
+		"drag_spoken": {
+			"choice_language": "de",
+			"prompt_is_listening": true,
+			"speech_language": "de",
+			"speech_text": "Hör zu und ziehe. Haus",
+			"spoken_button_label": "Wort anhören",
+			"spoken_language": "de",
+			"spoken_target": "Haus"
+		},
+		"keyboard_english": {
+			"choice_language": "en",
+			"prompt_is_listening": false,
+			"speech_language": "de",
+			"speech_text": "Write the word.",
+			"spoken_button_label": "Listen",
+			"spoken_language": "de",
+			"spoken_target": ""
+		},
+		"numpad_spoken": {
+			"choice_language": "de",
+			"prompt_is_listening": false,
+			"speech_language": "de",
+			"speech_text": "Wie viel ist zwei plus drei?",
+			"spoken_button_label": "Satz anhören",
+			"spoken_language": "de",
+			"spoken_target": ""
+		},
+		"scenario_step": {
+			"choice_language": "de",
+			"prompt_is_listening": false,
+			"speech_language": "de",
+			"speech_text": "Was tust du? Du findest ein Portemonnaie.",
+			"spoken_button_label": "Wort anhören",
+			"spoken_language": "de",
+			"spoken_target": ""
+		},
+		"scene_tap_command": {
+			"choice_language": "de",
+			"prompt_is_listening": false,
+			"speech_language": "de",
+			"speech_text": "Tippe auf den Hund.",
+			"spoken_button_label": "Wort anhören",
+			"spoken_language": "de",
+			"spoken_target": ""
+		}
+	},
+	"types": {
+		"audio": {
+			"choice_language": "de",
+			"generated_hint": "Hör dir das Wort über den Lautsprecher an. Überlege, welches der Wörter du gehört hast.",
+			"has_scratchpad": false,
+			"hint_text": "Hör dir das Wort über den Lautsprecher an. Überlege, welches der Wörter du gehört hast.",
+			"shows_count_marks": false,
+			"solution_answer_text": "",
+			"speech_language": "de",
+			"speech_text": "Hör zu und tippe auf die richtige Antwort.",
+			"spoken_button_label": "Wort anhören",
+			"spoken_language": "de",
+			"spoken_target": ""
+		},
+		"balance": {
+			"choice_language": "de",
+			"generated_hint": "Auf beiden Seiten der Waage muss am Ende gleich viel liegen.",
+			"has_scratchpad": false,
+			"hint_text": "Auf beiden Seiten der Waage muss am Ende gleich viel liegen.",
+			"shows_count_marks": false,
+			"solution_answer_text": "",
+			"speech_language": "de",
+			"speech_text": "Bringe die Waage ins Gleichgewicht.",
+			"spoken_button_label": "Wort anhören",
+			"spoken_language": "de",
+			"spoken_target": ""
+		},
+		"bar_model": {
+			"choice_language": "de",
+			"generated_hint": "Der ganze Streifen ist die Gesamtzahl. Überlege, welcher Teil gesucht ist.",
+			"has_scratchpad": false,
+			"hint_text": "Der ganze Streifen ist die Gesamtzahl. Überlege, welcher Teil gesucht ist.",
+			"shows_count_marks": false,
+			"solution_answer_text": "",
+			"speech_language": "de",
+			"speech_text": "Wie groß ist der unbekannte Teil?",
+			"spoken_button_label": "Wort anhören",
+			"spoken_language": "de",
+			"spoken_target": ""
+		},
+		"choice": {
+			"choice_language": "de",
+			"generated_hint": "Lies alle Antworten genau durch. Schließe zuerst die aus, die eindeutig nicht passen.",
+			"has_scratchpad": false,
+			"hint_text": "Lies alle Antworten genau durch. Schließe zuerst die aus, die eindeutig nicht passen.",
+			"shows_count_marks": false,
+			"solution_answer_text": "",
+			"speech_language": "de",
+			"speech_text": "Wähle die richtige Antwort.",
+			"spoken_button_label": "Wort anhören",
+			"spoken_language": "de",
+			"spoken_target": ""
+		},
+		"clock_set": {
+			"choice_language": "de",
+			"generated_hint": "Der kleine Zeiger zeigt die Stunde, der große die Minuten.",
+			"has_scratchpad": false,
+			"hint_text": "Der kleine Zeiger zeigt die Stunde, der große die Minuten.",
+			"shows_count_marks": false,
+			"solution_answer_text": "",
+			"speech_language": "de",
+			"speech_text": "Stelle die Uhr.",
+			"spoken_button_label": "Wort anhören",
+			"spoken_language": "de",
+			"spoken_target": ""
+		},
+		"code": {
+			"choice_language": "de",
+			"generated_hint": "Lies die Aufgabe noch einmal langsam. Markiere, was du schon weißt, und gehe Schritt für Schritt vor.",
+			"has_scratchpad": false,
+			"hint_text": "Lies die Aufgabe noch einmal langsam. Markiere, was du schon weißt, und gehe Schritt für Schritt vor.",
+			"shows_count_marks": false,
+			"solution_answer_text": "",
+			"speech_language": "de",
+			"speech_text": "Bringe Fill zum Ziel.",
+			"spoken_button_label": "Wort anhören",
+			"spoken_language": "de",
+			"spoken_target": ""
+		},
+		"color_choice": {
+			"choice_language": "de",
+			"generated_hint": "Schau dir die Farbfelder genau an und tippe die gesuchte Farbe an.",
+			"has_scratchpad": false,
+			"hint_text": "Schau dir die Farbfelder genau an und tippe die gesuchte Farbe an.",
+			"shows_count_marks": false,
+			"solution_answer_text": "",
+			"speech_language": "de",
+			"speech_text": "Drücke auf die richtige Farbe.",
+			"spoken_button_label": "Wort anhören",
+			"spoken_language": "de",
+			"spoken_target": ""
+		},
+		"dictation": {
+			"choice_language": "de",
+			"generated_hint": "Hör das Wort noch einmal und sprich es langsam in Silben. Schreibe dann Laut für Laut mit.",
+			"has_scratchpad": false,
+			"hint_text": "Hör das Wort noch einmal und sprich es langsam in Silben. Schreibe dann Laut für Laut mit.",
+			"shows_count_marks": false,
+			"solution_answer_text": "",
+			"speech_language": "de",
+			"speech_text": "Schreibe das Wort, das Fill vorliest.",
+			"spoken_button_label": "Wort anhören",
+			"spoken_language": "de",
+			"spoken_target": ""
+		},
+		"drag": {
+			"choice_language": "de",
+			"generated_hint": "Lies die Aufgabe genau. Vergleiche die Auswahl und ziehe die passende Antwort in das Feld.",
+			"has_scratchpad": false,
+			"hint_text": "Lies die Aufgabe genau. Vergleiche die Auswahl und ziehe die passende Antwort in das Feld.",
+			"shows_count_marks": false,
+			"solution_answer_text": "",
+			"speech_language": "de",
+			"speech_text": "Ziehe die richtige Antwort in das Feld.",
+			"spoken_button_label": "Wort anhören",
+			"spoken_language": "de",
+			"spoken_target": ""
+		},
+		"drag_count": {
+			"choice_language": "de",
+			"generated_hint": "Zähle die Bilder einzeln ab. Lege genau so viele in den Behälter.",
+			"has_scratchpad": false,
+			"hint_text": "Zähle die Bilder einzeln ab. Lege genau so viele in den Behälter.",
+			"shows_count_marks": false,
+			"solution_answer_text": "",
+			"speech_language": "de",
+			"speech_text": "Füge drei Zitronen in den Korb.",
+			"spoken_button_label": "Wort anhören",
+			"spoken_language": "de",
+			"spoken_target": ""
+		},
+		"experiment": {
+			"choice_language": "de",
+			"generated_hint": "Überlege zuerst, was du vermutest. Beobachte dann genau und vergleiche mit deiner Vermutung.",
+			"has_scratchpad": false,
+			"hint_text": "Überlege zuerst, was du vermutest. Beobachte dann genau und vergleiche mit deiner Vermutung.",
+			"shows_count_marks": false,
+			"solution_answer_text": "",
+			"speech_language": "de",
+			"speech_text": "Was vermutest du?",
+			"spoken_button_label": "Wort anhören",
+			"spoken_language": "de",
+			"spoken_target": ""
+		},
+		"keyboard": {
+			"choice_language": "de",
+			"generated_hint": "Hör das Wort noch einmal und sprich es langsam in Silben. Schreibe dann Laut für Laut mit.",
+			"has_scratchpad": false,
+			"hint_text": "Hör das Wort noch einmal und sprich es langsam in Silben. Schreibe dann Laut für Laut mit.",
+			"shows_count_marks": false,
+			"solution_answer_text": "",
+			"speech_language": "de",
+			"speech_text": "Schreibe die Antwort.",
+			"spoken_button_label": "Wort anhören",
+			"spoken_language": "de",
+			"spoken_target": ""
+		},
+		"learn_quiz": {
+			"choice_language": "de",
+			"generated_hint": "Tippe auf „Wissen“ und lies die Merksätze. Suche dann die Antwort, die dazu passt.",
+			"has_scratchpad": false,
+			"hint_text": "Tippe auf „Wissen“ und lies die Merksätze. Suche dann die Antwort, die dazu passt.",
+			"shows_count_marks": false,
+			"solution_answer_text": "",
+			"speech_language": "de",
+			"speech_text": "Was stimmt?",
+			"spoken_button_label": "Wort anhören",
+			"spoken_language": "de",
+			"spoken_target": ""
+		},
+		"match_pairs": {
+			"choice_language": "de",
+			"generated_hint": "Merke dir die Positionen der Karten. Drehe zuerst zwei Karten um, die zusammengehören könnten.",
+			"has_scratchpad": false,
+			"hint_text": "Merke dir die Positionen der Karten. Drehe zuerst zwei Karten um, die zusammengehören könnten.",
+			"shows_count_marks": false,
+			"solution_answer_text": "",
+			"speech_language": "de",
+			"speech_text": "Finde die Paare.",
+			"spoken_button_label": "Wort anhören",
+			"spoken_language": "de",
+			"spoken_target": ""
+		},
+		"memory": {
+			"choice_language": "de",
+			"generated_hint": "Merke dir die Positionen der Karten. Drehe zuerst zwei Karten um, die zusammengehören könnten.",
+			"has_scratchpad": false,
+			"hint_text": "Merke dir die Positionen der Karten. Drehe zuerst zwei Karten um, die zusammengehören könnten.",
+			"shows_count_marks": false,
+			"solution_answer_text": "",
+			"speech_language": "de",
+			"speech_text": "Memory: Finde die Paare.",
+			"spoken_button_label": "Wort anhören",
+			"spoken_language": "de",
+			"spoken_target": ""
+		},
+		"money_pay": {
+			"choice_language": "de",
+			"generated_hint": "Zähle die Münzen und Scheine zusammen. Ein Euro sind 100 Cent.",
+			"has_scratchpad": false,
+			"hint_text": "Zähle die Münzen und Scheine zusammen. Ein Euro sind 100 Cent.",
+			"shows_count_marks": false,
+			"solution_answer_text": "",
+			"speech_language": "de",
+			"speech_text": "Bezahle den Betrag passend.",
+			"spoken_button_label": "Wort anhören",
+			"spoken_language": "de",
+			"spoken_target": ""
+		},
+		"number_line": {
+			"choice_language": "de",
+			"generated_hint": "Schau, zwischen welchen beiden Markierungen die gesuchte Zahl liegt.",
+			"has_scratchpad": false,
+			"hint_text": "Schau, zwischen welchen beiden Markierungen die gesuchte Zahl liegt.",
+			"shows_count_marks": false,
+			"solution_answer_text": "",
+			"speech_language": "de",
+			"speech_text": "Wo liegt die Zahl?",
+			"spoken_button_label": "Wort anhören",
+			"spoken_language": "de",
+			"spoken_target": ""
+		},
+		"numpad": {
+			"choice_language": "de",
+			"generated_hint": "Lies die Aufgabe noch einmal langsam. Markiere, was du schon weißt, und gehe Schritt für Schritt vor.",
+			"has_scratchpad": false,
+			"hint_text": "Lies die Aufgabe noch einmal langsam. Markiere, was du schon weißt, und gehe Schritt für Schritt vor.",
+			"shows_count_marks": false,
+			"solution_answer_text": "",
+			"speech_language": "de",
+			"speech_text": "Wie lautet die Antwort?",
+			"spoken_button_label": "Wort anhören",
+			"spoken_language": "de",
+			"spoken_target": ""
+		},
+		"order": {
+			"choice_language": "de",
+			"generated_hint": "Überlege zuerst, welches Teil an den Anfang gehört. Sortiere dann Schritt für Schritt weiter.",
+			"has_scratchpad": false,
+			"hint_text": "Überlege zuerst, welches Teil an den Anfang gehört. Sortiere dann Schritt für Schritt weiter.",
+			"shows_count_marks": false,
+			"solution_answer_text": "",
+			"speech_language": "de",
+			"speech_text": "Bringe die Kacheln in die richtige Reihenfolge.",
+			"spoken_button_label": "Wort anhören",
+			"spoken_language": "de",
+			"spoken_target": ""
+		},
+		"place_parts": {
+			"choice_language": "de",
+			"generated_hint": "Lege zuerst die großen Teile, dann die kleinen. Antippen geht auch.",
+			"has_scratchpad": false,
+			"hint_text": "Lege zuerst die großen Teile, dann die kleinen. Antippen geht auch.",
+			"shows_count_marks": false,
+			"solution_answer_text": "",
+			"speech_language": "de",
+			"speech_text": "Ziehe die Teile an die richtige Stelle.",
+			"spoken_button_label": "Wort anhören",
+			"spoken_language": "de",
+			"spoken_target": ""
+		},
+		"puzzle": {
+			"choice_language": "de",
+			"generated_hint": "Das Dach ist die Summe der beiden Fenster. Rechne die bekannte Zahl plus die gesuchte.",
+			"has_scratchpad": false,
+			"hint_text": "Das Dach ist die Summe der beiden Fenster. Rechne die bekannte Zahl plus die gesuchte.",
+			"shows_count_marks": false,
+			"solution_answer_text": "",
+			"speech_language": "de",
+			"speech_text": "Löse das Zahlenhaus.",
+			"spoken_button_label": "Wort anhören",
+			"spoken_language": "de",
+			"spoken_target": ""
+		},
+		"scenario": {
+			"choice_language": "de",
+			"generated_hint": "Überlege, was als Nächstes passiert und welche Folgen deine Wahl hat.",
+			"has_scratchpad": false,
+			"hint_text": "Überlege, was als Nächstes passiert und welche Folgen deine Wahl hat.",
+			"shows_count_marks": false,
+			"solution_answer_text": "",
+			"speech_language": "de",
+			"speech_text": "Was machst du?",
+			"spoken_button_label": "Wort anhören",
+			"spoken_language": "de",
+			"spoken_target": ""
+		},
+		"scene_tap": {
+			"choice_language": "de",
+			"generated_hint": "Hör den Satz noch einmal. Suche zuerst das wichtigste Ding im Bild und tippe dann darauf.",
+			"has_scratchpad": false,
+			"hint_text": "Hör den Satz noch einmal. Suche zuerst das wichtigste Ding im Bild und tippe dann darauf.",
+			"shows_count_marks": false,
+			"solution_answer_text": "",
+			"speech_language": "de",
+			"speech_text": "Hör zu und tippe auf das richtige Bild.",
+			"spoken_button_label": "Wort anhören",
+			"spoken_language": "de",
+			"spoken_target": ""
+		},
+		"size_tap": {
+			"choice_language": "de",
+			"generated_hint": "Vergleiche die Formen. Die größte Form nimmt am meisten Platz ein.",
+			"has_scratchpad": false,
+			"hint_text": "Vergleiche die Formen. Die größte Form nimmt am meisten Platz ein.",
+			"shows_count_marks": false,
+			"solution_answer_text": "",
+			"speech_language": "de",
+			"speech_text": "Tippe die größte Form an.",
+			"spoken_button_label": "Wort anhören",
+			"spoken_language": "de",
+			"spoken_target": ""
+		},
+		"sort_bins": {
+			"choice_language": "de",
+			"generated_hint": "Tippe ein Wort an und überlege, ob es eher zu „Gruppe A“ oder „Gruppe B“ gehört.",
+			"has_scratchpad": false,
+			"hint_text": "Tippe ein Wort an und überlege, ob es eher zu „Gruppe A“ oder „Gruppe B“ gehört.",
+			"shows_count_marks": false,
+			"solution_answer_text": "",
+			"speech_language": "de",
+			"speech_text": "Sortiere die Karten.",
+			"spoken_button_label": "Wort anhören",
+			"spoken_language": "de",
+			"spoken_target": ""
+		},
+		"source_check": {
+			"choice_language": "de",
+			"generated_hint": "Frage dich: Wer hat das geschrieben? Gibt es Belege? Ist die Quelle aktuell?",
+			"has_scratchpad": false,
+			"hint_text": "Frage dich: Wer hat das geschrieben? Gibt es Belege? Ist die Quelle aktuell?",
+			"shows_count_marks": false,
+			"solution_answer_text": "",
+			"speech_language": "de",
+			"speech_text": "Was muss man prüfen?",
+			"spoken_button_label": "Wort anhören",
+			"spoken_language": "de",
+			"spoken_target": ""
+		},
+		"spot_error": {
+			"choice_language": "de",
+			"generated_hint": "Lies langsam. Achte auf Großschreibung, Endungen und die Zeitform.",
+			"has_scratchpad": false,
+			"hint_text": "Lies langsam. Achte auf Großschreibung, Endungen und die Zeitform.",
+			"shows_count_marks": false,
+			"solution_answer_text": "",
+			"speech_language": "de",
+			"speech_text": "Finde den Fehler.",
+			"spoken_button_label": "Wort anhören",
+			"spoken_language": "de",
+			"spoken_target": ""
+		},
+		"story": {
+			"choice_language": "de",
+			"generated_hint": "Überlege, welches Bild zuerst passiert. Achte auf kleine Hinweise in den Bildern.",
+			"has_scratchpad": false,
+			"hint_text": "Überlege, welches Bild zuerst passiert. Achte auf kleine Hinweise in den Bildern.",
+			"shows_count_marks": false,
+			"solution_answer_text": "",
+			"speech_language": "de",
+			"speech_text": "Bringe die Geschichte in die richtige Reihenfolge.",
+			"spoken_button_label": "Wort anhören",
+			"spoken_language": "de",
+			"spoken_target": ""
+		},
+		"tap_rhythm": {
+			"choice_language": "de",
+			"generated_hint": "Sprich das Wort langsam und klatsche bei jeder Silbe einmal.",
+			"has_scratchpad": false,
+			"hint_text": "Silben sind Sprechstücke. Klatsche das Wort langsam und zähle die Klatscher.",
+			"shows_count_marks": false,
+			"solution_answer_text": "",
+			"speech_language": "de",
+			"speech_text": "Klopfe die Silben.",
+			"spoken_button_label": "Wort anhören",
+			"spoken_language": "de",
+			"spoken_target": ""
+		},
+		"teach_fill": {
+			"choice_language": "de",
+			"generated_hint": "Erkläre in deinen Worten, warum deine Antwort stimmt. Ein Beispiel hilft dir dabei.",
+			"has_scratchpad": false,
+			"hint_text": "Erkläre in deinen Worten, warum deine Antwort stimmt. Ein Beispiel hilft dir dabei.",
+			"shows_count_marks": false,
+			"solution_answer_text": "",
+			"speech_language": "de",
+			"speech_text": "Warum ist das so?",
+			"spoken_button_label": "Wort anhören",
+			"spoken_language": "de",
+			"spoken_target": ""
+		},
+		"trace": {
+			"choice_language": "de",
+			"generated_hint": "Fahre langsam und ohne Eile auf der Linie. Du kannst auch neu ansetzen.",
+			"has_scratchpad": false,
+			"hint_text": "Fahre langsam und ohne Eile auf der Linie. Du kannst auch neu ansetzen.",
+			"shows_count_marks": false,
+			"solution_answer_text": "",
+			"speech_language": "de",
+			"speech_text": "Spure die Form nach.",
+			"spoken_button_label": "Wort anhören",
+			"spoken_language": "de",
+			"spoken_target": ""
+		},
+		"visual_choice": {
+			"choice_language": "de",
+			"generated_hint": "Lies alle Antworten genau durch. Schließe zuerst die aus, die eindeutig nicht passen.",
+			"has_scratchpad": false,
+			"hint_text": "Lies alle Antworten genau durch. Schließe zuerst die aus, die eindeutig nicht passen.",
+			"shows_count_marks": true,
+			"solution_answer_text": "",
+			"speech_language": "de",
+			"speech_text": "Wie viele sind es zusammen?",
+			"spoken_button_label": "Wort anhören",
+			"spoken_language": "de",
+			"spoken_target": ""
+		},
+		"visual_numpad": {
+			"choice_language": "de",
+			"generated_hint": "Lies die Aufgabe noch einmal langsam. Markiere, was du schon weißt, und gehe Schritt für Schritt vor.",
+			"has_scratchpad": false,
+			"hint_text": "Lies die Aufgabe noch einmal langsam. Markiere, was du schon weißt, und gehe Schritt für Schritt vor.",
+			"shows_count_marks": true,
+			"solution_answer_text": "",
+			"speech_language": "de",
+			"speech_text": "Wie viele sind es zusammen?",
+			"spoken_button_label": "Wort anhören",
+			"spoken_language": "de",
+			"spoken_target": ""
+		},
+		"wimmel": {
+			"choice_language": "de",
+			"generated_hint": "Lies die Aufgabe noch einmal langsam. Markiere, was du schon weißt, und gehe Schritt für Schritt vor.",
+			"has_scratchpad": false,
+			"hint_text": "Lies die Aufgabe noch einmal langsam. Markiere, was du schon weißt, und gehe Schritt für Schritt vor.",
+			"shows_count_marks": false,
+			"solution_answer_text": "",
+			"speech_language": "de",
+			"speech_text": "Finde die gesuchten Dinge.",
+			"spoken_button_label": "Wort anhören",
+			"spoken_language": "de",
+			"spoken_target": ""
+		}
+	}
+}

@@ -1,0 +1,38 @@
+# Fill – Lizenzübersicht
+
+Fill – Lern-App für Vorschule bis Klasse 4
+Copyright (c) 2026-2027 Antonino Filippello
+
+| Bestandteil | Lizenz | Datei |
+|---|---|---|
+| Quellcode (`src/`, `tools/`, `creator/`, `fdroid/`, Shader) | **MIT** | `LICENSE` |
+| Bilder: Handzeichnungen, Fill, Sticker, Pixelart, Avatare, Wimmel-Szenen, Store-Grafiken | **CC BY-NC-SA 4.0** | `LICENSES/CC-BY-NC-SA-4.0.txt`, `LICENSES/ART-ASSETS.md` |
+| Eigene Musik und Sounds („Fill's Lernzeit“, Minigame-Loops, `mg_*`, `code_*`) | **CC BY-NC-SA 4.0** | `LICENSES/MUSIC.md` |
+| Lerninhalte: Aufgaben, Lektionen, Wimmel-Texte und Bilddaten in `data/` | **CC BY-NC-SA 4.0** | `LICENSES/CC-BY-NC-SA-4.0.txt` |
+| Noto-Schriften | SIL OFL 1.1 | `LICENSES/OFL-1.1.txt` |
+| Tierstimmen | CC0 / Public Domain / CC BY | `LICENSES/ANIMAL-SOUNDS.md` |
+| Geräusche | CC0 1.0 | `LICENSES/SOUNDS.md` |
+| Wimmel-Suchgeräusche | CC0 1.0 / CC BY-SA 3.0 & 4.0 / Public Domain | `LICENSES/WIMMEL_SOUNDS.md` |
+| Godot Engine | MIT | `LICENSES/MIT-Godot.txt` |
+| Piper / espeak-ng (nur Web-Build) | MIT / GPLv3+ | `THIRD-PARTY-NOTICES.md`, `LICENSES/GPL-3.0.txt` |
+| Web-Stimmen (Piper medium) | CC0 / CC BY 4.0 | `LICENSES/TTS-VOICES.md` |
+
+## Namensnennung für Bilder, Musik und Inhalte
+
+Bei Weitergabe oder Bearbeitung bitte so nennen:
+
+> „Fill“ von Antonino Filippello, https://github.com/antopelllo/fill –
+> lizenziert unter CC BY-NC-SA 4.0
+> (https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de)
+
+Die fünf Sticker-Motive und die seltene Zeituhr von Dante Filippello
+(siehe `LICENSES/ART-ASSETS.md`):
+„© 2026 Dante Filippello, CC BY-NC-SA 4.0“.
+
+Kurz: Teilen und Bearbeiten ist erlaubt, **nicht kommerziell**, mit
+**Namensnennung** und Hinweis auf Änderungen; Bearbeitungen nur unter
+derselben Lizenz. Der Name „Fill“ und die Figur Fill sind nicht Teil der
+MIT-Lizenz des Codes.
+
+Herkunft der Bilder: `LICENSES/ART-ASSETS.md`, `ASSET_PROVENANCE.md`.
+Fremdkomponenten im Detail: `THIRD-PARTY-NOTICES.md` und `LICENSES/`.

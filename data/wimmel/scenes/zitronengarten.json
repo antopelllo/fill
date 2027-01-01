@@ -1,0 +1,435 @@
+{
+	"id": "zitronengarten",
+	"type": "wimmel",
+	"wimmel_version": 1,
+	"title": "Im Zitronengarten",
+	"grade": 0,
+	"subject": "fill_sachunterricht",
+	"language": "de",
+	"scene_image": "res://assets/wimmel/scenes/zitronengarten.webp",
+	"scene_image_color": "res://assets/wimmel/scenes/zitronengarten_color.webp",
+	"image_size": [
+		2560,
+		1822
+	],
+	"prompt": "Entdecke Fills Zitronengarten: Bäume, Blumen, Tiere und das Haus am See.",
+	"spoken": "Entdecke Fills Zitronengarten: Bäume, Blumen, Tiere und das Haus am See.",
+	"hint": "Du kannst das Bild verschieben, zoomen und die Ziele unten groß ansehen.",
+	"answer": "wimmel",
+	"items": [
+		{
+			"id": "lemon_tree",
+			"label": "der Zitronenbaum",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.07,
+					0.015,
+					0.45,
+					0.475
+				]
+			},
+			"tags": [
+				"pflanze",
+				"baum"
+			],
+			"fact": "An diesem großen Baum wachsen Zitronen. Zitronen schmecken sauer.",
+			"fact_more": "Zitronen brauchen viel Sonne und Wärme. Aus ihrem Saft kann man Limonade machen – wie Fill!",
+			"wrong_hint": "Das ist der Zitronenbaum. Das suchen wir gerade nicht – schau weiter!",
+			"sound": "res://assets/audio/wimmel/wimmel_baumkrone.ogg"
+		},
+		{
+			"id": "cottage",
+			"label": "das Gartenhaus",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.567,
+					0.148,
+					0.293,
+					0.462
+				]
+			},
+			"tags": [
+				"haus"
+			],
+			"fact": "Das ist ein kleines Holzhaus mit einer Veranda. Auf dem Dach steht ein Schornstein.",
+			"fact_more": "Aus dem Schornstein kommt Rauch, wenn drinnen ein Ofen brennt. Ding-dong – klingelt da jemand?",
+			"wrong_hint": "Das ist das Gartenhaus. Das suchen wir gerade nicht – schau weiter!",
+			"sound": "res://assets/audio/sounds/haus.ogg"
+		},
+		{
+			"id": "tree_door",
+			"label": "die Tür im Baum",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.248,
+					0.37,
+					0.068,
+					0.195
+				]
+			},
+			"tags": [
+				"haus",
+				"baum"
+			],
+			"fact": "Im dicken Baumstamm ist eine kleine Tür. Wer dort wohl wohnt?",
+			"fact_more": "Alte Bäume werden sehr dick. In Baumhöhlen wohnen oft Tiere, zum Beispiel Eulen oder Eichhörnchen.",
+			"wrong_hint": "Das ist die Tür im Baum. Das suchen wir gerade nicht – schau weiter!"
+		},
+		{
+			"id": "lighthouse",
+			"label": "der Leuchtturm",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.51,
+					0.208,
+					0.05,
+					0.205
+				]
+			},
+			"tags": [
+				"wasser"
+			],
+			"fact": "Der Leuchtturm steht am Wasser. Sein helles Licht zeigt den Schiffen den Weg.",
+			"fact_more": "Oben im Turm ist eine große Lampe. Sie leuchtet nachts, damit kein Schiff gegen die Felsen fährt.",
+			"wrong_hint": "Das ist der Leuchtturm. Das suchen wir gerade nicht – schau weiter!"
+		},
+		{
+			"id": "sailboat",
+			"label": "das Segelboot",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.428,
+					0.33,
+					0.057,
+					0.122
+				]
+			},
+			"tags": [
+				"wasser"
+			],
+			"fact": "Das Segelboot fährt über den See. Der Wind bläst in das Segel.",
+			"fact_more": "Ohne Wind bleibt ein Segelboot stehen. Große Schiffe haben einen Motor und ein lautes Horn.",
+			"wrong_hint": "Das ist das Segelboot. Das suchen wir gerade nicht – schau weiter!",
+			"sound": "res://assets/audio/sounds/schiff.ogg"
+		},
+		{
+			"id": "sun",
+			"label": "die Sonne",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.818,
+					0.052,
+					0.058,
+					0.102
+				]
+			},
+			"tags": [
+				"himmel"
+			],
+			"fact": "Die Sonne scheint hell und warm. Sie hilft den Pflanzen beim Wachsen.",
+			"fact_more": "Schau nie direkt in die Sonne, das tut den Augen weh. Im Sommer schützen Mütze und Sonnencreme.",
+			"wrong_hint": "Das ist die Sonne. Das suchen wir gerade nicht – schau weiter!"
+		},
+		{
+			"id": "cloud",
+			"label": "die Wolke",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.568,
+					0.088,
+					0.134,
+					0.056
+				]
+			},
+			"tags": [
+				"himmel"
+			],
+			"fact": "Wolken bestehen aus ganz vielen winzigen Wassertröpfchen. Aus Wolken kann Regen fallen.",
+			"fact_more": "Manche Wolken sehen aus wie Tiere oder Schiffe. Was siehst du in den Wolken?",
+			"wrong_hint": "Das ist die Wolke. Das suchen wir gerade nicht – schau weiter!"
+		},
+		{
+			"id": "birds",
+			"label": "die Vögel",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.565,
+					0.195,
+					0.06,
+					0.045
+				]
+			},
+			"tags": [
+				"himmel",
+				"tiere"
+			],
+			"fact": "Zwei Vögel fliegen am Himmel. Mit ihren Flügeln können sie fliegen.",
+			"fact_more": "Vögel bauen Nester und legen Eier. Aus den Eiern schlüpfen kleine Küken.",
+			"wrong_hint": "Das ist die Vögel. Das suchen wir gerade nicht – schau weiter!"
+		},
+		{
+			"id": "bookshelf",
+			"label": "das Bücherregal",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.648,
+					0.388,
+					0.066,
+					0.176
+				]
+			},
+			"tags": [
+				"haus"
+			],
+			"fact": "Auf der Veranda steht ein Regal voller Bücher. Hier kann man gemütlich lesen.",
+			"fact_more": "In Büchern stehen Geschichten und Bilder. Man kann sie immer wieder anschauen.",
+			"wrong_hint": "Das ist das Bücherregal. Das suchen wir gerade nicht – schau weiter!"
+		},
+		{
+			"id": "flower_pot",
+			"label": "die Topfpflanze",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.6,
+					0.46,
+					0.047,
+					0.104
+				]
+			},
+			"tags": [
+				"pflanze"
+			],
+			"fact": "Diese Pflanze wächst in einem Blumentopf. Sie braucht Wasser und Licht.",
+			"fact_more": "Pflanzen trinken mit ihren Wurzeln. Wenn die Erde trocken ist, gießt man sie.",
+			"wrong_hint": "Das ist die Topfpflanze. Das suchen wir gerade nicht – schau weiter!"
+		},
+		{
+			"id": "bench",
+			"label": "die Bank",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.808,
+					0.535,
+					0.064,
+					0.085
+				]
+			},
+			"tags": [
+				"garten"
+			],
+			"fact": "Auf der Holzbank kann man sich ausruhen. Von hier sieht man den Garten.",
+			"fact_more": "Eine Bank hat eine Sitzfläche und eine Lehne für den Rücken. Hier haben mehrere Menschen Platz.",
+			"wrong_hint": "Das ist die Bank. Das suchen wir gerade nicht – schau weiter!"
+		},
+		{
+			"id": "well",
+			"label": "der Brunnen",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.87,
+					0.488,
+					0.068,
+					0.2
+				]
+			},
+			"tags": [
+				"wasser",
+				"garten"
+			],
+			"fact": "Aus dem Brunnen holt man Wasser. Der Eimer hängt an einem Seil.",
+			"fact_more": "Früher hatten viele Häuser keinen Wasserhahn. Dann holte man das Wasser aus dem Brunnen.",
+			"wrong_hint": "Das ist der Brunnen. Das suchen wir gerade nicht – schau weiter!",
+			"sound": "res://assets/audio/sounds/kanne.ogg"
+		},
+		{
+			"id": "gate",
+			"label": "das Gartentor",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.103,
+					0.545,
+					0.072,
+					0.105
+				]
+			},
+			"tags": [
+				"garten"
+			],
+			"fact": "Durch das Holztor kommt man in den Garten. Danach macht man es wieder zu.",
+			"fact_more": "Ein Tor ist wie eine Tür in einem Zaun oder in einer Mauer.",
+			"wrong_hint": "Das ist das Gartentor. Das suchen wir gerade nicht – schau weiter!"
+		},
+		{
+			"id": "wheelbarrow",
+			"label": "die Schubkarre",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.078,
+					0.65,
+					0.074,
+					0.125
+				]
+			},
+			"tags": [
+				"garten"
+			],
+			"fact": "Mit der Schubkarre fährt man schwere Sachen. Diese ist voller Zitronen!",
+			"fact_more": "Eine Schubkarre hat vorne ein Rad und hinten zwei Griffe. So kann man viel auf einmal tragen.",
+			"wrong_hint": "Das ist die Schubkarre. Das suchen wir gerade nicht – schau weiter!"
+		},
+		{
+			"id": "stump",
+			"label": "der Baumstumpf",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.228,
+					0.795,
+					0.152,
+					0.165
+				]
+			},
+			"tags": [
+				"pflanze",
+				"baum"
+			],
+			"fact": "Hier stand früher ein Baum. Nur der Stumpf ist noch übrig.",
+			"fact_more": "An den Ringen im Holz sieht man, wie alt ein Baum war. Jedes Jahr kommt ein Ring dazu.",
+			"wrong_hint": "Das ist der Baumstumpf. Das suchen wir gerade nicht – schau weiter!"
+		},
+		{
+			"id": "sunflower",
+			"label": "die Sonnenblume",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.905,
+					0.7,
+					0.072,
+					0.165
+				]
+			},
+			"tags": [
+				"pflanze"
+			],
+			"fact": "Die Sonnenblume ist groß und gelb. Sie dreht ihren Kopf gern zur Sonne.",
+			"fact_more": "In ihrer Mitte wachsen viele Kerne. Vögel und Menschen essen sie gern.",
+			"wrong_hint": "Das ist die Sonnenblume. Das suchen wir gerade nicht – schau weiter!"
+		},
+		{
+			"id": "birdhouse",
+			"label": "das Vogelhaus",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.94,
+					0.583,
+					0.04,
+					0.12
+				]
+			},
+			"tags": [
+				"tiere",
+				"garten"
+			],
+			"fact": "Im Vogelhaus können kleine Vögel wohnen. Durch das runde Loch fliegen sie hinein.",
+			"fact_more": "Im Winter freuen sich Vögel über Futter. Körner und Nüsse mögen sie besonders gern.",
+			"wrong_hint": "Das ist das Vogelhaus. Das suchen wir gerade nicht – schau weiter!",
+			"sound": "res://assets/audio/animals/vogel.ogg"
+		}
+	],
+	"missions": [
+		{
+			"id": "pflanzen",
+			"label": "Bäume und Blumen",
+			"prompt": "Finde 4 Pflanzen im Garten.",
+			"spoken": "Finde vier Pflanzen im Garten.",
+			"targets": [
+				"lemon_tree",
+				"sunflower",
+				"flower_pot",
+				"stump"
+			],
+			"hint": "Schau zum großen Baum, zu den gelben Blumen rechts, auf die Veranda und nach unten auf den Weg."
+		},
+		{
+			"id": "himmel_wasser",
+			"label": "Himmel und Wasser",
+			"prompt": "Finde 5 Dinge am Himmel und am Wasser.",
+			"spoken": "Finde fünf Dinge am Himmel und am Wasser.",
+			"targets": [
+				"sun",
+				"cloud",
+				"birds",
+				"lighthouse",
+				"sailboat"
+			],
+			"hint": "Schau ganz nach oben in den Himmel und hinten auf den See."
+		},
+		{
+			"id": "haus_garten",
+			"label": "Rund ums Haus",
+			"prompt": "Finde 6 Dinge rund ums Haus und im Garten.",
+			"spoken": "Finde sechs Dinge rund ums Haus und im Garten.",
+			"targets": [
+				"tree_door",
+				"bookshelf",
+				"bench",
+				"well",
+				"gate",
+				"wheelbarrow"
+			],
+			"hint": "Schau in den Baumstamm, auf die Veranda, neben das Haus und nach links an die Mauer."
+		},
+		{
+			"id": "hoeren",
+			"label": "Hörsuche",
+			"mode": "listen",
+			"prompt": "Höre den Ton und finde das passende Ding.",
+			"spoken": "Höre den Ton und finde das passende Ding.",
+			"targets": [
+				"birdhouse",
+				"lemon_tree",
+				"well",
+				"cottage",
+				"sailboat"
+			],
+			"hint": "Höre den Ton noch einmal und schau genau ins Bild."
+		}
+	],
+	"quiz": [],
+	"rewards": {
+		"coins": 2
+	},
+	"meta": {
+		"source": "builtin",
+		"author": "Projektauftraggeber (Handzeichnung)",
+		"license": "MIT",
+		"style": "handgezeichnete Linienzeichnung, färbt sich beim Finden ein (ausgemalte Fassung = Hauptmenü-Garten)",
+		"reviewed_at": "2027-01-01",
+		"source_scan": "assets/scan/scan0029/03_motiv.png",
+		"source_scan_color": "assets/scan/scan0031/01_motiv.png",
+		"source_resolution": [
+			6687,
+			4760
+		],
+		"runtime_resolution": [
+			2560,
+			1822
+		]
+	}
+}

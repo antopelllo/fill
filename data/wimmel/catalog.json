@@ -1,0 +1,40 @@
+{
+	"format": "fill.wimmel.catalog",
+	"version": 1,
+	"scenes": [
+		{
+			"id": "zitronengarten",
+			"path": "res://data/wimmel/scenes/zitronengarten.json",
+			"thumbnail": "res://assets/wimmel/thumbs/zitronengarten.webp"
+		},
+		{
+			"id": "medien",
+			"path": "res://data/wimmel/scenes/medien.json",
+			"thumbnail": "res://assets/wimmel/thumbs/medien.webp"
+		},
+		{
+			"id": "hafen",
+			"title": "Am Hafen",
+			"grade": 2,
+			"coming_soon": true
+		},
+		{
+			"id": "wald",
+			"title": "Wald und Wiese",
+			"grade": 2,
+			"coming_soon": true
+		},
+		{
+			"id": "stadt",
+			"title": "Unsere Stadt",
+			"grade": 3,
+			"coming_soon": true
+		},
+		{
+			"id": "klima",
+			"title": "Wasser, Energie und Klima",
+			"grade": 4,
+			"coming_soon": true
+		}
+	]
+}

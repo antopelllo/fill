@@ -1,0 +1,1235 @@
+{
+  "subject": "fill_medienkompetenz",
+  "language": "de",
+  "grade": 2,
+  "sections": [
+    {
+      "id": "me_k2_s01",
+      "title": "Werbung & In-App-Käufe",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "me_k2_s01_t01",
+          "type": "teach_fill",
+          "prompt": "Fill fragt: Warum fragst du vor einem In-App-Kauf deine Eltern?",
+          "spoken": "Fill fragt: Warum fragst du vor einem In-App-Kauf deine Eltern?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Weil die App sonst abstürzt.",
+            "Weil er echtes Geld kosten kann.",
+            "Weil Münzen im Spiel immer gratis sind."
+          ],
+          "answer": "Weil er echtes Geld kosten kann."
+        },
+        {
+          "id": "me_k2_s01_t02",
+          "type": "choice",
+          "prompt": "Woran erkennst du einen In-App-Kauf?",
+          "spoken": "Woran erkennst du einen In-App-Kauf?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "An einem Bild von einem Tier.",
+            "An der Farbe Grün.",
+            "An einem Preis oder einem Kaufen-Knopf."
+          ],
+          "answer": "An einem Preis oder einem Kaufen-Knopf."
+        },
+        {
+          "id": "me_k2_s01_t03",
+          "type": "sort_bins",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
+          "language": "de",
+          "choice_language": "de",
+          "passage": "Ein In-App-Kauf kostet oft echtes Geld. Man fragt vor einem Kauf die Eltern. Kosten stehen manchmal klein im Text.",
+          "bins": [
+            {
+              "id": "stimmt",
+              "label": "stimmt"
+            },
+            {
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Ein In-App-Kauf kostet oft echtes Geld.",
+              "label": "Ein In-App-Kauf kostet oft echtes Geld.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Man fragt vor einem Kauf die Eltern.",
+              "label": "Man fragt vor einem Kauf die Eltern.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Kosten stehen manchmal klein im Text.",
+              "label": "Kosten stehen manchmal klein im Text.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "In-App-Käufe sind immer kostenlos.",
+              "label": "In-App-Käufe sind immer kostenlos.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Man kauft, ohne zu fragen.",
+              "label": "Man kauft, ohne zu fragen.",
+              "bin": "stimmt_nicht"
+            }
+          ],
+          "answer": "stimmt:Ein In-App-Kauf kostet oft echtes Geld.,Man fragt vor einem Kauf die Eltern.,Kosten stehen manchmal klein im Text.|stimmt_nicht:In-App-Käufe sind immer kostenlos.,Man kauft, ohne zu fragen."
+        },
+        {
+          "id": "me_k2_s01_t04",
+          "type": "scenario",
+          "prompt": "In einem Spiel erscheint: „Kaufe 100 Münzen für 5 Euro.“",
+          "spoken": "In einem Spiel erscheint: Kaufe 100 Münzen für 5 Euro. Was machst du?",
+          "language": "de",
+          "steps": [
+            {
+              "prompt": "Was machst du?",
+              "choices": [
+                "Ich klicke sofort.",
+                "Ich schließe das Fenster.",
+                "Ich gebe das Passwort meiner Eltern ein."
+              ],
+              "answer": "Ich schließe das Fenster."
+            },
+            {
+              "prompt": "Was machst du, wenn du etwas kaufen willst?",
+              "choices": [
+                "Ich frage meine Eltern.",
+                "Ich kaufe heimlich.",
+                "Ich leihe mir Geld."
+              ],
+              "answer": "Ich frage meine Eltern."
+            }
+          ],
+          "answer": "Ich schließe das Fenster.|Ich frage meine Eltern."
+        },
+        {
+          "id": "me_k2_s01_t05",
+          "type": "scenario",
+          "prompt": "Eine App fragt nach deinem Passwort für „mehr Punkte“.",
+          "spoken": "Eine App fragt nach deinem Passwort für mehr Punkte. Was machst du?",
+          "language": "de",
+          "steps": [
+            {
+              "prompt": "Was machst du?",
+              "choices": [
+                "Ich gebe das Passwort ein.",
+                "Ich gebe es nicht ein.",
+                "Ich schreibe es in den Chat."
+              ],
+              "answer": "Ich gebe es nicht ein."
+            },
+            {
+              "prompt": "Was ist richtig?",
+              "choices": [
+                "Passwörter bleiben geheim.",
+                "Passwörter darf man teilen.",
+                "Passwörter sind nicht wichtig."
+              ],
+              "answer": "Passwörter bleiben geheim."
+            }
+          ],
+          "answer": "Ich gebe es nicht ein.|Passwörter bleiben geheim."
+        },
+        {
+          "id": "me_k2_s01_t06",
+          "type": "spot_error",
+          "prompt": "Finde den Fehler und verbessere ihn.",
+          "spoken": "Ein In-App-Kauf kostet nie echtes Geld.",
+          "language": "de",
+          "choice_language": "de",
+          "tokens": [
+            "Ein",
+            "In-App-Kauf",
+            "kostet",
+            "nie",
+            "echtes",
+            "Geld",
+            "."
+          ],
+          "wrong_index": 3,
+          "fix_choices": [
+            "oft",
+            "kein",
+            "niemals"
+          ],
+          "answer": "3:oft"
+        },
+        {
+          "id": "me_k2_s01_t07",
+          "type": "learn_quiz",
+          "prompt": "Was hast du dir gemerkt?",
+          "spoken": "Was hast du dir gemerkt?",
+          "info_title": "Medienwissen",
+          "info": "Ein In-App-Kauf kostet oft echtes Geld. Man fragt vor einem Kauf die Eltern. Kosten stehen manchmal klein im Text.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "In-App-Käufe sind immer kostenlos.",
+            "Ein In-App-Kauf kostet oft echtes Geld.",
+            "Man kauft, ohne zu fragen."
+          ],
+          "answer": "Ein In-App-Kauf kostet oft echtes Geld.",
+          "info_items": [
+            "Ein In-App-Kauf kostet oft echtes Geld.",
+            "Man fragt vor einem Kauf die Eltern.",
+            "Kosten stehen manchmal klein im Text."
+          ]
+        },
+        {
+          "id": "me_k2_s01_t08",
+          "type": "learn_quiz",
+          "prompt": "Welcher Satz stimmt?",
+          "spoken": "Welcher Satz stimmt?",
+          "info_title": "Medienwissen",
+          "info": "Ein In-App-Kauf kostet oft echtes Geld. Man fragt vor einem Kauf die Eltern. Kosten stehen manchmal klein im Text.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Man fragt vor einem Kauf die Eltern.",
+            "In-App-Käufe sind immer kostenlos.",
+            "Man kauft, ohne zu fragen."
+          ],
+          "answer": "Man fragt vor einem Kauf die Eltern.",
+          "info_items": [
+            "Ein In-App-Kauf kostet oft echtes Geld.",
+            "Man fragt vor einem Kauf die Eltern.",
+            "Kosten stehen manchmal klein im Text."
+          ]
+        },
+        {
+          "id": "me_k2_s01_t09",
+          "type": "learn_quiz",
+          "prompt": "Welche Aussage ist richtig?",
+          "spoken": "Welche Aussage ist richtig?",
+          "info_title": "Medienwissen",
+          "info": "Ein In-App-Kauf kostet oft echtes Geld. Man fragt vor einem Kauf die Eltern. Kosten stehen manchmal klein im Text.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "In-App-Käufe sind immer kostenlos.",
+            "Man kauft, ohne zu fragen.",
+            "Kosten stehen manchmal klein im Text."
+          ],
+          "answer": "Kosten stehen manchmal klein im Text.",
+          "info_items": [
+            "Ein In-App-Kauf kostet oft echtes Geld.",
+            "Man fragt vor einem Kauf die Eltern.",
+            "Kosten stehen manchmal klein im Text."
+          ]
+        },
+        {
+          "id": "me_k2_s01_t10",
+          "type": "learn_quiz",
+          "prompt": "Welcher Satz stimmt nicht?",
+          "spoken": "Welcher Satz stimmt nicht?",
+          "info_title": "Medienwissen",
+          "info": "Ein In-App-Kauf kostet oft echtes Geld. Man fragt vor einem Kauf die Eltern. Kosten stehen manchmal klein im Text.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein In-App-Kauf kostet oft echtes Geld.",
+            "In-App-Käufe sind immer kostenlos.",
+            "Kosten stehen manchmal klein im Text."
+          ],
+          "answer": "In-App-Käufe sind immer kostenlos.",
+          "info_items": [
+            "Ein In-App-Kauf kostet oft echtes Geld.",
+            "Man fragt vor einem Kauf die Eltern.",
+            "Kosten stehen manchmal klein im Text."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "me_k2_s02",
+      "title": "Passwörter & Geheimnisse",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "me_k2_s02_t01",
+          "type": "teach_fill",
+          "prompt": "Fill fragt: Warum ist ein langes Passwort stärker?",
+          "spoken": "Fill fragt: Warum ist ein langes Passwort stärker?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Weil es schöner aussieht.",
+            "Weil man es leichter vergisst.",
+            "Weil man es schwerer erraten kann."
+          ],
+          "answer": "Weil man es schwerer erraten kann."
+        },
+        {
+          "id": "me_k2_s02_t02",
+          "type": "choice",
+          "prompt": "Wem darfst du dein Passwort verraten?",
+          "spoken": "Wem darfst du dein Passwort verraten?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Deiner besten Freundin.",
+            "Deinen Eltern.",
+            "Allen im Klassenchat."
+          ],
+          "answer": "Deinen Eltern."
+        },
+        {
+          "id": "me_k2_s02_t03",
+          "type": "sort_bins",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
+          "language": "de",
+          "choice_language": "de",
+          "passage": "Ein starkes Passwort ist lang. Ein Passwort bleibt geheim. Ein Passwort sollte einzigartig sein.",
+          "bins": [
+            {
+              "id": "stimmt",
+              "label": "stimmt"
+            },
+            {
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Ein starkes Passwort ist lang.",
+              "label": "Ein starkes Passwort ist lang.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Ein Passwort bleibt geheim.",
+              "label": "Ein Passwort bleibt geheim.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Ein Passwort sollte einzigartig sein.",
+              "label": "Ein Passwort sollte einzigartig sein.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "1234 ist ein starkes Passwort.",
+              "label": "1234 ist ein starkes Passwort.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Ein Passwort darf man teilen.",
+              "label": "Ein Passwort darf man teilen.",
+              "bin": "stimmt_nicht"
+            }
+          ],
+          "answer": "stimmt:Ein starkes Passwort ist lang.,Ein Passwort bleibt geheim.,Ein Passwort sollte einzigartig sein.|stimmt_nicht:1234 ist ein starkes Passwort.,Ein Passwort darf man teilen."
+        },
+        {
+          "id": "me_k2_s02_t04",
+          "type": "scenario",
+          "prompt": "Ein Freund fragt nach deinem Passwort.",
+          "spoken": "Ein Freund fragt nach deinem Passwort. Was machst du?",
+          "language": "de",
+          "steps": [
+            {
+              "prompt": "Was antwortest du?",
+              "choices": [
+                "Ich gebe es ihm.",
+                "Ich behalte es für mich.",
+                "Ich schreibe es in den Klassenchat."
+              ],
+              "answer": "Ich behalte es für mich."
+            },
+            {
+              "prompt": "Er sagt: „Dann sind wir keine Freunde mehr.“ Was machst du?",
+              "choices": [
+                "Ich gebe nach.",
+                "Ich bleibe freundlich und sage Nein.",
+                "Ich beschimpfe ihn."
+              ],
+              "answer": "Ich bleibe freundlich und sage Nein."
+            }
+          ],
+          "answer": "Ich behalte es für mich.|Ich bleibe freundlich und sage Nein."
+        },
+        {
+          "id": "me_k2_s02_t05",
+          "type": "scenario",
+          "prompt": "Du sollst ein neues Passwort wählen.",
+          "spoken": "Du sollst ein neues Passwort wählen. Was nimmst du?",
+          "language": "de",
+          "steps": [
+            {
+              "prompt": "Welches Passwort ist gut?",
+              "choices": [
+                "1234",
+                "Mein Name",
+                "Ein langes Passwort mit Zahlen und Zeichen"
+              ],
+              "answer": "Ein langes Passwort mit Zahlen und Zeichen"
+            },
+            {
+              "prompt": "Was machst du mit dem Passwort?",
+              "choices": [
+                "Ich teile es.",
+                "Ich behalte es geheim.",
+                "Ich schreibe es auf den Tisch."
+              ],
+              "answer": "Ich behalte es geheim."
+            }
+          ],
+          "answer": "Ein langes Passwort mit Zahlen und Zeichen|Ich behalte es geheim."
+        },
+        {
+          "id": "me_k2_s02_t06",
+          "type": "spot_error",
+          "prompt": "Finde den Fehler und verbessere ihn.",
+          "spoken": "Ein gutes Passwort ist kurz.",
+          "language": "de",
+          "choice_language": "de",
+          "tokens": [
+            "Ein",
+            "gutes",
+            "Passwort",
+            "ist",
+            "kurz",
+            "."
+          ],
+          "wrong_index": 4,
+          "fix_choices": [
+            "lang",
+            "1234",
+            "öffentlich"
+          ],
+          "answer": "4:lang"
+        },
+        {
+          "id": "me_k2_s02_t07",
+          "type": "learn_quiz",
+          "prompt": "Was hast du dir gemerkt?",
+          "spoken": "Was hast du dir gemerkt?",
+          "info_title": "Medienwissen",
+          "info": "Ein starkes Passwort ist lang. Ein Passwort bleibt geheim. Ein Passwort sollte einzigartig sein.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Passwort darf man teilen.",
+            "Ein starkes Passwort ist lang.",
+            "1234 ist ein starkes Passwort."
+          ],
+          "answer": "Ein starkes Passwort ist lang.",
+          "info_items": [
+            "Ein starkes Passwort ist lang.",
+            "Ein Passwort bleibt geheim.",
+            "Ein Passwort sollte einzigartig sein."
+          ]
+        },
+        {
+          "id": "me_k2_s02_t08",
+          "type": "learn_quiz",
+          "prompt": "Welcher Satz stimmt?",
+          "spoken": "Welcher Satz stimmt?",
+          "info_title": "Medienwissen",
+          "info": "Ein starkes Passwort ist lang. Ein Passwort bleibt geheim. Ein Passwort sollte einzigartig sein.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Passwort bleibt geheim.",
+            "Ein Passwort darf man teilen.",
+            "1234 ist ein starkes Passwort."
+          ],
+          "answer": "Ein Passwort bleibt geheim.",
+          "info_items": [
+            "Ein starkes Passwort ist lang.",
+            "Ein Passwort bleibt geheim.",
+            "Ein Passwort sollte einzigartig sein."
+          ]
+        },
+        {
+          "id": "me_k2_s02_t09",
+          "type": "learn_quiz",
+          "prompt": "Welche Aussage ist richtig?",
+          "spoken": "Welche Aussage ist richtig?",
+          "info_title": "Medienwissen",
+          "info": "Ein starkes Passwort ist lang. Ein Passwort bleibt geheim. Ein Passwort sollte einzigartig sein.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Passwort darf man teilen.",
+            "1234 ist ein starkes Passwort.",
+            "Ein Passwort sollte einzigartig sein."
+          ],
+          "answer": "Ein Passwort sollte einzigartig sein.",
+          "info_items": [
+            "Ein starkes Passwort ist lang.",
+            "Ein Passwort bleibt geheim.",
+            "Ein Passwort sollte einzigartig sein."
+          ]
+        },
+        {
+          "id": "me_k2_s02_t10",
+          "type": "learn_quiz",
+          "prompt": "Welcher Satz stimmt nicht?",
+          "spoken": "Welcher Satz stimmt nicht?",
+          "info_title": "Medienwissen",
+          "info": "Ein starkes Passwort ist lang. Ein Passwort bleibt geheim. Ein Passwort sollte einzigartig sein.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Passwort darf man teilen.",
+            "Ein starkes Passwort ist lang.",
+            "Ein Passwort sollte einzigartig sein."
+          ],
+          "answer": "Ein Passwort darf man teilen.",
+          "info_items": [
+            "Ein starkes Passwort ist lang.",
+            "Ein Passwort bleibt geheim.",
+            "Ein Passwort sollte einzigartig sein."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "me_k2_s03",
+      "title": "Persönliche Daten",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "me_k2_s03_t01",
+          "type": "teach_fill",
+          "prompt": "Fill fragt: Warum schützt man persönliche Daten?",
+          "spoken": "Fill fragt: Warum schützt man persönliche Daten?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Weil Daten sonst kaputtgehen.",
+            "Weil Fremde dich sonst finden könnten.",
+            "Weil sie zu lang zum Tippen sind."
+          ],
+          "answer": "Weil Fremde dich sonst finden könnten."
+        },
+        {
+          "id": "me_k2_s03_t02",
+          "type": "choice",
+          "prompt": "Wo gehört deine Adresse nicht hin?",
+          "spoken": "Wo gehört deine Adresse nicht hin?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Auf einen Brief an Oma.",
+            "In dein Hausaufgabenheft.",
+            "In einen öffentlichen Chat."
+          ],
+          "answer": "In einen öffentlichen Chat."
+        },
+        {
+          "id": "me_k2_s03_t03",
+          "type": "sort_bins",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
+          "language": "de",
+          "choice_language": "de",
+          "passage": "Name und Adresse sind persönliche Daten. Das Geburtsdatum ist persönlich. Persönliche Daten gehören nicht in öffentliche Chats.",
+          "bins": [
+            {
+              "id": "stimmt",
+              "label": "stimmt"
+            },
+            {
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Name und Adresse sind persönliche Daten.",
+              "label": "Name und Adresse sind persönliche Daten.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Das Geburtsdatum ist persönlich.",
+              "label": "Das Geburtsdatum ist persönlich.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Persönliche Daten gehören nicht in öffentliche Chats.",
+              "label": "Persönliche Daten gehören nicht in öffentliche Chats.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Persönliche Daten darf man überall posten.",
+              "label": "Persönliche Daten darf man überall posten.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Jeder darf deine Adresse haben.",
+              "label": "Jeder darf deine Adresse haben.",
+              "bin": "stimmt_nicht"
+            }
+          ],
+          "answer": "stimmt:Name und Adresse sind persönliche Daten.,Das Geburtsdatum ist persönlich.,Persönliche Daten gehören nicht in öffentliche Chats.|stimmt_nicht:Persönliche Daten darf man überall posten.,Jeder darf deine Adresse haben."
+        },
+        {
+          "id": "me_k2_s03_t04",
+          "type": "scenario",
+          "prompt": "Eine App fragt nach deiner Schule und Telefonnummer.",
+          "spoken": "Eine App fragt nach deiner Schule und Telefonnummer. Was machst du?",
+          "language": "de",
+          "steps": [
+            {
+              "prompt": "Was machst du?",
+              "choices": [
+                "Ich tippe alles ein.",
+                "Ich frage einen Erwachsenen.",
+                "Ich schicke es an Freunde."
+              ],
+              "answer": "Ich frage einen Erwachsenen."
+            },
+            {
+              "prompt": "Was gehört zu deinen privaten Daten?",
+              "choices": [
+                "Deine Telefonnummer.",
+                "Deine Lieblingsfarbe.",
+                "Dein Lieblingstier."
+              ],
+              "answer": "Deine Telefonnummer."
+            }
+          ],
+          "answer": "Ich frage einen Erwachsenen.|Deine Telefonnummer."
+        },
+        {
+          "id": "me_k2_s03_t05",
+          "type": "scenario",
+          "prompt": "Du willst dein Profil verschönern.",
+          "spoken": "Du willst dein Profil verschönern. Was machst du?",
+          "language": "de",
+          "steps": [
+            {
+              "prompt": "Was zeigst du in deinem Profil?",
+              "choices": [
+                "Deine Adresse.",
+                "Ein Bild von deinem Lieblingstier.",
+                "Deine Telefonnummer."
+              ],
+              "answer": "Ein Bild von deinem Lieblingstier."
+            },
+            {
+              "prompt": "Warum ist das besser?",
+              "choices": [
+                "Weil private Daten geschützt bleiben.",
+                "Weil alle es sehen sollen.",
+                "Weil es schneller geht."
+              ],
+              "answer": "Weil private Daten geschützt bleiben."
+            }
+          ],
+          "answer": "Ein Bild von deinem Lieblingstier.|Weil private Daten geschützt bleiben."
+        },
+        {
+          "id": "me_k2_s03_t06",
+          "type": "spot_error",
+          "prompt": "Finde den Fehler und verbessere ihn.",
+          "spoken": "Die eigene Adresse ist öffentlich.",
+          "language": "de",
+          "choice_language": "de",
+          "tokens": [
+            "Die",
+            "eigene",
+            "Adresse",
+            "ist",
+            "öffentlich",
+            "."
+          ],
+          "wrong_index": 4,
+          "fix_choices": [
+            "privat",
+            "unwichtig",
+            "für alle da"
+          ],
+          "answer": "4:privat"
+        },
+        {
+          "id": "me_k2_s03_t07",
+          "type": "learn_quiz",
+          "prompt": "Was hast du dir gemerkt?",
+          "spoken": "Was hast du dir gemerkt?",
+          "info_title": "Medienwissen",
+          "info": "Name und Adresse sind persönliche Daten. Das Geburtsdatum ist persönlich. Persönliche Daten gehören nicht in öffentliche Chats.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Jeder darf deine Adresse haben.",
+            "Name und Adresse sind persönliche Daten.",
+            "Persönliche Daten darf man überall posten."
+          ],
+          "answer": "Name und Adresse sind persönliche Daten.",
+          "info_items": [
+            "Name und Adresse sind persönliche Daten.",
+            "Das Geburtsdatum ist persönlich.",
+            "Persönliche Daten gehören nicht in öffentliche Chats."
+          ]
+        },
+        {
+          "id": "me_k2_s03_t08",
+          "type": "learn_quiz",
+          "prompt": "Welcher Satz stimmt?",
+          "spoken": "Welcher Satz stimmt?",
+          "info_title": "Medienwissen",
+          "info": "Name und Adresse sind persönliche Daten. Das Geburtsdatum ist persönlich. Persönliche Daten gehören nicht in öffentliche Chats.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Das Geburtsdatum ist persönlich.",
+            "Jeder darf deine Adresse haben.",
+            "Persönliche Daten darf man überall posten."
+          ],
+          "answer": "Das Geburtsdatum ist persönlich.",
+          "info_items": [
+            "Name und Adresse sind persönliche Daten.",
+            "Das Geburtsdatum ist persönlich.",
+            "Persönliche Daten gehören nicht in öffentliche Chats."
+          ]
+        },
+        {
+          "id": "me_k2_s03_t09",
+          "type": "learn_quiz",
+          "prompt": "Welche Aussage ist richtig?",
+          "spoken": "Welche Aussage ist richtig?",
+          "info_title": "Medienwissen",
+          "info": "Name und Adresse sind persönliche Daten. Das Geburtsdatum ist persönlich. Persönliche Daten gehören nicht in öffentliche Chats.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Jeder darf deine Adresse haben.",
+            "Persönliche Daten darf man überall posten.",
+            "Persönliche Daten gehören nicht in öffentliche Chats."
+          ],
+          "answer": "Persönliche Daten gehören nicht in öffentliche Chats.",
+          "info_items": [
+            "Name und Adresse sind persönliche Daten.",
+            "Das Geburtsdatum ist persönlich.",
+            "Persönliche Daten gehören nicht in öffentliche Chats."
+          ]
+        },
+        {
+          "id": "me_k2_s03_t10",
+          "type": "learn_quiz",
+          "prompt": "Welcher Satz stimmt nicht?",
+          "spoken": "Welcher Satz stimmt nicht?",
+          "info_title": "Medienwissen",
+          "info": "Name und Adresse sind persönliche Daten. Das Geburtsdatum ist persönlich. Persönliche Daten gehören nicht in öffentliche Chats.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Name und Adresse sind persönliche Daten.",
+            "Jeder darf deine Adresse haben.",
+            "Persönliche Daten gehören nicht in öffentliche Chats."
+          ],
+          "answer": "Jeder darf deine Adresse haben.",
+          "info_items": [
+            "Name und Adresse sind persönliche Daten.",
+            "Das Geburtsdatum ist persönlich.",
+            "Persönliche Daten gehören nicht in öffentliche Chats."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "me_k2_s04",
+      "title": "Fotos & Einverständnis",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "me_k2_s04_t01",
+          "type": "teach_fill",
+          "prompt": "Fill fragt: Warum fragt man vor einem Foto?",
+          "spoken": "Fill fragt: Warum fragt man vor einem Foto?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Weil das Foto sonst unscharf wird.",
+            "Weil Fotos sonst nicht gespeichert werden.",
+            "Weil jeder über sein eigenes Bild bestimmt."
+          ],
+          "answer": "Weil jeder über sein eigenes Bild bestimmt."
+        },
+        {
+          "id": "me_k2_s04_t02",
+          "type": "choice",
+          "prompt": "Wer bestimmt mit, ob ein Foto von dir gepostet wird?",
+          "spoken": "Wer bestimmt mit, ob ein Foto von dir gepostet wird?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Nur die Person mit der Kamera.",
+            "Du selbst und deine Eltern.",
+            "Alle, die das Foto sehen."
+          ],
+          "answer": "Du selbst und deine Eltern."
+        },
+        {
+          "id": "me_k2_s04_t03",
+          "type": "sort_bins",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
+          "language": "de",
+          "choice_language": "de",
+          "passage": "Vor einem Foto fragt man die Personen. Man lädt keine Fotos ohne Erlaubnis hoch.",
+          "bins": [
+            {
+              "id": "stimmt",
+              "label": "stimmt"
+            },
+            {
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Vor einem Foto fragt man die Personen.",
+              "label": "Vor einem Foto fragt man die Personen.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Man lädt keine Fotos ohne Erlaubnis hoch.",
+              "label": "Man lädt keine Fotos ohne Erlaubnis hoch.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Fotos können lange im Netz bleiben.",
+              "label": "Fotos können lange im Netz bleiben.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Fotos darf man immer teilen.",
+              "label": "Fotos darf man immer teilen.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Niemand muss vor einem Foto gefragt werden.",
+              "label": "Niemand muss vor einem Foto gefragt werden.",
+              "bin": "stimmt_nicht"
+            }
+          ],
+          "answer": "stimmt:Vor einem Foto fragt man die Personen.,Man lädt keine Fotos ohne Erlaubnis hoch.,Fotos können lange im Netz bleiben.|stimmt_nicht:Fotos darf man immer teilen.,Niemand muss vor einem Foto gefragt werden."
+        },
+        {
+          "id": "me_k2_s04_t04",
+          "type": "scenario",
+          "prompt": "Du willst ein Foto von Lea teilen.",
+          "spoken": "Du willst ein Foto von Lea teilen. Was machst du?",
+          "language": "de",
+          "steps": [
+            {
+              "prompt": "Was machst du zuerst?",
+              "choices": [
+                "Ich frage Lea.",
+                "Ich poste es sofort.",
+                "Ich schicke es heimlich."
+              ],
+              "answer": "Ich frage Lea."
+            },
+            {
+              "prompt": "Lea sagt Nein. Was machst du?",
+              "choices": [
+                "Ich respektiere es.",
+                "Ich poste es trotzdem.",
+                "Ich mache ein neues Foto."
+              ],
+              "answer": "Ich respektiere es."
+            }
+          ],
+          "answer": "Ich frage Lea.|Ich respektiere es."
+        },
+        {
+          "id": "me_k2_s04_t05",
+          "type": "scenario",
+          "prompt": "Ein Freund will ein Foto von dir posten.",
+          "spoken": "Ein Freund will ein Foto von dir posten. Was machst du?",
+          "language": "de",
+          "steps": [
+            {
+              "prompt": "Was sagst du?",
+              "choices": [
+                "Ja, mach einfach.",
+                "Nur wenn ich es vorher sehen darf.",
+                "Nichts."
+              ],
+              "answer": "Nur wenn ich es vorher sehen darf."
+            },
+            {
+              "prompt": "Warum ist das wichtig?",
+              "choices": [
+                "Weil ich mitbestimmen darf.",
+                "Weil Fotos immer lustig sind.",
+                "Weil es schnell geht."
+              ],
+              "answer": "Weil ich mitbestimmen darf."
+            }
+          ],
+          "answer": "Nur wenn ich es vorher sehen darf.|Weil ich mitbestimmen darf."
+        },
+        {
+          "id": "me_k2_s04_t06",
+          "type": "spot_error",
+          "prompt": "Finde den Fehler und verbessere ihn.",
+          "spoken": "Fotos von Freunden teilt man ohne Erlaubnis.",
+          "language": "de",
+          "choice_language": "de",
+          "tokens": [
+            "Fotos",
+            "von",
+            "Freunden",
+            "teilt",
+            "man",
+            "ohne",
+            "Erlaubnis",
+            "."
+          ],
+          "wrong_index": 5,
+          "fix_choices": [
+            "nur mit",
+            "auch ohne",
+            "immer ohne"
+          ],
+          "answer": "5:nur mit"
+        },
+        {
+          "id": "me_k2_s04_t07",
+          "type": "learn_quiz",
+          "prompt": "Was hast du dir gemerkt?",
+          "spoken": "Was hast du dir gemerkt?",
+          "info_title": "Medienwissen",
+          "info": "Vor einem Foto fragt man die Personen. Man lädt keine Fotos ohne Erlaubnis hoch. Fotos können lange im Netz bleiben.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Fotos darf man immer teilen.",
+            "Vor einem Foto fragt man die Personen.",
+            "Niemand muss vor einem Foto gefragt werden."
+          ],
+          "answer": "Vor einem Foto fragt man die Personen.",
+          "info_items": [
+            "Vor einem Foto fragt man die Personen.",
+            "Man lädt keine Fotos ohne Erlaubnis hoch.",
+            "Fotos können lange im Netz bleiben."
+          ]
+        },
+        {
+          "id": "me_k2_s04_t08",
+          "type": "learn_quiz",
+          "prompt": "Welcher Satz stimmt?",
+          "spoken": "Welcher Satz stimmt?",
+          "info_title": "Medienwissen",
+          "info": "Vor einem Foto fragt man die Personen. Man lädt keine Fotos ohne Erlaubnis hoch. Fotos können lange im Netz bleiben.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Man lädt keine Fotos ohne Erlaubnis hoch.",
+            "Fotos darf man immer teilen.",
+            "Niemand muss vor einem Foto gefragt werden."
+          ],
+          "answer": "Man lädt keine Fotos ohne Erlaubnis hoch.",
+          "info_items": [
+            "Vor einem Foto fragt man die Personen.",
+            "Man lädt keine Fotos ohne Erlaubnis hoch.",
+            "Fotos können lange im Netz bleiben."
+          ]
+        },
+        {
+          "id": "me_k2_s04_t09",
+          "type": "learn_quiz",
+          "prompt": "Welche Aussage ist richtig?",
+          "spoken": "Welche Aussage ist richtig?",
+          "info_title": "Medienwissen",
+          "info": "Vor einem Foto fragt man die Personen. Man lädt keine Fotos ohne Erlaubnis hoch. Fotos können lange im Netz bleiben.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Fotos darf man immer teilen.",
+            "Niemand muss vor einem Foto gefragt werden.",
+            "Fotos können lange im Netz bleiben."
+          ],
+          "answer": "Fotos können lange im Netz bleiben.",
+          "info_items": [
+            "Vor einem Foto fragt man die Personen.",
+            "Man lädt keine Fotos ohne Erlaubnis hoch.",
+            "Fotos können lange im Netz bleiben."
+          ]
+        },
+        {
+          "id": "me_k2_s04_t10",
+          "type": "learn_quiz",
+          "prompt": "Welcher Satz stimmt nicht?",
+          "spoken": "Welcher Satz stimmt nicht?",
+          "info_title": "Medienwissen",
+          "info": "Vor einem Foto fragt man die Personen. Man lädt keine Fotos ohne Erlaubnis hoch. Fotos können lange im Netz bleiben.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Fotos darf man immer teilen.",
+            "Vor einem Foto fragt man die Personen.",
+            "Fotos können lange im Netz bleiben."
+          ],
+          "answer": "Fotos darf man immer teilen.",
+          "info_items": [
+            "Vor einem Foto fragt man die Personen.",
+            "Man lädt keine Fotos ohne Erlaubnis hoch.",
+            "Fotos können lange im Netz bleiben."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "me_k2_s05",
+      "title": "Wahr oder erfunden?",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "me_k2_s05_t01",
+          "type": "teach_fill",
+          "prompt": "Fill fragt: Warum ist nicht jede Nachricht wahr?",
+          "spoken": "Fill fragt: Warum ist nicht jede Nachricht wahr?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Weil Nachrichten immer zu lang sind.",
+            "Weil sich jemand irren oder etwas erfinden kann.",
+            "Weil nur Bücher wahr sind."
+          ],
+          "answer": "Weil sich jemand irren oder etwas erfinden kann."
+        },
+        {
+          "id": "me_k2_s05_t02",
+          "type": "choice",
+          "prompt": "Auf einem Foto hat eine Katze Flügel. Was ist wahrscheinlich?",
+          "spoken": "Auf einem Foto hat eine Katze Flügel. Was ist wahrscheinlich?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Katzen können fliegen.",
+            "Das Foto ist ganz sicher echt.",
+            "Das Bild wurde bearbeitet."
+          ],
+          "answer": "Das Bild wurde bearbeitet."
+        },
+        {
+          "id": "me_k2_s05_t03",
+          "type": "sort_bins",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
+          "language": "de",
+          "choice_language": "de",
+          "passage": "Nicht jede Nachricht ist wahr. Man prüft die Quelle. Bilder können bearbeitet sein.",
+          "bins": [
+            {
+              "id": "stimmt",
+              "label": "stimmt"
+            },
+            {
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Nicht jede Nachricht ist wahr.",
+              "label": "Nicht jede Nachricht ist wahr.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Man prüft die Quelle.",
+              "label": "Man prüft die Quelle.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Bilder können bearbeitet sein.",
+              "label": "Bilder können bearbeitet sein.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Bilder sind nie bearbeitet.",
+              "label": "Bilder sind nie bearbeitet.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Alles im Netz ist wahr.",
+              "label": "Alles im Netz ist wahr.",
+              "bin": "stimmt_nicht"
+            }
+          ],
+          "answer": "stimmt:Nicht jede Nachricht ist wahr.,Man prüft die Quelle.,Bilder können bearbeitet sein.|stimmt_nicht:Bilder sind nie bearbeitet.,Alles im Netz ist wahr."
+        },
+        {
+          "id": "me_k2_s05_t04",
+          "type": "scenario",
+          "prompt": "Du siehst ein Video: „Ein Hund fliegt mit einem Ballon.“",
+          "spoken": "Du siehst ein Video: Ein Hund fliegt mit einem Ballon. Was machst du?",
+          "language": "de",
+          "steps": [
+            {
+              "prompt": "Was denkst du zuerst?",
+              "choices": [
+                "Das ist bestimmt echt.",
+                "Das muss ich prüfen.",
+                "Das schicke ich sofort weiter."
+              ],
+              "answer": "Das muss ich prüfen."
+            },
+            {
+              "prompt": "Wie prüfst du es?",
+              "choices": [
+                "Ich suche nach anderen Quellen.",
+                "Ich schaue es zehnmal.",
+                "Ich frage niemanden."
+              ],
+              "answer": "Ich suche nach anderen Quellen."
+            }
+          ],
+          "answer": "Das muss ich prüfen.|Ich suche nach anderen Quellen."
+        },
+        {
+          "id": "me_k2_s05_t05",
+          "type": "scenario",
+          "prompt": "Eine Nachricht sagt: „Alle Kinder bekommen heute frei.“",
+          "spoken": "Eine Nachricht sagt: Alle Kinder bekommen heute frei. Was machst du?",
+          "language": "de",
+          "steps": [
+            {
+              "prompt": "Was machst du?",
+              "choices": [
+                "Ich freue mich und sage es allen.",
+                "Ich prüfe die Nachricht.",
+                "Ich glaube sie sofort."
+              ],
+              "answer": "Ich prüfe die Nachricht."
+            },
+            {
+              "prompt": "Wer kann helfen?",
+              "choices": [
+                "Die Schule oder ein Erwachsener.",
+                "Ein fremdes Video.",
+                "Niemand."
+              ],
+              "answer": "Die Schule oder ein Erwachsener."
+            }
+          ],
+          "answer": "Ich prüfe die Nachricht.|Die Schule oder ein Erwachsener."
+        },
+        {
+          "id": "me_k2_s05_t06",
+          "type": "spot_error",
+          "prompt": "Finde den Fehler und verbessere ihn.",
+          "spoken": "Alles im Internet ist wahr.",
+          "language": "de",
+          "choice_language": "de",
+          "tokens": [
+            "Alles",
+            "im",
+            "Internet",
+            "ist",
+            "wahr",
+            "."
+          ],
+          "wrong_index": 0,
+          "fix_choices": [
+            "Nicht alles",
+            "Jedes Video",
+            "Jede Nachricht"
+          ],
+          "answer": "0:Nicht alles"
+        },
+        {
+          "id": "me_k2_s05_t07",
+          "type": "learn_quiz",
+          "prompt": "Was hast du dir gemerkt?",
+          "spoken": "Was hast du dir gemerkt?",
+          "info_title": "Medienwissen",
+          "info": "Nicht jede Nachricht ist wahr. Man prüft die Quelle. Bilder können bearbeitet sein.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Alles im Netz ist wahr.",
+            "Nicht jede Nachricht ist wahr.",
+            "Bilder sind nie bearbeitet."
+          ],
+          "answer": "Nicht jede Nachricht ist wahr.",
+          "info_items": [
+            "Nicht jede Nachricht ist wahr.",
+            "Man prüft die Quelle.",
+            "Bilder können bearbeitet sein."
+          ]
+        },
+        {
+          "id": "me_k2_s05_t08",
+          "type": "learn_quiz",
+          "prompt": "Welcher Satz stimmt?",
+          "spoken": "Welcher Satz stimmt?",
+          "info_title": "Medienwissen",
+          "info": "Nicht jede Nachricht ist wahr. Man prüft die Quelle. Bilder können bearbeitet sein.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Man prüft die Quelle.",
+            "Alles im Netz ist wahr.",
+            "Bilder sind nie bearbeitet."
+          ],
+          "answer": "Man prüft die Quelle.",
+          "info_items": [
+            "Nicht jede Nachricht ist wahr.",
+            "Man prüft die Quelle.",
+            "Bilder können bearbeitet sein."
+          ]
+        },
+        {
+          "id": "me_k2_s05_t09",
+          "type": "learn_quiz",
+          "prompt": "Welche Aussage ist richtig?",
+          "spoken": "Welche Aussage ist richtig?",
+          "info_title": "Medienwissen",
+          "info": "Nicht jede Nachricht ist wahr. Man prüft die Quelle. Bilder können bearbeitet sein.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Alles im Netz ist wahr.",
+            "Bilder sind nie bearbeitet.",
+            "Bilder können bearbeitet sein."
+          ],
+          "answer": "Bilder können bearbeitet sein.",
+          "info_items": [
+            "Nicht jede Nachricht ist wahr.",
+            "Man prüft die Quelle.",
+            "Bilder können bearbeitet sein."
+          ]
+        },
+        {
+          "id": "me_k2_s05_t10",
+          "type": "learn_quiz",
+          "prompt": "Welcher Satz stimmt nicht?",
+          "spoken": "Welcher Satz stimmt nicht?",
+          "info_title": "Medienwissen",
+          "info": "Nicht jede Nachricht ist wahr. Man prüft die Quelle. Bilder können bearbeitet sein.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Nicht jede Nachricht ist wahr.",
+            "Alles im Netz ist wahr.",
+            "Bilder können bearbeitet sein."
+          ],
+          "answer": "Alles im Netz ist wahr.",
+          "info_items": [
+            "Nicht jede Nachricht ist wahr.",
+            "Man prüft die Quelle.",
+            "Bilder können bearbeitet sein."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1913 @@
+{
+  "subject": "fill_sachunterricht",
+  "language": "de",
+  "grade": 3,
+  "sections": [
+    {
+      "id": "su_k3_s01",
+      "title": "Wasserkreislauf",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "su_k3_s01_t01",
+          "type": "sort_bins",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
+          "language": "de",
+          "choice_language": "de",
+          "passage": "Die Sonne lässt Wasser verdunsten. Wasserdampf steigt nach oben. In Wolken sammeln sich Wassertropfen.",
+          "bins": [
+            {
+              "id": "stimmt",
+              "label": "stimmt"
+            },
+            {
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Die Sonne lässt Wasser verdunsten.",
+              "label": "Die Sonne lässt Wasser verdunsten.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Wasserdampf steigt nach oben.",
+              "label": "Wasserdampf steigt nach oben.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "In Wolken sammeln sich Wassertropfen.",
+              "label": "In Wolken sammeln sich Wassertropfen.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Wasser verdunstet nur nachts.",
+              "label": "Wasser verdunstet nur nachts.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Wolken bestehen aus Sand.",
+              "label": "Wolken bestehen aus Sand.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Regen steigt vom Boden in die Wolken.",
+              "label": "Regen steigt vom Boden in die Wolken.",
+              "bin": "stimmt_nicht"
+            }
+          ],
+          "answer": "stimmt:Die Sonne lässt Wasser verdunsten.,Wasserdampf steigt nach oben.,In Wolken sammeln sich Wassertropfen.|stimmt_nicht:Wasser verdunstet nur nachts.,Wolken bestehen aus Sand.,Regen steigt vom Boden in die Wolken."
+        },
+        {
+          "id": "su_k3_s01_t02",
+          "type": "teach_fill",
+          "prompt": "Welche Aussage über den Wasserkreislauf stimmt?",
+          "spoken": "Welche Aussage über den Wasserkreislauf stimmt?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Wasser verdunstet nur nachts.",
+            "Die Sonne lässt Wasser verdunsten.",
+            "Wolken bestehen aus Sand."
+          ],
+          "answer": "Die Sonne lässt Wasser verdunsten."
+        },
+        {
+          "id": "su_k3_s01_t03",
+          "type": "experiment",
+          "prompt": "Was passiert mit Wasser in der Sonne?",
+          "spoken": "Was passiert mit Wasser in der Sonne?",
+          "language": "de",
+          "predict_choices": [
+            "Es verschwindet für immer.",
+            "Es verdunstet.",
+            "Es wird zu Sand."
+          ],
+          "predict_answer": "Es verdunstet.",
+          "observation": "Das Wasser wird weniger. Es steigt als unsichtbarer Wasserdampf in die Luft.",
+          "explain_choices": [
+            "Die Sonne trinkt das Wasser.",
+            "Das Wasser gefriert.",
+            "Die Sonne erwärmt das Wasser."
+          ],
+          "explain_answer": "Die Sonne erwärmt das Wasser.",
+          "answer": "Es verdunstet.|Die Sonne erwärmt das Wasser."
+        },
+        {
+          "id": "su_k3_s01_t04",
+          "type": "experiment",
+          "prompt": "Was passiert mit warmem Dampf an einer kalten Scheibe?",
+          "spoken": "Was passiert mit warmem Dampf an einer kalten Scheibe?",
+          "language": "de",
+          "predict_choices": [
+            "Es bleibt Dampf.",
+            "Es wird zu Eis.",
+            "Es bilden sich Tropfen."
+          ],
+          "predict_answer": "Es bilden sich Tropfen.",
+          "observation": "An der kalten Scheibe werden kleine Wassertropfen sichtbar.",
+          "explain_choices": [
+            "Der Dampf wird zu Luft.",
+            "Der Dampf kühlt ab und wird flüssig.",
+            "Die Scheibe macht Dampf."
+          ],
+          "explain_answer": "Der Dampf kühlt ab und wird flüssig.",
+          "answer": "Es bilden sich Tropfen.|Der Dampf kühlt ab und wird flüssig."
+        },
+        {
+          "id": "su_k3_s01_t05",
+          "type": "story",
+          "prompt": "Bringe den Wasserkreislauf in die richtige Reihenfolge.",
+          "spoken": "Bringe den Wasserkreislauf in die richtige Reihenfolge.",
+          "language": "de",
+          "choice_language": "de",
+          "cards": [
+            {
+              "value": "Die Sonne erwärmt das Wasser.",
+              "label": "Die Sonne erwärmt das Wasser."
+            },
+            {
+              "value": "Das Wasser verdunstet.",
+              "label": "Das Wasser verdunstet."
+            },
+            {
+              "value": "Die Wolke bildet sich.",
+              "label": "Die Wolke bildet sich."
+            },
+            {
+              "value": "Es regnet.",
+              "label": "Es regnet."
+            }
+          ],
+          "questions": [
+            {
+              "prompt": "Was macht die Sonne?",
+              "choices": [
+                "Sie trinkt das Wasser.",
+                "Sie erwärmt das Wasser."
+              ],
+              "answer": "Sie erwärmt das Wasser."
+            }
+          ],
+          "answer": "Die Sonne erwärmt das Wasser.>Das Wasser verdunstet.>Die Wolke bildet sich.>Es regnet.|Sie erwärmt das Wasser."
+        },
+        {
+          "id": "su_k3_s01_t06",
+          "type": "teach_fill",
+          "prompt": "Was passt zum Wasserkreislauf?",
+          "spoken": "Was passt zum Wasserkreislauf?",
+          "info_title": "Forscherwissen",
+          "info": "Die Sonne lässt Wasser verdunsten. Wasserdampf steigt nach oben. In Wolken sammeln sich Wassertropfen. Regen fällt aus Wolken.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Wolken bestehen aus Sand.",
+            "Wasserdampf steigt nach oben.",
+            "Wasser verdunstet nur nachts."
+          ],
+          "answer": "Wasserdampf steigt nach oben.",
+          "info_items": [
+            "Die Sonne lässt Wasser verdunsten.",
+            "Wasserdampf steigt nach oben.",
+            "In Wolken sammeln sich Wassertropfen.",
+            "Regen fällt aus Wolken."
+          ]
+        },
+        {
+          "id": "su_k3_s01_t07",
+          "type": "learn_quiz",
+          "prompt": "Was hast du gelernt?",
+          "spoken": "Was hast du gelernt?",
+          "info_title": "Forscherwissen",
+          "info": "Die Sonne lässt Wasser verdunsten. Wasserdampf steigt nach oben. In Wolken sammeln sich Wassertropfen. Regen fällt aus Wolken.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Wasser verdunstet nur nachts.",
+            "Wolken bestehen aus Sand.",
+            "In Wolken sammeln sich Wassertropfen."
+          ],
+          "answer": "In Wolken sammeln sich Wassertropfen.",
+          "info_items": [
+            "Die Sonne lässt Wasser verdunsten.",
+            "Wasserdampf steigt nach oben.",
+            "In Wolken sammeln sich Wassertropfen.",
+            "Regen fällt aus Wolken."
+          ]
+        },
+        {
+          "id": "su_k3_s01_t08",
+          "type": "learn_quiz",
+          "prompt": "Welches Wissen passt?",
+          "spoken": "Welches Wissen passt?",
+          "info_title": "Forscherwissen",
+          "info": "Die Sonne lässt Wasser verdunsten. Wasserdampf steigt nach oben. In Wolken sammeln sich Wassertropfen. Regen fällt aus Wolken.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Regen steigt vom Boden in die Wolken.",
+            "Regen fällt aus Wolken.",
+            "Wasser verdunstet nur nachts."
+          ],
+          "answer": "Regen fällt aus Wolken.",
+          "info_items": [
+            "Die Sonne lässt Wasser verdunsten.",
+            "Wasserdampf steigt nach oben.",
+            "In Wolken sammeln sich Wassertropfen.",
+            "Regen fällt aus Wolken."
+          ]
+        },
+        {
+          "id": "su_k3_s01_t09",
+          "type": "learn_quiz",
+          "prompt": "Eine Pfütze ist nach einem sonnigen Tag weg. Wohin ist das Wasser?",
+          "spoken": "Eine Pfütze ist nach einem sonnigen Tag weg. Wohin ist das Wasser?",
+          "info_title": "Forscherwissen",
+          "info": "Die Sonne lässt Wasser verdunsten. Wasserdampf steigt nach oben. In Wolken sammeln sich Wassertropfen. Regen fällt aus Wolken.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Es ist zu Stein geworden.",
+            "Es ist als Wasserdampf in die Luft gestiegen.",
+            "Es ist zu Sand geworden."
+          ],
+          "answer": "Es ist als Wasserdampf in die Luft gestiegen.",
+          "info_items": [
+            "Die Sonne lässt Wasser verdunsten.",
+            "Wasserdampf steigt nach oben.",
+            "In Wolken sammeln sich Wassertropfen.",
+            "Regen fällt aus Wolken."
+          ]
+        },
+        {
+          "id": "su_k3_s01_t10",
+          "type": "learn_quiz",
+          "prompt": "Was passiert mit Wasserdampf, wenn er hoch oben abkühlt?",
+          "spoken": "Was passiert mit Wasserdampf, wenn er hoch oben abkühlt?",
+          "info_title": "Forscherwissen",
+          "info": "Die Sonne lässt Wasser verdunsten. Wasserdampf steigt nach oben. In Wolken sammeln sich Wassertropfen. Regen fällt aus Wolken.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Er wird wärmer.",
+            "Er wird zu Sand.",
+            "Er bildet Wassertropfen und Wolken."
+          ],
+          "answer": "Er bildet Wassertropfen und Wolken.",
+          "info_items": [
+            "Die Sonne lässt Wasser verdunsten.",
+            "Wasserdampf steigt nach oben.",
+            "In Wolken sammeln sich Wassertropfen.",
+            "Regen fällt aus Wolken."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "su_k3_s02",
+      "title": "Stromkreis",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "su_k3_s02_t01",
+          "type": "sort_bins",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
+          "language": "de",
+          "choice_language": "de",
+          "passage": "Ein Stromkreis muss geschlossen sein. Eine Batterie speichert Energie. Metall leitet Strom.",
+          "bins": [
+            {
+              "id": "stimmt",
+              "label": "stimmt"
+            },
+            {
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Ein Stromkreis muss geschlossen sein.",
+              "label": "Ein Stromkreis muss geschlossen sein.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Eine Batterie speichert Energie.",
+              "label": "Eine Batterie speichert Energie.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Metall leitet Strom.",
+              "label": "Metall leitet Strom.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Bei einem offenen Stromkreis leuchtet die Lampe.",
+              "label": "Bei einem offenen Stromkreis leuchtet die Lampe.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Plastik leitet Strom sehr gut.",
+              "label": "Plastik leitet Strom sehr gut.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Eine Batterie ist ein Schalter.",
+              "label": "Eine Batterie ist ein Schalter.",
+              "bin": "stimmt_nicht"
+            }
+          ],
+          "answer": "stimmt:Ein Stromkreis muss geschlossen sein.,Eine Batterie speichert Energie.,Metall leitet Strom.|stimmt_nicht:Bei einem offenen Stromkreis leuchtet die Lampe.,Plastik leitet Strom sehr gut.,Eine Batterie ist ein Schalter."
+        },
+        {
+          "id": "su_k3_s02_t02",
+          "type": "teach_fill",
+          "prompt": "Welche Aussage über den Stromkreis stimmt?",
+          "spoken": "Welche Aussage über den Stromkreis stimmt?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Bei einem offenen Stromkreis leuchtet die Lampe.",
+            "Plastik leitet Strom sehr gut.",
+            "Ein Stromkreis muss geschlossen sein."
+          ],
+          "answer": "Ein Stromkreis muss geschlossen sein."
+        },
+        {
+          "id": "su_k3_s02_t03",
+          "type": "experiment",
+          "prompt": "Eine Lampe ist mit zwei Drähten an eine Batterie angeschlossen. Leuchtet sie?",
+          "spoken": "Eine Lampe ist mit zwei Drähten an eine Batterie angeschlossen. Leuchtet sie?",
+          "language": "de",
+          "predict_choices": [
+            "Nein, die Lampe bleibt dunkel.",
+            "Ja, die Lampe leuchtet.",
+            "Nur wenn sie nass ist."
+          ],
+          "predict_answer": "Ja, die Lampe leuchtet.",
+          "observation": "Die Lampe leuchtet, weil der Stromkreis geschlossen ist.",
+          "explain_choices": [
+            "Die Lampe braucht nur Licht.",
+            "Die Batterie ist leer.",
+            "Der Strom kann durch den Draht fließen."
+          ],
+          "explain_answer": "Der Strom kann durch den Draht fließen.",
+          "answer": "Ja, die Lampe leuchtet.|Der Strom kann durch den Draht fließen."
+        },
+        {
+          "id": "su_k3_s02_t04",
+          "type": "experiment",
+          "prompt": "Was passiert, wenn der Draht unterbrochen ist?",
+          "spoken": "Was passiert, wenn der Draht unterbrochen ist?",
+          "language": "de",
+          "predict_choices": [
+            "Die Lampe leuchtet heller.",
+            "Die Lampe wird nass.",
+            "Die Lampe geht aus."
+          ],
+          "predict_answer": "Die Lampe geht aus.",
+          "observation": "Die Lampe erlischt, weil der Strom nicht weiterfließen kann.",
+          "explain_choices": [
+            "Die Lampe ist zu klein.",
+            "Der Stromkreis ist offen.",
+            "Die Batterie hat zu viel Strom."
+          ],
+          "explain_answer": "Der Stromkreis ist offen.",
+          "answer": "Die Lampe geht aus.|Der Stromkreis ist offen."
+        },
+        {
+          "id": "su_k3_s02_t05",
+          "type": "choice",
+          "prompt": "Welche Aussage über Strom stimmt?",
+          "spoken": "Welche Aussage über Strom stimmt?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Für Versuche nimmt man Strom aus der Steckdose.",
+            "Strom aus der Steckdose ist gefährlich.",
+            "Strom aus der Steckdose ist harmlos."
+          ],
+          "answer": "Strom aus der Steckdose ist gefährlich."
+        },
+        {
+          "id": "su_k3_s02_t06",
+          "type": "teach_fill",
+          "prompt": "Was passt zum Stromkreis?",
+          "spoken": "Was passt zum Stromkreis?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Stromkreis muss geschlossen sein. Eine Batterie speichert Energie. Metall leitet Strom. Ein Schalter öffnet oder schließt den Stromkreis.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Bei einem offenen Stromkreis leuchtet die Lampe.",
+            "Plastik leitet Strom sehr gut.",
+            "Eine Batterie speichert Energie."
+          ],
+          "answer": "Eine Batterie speichert Energie.",
+          "info_items": [
+            "Ein Stromkreis muss geschlossen sein.",
+            "Eine Batterie speichert Energie.",
+            "Metall leitet Strom.",
+            "Ein Schalter öffnet oder schließt den Stromkreis."
+          ]
+        },
+        {
+          "id": "su_k3_s02_t07",
+          "type": "learn_quiz",
+          "prompt": "Was hast du gelernt?",
+          "spoken": "Was hast du gelernt?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Stromkreis muss geschlossen sein. Eine Batterie speichert Energie. Metall leitet Strom. Ein Schalter öffnet oder schließt den Stromkreis.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Bei einem offenen Stromkreis leuchtet die Lampe.",
+            "Metall leitet Strom.",
+            "Plastik leitet Strom sehr gut."
+          ],
+          "answer": "Metall leitet Strom.",
+          "info_items": [
+            "Ein Stromkreis muss geschlossen sein.",
+            "Eine Batterie speichert Energie.",
+            "Metall leitet Strom.",
+            "Ein Schalter öffnet oder schließt den Stromkreis."
+          ]
+        },
+        {
+          "id": "su_k3_s02_t08",
+          "type": "learn_quiz",
+          "prompt": "Welches Wissen passt?",
+          "spoken": "Welches Wissen passt?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Stromkreis muss geschlossen sein. Eine Batterie speichert Energie. Metall leitet Strom. Ein Schalter öffnet oder schließt den Stromkreis.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Eine Batterie ist ein Schalter.",
+            "Bei einem offenen Stromkreis leuchtet die Lampe.",
+            "Ein Schalter öffnet oder schließt den Stromkreis."
+          ],
+          "answer": "Ein Schalter öffnet oder schließt den Stromkreis.",
+          "info_items": [
+            "Ein Stromkreis muss geschlossen sein.",
+            "Eine Batterie speichert Energie.",
+            "Metall leitet Strom.",
+            "Ein Schalter öffnet oder schließt den Stromkreis."
+          ]
+        },
+        {
+          "id": "su_k3_s02_t09",
+          "type": "learn_quiz",
+          "prompt": "Du öffnest den Schalter. Was passiert mit der Lampe?",
+          "spoken": "Du öffnest den Schalter. Was passiert mit der Lampe?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Stromkreis muss geschlossen sein. Eine Batterie speichert Energie. Metall leitet Strom. Ein Schalter öffnet oder schließt den Stromkreis.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Sie leuchtet heller.",
+            "Sie geht aus.",
+            "Sie leuchtet weiter."
+          ],
+          "answer": "Sie geht aus.",
+          "info_items": [
+            "Ein Stromkreis muss geschlossen sein.",
+            "Eine Batterie speichert Energie.",
+            "Metall leitet Strom.",
+            "Ein Schalter öffnet oder schließt den Stromkreis."
+          ]
+        },
+        {
+          "id": "su_k3_s02_t10",
+          "type": "learn_quiz",
+          "prompt": "Womit kannst du einen Stromkreis schließen?",
+          "spoken": "Womit kannst du einen Stromkreis schließen?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Stromkreis muss geschlossen sein. Eine Batterie speichert Energie. Metall leitet Strom. Ein Schalter öffnet oder schließt den Stromkreis.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Mit einem Wollfaden.",
+            "Mit einem Holzstab.",
+            "Mit einem Metalldraht."
+          ],
+          "answer": "Mit einem Metalldraht.",
+          "info_items": [
+            "Ein Stromkreis muss geschlossen sein.",
+            "Eine Batterie speichert Energie.",
+            "Metall leitet Strom.",
+            "Ein Schalter öffnet oder schließt den Stromkreis."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "su_k3_s03",
+      "title": "Kräfte & Bewegung",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "su_k3_s03_t01",
+          "type": "sort_bins",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
+          "language": "de",
+          "choice_language": "de",
+          "passage": "Schwerkraft zieht Gegenstände nach unten. Reibung bremst Bewegungen. Muskelkraft kann Dinge bewegen.",
+          "bins": [
+            {
+              "id": "stimmt",
+              "label": "stimmt"
+            },
+            {
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Schwerkraft zieht Gegenstände nach unten.",
+              "label": "Schwerkraft zieht Gegenstände nach unten.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Reibung bremst Bewegungen.",
+              "label": "Reibung bremst Bewegungen.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Muskelkraft kann Dinge bewegen.",
+              "label": "Muskelkraft kann Dinge bewegen.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Schwerkraft zieht nach oben.",
+              "label": "Schwerkraft zieht nach oben.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Reibung macht alles schneller.",
+              "label": "Reibung macht alles schneller.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Kräfte haben keine Richtung.",
+              "label": "Kräfte haben keine Richtung.",
+              "bin": "stimmt_nicht"
+            }
+          ],
+          "answer": "stimmt:Schwerkraft zieht Gegenstände nach unten.,Reibung bremst Bewegungen.,Muskelkraft kann Dinge bewegen.|stimmt_nicht:Schwerkraft zieht nach oben.,Reibung macht alles schneller.,Kräfte haben keine Richtung."
+        },
+        {
+          "id": "su_k3_s03_t02",
+          "type": "teach_fill",
+          "prompt": "Welche Aussage über Kräfte und Bewegung stimmt?",
+          "spoken": "Welche Aussage über Kräfte und Bewegung stimmt?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Schwerkraft zieht nach oben.",
+            "Schwerkraft zieht Gegenstände nach unten.",
+            "Reibung macht alles schneller."
+          ],
+          "answer": "Schwerkraft zieht Gegenstände nach unten."
+        },
+        {
+          "id": "su_k3_s03_t03",
+          "type": "spot_error",
+          "prompt": "Finde den Fehler.",
+          "spoken": "Reibung macht Dinge schneller.",
+          "language": "de",
+          "choice_language": "de",
+          "tokens": [
+            "Reibung",
+            "macht",
+            "Dinge",
+            "schneller",
+            "."
+          ],
+          "wrong_index": 3,
+          "fix_choices": [
+            "langsamer",
+            "bunter",
+            "leichter"
+          ],
+          "answer": "3:langsamer"
+        },
+        {
+          "id": "su_k3_s03_t04",
+          "type": "numpad",
+          "prompt": "Wie viele Räder hat ein Fahrrad?",
+          "spoken": "Wie viele Räder hat ein Fahrrad?",
+          "language": "de",
+          "answer": "2"
+        },
+        {
+          "id": "su_k3_s03_t05",
+          "type": "choice",
+          "prompt": "Welche Aussage über Reibung stimmt?",
+          "spoken": "Welche Aussage über Reibung stimmt?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Auf Eis ist die Reibung besonders groß.",
+            "Reibung gibt es nur bei Autos.",
+            "Auf glattem Eis rutscht man leicht."
+          ],
+          "answer": "Auf glattem Eis rutscht man leicht."
+        },
+        {
+          "id": "su_k3_s03_t06",
+          "type": "teach_fill",
+          "prompt": "Was passt zum Thema Kräfte und Bewegung?",
+          "spoken": "Was passt zum Thema Kräfte und Bewegung?",
+          "info_title": "Forscherwissen",
+          "info": "Schwerkraft zieht Gegenstände nach unten. Reibung bremst Bewegungen. Muskelkraft kann Dinge bewegen. Kräfte haben eine Richtung.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Schwerkraft zieht nach oben.",
+            "Reibung macht alles schneller.",
+            "Reibung bremst Bewegungen."
+          ],
+          "answer": "Reibung bremst Bewegungen.",
+          "info_items": [
+            "Schwerkraft zieht Gegenstände nach unten.",
+            "Reibung bremst Bewegungen.",
+            "Muskelkraft kann Dinge bewegen.",
+            "Kräfte haben eine Richtung."
+          ]
+        },
+        {
+          "id": "su_k3_s03_t07",
+          "type": "learn_quiz",
+          "prompt": "Was hast du gelernt?",
+          "spoken": "Was hast du gelernt?",
+          "info_title": "Forscherwissen",
+          "info": "Schwerkraft zieht Gegenstände nach unten. Reibung bremst Bewegungen. Muskelkraft kann Dinge bewegen. Kräfte haben eine Richtung.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Schwerkraft zieht nach oben.",
+            "Muskelkraft kann Dinge bewegen.",
+            "Reibung macht alles schneller."
+          ],
+          "answer": "Muskelkraft kann Dinge bewegen.",
+          "info_items": [
+            "Schwerkraft zieht Gegenstände nach unten.",
+            "Reibung bremst Bewegungen.",
+            "Muskelkraft kann Dinge bewegen.",
+            "Kräfte haben eine Richtung."
+          ]
+        },
+        {
+          "id": "su_k3_s03_t08",
+          "type": "learn_quiz",
+          "prompt": "Welches Wissen passt?",
+          "spoken": "Welches Wissen passt?",
+          "info_title": "Forscherwissen",
+          "info": "Schwerkraft zieht Gegenstände nach unten. Reibung bremst Bewegungen. Muskelkraft kann Dinge bewegen. Kräfte haben eine Richtung.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Kräfte haben keine Richtung.",
+            "Schwerkraft zieht nach oben.",
+            "Kräfte haben eine Richtung."
+          ],
+          "answer": "Kräfte haben eine Richtung.",
+          "info_items": [
+            "Schwerkraft zieht Gegenstände nach unten.",
+            "Reibung bremst Bewegungen.",
+            "Muskelkraft kann Dinge bewegen.",
+            "Kräfte haben eine Richtung."
+          ]
+        },
+        {
+          "id": "su_k3_s03_t09",
+          "type": "learn_quiz",
+          "prompt": "Du lässt einen Ball los. Wohin fällt er?",
+          "spoken": "Du lässt einen Ball los. Wohin fällt er?",
+          "info_title": "Forscherwissen",
+          "info": "Schwerkraft zieht Gegenstände nach unten. Reibung bremst Bewegungen. Muskelkraft kann Dinge bewegen. Kräfte haben eine Richtung.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Nach oben.",
+            "Nach unten.",
+            "Er bleibt in der Luft stehen."
+          ],
+          "answer": "Nach unten.",
+          "info_items": [
+            "Schwerkraft zieht Gegenstände nach unten.",
+            "Reibung bremst Bewegungen.",
+            "Muskelkraft kann Dinge bewegen.",
+            "Kräfte haben eine Richtung."
+          ]
+        },
+        {
+          "id": "su_k3_s03_t10",
+          "type": "learn_quiz",
+          "prompt": "Ein Schlitten fährt vom Schnee auf eine Sandstelle. Was passiert?",
+          "spoken": "Ein Schlitten fährt vom Schnee auf eine Sandstelle. Was passiert?",
+          "info_title": "Forscherwissen",
+          "info": "Schwerkraft zieht Gegenstände nach unten. Reibung bremst Bewegungen. Muskelkraft kann Dinge bewegen. Kräfte haben eine Richtung.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Er wird schneller.",
+            "Er fliegt los.",
+            "Er wird langsamer."
+          ],
+          "answer": "Er wird langsamer.",
+          "info_items": [
+            "Schwerkraft zieht Gegenstände nach unten.",
+            "Reibung bremst Bewegungen.",
+            "Muskelkraft kann Dinge bewegen.",
+            "Kräfte haben eine Richtung."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "su_k3_s04",
+      "title": "Karten & Orientierung",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "su_k3_s04_t01",
+          "type": "sort_bins",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
+          "language": "de",
+          "choice_language": "de",
+          "passage": "Auf Karten ist Norden meist oben. Eine Legende erklärt Zeichen. Mit dem Maßstab kann man Entfernungen bestimmen.",
+          "bins": [
+            {
+              "id": "stimmt",
+              "label": "stimmt"
+            },
+            {
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Auf Karten ist Norden meist oben.",
+              "label": "Auf Karten ist Norden meist oben.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Eine Legende erklärt Zeichen.",
+              "label": "Eine Legende erklärt Zeichen.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Mit dem Maßstab kann man Entfernungen bestimmen.",
+              "label": "Mit dem Maßstab kann man Entfernungen bestimmen.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Auf Karten ist Süden immer oben.",
+              "label": "Auf Karten ist Süden immer oben.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Eine Legende ist ein Weg.",
+              "label": "Eine Legende ist ein Weg.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Ein Kompass zeigt die Uhrzeit.",
+              "label": "Ein Kompass zeigt die Uhrzeit.",
+              "bin": "stimmt_nicht"
+            }
+          ],
+          "answer": "stimmt:Auf Karten ist Norden meist oben.,Eine Legende erklärt Zeichen.,Mit dem Maßstab kann man Entfernungen bestimmen.|stimmt_nicht:Auf Karten ist Süden immer oben.,Eine Legende ist ein Weg.,Ein Kompass zeigt die Uhrzeit."
+        },
+        {
+          "id": "su_k3_s04_t02",
+          "type": "teach_fill",
+          "prompt": "Welche Aussage über Karten stimmt?",
+          "spoken": "Welche Aussage über Karten stimmt?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Auf Karten ist Süden immer oben.",
+            "Eine Legende ist ein Weg.",
+            "Auf Karten ist Norden meist oben."
+          ],
+          "answer": "Auf Karten ist Norden meist oben."
+        },
+        {
+          "id": "su_k3_s04_t03",
+          "type": "spot_error",
+          "prompt": "Finde den Fehler.",
+          "spoken": "Norden ist auf Karten meist unten.",
+          "language": "de",
+          "choice_language": "de",
+          "tokens": [
+            "Norden",
+            "ist",
+            "auf",
+            "Karten",
+            "meist",
+            "unten",
+            "."
+          ],
+          "wrong_index": 5,
+          "fix_choices": [
+            "oben",
+            "links",
+            "rechts"
+          ],
+          "answer": "5:oben"
+        },
+        {
+          "id": "su_k3_s04_t04",
+          "type": "choice",
+          "prompt": "In welcher Himmelsrichtung geht die Sonne auf?",
+          "spoken": "In welcher Himmelsrichtung geht die Sonne auf?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Im Westen.",
+            "Im Osten.",
+            "Im Norden."
+          ],
+          "answer": "Im Osten."
+        },
+        {
+          "id": "su_k3_s04_t05",
+          "type": "choice",
+          "prompt": "Wie zeigt eine Karte ein Gebiet?",
+          "spoken": "Wie zeigt eine Karte ein Gebiet?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Größer als in echt.",
+            "Genauso groß wie in echt.",
+            "Verkleinert."
+          ],
+          "answer": "Verkleinert."
+        },
+        {
+          "id": "su_k3_s04_t06",
+          "type": "teach_fill",
+          "prompt": "Was passt zum Thema Karten und Orientierung?",
+          "spoken": "Was passt zum Thema Karten und Orientierung?",
+          "info_title": "Forscherwissen",
+          "info": "Auf Karten ist Norden meist oben. Eine Legende erklärt Zeichen. Mit dem Maßstab kann man Entfernungen bestimmen. Ein Kompass zeigt die Himmelsrichtungen.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Eine Legende ist ein Weg.",
+            "Eine Legende erklärt Zeichen.",
+            "Auf Karten ist Süden immer oben."
+          ],
+          "answer": "Eine Legende erklärt Zeichen.",
+          "info_items": [
+            "Auf Karten ist Norden meist oben.",
+            "Eine Legende erklärt Zeichen.",
+            "Mit dem Maßstab kann man Entfernungen bestimmen.",
+            "Ein Kompass zeigt die Himmelsrichtungen."
+          ]
+        },
+        {
+          "id": "su_k3_s04_t07",
+          "type": "learn_quiz",
+          "prompt": "Was hast du gelernt?",
+          "spoken": "Was hast du gelernt?",
+          "info_title": "Forscherwissen",
+          "info": "Auf Karten ist Norden meist oben. Eine Legende erklärt Zeichen. Mit dem Maßstab kann man Entfernungen bestimmen. Ein Kompass zeigt die Himmelsrichtungen.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Auf Karten ist Süden immer oben.",
+            "Mit dem Maßstab kann man Entfernungen bestimmen.",
+            "Eine Legende ist ein Weg."
+          ],
+          "answer": "Mit dem Maßstab kann man Entfernungen bestimmen.",
+          "info_items": [
+            "Auf Karten ist Norden meist oben.",
+            "Eine Legende erklärt Zeichen.",
+            "Mit dem Maßstab kann man Entfernungen bestimmen.",
+            "Ein Kompass zeigt die Himmelsrichtungen."
+          ]
+        },
+        {
+          "id": "su_k3_s04_t08",
+          "type": "learn_quiz",
+          "prompt": "Welches Wissen passt?",
+          "spoken": "Welches Wissen passt?",
+          "info_title": "Forscherwissen",
+          "info": "Auf Karten ist Norden meist oben. Eine Legende erklärt Zeichen. Mit dem Maßstab kann man Entfernungen bestimmen. Ein Kompass zeigt die Himmelsrichtungen.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Kompass zeigt die Uhrzeit.",
+            "Auf Karten ist Süden immer oben.",
+            "Ein Kompass zeigt die Himmelsrichtungen."
+          ],
+          "answer": "Ein Kompass zeigt die Himmelsrichtungen.",
+          "info_items": [
+            "Auf Karten ist Norden meist oben.",
+            "Eine Legende erklärt Zeichen.",
+            "Mit dem Maßstab kann man Entfernungen bestimmen.",
+            "Ein Kompass zeigt die Himmelsrichtungen."
+          ]
+        },
+        {
+          "id": "su_k3_s04_t09",
+          "type": "learn_quiz",
+          "prompt": "Auf der Karte ist ein Zeichen, das du nicht kennst. Wo schaust du nach?",
+          "spoken": "Auf der Karte ist ein Zeichen, das du nicht kennst. Wo schaust du nach?",
+          "info_title": "Forscherwissen",
+          "info": "Auf Karten ist Norden meist oben. Eine Legende erklärt Zeichen. Mit dem Maßstab kann man Entfernungen bestimmen. Ein Kompass zeigt die Himmelsrichtungen.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Auf dem Kompass.",
+            "In der Legende.",
+            "Auf der Uhr."
+          ],
+          "answer": "In der Legende.",
+          "info_items": [
+            "Auf Karten ist Norden meist oben.",
+            "Eine Legende erklärt Zeichen.",
+            "Mit dem Maßstab kann man Entfernungen bestimmen.",
+            "Ein Kompass zeigt die Himmelsrichtungen."
+          ]
+        },
+        {
+          "id": "su_k3_s04_t10",
+          "type": "learn_quiz",
+          "prompt": "Du schaust nach Norden. Welche Himmelsrichtung ist hinter dir?",
+          "spoken": "Du schaust nach Norden. Welche Himmelsrichtung ist hinter dir?",
+          "info_title": "Forscherwissen",
+          "info": "Auf Karten ist Norden meist oben. Eine Legende erklärt Zeichen. Mit dem Maßstab kann man Entfernungen bestimmen. Ein Kompass zeigt die Himmelsrichtungen.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Osten",
+            "Westen",
+            "Süden"
+          ],
+          "answer": "Süden",
+          "info_items": [
+            "Auf Karten ist Norden meist oben.",
+            "Eine Legende erklärt Zeichen.",
+            "Mit dem Maßstab kann man Entfernungen bestimmen.",
+            "Ein Kompass zeigt die Himmelsrichtungen."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "su_k3_s05",
+      "title": "Berufe & Wirtschaft",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "su_k3_s05_t01",
+          "type": "sort_bins",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
+          "language": "de",
+          "choice_language": "de",
+          "passage": "Ein Arzt untersucht Kranke. Ein Bäcker backt Brot. Die Feuerwehr hilft bei Bränden. Ein Bauer erntet Getreide.",
+          "bins": [
+            {
+              "id": "stimmt",
+              "label": "stimmt"
+            },
+            {
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Ein Arzt untersucht Kranke.",
+              "label": "Ein Arzt untersucht Kranke.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Ein Bäcker backt Brot.",
+              "label": "Ein Bäcker backt Brot.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Die Feuerwehr hilft bei Bränden.",
+              "label": "Die Feuerwehr hilft bei Bränden.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Ein Bäcker löscht Brände.",
+              "label": "Ein Bäcker löscht Brände.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Ein Arzt backt Brot.",
+              "label": "Ein Arzt backt Brot.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Ein Bauer fliegt ein Flugzeug.",
+              "label": "Ein Bauer fliegt ein Flugzeug.",
+              "bin": "stimmt_nicht"
+            }
+          ],
+          "answer": "stimmt:Ein Arzt untersucht Kranke.,Ein Bäcker backt Brot.,Die Feuerwehr hilft bei Bränden.|stimmt_nicht:Ein Bäcker löscht Brände.,Ein Arzt backt Brot.,Ein Bauer fliegt ein Flugzeug."
+        },
+        {
+          "id": "su_k3_s05_t02",
+          "type": "teach_fill",
+          "prompt": "Welche Aussage über Berufe stimmt?",
+          "spoken": "Welche Aussage über Berufe stimmt?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Bäcker löscht Brände.",
+            "Ein Arzt untersucht Kranke.",
+            "Ein Arzt backt Brot."
+          ],
+          "answer": "Ein Arzt untersucht Kranke."
+        },
+        {
+          "id": "su_k3_s05_t03",
+          "type": "choice",
+          "prompt": "Welche Aussage über Arbeit und Geld stimmt?",
+          "spoken": "Welche Aussage über Arbeit und Geld stimmt?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Im Geschäft bekommt man alles umsonst.",
+            "Viele Menschen bekommen für ihre Arbeit Geld.",
+            "Geld wächst auf Bäumen."
+          ],
+          "answer": "Viele Menschen bekommen für ihre Arbeit Geld."
+        },
+        {
+          "id": "su_k3_s05_t04",
+          "type": "choice",
+          "prompt": "Woraus wird das Mehl für das Brot gemacht?",
+          "spoken": "Woraus wird das Mehl für das Brot gemacht?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Aus Sand.",
+            "Aus Milch.",
+            "Aus gemahlenem Getreide."
+          ],
+          "answer": "Aus gemahlenem Getreide."
+        },
+        {
+          "id": "su_k3_s05_t05",
+          "type": "choice",
+          "prompt": "Wen erreichst du im Notfall unter der Nummer 112?",
+          "spoken": "Wen erreichst du im Notfall unter der Nummer 112?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Den Bäcker.",
+            "Die Feuerwehr und den Rettungsdienst.",
+            "Die Post."
+          ],
+          "answer": "Die Feuerwehr und den Rettungsdienst."
+        },
+        {
+          "id": "su_k3_s05_t06",
+          "type": "teach_fill",
+          "prompt": "Was passt zum Thema Berufe und Wirtschaft?",
+          "spoken": "Was passt zum Thema Berufe und Wirtschaft?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Arzt untersucht Kranke. Ein Bäcker backt Brot. Die Feuerwehr hilft bei Bränden. Ein Bauer erntet Getreide.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Bäcker löscht Brände.",
+            "Ein Arzt backt Brot.",
+            "Ein Bäcker backt Brot."
+          ],
+          "answer": "Ein Bäcker backt Brot.",
+          "info_items": [
+            "Ein Arzt untersucht Kranke.",
+            "Ein Bäcker backt Brot.",
+            "Die Feuerwehr hilft bei Bränden.",
+            "Ein Bauer erntet Getreide."
+          ]
+        },
+        {
+          "id": "su_k3_s05_t07",
+          "type": "learn_quiz",
+          "prompt": "Was hast du gelernt?",
+          "spoken": "Was hast du gelernt?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Arzt untersucht Kranke. Ein Bäcker backt Brot. Die Feuerwehr hilft bei Bränden. Ein Bauer erntet Getreide.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Bäcker löscht Brände.",
+            "Ein Arzt backt Brot.",
+            "Die Feuerwehr hilft bei Bränden."
+          ],
+          "answer": "Die Feuerwehr hilft bei Bränden.",
+          "info_items": [
+            "Ein Arzt untersucht Kranke.",
+            "Ein Bäcker backt Brot.",
+            "Die Feuerwehr hilft bei Bränden.",
+            "Ein Bauer erntet Getreide."
+          ]
+        },
+        {
+          "id": "su_k3_s05_t08",
+          "type": "learn_quiz",
+          "prompt": "Welches Wissen passt?",
+          "spoken": "Welches Wissen passt?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Arzt untersucht Kranke. Ein Bäcker backt Brot. Die Feuerwehr hilft bei Bränden. Ein Bauer erntet Getreide.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Bauer fliegt ein Flugzeug.",
+            "Ein Bauer erntet Getreide.",
+            "Ein Bäcker löscht Brände."
+          ],
+          "answer": "Ein Bauer erntet Getreide.",
+          "info_items": [
+            "Ein Arzt untersucht Kranke.",
+            "Ein Bäcker backt Brot.",
+            "Die Feuerwehr hilft bei Bränden.",
+            "Ein Bauer erntet Getreide."
+          ]
+        },
+        {
+          "id": "su_k3_s05_t09",
+          "type": "learn_quiz",
+          "prompt": "Lena ist krank. Wer untersucht sie?",
+          "spoken": "Lena ist krank. Wer untersucht sie?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Arzt untersucht Kranke. Ein Bäcker backt Brot. Die Feuerwehr hilft bei Bränden. Ein Bauer erntet Getreide.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Bäcker.",
+            "Ein Arzt.",
+            "Ein Bauer."
+          ],
+          "answer": "Ein Arzt.",
+          "info_items": [
+            "Ein Arzt untersucht Kranke.",
+            "Ein Bäcker backt Brot.",
+            "Die Feuerwehr hilft bei Bränden.",
+            "Ein Bauer erntet Getreide."
+          ]
+        },
+        {
+          "id": "su_k3_s05_t10",
+          "type": "learn_quiz",
+          "prompt": "Wer arbeitet zuerst, damit es Brot gibt?",
+          "spoken": "Wer arbeitet zuerst, damit es Brot gibt?",
+          "info_title": "Forscherwissen",
+          "info": "Ein Arzt untersucht Kranke. Ein Bäcker backt Brot. Die Feuerwehr hilft bei Bränden. Ein Bauer erntet Getreide.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Der Bäcker.",
+            "Der Verkäufer.",
+            "Der Bauer."
+          ],
+          "answer": "Der Bauer.",
+          "info_items": [
+            "Ein Arzt untersucht Kranke.",
+            "Ein Bäcker backt Brot.",
+            "Die Feuerwehr hilft bei Bränden.",
+            "Ein Bauer erntet Getreide."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "su_k3_s06",
+      "title": "Recycling & Klima",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "su_k3_s06_t01",
+          "type": "sort_bins",
+          "prompt": "Sortiere den Abfall.",
+          "spoken": "Sortiere den Abfall.",
+          "language": "de",
+          "choice_language": "de",
+          "bins": [
+            {
+              "id": "papier",
+              "label": "Papier"
+            },
+            {
+              "id": "plastik",
+              "label": "Plastik"
+            },
+            {
+              "id": "glas",
+              "label": "Glas"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Zeitung",
+              "label": "Zeitung",
+              "bin": "papier"
+            },
+            {
+              "value": "Karton",
+              "label": "Karton",
+              "bin": "papier"
+            },
+            {
+              "value": "Joghurtbecher",
+              "label": "Joghurtbecher",
+              "bin": "plastik"
+            },
+            {
+              "value": "Folie",
+              "label": "Folie",
+              "bin": "plastik"
+            },
+            {
+              "value": "Glasflasche",
+              "label": "Glasflasche",
+              "bin": "glas"
+            },
+            {
+              "value": "Marmeladenglas",
+              "label": "Marmeladenglas",
+              "bin": "glas"
+            }
+          ],
+          "answer": "papier:Zeitung,Karton|plastik:Joghurtbecher,Folie|glas:Glasflasche,Marmeladenglas"
+        },
+        {
+          "id": "su_k3_s06_t02",
+          "type": "teach_fill",
+          "prompt": "Welche Aussage über Recycling stimmt?",
+          "spoken": "Welche Aussage über Recycling stimmt?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Plastik verschwindet von selbst.",
+            "Recycling erzeugt nur Müll.",
+            "Papier kann recycelt werden."
+          ],
+          "answer": "Papier kann recycelt werden."
+        },
+        {
+          "id": "su_k3_s06_t03",
+          "type": "story",
+          "prompt": "Bringe die Schritte beim Papier-Recycling in die richtige Reihenfolge.",
+          "spoken": "Bringe die Schritte beim Papier-Recycling in die richtige Reihenfolge.",
+          "language": "de",
+          "choice_language": "de",
+          "cards": [
+            {
+              "value": "Altpapier wird gesammelt.",
+              "label": "Altpapier wird gesammelt."
+            },
+            {
+              "value": "Das Altpapier wird sortiert.",
+              "label": "Das Altpapier wird sortiert."
+            },
+            {
+              "value": "Daraus wird neues Papier gemacht.",
+              "label": "Daraus wird neues Papier gemacht."
+            },
+            {
+              "value": "Ein neues Heft entsteht.",
+              "label": "Ein neues Heft entsteht."
+            }
+          ],
+          "questions": [
+            {
+              "prompt": "Was passiert zuerst?",
+              "choices": [
+                "Das neue Heft wird verkauft.",
+                "Das Altpapier wird gesammelt."
+              ],
+              "answer": "Das Altpapier wird gesammelt."
+            }
+          ],
+          "answer": "Altpapier wird gesammelt.>Das Altpapier wird sortiert.>Daraus wird neues Papier gemacht.>Ein neues Heft entsteht.|Das Altpapier wird gesammelt."
+        },
+        {
+          "id": "su_k3_s06_t04",
+          "type": "choice",
+          "prompt": "Welche Aussage über das Klima stimmt?",
+          "spoken": "Welche Aussage über das Klima stimmt?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Autofahren schont das Klima mehr als Radfahren.",
+            "Fahrräder brauchen Benzin.",
+            "Radfahren schont das Klima mehr als Autofahren."
+          ],
+          "answer": "Radfahren schont das Klima mehr als Autofahren."
+        },
+        {
+          "id": "su_k3_s06_t05",
+          "type": "choice",
+          "prompt": "Was bedeutet Recycling?",
+          "spoken": "Was bedeutet Recycling?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Müll wird ins Meer gekippt.",
+            "Aus alten Stoffen wird etwas Neues gemacht.",
+            "Alles wird verbrannt."
+          ],
+          "answer": "Aus alten Stoffen wird etwas Neues gemacht."
+        },
+        {
+          "id": "su_k3_s06_t06",
+          "type": "teach_fill",
+          "prompt": "Was passt zum Thema Recycling und Klima?",
+          "spoken": "Was passt zum Thema Recycling und Klima?",
+          "info_title": "Forscherwissen",
+          "info": "Papier kann recycelt werden. Glas kann eingeschmolzen werden. Plastikmüll belastet die Umwelt. Energie sparen schützt das Klima.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Plastik verschwindet von selbst.",
+            "Recycling erzeugt nur Müll.",
+            "Glas kann eingeschmolzen werden."
+          ],
+          "answer": "Glas kann eingeschmolzen werden.",
+          "info_items": [
+            "Papier kann recycelt werden.",
+            "Glas kann eingeschmolzen werden.",
+            "Plastikmüll belastet die Umwelt.",
+            "Energie sparen schützt das Klima."
+          ]
+        },
+        {
+          "id": "su_k3_s06_t07",
+          "type": "learn_quiz",
+          "prompt": "Was hast du gelernt?",
+          "spoken": "Was hast du gelernt?",
+          "info_title": "Forscherwissen",
+          "info": "Papier kann recycelt werden. Glas kann eingeschmolzen werden. Plastikmüll belastet die Umwelt. Energie sparen schützt das Klima.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Plastik verschwindet von selbst.",
+            "Plastikmüll belastet die Umwelt.",
+            "Recycling erzeugt nur Müll."
+          ],
+          "answer": "Plastikmüll belastet die Umwelt.",
+          "info_items": [
+            "Papier kann recycelt werden.",
+            "Glas kann eingeschmolzen werden.",
+            "Plastikmüll belastet die Umwelt.",
+            "Energie sparen schützt das Klima."
+          ]
+        },
+        {
+          "id": "su_k3_s06_t08",
+          "type": "learn_quiz",
+          "prompt": "Welches Wissen passt?",
+          "spoken": "Welches Wissen passt?",
+          "info_title": "Forscherwissen",
+          "info": "Papier kann recycelt werden. Glas kann eingeschmolzen werden. Plastikmüll belastet die Umwelt. Energie sparen schützt das Klima.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Energie sparen schadet dem Klima.",
+            "Plastik verschwindet von selbst.",
+            "Energie sparen schützt das Klima."
+          ],
+          "answer": "Energie sparen schützt das Klima.",
+          "info_items": [
+            "Papier kann recycelt werden.",
+            "Glas kann eingeschmolzen werden.",
+            "Plastikmüll belastet die Umwelt.",
+            "Energie sparen schützt das Klima."
+          ]
+        },
+        {
+          "id": "su_k3_s06_t09",
+          "type": "learn_quiz",
+          "prompt": "Wie kannst du zu Hause Energie sparen?",
+          "spoken": "Wie kannst du zu Hause Energie sparen?",
+          "info_title": "Forscherwissen",
+          "info": "Papier kann recycelt werden. Glas kann eingeschmolzen werden. Plastikmüll belastet die Umwelt. Energie sparen schützt das Klima.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Das Fenster offen lassen, wenn die Heizung läuft.",
+            "Das Licht ausschalten, wenn du den Raum verlässt.",
+            "Den Fernseher den ganzen Tag anlassen."
+          ],
+          "answer": "Das Licht ausschalten, wenn du den Raum verlässt.",
+          "info_items": [
+            "Papier kann recycelt werden.",
+            "Glas kann eingeschmolzen werden.",
+            "Plastikmüll belastet die Umwelt.",
+            "Energie sparen schützt das Klima."
+          ]
+        },
+        {
+          "id": "su_k3_s06_t10",
+          "type": "learn_quiz",
+          "prompt": "Was hilft gegen Plastikmüll?",
+          "spoken": "Was hilft gegen Plastikmüll?",
+          "info_title": "Forscherwissen",
+          "info": "Papier kann recycelt werden. Glas kann eingeschmolzen werden. Plastikmüll belastet die Umwelt. Energie sparen schützt das Klima.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Für jeden Einkauf eine neue Plastiktüte nehmen.",
+            "Plastik in den Wald werfen.",
+            "Eine Stofftasche zum Einkaufen mitnehmen."
+          ],
+          "answer": "Eine Stofftasche zum Einkaufen mitnehmen.",
+          "info_items": [
+            "Papier kann recycelt werden.",
+            "Glas kann eingeschmolzen werden.",
+            "Plastikmüll belastet die Umwelt.",
+            "Energie sparen schützt das Klima."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "su_k3_s07",
+      "title": "Auto-Teile an die richtige Stelle",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "su_k3_s07_t01",
+          "type": "place_parts",
+          "prompt": "Baue das Auto zusammen.",
+          "spoken": "Ziehe die Teile an die richtige Stelle am Auto.",
+          "answer": "karosserie:karosserie|motor:motor|rad_hinten:rad_hinten|rad_vorne:rad_vorne|scheinwerfer:scheinwerfer",
+          "board_image": "res://assets/ui/place/car/board_car.png",
+          "board_aspect": 1.6,
+          "show_ghosts": true,
+          "pieces": [
+            {
+              "id": "karosserie",
+              "label": "Karosserie",
+              "image": "res://assets/ui/place/car/body.png"
+            },
+            {
+              "id": "rad_hinten",
+              "label": "Hinterrad",
+              "image": "res://assets/ui/place/car/wheel.png"
+            },
+            {
+              "id": "rad_vorne",
+              "label": "Vorderrad",
+              "image": "res://assets/ui/place/car/wheel.png"
+            },
+            {
+              "id": "motor",
+              "label": "Motor",
+              "image": "res://assets/ui/place/car/motor.png"
+            },
+            {
+              "id": "scheinwerfer",
+              "label": "Scheinwerfer",
+              "image": "res://assets/ui/place/car/headlight.png"
+            }
+          ],
+          "slots": [
+            {
+              "id": "karosserie",
+              "label": "Karosserie",
+              "rect": [
+                0.21875,
+                0.275,
+                0.5625,
+                0.4
+              ],
+              "piece": "karosserie"
+            },
+            {
+              "id": "rad_hinten",
+              "label": "Hinterrad",
+              "rect": [
+                0.2734375,
+                0.6125,
+                0.140625,
+                0.225
+              ],
+              "piece": "rad_hinten"
+            },
+            {
+              "id": "rad_vorne",
+              "label": "Vorderrad",
+              "rect": [
+                0.578125,
+                0.6125,
+                0.140625,
+                0.225
+              ],
+              "piece": "rad_vorne"
+            },
+            {
+              "id": "motor",
+              "label": "Motor",
+              "rect": [
+                0.625,
+                0.45,
+                0.11,
+                0.145
+              ],
+              "piece": "motor"
+            },
+            {
+              "id": "scheinwerfer",
+              "label": "Scheinwerfer",
+              "rect": [
+                0.734375,
+                0.55,
+                0.046875,
+                0.06
+              ],
+              "piece": "scheinwerfer"
+            }
+          ],
+          "prefilled": [],
+          "explanation": "Der Motor sitzt vorne und treibt die Räder an. Die Räder rollen auf der Straße. Die Scheinwerfer leuchten nach vorne. Die Karosserie schützt alle Teile."
+        },
+        {
+          "id": "su_k3_s07_t02",
+          "type": "place_parts",
+          "prompt": "Die Karosserie steht. Setze Räder, Motor und Licht ein.",
+          "spoken": "Die Karosserie ist schon da. Setze die beiden Räder, den Motor und den Scheinwerfer ein.",
+          "answer": "karosserie:karosserie|motor:motor|rad_hinten:rad_hinten|rad_vorne:rad_vorne|scheinwerfer:scheinwerfer",
+          "board_image": "res://assets/ui/place/car/board_car.png",
+          "board_aspect": 1.6,
+          "show_ghosts": true,
+          "pieces": [
+            {
+              "id": "karosserie",
+              "label": "Karosserie",
+              "image": "res://assets/ui/place/car/body.png"
+            },
+            {
+              "id": "rad_hinten",
+              "label": "Hinterrad",
+              "image": "res://assets/ui/place/car/wheel.png"
+            },
+            {
+              "id": "rad_vorne",
+              "label": "Vorderrad",
+              "image": "res://assets/ui/place/car/wheel.png"
+            },
+            {
+              "id": "motor",
+              "label": "Motor",
+              "image": "res://assets/ui/place/car/motor.png"
+            },
+            {
+              "id": "scheinwerfer",
+              "label": "Scheinwerfer",
+              "image": "res://assets/ui/place/car/headlight.png"
+            }
+          ],
+          "slots": [
+            {
+              "id": "karosserie",
+              "label": "Karosserie",
+              "rect": [
+                0.21875,
+                0.275,
+                0.5625,
+                0.4
+              ],
+              "piece": "karosserie"
+            },
+            {
+              "id": "rad_hinten",
+              "label": "Hinterrad",
+              "rect": [
+                0.2734375,
+                0.6125,
+                0.140625,
+                0.225
+              ],
+              "piece": "rad_hinten"
+            },
+            {
+              "id": "rad_vorne",
+              "label": "Vorderrad",
+              "rect": [
+                0.578125,
+                0.6125,
+                0.140625,
+                0.225
+              ],
+              "piece": "rad_vorne"
+            },
+            {
+              "id": "motor",
+              "label": "Motor",
+              "rect": [
+                0.625,
+                0.45,
+                0.11,
+                0.145
+              ],
+              "piece": "motor"
+            },
+            {
+              "id": "scheinwerfer",
+              "label": "Scheinwerfer",
+              "rect": [
+                0.734375,
+                0.55,
+                0.046875,
+                0.06
+              ],
+              "piece": "scheinwerfer"
+            }
+          ],
+          "prefilled": [
+            "karosserie"
+          ],
+          "explanation": "Der Motor sitzt vorne und treibt die Räder an. Die Räder rollen auf der Straße. Die Scheinwerfer leuchten nach vorne. Die Karosserie schützt alle Teile."
+        },
+        {
+          "id": "su_k3_s07_t03",
+          "type": "place_parts",
+          "prompt": "Die Räder sind schon da. Setze den Rest ein.",
+          "spoken": "Die Räder sind schon da. Setze Karosserie, Motor und Scheinwerfer ein.",
+          "answer": "karosserie:karosserie|motor:motor|rad_hinten:rad_hinten|rad_vorne:rad_vorne|scheinwerfer:scheinwerfer",
+          "board_image": "res://assets/ui/place/car/board_car.png",
+          "board_aspect": 1.6,
+          "show_ghosts": true,
+          "pieces": [
+            {
+              "id": "karosserie",
+              "label": "Karosserie",
+              "image": "res://assets/ui/place/car/body.png"
+            },
+            {
+              "id": "rad_hinten",
+              "label": "Hinterrad",
+              "image": "res://assets/ui/place/car/wheel.png"
+            },
+            {
+              "id": "rad_vorne",
+              "label": "Vorderrad",
+              "image": "res://assets/ui/place/car/wheel.png"
+            },
+            {
+              "id": "motor",
+              "label": "Motor",
+              "image": "res://assets/ui/place/car/motor.png"
+            },
+            {
+              "id": "scheinwerfer",
+              "label": "Scheinwerfer",
+              "image": "res://assets/ui/place/car/headlight.png"
+            }
+          ],
+          "slots": [
+            {
+              "id": "karosserie",
+              "label": "Karosserie",
+              "rect": [
+                0.21875,
+                0.275,
+                0.5625,
+                0.4
+              ],
+              "piece": "karosserie"
+            },
+            {
+              "id": "rad_hinten",
+              "label": "Hinterrad",
+              "rect": [
+                0.2734375,
+                0.6125,
+                0.140625,
+                0.225
+              ],
+              "piece": "rad_hinten"
+            },
+            {
+              "id": "rad_vorne",
+              "label": "Vorderrad",
+              "rect": [
+                0.578125,
+                0.6125,
+                0.140625,
+                0.225
+              ],
+              "piece": "rad_vorne"
+            },
+            {
+              "id": "motor",
+              "label": "Motor",
+              "rect": [
+                0.625,
+                0.45,
+                0.11,
+                0.145
+              ],
+              "piece": "motor"
+            },
+            {
+              "id": "scheinwerfer",
+              "label": "Scheinwerfer",
+              "rect": [
+                0.734375,
+                0.55,
+                0.046875,
+                0.06
+              ],
+              "piece": "scheinwerfer"
+            }
+          ],
+          "prefilled": [
+            "rad_hinten",
+            "rad_vorne"
+          ],
+          "explanation": "Der Motor sitzt vorne und treibt die Räder an. Die Räder rollen auf der Straße. Die Scheinwerfer leuchten nach vorne. Die Karosserie schützt alle Teile."
+        },
+        {
+          "id": "su_k3_s07_t04",
+          "type": "place_parts",
+          "prompt": "Motor und Licht sind schon da. Setze den Rest ein.",
+          "spoken": "Motor und Scheinwerfer sind schon da. Setze die Karosserie und die beiden Räder ein.",
+          "answer": "karosserie:karosserie|motor:motor|rad_hinten:rad_hinten|rad_vorne:rad_vorne|scheinwerfer:scheinwerfer",
+          "board_image": "res://assets/ui/place/car/board_car.png",
+          "board_aspect": 1.6,
+          "show_ghosts": true,
+          "pieces": [
+            {
+              "id": "karosserie",
+              "label": "Karosserie",
+              "image": "res://assets/ui/place/car/body.png"
+            },
+            {
+              "id": "rad_hinten",
+              "label": "Hinterrad",
+              "image": "res://assets/ui/place/car/wheel.png"
+            },
+            {
+              "id": "rad_vorne",
+              "label": "Vorderrad",
+              "image": "res://assets/ui/place/car/wheel.png"
+            },
+            {
+              "id": "motor",
+              "label": "Motor",
+              "image": "res://assets/ui/place/car/motor.png"
+            },
+            {
+              "id": "scheinwerfer",
+              "label": "Scheinwerfer",
+              "image": "res://assets/ui/place/car/headlight.png"
+            }
+          ],
+          "slots": [
+            {
+              "id": "karosserie",
+              "label": "Karosserie",
+              "rect": [
+                0.21875,
+                0.275,
+                0.5625,
+                0.4
+              ],
+              "piece": "karosserie"
+            },
+            {
+              "id": "rad_hinten",
+              "label": "Hinterrad",
+              "rect": [
+                0.2734375,
+                0.6125,
+                0.140625,
+                0.225
+              ],
+              "piece": "rad_hinten"
+            },
+            {
+              "id": "rad_vorne",
+              "label": "Vorderrad",
+              "rect": [
+                0.578125,
+                0.6125,
+                0.140625,
+                0.225
+              ],
+              "piece": "rad_vorne"
+            },
+            {
+              "id": "motor",
+              "label": "Motor",
+              "rect": [
+                0.625,
+                0.45,
+                0.11,
+                0.145
+              ],
+              "piece": "motor"
+            },
+            {
+              "id": "scheinwerfer",
+              "label": "Scheinwerfer",
+              "rect": [
+                0.734375,
+                0.55,
+                0.046875,
+                0.06
+              ],
+              "piece": "scheinwerfer"
+            }
+          ],
+          "prefilled": [
+            "motor",
+            "scheinwerfer"
+          ],
+          "explanation": "Der Motor sitzt vorne und treibt die Räder an. Die Räder rollen auf der Straße. Die Scheinwerfer leuchten nach vorne. Die Karosserie schützt alle Teile."
+        },
+        {
+          "id": "su_k3_s07_t05",
+          "type": "choice",
+          "prompt": "Was macht der Motor?",
+          "spoken": "Was macht der Motor?",
+          "answer": "Er treibt die Räder an.",
+          "choices": [
+            "Er lenkt das Auto.",
+            "Er leuchtet nachts.",
+            "Er treibt die Räder an."
+          ]
+        },
+        {
+          "id": "su_k3_s07_t06",
+          "type": "choice",
+          "prompt": "Womit lenkt man ein Auto?",
+          "spoken": "Womit lenkt man ein Auto?",
+          "answer": "Lenkrad",
+          "choices": [
+            "Scheinwerfer",
+            "Kofferraum",
+            "Lenkrad"
+          ]
+        },
+        {
+          "id": "su_k3_s07_t07",
+          "type": "choice",
+          "prompt": "Welches Teil leuchtet nachts vorne am Auto?",
+          "spoken": "Welches Teil leuchtet nachts vorne am Auto?",
+          "answer": "Scheinwerfer",
+          "choices": [
+            "Räder",
+            "Motor",
+            "Scheinwerfer"
+          ]
+        },
+        {
+          "id": "su_k3_s07_t08",
+          "type": "numpad",
+          "prompt": "Wie viele Räder hat ein Auto?",
+          "spoken": "Wie viele Räder hat ein Auto?",
+          "answer": "4"
+        },
+        {
+          "id": "su_k3_s07_t09",
+          "type": "order",
+          "prompt": "Wie fährst du sicher im Auto mit?",
+          "spoken": "Steige ein. Schnalle dich an. Dann geht es los.",
+          "answer": "Einsteigen → Anschnallen → Losfahren",
+          "tiles": [
+            "Einsteigen",
+            "Anschnallen",
+            "Losfahren"
+          ],
+          "joiner": " → "
+        },
+        {
+          "id": "su_k3_s07_t10",
+          "type": "choice",
+          "prompt": "Was braucht ein Auto zum Fahren?",
+          "spoken": "Was braucht ein Auto zum Fahren?",
+          "answer": "Kraftstoff oder Strom",
+          "choices": [
+            "Nur Wasser",
+            "Kraftstoff oder Strom",
+            "Nur Luft"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,427 @@
+{
+	"id": "medien",
+	"type": "wimmel",
+	"wimmel_version": 1,
+	"title": "Medienwerkstatt",
+	"grade": 3,
+	"subject": "fill_sachunterricht",
+	"language": "de",
+	"scene_image": "res://assets/wimmel/scenes/medien.webp",
+	"image_size": [
+		2560,
+		1534
+	],
+	"prompt": "Entdecke die Medienwerkstatt: Filme, Bücher, Radio und Internet.",
+	"spoken": "Entdecke die Medienwerkstatt: Filme, Bücher, Radio und Internet.",
+	"hint": "Du kannst das Bild verschieben, zoomen und die Ziele unten groß ansehen.",
+	"answer": "wimmel",
+	"items": [
+		{
+			"id": "film_camera",
+			"label": "die Filmkamera",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.092,
+					0.3,
+					0.078,
+					0.262
+				]
+			},
+			"tags": [
+				"medien",
+				"werkzeug"
+			],
+			"fact": "Mit einer Filmkamera werden Bilder aufgenommen. Die Kamera steht fest auf einem Stativ mit drei Beinen.",
+			"fact_more": "Beim Filmen schaut man durch den Sucher. Der Kameramann oder die Kamerafrau wählt den Bildausschnitt.",
+			"wrong_hint": "",
+			"sound": "res://assets/audio/wimmel/wimmel_filmkamera.ogg"
+		},
+		{
+			"id": "clapperboard",
+			"label": "die Filmklappe",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.183,
+					0.42,
+					0.056,
+					0.075
+				]
+			},
+			"tags": [
+				"medien",
+				"film"
+			],
+			"fact": "Mit der Filmklappe werden Szenen im Film markiert. Das laute Klappen hilft beim späteren Schneiden.",
+			"fact_more": "Auf der Klappe stehen sonst Szenennummern. In diesem Bild ist die Tafel noch leer.",
+			"wrong_hint": "",
+			"sound": "res://assets/audio/wimmel/wimmel_filmklappe.ogg"
+		},
+		{
+			"id": "puppet_stage",
+			"label": "das Puppentheater",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.3,
+					0.045,
+					0.15,
+					0.345
+				]
+			},
+			"tags": [
+				"medien",
+				"theater"
+			],
+			"fact": "Im Puppentheater spielen Figuren eine Geschichte. Die Puppenspieler bewegen sie hinter der Bühne.",
+			"fact_more": "Puppen können mit Stäben, Fäden oder mit den Händen geführt werden. Die Zuschauer sehen nur die Bühne.",
+			"wrong_hint": ""
+		},
+		{
+			"id": "studio_mic",
+			"label": "das Studiomikrofon",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.545,
+					0.265,
+					0.04,
+					0.06
+				]
+			},
+			"tags": [
+				"medien",
+				"ton"
+			],
+			"fact": "Ein Mikrofon nimmt Töne und Stimmen auf. Im Studio steht es auf einem kleinen Ständer, damit man bequem sprechen kann.",
+			"fact_more": "Im Mikrofon bringt der Schall eine dünne Membran zum Schwingen. Diese Schwingungen werden in elektrische Signale umgewandelt.",
+			"wrong_hint": ""
+		},
+		{
+			"id": "radio",
+			"label": "das Radio",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.657,
+					0.205,
+					0.064,
+					0.165
+				]
+			},
+			"tags": [
+				"medien",
+				"ton"
+			],
+			"fact": "Im Radio hört man Nachrichten, Musik und Geschichten. Die Antenne empfängt die Radiowellen.",
+			"fact_more": "Radios können über UKW oder digital über DAB+ senden. Manche Geräte haben auch einen Lautsprecher und Knöpfe.",
+			"wrong_hint": "",
+			"sound": "res://assets/audio/sounds/radio.ogg"
+		},
+		{
+			"id": "bookshelf",
+			"label": "das Bücherregal",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.746,
+					0.198,
+					0.11,
+					0.244
+				]
+			},
+			"tags": [
+				"medien",
+				"lesen"
+			],
+			"fact": "Im Bücherregal stehen viele Bücher. Jedes Buch hat einen anderen Inhalt und ein eigenes Aussehen.",
+			"fact_more": "Bücher kann man ausleihen, tauschen oder verschenken. In einer Bücherei findet man besonders viele.",
+			"wrong_hint": ""
+		},
+		{
+			"id": "picture_book",
+			"label": "das Bilderbuch",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.862,
+					0.353,
+					0.054,
+					0.076
+				]
+			},
+			"tags": [
+				"medien",
+				"lesen"
+			],
+			"fact": "Ein Bilderbuch erzählt eine Geschichte mit Bildern. Man kann die Bilder anschauen und den Text dazu lesen.",
+			"fact_more": "Bilder helfen, eine Geschichte besser zu verstehen. Auch Erwachsene lesen gern Bilderbücher vor.",
+			"wrong_hint": ""
+		},
+		{
+			"id": "maltablet",
+			"label": "das Maltablet",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.09,
+					0.748,
+					0.068,
+					0.092
+				]
+			},
+			"tags": [
+				"medien",
+				"digital"
+			],
+			"fact": "Auf einem Maltablet kann man mit einem Stift zeichnen. Die Bilder werden digital gespeichert.",
+			"fact_more": "Man kann Bilder auch wieder löschen oder verändern. Für die Augen ist eine Pause nach dem Zeichnen wichtig.",
+			"wrong_hint": ""
+		},
+		{
+			"id": "laptop",
+			"label": "der Laptop",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.165,
+					0.746,
+					0.078,
+					0.114
+				]
+			},
+			"tags": [
+				"medien",
+				"digital"
+			],
+			"fact": "Ein Laptop ist ein tragbarer Computer. Auf dem Bildschirm sieht man Bilder, Texte oder Spiele.",
+			"fact_more": "Mit der Tastatur tippt man und mit dem Touchpad bewegt man den Mauszeiger. Akkus lassen ihn eine Zeit lang ohne Kabel laufen.",
+			"wrong_hint": ""
+		},
+		{
+			"id": "newspaper",
+			"label": "die aufgeschlagene Zeitung",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.322,
+					0.865,
+					0.088,
+					0.125
+				]
+			},
+			"tags": [
+				"medien",
+				"lesen"
+			],
+			"fact": "In einer Zeitung stehen Nachrichten und Bilder. Diese Zeitung hat nur Bilder und keine Schrift.",
+			"fact_more": "Zeitungen erscheinen meist jeden Tag. Man kann sie aus Papier lesen oder digital auf einem Bildschirm.",
+			"wrong_hint": ""
+		},
+		{
+			"id": "printing_press",
+			"label": "die Druckerpresse",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.427,
+					0.885,
+					0.058,
+					0.085
+				]
+			},
+			"tags": [
+				"medien",
+				"werkzeug"
+			],
+			"fact": "Mit einer Druckerpresse werden Texte und Bilder auf Papier gedruckt. Früher wurde sie von Hand gedreht.",
+			"fact_more": "Johannes Gutenberg erfand um 1450 den Buchdruck mit beweglichen Metallbuchstaben. Heute drucken große Maschinen.",
+			"wrong_hint": "",
+			"sound": "res://assets/audio/wimmel/wimmel_druckerpresse.ogg"
+		},
+		{
+			"id": "poster",
+			"label": "das Plakat",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.478,
+					0.648,
+					0.086,
+					0.245
+				]
+			},
+			"tags": [
+				"medien",
+				"bild"
+			],
+			"fact": "Ein Plakat ist ein großes Bild oder eine Ankündigung. Es hängt an Wänden oder steht auf einer Staffelei.",
+			"fact_more": "Plakate sollen auffallen und informieren. Man kann sie auch selbst malen und im Zimmer aufhängen.",
+			"wrong_hint": ""
+		},
+		{
+			"id": "tv",
+			"label": "der Fernseher",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.645,
+					0.624,
+					0.122,
+					0.157
+				]
+			},
+			"tags": [
+				"medien",
+				"bildschirm"
+			],
+			"fact": "Im Fernseher laufen Filme, Nachrichten und Sendungen. Auf dem Bildschirm werden bewegte Bilder gezeigt.",
+			"fact_more": "Fernsehsendungen können auch geplant und aufgenommen werden. Zu viel Fernsehen ist nicht gut – Bewegung und Spiel sind wichtig.",
+			"wrong_hint": ""
+		},
+		{
+			"id": "padlock",
+			"label": "das Vorhängeschloss",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.818,
+					0.806,
+					0.027,
+					0.075
+				]
+			},
+			"tags": [
+				"medien",
+				"sicherheit"
+			],
+			"fact": "Mit einem Schloss schützt man Schränke und Geräte. Nur wer den Schlüssel hat, kann es öffnen.",
+			"fact_more": "Auch im Internet schützen Passwörter und Sperren die Daten. Ein gutes Passwort verrät man niemandem.",
+			"wrong_hint": "",
+			"sound": "res://assets/audio/wimmel/wimmel_schloss.ogg"
+		},
+		{
+			"id": "router",
+			"label": "der Router",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.89,
+					0.655,
+					0.066,
+					0.078
+				]
+			},
+			"tags": [
+				"medien",
+				"digital",
+				"sicherheit"
+			],
+			"fact": "Ein Router verteilt das Internet an Computer, Tablets und Fernseher. Die Antennen senden und empfangen Funksignale.",
+			"fact_more": "Ein Router sollte ein sicheres Passwort haben. Dann können Fremde nicht einfach im WLAN mitlesen.",
+			"wrong_hint": ""
+		},
+		{
+			"id": "headphones",
+			"label": "die Kopfhörer",
+			"hitbox": {
+				"shape": "rect",
+				"rect": [
+					0.897,
+					0.758,
+					0.038,
+					0.12
+				]
+			},
+			"tags": [
+				"medien",
+				"ton",
+				"sicherheit"
+			],
+			"fact": "Mit Kopfhörern hört man Musik oder Sprache, ohne dass andere mithören. Die Ohrmuscheln liegen am Ohr.",
+			"fact_more": "Achte auf eine angenehme Lautstärke, damit dein Gehör geschützt bleibt. Im Straßenverkehr sollten Kopfhörer leise sein.",
+			"wrong_hint": ""
+		}
+	],
+	"missions": [
+		{
+			"id": "machen",
+			"label": "Medien machen",
+			"prompt": "Finde 6 Dinge, mit denen man Medien macht.",
+			"spoken": "Finde sechs Dinge, mit denen man Medien macht.",
+			"targets": [
+				"film_camera",
+				"clapperboard",
+				"studio_mic",
+				"radio",
+				"puppet_stage",
+				"printing_press"
+			],
+			"hint": "Schau zur Filmkamera, zur Klappe, ins Studio, zum Radio, zur Bühne und zur Presse."
+		},
+		{
+			"id": "geschichten",
+			"label": "Geschichten und Bilder",
+			"prompt": "Finde 6 Dinge, die Geschichten oder Bilder zeigen.",
+			"spoken": "Finde sechs Dinge, die Geschichten oder Bilder zeigen.",
+			"targets": [
+				"bookshelf",
+				"picture_book",
+				"maltablet",
+				"poster",
+				"newspaper",
+				"tv"
+			],
+			"hint": "Schau zum Bücherregal, zum Bilderbuch, zum Maltablet, zum Plakat, zur Zeitung und zum Fernseher."
+		},
+		{
+			"id": "digital",
+			"label": "Digital und sicher",
+			"prompt": "Finde 4 Dinge für Computer, Internet und sicheres Hören.",
+			"spoken": "Finde vier Dinge für Computer, Internet und sicheres Hören.",
+			"targets": [
+				"laptop",
+				"padlock",
+				"router",
+				"headphones"
+			],
+			"hint": "Schau auf den Tisch, an die Schranktür und auf den Schrank."
+		},
+		{
+			"id": "hoeren",
+			"label": "Hörsuche",
+			"mode": "listen",
+			"prompt": "Höre den Ton und finde das passende Ding.",
+			"spoken": "Höre den Ton und finde das passende Ding.",
+			"targets": [
+				"film_camera",
+				"clapperboard",
+				"radio",
+				"printing_press",
+				"padlock"
+			],
+			"hint": "Höre den Ton noch einmal und schau genau ins Bild."
+		}
+	],
+	"quiz": [],
+	"rewards": {
+		"coins": 2
+	},
+	"meta": {
+		"source": "builtin",
+		"author": "Projektauftraggeber (Handzeichnung)",
+		"license": "MIT",
+		"style": "handgezeichnete Schwarz-Weiß-Linienzeichnung; ausgemalte Fassung folgt (scene_image_color)",
+		"reviewed_at": "2027-01-01",
+		"source_scan": "assets/scan/scan0039/24_ganzes_bild.webp",
+		"source_resolution": [
+			6795,
+			4071
+		],
+		"runtime_resolution": [
+			2560,
+			1534
+		]
+	}
+}

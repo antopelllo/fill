@@ -1,0 +1,154 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://src/parent_zone/ParentDashboard.gd" id="1_dashboard"]
+[ext_resource type="Texture2D" path="res://assets/mascot/fill_wave.png" id="2_fill"]
+[ext_resource type="PackedScene" path="res://src/parent_zone/LearningReport.tscn" id="3_report"]
+
+[node name="ParentDashboard" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_dashboard")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.94902, 0.964706, 0.968627, 1)
+
+[node name="RootMargin" type="MarginContainer" parent="."]
+metadata/responsive_margins = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 0
+
+[node name="VBox" type="VBoxContainer" parent="RootMargin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Header" type="HBoxContainer" parent="RootMargin/VBox"]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="BackButton" type="Button" parent="RootMargin/VBox/Header"]
+custom_minimum_size = Vector2(54, 54)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 2
+mouse_default_cursor_shape = 2
+tooltip_text = "Zurück zur App"
+
+[node name="FillIcon" type="TextureRect" parent="RootMargin/VBox/Header"]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture_filter = 4
+texture = ExtResource("2_fill")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleBox" type="VBoxContainer" parent="RootMargin/VBox/Header"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 0
+
+[node name="TitleLabel" type="Label" parent="RootMargin/VBox/Header/TitleBox"]
+layout_mode = 2
+text = "Elternbereich"
+
+[node name="SubtitleLabel" type="Label" parent="RootMargin/VBox/Header/TitleBox"]
+layout_mode = 2
+text = "Nur für Erwachsene"
+
+[node name="Spacer" type="Control" parent="RootMargin/VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Pages" type="Control" parent="RootMargin/VBox"]
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="Report" parent="RootMargin/VBox/Pages" instance=ExtResource("3_report")]
+layout_mode = 1
+
+[node name="ResetOverlay" type="Control" parent="."]
+visible = false
+z_index = 50
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dimmer" type="ColorRect" parent="ResetOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0313726, 0.121569, 0.14902, 0.68)
+
+[node name="Center" type="CenterContainer" parent="ResetOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Card" type="PanelContainer" parent="ResetOverlay/Center"]
+custom_minimum_size = Vector2(540, 0)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="ResetOverlay/Center/Card"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="ResetOverlay/Center/Card/VBox"]
+layout_mode = 2
+text = "Fortschritt löschen?"
+
+[node name="Message" type="Label" parent="ResetOverlay/Center/Card/VBox"]
+layout_mode = 2
+text = "Münzen, Fortschritt, Highscores und Analysen des aktiven Kindes werden gelöscht. Die Eltern-PIN bleibt erhalten. Das kann nicht rückgängig gemacht werden."
+autowrap_mode = 3
+
+[node name="Buttons" type="HBoxContainer" parent="ResetOverlay/Center/Card/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 2
+
+[node name="CancelButton" type="Button" parent="ResetOverlay/Center/Card/VBox/Buttons"]
+custom_minimum_size = Vector2(150, 46)
+layout_mode = 2
+focus_mode = 2
+mouse_default_cursor_shape = 2
+text = "Abbrechen"
+
+[node name="ConfirmButton" type="Button" parent="ResetOverlay/Center/Card/VBox/Buttons"]
+custom_minimum_size = Vector2(190, 46)
+layout_mode = 2
+focus_mode = 2
+mouse_default_cursor_shape = 2
+text = "Endgültig löschen"

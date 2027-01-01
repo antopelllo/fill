@@ -1,0 +1,72 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/core_ui/StickerAlbum.gd" id="1_album"]
+
+[node name="StickerAlbum" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_album")
+
+[node name="Dimmer" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+color = Color(0.168627, 0.121569, 0.0784314, 0.74)
+
+[node name="Book" type="Control" parent="."]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Footer" type="HBoxContainer" parent="."]
+layout_mode = 0
+theme_override_constants/separation = 12
+
+[node name="BackBalance" type="Control" parent="Footer"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="LeftSpacer" type="Control" parent="Footer"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="PrevButton" type="Button" parent="Footer"]
+custom_minimum_size = Vector2(64, 50)
+layout_mode = 2
+focus_mode = 2
+mouse_default_cursor_shape = 2
+text = "‹"
+
+[node name="PageLabel" type="Label" parent="Footer"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NextButton" type="Button" parent="Footer"]
+custom_minimum_size = Vector2(64, 50)
+layout_mode = 2
+focus_mode = 2
+mouse_default_cursor_shape = 2
+text = "›"
+
+[node name="RightSpacer" type="Control" parent="Footer"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="BackButton" type="Button" parent="Footer"]
+custom_minimum_size = Vector2(180, 50)
+layout_mode = 2
+focus_mode = 2
+mouse_default_cursor_shape = 2
+text = "Zurück"

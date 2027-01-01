@@ -1,0 +1,33 @@
+Fill – Web-TTS: Lizenzhinweise
+================================
+
+Diese Datei beschreibt die Lizenzlage der optionalen Web-Sprachausgabe.
+Sie ersetzt die frühere, ungenaue MIT-Pauschalangabe.
+
+1) fill_tts.js (im Repository)
+   Gebündelte Browser-Brücke, erzeugt mit esbuild aus:
+   - @realtimex/piper-tts-web ............ MIT
+   - ONNX Runtime Web .................... MIT
+   - @diffusionstudio/piper-wasm ......... MIT
+   - Piper ............................... MIT
+   Die vollständigen Lizenzhinweise stehen als Kommentar am Ende von
+   fill_tts.js. Copyright bei den jeweiligen Autorinnen und Autoren.
+
+2) piper_phonemize.wasm / piper_phonemize.data (optionales Paket)
+   Piper-Phonemizer mit espeak-ng.
+   espeak-ng steht unter GPLv3+ (oder später). Die Dateien sind NICHT MIT.
+   Bei Weitergabe: GPLv3-Text beilegen, Quelle nennen
+   (https://github.com/espeak-ng/espeak-ng), keine Zusatzbeschränkungen.
+   Volltext: LICENSES/GPL-3.0.txt
+
+3) ort/ (optionales Paket)
+   ONNX Runtime Web, MIT. Copyright (c) Microsoft Corporation.
+
+4) Stimmen (optionales Paket)
+   - de_DE-thorsten-high: Thorsten-Voice, Datensatz CC0; Stimmen-Repo MIT.
+   - en_GB-cori-high: LibriVox, gemeinfrei (public domain); Stimmen-Repo MIT.
+   Die Stimmen sind keine MIT-Software im Sinne dieser Datei; es gelten die
+   Model Cards unter assets/tts/piper/.
+
+Die optionale Web-Sprachausgabe ist standardmäßig deaktiviert und wird nur
+geladen, wenn sie im Elternbereich aktiviert wurde und das Paket vorhanden ist.

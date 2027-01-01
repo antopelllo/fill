@@ -1,0 +1,2416 @@
+{
+  "subject": "fill_sachunterricht",
+  "language": "de",
+  "grade": 0,
+  "sections": [
+    {
+      "id": "su_k0_s01",
+      "title": "Sinne & Beobachten",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "su_k0_s01_t01",
+          "type": "choice",
+          "prompt": "Finde das Bild: Auge.",
+          "spoken": "Finde das Auge.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Auge",
+          "choices": [
+            {
+              "value": "Hand",
+              "label": "Hand",
+              "image": "res://assets/ui/pictures/koerper/hand.png"
+            },
+            {
+              "value": "Auge",
+              "label": "Auge",
+              "image": "res://assets/ui/pictures/koerper/auge.png"
+            },
+            {
+              "value": "Kopf",
+              "label": "Kopf",
+              "image": "res://assets/ui/pictures/koerper/kopf.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k0_s01_t02",
+          "type": "choice",
+          "prompt": "Finde das Bild: Ohr.",
+          "spoken": "Finde das Ohr.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Ohr",
+          "choices": [
+            {
+              "value": "Hand",
+              "label": "Hand",
+              "image": "res://assets/ui/pictures/koerper/hand.png"
+            },
+            {
+              "value": "Kopf",
+              "label": "Kopf",
+              "image": "res://assets/ui/pictures/koerper/kopf.png"
+            },
+            {
+              "value": "Ohr",
+              "label": "Ohr",
+              "image": "res://assets/ui/pictures/koerper/ohr.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k0_s01_t03",
+          "type": "choice",
+          "prompt": "Finde das Bild: Nase.",
+          "spoken": "Finde die Nase.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Nase",
+          "choices": [
+            {
+              "value": "Nase",
+              "label": "Nase",
+              "image": "res://assets/ui/pictures/koerper/nase.png"
+            },
+            {
+              "value": "Hand",
+              "label": "Hand",
+              "image": "res://assets/ui/pictures/koerper/hand.png"
+            },
+            {
+              "value": "Kopf",
+              "label": "Kopf",
+              "image": "res://assets/ui/pictures/koerper/kopf.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k0_s01_t04",
+          "type": "choice",
+          "prompt": "Finde das Bild: Mund.",
+          "spoken": "Finde den Mund.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Mund",
+          "choices": [
+            {
+              "value": "Hand",
+              "label": "Hand",
+              "image": "res://assets/ui/pictures/koerper/hand.png"
+            },
+            {
+              "value": "Mund",
+              "label": "Mund",
+              "image": "res://assets/ui/pictures/koerper/mund.png"
+            },
+            {
+              "value": "Kopf",
+              "label": "Kopf",
+              "image": "res://assets/ui/pictures/koerper/kopf.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k0_s01_t05",
+          "type": "sort_bins",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
+          "language": "de",
+          "choice_language": "de",
+          "passage": "Mit den Augen kann man sehen. Mit den Ohren kann man hören. Mit der Nase kann man riechen.",
+          "bins": [
+            {
+              "id": "stimmt",
+              "label": "stimmt"
+            },
+            {
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Mit den Augen kann man sehen.",
+              "label": "Mit den Augen kann man sehen.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Mit den Ohren kann man hören.",
+              "label": "Mit den Ohren kann man hören.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Mit der Nase kann man riechen.",
+              "label": "Mit der Nase kann man riechen.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Mit den Ohren kann man Farben sehen.",
+              "label": "Mit den Ohren kann man Farben sehen.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Mit den Augen kann man Geräusche hören.",
+              "label": "Mit den Augen kann man Geräusche hören.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Mit den Füßen kann man riechen.",
+              "label": "Mit den Füßen kann man riechen.",
+              "bin": "stimmt_nicht"
+            }
+          ],
+          "answer": "stimmt:Mit den Augen kann man sehen.,Mit den Ohren kann man hören.,Mit der Nase kann man riechen.|stimmt_nicht:Mit den Ohren kann man Farben sehen.,Mit den Augen kann man Geräusche hören.,Mit den Füßen kann man riechen."
+        },
+        {
+          "id": "su_k0_s01_t06",
+          "type": "teach_fill",
+          "prompt": "Fill fragt: Welcher Satz über die Sinne stimmt?",
+          "spoken": "Fill fragt: Welcher Satz über die Sinne stimmt?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Mit den Ohren kann man Farben sehen.",
+            "Mit den Augen kann man sehen.",
+            "Mit den Füßen kann man riechen."
+          ],
+          "answer": "Mit den Augen kann man sehen."
+        },
+        {
+          "id": "su_k0_s01_t07",
+          "type": "choice",
+          "prompt": "Welche Aussage über die Ohren stimmt?",
+          "spoken": "Welche Aussage über die Ohren stimmt?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Mit den Ohren kann man Farben sehen.",
+            "Mit den Ohren kann man riechen.",
+            "Mit den Ohren kann man hören."
+          ],
+          "answer": "Mit den Ohren kann man hören."
+        },
+        {
+          "id": "su_k0_s01_t08",
+          "type": "learn_quiz",
+          "prompt": "Womit kann man schmecken?",
+          "spoken": "Womit kann man schmecken?",
+          "info_title": "Forscherwissen",
+          "info": "Mit den Augen kann man sehen. Mit den Ohren kann man hören. Mit der Nase kann man riechen. Mit der Zunge kann man schmecken. Mit der Haut kann man fühlen.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Mit den Haaren.",
+            "Mit der Zunge.",
+            "Mit den Ellenbogen."
+          ],
+          "answer": "Mit der Zunge.",
+          "info_items": [
+            "Mit den Augen kann man sehen.",
+            "Mit den Ohren kann man hören.",
+            "Mit der Nase kann man riechen.",
+            "Mit der Zunge kann man schmecken.",
+            "Mit der Haut kann man fühlen."
+          ]
+        },
+        {
+          "id": "su_k0_s01_t09",
+          "type": "learn_quiz",
+          "prompt": "Womit kann man riechen?",
+          "spoken": "Womit kann man riechen?",
+          "info_title": "Forscherwissen",
+          "info": "Mit den Augen kann man sehen. Mit den Ohren kann man hören. Mit der Nase kann man riechen. Mit der Zunge kann man schmecken. Mit der Haut kann man fühlen.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Mit den Zehen.",
+            "Mit den Ohren.",
+            "Mit der Nase."
+          ],
+          "answer": "Mit der Nase.",
+          "info_items": [
+            "Mit den Augen kann man sehen.",
+            "Mit den Ohren kann man hören.",
+            "Mit der Nase kann man riechen.",
+            "Mit der Zunge kann man schmecken.",
+            "Mit der Haut kann man fühlen."
+          ]
+        },
+        {
+          "id": "su_k0_s01_t10",
+          "type": "learn_quiz",
+          "prompt": "Womit kann man fühlen, ob etwas warm oder kalt ist?",
+          "spoken": "Womit kann man fühlen, ob etwas warm oder kalt ist?",
+          "info_title": "Forscherwissen",
+          "info": "Mit den Augen kann man sehen. Mit den Ohren kann man hören. Mit der Nase kann man riechen. Mit der Zunge kann man schmecken. Mit der Haut kann man fühlen.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Mit der Haut.",
+            "Mit den Augen.",
+            "Mit den Ohren."
+          ],
+          "answer": "Mit der Haut.",
+          "info_items": [
+            "Mit den Augen kann man sehen.",
+            "Mit den Ohren kann man hören.",
+            "Mit der Nase kann man riechen.",
+            "Mit der Zunge kann man schmecken.",
+            "Mit der Haut kann man fühlen."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "su_k0_s02",
+      "title": "Wetter & Jahreszeiten",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "su_k0_s02_t01",
+          "type": "choice",
+          "prompt": "Finde das Bild: Sonne.",
+          "spoken": "Finde die Sonne.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Sonne",
+          "choices": [
+            {
+              "value": "Wind",
+              "label": "Wind",
+              "image": "res://assets/ui/pictures/wetter/wind.png"
+            },
+            {
+              "value": "Sonne",
+              "label": "Sonne",
+              "image": "res://assets/ui/pictures/dinge/sonne.png"
+            },
+            {
+              "value": "Gewitter",
+              "label": "Gewitter",
+              "image": "res://assets/ui/pictures/wetter/gewitter.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k0_s02_t02",
+          "type": "choice",
+          "prompt": "Finde das Bild: Wolke.",
+          "spoken": "Finde die Wolke.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Wolke",
+          "choices": [
+            {
+              "value": "Wind",
+              "label": "Wind",
+              "image": "res://assets/ui/pictures/wetter/wind.png"
+            },
+            {
+              "value": "Gewitter",
+              "label": "Gewitter",
+              "image": "res://assets/ui/pictures/wetter/gewitter.png"
+            },
+            {
+              "value": "Wolke",
+              "label": "Wolke",
+              "image": "res://assets/ui/pictures/wetter/wolke.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k0_s02_t03",
+          "type": "choice",
+          "prompt": "Finde das Bild: Regen.",
+          "spoken": "Finde den Regen.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Regen",
+          "choices": [
+            {
+              "value": "Regen",
+              "label": "Regen",
+              "image": "res://assets/ui/pictures/wetter/regen.png"
+            },
+            {
+              "value": "Wind",
+              "label": "Wind",
+              "image": "res://assets/ui/pictures/wetter/wind.png"
+            },
+            {
+              "value": "Gewitter",
+              "label": "Gewitter",
+              "image": "res://assets/ui/pictures/wetter/gewitter.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k0_s02_t04",
+          "type": "choice",
+          "prompt": "Finde das Bild: Schnee.",
+          "spoken": "Finde den Schnee.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Schnee",
+          "choices": [
+            {
+              "value": "Wind",
+              "label": "Wind",
+              "image": "res://assets/ui/pictures/wetter/wind.png"
+            },
+            {
+              "value": "Schnee",
+              "label": "Schnee",
+              "image": "res://assets/ui/pictures/wetter/schnee.png"
+            },
+            {
+              "value": "Gewitter",
+              "label": "Gewitter",
+              "image": "res://assets/ui/pictures/wetter/gewitter.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k0_s02_t05",
+          "type": "sort_bins",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
+          "language": "de",
+          "choice_language": "de",
+          "passage": "Die Sonne scheint am Tag. Aus Wolken fällt Regen. Schnee fällt bei Kälte. Ein Regenbogen entsteht, wenn die Sonne in den Regen scheint.",
+          "bins": [
+            {
+              "id": "stimmt",
+              "label": "stimmt"
+            },
+            {
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Die Sonne scheint am Tag.",
+              "label": "Die Sonne scheint am Tag.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Aus Wolken fällt Regen.",
+              "label": "Aus Wolken fällt Regen.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Schnee fällt bei Kälte.",
+              "label": "Schnee fällt bei Kälte.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Die Sonne macht nachts hell.",
+              "label": "Die Sonne macht nachts hell.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Schnee fällt nur bei Hitze.",
+              "label": "Schnee fällt nur bei Hitze.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Wolken bestehen aus Sand.",
+              "label": "Wolken bestehen aus Sand.",
+              "bin": "stimmt_nicht"
+            }
+          ],
+          "answer": "stimmt:Die Sonne scheint am Tag.,Aus Wolken fällt Regen.,Schnee fällt bei Kälte.|stimmt_nicht:Die Sonne macht nachts hell.,Schnee fällt nur bei Hitze.,Wolken bestehen aus Sand."
+        },
+        {
+          "id": "su_k0_s02_t06",
+          "type": "teach_fill",
+          "prompt": "Fill fragt: Welcher Satz über das Wetter stimmt?",
+          "spoken": "Fill fragt: Welcher Satz über das Wetter stimmt?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Die Sonne macht nachts hell.",
+            "Die Sonne scheint am Tag.",
+            "Wolken bestehen aus Sand."
+          ],
+          "answer": "Die Sonne scheint am Tag."
+        },
+        {
+          "id": "su_k0_s02_t07",
+          "type": "choice",
+          "prompt": "Woraus fällt Regen?",
+          "spoken": "Woraus fällt Regen?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Aus der Sonne.",
+            "Aus den Bäumen.",
+            "Aus den Wolken."
+          ],
+          "answer": "Aus den Wolken."
+        },
+        {
+          "id": "su_k0_s02_t08",
+          "type": "learn_quiz",
+          "prompt": "Was braucht ein Regenbogen?",
+          "spoken": "Was braucht ein Regenbogen?",
+          "info_title": "Forscherwissen",
+          "info": "Die Sonne scheint am Tag. Aus Wolken fällt Regen. Schnee fällt bei Kälte. Ein Regenbogen entsteht, wenn die Sonne in den Regen scheint. Im Herbst fallen viele Blätter von den Bäumen.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Schnee und Nacht.",
+            "Sonne und Regen.",
+            "Sand und Wind."
+          ],
+          "answer": "Sonne und Regen.",
+          "info_items": [
+            "Die Sonne scheint am Tag.",
+            "Aus Wolken fällt Regen.",
+            "Schnee fällt bei Kälte.",
+            "Ein Regenbogen entsteht, wenn die Sonne in den Regen scheint.",
+            "Im Herbst fallen viele Blätter von den Bäumen."
+          ]
+        },
+        {
+          "id": "su_k0_s02_t09",
+          "type": "learn_quiz",
+          "prompt": "Wann fällt Schnee?",
+          "spoken": "Wann fällt Schnee?",
+          "info_title": "Forscherwissen",
+          "info": "Die Sonne scheint am Tag. Aus Wolken fällt Regen. Schnee fällt bei Kälte. Ein Regenbogen entsteht, wenn die Sonne in den Regen scheint. Im Herbst fallen viele Blätter von den Bäumen.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Wenn es heiß ist.",
+            "Wenn die Sonne stark scheint.",
+            "Wenn es kalt ist."
+          ],
+          "answer": "Wenn es kalt ist.",
+          "info_items": [
+            "Die Sonne scheint am Tag.",
+            "Aus Wolken fällt Regen.",
+            "Schnee fällt bei Kälte.",
+            "Ein Regenbogen entsteht, wenn die Sonne in den Regen scheint.",
+            "Im Herbst fallen viele Blätter von den Bäumen."
+          ]
+        },
+        {
+          "id": "su_k0_s02_t10",
+          "type": "learn_quiz",
+          "prompt": "Was passiert im Herbst?",
+          "spoken": "Was passiert im Herbst?",
+          "info_title": "Forscherwissen",
+          "info": "Die Sonne scheint am Tag. Aus Wolken fällt Regen. Schnee fällt bei Kälte. Ein Regenbogen entsteht, wenn die Sonne in den Regen scheint. Im Herbst fallen viele Blätter von den Bäumen.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Viele Blätter fallen von den Bäumen.",
+            "Es schneit jeden Tag.",
+            "Die Bäume bekommen neue Blüten."
+          ],
+          "answer": "Viele Blätter fallen von den Bäumen.",
+          "info_items": [
+            "Die Sonne scheint am Tag.",
+            "Aus Wolken fällt Regen.",
+            "Schnee fällt bei Kälte.",
+            "Ein Regenbogen entsteht, wenn die Sonne in den Regen scheint.",
+            "Im Herbst fallen viele Blätter von den Bäumen."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "su_k0_s03",
+      "title": "Tiere & Pflanzen",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "su_k0_s03_t01",
+          "type": "choice",
+          "prompt": "Finde das Bild: Hund.",
+          "spoken": "Finde den Hund.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Hund",
+          "choices": [
+            {
+              "value": "Blume",
+              "label": "Blume",
+              "image": "res://assets/ui/pictures/dinge/blume.png"
+            },
+            {
+              "value": "Hund",
+              "label": "Hund",
+              "image": "res://assets/ui/animals/hund.png"
+            },
+            {
+              "value": "Rose",
+              "label": "Rose",
+              "image": "res://assets/ui/pictures/dinge/rose.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k0_s03_t02",
+          "type": "choice",
+          "prompt": "Finde das Bild: Katze.",
+          "spoken": "Finde die Katze.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Katze",
+          "choices": [
+            {
+              "value": "Blume",
+              "label": "Blume",
+              "image": "res://assets/ui/pictures/dinge/blume.png"
+            },
+            {
+              "value": "Rose",
+              "label": "Rose",
+              "image": "res://assets/ui/pictures/dinge/rose.png"
+            },
+            {
+              "value": "Katze",
+              "label": "Katze",
+              "image": "res://assets/ui/animals/katze.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k0_s03_t03",
+          "type": "choice",
+          "prompt": "Finde das Bild: Maus.",
+          "spoken": "Finde die Maus.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Maus",
+          "choices": [
+            {
+              "value": "Maus",
+              "label": "Maus",
+              "image": "res://assets/ui/animals/maus.png"
+            },
+            {
+              "value": "Blume",
+              "label": "Blume",
+              "image": "res://assets/ui/pictures/dinge/blume.png"
+            },
+            {
+              "value": "Rose",
+              "label": "Rose",
+              "image": "res://assets/ui/pictures/dinge/rose.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k0_s03_t04",
+          "type": "choice",
+          "prompt": "Finde das Bild: Baum.",
+          "spoken": "Finde den Baum.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Baum",
+          "choices": [
+            {
+              "value": "Blume",
+              "label": "Blume",
+              "image": "res://assets/ui/pictures/dinge/blume.png"
+            },
+            {
+              "value": "Baum",
+              "label": "Baum",
+              "image": "res://assets/ui/pictures/dinge/baum.png"
+            },
+            {
+              "value": "Rose",
+              "label": "Rose",
+              "image": "res://assets/ui/pictures/dinge/rose.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k0_s03_t05",
+          "type": "sort_bins",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
+          "language": "de",
+          "choice_language": "de",
+          "passage": "Tiere atmen und bewegen sich. Viele Pflanzen wachsen aus Samen. Ein Hund bellt. Eine Rose ist eine Blume.",
+          "bins": [
+            {
+              "id": "stimmt",
+              "label": "stimmt"
+            },
+            {
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Tiere atmen und bewegen sich.",
+              "label": "Tiere atmen und bewegen sich.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Viele Pflanzen wachsen aus Samen.",
+              "label": "Viele Pflanzen wachsen aus Samen.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Ein Hund bellt.",
+              "label": "Ein Hund bellt.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Pflanzen laufen durch den Wald.",
+              "label": "Pflanzen laufen durch den Wald.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Hunde fliegen wie Vögel.",
+              "label": "Hunde fliegen wie Vögel.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Katzen wiehern wie Pferde.",
+              "label": "Katzen wiehern wie Pferde.",
+              "bin": "stimmt_nicht"
+            }
+          ],
+          "answer": "stimmt:Tiere atmen und bewegen sich.,Viele Pflanzen wachsen aus Samen.,Ein Hund bellt.|stimmt_nicht:Pflanzen laufen durch den Wald.,Hunde fliegen wie Vögel.,Katzen wiehern wie Pferde."
+        },
+        {
+          "id": "su_k0_s03_t06",
+          "type": "teach_fill",
+          "prompt": "Fill fragt: Welcher Satz über Tiere stimmt?",
+          "spoken": "Fill fragt: Welcher Satz über Tiere stimmt?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Hunde fliegen wie Vögel.",
+            "Tiere atmen und bewegen sich.",
+            "Katzen wiehern wie Pferde."
+          ],
+          "answer": "Tiere atmen und bewegen sich."
+        },
+        {
+          "id": "su_k0_s03_t07",
+          "type": "choice",
+          "prompt": "Woraus wachsen viele Pflanzen?",
+          "spoken": "Woraus wachsen viele Pflanzen?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Aus Steinen.",
+            "Aus Plastik.",
+            "Aus Samen."
+          ],
+          "answer": "Aus Samen."
+        },
+        {
+          "id": "su_k0_s03_t08",
+          "type": "learn_quiz",
+          "prompt": "Was ist eine Rose?",
+          "spoken": "Was ist eine Rose?",
+          "info_title": "Forscherwissen",
+          "info": "Tiere atmen und bewegen sich. Viele Pflanzen wachsen aus Samen. Ein Hund bellt. Eine Rose ist eine Blume. Pflanzen brauchen Wasser und Licht.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Tier.",
+            "Eine Blume.",
+            "Ein Stein."
+          ],
+          "answer": "Eine Blume.",
+          "info_items": [
+            "Tiere atmen und bewegen sich.",
+            "Viele Pflanzen wachsen aus Samen.",
+            "Ein Hund bellt.",
+            "Eine Rose ist eine Blume.",
+            "Pflanzen brauchen Wasser und Licht."
+          ]
+        },
+        {
+          "id": "su_k0_s03_t09",
+          "type": "learn_quiz",
+          "prompt": "Welches Tier bellt?",
+          "spoken": "Welches Tier bellt?",
+          "info_title": "Forscherwissen",
+          "info": "Tiere atmen und bewegen sich. Viele Pflanzen wachsen aus Samen. Ein Hund bellt. Eine Rose ist eine Blume. Pflanzen brauchen Wasser und Licht.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Der Fisch.",
+            "Die Kuh.",
+            "Der Hund."
+          ],
+          "answer": "Der Hund.",
+          "info_items": [
+            "Tiere atmen und bewegen sich.",
+            "Viele Pflanzen wachsen aus Samen.",
+            "Ein Hund bellt.",
+            "Eine Rose ist eine Blume.",
+            "Pflanzen brauchen Wasser und Licht."
+          ]
+        },
+        {
+          "id": "su_k0_s03_t10",
+          "type": "learn_quiz",
+          "prompt": "Was brauchen Pflanzen zum Wachsen?",
+          "spoken": "Was brauchen Pflanzen zum Wachsen?",
+          "info_title": "Forscherwissen",
+          "info": "Tiere atmen und bewegen sich. Viele Pflanzen wachsen aus Samen. Ein Hund bellt. Eine Rose ist eine Blume. Pflanzen brauchen Wasser und Licht.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Wasser und Licht.",
+            "Schokolade und Saft.",
+            "Dunkelheit und Kälte."
+          ],
+          "answer": "Wasser und Licht.",
+          "info_items": [
+            "Tiere atmen und bewegen sich.",
+            "Viele Pflanzen wachsen aus Samen.",
+            "Ein Hund bellt.",
+            "Eine Rose ist eine Blume.",
+            "Pflanzen brauchen Wasser und Licht."
+          ]
+        },
+        {
+          "type": "audio",
+          "prompt": "Hör zu: Welches Tier macht dieses Geräusch?",
+          "animal": "kuh",
+          "choice_language": "de",
+          "answer": "Kuh",
+          "choices": [
+            {
+              "value": "Schaf",
+              "label": "Schaf",
+              "image": "res://assets/ui/animals/schaf.png"
+            },
+            {
+              "value": "Kuh",
+              "label": "Kuh",
+              "image": "res://assets/ui/animals/kuh.png"
+            },
+            {
+              "value": "Schwein",
+              "label": "Schwein",
+              "image": "res://assets/ui/animals/schwein.png"
+            },
+            {
+              "value": "Pferd",
+              "label": "Pferd",
+              "image": "res://assets/ui/animals/pferd.png"
+            }
+          ],
+          "id": "su_k0_s03_t11"
+        },
+        {
+          "type": "audio",
+          "prompt": "Hör zu: Welches Tier macht dieses Geräusch?",
+          "animal": "schaf",
+          "choice_language": "de",
+          "answer": "Schaf",
+          "choices": [
+            {
+              "value": "Kuh",
+              "label": "Kuh",
+              "image": "res://assets/ui/animals/kuh.png"
+            },
+            {
+              "value": "Hund",
+              "label": "Hund",
+              "image": "res://assets/ui/animals/hund.png"
+            },
+            {
+              "value": "Schaf",
+              "label": "Schaf",
+              "image": "res://assets/ui/animals/schaf.png"
+            },
+            {
+              "value": "Schwein",
+              "label": "Schwein",
+              "image": "res://assets/ui/animals/schwein.png"
+            }
+          ],
+          "id": "su_k0_s03_t12"
+        },
+        {
+          "type": "audio",
+          "prompt": "Hör zu: Welches Tier macht dieses Geräusch?",
+          "animal": "schwein",
+          "choice_language": "de",
+          "answer": "Schwein",
+          "choices": [
+            {
+              "value": "Kuh",
+              "label": "Kuh",
+              "image": "res://assets/ui/animals/kuh.png"
+            },
+            {
+              "value": "Schaf",
+              "label": "Schaf",
+              "image": "res://assets/ui/animals/schaf.png"
+            },
+            {
+              "value": "Katze",
+              "label": "Katze",
+              "image": "res://assets/ui/animals/katze.png"
+            },
+            {
+              "value": "Schwein",
+              "label": "Schwein",
+              "image": "res://assets/ui/animals/schwein.png"
+            }
+          ],
+          "id": "su_k0_s03_t13"
+        }
+      ]
+    },
+    {
+      "id": "su_k0_s04",
+      "title": "Körper & Gesundheit",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "su_k0_s04_t01",
+          "type": "choice",
+          "prompt": "Finde das Bild: Kopf.",
+          "spoken": "Finde den Kopf.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Kopf",
+          "choices": [
+            {
+              "value": "Ohr",
+              "label": "Ohr",
+              "image": "res://assets/ui/pictures/koerper/ohr.png"
+            },
+            {
+              "value": "Kopf",
+              "label": "Kopf",
+              "image": "res://assets/ui/pictures/koerper/kopf.png"
+            },
+            {
+              "value": "Nase",
+              "label": "Nase",
+              "image": "res://assets/ui/pictures/koerper/nase.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k0_s04_t02",
+          "type": "choice",
+          "prompt": "Finde das Bild: Hand.",
+          "spoken": "Finde die Hand.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Hand",
+          "choices": [
+            {
+              "value": "Ohr",
+              "label": "Ohr",
+              "image": "res://assets/ui/pictures/koerper/ohr.png"
+            },
+            {
+              "value": "Nase",
+              "label": "Nase",
+              "image": "res://assets/ui/pictures/koerper/nase.png"
+            },
+            {
+              "value": "Hand",
+              "label": "Hand",
+              "image": "res://assets/ui/pictures/koerper/hand.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k0_s04_t03",
+          "type": "choice",
+          "prompt": "Finde das Bild: Fuß.",
+          "spoken": "Finde den Fuß.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Fuß",
+          "choices": [
+            {
+              "value": "Fuß",
+              "label": "Fuß",
+              "image": "res://assets/ui/pictures/koerper/fuss.png"
+            },
+            {
+              "value": "Ohr",
+              "label": "Ohr",
+              "image": "res://assets/ui/pictures/koerper/ohr.png"
+            },
+            {
+              "value": "Nase",
+              "label": "Nase",
+              "image": "res://assets/ui/pictures/koerper/nase.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k0_s04_t04",
+          "type": "choice",
+          "prompt": "Finde das Bild: Auge.",
+          "spoken": "Finde das Auge.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Auge",
+          "choices": [
+            {
+              "value": "Ohr",
+              "label": "Ohr",
+              "image": "res://assets/ui/pictures/koerper/ohr.png"
+            },
+            {
+              "value": "Auge",
+              "label": "Auge",
+              "image": "res://assets/ui/pictures/koerper/auge.png"
+            },
+            {
+              "value": "Nase",
+              "label": "Nase",
+              "image": "res://assets/ui/pictures/koerper/nase.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k0_s04_t05",
+          "type": "sort_bins",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
+          "language": "de",
+          "choice_language": "de",
+          "passage": "Der Kopf ist oben am Körper. Mit den Händen kann man greifen. Mit den Füßen kann man gehen.",
+          "bins": [
+            {
+              "id": "stimmt",
+              "label": "stimmt"
+            },
+            {
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Der Kopf ist oben am Körper.",
+              "label": "Der Kopf ist oben am Körper.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Mit den Händen kann man greifen.",
+              "label": "Mit den Händen kann man greifen.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Mit den Füßen kann man gehen.",
+              "label": "Mit den Füßen kann man gehen.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Mit den Füßen kann man hören.",
+              "label": "Mit den Füßen kann man hören.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Die Zähne helfen beim Sehen.",
+              "label": "Die Zähne helfen beim Sehen.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Die Hände sind zum Riechen da.",
+              "label": "Die Hände sind zum Riechen da.",
+              "bin": "stimmt_nicht"
+            }
+          ],
+          "answer": "stimmt:Der Kopf ist oben am Körper.,Mit den Händen kann man greifen.,Mit den Füßen kann man gehen.|stimmt_nicht:Mit den Füßen kann man hören.,Die Zähne helfen beim Sehen.,Die Hände sind zum Riechen da."
+        },
+        {
+          "id": "su_k0_s04_t06",
+          "type": "teach_fill",
+          "prompt": "Fill fragt: Welcher Satz über den Körper stimmt?",
+          "spoken": "Fill fragt: Welcher Satz über den Körper stimmt?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Die Zähne helfen beim Sehen.",
+            "Mit den Füßen kann man hören.",
+            "Der Kopf ist oben am Körper."
+          ],
+          "answer": "Der Kopf ist oben am Körper."
+        },
+        {
+          "id": "su_k0_s04_t07",
+          "type": "choice",
+          "prompt": "Womit kann man greifen?",
+          "spoken": "Womit kann man greifen?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Mit den Ohren.",
+            "Mit den Händen.",
+            "Mit der Nase."
+          ],
+          "answer": "Mit den Händen."
+        },
+        {
+          "id": "su_k0_s04_t08",
+          "type": "learn_quiz",
+          "prompt": "Wobei helfen die Zähne?",
+          "spoken": "Wobei helfen die Zähne?",
+          "info_title": "Forscherwissen",
+          "info": "Der Kopf ist oben am Körper. Mit den Händen kann man greifen. Mit den Füßen kann man gehen. Zähne helfen beim Kauen. Vor dem Essen wäscht man sich die Hände.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Beim Kauen.",
+            "Beim Hören.",
+            "Beim Riechen."
+          ],
+          "answer": "Beim Kauen.",
+          "info_items": [
+            "Der Kopf ist oben am Körper.",
+            "Mit den Händen kann man greifen.",
+            "Mit den Füßen kann man gehen.",
+            "Zähne helfen beim Kauen.",
+            "Vor dem Essen wäscht man sich die Hände."
+          ]
+        },
+        {
+          "id": "su_k0_s04_t09",
+          "type": "learn_quiz",
+          "prompt": "Womit kann man gehen?",
+          "spoken": "Womit kann man gehen?",
+          "info_title": "Forscherwissen",
+          "info": "Der Kopf ist oben am Körper. Mit den Händen kann man greifen. Mit den Füßen kann man gehen. Zähne helfen beim Kauen. Vor dem Essen wäscht man sich die Hände.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Mit den Ohren.",
+            "Mit den Füßen.",
+            "Mit den Haaren."
+          ],
+          "answer": "Mit den Füßen.",
+          "info_items": [
+            "Der Kopf ist oben am Körper.",
+            "Mit den Händen kann man greifen.",
+            "Mit den Füßen kann man gehen.",
+            "Zähne helfen beim Kauen.",
+            "Vor dem Essen wäscht man sich die Hände."
+          ]
+        },
+        {
+          "id": "su_k0_s04_t10",
+          "type": "learn_quiz",
+          "prompt": "Was macht man vor dem Essen, damit man gesund bleibt?",
+          "spoken": "Was macht man vor dem Essen, damit man gesund bleibt?",
+          "info_title": "Forscherwissen",
+          "info": "Der Kopf ist oben am Körper. Mit den Händen kann man greifen. Mit den Füßen kann man gehen. Zähne helfen beim Kauen. Vor dem Essen wäscht man sich die Hände.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Man zieht die Schuhe aus.",
+            "Man kämmt sich die Haare.",
+            "Man wäscht sich die Hände."
+          ],
+          "answer": "Man wäscht sich die Hände.",
+          "info_items": [
+            "Der Kopf ist oben am Körper.",
+            "Mit den Händen kann man greifen.",
+            "Mit den Füßen kann man gehen.",
+            "Zähne helfen beim Kauen.",
+            "Vor dem Essen wäscht man sich die Hände."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "su_k0_s05",
+      "title": "Schneemann bauen",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "su_k0_s05_t01",
+          "type": "place_parts",
+          "prompt": "Baue den Schneemann fertig.",
+          "spoken": "Ziehe die Teile an die richtige Stelle. Baue den Schneemann.",
+          "answer": "arme:arme|hut:hut|kopf:kopf|mitte:kugel_mitte|nase:nase|unten:kugel_unten",
+          "board_image": "res://assets/ui/place/snowman/board_snowman.png",
+          "board_aspect": 1.6,
+          "show_ghosts": true,
+          "pieces": [
+            {
+              "id": "kugel_unten",
+              "label": "Untere Kugel",
+              "image": "res://assets/ui/place/snowman/ball_bottom.png"
+            },
+            {
+              "id": "kugel_mitte",
+              "label": "Mittlere Kugel",
+              "image": "res://assets/ui/place/snowman/ball_middle.png"
+            },
+            {
+              "id": "kopf",
+              "label": "Kopf",
+              "image": "res://assets/ui/place/snowman/head.png"
+            },
+            {
+              "id": "nase",
+              "label": "Nase",
+              "image": "res://assets/ui/place/snowman/nose.png"
+            },
+            {
+              "id": "hut",
+              "label": "Hut",
+              "image": "res://assets/ui/place/snowman/hat.png"
+            },
+            {
+              "id": "arme",
+              "label": "Arme",
+              "image": "res://assets/ui/place/snowman/arms.png"
+            }
+          ],
+          "slots": [
+            {
+              "id": "arme",
+              "label": "Arme",
+              "rect": [
+                0.28,
+                0.36,
+                0.44,
+                0.18
+              ],
+              "piece": "arme"
+            },
+            {
+              "id": "unten",
+              "label": "Untere Kugel",
+              "rect": [
+                0.36,
+                0.58,
+                0.25,
+                0.375
+              ],
+              "piece": "kugel_unten"
+            },
+            {
+              "id": "mitte",
+              "label": "Mittlere Kugel",
+              "rect": [
+                0.405,
+                0.4,
+                0.18125,
+                0.2875
+              ],
+              "piece": "kugel_mitte"
+            },
+            {
+              "id": "kopf",
+              "label": "Kopf",
+              "rect": [
+                0.44,
+                0.22,
+                0.13125,
+                0.21
+              ],
+              "piece": "kopf"
+            },
+            {
+              "id": "nase",
+              "label": "Nase",
+              "rect": [
+                0.499,
+                0.3137,
+                0.0164,
+                0.0628
+              ],
+              "piece": "nase"
+            },
+            {
+              "id": "hut",
+              "label": "Hut",
+              "rect": [
+                0.43,
+                0.14,
+                0.15,
+                0.13
+              ],
+              "piece": "hut"
+            }
+          ],
+          "prefilled": [],
+          "explanation": "Der Schneemann wird von unten nach oben gebaut: Die große Kugel liegt unten, die mittlere Kugel kommt darauf, und der Kopf sitzt oben. Die Arme stecken seitlich in der mittleren Kugel. Die Nase und der Hut kommen an den Kopf."
+        },
+        {
+          "id": "su_k0_s05_t02",
+          "type": "place_parts",
+          "prompt": "Zwei Kugeln stehen schon. Setze den Rest ein.",
+          "spoken": "Die untere und die mittlere Kugel sind schon da. Setze Kopf, Nase, Arme und Hut ein.",
+          "answer": "arme:arme|hut:hut|kopf:kopf|mitte:kugel_mitte|nase:nase|unten:kugel_unten",
+          "board_image": "res://assets/ui/place/snowman/board_snowman.png",
+          "board_aspect": 1.6,
+          "show_ghosts": true,
+          "pieces": [
+            {
+              "id": "kugel_unten",
+              "label": "Untere Kugel",
+              "image": "res://assets/ui/place/snowman/ball_bottom.png"
+            },
+            {
+              "id": "kugel_mitte",
+              "label": "Mittlere Kugel",
+              "image": "res://assets/ui/place/snowman/ball_middle.png"
+            },
+            {
+              "id": "kopf",
+              "label": "Kopf",
+              "image": "res://assets/ui/place/snowman/head.png"
+            },
+            {
+              "id": "nase",
+              "label": "Nase",
+              "image": "res://assets/ui/place/snowman/nose.png"
+            },
+            {
+              "id": "hut",
+              "label": "Hut",
+              "image": "res://assets/ui/place/snowman/hat.png"
+            },
+            {
+              "id": "arme",
+              "label": "Arme",
+              "image": "res://assets/ui/place/snowman/arms.png"
+            }
+          ],
+          "slots": [
+            {
+              "id": "arme",
+              "label": "Arme",
+              "rect": [
+                0.28,
+                0.36,
+                0.44,
+                0.18
+              ],
+              "piece": "arme"
+            },
+            {
+              "id": "unten",
+              "label": "Untere Kugel",
+              "rect": [
+                0.36,
+                0.58,
+                0.25,
+                0.375
+              ],
+              "piece": "kugel_unten"
+            },
+            {
+              "id": "mitte",
+              "label": "Mittlere Kugel",
+              "rect": [
+                0.405,
+                0.4,
+                0.18125,
+                0.2875
+              ],
+              "piece": "kugel_mitte"
+            },
+            {
+              "id": "kopf",
+              "label": "Kopf",
+              "rect": [
+                0.44,
+                0.22,
+                0.13125,
+                0.21
+              ],
+              "piece": "kopf"
+            },
+            {
+              "id": "nase",
+              "label": "Nase",
+              "rect": [
+                0.499,
+                0.3137,
+                0.0164,
+                0.0628
+              ],
+              "piece": "nase"
+            },
+            {
+              "id": "hut",
+              "label": "Hut",
+              "rect": [
+                0.43,
+                0.14,
+                0.15,
+                0.13
+              ],
+              "piece": "hut"
+            }
+          ],
+          "prefilled": [
+            "unten",
+            "mitte"
+          ],
+          "explanation": "Der Schneemann wird von unten nach oben gebaut: Die große Kugel liegt unten, die mittlere Kugel kommt darauf, und der Kopf sitzt oben. Die Arme stecken seitlich in der mittleren Kugel. Die Nase und der Hut kommen an den Kopf."
+        },
+        {
+          "id": "su_k0_s05_t03",
+          "type": "place_parts",
+          "prompt": "Kopf und Hut sind schon da. Baue den Bauch.",
+          "spoken": "Kopf, Nase und Hut sind schon da. Setze die beiden Kugeln und die Arme ein.",
+          "answer": "arme:arme|hut:hut|kopf:kopf|mitte:kugel_mitte|nase:nase|unten:kugel_unten",
+          "board_image": "res://assets/ui/place/snowman/board_snowman.png",
+          "board_aspect": 1.6,
+          "show_ghosts": true,
+          "pieces": [
+            {
+              "id": "kugel_unten",
+              "label": "Untere Kugel",
+              "image": "res://assets/ui/place/snowman/ball_bottom.png"
+            },
+            {
+              "id": "kugel_mitte",
+              "label": "Mittlere Kugel",
+              "image": "res://assets/ui/place/snowman/ball_middle.png"
+            },
+            {
+              "id": "kopf",
+              "label": "Kopf",
+              "image": "res://assets/ui/place/snowman/head.png"
+            },
+            {
+              "id": "nase",
+              "label": "Nase",
+              "image": "res://assets/ui/place/snowman/nose.png"
+            },
+            {
+              "id": "hut",
+              "label": "Hut",
+              "image": "res://assets/ui/place/snowman/hat.png"
+            },
+            {
+              "id": "arme",
+              "label": "Arme",
+              "image": "res://assets/ui/place/snowman/arms.png"
+            }
+          ],
+          "slots": [
+            {
+              "id": "arme",
+              "label": "Arme",
+              "rect": [
+                0.28,
+                0.36,
+                0.44,
+                0.18
+              ],
+              "piece": "arme"
+            },
+            {
+              "id": "unten",
+              "label": "Untere Kugel",
+              "rect": [
+                0.36,
+                0.58,
+                0.25,
+                0.375
+              ],
+              "piece": "kugel_unten"
+            },
+            {
+              "id": "mitte",
+              "label": "Mittlere Kugel",
+              "rect": [
+                0.405,
+                0.4,
+                0.18125,
+                0.2875
+              ],
+              "piece": "kugel_mitte"
+            },
+            {
+              "id": "kopf",
+              "label": "Kopf",
+              "rect": [
+                0.44,
+                0.22,
+                0.13125,
+                0.21
+              ],
+              "piece": "kopf"
+            },
+            {
+              "id": "nase",
+              "label": "Nase",
+              "rect": [
+                0.499,
+                0.3137,
+                0.0164,
+                0.0628
+              ],
+              "piece": "nase"
+            },
+            {
+              "id": "hut",
+              "label": "Hut",
+              "rect": [
+                0.43,
+                0.14,
+                0.15,
+                0.13
+              ],
+              "piece": "hut"
+            }
+          ],
+          "prefilled": [
+            "kopf",
+            "nase",
+            "hut"
+          ],
+          "explanation": "Der Schneemann wird von unten nach oben gebaut: Die große Kugel liegt unten, die mittlere Kugel kommt darauf, und der Kopf sitzt oben. Die Arme stecken seitlich in der mittleren Kugel. Die Nase und der Hut kommen an den Kopf."
+        },
+        {
+          "id": "su_k0_s05_t04",
+          "type": "place_parts",
+          "prompt": "Arme und Kugeln sind schon da. Setze Kopf, Nase und Hut ein.",
+          "spoken": "Arme und Kugeln sind schon da. Setze Kopf, Nase und Hut ein.",
+          "answer": "arme:arme|hut:hut|kopf:kopf|mitte:kugel_mitte|nase:nase|unten:kugel_unten",
+          "board_image": "res://assets/ui/place/snowman/board_snowman.png",
+          "board_aspect": 1.6,
+          "show_ghosts": true,
+          "pieces": [
+            {
+              "id": "kugel_unten",
+              "label": "Untere Kugel",
+              "image": "res://assets/ui/place/snowman/ball_bottom.png"
+            },
+            {
+              "id": "kugel_mitte",
+              "label": "Mittlere Kugel",
+              "image": "res://assets/ui/place/snowman/ball_middle.png"
+            },
+            {
+              "id": "kopf",
+              "label": "Kopf",
+              "image": "res://assets/ui/place/snowman/head.png"
+            },
+            {
+              "id": "nase",
+              "label": "Nase",
+              "image": "res://assets/ui/place/snowman/nose.png"
+            },
+            {
+              "id": "hut",
+              "label": "Hut",
+              "image": "res://assets/ui/place/snowman/hat.png"
+            },
+            {
+              "id": "arme",
+              "label": "Arme",
+              "image": "res://assets/ui/place/snowman/arms.png"
+            }
+          ],
+          "slots": [
+            {
+              "id": "arme",
+              "label": "Arme",
+              "rect": [
+                0.28,
+                0.36,
+                0.44,
+                0.18
+              ],
+              "piece": "arme"
+            },
+            {
+              "id": "unten",
+              "label": "Untere Kugel",
+              "rect": [
+                0.36,
+                0.58,
+                0.25,
+                0.375
+              ],
+              "piece": "kugel_unten"
+            },
+            {
+              "id": "mitte",
+              "label": "Mittlere Kugel",
+              "rect": [
+                0.405,
+                0.4,
+                0.18125,
+                0.2875
+              ],
+              "piece": "kugel_mitte"
+            },
+            {
+              "id": "kopf",
+              "label": "Kopf",
+              "rect": [
+                0.44,
+                0.22,
+                0.13125,
+                0.21
+              ],
+              "piece": "kopf"
+            },
+            {
+              "id": "nase",
+              "label": "Nase",
+              "rect": [
+                0.499,
+                0.3137,
+                0.0164,
+                0.0628
+              ],
+              "piece": "nase"
+            },
+            {
+              "id": "hut",
+              "label": "Hut",
+              "rect": [
+                0.43,
+                0.14,
+                0.15,
+                0.13
+              ],
+              "piece": "hut"
+            }
+          ],
+          "prefilled": [
+            "arme",
+            "unten",
+            "mitte"
+          ],
+          "explanation": "Der Schneemann wird von unten nach oben gebaut: Die große Kugel liegt unten, die mittlere Kugel kommt darauf, und der Kopf sitzt oben. Die Arme stecken seitlich in der mittleren Kugel. Die Nase und der Hut kommen an den Kopf."
+        },
+        {
+          "id": "su_k0_s05_t05",
+          "type": "choice",
+          "prompt": "Was ziehst du im Winter an?",
+          "spoken": "Was ziehst du im Winter an?",
+          "answer": "Mütze",
+          "choices": [
+            "Badehose",
+            "Mütze",
+            "Sonnenhut"
+          ]
+        },
+        {
+          "id": "su_k0_s05_t06",
+          "type": "choice",
+          "prompt": "Woraus ist ein Schneemann?",
+          "spoken": "Woraus ist ein Schneemann?",
+          "answer": "Schnee",
+          "choices": [
+            "Sand",
+            "Blätter",
+            "Schnee"
+          ]
+        },
+        {
+          "id": "su_k0_s05_t07",
+          "type": "order",
+          "prompt": "Wie baust du einen Schneemann?",
+          "spoken": "Rolle zuerst den Schnee. Staple dann die Kugeln. Setze zum Schluss das Gesicht ein.",
+          "answer": "Rollen → Stapeln → Gesicht",
+          "tiles": [
+            "Rollen",
+            "Stapeln",
+            "Gesicht"
+          ],
+          "joiner": " → "
+        },
+        {
+          "id": "su_k0_s05_t08",
+          "type": "choice",
+          "prompt": "Was setzt du auf den Kopf?",
+          "spoken": "Was setzt du auf den Kopf?",
+          "answer": "Mütze",
+          "choices": [
+            "Hose",
+            "Mütze",
+            "Schuh"
+          ]
+        },
+        {
+          "id": "su_k0_s05_t09",
+          "type": "choice",
+          "prompt": "Was passiert mit Schnee in der warmen Sonne?",
+          "spoken": "Was passiert mit Schnee in der warmen Sonne?",
+          "answer": "Er schmilzt.",
+          "choices": [
+            "Er wird Stein.",
+            "Er fliegt weg.",
+            "Er schmilzt."
+          ]
+        },
+        {
+          "id": "su_k0_s05_t10",
+          "type": "sort_bins",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
+          "language": "de",
+          "choice_language": "de",
+          "passage": "Schnee besteht aus vielen kleinen Eiskristallen. In der Sonne schmilzt er zu Wasser.",
+          "bins": [
+            {
+              "id": "stimmt",
+              "label": "stimmt"
+            },
+            {
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Schnee besteht aus kleinen Eiskristallen.",
+              "label": "Schnee besteht aus kleinen Eiskristallen.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Schnee ist immer warm.",
+              "label": "Schnee ist immer warm.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Schnee ist flüssiges Wasser.",
+              "label": "Schnee ist flüssiges Wasser.",
+              "bin": "stimmt_nicht"
+            }
+          ],
+          "answer": "stimmt:Schnee besteht aus kleinen Eiskristallen.|stimmt_nicht:Schnee ist immer warm.,Schnee ist flüssiges Wasser."
+        }
+      ]
+    },
+    {
+      "id": "su_k0_s06",
+      "title": "Groß, klein, dick, dünn",
+      "type": "size_tap",
+      "tasks": [
+        {
+          "id": "su_k0_s06_t01",
+          "type": "size_tap",
+          "prompt": "Tippe den kleinsten Punkt.",
+          "spoken": "Tippe den kleinsten Punkt.",
+          "language": "de",
+          "shape": "dot",
+          "target": "smallest",
+          "color": "teal",
+          "items": [
+            {
+              "id": "p1",
+              "x": 517,
+              "y": 254,
+              "size": 18
+            },
+            {
+              "id": "p2",
+              "x": 317,
+              "y": 80,
+              "size": 27
+            },
+            {
+              "id": "p3",
+              "x": 76,
+              "y": 267,
+              "size": 36
+            },
+            {
+              "id": "p4",
+              "x": 295,
+              "y": 263,
+              "size": 10
+            },
+            {
+              "id": "p5",
+              "x": 528,
+              "y": 93,
+              "size": 23
+            },
+            {
+              "id": "p6",
+              "x": 81,
+              "y": 86,
+              "size": 31
+            }
+          ],
+          "answer": "p4"
+        },
+        {
+          "id": "su_k0_s06_t02",
+          "type": "size_tap",
+          "prompt": "Tippe den größten Punkt.",
+          "spoken": "Tippe den größten Punkt.",
+          "language": "de",
+          "shape": "dot",
+          "target": "largest",
+          "color": "orange",
+          "items": [
+            {
+              "id": "p1",
+              "x": 309,
+              "y": 282,
+              "size": 12
+            },
+            {
+              "id": "p2",
+              "x": 87,
+              "y": 261,
+              "size": 22
+            },
+            {
+              "id": "p3",
+              "x": 316,
+              "y": 94,
+              "size": 44
+            },
+            {
+              "id": "p4",
+              "x": 516,
+              "y": 91,
+              "size": 17
+            },
+            {
+              "id": "p5",
+              "x": 526,
+              "y": 259,
+              "size": 32
+            },
+            {
+              "id": "p6",
+              "x": 90,
+              "y": 88,
+              "size": 27
+            }
+          ],
+          "answer": "p3"
+        },
+        {
+          "id": "su_k0_s06_t03",
+          "type": "size_tap",
+          "prompt": "Tippe den kleinsten Punkt.",
+          "spoken": "Tippe den kleinsten Punkt.",
+          "language": "de",
+          "shape": "dot",
+          "target": "smallest",
+          "color": "purple",
+          "items": [
+            {
+              "id": "p1",
+              "x": 537,
+              "y": 181,
+              "size": 27
+            },
+            {
+              "id": "p2",
+              "x": 317,
+              "y": 171,
+              "size": 18
+            },
+            {
+              "id": "p3",
+              "x": 315,
+              "y": 298,
+              "size": 9
+            },
+            {
+              "id": "p4",
+              "x": 527,
+              "y": 295,
+              "size": 30
+            },
+            {
+              "id": "p5",
+              "x": 317,
+              "y": 69,
+              "size": 33
+            },
+            {
+              "id": "p6",
+              "x": 91,
+              "y": 67,
+              "size": 15
+            },
+            {
+              "id": "p7",
+              "x": 527,
+              "y": 64,
+              "size": 21
+            },
+            {
+              "id": "p8",
+              "x": 84,
+              "y": 289,
+              "size": 37
+            },
+            {
+              "id": "p9",
+              "x": 89,
+              "y": 185,
+              "size": 24
+            }
+          ],
+          "answer": "p3"
+        },
+        {
+          "id": "su_k0_s06_t04",
+          "type": "size_tap",
+          "prompt": "Tippe den größten Punkt.",
+          "spoken": "Tippe den größten Punkt.",
+          "language": "de",
+          "shape": "dot",
+          "target": "largest",
+          "color": "blue",
+          "items": [
+            {
+              "id": "p1",
+              "x": 82,
+              "y": 169,
+              "size": 25
+            },
+            {
+              "id": "p2",
+              "x": 301,
+              "y": 67,
+              "size": 14
+            },
+            {
+              "id": "p3",
+              "x": 90,
+              "y": 286,
+              "size": 18
+            },
+            {
+              "id": "p4",
+              "x": 522,
+              "y": 65,
+              "size": 10
+            },
+            {
+              "id": "p5",
+              "x": 305,
+              "y": 285,
+              "size": 22
+            },
+            {
+              "id": "p6",
+              "x": 537,
+              "y": 276,
+              "size": 35
+            },
+            {
+              "id": "p7",
+              "x": 96,
+              "y": 72,
+              "size": 42
+            },
+            {
+              "id": "p8",
+              "x": 522,
+              "y": 187,
+              "size": 28
+            },
+            {
+              "id": "p9",
+              "x": 309,
+              "y": 169,
+              "size": 31
+            }
+          ],
+          "answer": "p7"
+        },
+        {
+          "id": "su_k0_s06_t05",
+          "type": "size_tap",
+          "prompt": "Tippe den kleinsten Punkt.",
+          "spoken": "Tippe den kleinsten Punkt.",
+          "language": "de",
+          "shape": "dot",
+          "target": "smallest",
+          "color": "red",
+          "items": [
+            {
+              "id": "p1",
+              "x": 546,
+              "y": 81,
+              "size": 32
+            },
+            {
+              "id": "p2",
+              "x": 382,
+              "y": 280,
+              "size": 18
+            },
+            {
+              "id": "p3",
+              "x": 74,
+              "y": 288,
+              "size": 16
+            },
+            {
+              "id": "p4",
+              "x": 381,
+              "y": 82,
+              "size": 22
+            },
+            {
+              "id": "p5",
+              "x": 79,
+              "y": 76,
+              "size": 28
+            },
+            {
+              "id": "p6",
+              "x": 75,
+              "y": 171,
+              "size": 8
+            },
+            {
+              "id": "p7",
+              "x": 380,
+              "y": 189,
+              "size": 20
+            },
+            {
+              "id": "p8",
+              "x": 540,
+              "y": 282,
+              "size": 24
+            },
+            {
+              "id": "p9",
+              "x": 539,
+              "y": 171,
+              "size": 26
+            },
+            {
+              "id": "p10",
+              "x": 231,
+              "y": 174,
+              "size": 35
+            },
+            {
+              "id": "p11",
+              "x": 231,
+              "y": 73,
+              "size": 30
+            },
+            {
+              "id": "p12",
+              "x": 233,
+              "y": 286,
+              "size": 14
+            }
+          ],
+          "answer": "p6"
+        },
+        {
+          "id": "su_k0_s06_t06",
+          "type": "size_tap",
+          "prompt": "Tippe den größten Punkt.",
+          "spoken": "Tippe den größten Punkt.",
+          "language": "de",
+          "shape": "dot",
+          "target": "largest",
+          "color": "green",
+          "items": [
+            {
+              "id": "p1",
+              "x": 542,
+              "y": 177,
+              "size": 9
+            },
+            {
+              "id": "p2",
+              "x": 394,
+              "y": 176,
+              "size": 26
+            },
+            {
+              "id": "p3",
+              "x": 390,
+              "y": 283,
+              "size": 16
+            },
+            {
+              "id": "p4",
+              "x": 533,
+              "y": 76,
+              "size": 28
+            },
+            {
+              "id": "p5",
+              "x": 84,
+              "y": 174,
+              "size": 14
+            },
+            {
+              "id": "p6",
+              "x": 81,
+              "y": 290,
+              "size": 24
+            },
+            {
+              "id": "p7",
+              "x": 391,
+              "y": 69,
+              "size": 18
+            },
+            {
+              "id": "p8",
+              "x": 235,
+              "y": 76,
+              "size": 39
+            },
+            {
+              "id": "p9",
+              "x": 228,
+              "y": 287,
+              "size": 12
+            },
+            {
+              "id": "p10",
+              "x": 529,
+              "y": 294,
+              "size": 22
+            },
+            {
+              "id": "p11",
+              "x": 82,
+              "y": 78,
+              "size": 20
+            },
+            {
+              "id": "p12",
+              "x": 235,
+              "y": 187,
+              "size": 31
+            }
+          ],
+          "answer": "p8"
+        },
+        {
+          "id": "su_k0_s06_t07",
+          "type": "size_tap",
+          "prompt": "Tippe den dicksten Balken.",
+          "spoken": "Tippe den dicksten Balken.",
+          "language": "de",
+          "shape": "bar",
+          "target": "thickest",
+          "color": "orange",
+          "items": [
+            {
+              "id": "b1",
+              "x": 288,
+              "y": 60,
+              "w": 292,
+              "h": 8
+            },
+            {
+              "id": "b2",
+              "x": 294,
+              "y": 120,
+              "w": 261,
+              "h": 32
+            },
+            {
+              "id": "b3",
+              "x": 327,
+              "y": 180,
+              "w": 384,
+              "h": 22
+            },
+            {
+              "id": "b4",
+              "x": 318,
+              "y": 240,
+              "w": 244,
+              "h": 18
+            },
+            {
+              "id": "b5",
+              "x": 319,
+              "y": 300,
+              "w": 417,
+              "h": 14
+            }
+          ],
+          "answer": "b2"
+        },
+        {
+          "id": "su_k0_s06_t08",
+          "type": "size_tap",
+          "prompt": "Tippe den dünnsten Balken.",
+          "spoken": "Tippe den dünnsten Balken.",
+          "language": "de",
+          "shape": "bar",
+          "target": "thinnest",
+          "color": "blue",
+          "items": [
+            {
+              "id": "b1",
+              "x": 287,
+              "y": 60,
+              "w": 403,
+              "h": 6
+            },
+            {
+              "id": "b2",
+              "x": 316,
+              "y": 120,
+              "w": 290,
+              "h": 20
+            },
+            {
+              "id": "b3",
+              "x": 319,
+              "y": 180,
+              "w": 228,
+              "h": 24
+            },
+            {
+              "id": "b4",
+              "x": 297,
+              "y": 240,
+              "w": 376,
+              "h": 16
+            },
+            {
+              "id": "b5",
+              "x": 326,
+              "y": 300,
+              "w": 241,
+              "h": 12
+            }
+          ],
+          "answer": "b1"
+        },
+        {
+          "id": "su_k0_s06_t09",
+          "type": "size_tap",
+          "prompt": "Tippe den dicksten Ring.",
+          "spoken": "Tippe den dicksten Ring.",
+          "language": "de",
+          "shape": "ring",
+          "target": "thickest",
+          "color": "purple",
+          "items": [
+            {
+              "id": "r1",
+              "x": 130,
+              "y": 100,
+              "r": 38,
+              "t": 15
+            },
+            {
+              "id": "r2",
+              "x": 310,
+              "y": 100,
+              "r": 30,
+              "t": 12
+            },
+            {
+              "id": "r3",
+              "x": 490,
+              "y": 100,
+              "r": 34,
+              "t": 26
+            },
+            {
+              "id": "r4",
+              "x": 130,
+              "y": 260,
+              "r": 42,
+              "t": 9
+            },
+            {
+              "id": "r5",
+              "x": 310,
+              "y": 260,
+              "r": 46,
+              "t": 18
+            },
+            {
+              "id": "r6",
+              "x": 490,
+              "y": 260,
+              "r": 26,
+              "t": 5
+            }
+          ],
+          "answer": "r3"
+        },
+        {
+          "id": "su_k0_s06_t10",
+          "type": "size_tap",
+          "prompt": "Tippe den dünnsten Ring.",
+          "spoken": "Tippe den dünnsten Ring.",
+          "language": "de",
+          "shape": "ring",
+          "target": "thinnest",
+          "color": "teal",
+          "items": [
+            {
+              "id": "r1",
+              "x": 130,
+              "y": 100,
+              "r": 30,
+              "t": 17
+            },
+            {
+              "id": "r2",
+              "x": 310,
+              "y": 100,
+              "r": 34,
+              "t": 11
+            },
+            {
+              "id": "r3",
+              "x": 490,
+              "y": 100,
+              "r": 46,
+              "t": 14
+            },
+            {
+              "id": "r4",
+              "x": 130,
+              "y": 260,
+              "r": 38,
+              "t": 20
+            },
+            {
+              "id": "r5",
+              "x": 310,
+              "y": 260,
+              "r": 26,
+              "t": 8
+            },
+            {
+              "id": "r6",
+              "x": 490,
+              "y": 260,
+              "r": 42,
+              "t": 4
+            }
+          ],
+          "answer": "r6"
+        },
+        {
+          "id": "su_k0_s06_t11",
+          "type": "size_tap",
+          "prompt": "Tippe den größten Apfel.",
+          "spoken": "Tippe den größten Apfel.",
+          "language": "de",
+          "shape": "image",
+          "target": "largest",
+          "color": "teal",
+          "items": [
+            {
+              "id": "i1",
+              "x": 506,
+              "y": 256,
+              "size": 100
+            },
+            {
+              "id": "i2",
+              "x": 499,
+              "y": 103,
+              "size": 80
+            },
+            {
+              "id": "i3",
+              "x": 305,
+              "y": 94,
+              "size": 40
+            },
+            {
+              "id": "i4",
+              "x": 116,
+              "y": 99,
+              "size": 58
+            },
+            {
+              "id": "i5",
+              "x": 120,
+              "y": 262,
+              "size": 68
+            },
+            {
+              "id": "i6",
+              "x": 313,
+              "y": 256,
+              "size": 48
+            }
+          ],
+          "answer": "i1",
+          "image": "res://assets/ui/pictures/essen/apfel.png"
+        },
+        {
+          "id": "su_k0_s06_t12",
+          "type": "size_tap",
+          "prompt": "Tippe die kleinste Kirsche.",
+          "spoken": "Tippe die kleinste Kirsche.",
+          "language": "de",
+          "shape": "image",
+          "target": "smallest",
+          "color": "teal",
+          "items": [
+            {
+              "id": "i1",
+              "x": 313,
+              "y": 97,
+              "size": 36
+            },
+            {
+              "id": "i2",
+              "x": 125,
+              "y": 103,
+              "size": 50
+            },
+            {
+              "id": "i3",
+              "x": 308,
+              "y": 265,
+              "size": 90
+            },
+            {
+              "id": "i4",
+              "x": 120,
+              "y": 254,
+              "size": 60
+            },
+            {
+              "id": "i5",
+              "x": 502,
+              "y": 254,
+              "size": 80
+            },
+            {
+              "id": "i6",
+              "x": 506,
+              "y": 101,
+              "size": 70
+            }
+          ],
+          "answer": "i1",
+          "image": "res://assets/ui/pictures/essen/kirsche.png"
+        }
+      ]
+    }
+  ]
+}

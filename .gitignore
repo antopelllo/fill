@@ -1,0 +1,65 @@
+# Godot
+.godot/
+.import/
+*.translation
+
+# Builds
+build/
+builds/
+dist/
+export/
+*.apk
+*.aab
+*.pck
+*.zip
+*.idsig
+
+# Android
+# android/ wird von tools/install_android_template.sh erzeugt (Gradle-Vorlage).
+android/
+android/build/
+android/release/
+*.keystore
+*.jks
+*.p12
+*.pepk
+keystore.properties
+key.properties
+signing.properties
+export_presets.local.cfg
+.env
+.env.*
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp
+
+# Python
+__pycache__/
+*.pyc
+
+# Optionales Piper-Stimmenpaket (GPLv3-Binaries + große Modelle)
+# Installation: tools/fetch_piper.sh [--user-dir] [--web]
+assets/tts/piper/linux-x86_64/
+assets/tts/piper/voices/*.onnx
+assets/tts/piper/voices/*.onnx.json
+assets/tts/web/piper_phonemize.*
+assets/tts/web/ort/
+
+# Interne Referenzen/Screenshots (keine App-Assets)
+beispiel bilder/
+bug screenshots/
+assets/tts/web/voices/
+
+# Lokale Rohscans und generierte Checkliste (nicht im Repo/Build)
+assets/scan/
+docs/Handzeichnungen_Checkliste.pdf
+
+# Godot-Override nur temporär für Aufnahmen (tools/make_promo_video.sh)
+override.cfg
+# Vorstellungsvideo: zu groß fürs Repo, wird auf YouTube hochgeladen
+store/video/
+
+# Lokales Archiv: nicht mehr benötigte Dateien (nicht im Repo, nicht im Build)
+alt/

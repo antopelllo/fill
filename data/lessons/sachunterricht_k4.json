@@ -1,0 +1,2001 @@
+{
+  "subject": "fill_sachunterricht",
+  "language": "de",
+  "grade": 4,
+  "sections": [
+    {
+      "id": "su_k4_s01",
+      "title": "Körper & Ernährung",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "su_k4_s01_t01",
+          "type": "sort_bins",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
+          "language": "de",
+          "choice_language": "de",
+          "passage": "Obst und Gemüse liefern Vitamine. Der Körper braucht Wasser. Zu viel Zucker ist ungesund.",
+          "bins": [
+            {
+              "id": "stimmt",
+              "label": "stimmt"
+            },
+            {
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Obst und Gemüse liefern Vitamine.",
+              "label": "Obst und Gemüse liefern Vitamine.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Der Körper braucht Wasser.",
+              "label": "Der Körper braucht Wasser.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Zu viel Zucker ist ungesund.",
+              "label": "Zu viel Zucker ist ungesund.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Obst enthält keine Vitamine.",
+              "label": "Obst enthält keine Vitamine.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Der Körper braucht kein Wasser.",
+              "label": "Der Körper braucht kein Wasser.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Zucker ist ein Gemüse.",
+              "label": "Zucker ist ein Gemüse.",
+              "bin": "stimmt_nicht"
+            }
+          ],
+          "answer": "stimmt:Obst und Gemüse liefern Vitamine.,Der Körper braucht Wasser.,Zu viel Zucker ist ungesund.|stimmt_nicht:Obst enthält keine Vitamine.,Der Körper braucht kein Wasser.,Zucker ist ein Gemüse."
+        },
+        {
+          "id": "su_k4_s01_t02",
+          "type": "teach_fill",
+          "prompt": "Welche Aussage über Ernährung stimmt?",
+          "spoken": "Welche Aussage über Ernährung stimmt?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Obst enthält keine Vitamine.",
+            "Obst und Gemüse liefern Vitamine.",
+            "Der Körper braucht kein Wasser."
+          ],
+          "answer": "Obst und Gemüse liefern Vitamine."
+        },
+        {
+          "id": "su_k4_s01_t03",
+          "type": "choice",
+          "prompt": "Welche Aussage über die Zähne stimmt?",
+          "spoken": "Welche Aussage über die Zähne stimmt?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Zucker ist gut für die Zähne.",
+            "Man sollte die Zähne zweimal am Tag putzen.",
+            "Zähne muss man nie putzen."
+          ],
+          "answer": "Man sollte die Zähne zweimal am Tag putzen."
+        },
+        {
+          "id": "su_k4_s01_t04",
+          "type": "choice",
+          "prompt": "Welches Organ pumpt das Blut durch den Körper?",
+          "spoken": "Welches Organ pumpt das Blut durch den Körper?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Die Lunge.",
+            "Der Magen.",
+            "Das Herz."
+          ],
+          "answer": "Das Herz."
+        },
+        {
+          "id": "su_k4_s01_t05",
+          "type": "choice",
+          "prompt": "Wo wird das Essen verdaut?",
+          "spoken": "Wo wird das Essen verdaut?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "In der Lunge.",
+            "Im Magen und im Darm.",
+            "Im Herzen."
+          ],
+          "answer": "Im Magen und im Darm."
+        },
+        {
+          "id": "su_k4_s01_t06",
+          "type": "teach_fill",
+          "prompt": "Was passt zum Thema Körper und Ernährung?",
+          "spoken": "Was passt zum Thema Körper und Ernährung?",
+          "info_title": "Forscherwissen",
+          "info": "Obst und Gemüse liefern Vitamine. Der Körper braucht Wasser. Zu viel Zucker ist ungesund. Essen gibt dem Körper Energie.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Obst enthält keine Vitamine.",
+            "Der Körper braucht kein Wasser.",
+            "Der Körper braucht Wasser."
+          ],
+          "answer": "Der Körper braucht Wasser.",
+          "info_items": [
+            "Obst und Gemüse liefern Vitamine.",
+            "Der Körper braucht Wasser.",
+            "Zu viel Zucker ist ungesund.",
+            "Essen gibt dem Körper Energie."
+          ]
+        },
+        {
+          "id": "su_k4_s01_t07",
+          "type": "learn_quiz",
+          "prompt": "Was hast du gelernt?",
+          "spoken": "Was hast du gelernt?",
+          "info_title": "Forscherwissen",
+          "info": "Obst und Gemüse liefern Vitamine. Der Körper braucht Wasser. Zu viel Zucker ist ungesund. Essen gibt dem Körper Energie.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Obst enthält keine Vitamine.",
+            "Zu viel Zucker ist ungesund.",
+            "Der Körper braucht kein Wasser."
+          ],
+          "answer": "Zu viel Zucker ist ungesund.",
+          "info_items": [
+            "Obst und Gemüse liefern Vitamine.",
+            "Der Körper braucht Wasser.",
+            "Zu viel Zucker ist ungesund.",
+            "Essen gibt dem Körper Energie."
+          ]
+        },
+        {
+          "id": "su_k4_s01_t08",
+          "type": "learn_quiz",
+          "prompt": "Welches Wissen passt?",
+          "spoken": "Welches Wissen passt?",
+          "info_title": "Forscherwissen",
+          "info": "Obst und Gemüse liefern Vitamine. Der Körper braucht Wasser. Zu viel Zucker ist ungesund. Essen gibt dem Körper Energie.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Zucker ist ein Gemüse.",
+            "Obst enthält keine Vitamine.",
+            "Essen gibt dem Körper Energie."
+          ],
+          "answer": "Essen gibt dem Körper Energie.",
+          "info_items": [
+            "Obst und Gemüse liefern Vitamine.",
+            "Der Körper braucht Wasser.",
+            "Zu viel Zucker ist ungesund.",
+            "Essen gibt dem Körper Energie."
+          ]
+        },
+        {
+          "id": "su_k4_s01_t09",
+          "type": "learn_quiz",
+          "prompt": "Welches Pausenbrot ist am gesündesten?",
+          "spoken": "Welches Pausenbrot ist am gesündesten?",
+          "info_title": "Forscherwissen",
+          "info": "Obst und Gemüse liefern Vitamine. Der Körper braucht Wasser. Zu viel Zucker ist ungesund. Essen gibt dem Körper Energie.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Schokoriegel.",
+            "Ein Vollkornbrot mit Gurke.",
+            "Eine Tüte Gummibärchen."
+          ],
+          "answer": "Ein Vollkornbrot mit Gurke.",
+          "info_items": [
+            "Obst und Gemüse liefern Vitamine.",
+            "Der Körper braucht Wasser.",
+            "Zu viel Zucker ist ungesund.",
+            "Essen gibt dem Körper Energie."
+          ]
+        },
+        {
+          "id": "su_k4_s01_t10",
+          "type": "learn_quiz",
+          "prompt": "Du hast beim Sport viel geschwitzt. Was braucht dein Körper jetzt?",
+          "spoken": "Du hast beim Sport viel geschwitzt. Was braucht dein Körper jetzt?",
+          "info_title": "Forscherwissen",
+          "info": "Obst und Gemüse liefern Vitamine. Der Körper braucht Wasser. Zu viel Zucker ist ungesund. Essen gibt dem Körper Energie.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Eine Tüte Bonbons.",
+            "Gar nichts.",
+            "Wasser zum Trinken."
+          ],
+          "answer": "Wasser zum Trinken.",
+          "info_items": [
+            "Obst und Gemüse liefern Vitamine.",
+            "Der Körper braucht Wasser.",
+            "Zu viel Zucker ist ungesund.",
+            "Essen gibt dem Körper Energie."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "su_k4_s02",
+      "title": "Ökosysteme",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "su_k4_s02_t01",
+          "type": "sort_bins",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
+          "language": "de",
+          "choice_language": "de",
+          "passage": "Eine Nahrungskette zeigt, wer wen frisst. Pflanzen sind Produzenten. Tiere finden im Lebensraum Nahrung.",
+          "bins": [
+            {
+              "id": "stimmt",
+              "label": "stimmt"
+            },
+            {
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Eine Nahrungskette zeigt, wer wen frisst.",
+              "label": "Eine Nahrungskette zeigt, wer wen frisst.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Pflanzen sind Produzenten.",
+              "label": "Pflanzen sind Produzenten.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Tiere finden im Lebensraum Nahrung.",
+              "label": "Tiere finden im Lebensraum Nahrung.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Pflanzen brauchen kein Licht.",
+              "label": "Pflanzen brauchen kein Licht.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Eine Nahrungskette beginnt immer mit Fleisch.",
+              "label": "Eine Nahrungskette beginnt immer mit Fleisch.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Ein Ökosystem besteht nur aus Steinen.",
+              "label": "Ein Ökosystem besteht nur aus Steinen.",
+              "bin": "stimmt_nicht"
+            }
+          ],
+          "answer": "stimmt:Eine Nahrungskette zeigt, wer wen frisst.,Pflanzen sind Produzenten.,Tiere finden im Lebensraum Nahrung.|stimmt_nicht:Pflanzen brauchen kein Licht.,Eine Nahrungskette beginnt immer mit Fleisch.,Ein Ökosystem besteht nur aus Steinen."
+        },
+        {
+          "id": "su_k4_s02_t02",
+          "type": "teach_fill",
+          "prompt": "Welche Aussage über Ökosysteme stimmt?",
+          "spoken": "Welche Aussage über Ökosysteme stimmt?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Pflanzen brauchen kein Licht.",
+            "Eine Nahrungskette beginnt immer mit Fleisch.",
+            "Eine Nahrungskette zeigt, wer wen frisst."
+          ],
+          "answer": "Eine Nahrungskette zeigt, wer wen frisst."
+        },
+        {
+          "id": "su_k4_s02_t03",
+          "type": "story",
+          "prompt": "Bringe die Nahrungskette in die richtige Reihenfolge.",
+          "spoken": "Bringe die Nahrungskette in die richtige Reihenfolge.",
+          "language": "de",
+          "choice_language": "de",
+          "cards": [
+            {
+              "value": "Pflanzen wachsen.",
+              "label": "Pflanzen wachsen."
+            },
+            {
+              "value": "Pflanzenfresser fressen Pflanzen.",
+              "label": "Pflanzenfresser fressen Pflanzen."
+            },
+            {
+              "value": "Raubtiere fressen Pflanzenfresser.",
+              "label": "Raubtiere fressen Pflanzenfresser."
+            },
+            {
+              "value": "Reste von Tieren und Pflanzen werden zu Erde.",
+              "label": "Reste von Tieren und Pflanzen werden zu Erde."
+            }
+          ],
+          "questions": [
+            {
+              "prompt": "Womit beginnt die Nahrungskette?",
+              "choices": [
+                "Mit Raubtieren.",
+                "Mit Pflanzen."
+              ],
+              "answer": "Mit Pflanzen."
+            }
+          ],
+          "answer": "Pflanzen wachsen.>Pflanzenfresser fressen Pflanzen.>Raubtiere fressen Pflanzenfresser.>Reste von Tieren und Pflanzen werden zu Erde.|Mit Pflanzen."
+        },
+        {
+          "id": "su_k4_s02_t04",
+          "type": "spot_error",
+          "prompt": "Finde den Fehler.",
+          "spoken": "Pflanzen brauchen Dunkelheit zum Wachsen.",
+          "language": "de",
+          "choice_language": "de",
+          "tokens": [
+            "Pflanzen",
+            "brauchen",
+            "Dunkelheit",
+            "zum",
+            "Wachsen",
+            "."
+          ],
+          "wrong_index": 2,
+          "fix_choices": [
+            "Licht",
+            "Lärm",
+            "Plastik"
+          ],
+          "answer": "2:Licht"
+        },
+        {
+          "id": "su_k4_s02_t05",
+          "type": "choice",
+          "prompt": "Welche Aussage über Bienen stimmt?",
+          "spoken": "Welche Aussage über Bienen stimmt?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Bienen fressen Blätter.",
+            "Bienen bestäuben Blüten.",
+            "Bienen leben im Wasser."
+          ],
+          "answer": "Bienen bestäuben Blüten."
+        },
+        {
+          "id": "su_k4_s02_t06",
+          "type": "teach_fill",
+          "prompt": "Was passt zum Thema Ökosysteme?",
+          "spoken": "Was passt zum Thema Ökosysteme?",
+          "info_title": "Forscherwissen",
+          "info": "Eine Nahrungskette zeigt, wer wen frisst. Pflanzen sind Produzenten. Tiere finden im Lebensraum Nahrung. Ein Ökosystem besteht aus Lebewesen und Umwelt.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Pflanzen brauchen kein Licht.",
+            "Eine Nahrungskette beginnt immer mit Fleisch.",
+            "Pflanzen sind Produzenten."
+          ],
+          "answer": "Pflanzen sind Produzenten.",
+          "info_items": [
+            "Eine Nahrungskette zeigt, wer wen frisst.",
+            "Pflanzen sind Produzenten.",
+            "Tiere finden im Lebensraum Nahrung.",
+            "Ein Ökosystem besteht aus Lebewesen und Umwelt."
+          ]
+        },
+        {
+          "id": "su_k4_s02_t07",
+          "type": "learn_quiz",
+          "prompt": "Was hast du gelernt?",
+          "spoken": "Was hast du gelernt?",
+          "info_title": "Forscherwissen",
+          "info": "Eine Nahrungskette zeigt, wer wen frisst. Pflanzen sind Produzenten. Tiere finden im Lebensraum Nahrung. Ein Ökosystem besteht aus Lebewesen und Umwelt.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Pflanzen brauchen kein Licht.",
+            "Tiere finden im Lebensraum Nahrung.",
+            "Eine Nahrungskette beginnt immer mit Fleisch."
+          ],
+          "answer": "Tiere finden im Lebensraum Nahrung.",
+          "info_items": [
+            "Eine Nahrungskette zeigt, wer wen frisst.",
+            "Pflanzen sind Produzenten.",
+            "Tiere finden im Lebensraum Nahrung.",
+            "Ein Ökosystem besteht aus Lebewesen und Umwelt."
+          ]
+        },
+        {
+          "id": "su_k4_s02_t08",
+          "type": "learn_quiz",
+          "prompt": "Welches Wissen passt?",
+          "spoken": "Welches Wissen passt?",
+          "info_title": "Forscherwissen",
+          "info": "Eine Nahrungskette zeigt, wer wen frisst. Pflanzen sind Produzenten. Tiere finden im Lebensraum Nahrung. Ein Ökosystem besteht aus Lebewesen und Umwelt.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Ökosystem besteht nur aus Steinen.",
+            "Pflanzen brauchen kein Licht.",
+            "Ein Ökosystem besteht aus Lebewesen und Umwelt."
+          ],
+          "answer": "Ein Ökosystem besteht aus Lebewesen und Umwelt.",
+          "info_items": [
+            "Eine Nahrungskette zeigt, wer wen frisst.",
+            "Pflanzen sind Produzenten.",
+            "Tiere finden im Lebensraum Nahrung.",
+            "Ein Ökosystem besteht aus Lebewesen und Umwelt."
+          ]
+        },
+        {
+          "id": "su_k4_s02_t09",
+          "type": "learn_quiz",
+          "prompt": "Gras, Hase, Fuchs: Wer ist in dieser Nahrungskette der Produzent?",
+          "spoken": "Gras, Hase, Fuchs: Wer ist in dieser Nahrungskette der Produzent?",
+          "info_title": "Forscherwissen",
+          "info": "Eine Nahrungskette zeigt, wer wen frisst. Pflanzen sind Produzenten. Tiere finden im Lebensraum Nahrung. Ein Ökosystem besteht aus Lebewesen und Umwelt.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Der Hase.",
+            "Das Gras.",
+            "Der Fuchs."
+          ],
+          "answer": "Das Gras.",
+          "info_items": [
+            "Eine Nahrungskette zeigt, wer wen frisst.",
+            "Pflanzen sind Produzenten.",
+            "Tiere finden im Lebensraum Nahrung.",
+            "Ein Ökosystem besteht aus Lebewesen und Umwelt."
+          ]
+        },
+        {
+          "id": "su_k4_s02_t10",
+          "type": "learn_quiz",
+          "prompt": "Was passiert, wenn in einem Wald alle Pflanzen fehlen?",
+          "spoken": "Was passiert, wenn in einem Wald alle Pflanzen fehlen?",
+          "info_title": "Forscherwissen",
+          "info": "Eine Nahrungskette zeigt, wer wen frisst. Pflanzen sind Produzenten. Tiere finden im Lebensraum Nahrung. Ein Ökosystem besteht aus Lebewesen und Umwelt.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Die Tiere haben mehr Futter.",
+            "Nichts ändert sich.",
+            "Die Pflanzenfresser finden keine Nahrung."
+          ],
+          "answer": "Die Pflanzenfresser finden keine Nahrung.",
+          "info_items": [
+            "Eine Nahrungskette zeigt, wer wen frisst.",
+            "Pflanzen sind Produzenten.",
+            "Tiere finden im Lebensraum Nahrung.",
+            "Ein Ökosystem besteht aus Lebewesen und Umwelt."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "su_k4_s03",
+      "title": "Experimente & Modelle",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "su_k4_s03_t01",
+          "type": "sort_bins",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
+          "language": "de",
+          "choice_language": "de",
+          "passage": "Vor dem Experiment stellt man eine Vermutung auf. Beim Beobachten achtet man auf Veränderungen.",
+          "bins": [
+            {
+              "id": "stimmt",
+              "label": "stimmt"
+            },
+            {
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Vor dem Experiment stellt man eine Vermutung auf.",
+              "label": "Vor dem Experiment stellt man eine Vermutung auf.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Beim Beobachten achtet man auf Veränderungen.",
+              "label": "Beim Beobachten achtet man auf Veränderungen.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Bei einem fairen Versuch verändert man nur eine Bedingung.",
+              "label": "Bei einem fairen Versuch verändert man nur eine Bedingung.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Ein Experiment braucht keine Beobachtung.",
+              "label": "Ein Experiment braucht keine Beobachtung.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Bei einem fairen Versuch verändert man alles gleichzeitig.",
+              "label": "Bei einem fairen Versuch verändert man alles gleichzeitig.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Messen ist beim Experiment verboten.",
+              "label": "Messen ist beim Experiment verboten.",
+              "bin": "stimmt_nicht"
+            }
+          ],
+          "answer": "stimmt:Vor dem Experiment stellt man eine Vermutung auf.,Beim Beobachten achtet man auf Veränderungen.,Bei einem fairen Versuch verändert man nur eine Bedingung.|stimmt_nicht:Ein Experiment braucht keine Beobachtung.,Bei einem fairen Versuch verändert man alles gleichzeitig.,Messen ist beim Experiment verboten."
+        },
+        {
+          "id": "su_k4_s03_t02",
+          "type": "teach_fill",
+          "prompt": "Welche Aussage über Experimente stimmt?",
+          "spoken": "Welche Aussage über Experimente stimmt?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Experiment braucht keine Beobachtung.",
+            "Vor dem Experiment stellt man eine Vermutung auf.",
+            "Bei einem fairen Versuch verändert man alles gleichzeitig."
+          ],
+          "answer": "Vor dem Experiment stellt man eine Vermutung auf."
+        },
+        {
+          "id": "su_k4_s03_t03",
+          "type": "experiment",
+          "prompt": "Was passiert, wenn du einen Magneten an Eisenspäne hältst?",
+          "spoken": "Was passiert, wenn du einen Magneten an Eisenspäne hältst?",
+          "language": "de",
+          "predict_choices": [
+            "Die Späne fallen weg.",
+            "Die Späne werden nass.",
+            "Die Späne bleiben hängen."
+          ],
+          "predict_answer": "Die Späne bleiben hängen.",
+          "observation": "Die Eisenspäne bleiben am Magneten.",
+          "explain_choices": [
+            "Ein Magnet zieht nur Papier an.",
+            "Ein Magnet zieht Eisen an.",
+            "Ein Magnet funktioniert nur im Wasser."
+          ],
+          "explain_answer": "Ein Magnet zieht Eisen an.",
+          "answer": "Die Späne bleiben hängen.|Ein Magnet zieht Eisen an."
+        },
+        {
+          "id": "su_k4_s03_t04",
+          "type": "experiment",
+          "prompt": "Was zeigt ein Modell?",
+          "spoken": "Was zeigt ein Modell?",
+          "language": "de",
+          "predict_choices": [
+            "Es ist genauso groß wie das echte Ding.",
+            "Es erklärt einen Aufbau.",
+            "Es ist nur ein Spiel."
+          ],
+          "predict_answer": "Es erklärt einen Aufbau.",
+          "observation": "Das Modell zeigt die wichtigen Teile und ihre Lage.",
+          "explain_choices": [
+            "Ein Modell ist immer falsch.",
+            "Ein Modell braucht Strom.",
+            "Ein Modell vereinfacht die Wirklichkeit."
+          ],
+          "explain_answer": "Ein Modell vereinfacht die Wirklichkeit.",
+          "answer": "Es erklärt einen Aufbau.|Ein Modell vereinfacht die Wirklichkeit."
+        },
+        {
+          "id": "su_k4_s03_t05",
+          "type": "choice",
+          "prompt": "Welche Aussage über Modelle stimmt?",
+          "spoken": "Welche Aussage über Modelle stimmt?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Globus ist so groß wie die Erde.",
+            "Ein Globus ist ein Modell der Erde.",
+            "Ein Modell zeigt nie etwas Echtes."
+          ],
+          "answer": "Ein Globus ist ein Modell der Erde."
+        },
+        {
+          "id": "su_k4_s03_t06",
+          "type": "teach_fill",
+          "prompt": "Was passt zum Thema Experimente und Modelle?",
+          "spoken": "Was passt zum Thema Experimente und Modelle?",
+          "info_title": "Forscherwissen",
+          "info": "Vor dem Experiment stellt man eine Vermutung auf. Beim Beobachten achtet man auf Veränderungen. Bei einem fairen Versuch verändert man nur eine Bedingung. Messen macht Ergebnisse vergleichbar.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Bei einem fairen Versuch verändert man alles gleichzeitig.",
+            "Beim Beobachten achtet man auf Veränderungen.",
+            "Ein Experiment braucht keine Beobachtung."
+          ],
+          "answer": "Beim Beobachten achtet man auf Veränderungen.",
+          "info_items": [
+            "Vor dem Experiment stellt man eine Vermutung auf.",
+            "Beim Beobachten achtet man auf Veränderungen.",
+            "Bei einem fairen Versuch verändert man nur eine Bedingung.",
+            "Messen macht Ergebnisse vergleichbar."
+          ]
+        },
+        {
+          "id": "su_k4_s03_t07",
+          "type": "learn_quiz",
+          "prompt": "Was hast du gelernt?",
+          "spoken": "Was hast du gelernt?",
+          "info_title": "Forscherwissen",
+          "info": "Vor dem Experiment stellt man eine Vermutung auf. Beim Beobachten achtet man auf Veränderungen. Bei einem fairen Versuch verändert man nur eine Bedingung. Messen macht Ergebnisse vergleichbar.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Experiment braucht keine Beobachtung.",
+            "Bei einem fairen Versuch verändert man alles gleichzeitig.",
+            "Bei einem fairen Versuch verändert man nur eine Bedingung."
+          ],
+          "answer": "Bei einem fairen Versuch verändert man nur eine Bedingung.",
+          "info_items": [
+            "Vor dem Experiment stellt man eine Vermutung auf.",
+            "Beim Beobachten achtet man auf Veränderungen.",
+            "Bei einem fairen Versuch verändert man nur eine Bedingung.",
+            "Messen macht Ergebnisse vergleichbar."
+          ]
+        },
+        {
+          "id": "su_k4_s03_t08",
+          "type": "learn_quiz",
+          "prompt": "Welches Wissen passt?",
+          "spoken": "Welches Wissen passt?",
+          "info_title": "Forscherwissen",
+          "info": "Vor dem Experiment stellt man eine Vermutung auf. Beim Beobachten achtet man auf Veränderungen. Bei einem fairen Versuch verändert man nur eine Bedingung. Messen macht Ergebnisse vergleichbar.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Messen ist beim Experiment verboten.",
+            "Messen macht Ergebnisse vergleichbar.",
+            "Ein Experiment braucht keine Beobachtung."
+          ],
+          "answer": "Messen macht Ergebnisse vergleichbar.",
+          "info_items": [
+            "Vor dem Experiment stellt man eine Vermutung auf.",
+            "Beim Beobachten achtet man auf Veränderungen.",
+            "Bei einem fairen Versuch verändert man nur eine Bedingung.",
+            "Messen macht Ergebnisse vergleichbar."
+          ]
+        },
+        {
+          "id": "su_k4_s03_t09",
+          "type": "learn_quiz",
+          "prompt": "Du willst testen, ob Kresse Licht braucht. Was veränderst du?",
+          "spoken": "Du willst testen, ob Kresse Licht braucht. Was veränderst du?",
+          "info_title": "Forscherwissen",
+          "info": "Vor dem Experiment stellt man eine Vermutung auf. Beim Beobachten achtet man auf Veränderungen. Bei einem fairen Versuch verändert man nur eine Bedingung. Messen macht Ergebnisse vergleichbar.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Licht, Wasser und Erde gleichzeitig.",
+            "Nur das Licht.",
+            "Gar nichts."
+          ],
+          "answer": "Nur das Licht.",
+          "info_items": [
+            "Vor dem Experiment stellt man eine Vermutung auf.",
+            "Beim Beobachten achtet man auf Veränderungen.",
+            "Bei einem fairen Versuch verändert man nur eine Bedingung.",
+            "Messen macht Ergebnisse vergleichbar."
+          ]
+        },
+        {
+          "id": "su_k4_s03_t10",
+          "type": "learn_quiz",
+          "prompt": "Wie findest du heraus, welche Pflanze höher gewachsen ist?",
+          "spoken": "Wie findest du heraus, welche Pflanze höher gewachsen ist?",
+          "info_title": "Forscherwissen",
+          "info": "Vor dem Experiment stellt man eine Vermutung auf. Beim Beobachten achtet man auf Veränderungen. Bei einem fairen Versuch verändert man nur eine Bedingung. Messen macht Ergebnisse vergleichbar.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ich rate einfach.",
+            "Ich schaue nur kurz hin.",
+            "Ich messe beide mit einem Lineal."
+          ],
+          "answer": "Ich messe beide mit einem Lineal.",
+          "info_items": [
+            "Vor dem Experiment stellt man eine Vermutung auf.",
+            "Beim Beobachten achtet man auf Veränderungen.",
+            "Bei einem fairen Versuch verändert man nur eine Bedingung.",
+            "Messen macht Ergebnisse vergleichbar."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "su_k4_s04",
+      "title": "Deutschland & Europa",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "su_k4_s04_t01",
+          "type": "sort_bins",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
+          "language": "de",
+          "choice_language": "de",
+          "passage": "Berlin ist die Hauptstadt von Deutschland. Deutschland hat Bundesländer. Deutschland liegt in Europa.",
+          "bins": [
+            {
+              "id": "stimmt",
+              "label": "stimmt"
+            },
+            {
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Berlin ist die Hauptstadt von Deutschland.",
+              "label": "Berlin ist die Hauptstadt von Deutschland.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Deutschland hat Bundesländer.",
+              "label": "Deutschland hat Bundesländer.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Deutschland liegt in Europa.",
+              "label": "Deutschland liegt in Europa.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Berlin liegt in Frankreich.",
+              "label": "Berlin liegt in Frankreich.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Deutschland hat keine Nachbarländer.",
+              "label": "Deutschland hat keine Nachbarländer.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Die EU ist ein Gebirge.",
+              "label": "Die EU ist ein Gebirge.",
+              "bin": "stimmt_nicht"
+            }
+          ],
+          "answer": "stimmt:Berlin ist die Hauptstadt von Deutschland.,Deutschland hat Bundesländer.,Deutschland liegt in Europa.|stimmt_nicht:Berlin liegt in Frankreich.,Deutschland hat keine Nachbarländer.,Die EU ist ein Gebirge."
+        },
+        {
+          "id": "su_k4_s04_t02",
+          "type": "teach_fill",
+          "prompt": "Welche Aussage über Deutschland stimmt?",
+          "spoken": "Welche Aussage über Deutschland stimmt?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Berlin liegt in Frankreich.",
+            "Deutschland hat keine Nachbarländer.",
+            "Berlin ist die Hauptstadt von Deutschland."
+          ],
+          "answer": "Berlin ist die Hauptstadt von Deutschland."
+        },
+        {
+          "id": "su_k4_s04_t03",
+          "type": "numpad",
+          "prompt": "Wie viele Bundesländer hat Deutschland?",
+          "spoken": "Wie viele Bundesländer hat Deutschland?",
+          "language": "de",
+          "answer": "16"
+        },
+        {
+          "id": "su_k4_s04_t04",
+          "type": "choice",
+          "prompt": "Welches Land ist ein Nachbarland von Deutschland?",
+          "spoken": "Welches Land ist ein Nachbarland von Deutschland?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Spanien",
+            "Frankreich",
+            "Italien"
+          ],
+          "answer": "Frankreich"
+        },
+        {
+          "id": "su_k4_s04_t05",
+          "type": "choice",
+          "prompt": "Welcher große Fluss fließt durch Deutschland?",
+          "spoken": "Welcher große Fluss fließt durch Deutschland?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Der Nil",
+            "Der Amazonas",
+            "Der Rhein"
+          ],
+          "answer": "Der Rhein"
+        },
+        {
+          "id": "su_k4_s04_t06",
+          "type": "learn_quiz",
+          "prompt": "Was passt zum Thema Deutschland und Europa?",
+          "spoken": "Was passt zum Thema Deutschland und Europa?",
+          "info_title": "Forscherwissen",
+          "info": "Berlin ist die Hauptstadt von Deutschland. Deutschland hat Bundesländer. Deutschland liegt in Europa. Viele Länder arbeiten in der EU zusammen.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Berlin liegt in Frankreich.",
+            "Deutschland hat Bundesländer.",
+            "Deutschland hat keine Nachbarländer."
+          ],
+          "answer": "Deutschland hat Bundesländer.",
+          "info_items": [
+            "Berlin ist die Hauptstadt von Deutschland.",
+            "Deutschland hat Bundesländer.",
+            "Deutschland liegt in Europa.",
+            "Viele Länder arbeiten in der EU zusammen."
+          ]
+        },
+        {
+          "id": "su_k4_s04_t07",
+          "type": "learn_quiz",
+          "prompt": "Was hast du gelernt?",
+          "spoken": "Was hast du gelernt?",
+          "info_title": "Forscherwissen",
+          "info": "Berlin ist die Hauptstadt von Deutschland. Deutschland hat Bundesländer. Deutschland liegt in Europa. Viele Länder arbeiten in der EU zusammen.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Berlin liegt in Frankreich.",
+            "Deutschland hat keine Nachbarländer.",
+            "Deutschland liegt in Europa."
+          ],
+          "answer": "Deutschland liegt in Europa.",
+          "info_items": [
+            "Berlin ist die Hauptstadt von Deutschland.",
+            "Deutschland hat Bundesländer.",
+            "Deutschland liegt in Europa.",
+            "Viele Länder arbeiten in der EU zusammen."
+          ]
+        },
+        {
+          "id": "su_k4_s04_t08",
+          "type": "learn_quiz",
+          "prompt": "Welches Wissen passt?",
+          "spoken": "Welches Wissen passt?",
+          "info_title": "Forscherwissen",
+          "info": "Berlin ist die Hauptstadt von Deutschland. Deutschland hat Bundesländer. Deutschland liegt in Europa. Viele Länder arbeiten in der EU zusammen.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Die EU ist ein Gebirge.",
+            "Viele Länder arbeiten in der EU zusammen.",
+            "Berlin liegt in Frankreich."
+          ],
+          "answer": "Viele Länder arbeiten in der EU zusammen.",
+          "info_items": [
+            "Berlin ist die Hauptstadt von Deutschland.",
+            "Deutschland hat Bundesländer.",
+            "Deutschland liegt in Europa.",
+            "Viele Länder arbeiten in der EU zusammen."
+          ]
+        },
+        {
+          "id": "su_k4_s04_t09",
+          "type": "learn_quiz",
+          "prompt": "Was sind Bayern, Hessen und Sachsen?",
+          "spoken": "Was sind Bayern, Hessen und Sachsen?",
+          "info_title": "Forscherwissen",
+          "info": "Berlin ist die Hauptstadt von Deutschland. Deutschland hat Bundesländer. Deutschland liegt in Europa. Viele Länder arbeiten in der EU zusammen.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Nachbarländer.",
+            "Bundesländer.",
+            "Gebirge."
+          ],
+          "answer": "Bundesländer.",
+          "info_items": [
+            "Berlin ist die Hauptstadt von Deutschland.",
+            "Deutschland hat Bundesländer.",
+            "Deutschland liegt in Europa.",
+            "Viele Länder arbeiten in der EU zusammen."
+          ]
+        },
+        {
+          "id": "su_k4_s04_t10",
+          "type": "learn_quiz",
+          "prompt": "Welches Land liegt wie Deutschland in Europa?",
+          "spoken": "Welches Land liegt wie Deutschland in Europa?",
+          "info_title": "Forscherwissen",
+          "info": "Berlin ist die Hauptstadt von Deutschland. Deutschland hat Bundesländer. Deutschland liegt in Europa. Viele Länder arbeiten in der EU zusammen.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Brasilien",
+            "China",
+            "Polen"
+          ],
+          "answer": "Polen",
+          "info_items": [
+            "Berlin ist die Hauptstadt von Deutschland.",
+            "Deutschland hat Bundesländer.",
+            "Deutschland liegt in Europa.",
+            "Viele Länder arbeiten in der EU zusammen."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "su_k4_s05",
+      "title": "Zeit & Geschichte",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "su_k4_s05_t01",
+          "type": "sort_bins",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
+          "language": "de",
+          "choice_language": "de",
+          "passage": "Geschichte untersucht die Vergangenheit. Quellen berichten über früher. Eine Zeitleiste ordnet Ereignisse.",
+          "bins": [
+            {
+              "id": "stimmt",
+              "label": "stimmt"
+            },
+            {
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Geschichte untersucht die Vergangenheit.",
+              "label": "Geschichte untersucht die Vergangenheit.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Quellen berichten über früher.",
+              "label": "Quellen berichten über früher.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Eine Zeitleiste ordnet Ereignisse.",
+              "label": "Eine Zeitleiste ordnet Ereignisse.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Geschichte untersucht nur die Zukunft.",
+              "label": "Geschichte untersucht nur die Zukunft.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Quellen sind immer erfunden.",
+              "label": "Quellen sind immer erfunden.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Eine Zeitleiste zeigt das Wetter.",
+              "label": "Eine Zeitleiste zeigt das Wetter.",
+              "bin": "stimmt_nicht"
+            }
+          ],
+          "answer": "stimmt:Geschichte untersucht die Vergangenheit.,Quellen berichten über früher.,Eine Zeitleiste ordnet Ereignisse.|stimmt_nicht:Geschichte untersucht nur die Zukunft.,Quellen sind immer erfunden.,Eine Zeitleiste zeigt das Wetter."
+        },
+        {
+          "id": "su_k4_s05_t02",
+          "type": "teach_fill",
+          "prompt": "Welche Aussage über Geschichte stimmt?",
+          "spoken": "Welche Aussage über Geschichte stimmt?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Geschichte untersucht nur die Zukunft.",
+            "Geschichte untersucht die Vergangenheit.",
+            "Quellen sind immer erfunden."
+          ],
+          "answer": "Geschichte untersucht die Vergangenheit."
+        },
+        {
+          "id": "su_k4_s05_t03",
+          "type": "story",
+          "prompt": "Bringe die Ereignisse in die richtige zeitliche Reihenfolge.",
+          "spoken": "Bringe die Ereignisse in die richtige zeitliche Reihenfolge.",
+          "language": "de",
+          "choice_language": "de",
+          "cards": [
+            {
+              "value": "Menschen benutzen Werkzeuge aus Stein.",
+              "label": "Menschen benutzen Werkzeuge aus Stein."
+            },
+            {
+              "value": "Ritter leben auf Burgen.",
+              "label": "Ritter leben auf Burgen."
+            },
+            {
+              "value": "Menschen erfinden Maschinen.",
+              "label": "Menschen erfinden Maschinen."
+            },
+            {
+              "value": "Menschen fliegen ins All.",
+              "label": "Menschen fliegen ins All."
+            }
+          ],
+          "questions": [
+            {
+              "prompt": "Was kam zuerst?",
+              "choices": [
+                "Raumschiffe.",
+                "Werkzeuge aus Stein."
+              ],
+              "answer": "Werkzeuge aus Stein."
+            }
+          ],
+          "answer": "Menschen benutzen Werkzeuge aus Stein.>Ritter leben auf Burgen.>Menschen erfinden Maschinen.>Menschen fliegen ins All.|Werkzeuge aus Stein."
+        },
+        {
+          "id": "su_k4_s05_t04",
+          "type": "spot_error",
+          "prompt": "Finde den Fehler.",
+          "spoken": "Die Ritter lebten in der Zukunft.",
+          "language": "de",
+          "choice_language": "de",
+          "tokens": [
+            "Die",
+            "Ritter",
+            "lebten",
+            "in",
+            "der",
+            "Zukunft",
+            "."
+          ],
+          "wrong_index": 5,
+          "fix_choices": [
+            "Vergangenheit",
+            "Gegenwart",
+            "Schule"
+          ],
+          "answer": "5:Vergangenheit"
+        },
+        {
+          "id": "su_k4_s05_t05",
+          "type": "numpad",
+          "prompt": "Wie viele Monate hat ein Jahr?",
+          "spoken": "Wie viele Monate hat ein Jahr?",
+          "language": "de",
+          "answer": "12"
+        },
+        {
+          "id": "su_k4_s05_t06",
+          "type": "learn_quiz",
+          "prompt": "Was passt zum Thema Zeit und Geschichte?",
+          "spoken": "Was passt zum Thema Zeit und Geschichte?",
+          "info_title": "Forscherwissen",
+          "info": "Geschichte untersucht die Vergangenheit. Quellen berichten über früher. Eine Zeitleiste ordnet Ereignisse. Erfindungen verändern das Leben.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Geschichte untersucht nur die Zukunft.",
+            "Quellen sind immer erfunden.",
+            "Quellen berichten über früher."
+          ],
+          "answer": "Quellen berichten über früher.",
+          "info_items": [
+            "Geschichte untersucht die Vergangenheit.",
+            "Quellen berichten über früher.",
+            "Eine Zeitleiste ordnet Ereignisse.",
+            "Erfindungen verändern das Leben."
+          ]
+        },
+        {
+          "id": "su_k4_s05_t07",
+          "type": "learn_quiz",
+          "prompt": "Was hast du gelernt?",
+          "spoken": "Was hast du gelernt?",
+          "info_title": "Forscherwissen",
+          "info": "Geschichte untersucht die Vergangenheit. Quellen berichten über früher. Eine Zeitleiste ordnet Ereignisse. Erfindungen verändern das Leben.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Geschichte untersucht nur die Zukunft.",
+            "Eine Zeitleiste ordnet Ereignisse.",
+            "Quellen sind immer erfunden."
+          ],
+          "answer": "Eine Zeitleiste ordnet Ereignisse.",
+          "info_items": [
+            "Geschichte untersucht die Vergangenheit.",
+            "Quellen berichten über früher.",
+            "Eine Zeitleiste ordnet Ereignisse.",
+            "Erfindungen verändern das Leben."
+          ]
+        },
+        {
+          "id": "su_k4_s05_t08",
+          "type": "learn_quiz",
+          "prompt": "Welches Wissen passt?",
+          "spoken": "Welches Wissen passt?",
+          "info_title": "Forscherwissen",
+          "info": "Geschichte untersucht die Vergangenheit. Quellen berichten über früher. Eine Zeitleiste ordnet Ereignisse. Erfindungen verändern das Leben.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Eine Zeitleiste zeigt das Wetter.",
+            "Geschichte untersucht nur die Zukunft.",
+            "Erfindungen verändern das Leben."
+          ],
+          "answer": "Erfindungen verändern das Leben.",
+          "info_items": [
+            "Geschichte untersucht die Vergangenheit.",
+            "Quellen berichten über früher.",
+            "Eine Zeitleiste ordnet Ereignisse.",
+            "Erfindungen verändern das Leben."
+          ]
+        },
+        {
+          "id": "su_k4_s05_t09",
+          "type": "learn_quiz",
+          "prompt": "Welche Quelle erzählt dir etwas über früher?",
+          "spoken": "Welche Quelle erzählt dir etwas über früher?",
+          "info_title": "Forscherwissen",
+          "info": "Geschichte untersucht die Vergangenheit. Quellen berichten über früher. Eine Zeitleiste ordnet Ereignisse. Erfindungen verändern das Leben.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Die Wettervorhersage für morgen.",
+            "Ein altes Foto von deiner Oma.",
+            "Ein Plan für die nächste Woche."
+          ],
+          "answer": "Ein altes Foto von deiner Oma.",
+          "info_items": [
+            "Geschichte untersucht die Vergangenheit.",
+            "Quellen berichten über früher.",
+            "Eine Zeitleiste ordnet Ereignisse.",
+            "Erfindungen verändern das Leben."
+          ]
+        },
+        {
+          "id": "su_k4_s05_t10",
+          "type": "learn_quiz",
+          "prompt": "Was steht auf deiner Zeitleiste ganz am Anfang?",
+          "spoken": "Was steht auf deiner Zeitleiste ganz am Anfang?",
+          "info_title": "Forscherwissen",
+          "info": "Geschichte untersucht die Vergangenheit. Quellen berichten über früher. Eine Zeitleiste ordnet Ereignisse. Erfindungen verändern das Leben.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Dein erster Schultag",
+            "Der heutige Tag",
+            "Deine Geburt"
+          ],
+          "answer": "Deine Geburt",
+          "info_items": [
+            "Geschichte untersucht die Vergangenheit.",
+            "Quellen berichten über früher.",
+            "Eine Zeitleiste ordnet Ereignisse.",
+            "Erfindungen verändern das Leben."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "su_k4_s06",
+      "title": "Technik & Erfindungen",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "su_k4_s06_t01",
+          "type": "sort_bins",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
+          "language": "de",
+          "choice_language": "de",
+          "passage": "Das Rad ist eine wichtige Erfindung. Strom treibt viele Geräte an. Computer rechnen mit Strom.",
+          "bins": [
+            {
+              "id": "stimmt",
+              "label": "stimmt"
+            },
+            {
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Das Rad ist eine wichtige Erfindung.",
+              "label": "Das Rad ist eine wichtige Erfindung.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Strom treibt viele Geräte an.",
+              "label": "Strom treibt viele Geräte an.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Computer rechnen mit Strom.",
+              "label": "Computer rechnen mit Strom.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Das Rad wurde zum Fliegen erfunden.",
+              "label": "Das Rad wurde zum Fliegen erfunden.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Computer brauchen keinen Strom.",
+              "label": "Computer brauchen keinen Strom.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Erfindungen bleiben immer gleich.",
+              "label": "Erfindungen bleiben immer gleich.",
+              "bin": "stimmt_nicht"
+            }
+          ],
+          "answer": "stimmt:Das Rad ist eine wichtige Erfindung.,Strom treibt viele Geräte an.,Computer rechnen mit Strom.|stimmt_nicht:Das Rad wurde zum Fliegen erfunden.,Computer brauchen keinen Strom.,Erfindungen bleiben immer gleich."
+        },
+        {
+          "id": "su_k4_s06_t02",
+          "type": "teach_fill",
+          "prompt": "Welche Aussage über Erfindungen stimmt?",
+          "spoken": "Welche Aussage über Erfindungen stimmt?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Das Rad wurde zum Fliegen erfunden.",
+            "Computer brauchen keinen Strom.",
+            "Das Rad ist eine wichtige Erfindung."
+          ],
+          "answer": "Das Rad ist eine wichtige Erfindung."
+        },
+        {
+          "id": "su_k4_s06_t03",
+          "type": "choice",
+          "prompt": "Welche Erfindung bringt Licht ins Dunkle?",
+          "spoken": "Welche Erfindung bringt Licht ins Dunkle?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Das Rad",
+            "Die Glühlampe",
+            "Der Kühlschrank"
+          ],
+          "answer": "Die Glühlampe"
+        },
+        {
+          "id": "su_k4_s06_t04",
+          "type": "choice",
+          "prompt": "Welcher Gegenstand funktioniert ohne Strom?",
+          "spoken": "Welcher Gegenstand funktioniert ohne Strom?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Fernseher",
+            "Ein Staubsauger",
+            "Eine Schere"
+          ],
+          "answer": "Eine Schere"
+        },
+        {
+          "id": "su_k4_s06_t05",
+          "type": "choice",
+          "prompt": "Womit kannst du schwere Sachen leichter transportieren?",
+          "spoken": "Womit kannst du schwere Sachen leichter transportieren?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Mit einem Bleistift.",
+            "Mit einer Schubkarre.",
+            "Mit einer Uhr."
+          ],
+          "answer": "Mit einer Schubkarre."
+        },
+        {
+          "id": "su_k4_s06_t06",
+          "type": "teach_fill",
+          "prompt": "Was passt zum Thema Technik und Erfindungen?",
+          "spoken": "Was passt zum Thema Technik und Erfindungen?",
+          "info_title": "Forscherwissen",
+          "info": "Das Rad ist eine wichtige Erfindung. Strom treibt viele Geräte an. Computer rechnen mit Strom. Erfindungen werden oft verbessert.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Computer brauchen keinen Strom.",
+            "Strom treibt viele Geräte an.",
+            "Das Rad wurde zum Fliegen erfunden."
+          ],
+          "answer": "Strom treibt viele Geräte an.",
+          "info_items": [
+            "Das Rad ist eine wichtige Erfindung.",
+            "Strom treibt viele Geräte an.",
+            "Computer rechnen mit Strom.",
+            "Erfindungen werden oft verbessert."
+          ]
+        },
+        {
+          "id": "su_k4_s06_t07",
+          "type": "learn_quiz",
+          "prompt": "Was hast du gelernt?",
+          "spoken": "Was hast du gelernt?",
+          "info_title": "Forscherwissen",
+          "info": "Das Rad ist eine wichtige Erfindung. Strom treibt viele Geräte an. Computer rechnen mit Strom. Erfindungen werden oft verbessert.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Das Rad wurde zum Fliegen erfunden.",
+            "Computer brauchen keinen Strom.",
+            "Computer rechnen mit Strom."
+          ],
+          "answer": "Computer rechnen mit Strom.",
+          "info_items": [
+            "Das Rad ist eine wichtige Erfindung.",
+            "Strom treibt viele Geräte an.",
+            "Computer rechnen mit Strom.",
+            "Erfindungen werden oft verbessert."
+          ]
+        },
+        {
+          "id": "su_k4_s06_t08",
+          "type": "learn_quiz",
+          "prompt": "Welches Wissen passt?",
+          "spoken": "Welches Wissen passt?",
+          "info_title": "Forscherwissen",
+          "info": "Das Rad ist eine wichtige Erfindung. Strom treibt viele Geräte an. Computer rechnen mit Strom. Erfindungen werden oft verbessert.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Erfindungen bleiben immer gleich.",
+            "Erfindungen werden oft verbessert.",
+            "Das Rad wurde zum Fliegen erfunden."
+          ],
+          "answer": "Erfindungen werden oft verbessert.",
+          "info_items": [
+            "Das Rad ist eine wichtige Erfindung.",
+            "Strom treibt viele Geräte an.",
+            "Computer rechnen mit Strom.",
+            "Erfindungen werden oft verbessert."
+          ]
+        },
+        {
+          "id": "su_k4_s06_t09",
+          "type": "learn_quiz",
+          "prompt": "Früher hatten Telefone ein Kabel, heute gibt es Handys. Was zeigt das?",
+          "spoken": "Früher hatten Telefone ein Kabel, heute gibt es Handys. Was zeigt das?",
+          "info_title": "Forscherwissen",
+          "info": "Das Rad ist eine wichtige Erfindung. Strom treibt viele Geräte an. Computer rechnen mit Strom. Erfindungen werden oft verbessert.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Telefone sind immer gleich geblieben.",
+            "Das Telefon wurde weiterentwickelt.",
+            "Handys brauchen keinen Strom."
+          ],
+          "answer": "Das Telefon wurde weiterentwickelt.",
+          "info_items": [
+            "Das Rad ist eine wichtige Erfindung.",
+            "Strom treibt viele Geräte an.",
+            "Computer rechnen mit Strom.",
+            "Erfindungen werden oft verbessert."
+          ]
+        },
+        {
+          "id": "su_k4_s06_t10",
+          "type": "learn_quiz",
+          "prompt": "Warum geht ein Laptop aus, wenn der Akku leer ist?",
+          "spoken": "Warum geht ein Laptop aus, wenn der Akku leer ist?",
+          "info_title": "Forscherwissen",
+          "info": "Das Rad ist eine wichtige Erfindung. Strom treibt viele Geräte an. Computer rechnen mit Strom. Erfindungen werden oft verbessert.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Er ist müde.",
+            "Er braucht Wasser.",
+            "Er braucht Strom zum Rechnen."
+          ],
+          "answer": "Er braucht Strom zum Rechnen.",
+          "info_items": [
+            "Das Rad ist eine wichtige Erfindung.",
+            "Strom treibt viele Geräte an.",
+            "Computer rechnen mit Strom.",
+            "Erfindungen werden oft verbessert."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "su_k4_s07",
+      "title": "Computer-Teile & Programmieren",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "su_k4_s07_t01",
+          "type": "place_parts",
+          "prompt": "Baue den Computer zusammen.",
+          "spoken": "Ziehe die Teile an die richtige Stelle im Computer.",
+          "answer": "cpu:cpu|festplatte:festplatte|gpu:gpu|mainboard:mainboard|netzteil:netzteil|ram:ram",
+          "board_image": "res://assets/ui/place/computer/board_computer.png",
+          "board_aspect": 1.6,
+          "show_ghosts": true,
+          "pieces": [
+            {
+              "id": "mainboard",
+              "label": "Mainboard",
+              "image": "res://assets/ui/place/computer/mainboard.png"
+            },
+            {
+              "id": "cpu",
+              "label": "Prozessor (CPU)",
+              "image": "res://assets/ui/place/computer/cpu.png"
+            },
+            {
+              "id": "ram",
+              "label": "RAM",
+              "image": "res://assets/ui/place/computer/ram.png"
+            },
+            {
+              "id": "gpu",
+              "label": "Grafikkarte",
+              "image": "res://assets/ui/place/computer/gpu.png"
+            },
+            {
+              "id": "festplatte",
+              "label": "Festplatte",
+              "image": "res://assets/ui/place/computer/storage.png"
+            },
+            {
+              "id": "netzteil",
+              "label": "Netzteil",
+              "image": "res://assets/ui/place/computer/power_supply.png"
+            }
+          ],
+          "slots": [
+            {
+              "id": "mainboard",
+              "label": "Mainboard",
+              "rect": [
+                0.28125,
+                0.25,
+                0.3125,
+                0.575
+              ],
+              "piece": "mainboard"
+            },
+            {
+              "id": "cpu",
+              "label": "Prozessor (CPU)",
+              "rect": [
+                0.371875,
+                0.35,
+                0.075,
+                0.12
+              ],
+              "piece": "cpu"
+            },
+            {
+              "id": "ram",
+              "label": "Arbeitsspeicher",
+              "rect": [
+                0.478125,
+                0.325,
+                0.0375,
+                0.25
+              ],
+              "piece": "ram"
+            },
+            {
+              "id": "gpu",
+              "label": "Grafikkarte",
+              "rect": [
+                0.328125,
+                0.575,
+                0.21875,
+                0.1
+              ],
+              "piece": "gpu"
+            },
+            {
+              "id": "festplatte",
+              "label": "Festplatte",
+              "rect": [
+                0.59375,
+                0.3,
+                0.15625,
+                0.15
+              ],
+              "piece": "festplatte"
+            },
+            {
+              "id": "netzteil",
+              "label": "Netzteil",
+              "rect": [
+                0.59375,
+                0.625,
+                0.15625,
+                0.175
+              ],
+              "piece": "netzteil"
+            }
+          ],
+          "prefilled": [],
+          "explanation": "Die CPU ist das Gehirn des Computers: Sie rechnet die Befehle. Der Arbeitsspeicher merkt sich, was gerade gebraucht wird. Die Grafikkarte erzeugt die Bilder. Die Festplatte speichert alles. Das Netzteil gibt Strom."
+        },
+        {
+          "id": "su_k4_s07_t02",
+          "type": "place_parts",
+          "prompt": "Das Mainboard ist schon da. Setze die Teile ein.",
+          "spoken": "Das Mainboard ist schon da. Setze CPU, Arbeitsspeicher, Grafikkarte, Festplatte und Netzteil ein.",
+          "answer": "cpu:cpu|festplatte:festplatte|gpu:gpu|mainboard:mainboard|netzteil:netzteil|ram:ram",
+          "board_image": "res://assets/ui/place/computer/board_computer.png",
+          "board_aspect": 1.6,
+          "show_ghosts": true,
+          "pieces": [
+            {
+              "id": "mainboard",
+              "label": "Mainboard",
+              "image": "res://assets/ui/place/computer/mainboard.png"
+            },
+            {
+              "id": "cpu",
+              "label": "Prozessor (CPU)",
+              "image": "res://assets/ui/place/computer/cpu.png"
+            },
+            {
+              "id": "ram",
+              "label": "RAM",
+              "image": "res://assets/ui/place/computer/ram.png"
+            },
+            {
+              "id": "gpu",
+              "label": "Grafikkarte",
+              "image": "res://assets/ui/place/computer/gpu.png"
+            },
+            {
+              "id": "festplatte",
+              "label": "Festplatte",
+              "image": "res://assets/ui/place/computer/storage.png"
+            },
+            {
+              "id": "netzteil",
+              "label": "Netzteil",
+              "image": "res://assets/ui/place/computer/power_supply.png"
+            }
+          ],
+          "slots": [
+            {
+              "id": "mainboard",
+              "label": "Mainboard",
+              "rect": [
+                0.28125,
+                0.25,
+                0.3125,
+                0.575
+              ],
+              "piece": "mainboard"
+            },
+            {
+              "id": "cpu",
+              "label": "Prozessor (CPU)",
+              "rect": [
+                0.371875,
+                0.35,
+                0.075,
+                0.12
+              ],
+              "piece": "cpu"
+            },
+            {
+              "id": "ram",
+              "label": "Arbeitsspeicher",
+              "rect": [
+                0.478125,
+                0.325,
+                0.0375,
+                0.25
+              ],
+              "piece": "ram"
+            },
+            {
+              "id": "gpu",
+              "label": "Grafikkarte",
+              "rect": [
+                0.328125,
+                0.575,
+                0.21875,
+                0.1
+              ],
+              "piece": "gpu"
+            },
+            {
+              "id": "festplatte",
+              "label": "Festplatte",
+              "rect": [
+                0.59375,
+                0.3,
+                0.15625,
+                0.15
+              ],
+              "piece": "festplatte"
+            },
+            {
+              "id": "netzteil",
+              "label": "Netzteil",
+              "rect": [
+                0.59375,
+                0.625,
+                0.15625,
+                0.175
+              ],
+              "piece": "netzteil"
+            }
+          ],
+          "prefilled": [
+            "mainboard"
+          ],
+          "explanation": "Die CPU ist das Gehirn des Computers: Sie rechnet die Befehle. Der Arbeitsspeicher merkt sich, was gerade gebraucht wird. Die Grafikkarte erzeugt die Bilder. Die Festplatte speichert alles. Das Netzteil gibt Strom."
+        },
+        {
+          "id": "su_k4_s07_t03",
+          "type": "place_parts",
+          "prompt": "Mainboard, CPU und Arbeitsspeicher sind da. Setze den Rest ein.",
+          "spoken": "Mainboard, CPU und Arbeitsspeicher sind schon da. Setze Grafikkarte, Festplatte und Netzteil ein.",
+          "answer": "cpu:cpu|festplatte:festplatte|gpu:gpu|mainboard:mainboard|netzteil:netzteil|ram:ram",
+          "board_image": "res://assets/ui/place/computer/board_computer.png",
+          "board_aspect": 1.6,
+          "show_ghosts": true,
+          "pieces": [
+            {
+              "id": "mainboard",
+              "label": "Mainboard",
+              "image": "res://assets/ui/place/computer/mainboard.png"
+            },
+            {
+              "id": "cpu",
+              "label": "Prozessor (CPU)",
+              "image": "res://assets/ui/place/computer/cpu.png"
+            },
+            {
+              "id": "ram",
+              "label": "RAM",
+              "image": "res://assets/ui/place/computer/ram.png"
+            },
+            {
+              "id": "gpu",
+              "label": "Grafikkarte",
+              "image": "res://assets/ui/place/computer/gpu.png"
+            },
+            {
+              "id": "festplatte",
+              "label": "Festplatte",
+              "image": "res://assets/ui/place/computer/storage.png"
+            },
+            {
+              "id": "netzteil",
+              "label": "Netzteil",
+              "image": "res://assets/ui/place/computer/power_supply.png"
+            }
+          ],
+          "slots": [
+            {
+              "id": "mainboard",
+              "label": "Mainboard",
+              "rect": [
+                0.28125,
+                0.25,
+                0.3125,
+                0.575
+              ],
+              "piece": "mainboard"
+            },
+            {
+              "id": "cpu",
+              "label": "Prozessor (CPU)",
+              "rect": [
+                0.371875,
+                0.35,
+                0.075,
+                0.12
+              ],
+              "piece": "cpu"
+            },
+            {
+              "id": "ram",
+              "label": "Arbeitsspeicher",
+              "rect": [
+                0.478125,
+                0.325,
+                0.0375,
+                0.25
+              ],
+              "piece": "ram"
+            },
+            {
+              "id": "gpu",
+              "label": "Grafikkarte",
+              "rect": [
+                0.328125,
+                0.575,
+                0.21875,
+                0.1
+              ],
+              "piece": "gpu"
+            },
+            {
+              "id": "festplatte",
+              "label": "Festplatte",
+              "rect": [
+                0.59375,
+                0.3,
+                0.15625,
+                0.15
+              ],
+              "piece": "festplatte"
+            },
+            {
+              "id": "netzteil",
+              "label": "Netzteil",
+              "rect": [
+                0.59375,
+                0.625,
+                0.15625,
+                0.175
+              ],
+              "piece": "netzteil"
+            }
+          ],
+          "prefilled": [
+            "mainboard",
+            "cpu",
+            "ram"
+          ],
+          "explanation": "Die CPU ist das Gehirn des Computers: Sie rechnet die Befehle. Der Arbeitsspeicher merkt sich, was gerade gebraucht wird. Die Grafikkarte erzeugt die Bilder. Die Festplatte speichert alles. Das Netzteil gibt Strom."
+        },
+        {
+          "id": "su_k4_s07_t04",
+          "type": "place_parts",
+          "prompt": "Mainboard und Grafikkarte sind da. Setze den Rest ein.",
+          "spoken": "Mainboard und Grafikkarte sind schon da. Setze CPU, Arbeitsspeicher, Festplatte und Netzteil ein.",
+          "answer": "cpu:cpu|festplatte:festplatte|gpu:gpu|mainboard:mainboard|netzteil:netzteil|ram:ram",
+          "board_image": "res://assets/ui/place/computer/board_computer.png",
+          "board_aspect": 1.6,
+          "show_ghosts": true,
+          "pieces": [
+            {
+              "id": "mainboard",
+              "label": "Mainboard",
+              "image": "res://assets/ui/place/computer/mainboard.png"
+            },
+            {
+              "id": "cpu",
+              "label": "Prozessor (CPU)",
+              "image": "res://assets/ui/place/computer/cpu.png"
+            },
+            {
+              "id": "ram",
+              "label": "RAM",
+              "image": "res://assets/ui/place/computer/ram.png"
+            },
+            {
+              "id": "gpu",
+              "label": "Grafikkarte",
+              "image": "res://assets/ui/place/computer/gpu.png"
+            },
+            {
+              "id": "festplatte",
+              "label": "Festplatte",
+              "image": "res://assets/ui/place/computer/storage.png"
+            },
+            {
+              "id": "netzteil",
+              "label": "Netzteil",
+              "image": "res://assets/ui/place/computer/power_supply.png"
+            }
+          ],
+          "slots": [
+            {
+              "id": "mainboard",
+              "label": "Mainboard",
+              "rect": [
+                0.28125,
+                0.25,
+                0.3125,
+                0.575
+              ],
+              "piece": "mainboard"
+            },
+            {
+              "id": "cpu",
+              "label": "Prozessor (CPU)",
+              "rect": [
+                0.371875,
+                0.35,
+                0.075,
+                0.12
+              ],
+              "piece": "cpu"
+            },
+            {
+              "id": "ram",
+              "label": "Arbeitsspeicher",
+              "rect": [
+                0.478125,
+                0.325,
+                0.0375,
+                0.25
+              ],
+              "piece": "ram"
+            },
+            {
+              "id": "gpu",
+              "label": "Grafikkarte",
+              "rect": [
+                0.328125,
+                0.575,
+                0.21875,
+                0.1
+              ],
+              "piece": "gpu"
+            },
+            {
+              "id": "festplatte",
+              "label": "Festplatte",
+              "rect": [
+                0.59375,
+                0.3,
+                0.15625,
+                0.15
+              ],
+              "piece": "festplatte"
+            },
+            {
+              "id": "netzteil",
+              "label": "Netzteil",
+              "rect": [
+                0.59375,
+                0.625,
+                0.15625,
+                0.175
+              ],
+              "piece": "netzteil"
+            }
+          ],
+          "prefilled": [
+            "mainboard",
+            "gpu"
+          ],
+          "explanation": "Die CPU ist das Gehirn des Computers: Sie rechnet die Befehle. Der Arbeitsspeicher merkt sich, was gerade gebraucht wird. Die Grafikkarte erzeugt die Bilder. Die Festplatte speichert alles. Das Netzteil gibt Strom."
+        },
+        {
+          "id": "su_k4_s07_t05",
+          "type": "choice",
+          "prompt": "Was ist die CPU?",
+          "spoken": "Was ist die CPU?",
+          "answer": "Das Gehirn des Computers.",
+          "choices": [
+            "Der Bildschirm.",
+            "Das Gehirn des Computers.",
+            "Die Maus."
+          ]
+        },
+        {
+          "id": "su_k4_s07_t06",
+          "type": "choice",
+          "prompt": "Wo werden Programme und Bilder dauerhaft gespeichert?",
+          "spoken": "Wo werden Programme und Bilder dauerhaft gespeichert?",
+          "answer": "Auf der Festplatte.",
+          "choices": [
+            "Im Netzteil.",
+            "In der Tastatur.",
+            "Auf der Festplatte."
+          ]
+        },
+        {
+          "id": "su_k4_s07_t07",
+          "type": "choice",
+          "prompt": "Was macht die Grafikkarte?",
+          "spoken": "Was macht die Grafikkarte?",
+          "answer": "Sie erzeugt Bilder für den Bildschirm.",
+          "choices": [
+            "Sie speichert Texte.",
+            "Sie erzeugt Bilder für den Bildschirm.",
+            "Sie gibt Strom."
+          ]
+        },
+        {
+          "id": "su_k4_s07_t08",
+          "type": "choice",
+          "prompt": "Was gibt dem Computer Strom?",
+          "spoken": "Was gibt dem Computer Strom?",
+          "answer": "Das Netzteil.",
+          "choices": [
+            "Die Grafikkarte.",
+            "Das Netzteil.",
+            "Der Arbeitsspeicher."
+          ]
+        },
+        {
+          "id": "su_k4_s07_t09",
+          "type": "order",
+          "prompt": "Wie führt ein Computer ein Programm aus?",
+          "spoken": "Ein Befehl steht im Programm. Die CPU rechnet ihn aus. Dann erscheint das Ergebnis.",
+          "answer": "Befehl → Rechnen → Ergebnis",
+          "tiles": [
+            "Befehl",
+            "Rechnen",
+            "Ergebnis"
+          ],
+          "joiner": " → "
+        },
+        {
+          "id": "su_k4_s07_t10",
+          "type": "sort_bins",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
+          "language": "de",
+          "choice_language": "de",
+          "passage": "Ein Programm ist eine Reihe von Befehlen. Die CPU führt die Befehle Schritt für Schritt aus.",
+          "bins": [
+            {
+              "id": "stimmt",
+              "label": "stimmt"
+            },
+            {
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Ein Programm sagt dem Computer, was er tun soll.",
+              "label": "Ein Programm sagt dem Computer, was er tun soll.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Ein Programm besteht aus Befehlen.",
+              "label": "Ein Programm besteht aus Befehlen.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Die CPU führt die Befehle Schritt für Schritt aus.",
+              "label": "Die CPU führt die Befehle Schritt für Schritt aus.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Ein Programm ist ein Teil aus Metall.",
+              "label": "Ein Programm ist ein Teil aus Metall.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Ein Programm macht den Bildschirm größer.",
+              "label": "Ein Programm macht den Bildschirm größer.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Ein Computer arbeitet ganz ohne Befehle.",
+              "label": "Ein Computer arbeitet ganz ohne Befehle.",
+              "bin": "stimmt_nicht"
+            }
+          ],
+          "answer": "stimmt:Ein Programm sagt dem Computer, was er tun soll.,Ein Programm besteht aus Befehlen.,Die CPU führt die Befehle Schritt für Schritt aus.|stimmt_nicht:Ein Programm ist ein Teil aus Metall.,Ein Programm macht den Bildschirm größer.,Ein Computer arbeitet ganz ohne Befehle."
+        }
+      ]
+    }
+  ]
+}

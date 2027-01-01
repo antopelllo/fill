@@ -1,0 +1,18 @@
+Copyright (c) 2026-2027 Antonino Filippello
+
+Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
+(CC BY-NC-SA 4.0) applies to the original music in this directory, especially
+`fill_study_loop.ogg` ("Fill's Lernzeit"), the three mini-game loops
+`minigame_flight_loop.ogg`, `minigame_jump_loop.ogg` and
+`minigame_catcher_loop.ogg`, the mini-game sound effects under
+`assets/audio/minigames/`, and to the related arrangement files under
+`music_source/`. No third-party samples are included. All tracks and
+sound effects are original synthetic productions, mixed and rendered with
+Ardour.
+
+Full license text: LICENSES/CC-BY-NC-SA-4.0.txt
+https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+
+Attribution: "Fill" music and sounds by Antonino Filippello,
+https://github.com/antopelllo/fill, CC BY-NC-SA 4.0.
+The generator scripts in tools/ are source code under the MIT License.

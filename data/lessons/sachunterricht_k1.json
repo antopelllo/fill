@@ -1,0 +1,2276 @@
+{
+  "subject": "fill_sachunterricht",
+  "language": "de",
+  "grade": 1,
+  "sections": [
+    {
+      "id": "su_k1_s01",
+      "title": "Wetter",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "su_k1_s01_t01",
+          "type": "choice",
+          "prompt": "Finde das Bild: Sonne.",
+          "spoken": "Finde die Sonne.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Sonne",
+          "choices": [
+            {
+              "value": "Regenbogen",
+              "label": "Regenbogen",
+              "image": "res://assets/ui/pictures/wetter/regenbogen.png"
+            },
+            {
+              "value": "Sonne",
+              "label": "Sonne",
+              "image": "res://assets/ui/pictures/dinge/sonne.png"
+            },
+            {
+              "value": "Wind",
+              "label": "Wind",
+              "image": "res://assets/ui/pictures/wetter/wind.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k1_s01_t02",
+          "type": "choice",
+          "prompt": "Finde das Bild: Wolke.",
+          "spoken": "Finde die Wolke.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Wolke",
+          "choices": [
+            {
+              "value": "Regenbogen",
+              "label": "Regenbogen",
+              "image": "res://assets/ui/pictures/wetter/regenbogen.png"
+            },
+            {
+              "value": "Wind",
+              "label": "Wind",
+              "image": "res://assets/ui/pictures/wetter/wind.png"
+            },
+            {
+              "value": "Wolke",
+              "label": "Wolke",
+              "image": "res://assets/ui/pictures/wetter/wolke.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k1_s01_t03",
+          "type": "choice",
+          "prompt": "Finde das Bild: Regen.",
+          "spoken": "Finde den Regen.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Regen",
+          "choices": [
+            {
+              "value": "Regen",
+              "label": "Regen",
+              "image": "res://assets/ui/pictures/wetter/regen.png"
+            },
+            {
+              "value": "Regenbogen",
+              "label": "Regenbogen",
+              "image": "res://assets/ui/pictures/wetter/regenbogen.png"
+            },
+            {
+              "value": "Wind",
+              "label": "Wind",
+              "image": "res://assets/ui/pictures/wetter/wind.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k1_s01_t04",
+          "type": "choice",
+          "prompt": "Finde das Bild: Schnee.",
+          "spoken": "Finde den Schnee.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Schnee",
+          "choices": [
+            {
+              "value": "Regenbogen",
+              "label": "Regenbogen",
+              "image": "res://assets/ui/pictures/wetter/regenbogen.png"
+            },
+            {
+              "value": "Schnee",
+              "label": "Schnee",
+              "image": "res://assets/ui/pictures/wetter/schnee.png"
+            },
+            {
+              "value": "Wind",
+              "label": "Wind",
+              "image": "res://assets/ui/pictures/wetter/wind.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k1_s01_t05",
+          "type": "sort_bins",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
+          "language": "de",
+          "choice_language": "de",
+          "passage": "Regen fällt aus Wolken. Wind ist bewegte Luft. Für einen Regenbogen braucht man Sonne und Regen.",
+          "bins": [
+            {
+              "id": "stimmt",
+              "label": "stimmt"
+            },
+            {
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Regen fällt aus Wolken.",
+              "label": "Regen fällt aus Wolken.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Wind ist bewegte Luft.",
+              "label": "Wind ist bewegte Luft.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Für einen Regenbogen braucht man Sonne und Regen.",
+              "label": "Für einen Regenbogen braucht man Sonne und Regen.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Wind ist immer warm.",
+              "label": "Wind ist immer warm.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Regen kommt aus der Erde.",
+              "label": "Regen kommt aus der Erde.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Schnee fällt nur im Sommer.",
+              "label": "Schnee fällt nur im Sommer.",
+              "bin": "stimmt_nicht"
+            }
+          ],
+          "answer": "stimmt:Regen fällt aus Wolken.,Wind ist bewegte Luft.,Für einen Regenbogen braucht man Sonne und Regen.|stimmt_nicht:Wind ist immer warm.,Regen kommt aus der Erde.,Schnee fällt nur im Sommer."
+        },
+        {
+          "id": "su_k1_s01_t06",
+          "type": "teach_fill",
+          "prompt": "Fill fragt: Woher kommt der Regen?",
+          "spoken": "Fill fragt: Woher kommt der Regen?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Regen kommt aus der Erde.",
+            "Regen fällt aus Wolken.",
+            "Regen kommt aus der Sonne."
+          ],
+          "answer": "Regen fällt aus Wolken."
+        },
+        {
+          "id": "su_k1_s01_t07",
+          "type": "choice",
+          "prompt": "Was ist Wind?",
+          "spoken": "Was ist Wind?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Fallender Regen.",
+            "Ein Geräusch der Bäume.",
+            "Bewegte Luft."
+          ],
+          "answer": "Bewegte Luft."
+        },
+        {
+          "id": "su_k1_s01_t08",
+          "type": "learn_quiz",
+          "prompt": "Wann kann Schnee fallen?",
+          "spoken": "Wann kann Schnee fallen?",
+          "info_title": "Forscherwissen",
+          "info": "Regen fällt aus Wolken. Wind ist bewegte Luft. Für einen Regenbogen braucht man Sonne und Regen. Bei Kälte kann Schnee fallen. Bei einem Gewitter blitzt und donnert es.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Bei großer Hitze.",
+            "Bei Kälte.",
+            "Nur im Sommer."
+          ],
+          "answer": "Bei Kälte.",
+          "info_items": [
+            "Regen fällt aus Wolken.",
+            "Wind ist bewegte Luft.",
+            "Für einen Regenbogen braucht man Sonne und Regen.",
+            "Bei Kälte kann Schnee fallen.",
+            "Bei einem Gewitter blitzt und donnert es."
+          ]
+        },
+        {
+          "id": "su_k1_s01_t09",
+          "type": "learn_quiz",
+          "prompt": "Was braucht man für einen Regenbogen?",
+          "spoken": "Was braucht man für einen Regenbogen?",
+          "info_title": "Forscherwissen",
+          "info": "Regen fällt aus Wolken. Wind ist bewegte Luft. Für einen Regenbogen braucht man Sonne und Regen. Bei Kälte kann Schnee fallen. Bei einem Gewitter blitzt und donnert es.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Sonne und Regen.",
+            "Nacht und Nebel.",
+            "Schnee und Dunkelheit."
+          ],
+          "answer": "Sonne und Regen.",
+          "info_items": [
+            "Regen fällt aus Wolken.",
+            "Wind ist bewegte Luft.",
+            "Für einen Regenbogen braucht man Sonne und Regen.",
+            "Bei Kälte kann Schnee fallen.",
+            "Bei einem Gewitter blitzt und donnert es."
+          ]
+        },
+        {
+          "id": "su_k1_s01_t10",
+          "type": "learn_quiz",
+          "prompt": "Was gibt es bei einem Gewitter?",
+          "spoken": "Was gibt es bei einem Gewitter?",
+          "info_title": "Forscherwissen",
+          "info": "Regen fällt aus Wolken. Wind ist bewegte Luft. Für einen Regenbogen braucht man Sonne und Regen. Bei Kälte kann Schnee fallen. Bei einem Gewitter blitzt und donnert es.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Nur Sonnenschein.",
+            "Sterne und Mond.",
+            "Blitz und Donner."
+          ],
+          "answer": "Blitz und Donner.",
+          "info_items": [
+            "Regen fällt aus Wolken.",
+            "Wind ist bewegte Luft.",
+            "Für einen Regenbogen braucht man Sonne und Regen.",
+            "Bei Kälte kann Schnee fallen.",
+            "Bei einem Gewitter blitzt und donnert es."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "su_k1_s02",
+      "title": "Tiere & Lebensräume",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "su_k1_s02_t01",
+          "type": "choice",
+          "prompt": "Finde das Bild: Frosch.",
+          "spoken": "Finde den Frosch.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Frosch",
+          "choices": [
+            {
+              "value": "Biene",
+              "label": "Biene",
+              "image": "res://assets/ui/animals/biene.png"
+            },
+            {
+              "value": "Frosch",
+              "label": "Frosch",
+              "image": "res://assets/ui/animals/frosch.png"
+            },
+            {
+              "value": "Schnecke",
+              "label": "Schnecke",
+              "image": "res://assets/ui/animals/schnecke.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k1_s02_t02",
+          "type": "choice",
+          "prompt": "Finde das Bild: Fisch.",
+          "spoken": "Finde den Fisch.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Fisch",
+          "choices": [
+            {
+              "value": "Biene",
+              "label": "Biene",
+              "image": "res://assets/ui/animals/biene.png"
+            },
+            {
+              "value": "Schnecke",
+              "label": "Schnecke",
+              "image": "res://assets/ui/animals/schnecke.png"
+            },
+            {
+              "value": "Fisch",
+              "label": "Fisch",
+              "image": "res://assets/ui/animals/fisch.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k1_s02_t03",
+          "type": "choice",
+          "prompt": "Finde das Bild: Vogel.",
+          "spoken": "Finde den Vogel.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Vogel",
+          "choices": [
+            {
+              "value": "Vogel",
+              "label": "Vogel",
+              "image": "res://assets/ui/animals/vogel.png"
+            },
+            {
+              "value": "Biene",
+              "label": "Biene",
+              "image": "res://assets/ui/animals/biene.png"
+            },
+            {
+              "value": "Schnecke",
+              "label": "Schnecke",
+              "image": "res://assets/ui/animals/schnecke.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k1_s02_t04",
+          "type": "choice",
+          "prompt": "Finde das Bild: Igel.",
+          "spoken": "Finde den Igel.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Igel",
+          "choices": [
+            {
+              "value": "Biene",
+              "label": "Biene",
+              "image": "res://assets/ui/animals/biene.png"
+            },
+            {
+              "value": "Igel",
+              "label": "Igel",
+              "image": "res://assets/ui/animals/igel.png"
+            },
+            {
+              "value": "Schnecke",
+              "label": "Schnecke",
+              "image": "res://assets/ui/animals/schnecke.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k1_s02_t05",
+          "type": "sort_bins",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
+          "language": "de",
+          "choice_language": "de",
+          "passage": "Fische leben im Wasser. Viele Vögel bauen Nester. Viele Frösche leben am Teich.",
+          "bins": [
+            {
+              "id": "stimmt",
+              "label": "stimmt"
+            },
+            {
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Fische leben im Wasser.",
+              "label": "Fische leben im Wasser.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Viele Vögel bauen Nester.",
+              "label": "Viele Vögel bauen Nester.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Viele Frösche leben am Teich.",
+              "label": "Viele Frösche leben am Teich.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Fische leben in der Wüste.",
+              "label": "Fische leben in der Wüste.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Vögel bauen Nester unter Wasser.",
+              "label": "Vögel bauen Nester unter Wasser.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Igel schlafen im Sommer im Schnee.",
+              "label": "Igel schlafen im Sommer im Schnee.",
+              "bin": "stimmt_nicht"
+            }
+          ],
+          "answer": "stimmt:Fische leben im Wasser.,Viele Vögel bauen Nester.,Viele Frösche leben am Teich.|stimmt_nicht:Fische leben in der Wüste.,Vögel bauen Nester unter Wasser.,Igel schlafen im Sommer im Schnee."
+        },
+        {
+          "id": "su_k1_s02_t06",
+          "type": "teach_fill",
+          "prompt": "Fill fragt: Wo leben Fische?",
+          "spoken": "Fill fragt: Wo leben Fische?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Fische leben in der Wüste.",
+            "Fische leben im Wasser.",
+            "Fische leben auf Bäumen."
+          ],
+          "answer": "Fische leben im Wasser."
+        },
+        {
+          "id": "su_k1_s02_t07",
+          "type": "choice",
+          "prompt": "Was bauen viele Vögel?",
+          "spoken": "Was bauen viele Vögel?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Höhlen unter Wasser.",
+            "Spinnennetze.",
+            "Nester."
+          ],
+          "answer": "Nester."
+        },
+        {
+          "id": "su_k1_s02_t08",
+          "type": "learn_quiz",
+          "prompt": "Was machen Igel im Winter?",
+          "spoken": "Was machen Igel im Winter?",
+          "info_title": "Forscherwissen",
+          "info": "Fische leben im Wasser. Viele Vögel bauen Nester. Viele Frösche leben am Teich. Igel suchen im Winter einen geschützten Platz. Bienen fliegen von Blüte zu Blüte.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Sie fliegen in den Süden.",
+            "Sie suchen einen geschützten Platz.",
+            "Sie schwimmen im Teich."
+          ],
+          "answer": "Sie suchen einen geschützten Platz.",
+          "info_items": [
+            "Fische leben im Wasser.",
+            "Viele Vögel bauen Nester.",
+            "Viele Frösche leben am Teich.",
+            "Igel suchen im Winter einen geschützten Platz.",
+            "Bienen fliegen von Blüte zu Blüte."
+          ]
+        },
+        {
+          "id": "su_k1_s02_t09",
+          "type": "learn_quiz",
+          "prompt": "Wo leben viele Frösche?",
+          "spoken": "Wo leben viele Frösche?",
+          "info_title": "Forscherwissen",
+          "info": "Fische leben im Wasser. Viele Vögel bauen Nester. Viele Frösche leben am Teich. Igel suchen im Winter einen geschützten Platz. Bienen fliegen von Blüte zu Blüte.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "In der Wüste.",
+            "Im Schnee.",
+            "Am Teich."
+          ],
+          "answer": "Am Teich.",
+          "info_items": [
+            "Fische leben im Wasser.",
+            "Viele Vögel bauen Nester.",
+            "Viele Frösche leben am Teich.",
+            "Igel suchen im Winter einen geschützten Platz.",
+            "Bienen fliegen von Blüte zu Blüte."
+          ]
+        },
+        {
+          "id": "su_k1_s02_t10",
+          "type": "learn_quiz",
+          "prompt": "Was machen Bienen?",
+          "spoken": "Was machen Bienen?",
+          "info_title": "Forscherwissen",
+          "info": "Fische leben im Wasser. Viele Vögel bauen Nester. Viele Frösche leben am Teich. Igel suchen im Winter einen geschützten Platz. Bienen fliegen von Blüte zu Blüte.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Sie fliegen von Blüte zu Blüte.",
+            "Sie graben Tunnel im Meer.",
+            "Sie bellen laut."
+          ],
+          "answer": "Sie fliegen von Blüte zu Blüte.",
+          "info_items": [
+            "Fische leben im Wasser.",
+            "Viele Vögel bauen Nester.",
+            "Viele Frösche leben am Teich.",
+            "Igel suchen im Winter einen geschützten Platz.",
+            "Bienen fliegen von Blüte zu Blüte."
+          ]
+        },
+        {
+          "type": "audio",
+          "prompt": "Hör zu: Welches Tier macht dieses Geräusch?",
+          "animal": "frosch",
+          "choice_language": "de",
+          "answer": "Frosch",
+          "choices": [
+            {
+              "value": "Ente",
+              "label": "Ente",
+              "image": "res://assets/ui/animals/ente.png"
+            },
+            {
+              "value": "Frosch",
+              "label": "Frosch",
+              "image": "res://assets/ui/animals/frosch.png"
+            },
+            {
+              "value": "Fisch",
+              "label": "Fisch",
+              "image": "res://assets/ui/animals/fisch.png"
+            },
+            {
+              "value": "Hund",
+              "label": "Hund",
+              "image": "res://assets/ui/animals/hund.png"
+            }
+          ],
+          "id": "su_k1_s02_t11"
+        },
+        {
+          "type": "audio",
+          "prompt": "Hör zu: Welches Tier macht dieses Geräusch?",
+          "animal": "eule",
+          "choice_language": "de",
+          "answer": "Eule",
+          "choices": [
+            {
+              "value": "Katze",
+              "label": "Katze",
+              "image": "res://assets/ui/animals/katze.png"
+            },
+            {
+              "value": "Frosch",
+              "label": "Frosch",
+              "image": "res://assets/ui/animals/frosch.png"
+            },
+            {
+              "value": "Eule",
+              "label": "Eule",
+              "image": "res://assets/ui/animals/eule.png"
+            },
+            {
+              "value": "Hase",
+              "label": "Hase",
+              "image": "res://assets/ui/animals/hase.png"
+            }
+          ],
+          "id": "su_k1_s02_t12"
+        },
+        {
+          "type": "audio",
+          "prompt": "Hör zu: Welches Tier macht dieses Geräusch?",
+          "animal": "igel",
+          "choice_language": "de",
+          "answer": "Igel",
+          "choices": [
+            {
+              "value": "Hase",
+              "label": "Hase",
+              "image": "res://assets/ui/animals/hase.png"
+            },
+            {
+              "value": "Maus",
+              "label": "Maus",
+              "image": "res://assets/ui/animals/maus.png"
+            },
+            {
+              "value": "Kuh",
+              "label": "Kuh",
+              "image": "res://assets/ui/animals/kuh.png"
+            },
+            {
+              "value": "Igel",
+              "label": "Igel",
+              "image": "res://assets/ui/animals/igel.png"
+            }
+          ],
+          "id": "su_k1_s02_t13"
+        },
+        {
+          "id": "su_k1_s02_t14",
+          "type": "choice",
+          "prompt": "Finde das Bild: Pinguin.",
+          "spoken": "Finde den Pinguin.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Pinguin",
+          "choices": [
+            {
+              "value": "Frosch",
+              "label": "Frosch",
+              "image": "res://assets/ui/animals/frosch.png"
+            },
+            {
+              "value": "Pinguin",
+              "label": "Pinguin",
+              "image": "res://assets/ui/animals/pinguin.png"
+            },
+            {
+              "value": "Fisch",
+              "label": "Fisch",
+              "image": "res://assets/ui/animals/fisch.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "su_k1_s03",
+      "title": "Pflanzen",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "su_k1_s03_t01",
+          "type": "choice",
+          "prompt": "Finde das Bild: Baum.",
+          "spoken": "Finde den Baum.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Baum",
+          "choices": [
+            {
+              "value": "Birne",
+              "label": "Birne",
+              "image": "res://assets/ui/pictures/essen/birne.png"
+            },
+            {
+              "value": "Baum",
+              "label": "Baum",
+              "image": "res://assets/ui/pictures/dinge/baum.png"
+            },
+            {
+              "value": "Karotte",
+              "label": "Karotte",
+              "image": "res://assets/ui/pictures/essen/karotte.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k1_s03_t02",
+          "type": "choice",
+          "prompt": "Finde das Bild: Blume.",
+          "spoken": "Finde die Blume.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Blume",
+          "choices": [
+            {
+              "value": "Birne",
+              "label": "Birne",
+              "image": "res://assets/ui/pictures/essen/birne.png"
+            },
+            {
+              "value": "Karotte",
+              "label": "Karotte",
+              "image": "res://assets/ui/pictures/essen/karotte.png"
+            },
+            {
+              "value": "Blume",
+              "label": "Blume",
+              "image": "res://assets/ui/pictures/dinge/blume.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k1_s03_t03",
+          "type": "choice",
+          "prompt": "Finde das Bild: Rose.",
+          "spoken": "Finde die Rose.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Rose",
+          "choices": [
+            {
+              "value": "Rose",
+              "label": "Rose",
+              "image": "res://assets/ui/pictures/dinge/rose.png"
+            },
+            {
+              "value": "Birne",
+              "label": "Birne",
+              "image": "res://assets/ui/pictures/essen/birne.png"
+            },
+            {
+              "value": "Karotte",
+              "label": "Karotte",
+              "image": "res://assets/ui/pictures/essen/karotte.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k1_s03_t04",
+          "type": "choice",
+          "prompt": "Finde das Bild: Apfel.",
+          "spoken": "Finde den Apfel.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Apfel",
+          "choices": [
+            {
+              "value": "Birne",
+              "label": "Birne",
+              "image": "res://assets/ui/pictures/essen/birne.png"
+            },
+            {
+              "value": "Apfel",
+              "label": "Apfel",
+              "image": "res://assets/ui/pictures/essen/apfel.png"
+            },
+            {
+              "value": "Karotte",
+              "label": "Karotte",
+              "image": "res://assets/ui/pictures/essen/karotte.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k1_s03_t05",
+          "type": "sort_bins",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
+          "language": "de",
+          "choice_language": "de",
+          "passage": "Pflanzen brauchen Wasser. Pflanzen brauchen Licht. Wurzeln halten die Pflanze im Boden.",
+          "bins": [
+            {
+              "id": "stimmt",
+              "label": "stimmt"
+            },
+            {
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Pflanzen brauchen Wasser.",
+              "label": "Pflanzen brauchen Wasser.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Pflanzen brauchen Licht.",
+              "label": "Pflanzen brauchen Licht.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Wurzeln halten die Pflanze im Boden.",
+              "label": "Wurzeln halten die Pflanze im Boden.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Pflanzen brauchen kein Wasser.",
+              "label": "Pflanzen brauchen kein Wasser.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Wurzeln sind Blüten.",
+              "label": "Wurzeln sind Blüten.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Pflanzen wachsen nur im Dunkeln.",
+              "label": "Pflanzen wachsen nur im Dunkeln.",
+              "bin": "stimmt_nicht"
+            }
+          ],
+          "answer": "stimmt:Pflanzen brauchen Wasser.,Pflanzen brauchen Licht.,Wurzeln halten die Pflanze im Boden.|stimmt_nicht:Pflanzen brauchen kein Wasser.,Wurzeln sind Blüten.,Pflanzen wachsen nur im Dunkeln."
+        },
+        {
+          "id": "su_k1_s03_t06",
+          "type": "teach_fill",
+          "prompt": "Fill fragt: Was braucht eine Pflanze?",
+          "spoken": "Fill fragt: Was braucht eine Pflanze?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Wurzeln sind Blüten.",
+            "Pflanzen brauchen kein Wasser.",
+            "Pflanzen brauchen Wasser."
+          ],
+          "answer": "Pflanzen brauchen Wasser."
+        },
+        {
+          "id": "su_k1_s03_t07",
+          "type": "choice",
+          "prompt": "Warum stellt man eine Zimmerpflanze ans Fenster?",
+          "spoken": "Warum stellt man eine Zimmerpflanze ans Fenster?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Damit sie Musik hört.",
+            "Damit sie Licht bekommt.",
+            "Damit sie Angst bekommt."
+          ],
+          "answer": "Damit sie Licht bekommt."
+        },
+        {
+          "id": "su_k1_s03_t08",
+          "type": "learn_quiz",
+          "prompt": "Was nehmen die Blätter auf?",
+          "spoken": "Was nehmen die Blätter auf?",
+          "info_title": "Forscherwissen",
+          "info": "Pflanzen brauchen Wasser. Pflanzen brauchen Licht. Wurzeln halten die Pflanze im Boden. Blätter nehmen Licht auf. Aus einer Blüte kann eine Frucht wachsen.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Blätter nehmen Licht auf.",
+            "Blätter nehmen Steine auf.",
+            "Blätter nehmen Geräusche auf."
+          ],
+          "answer": "Blätter nehmen Licht auf.",
+          "info_items": [
+            "Pflanzen brauchen Wasser.",
+            "Pflanzen brauchen Licht.",
+            "Wurzeln halten die Pflanze im Boden.",
+            "Blätter nehmen Licht auf.",
+            "Aus einer Blüte kann eine Frucht wachsen."
+          ]
+        },
+        {
+          "id": "su_k1_s03_t09",
+          "type": "learn_quiz",
+          "prompt": "Wozu hat eine Pflanze Wurzeln?",
+          "spoken": "Wozu hat eine Pflanze Wurzeln?",
+          "info_title": "Forscherwissen",
+          "info": "Pflanzen brauchen Wasser. Pflanzen brauchen Licht. Wurzeln halten die Pflanze im Boden. Blätter nehmen Licht auf. Aus einer Blüte kann eine Frucht wachsen.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Damit sie singen kann.",
+            "Damit sie laufen kann.",
+            "Damit sie im Boden Halt hat."
+          ],
+          "answer": "Damit sie im Boden Halt hat.",
+          "info_items": [
+            "Pflanzen brauchen Wasser.",
+            "Pflanzen brauchen Licht.",
+            "Wurzeln halten die Pflanze im Boden.",
+            "Blätter nehmen Licht auf.",
+            "Aus einer Blüte kann eine Frucht wachsen."
+          ]
+        },
+        {
+          "id": "su_k1_s03_t10",
+          "type": "learn_quiz",
+          "prompt": "Was kann aus einer Blüte wachsen?",
+          "spoken": "Was kann aus einer Blüte wachsen?",
+          "info_title": "Forscherwissen",
+          "info": "Pflanzen brauchen Wasser. Pflanzen brauchen Licht. Wurzeln halten die Pflanze im Boden. Blätter nehmen Licht auf. Aus einer Blüte kann eine Frucht wachsen.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Stein.",
+            "Eine Frucht.",
+            "Eine Wolke."
+          ],
+          "answer": "Eine Frucht.",
+          "info_items": [
+            "Pflanzen brauchen Wasser.",
+            "Pflanzen brauchen Licht.",
+            "Wurzeln halten die Pflanze im Boden.",
+            "Blätter nehmen Licht auf.",
+            "Aus einer Blüte kann eine Frucht wachsen."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "su_k1_s04",
+      "title": "Körper & Sinne",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "su_k1_s04_t01",
+          "type": "choice",
+          "prompt": "Finde das Bild: Auge.",
+          "spoken": "Finde das Auge.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Auge",
+          "choices": [
+            {
+              "value": "Hand",
+              "label": "Hand",
+              "image": "res://assets/ui/pictures/koerper/hand.png"
+            },
+            {
+              "value": "Auge",
+              "label": "Auge",
+              "image": "res://assets/ui/pictures/koerper/auge.png"
+            },
+            {
+              "value": "Fuß",
+              "label": "Fuß",
+              "image": "res://assets/ui/pictures/koerper/fuss.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k1_s04_t02",
+          "type": "choice",
+          "prompt": "Finde das Bild: Ohr.",
+          "spoken": "Finde das Ohr.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Ohr",
+          "choices": [
+            {
+              "value": "Hand",
+              "label": "Hand",
+              "image": "res://assets/ui/pictures/koerper/hand.png"
+            },
+            {
+              "value": "Fuß",
+              "label": "Fuß",
+              "image": "res://assets/ui/pictures/koerper/fuss.png"
+            },
+            {
+              "value": "Ohr",
+              "label": "Ohr",
+              "image": "res://assets/ui/pictures/koerper/ohr.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k1_s04_t03",
+          "type": "choice",
+          "prompt": "Finde das Bild: Nase.",
+          "spoken": "Finde die Nase.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Nase",
+          "choices": [
+            {
+              "value": "Nase",
+              "label": "Nase",
+              "image": "res://assets/ui/pictures/koerper/nase.png"
+            },
+            {
+              "value": "Hand",
+              "label": "Hand",
+              "image": "res://assets/ui/pictures/koerper/hand.png"
+            },
+            {
+              "value": "Fuß",
+              "label": "Fuß",
+              "image": "res://assets/ui/pictures/koerper/fuss.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k1_s04_t04",
+          "type": "choice",
+          "prompt": "Finde das Bild: Mund.",
+          "spoken": "Finde den Mund.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Mund",
+          "choices": [
+            {
+              "value": "Hand",
+              "label": "Hand",
+              "image": "res://assets/ui/pictures/koerper/hand.png"
+            },
+            {
+              "value": "Mund",
+              "label": "Mund",
+              "image": "res://assets/ui/pictures/koerper/mund.png"
+            },
+            {
+              "value": "Fuß",
+              "label": "Fuß",
+              "image": "res://assets/ui/pictures/koerper/fuss.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k1_s04_t05",
+          "type": "sort_bins",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
+          "language": "de",
+          "choice_language": "de",
+          "passage": "Mit den Augen sieht man. Mit den Ohren hört man. Die Haut fühlt warm und kalt. Die Nase riecht.",
+          "bins": [
+            {
+              "id": "stimmt",
+              "label": "stimmt"
+            },
+            {
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Mit den Augen sieht man.",
+              "label": "Mit den Augen sieht man.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Mit den Ohren hört man.",
+              "label": "Mit den Ohren hört man.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Die Haut fühlt warm und kalt.",
+              "label": "Die Haut fühlt warm und kalt.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Mit den Augen hört man.",
+              "label": "Mit den Augen hört man.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Die Haut sieht Farben.",
+              "label": "Die Haut sieht Farben.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Die Nase hört.",
+              "label": "Die Nase hört.",
+              "bin": "stimmt_nicht"
+            }
+          ],
+          "answer": "stimmt:Mit den Augen sieht man.,Mit den Ohren hört man.,Die Haut fühlt warm und kalt.|stimmt_nicht:Mit den Augen hört man.,Die Haut sieht Farben.,Die Nase hört."
+        },
+        {
+          "id": "su_k1_s04_t06",
+          "type": "teach_fill",
+          "prompt": "Fill fragt: Wozu braucht man die Augen?",
+          "spoken": "Fill fragt: Wozu braucht man die Augen?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Mit den Augen hört man.",
+            "Mit den Augen sieht man.",
+            "Mit den Augen riecht man."
+          ],
+          "answer": "Mit den Augen sieht man."
+        },
+        {
+          "id": "su_k1_s04_t07",
+          "type": "numpad",
+          "prompt": "Sehen, hören, riechen, schmecken, fühlen: Wie viele Sinne sind das?",
+          "spoken": "Sehen, hören, riechen, schmecken, fühlen: Wie viele Sinne sind das?",
+          "language": "de",
+          "answer": "5"
+        },
+        {
+          "id": "su_k1_s04_t08",
+          "type": "learn_quiz",
+          "prompt": "Was macht die Nase?",
+          "spoken": "Was macht die Nase?",
+          "info_title": "Forscherwissen",
+          "info": "Mit den Augen sieht man. Mit den Ohren hört man. Die Haut fühlt warm und kalt. Die Nase riecht. Mit der Zunge schmeckt man.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Sie riecht.",
+            "Sie sieht.",
+            "Sie hört."
+          ],
+          "answer": "Sie riecht.",
+          "info_items": [
+            "Mit den Augen sieht man.",
+            "Mit den Ohren hört man.",
+            "Die Haut fühlt warm und kalt.",
+            "Die Nase riecht.",
+            "Mit der Zunge schmeckt man."
+          ]
+        },
+        {
+          "id": "su_k1_s04_t09",
+          "type": "learn_quiz",
+          "prompt": "Was fühlt die Haut?",
+          "spoken": "Was fühlt die Haut?",
+          "info_title": "Forscherwissen",
+          "info": "Mit den Augen sieht man. Mit den Ohren hört man. Die Haut fühlt warm und kalt. Die Nase riecht. Mit der Zunge schmeckt man.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Farben.",
+            "Töne.",
+            "Warm und kalt."
+          ],
+          "answer": "Warm und kalt.",
+          "info_items": [
+            "Mit den Augen sieht man.",
+            "Mit den Ohren hört man.",
+            "Die Haut fühlt warm und kalt.",
+            "Die Nase riecht.",
+            "Mit der Zunge schmeckt man."
+          ]
+        },
+        {
+          "id": "su_k1_s04_t10",
+          "type": "learn_quiz",
+          "prompt": "Womit schmeckt man?",
+          "spoken": "Womit schmeckt man?",
+          "info_title": "Forscherwissen",
+          "info": "Mit den Augen sieht man. Mit den Ohren hört man. Die Haut fühlt warm und kalt. Die Nase riecht. Mit der Zunge schmeckt man.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Mit dem Ellenbogen.",
+            "Mit der Zunge.",
+            "Mit den Haaren."
+          ],
+          "answer": "Mit der Zunge.",
+          "info_items": [
+            "Mit den Augen sieht man.",
+            "Mit den Ohren hört man.",
+            "Die Haut fühlt warm und kalt.",
+            "Die Nase riecht.",
+            "Mit der Zunge schmeckt man."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "su_k1_s05",
+      "title": "Wasser & Luft",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "su_k1_s05_t01",
+          "type": "choice",
+          "prompt": "Finde das Bild: Wasser.",
+          "spoken": "Finde das Wasser.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Wasser",
+          "choices": [
+            {
+              "value": "Schiff",
+              "label": "Schiff",
+              "image": "res://assets/ui/pictures/dinge/schiff.png"
+            },
+            {
+              "value": "Wasser",
+              "label": "Wasser",
+              "image": "res://assets/ui/pictures/essen/wasser.png"
+            },
+            {
+              "value": "Fisch",
+              "label": "Fisch",
+              "image": "res://assets/ui/animals/fisch.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k1_s05_t02",
+          "type": "choice",
+          "prompt": "Finde das Bild: Regen.",
+          "spoken": "Finde den Regen.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Regen",
+          "choices": [
+            {
+              "value": "Schiff",
+              "label": "Schiff",
+              "image": "res://assets/ui/pictures/dinge/schiff.png"
+            },
+            {
+              "value": "Fisch",
+              "label": "Fisch",
+              "image": "res://assets/ui/animals/fisch.png"
+            },
+            {
+              "value": "Regen",
+              "label": "Regen",
+              "image": "res://assets/ui/pictures/wetter/regen.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k1_s05_t03",
+          "type": "choice",
+          "prompt": "Finde das Bild: Wolke.",
+          "spoken": "Finde die Wolke.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Wolke",
+          "choices": [
+            {
+              "value": "Wolke",
+              "label": "Wolke",
+              "image": "res://assets/ui/pictures/wetter/wolke.png"
+            },
+            {
+              "value": "Schiff",
+              "label": "Schiff",
+              "image": "res://assets/ui/pictures/dinge/schiff.png"
+            },
+            {
+              "value": "Fisch",
+              "label": "Fisch",
+              "image": "res://assets/ui/animals/fisch.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k1_s05_t04",
+          "type": "choice",
+          "prompt": "Finde das Bild: Wind.",
+          "spoken": "Finde den Wind.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Wind",
+          "choices": [
+            {
+              "value": "Schiff",
+              "label": "Schiff",
+              "image": "res://assets/ui/pictures/dinge/schiff.png"
+            },
+            {
+              "value": "Wind",
+              "label": "Wind",
+              "image": "res://assets/ui/pictures/wetter/wind.png"
+            },
+            {
+              "value": "Fisch",
+              "label": "Fisch",
+              "image": "res://assets/ui/animals/fisch.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k1_s05_t05",
+          "type": "sort_bins",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
+          "language": "de",
+          "choice_language": "de",
+          "passage": "Wasser kann flüssig sein. Eis ist gefrorenes Wasser. Luft kann man nicht sehen. Wind ist bewegte Luft.",
+          "bins": [
+            {
+              "id": "stimmt",
+              "label": "stimmt"
+            },
+            {
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Wasser kann flüssig sein.",
+              "label": "Wasser kann flüssig sein.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Eis ist gefrorenes Wasser.",
+              "label": "Eis ist gefrorenes Wasser.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Luft kann man nicht sehen.",
+              "label": "Luft kann man nicht sehen.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Eis ist warmes Wasser.",
+              "label": "Eis ist warmes Wasser.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Luft ist immer nass.",
+              "label": "Luft ist immer nass.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Wind steht immer still.",
+              "label": "Wind steht immer still.",
+              "bin": "stimmt_nicht"
+            }
+          ],
+          "answer": "stimmt:Wasser kann flüssig sein.,Eis ist gefrorenes Wasser.,Luft kann man nicht sehen.|stimmt_nicht:Eis ist warmes Wasser.,Luft ist immer nass.,Wind steht immer still."
+        },
+        {
+          "id": "su_k1_s05_t06",
+          "type": "teach_fill",
+          "prompt": "Fill fragt: Welcher Satz über Wasser stimmt?",
+          "spoken": "Fill fragt: Welcher Satz über Wasser stimmt?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Wasser ist immer hart.",
+            "Wasser kann flüssig sein.",
+            "Wasser kann man nie trinken."
+          ],
+          "answer": "Wasser kann flüssig sein."
+        },
+        {
+          "id": "su_k1_s05_t07",
+          "type": "experiment",
+          "prompt": "Was passiert mit einem Stein im Wasser?",
+          "spoken": "Was passiert mit einem Stein im Wasser?",
+          "language": "de",
+          "predict_choices": [
+            "Der Stein schwimmt.",
+            "Der Stein sinkt.",
+            "Der Stein löst sich auf."
+          ],
+          "predict_answer": "Der Stein sinkt.",
+          "observation": "Der Stein sinkt nach unten. Das Wasser steigt ein kleines Stück.",
+          "explain_choices": [
+            "Der Stein ist leichter als gleich viel Wasser.",
+            "Wasser zieht Steine an.",
+            "Der Stein ist schwerer als gleich viel Wasser."
+          ],
+          "explain_answer": "Der Stein ist schwerer als gleich viel Wasser.",
+          "answer": "Der Stein sinkt.|Der Stein ist schwerer als gleich viel Wasser."
+        },
+        {
+          "id": "su_k1_s05_t08",
+          "type": "learn_quiz",
+          "prompt": "Was bewegt sich, wenn der Wind weht?",
+          "spoken": "Was bewegt sich, wenn der Wind weht?",
+          "info_title": "Forscherwissen",
+          "info": "Wasser kann flüssig sein. Eis ist gefrorenes Wasser. Luft kann man nicht sehen. Wind ist bewegte Luft. Wenn man einen Luftballon aufpustet, ist Luft darin.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Die Luft.",
+            "Der Boden.",
+            "Das Licht."
+          ],
+          "answer": "Die Luft.",
+          "info_items": [
+            "Wasser kann flüssig sein.",
+            "Eis ist gefrorenes Wasser.",
+            "Luft kann man nicht sehen.",
+            "Wind ist bewegte Luft.",
+            "Wenn man einen Luftballon aufpustet, ist Luft darin."
+          ]
+        },
+        {
+          "id": "su_k1_s05_t09",
+          "type": "learn_quiz",
+          "prompt": "Was ist Eis?",
+          "spoken": "Was ist Eis?",
+          "info_title": "Forscherwissen",
+          "info": "Wasser kann flüssig sein. Eis ist gefrorenes Wasser. Luft kann man nicht sehen. Wind ist bewegte Luft. Wenn man einen Luftballon aufpustet, ist Luft darin.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Warmes Wasser.",
+            "Gefrorenes Wasser.",
+            "Getrockneter Sand."
+          ],
+          "answer": "Gefrorenes Wasser.",
+          "info_items": [
+            "Wasser kann flüssig sein.",
+            "Eis ist gefrorenes Wasser.",
+            "Luft kann man nicht sehen.",
+            "Wind ist bewegte Luft.",
+            "Wenn man einen Luftballon aufpustet, ist Luft darin."
+          ]
+        },
+        {
+          "id": "su_k1_s05_t10",
+          "type": "learn_quiz",
+          "prompt": "Du pustest einen Luftballon auf. Was ist dann darin?",
+          "spoken": "Du pustest einen Luftballon auf. Was ist dann darin?",
+          "info_title": "Forscherwissen",
+          "info": "Wasser kann flüssig sein. Eis ist gefrorenes Wasser. Luft kann man nicht sehen. Wind ist bewegte Luft. Wenn man einen Luftballon aufpustet, ist Luft darin.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Wasser.",
+            "Sand.",
+            "Luft."
+          ],
+          "answer": "Luft.",
+          "info_items": [
+            "Wasser kann flüssig sein.",
+            "Eis ist gefrorenes Wasser.",
+            "Luft kann man nicht sehen.",
+            "Wind ist bewegte Luft.",
+            "Wenn man einen Luftballon aufpustet, ist Luft darin."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "su_k1_s06",
+      "title": "Müll & Umwelt",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "su_k1_s06_t01",
+          "type": "choice",
+          "prompt": "Finde das Bild: Tonne.",
+          "spoken": "Finde die Tonne.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Tonne",
+          "choices": [
+            {
+              "value": "Apfel",
+              "label": "Apfel",
+              "image": "res://assets/ui/pictures/essen/apfel.png"
+            },
+            {
+              "value": "Tonne",
+              "label": "Tonne",
+              "image": "res://assets/ui/pictures/dinge/tonne.png"
+            },
+            {
+              "value": "Banane",
+              "label": "Banane",
+              "image": "res://assets/ui/pictures/essen/banane.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k1_s06_t02",
+          "type": "choice",
+          "prompt": "Finde das Bild: Kanne.",
+          "spoken": "Finde die Kanne.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Kanne",
+          "choices": [
+            {
+              "value": "Apfel",
+              "label": "Apfel",
+              "image": "res://assets/ui/pictures/essen/apfel.png"
+            },
+            {
+              "value": "Banane",
+              "label": "Banane",
+              "image": "res://assets/ui/pictures/essen/banane.png"
+            },
+            {
+              "value": "Kanne",
+              "label": "Kanne",
+              "image": "res://assets/ui/pictures/dinge/kanne.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k1_s06_t03",
+          "type": "choice",
+          "prompt": "Finde das Bild: Tasse.",
+          "spoken": "Finde die Tasse.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Tasse",
+          "choices": [
+            {
+              "value": "Tasse",
+              "label": "Tasse",
+              "image": "res://assets/ui/pictures/dinge/tasse.png"
+            },
+            {
+              "value": "Apfel",
+              "label": "Apfel",
+              "image": "res://assets/ui/pictures/essen/apfel.png"
+            },
+            {
+              "value": "Banane",
+              "label": "Banane",
+              "image": "res://assets/ui/pictures/essen/banane.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k1_s06_t04",
+          "type": "choice",
+          "prompt": "Finde das Bild: Brot.",
+          "spoken": "Finde das Brot.",
+          "language": "de",
+          "choice_language": "de",
+          "answer": "Brot",
+          "choices": [
+            {
+              "value": "Apfel",
+              "label": "Apfel",
+              "image": "res://assets/ui/pictures/essen/apfel.png"
+            },
+            {
+              "value": "Brot",
+              "label": "Brot",
+              "image": "res://assets/ui/pictures/essen/brot.png"
+            },
+            {
+              "value": "Banane",
+              "label": "Banane",
+              "image": "res://assets/ui/pictures/essen/banane.png"
+            }
+          ]
+        },
+        {
+          "id": "su_k1_s06_t05",
+          "type": "sort_bins",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
+          "language": "de",
+          "choice_language": "de",
+          "passage": "Papier gehört in die Papiertonne. Glas kann recycelt werden. Obstreste gehören in die Biotonne.",
+          "bins": [
+            {
+              "id": "stimmt",
+              "label": "stimmt"
+            },
+            {
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Papier gehört in die Papiertonne.",
+              "label": "Papier gehört in die Papiertonne.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Glas kann recycelt werden.",
+              "label": "Glas kann recycelt werden.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Obstreste gehören in die Biotonne.",
+              "label": "Obstreste gehören in die Biotonne.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Glas gehört in den Biomüll.",
+              "label": "Glas gehört in den Biomüll.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Papier gehört in die Restmülltonne.",
+              "label": "Papier gehört in die Restmülltonne.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Mülltrennung schadet der Umwelt.",
+              "label": "Mülltrennung schadet der Umwelt.",
+              "bin": "stimmt_nicht"
+            }
+          ],
+          "answer": "stimmt:Papier gehört in die Papiertonne.,Glas kann recycelt werden.,Obstreste gehören in die Biotonne.|stimmt_nicht:Glas gehört in den Biomüll.,Papier gehört in die Restmülltonne.,Mülltrennung schadet der Umwelt."
+        },
+        {
+          "id": "su_k1_s06_t06",
+          "type": "teach_fill",
+          "prompt": "Fill fragt: Wohin gehört altes Papier?",
+          "spoken": "Fill fragt: Wohin gehört altes Papier?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "In die Restmülltonne.",
+            "In die Papiertonne.",
+            "In den Biomüll."
+          ],
+          "answer": "In die Papiertonne."
+        },
+        {
+          "id": "su_k1_s06_t07",
+          "type": "sort_bins",
+          "prompt": "Sortiere den Müll.",
+          "spoken": "Sortiere den Müll.",
+          "language": "de",
+          "choice_language": "de",
+          "bins": [
+            {
+              "id": "papier",
+              "label": "Papier"
+            },
+            {
+              "id": "plastik",
+              "label": "Plastik"
+            },
+            {
+              "id": "bio",
+              "label": "Biomüll"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Zeitung",
+              "label": "Zeitung",
+              "bin": "papier"
+            },
+            {
+              "value": "Karton",
+              "label": "Karton",
+              "bin": "papier"
+            },
+            {
+              "value": "Joghurtbecher",
+              "label": "Joghurtbecher",
+              "bin": "plastik"
+            },
+            {
+              "value": "Folie",
+              "label": "Folie",
+              "bin": "plastik"
+            },
+            {
+              "value": "Apfelrest",
+              "label": "Apfelrest",
+              "bin": "bio"
+            },
+            {
+              "value": "Bananenschale",
+              "label": "Bananenschale",
+              "bin": "bio"
+            }
+          ],
+          "answer": "papier:Zeitung,Karton|plastik:Joghurtbecher,Folie|bio:Apfelrest,Bananenschale"
+        },
+        {
+          "id": "su_k1_s06_t08",
+          "type": "learn_quiz",
+          "prompt": "Warum trennt man Müll?",
+          "spoken": "Warum trennt man Müll?",
+          "info_title": "Forscherwissen",
+          "info": "Papier gehört in die Papiertonne. Glas kann recycelt werden. Obstreste gehören in die Biotonne. Mülltrennung schützt die Umwelt. Alte Batterien bringt man zu einer Sammelstelle.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Damit der Müll bunter aussieht.",
+            "Damit die Umwelt geschützt wird.",
+            "Damit mehr Müll entsteht."
+          ],
+          "answer": "Damit die Umwelt geschützt wird.",
+          "info_items": [
+            "Papier gehört in die Papiertonne.",
+            "Glas kann recycelt werden.",
+            "Obstreste gehören in die Biotonne.",
+            "Mülltrennung schützt die Umwelt.",
+            "Alte Batterien bringt man zu einer Sammelstelle."
+          ]
+        },
+        {
+          "id": "su_k1_s06_t09",
+          "type": "learn_quiz",
+          "prompt": "Wohin gehören Obstreste?",
+          "spoken": "Wohin gehören Obstreste?",
+          "info_title": "Forscherwissen",
+          "info": "Papier gehört in die Papiertonne. Glas kann recycelt werden. Obstreste gehören in die Biotonne. Mülltrennung schützt die Umwelt. Alte Batterien bringt man zu einer Sammelstelle.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "In die Biotonne.",
+            "In den Glascontainer.",
+            "In die Papiertonne."
+          ],
+          "answer": "In die Biotonne.",
+          "info_items": [
+            "Papier gehört in die Papiertonne.",
+            "Glas kann recycelt werden.",
+            "Obstreste gehören in die Biotonne.",
+            "Mülltrennung schützt die Umwelt.",
+            "Alte Batterien bringt man zu einer Sammelstelle."
+          ]
+        },
+        {
+          "id": "su_k1_s06_t10",
+          "type": "learn_quiz",
+          "prompt": "Wohin bringt man alte Batterien?",
+          "spoken": "Wohin bringt man alte Batterien?",
+          "info_title": "Forscherwissen",
+          "info": "Papier gehört in die Papiertonne. Glas kann recycelt werden. Obstreste gehören in die Biotonne. Mülltrennung schützt die Umwelt. Alte Batterien bringt man zu einer Sammelstelle.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "In den Biomüll.",
+            "In die Papiertonne.",
+            "Zu einer Sammelstelle."
+          ],
+          "answer": "Zu einer Sammelstelle.",
+          "info_items": [
+            "Papier gehört in die Papiertonne.",
+            "Glas kann recycelt werden.",
+            "Obstreste gehören in die Biotonne.",
+            "Mülltrennung schützt die Umwelt.",
+            "Alte Batterien bringt man zu einer Sammelstelle."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "su_k1_s07",
+      "title": "Körperteile an die richtige Stelle",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "su_k1_s07_t01",
+          "type": "place_parts",
+          "prompt": "Setze die Körperteile richtig zusammen.",
+          "spoken": "Ziehe Kopf, Arme und Beine an die richtige Stelle.",
+          "answer": "arm_links:arm|arm_rechts:arm|bein_links:bein|bein_rechts:bein|koerper:koerper|kopf:kopf",
+          "board_image": "res://assets/ui/place/body/board_body.png",
+          "board_aspect": 1.6,
+          "show_ghosts": true,
+          "pieces": [
+            {
+              "id": "kopf",
+              "label": "Kopf",
+              "image": "res://assets/ui/place/body/head.png"
+            },
+            {
+              "id": "koerper",
+              "label": "Körper",
+              "image": "res://assets/ui/place/body/torso.png"
+            },
+            {
+              "id": "arm_links",
+              "label": "Arm",
+              "image": "res://assets/ui/place/body/arm_left.png",
+              "value": "arm"
+            },
+            {
+              "id": "arm_rechts",
+              "label": "Arm",
+              "image": "res://assets/ui/place/body/arm_right.png",
+              "value": "arm"
+            },
+            {
+              "id": "bein_links",
+              "label": "Bein",
+              "image": "res://assets/ui/place/body/leg_left.png",
+              "value": "bein"
+            },
+            {
+              "id": "bein_rechts",
+              "label": "Bein",
+              "image": "res://assets/ui/place/body/leg_right.png",
+              "value": "bein"
+            }
+          ],
+          "slots": [
+            {
+              "id": "bein_links",
+              "label": "Bein",
+              "rect": [
+                0.44375,
+                0.6,
+                0.05625,
+                0.3
+              ],
+              "piece": "bein"
+            },
+            {
+              "id": "bein_rechts",
+              "label": "Bein",
+              "rect": [
+                0.5,
+                0.6,
+                0.05625,
+                0.3
+              ],
+              "piece": "bein"
+            },
+            {
+              "id": "arm_links",
+              "label": "Arm",
+              "rect": [
+                0.3625,
+                0.35,
+                0.075,
+                0.25
+              ],
+              "piece": "arm"
+            },
+            {
+              "id": "arm_rechts",
+              "label": "Arm",
+              "rect": [
+                0.5625,
+                0.35,
+                0.075,
+                0.25
+              ],
+              "piece": "arm"
+            },
+            {
+              "id": "koerper",
+              "label": "Körper",
+              "rect": [
+                0.43125,
+                0.33,
+                0.1375,
+                0.275
+              ],
+              "piece": "koerper"
+            },
+            {
+              "id": "kopf",
+              "label": "Kopf",
+              "rect": [
+                0.434375,
+                0.12,
+                0.13125,
+                0.21
+              ],
+              "piece": "kopf"
+            }
+          ],
+          "prefilled": [],
+          "explanation": "Der Kopf sitzt oben auf dem Körper. Die Arme sitzen an den beiden Seiten des Körpers, die Beine unten. So kann sich dein Körper bewegen."
+        },
+        {
+          "id": "su_k1_s07_t02",
+          "type": "place_parts",
+          "prompt": "Körper und Beine stehen. Setze Kopf und Arme ein.",
+          "spoken": "Körper und Beine sind schon da. Setze den Kopf und die beiden Arme ein.",
+          "answer": "arm_links:arm|arm_rechts:arm|bein_links:bein|bein_rechts:bein|koerper:koerper|kopf:kopf",
+          "board_image": "res://assets/ui/place/body/board_body.png",
+          "board_aspect": 1.6,
+          "show_ghosts": true,
+          "pieces": [
+            {
+              "id": "kopf",
+              "label": "Kopf",
+              "image": "res://assets/ui/place/body/head.png"
+            },
+            {
+              "id": "koerper",
+              "label": "Körper",
+              "image": "res://assets/ui/place/body/torso.png"
+            },
+            {
+              "id": "arm_links",
+              "label": "Arm",
+              "image": "res://assets/ui/place/body/arm_left.png",
+              "value": "arm"
+            },
+            {
+              "id": "arm_rechts",
+              "label": "Arm",
+              "image": "res://assets/ui/place/body/arm_right.png",
+              "value": "arm"
+            },
+            {
+              "id": "bein_links",
+              "label": "Bein",
+              "image": "res://assets/ui/place/body/leg_left.png",
+              "value": "bein"
+            },
+            {
+              "id": "bein_rechts",
+              "label": "Bein",
+              "image": "res://assets/ui/place/body/leg_right.png",
+              "value": "bein"
+            }
+          ],
+          "slots": [
+            {
+              "id": "bein_links",
+              "label": "Bein",
+              "rect": [
+                0.44375,
+                0.6,
+                0.05625,
+                0.3
+              ],
+              "piece": "bein"
+            },
+            {
+              "id": "bein_rechts",
+              "label": "Bein",
+              "rect": [
+                0.5,
+                0.6,
+                0.05625,
+                0.3
+              ],
+              "piece": "bein"
+            },
+            {
+              "id": "arm_links",
+              "label": "Arm",
+              "rect": [
+                0.3625,
+                0.35,
+                0.075,
+                0.25
+              ],
+              "piece": "arm"
+            },
+            {
+              "id": "arm_rechts",
+              "label": "Arm",
+              "rect": [
+                0.5625,
+                0.35,
+                0.075,
+                0.25
+              ],
+              "piece": "arm"
+            },
+            {
+              "id": "koerper",
+              "label": "Körper",
+              "rect": [
+                0.43125,
+                0.33,
+                0.1375,
+                0.275
+              ],
+              "piece": "koerper"
+            },
+            {
+              "id": "kopf",
+              "label": "Kopf",
+              "rect": [
+                0.434375,
+                0.12,
+                0.13125,
+                0.21
+              ],
+              "piece": "kopf"
+            }
+          ],
+          "prefilled": [
+            "koerper",
+            "bein_links",
+            "bein_rechts"
+          ],
+          "explanation": "Der Kopf sitzt oben auf dem Körper. Die Arme sitzen an den beiden Seiten des Körpers, die Beine unten. So kann sich dein Körper bewegen."
+        },
+        {
+          "id": "su_k1_s07_t03",
+          "type": "place_parts",
+          "prompt": "Kopf und Körper stehen. Setze Arme und Beine ein.",
+          "spoken": "Kopf und Körper sind schon da. Setze die Arme und die Beine ein.",
+          "answer": "arm_links:arm|arm_rechts:arm|bein_links:bein|bein_rechts:bein|koerper:koerper|kopf:kopf",
+          "board_image": "res://assets/ui/place/body/board_body.png",
+          "board_aspect": 1.6,
+          "show_ghosts": true,
+          "pieces": [
+            {
+              "id": "kopf",
+              "label": "Kopf",
+              "image": "res://assets/ui/place/body/head.png"
+            },
+            {
+              "id": "koerper",
+              "label": "Körper",
+              "image": "res://assets/ui/place/body/torso.png"
+            },
+            {
+              "id": "arm_links",
+              "label": "Arm",
+              "image": "res://assets/ui/place/body/arm_left.png",
+              "value": "arm"
+            },
+            {
+              "id": "arm_rechts",
+              "label": "Arm",
+              "image": "res://assets/ui/place/body/arm_right.png",
+              "value": "arm"
+            },
+            {
+              "id": "bein_links",
+              "label": "Bein",
+              "image": "res://assets/ui/place/body/leg_left.png",
+              "value": "bein"
+            },
+            {
+              "id": "bein_rechts",
+              "label": "Bein",
+              "image": "res://assets/ui/place/body/leg_right.png",
+              "value": "bein"
+            }
+          ],
+          "slots": [
+            {
+              "id": "bein_links",
+              "label": "Bein",
+              "rect": [
+                0.44375,
+                0.6,
+                0.05625,
+                0.3
+              ],
+              "piece": "bein"
+            },
+            {
+              "id": "bein_rechts",
+              "label": "Bein",
+              "rect": [
+                0.5,
+                0.6,
+                0.05625,
+                0.3
+              ],
+              "piece": "bein"
+            },
+            {
+              "id": "arm_links",
+              "label": "Arm",
+              "rect": [
+                0.3625,
+                0.35,
+                0.075,
+                0.25
+              ],
+              "piece": "arm"
+            },
+            {
+              "id": "arm_rechts",
+              "label": "Arm",
+              "rect": [
+                0.5625,
+                0.35,
+                0.075,
+                0.25
+              ],
+              "piece": "arm"
+            },
+            {
+              "id": "koerper",
+              "label": "Körper",
+              "rect": [
+                0.43125,
+                0.33,
+                0.1375,
+                0.275
+              ],
+              "piece": "koerper"
+            },
+            {
+              "id": "kopf",
+              "label": "Kopf",
+              "rect": [
+                0.434375,
+                0.12,
+                0.13125,
+                0.21
+              ],
+              "piece": "kopf"
+            }
+          ],
+          "prefilled": [
+            "kopf",
+            "koerper"
+          ],
+          "explanation": "Der Kopf sitzt oben auf dem Körper. Die Arme sitzen an den beiden Seiten des Körpers, die Beine unten. So kann sich dein Körper bewegen."
+        },
+        {
+          "id": "su_k1_s07_t04",
+          "type": "place_parts",
+          "prompt": "Arme und Beine sind schon da. Setze Kopf und Körper ein.",
+          "spoken": "Arme und Beine sind schon da. Setze den Kopf und den Körper ein.",
+          "answer": "arm_links:arm|arm_rechts:arm|bein_links:bein|bein_rechts:bein|koerper:koerper|kopf:kopf",
+          "board_image": "res://assets/ui/place/body/board_body.png",
+          "board_aspect": 1.6,
+          "show_ghosts": true,
+          "pieces": [
+            {
+              "id": "kopf",
+              "label": "Kopf",
+              "image": "res://assets/ui/place/body/head.png"
+            },
+            {
+              "id": "koerper",
+              "label": "Körper",
+              "image": "res://assets/ui/place/body/torso.png"
+            },
+            {
+              "id": "arm_links",
+              "label": "Arm",
+              "image": "res://assets/ui/place/body/arm_left.png",
+              "value": "arm"
+            },
+            {
+              "id": "arm_rechts",
+              "label": "Arm",
+              "image": "res://assets/ui/place/body/arm_right.png",
+              "value": "arm"
+            },
+            {
+              "id": "bein_links",
+              "label": "Bein",
+              "image": "res://assets/ui/place/body/leg_left.png",
+              "value": "bein"
+            },
+            {
+              "id": "bein_rechts",
+              "label": "Bein",
+              "image": "res://assets/ui/place/body/leg_right.png",
+              "value": "bein"
+            }
+          ],
+          "slots": [
+            {
+              "id": "bein_links",
+              "label": "Bein",
+              "rect": [
+                0.44375,
+                0.6,
+                0.05625,
+                0.3
+              ],
+              "piece": "bein"
+            },
+            {
+              "id": "bein_rechts",
+              "label": "Bein",
+              "rect": [
+                0.5,
+                0.6,
+                0.05625,
+                0.3
+              ],
+              "piece": "bein"
+            },
+            {
+              "id": "arm_links",
+              "label": "Arm",
+              "rect": [
+                0.3625,
+                0.35,
+                0.075,
+                0.25
+              ],
+              "piece": "arm"
+            },
+            {
+              "id": "arm_rechts",
+              "label": "Arm",
+              "rect": [
+                0.5625,
+                0.35,
+                0.075,
+                0.25
+              ],
+              "piece": "arm"
+            },
+            {
+              "id": "koerper",
+              "label": "Körper",
+              "rect": [
+                0.43125,
+                0.33,
+                0.1375,
+                0.275
+              ],
+              "piece": "koerper"
+            },
+            {
+              "id": "kopf",
+              "label": "Kopf",
+              "rect": [
+                0.434375,
+                0.12,
+                0.13125,
+                0.21
+              ],
+              "piece": "kopf"
+            }
+          ],
+          "prefilled": [
+            "arm_links",
+            "arm_rechts",
+            "bein_links",
+            "bein_rechts"
+          ],
+          "explanation": "Der Kopf sitzt oben auf dem Körper. Die Arme sitzen an den beiden Seiten des Körpers, die Beine unten. So kann sich dein Körper bewegen."
+        },
+        {
+          "id": "su_k1_s07_t05",
+          "type": "choice",
+          "prompt": "Womit siehst du?",
+          "spoken": "Womit siehst du?",
+          "answer": "Auge",
+          "choices": [
+            "Ohr",
+            "Auge",
+            "Nase"
+          ]
+        },
+        {
+          "id": "su_k1_s07_t06",
+          "type": "choice",
+          "prompt": "Womit hörst du?",
+          "spoken": "Womit hörst du?",
+          "answer": "Ohr",
+          "choices": [
+            "Auge",
+            "Mund",
+            "Ohr"
+          ]
+        },
+        {
+          "id": "su_k1_s07_t07",
+          "type": "choice",
+          "prompt": "Womit riechst du?",
+          "spoken": "Womit riechst du?",
+          "answer": "Nase",
+          "choices": [
+            "Hand",
+            "Nase",
+            "Fuß"
+          ]
+        },
+        {
+          "id": "su_k1_s07_t08",
+          "type": "choice",
+          "prompt": "Womit schmeckst du?",
+          "spoken": "Womit schmeckst du?",
+          "answer": "Zunge",
+          "choices": [
+            "Ohr",
+            "Zunge",
+            "Auge"
+          ]
+        },
+        {
+          "id": "su_k1_s07_t09",
+          "type": "order",
+          "prompt": "Ordne von oben nach unten.",
+          "spoken": "Ordne von oben nach unten.",
+          "answer": "Kopf → Bauch → Beine",
+          "tiles": [
+            "Kopf",
+            "Bauch",
+            "Beine"
+          ],
+          "joiner": " → "
+        },
+        {
+          "id": "su_k1_s07_t10",
+          "type": "numpad",
+          "prompt": "Wie viele Beine hat ein Kind?",
+          "spoken": "Wie viele Beine hat ein Kind?",
+          "answer": "2"
+        }
+      ]
+    }
+  ]
+}

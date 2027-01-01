@@ -1,0 +1,3647 @@
+{
+  "subject": "fill_english",
+  "grade": 1,
+  "language": "en",
+  "sections": [
+    {
+      "id": "en_k1_s01",
+      "title": "Animals",
+      "type": "audio",
+      "tasks": [
+        {
+          "type": "scene_tap",
+          "prompt": "Hör zu und tippe auf das Tier.",
+          "spoken": "cat",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "cat",
+          "id": "en_k1_s01_t01",
+          "items": [
+            {
+              "value": "cat",
+              "label": "cat",
+              "image": "res://assets/ui/animals/katze.png"
+            },
+            {
+              "value": "dog",
+              "label": "dog",
+              "image": "res://assets/ui/animals/hund.png"
+            },
+            {
+              "value": "fish",
+              "label": "fish",
+              "image": "res://assets/ui/animals/fisch.png"
+            },
+            {
+              "value": "duck",
+              "label": "duck",
+              "image": "res://assets/ui/animals/ente.png"
+            }
+          ]
+        },
+        {
+          "type": "scene_tap",
+          "prompt": "Hör zu und tippe auf das Tier.",
+          "spoken": "dog",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "dog",
+          "id": "en_k1_s01_t02",
+          "items": [
+            {
+              "value": "cat",
+              "label": "cat",
+              "image": "res://assets/ui/animals/katze.png"
+            },
+            {
+              "value": "dog",
+              "label": "dog",
+              "image": "res://assets/ui/animals/hund.png"
+            },
+            {
+              "value": "fish",
+              "label": "fish",
+              "image": "res://assets/ui/animals/fisch.png"
+            },
+            {
+              "value": "duck",
+              "label": "duck",
+              "image": "res://assets/ui/animals/ente.png"
+            }
+          ]
+        },
+        {
+          "type": "scene_tap",
+          "prompt": "Hör zu und tippe auf das Tier.",
+          "spoken": "fish",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "fish",
+          "id": "en_k1_s01_t03",
+          "items": [
+            {
+              "value": "cat",
+              "label": "cat",
+              "image": "res://assets/ui/animals/katze.png"
+            },
+            {
+              "value": "dog",
+              "label": "dog",
+              "image": "res://assets/ui/animals/hund.png"
+            },
+            {
+              "value": "fish",
+              "label": "fish",
+              "image": "res://assets/ui/animals/fisch.png"
+            },
+            {
+              "value": "duck",
+              "label": "duck",
+              "image": "res://assets/ui/animals/ente.png"
+            }
+          ]
+        },
+        {
+          "type": "scene_tap",
+          "prompt": "Hör zu und tippe auf das Tier.",
+          "spoken": "duck",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "duck",
+          "id": "en_k1_s01_t04",
+          "items": [
+            {
+              "value": "cat",
+              "label": "cat",
+              "image": "res://assets/ui/animals/katze.png"
+            },
+            {
+              "value": "dog",
+              "label": "dog",
+              "image": "res://assets/ui/animals/hund.png"
+            },
+            {
+              "value": "fish",
+              "label": "fish",
+              "image": "res://assets/ui/animals/fisch.png"
+            },
+            {
+              "value": "duck",
+              "label": "duck",
+              "image": "res://assets/ui/animals/ente.png"
+            }
+          ]
+        },
+        {
+          "type": "drag",
+          "prompt": "Hör zu und ziehe das richtige Tier in das Feld.",
+          "spoken": "mouse",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "mouse",
+          "choices": [
+            {
+              "value": "rabbit",
+              "label": "rabbit",
+              "image": "res://assets/ui/animals/hase.png"
+            },
+            {
+              "value": "cat",
+              "label": "cat",
+              "image": "res://assets/ui/animals/katze.png"
+            },
+            {
+              "value": "mouse",
+              "label": "mouse",
+              "image": "res://assets/ui/animals/maus.png"
+            },
+            {
+              "value": "pig",
+              "label": "pig",
+              "image": "res://assets/ui/animals/schwein.png"
+            }
+          ],
+          "id": "en_k1_s01_t05"
+        },
+        {
+          "type": "drag",
+          "prompt": "Hör zu und ziehe das richtige Tier in das Feld.",
+          "spoken": "lion",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "lion",
+          "choices": [
+            {
+              "value": "lion",
+              "label": "lion",
+              "image": "res://assets/ui/animals/loewe.png"
+            },
+            {
+              "value": "horse",
+              "label": "horse",
+              "image": "res://assets/ui/animals/pferd.png"
+            },
+            {
+              "value": "cow",
+              "label": "cow",
+              "image": "res://assets/ui/animals/kuh.png"
+            },
+            {
+              "value": "dog",
+              "label": "dog",
+              "image": "res://assets/ui/animals/hund.png"
+            }
+          ],
+          "id": "en_k1_s01_t06"
+        },
+        {
+          "type": "drag",
+          "prompt": "Hör zu und ziehe das richtige Tier in das Feld.",
+          "spoken": "elephant",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "elephant",
+          "choices": [
+            {
+              "value": "mouse",
+              "label": "mouse",
+              "image": "res://assets/ui/animals/maus.png"
+            },
+            {
+              "value": "elephant",
+              "label": "elephant",
+              "image": "res://assets/ui/animals/elefant.png"
+            },
+            {
+              "value": "pig",
+              "label": "pig",
+              "image": "res://assets/ui/animals/schwein.png"
+            },
+            {
+              "value": "bird",
+              "label": "bird",
+              "image": "res://assets/ui/animals/vogel.png"
+            }
+          ],
+          "id": "en_k1_s01_t07"
+        },
+        {
+          "type": "drag",
+          "prompt": "Hör zu und ziehe das richtige Tier in das Feld.",
+          "spoken": "bird",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "bird",
+          "choices": [
+            {
+              "value": "frog",
+              "label": "frog",
+              "image": "res://assets/ui/animals/frosch.png"
+            },
+            {
+              "value": "cat",
+              "label": "cat",
+              "image": "res://assets/ui/animals/katze.png"
+            },
+            {
+              "value": "horse",
+              "label": "horse",
+              "image": "res://assets/ui/animals/pferd.png"
+            },
+            {
+              "value": "bird",
+              "label": "bird",
+              "image": "res://assets/ui/animals/vogel.png"
+            }
+          ],
+          "id": "en_k1_s01_t08"
+        },
+        {
+          "type": "drag",
+          "prompt": "Hör zu und ziehe das richtige Tier in das Feld.",
+          "spoken": "horse",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "horse",
+          "choices": [
+            {
+              "value": "cow",
+              "label": "cow",
+              "image": "res://assets/ui/animals/kuh.png"
+            },
+            {
+              "value": "horse",
+              "label": "horse",
+              "image": "res://assets/ui/animals/pferd.png"
+            },
+            {
+              "value": "sheep",
+              "label": "sheep",
+              "image": "res://assets/ui/animals/schaf.png"
+            },
+            {
+              "value": "dog",
+              "label": "dog",
+              "image": "res://assets/ui/animals/hund.png"
+            }
+          ],
+          "id": "en_k1_s01_t09"
+        },
+        {
+          "type": "drag",
+          "prompt": "Hör zu und ziehe das richtige Tier in das Feld.",
+          "spoken": "cow",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "cow",
+          "choices": [
+            {
+              "value": "pig",
+              "label": "pig",
+              "image": "res://assets/ui/animals/schwein.png"
+            },
+            {
+              "value": "sheep",
+              "label": "sheep",
+              "image": "res://assets/ui/animals/schaf.png"
+            },
+            {
+              "value": "horse",
+              "label": "horse",
+              "image": "res://assets/ui/animals/pferd.png"
+            },
+            {
+              "value": "cow",
+              "label": "cow",
+              "image": "res://assets/ui/animals/kuh.png"
+            }
+          ],
+          "id": "en_k1_s01_t10"
+        },
+        {
+          "type": "choice",
+          "prompt": "Hör zu und wähle das richtige Tier.",
+          "spoken": "pig",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "pig",
+          "choices": [
+            {
+              "value": "cow",
+              "label": "cow",
+              "image": "res://assets/ui/animals/kuh.png"
+            },
+            {
+              "value": "pig",
+              "label": "pig",
+              "image": "res://assets/ui/animals/schwein.png"
+            },
+            {
+              "value": "rabbit",
+              "label": "rabbit",
+              "image": "res://assets/ui/animals/hase.png"
+            },
+            {
+              "value": "mouse",
+              "label": "mouse",
+              "image": "res://assets/ui/animals/maus.png"
+            }
+          ],
+          "id": "en_k1_s01_t11"
+        },
+        {
+          "type": "choice",
+          "prompt": "Hör zu und wähle das richtige Tier.",
+          "spoken": "rabbit",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "rabbit",
+          "choices": [
+            {
+              "value": "rabbit",
+              "label": "rabbit",
+              "image": "res://assets/ui/animals/hase.png"
+            },
+            {
+              "value": "mouse",
+              "label": "mouse",
+              "image": "res://assets/ui/animals/maus.png"
+            },
+            {
+              "value": "lion",
+              "label": "lion",
+              "image": "res://assets/ui/animals/loewe.png"
+            },
+            {
+              "value": "duck",
+              "label": "duck",
+              "image": "res://assets/ui/animals/ente.png"
+            }
+          ],
+          "id": "en_k1_s01_t12"
+        },
+        {
+          "type": "choice",
+          "prompt": "Hör zu und wähle das richtige Tier.",
+          "choice_language": "en",
+          "answer": "sheep",
+          "choices": [
+            {
+              "value": "dog",
+              "label": "dog",
+              "image": "res://assets/ui/animals/hund.png"
+            },
+            {
+              "value": "frog",
+              "label": "frog",
+              "image": "res://assets/ui/animals/frosch.png"
+            },
+            {
+              "value": "sheep",
+              "label": "sheep",
+              "image": "res://assets/ui/animals/schaf.png"
+            },
+            {
+              "value": "cow",
+              "label": "cow",
+              "image": "res://assets/ui/animals/kuh.png"
+            }
+          ],
+          "id": "en_k1_s01_t13",
+          "spoken": "sheep",
+          "spoken_language": "en"
+        },
+        {
+          "type": "audio",
+          "prompt": "Hör zu: Welches Tier macht dieses Geräusch?",
+          "animal": "hund",
+          "choice_language": "en",
+          "answer": "dog",
+          "choices": [
+            {
+              "value": "cat",
+              "label": "cat",
+              "image": "res://assets/ui/animals/katze.png"
+            },
+            {
+              "value": "dog",
+              "label": "dog",
+              "image": "res://assets/ui/animals/hund.png"
+            },
+            {
+              "value": "pig",
+              "label": "pig",
+              "image": "res://assets/ui/animals/schwein.png"
+            },
+            {
+              "value": "bird",
+              "label": "bird",
+              "image": "res://assets/ui/animals/vogel.png"
+            }
+          ],
+          "id": "en_k1_s01_t14"
+        },
+        {
+          "type": "audio",
+          "prompt": "Hör zu: Welches Tier macht dieses Geräusch?",
+          "animal": "ente",
+          "choice_language": "en",
+          "answer": "duck",
+          "choices": [
+            {
+              "value": "frog",
+              "label": "frog",
+              "image": "res://assets/ui/animals/frosch.png"
+            },
+            {
+              "value": "cat",
+              "label": "cat",
+              "image": "res://assets/ui/animals/katze.png"
+            },
+            {
+              "value": "duck",
+              "label": "duck",
+              "image": "res://assets/ui/animals/ente.png"
+            },
+            {
+              "value": "horse",
+              "label": "horse",
+              "image": "res://assets/ui/animals/pferd.png"
+            }
+          ],
+          "id": "en_k1_s01_t15"
+        },
+        {
+          "type": "audio",
+          "prompt": "Hör zu: Welches Tier macht dieses Geräusch?",
+          "animal": "frosch",
+          "choice_language": "en",
+          "answer": "frog",
+          "choices": [
+            {
+              "value": "duck",
+              "label": "duck",
+              "image": "res://assets/ui/animals/ente.png"
+            },
+            {
+              "value": "owl",
+              "label": "owl",
+              "image": "res://assets/ui/animals/eule.png"
+            },
+            {
+              "value": "dog",
+              "label": "dog",
+              "image": "res://assets/ui/animals/hund.png"
+            },
+            {
+              "value": "frog",
+              "label": "frog",
+              "image": "res://assets/ui/animals/frosch.png"
+            }
+          ],
+          "id": "en_k1_s01_t16"
+        },
+        {
+          "type": "audio",
+          "prompt": "Hör zu und tippe auf das Tier.",
+          "spoken": "penguin",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "penguin",
+          "choices": [
+            {
+              "value": "duck",
+              "label": "duck",
+              "image": "res://assets/ui/animals/ente.png"
+            },
+            {
+              "value": "mouse",
+              "label": "mouse",
+              "image": "res://assets/ui/animals/maus.png"
+            },
+            {
+              "value": "penguin",
+              "label": "penguin",
+              "image": "res://assets/ui/animals/pinguin.png"
+            },
+            {
+              "value": "cat",
+              "label": "cat",
+              "image": "res://assets/ui/animals/katze.png"
+            }
+          ],
+          "id": "en_k1_s01_t17"
+        }
+      ]
+    },
+    {
+      "id": "en_k1_s02",
+      "title": "Colours",
+      "type": "audio",
+      "tasks": [
+        {
+          "type": "drag",
+          "prompt": "Hör zu und ziehe die richtige Farbe in das Feld.",
+          "spoken": "red",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "red",
+          "choices": [
+            {
+              "value": "red",
+              "label": "red",
+              "color": "#E53935",
+              "hide_label": true
+            },
+            {
+              "value": "blue",
+              "label": "blue",
+              "color": "#1E88E5",
+              "hide_label": true
+            },
+            {
+              "value": "green",
+              "label": "green",
+              "color": "#43A047",
+              "hide_label": true
+            }
+          ],
+          "id": "en_k1_s02_t01"
+        },
+        {
+          "type": "drag",
+          "prompt": "Hör zu und ziehe die richtige Farbe in das Feld.",
+          "spoken": "blue",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "blue",
+          "choices": [
+            {
+              "value": "green",
+              "label": "green",
+              "color": "#43A047",
+              "hide_label": true
+            },
+            {
+              "value": "blue",
+              "label": "blue",
+              "color": "#1E88E5",
+              "hide_label": true
+            },
+            {
+              "value": "yellow",
+              "label": "yellow",
+              "color": "#FDD835",
+              "hide_label": true
+            }
+          ],
+          "id": "en_k1_s02_t02"
+        },
+        {
+          "type": "drag",
+          "prompt": "Hör zu und ziehe die richtige Farbe in das Feld.",
+          "spoken": "green",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "green",
+          "choices": [
+            {
+              "value": "yellow",
+              "label": "yellow",
+              "color": "#FDD835",
+              "hide_label": true
+            },
+            {
+              "value": "orange",
+              "label": "orange",
+              "color": "#F28C00",
+              "hide_label": true
+            },
+            {
+              "value": "green",
+              "label": "green",
+              "color": "#43A047",
+              "hide_label": true
+            }
+          ],
+          "id": "en_k1_s02_t03"
+        },
+        {
+          "type": "drag",
+          "prompt": "Hör zu und ziehe die richtige Farbe in das Feld.",
+          "spoken": "yellow",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "yellow",
+          "choices": [
+            {
+              "value": "yellow",
+              "label": "yellow",
+              "color": "#FDD835",
+              "hide_label": true
+            },
+            {
+              "value": "red",
+              "label": "red",
+              "color": "#E53935",
+              "hide_label": true
+            },
+            {
+              "value": "blue",
+              "label": "blue",
+              "color": "#1E88E5",
+              "hide_label": true
+            }
+          ],
+          "id": "en_k1_s02_t04"
+        },
+        {
+          "type": "drag",
+          "prompt": "Hör zu und ziehe die richtige Farbe in das Feld.",
+          "spoken": "orange",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "orange",
+          "choices": [
+            {
+              "value": "blue",
+              "label": "blue",
+              "color": "#1E88E5",
+              "hide_label": true
+            },
+            {
+              "value": "orange",
+              "label": "orange",
+              "color": "#F28C00",
+              "hide_label": true
+            },
+            {
+              "value": "green",
+              "label": "green",
+              "color": "#43A047",
+              "hide_label": true
+            }
+          ],
+          "id": "en_k1_s02_t05"
+        },
+        {
+          "type": "choice",
+          "prompt": "Hör zu und wähle die richtige Farbe.",
+          "spoken": "purple",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "purple",
+          "choices": [
+            {
+              "value": "green",
+              "label": "green",
+              "color": "#43A047",
+              "hide_label": true
+            },
+            {
+              "value": "yellow",
+              "label": "yellow",
+              "color": "#FDD835",
+              "hide_label": true
+            },
+            {
+              "value": "purple",
+              "label": "purple",
+              "color": "#8E44AD",
+              "hide_label": true
+            }
+          ],
+          "id": "en_k1_s02_t06"
+        },
+        {
+          "type": "choice",
+          "prompt": "Hör zu und wähle die richtige Farbe.",
+          "spoken": "pink",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "pink",
+          "choices": [
+            {
+              "value": "pink",
+              "label": "pink",
+              "color": "#FF80AB",
+              "hide_label": true
+            },
+            {
+              "value": "red",
+              "label": "red",
+              "color": "#E53935",
+              "hide_label": true
+            },
+            {
+              "value": "blue",
+              "label": "blue",
+              "color": "#1E88E5",
+              "hide_label": true
+            }
+          ],
+          "id": "en_k1_s02_t07"
+        },
+        {
+          "type": "choice",
+          "prompt": "Hör zu und wähle die richtige Farbe.",
+          "spoken": "black",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "black",
+          "choices": [
+            {
+              "value": "blue",
+              "label": "blue",
+              "color": "#1E88E5",
+              "hide_label": true
+            },
+            {
+              "value": "black",
+              "label": "black",
+              "color": "#212121",
+              "hide_label": true
+            },
+            {
+              "value": "green",
+              "label": "green",
+              "color": "#43A047",
+              "hide_label": true
+            }
+          ],
+          "id": "en_k1_s02_t08"
+        },
+        {
+          "type": "audio",
+          "prompt": "Hör zu und tippe auf die Farbe.",
+          "spoken": "white",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "white",
+          "choices": [
+            {
+              "value": "green",
+              "label": "green",
+              "color": "#43A047",
+              "hide_label": true
+            },
+            {
+              "value": "yellow",
+              "label": "yellow",
+              "color": "#FDD835",
+              "hide_label": true
+            },
+            {
+              "value": "white",
+              "label": "white",
+              "color": "#FFFFFF",
+              "hide_label": true
+            }
+          ],
+          "id": "en_k1_s02_t09"
+        },
+        {
+          "type": "audio",
+          "prompt": "Hör zu und tippe auf die Farbe.",
+          "spoken": "brown",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "brown",
+          "choices": [
+            {
+              "value": "brown",
+              "label": "brown",
+              "color": "#795548",
+              "hide_label": true
+            },
+            {
+              "value": "red",
+              "label": "red",
+              "color": "#E53935",
+              "hide_label": true
+            },
+            {
+              "value": "blue",
+              "label": "blue",
+              "color": "#1E88E5",
+              "hide_label": true
+            }
+          ],
+          "id": "en_k1_s02_t10"
+        },
+        {
+          "type": "audio",
+          "prompt": "Hör zu und tippe auf die Farbe.",
+          "spoken": "grey",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "grey",
+          "choices": [
+            {
+              "value": "blue",
+              "label": "blue",
+              "color": "#1E88E5",
+              "hide_label": true
+            },
+            {
+              "value": "grey",
+              "label": "grey",
+              "color": "#9E9E9E",
+              "hide_label": true
+            },
+            {
+              "value": "green",
+              "label": "green",
+              "color": "#43A047",
+              "hide_label": true
+            }
+          ],
+          "id": "en_k1_s02_t11"
+        },
+        {
+          "type": "audio",
+          "prompt": "Hör zu und tippe auf die Farbe.",
+          "spoken": "turquoise",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "turquoise",
+          "choices": [
+            {
+              "value": "green",
+              "label": "green",
+              "color": "#43A047",
+              "hide_label": true
+            },
+            {
+              "value": "yellow",
+              "label": "yellow",
+              "color": "#FDD835",
+              "hide_label": true
+            },
+            {
+              "value": "turquoise",
+              "label": "turquoise",
+              "color": "#00BCD4",
+              "hide_label": true
+            }
+          ],
+          "id": "en_k1_s02_t12"
+        }
+      ]
+    },
+    {
+      "id": "en_k1_s03",
+      "title": "Hello!",
+      "type": "audio",
+      "tasks": [
+        {
+          "type": "drag",
+          "prompt": "Hör zu: Was hörst du? Ziehe es in das Feld.",
+          "spoken": "hello",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "hello",
+          "choices": [
+            "hello",
+            "goodbye",
+            "good morning"
+          ],
+          "id": "en_k1_s03_t01"
+        },
+        {
+          "type": "drag",
+          "prompt": "Hör zu: Was hörst du? Ziehe es in das Feld.",
+          "spoken": "goodbye",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "goodbye",
+          "choices": [
+            "hello",
+            "goodbye",
+            "good morning"
+          ],
+          "id": "en_k1_s03_t02"
+        },
+        {
+          "type": "drag",
+          "prompt": "Hör zu: Was hörst du? Ziehe es in das Feld.",
+          "spoken": "good morning",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "good morning",
+          "choices": [
+            "hello",
+            "goodbye",
+            "good morning"
+          ],
+          "id": "en_k1_s03_t03"
+        },
+        {
+          "type": "drag",
+          "prompt": "Hör zu: Was hörst du? Ziehe es in das Feld.",
+          "spoken": "good night",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "good night",
+          "choices": [
+            "good night",
+            "hello",
+            "goodbye"
+          ],
+          "id": "en_k1_s03_t04"
+        },
+        {
+          "type": "drag",
+          "prompt": "Hör zu: Was hörst du? Ziehe es in das Feld.",
+          "spoken": "thank you",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "thank you",
+          "choices": [
+            "hello",
+            "thank you",
+            "goodbye"
+          ],
+          "id": "en_k1_s03_t05"
+        },
+        {
+          "type": "choice",
+          "prompt": "Hör zu und wähle, was du hörst.",
+          "spoken": "please",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "please",
+          "choices": [
+            "hello",
+            "goodbye",
+            "please"
+          ],
+          "id": "en_k1_s03_t06"
+        },
+        {
+          "type": "choice",
+          "prompt": "Was heißt „Danke“ auf Englisch?",
+          "choice_language": "en",
+          "answer": "thank you",
+          "choices": [
+            "please",
+            "hello",
+            "thank you"
+          ],
+          "id": "en_k1_s03_t07"
+        },
+        {
+          "type": "choice",
+          "prompt": "Was heißt „Tschüss“ auf Englisch?",
+          "choice_language": "en",
+          "answer": "goodbye",
+          "choices": [
+            "good morning",
+            "goodbye",
+            "please"
+          ],
+          "id": "en_k1_s03_t08"
+        },
+        {
+          "type": "audio",
+          "prompt": "Hör zu: Welchen Gruß hörst du?",
+          "spoken": "good afternoon",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "good afternoon",
+          "choices": [
+            "good morning",
+            "good night",
+            "good afternoon"
+          ],
+          "id": "en_k1_s03_t09"
+        },
+        {
+          "type": "audio",
+          "prompt": "Hör zu: Welchen Gruß hörst du?",
+          "spoken": "good evening",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "good evening",
+          "choices": [
+            "goodbye",
+            "good evening",
+            "good afternoon"
+          ],
+          "id": "en_k1_s03_t10"
+        },
+        {
+          "type": "audio",
+          "prompt": "Hör zu: Was heißt das auf Deutsch?",
+          "spoken": "good night",
+          "spoken_language": "en",
+          "choice_language": "de",
+          "answer": "Gute Nacht",
+          "choices": [
+            "Guten Morgen",
+            "Gute Nacht",
+            "Hallo"
+          ],
+          "id": "en_k1_s03_t11"
+        },
+        {
+          "type": "audio",
+          "prompt": "Hör zu: Was heißt das auf Deutsch?",
+          "spoken": "please",
+          "spoken_language": "en",
+          "choice_language": "de",
+          "answer": "Bitte",
+          "choices": [
+            "Danke",
+            "Tschüss",
+            "Bitte"
+          ],
+          "id": "en_k1_s03_t12"
+        }
+      ]
+    },
+    {
+      "id": "en_k1_s04",
+      "title": "Numbers 1–10",
+      "type": "audio",
+      "tasks": [
+        {
+          "type": "drag",
+          "prompt": "Hör zu und ziehe die richtige Zahl in das Feld.",
+          "spoken": "one",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "one",
+          "choices": [
+            "two",
+            "one",
+            "ten"
+          ],
+          "id": "en_k1_s04_t01"
+        },
+        {
+          "type": "drag",
+          "prompt": "Hör zu und ziehe die richtige Zahl in das Feld.",
+          "spoken": "two",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "two",
+          "choices": [
+            "ten",
+            "two",
+            "three"
+          ],
+          "id": "en_k1_s04_t02"
+        },
+        {
+          "type": "drag",
+          "prompt": "Hör zu und ziehe die richtige Zahl in das Feld.",
+          "spoken": "three",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "three",
+          "choices": [
+            "six",
+            "five",
+            "three"
+          ],
+          "id": "en_k1_s04_t03"
+        },
+        {
+          "type": "drag",
+          "prompt": "Hör zu und ziehe die richtige Zahl in das Feld.",
+          "spoken": "four",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "four",
+          "choices": [
+            "four",
+            "five",
+            "one"
+          ],
+          "id": "en_k1_s04_t04"
+        },
+        {
+          "type": "drag",
+          "prompt": "Hör zu und ziehe die richtige Zahl in das Feld.",
+          "spoken": "five",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "five",
+          "choices": [
+            "nine",
+            "five",
+            "four"
+          ],
+          "id": "en_k1_s04_t05"
+        },
+        {
+          "type": "choice",
+          "prompt": "Hör zu und wähle die richtige Zahl.",
+          "spoken": "six",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "six",
+          "choices": [
+            "seven",
+            "six",
+            "ten"
+          ],
+          "id": "en_k1_s04_t06"
+        },
+        {
+          "type": "choice",
+          "prompt": "Hör zu und wähle die richtige Zahl.",
+          "spoken": "seven",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "seven",
+          "choices": [
+            "two",
+            "seven",
+            "six"
+          ],
+          "id": "en_k1_s04_t07"
+        },
+        {
+          "type": "choice",
+          "prompt": "Hör zu und wähle die richtige Zahl.",
+          "spoken": "eight",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "eight",
+          "choices": [
+            "nine",
+            "three",
+            "eight"
+          ],
+          "id": "en_k1_s04_t08"
+        },
+        {
+          "type": "audio",
+          "prompt": "Hör zu und tippe auf die Zahl.",
+          "spoken": "nine",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "nine",
+          "choices": [
+            "five",
+            "nine",
+            "one"
+          ],
+          "id": "en_k1_s04_t09"
+        },
+        {
+          "type": "audio",
+          "prompt": "Hör zu und tippe auf die Zahl.",
+          "spoken": "ten",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "ten",
+          "choices": [
+            "ten",
+            "two",
+            "eight"
+          ],
+          "id": "en_k1_s04_t10"
+        },
+        {
+          "type": "audio",
+          "prompt": "Welche Zahl hörst du? Tippe auf die Ziffer.",
+          "spoken": "three",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "3",
+          "choices": [
+            "8",
+            "3",
+            "5"
+          ],
+          "id": "en_k1_s04_t11"
+        },
+        {
+          "type": "audio",
+          "prompt": "Welche Zahl hörst du? Tippe auf die Ziffer.",
+          "spoken": "six",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "6",
+          "choices": [
+            "9",
+            "2",
+            "6"
+          ],
+          "id": "en_k1_s04_t12"
+        }
+      ]
+    },
+    {
+      "id": "en_k1_s05",
+      "title": "Toys & Things",
+      "type": "audio",
+      "tasks": [
+        {
+          "type": "scene_tap",
+          "prompt": "Hör zu und tippe auf das Bild.",
+          "spoken": "ball",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "ball",
+          "id": "en_k1_s05_t01",
+          "items": [
+            {
+              "value": "ball",
+              "label": "ball",
+              "image": "res://assets/ui/pictures/dinge/ball.png"
+            },
+            {
+              "value": "teddy",
+              "label": "teddy",
+              "image": "res://assets/ui/pictures/dinge/teddy.png"
+            },
+            {
+              "value": "car",
+              "label": "car",
+              "image": "res://assets/ui/pictures/dinge/auto.png"
+            },
+            {
+              "value": "book",
+              "label": "book",
+              "image": "res://assets/ui/pictures/schule/buch.png"
+            }
+          ]
+        },
+        {
+          "type": "scene_tap",
+          "prompt": "Hör zu und tippe auf das Bild.",
+          "spoken": "teddy",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "teddy",
+          "id": "en_k1_s05_t02",
+          "items": [
+            {
+              "value": "ball",
+              "label": "ball",
+              "image": "res://assets/ui/pictures/dinge/ball.png"
+            },
+            {
+              "value": "teddy",
+              "label": "teddy",
+              "image": "res://assets/ui/pictures/dinge/teddy.png"
+            },
+            {
+              "value": "car",
+              "label": "car",
+              "image": "res://assets/ui/pictures/dinge/auto.png"
+            },
+            {
+              "value": "book",
+              "label": "book",
+              "image": "res://assets/ui/pictures/schule/buch.png"
+            }
+          ]
+        },
+        {
+          "type": "scene_tap",
+          "prompt": "Hör zu und tippe auf das Bild.",
+          "spoken": "car",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "car",
+          "id": "en_k1_s05_t03",
+          "items": [
+            {
+              "value": "ball",
+              "label": "ball",
+              "image": "res://assets/ui/pictures/dinge/ball.png"
+            },
+            {
+              "value": "teddy",
+              "label": "teddy",
+              "image": "res://assets/ui/pictures/dinge/teddy.png"
+            },
+            {
+              "value": "car",
+              "label": "car",
+              "image": "res://assets/ui/pictures/dinge/auto.png"
+            },
+            {
+              "value": "book",
+              "label": "book",
+              "image": "res://assets/ui/pictures/schule/buch.png"
+            }
+          ]
+        },
+        {
+          "type": "drag",
+          "prompt": "Hör zu und ziehe das richtige Bild in das Feld.",
+          "spoken": "book",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "book",
+          "choices": [
+            {
+              "value": "star",
+              "label": "star",
+              "image": "res://assets/ui/pictures/dinge/stern.png"
+            },
+            {
+              "value": "ball",
+              "label": "ball",
+              "image": "res://assets/ui/pictures/dinge/ball.png"
+            },
+            {
+              "value": "house",
+              "label": "house",
+              "image": "res://assets/ui/pictures/dinge/haus.png"
+            },
+            {
+              "value": "book",
+              "label": "book",
+              "image": "res://assets/ui/pictures/schule/buch.png"
+            }
+          ],
+          "id": "en_k1_s05_t04"
+        },
+        {
+          "type": "drag",
+          "prompt": "Hör zu und ziehe das richtige Bild in das Feld.",
+          "spoken": "house",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "house",
+          "choices": [
+            {
+              "value": "tree",
+              "label": "tree",
+              "image": "res://assets/ui/pictures/dinge/baum.png"
+            },
+            {
+              "value": "house",
+              "label": "house",
+              "image": "res://assets/ui/pictures/dinge/haus.png"
+            },
+            {
+              "value": "car",
+              "label": "car",
+              "image": "res://assets/ui/pictures/dinge/auto.png"
+            },
+            {
+              "value": "moon",
+              "label": "moon",
+              "image": "res://assets/ui/pictures/dinge/mond.png"
+            }
+          ],
+          "id": "en_k1_s05_t05"
+        },
+        {
+          "type": "drag",
+          "prompt": "Hör zu und ziehe das richtige Bild in das Feld.",
+          "spoken": "tree",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "tree",
+          "choices": [
+            {
+              "value": "sun",
+              "label": "sun",
+              "image": "res://assets/ui/pictures/dinge/sonne.png"
+            },
+            {
+              "value": "teddy",
+              "label": "teddy",
+              "image": "res://assets/ui/pictures/dinge/teddy.png"
+            },
+            {
+              "value": "tree",
+              "label": "tree",
+              "image": "res://assets/ui/pictures/dinge/baum.png"
+            },
+            {
+              "value": "book",
+              "label": "book",
+              "image": "res://assets/ui/pictures/schule/buch.png"
+            }
+          ],
+          "id": "en_k1_s05_t06"
+        },
+        {
+          "type": "drag",
+          "prompt": "Hör zu und ziehe das richtige Bild in das Feld.",
+          "spoken": "sun",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "sun",
+          "choices": [
+            {
+              "value": "moon",
+              "label": "moon",
+              "image": "res://assets/ui/pictures/dinge/mond.png"
+            },
+            {
+              "value": "star",
+              "label": "star",
+              "image": "res://assets/ui/pictures/dinge/stern.png"
+            },
+            {
+              "value": "sun",
+              "label": "sun",
+              "image": "res://assets/ui/pictures/dinge/sonne.png"
+            },
+            {
+              "value": "ball",
+              "label": "ball",
+              "image": "res://assets/ui/pictures/dinge/ball.png"
+            }
+          ],
+          "id": "en_k1_s05_t07"
+        },
+        {
+          "type": "drag",
+          "prompt": "Hör zu und ziehe das richtige Bild in das Feld.",
+          "spoken": "moon",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "moon",
+          "choices": [
+            {
+              "value": "car",
+              "label": "car",
+              "image": "res://assets/ui/pictures/dinge/auto.png"
+            },
+            {
+              "value": "sun",
+              "label": "sun",
+              "image": "res://assets/ui/pictures/dinge/sonne.png"
+            },
+            {
+              "value": "clock",
+              "label": "clock",
+              "image": "res://assets/ui/pictures/dinge/uhr.png"
+            },
+            {
+              "value": "moon",
+              "label": "moon",
+              "image": "res://assets/ui/pictures/dinge/mond.png"
+            }
+          ],
+          "id": "en_k1_s05_t08"
+        },
+        {
+          "type": "choice",
+          "prompt": "Hör zu und wähle das richtige Bild.",
+          "spoken": "star",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "star",
+          "choices": [
+            {
+              "value": "house",
+              "label": "house",
+              "image": "res://assets/ui/pictures/dinge/haus.png"
+            },
+            {
+              "value": "star",
+              "label": "star",
+              "image": "res://assets/ui/pictures/dinge/stern.png"
+            },
+            {
+              "value": "mirror",
+              "label": "mirror",
+              "image": "res://assets/ui/pictures/dinge/spiegel.png"
+            },
+            {
+              "value": "teddy",
+              "label": "teddy",
+              "image": "res://assets/ui/pictures/dinge/teddy.png"
+            }
+          ],
+          "id": "en_k1_s05_t09"
+        },
+        {
+          "type": "choice",
+          "prompt": "Hör zu und wähle das richtige Bild.",
+          "spoken": "clock",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "clock",
+          "choices": [
+            {
+              "value": "mirror",
+              "label": "mirror",
+              "image": "res://assets/ui/pictures/dinge/spiegel.png"
+            },
+            {
+              "value": "clock",
+              "label": "clock",
+              "image": "res://assets/ui/pictures/dinge/uhr.png"
+            },
+            {
+              "value": "ball",
+              "label": "ball",
+              "image": "res://assets/ui/pictures/dinge/ball.png"
+            },
+            {
+              "value": "tree",
+              "label": "tree",
+              "image": "res://assets/ui/pictures/dinge/baum.png"
+            }
+          ],
+          "id": "en_k1_s05_t10"
+        },
+        {
+          "type": "choice",
+          "prompt": "Hör zu und wähle das richtige Bild.",
+          "spoken": "mirror",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "mirror",
+          "choices": [
+            {
+              "value": "car",
+              "label": "car",
+              "image": "res://assets/ui/pictures/dinge/auto.png"
+            },
+            {
+              "value": "book",
+              "label": "book",
+              "image": "res://assets/ui/pictures/schule/buch.png"
+            },
+            {
+              "value": "mirror",
+              "label": "mirror",
+              "image": "res://assets/ui/pictures/dinge/spiegel.png"
+            },
+            {
+              "value": "house",
+              "label": "house",
+              "image": "res://assets/ui/pictures/dinge/haus.png"
+            }
+          ],
+          "id": "en_k1_s05_t11"
+        },
+        {
+          "type": "audio",
+          "prompt": "Hör zu und tippe auf das Bild.",
+          "spoken": "rose",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "rose",
+          "choices": [
+            {
+              "value": "star",
+              "label": "star",
+              "image": "res://assets/ui/pictures/dinge/stern.png"
+            },
+            {
+              "value": "rose",
+              "label": "rose",
+              "image": "res://assets/ui/pictures/dinge/rose.png"
+            },
+            {
+              "value": "car",
+              "label": "car",
+              "image": "res://assets/ui/pictures/dinge/auto.png"
+            },
+            {
+              "value": "tree",
+              "label": "tree",
+              "image": "res://assets/ui/pictures/dinge/baum.png"
+            }
+          ],
+          "id": "en_k1_s05_t12"
+        }
+      ]
+    },
+    {
+      "id": "en_k1_s06",
+      "title": "My family",
+      "type": "audio",
+      "tasks": [
+        {
+          "type": "drag",
+          "prompt": "Hör zu und ziehe das richtige Wort in das Feld.",
+          "spoken": "mum",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "mum",
+          "choices": [
+            "dad",
+            "mum",
+            "grandma"
+          ],
+          "id": "en_k1_s06_t01"
+        },
+        {
+          "type": "drag",
+          "prompt": "Hör zu und ziehe das richtige Wort in das Feld.",
+          "spoken": "dad",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "dad",
+          "choices": [
+            "dad",
+            "grandpa",
+            "baby"
+          ],
+          "id": "en_k1_s06_t02"
+        },
+        {
+          "type": "drag",
+          "prompt": "Hör zu und ziehe das richtige Wort in das Feld.",
+          "spoken": "sister",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "sister",
+          "choices": [
+            "brother",
+            "baby",
+            "sister"
+          ],
+          "id": "en_k1_s06_t03"
+        },
+        {
+          "type": "drag",
+          "prompt": "Hör zu und ziehe das richtige Wort in das Feld.",
+          "spoken": "brother",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "brother",
+          "choices": [
+            "sister",
+            "brother",
+            "mum"
+          ],
+          "id": "en_k1_s06_t04"
+        },
+        {
+          "type": "drag",
+          "prompt": "Hör zu und ziehe das richtige Wort in das Feld.",
+          "spoken": "grandma",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "grandma",
+          "choices": [
+            "grandpa",
+            "mum",
+            "grandma"
+          ],
+          "id": "en_k1_s06_t05"
+        },
+        {
+          "type": "choice",
+          "prompt": "Hör zu und wähle das richtige Wort.",
+          "spoken": "grandpa",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "grandpa",
+          "choices": [
+            "grandma",
+            "grandpa",
+            "dad"
+          ],
+          "id": "en_k1_s06_t06"
+        },
+        {
+          "type": "choice",
+          "prompt": "Hör zu und wähle das richtige Wort.",
+          "spoken": "baby",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "baby",
+          "choices": [
+            "sister",
+            "dad",
+            "baby"
+          ],
+          "id": "en_k1_s06_t07"
+        },
+        {
+          "type": "choice",
+          "prompt": "Was heißt „Bruder“ auf Englisch?",
+          "choice_language": "en",
+          "answer": "brother",
+          "choices": [
+            "sister",
+            "dad",
+            "brother"
+          ],
+          "id": "en_k1_s06_t08"
+        },
+        {
+          "type": "audio",
+          "prompt": "Hör zu: Was heißt das auf Deutsch?",
+          "spoken": "dad",
+          "spoken_language": "en",
+          "choice_language": "de",
+          "answer": "Papa",
+          "choices": [
+            "Mama",
+            "Papa",
+            "Opa"
+          ],
+          "id": "en_k1_s06_t09"
+        },
+        {
+          "type": "audio",
+          "prompt": "Hör zu: Was heißt das auf Deutsch?",
+          "spoken": "sister",
+          "spoken_language": "en",
+          "choice_language": "de",
+          "answer": "Schwester",
+          "choices": [
+            "Bruder",
+            "Schwester",
+            "Baby"
+          ],
+          "id": "en_k1_s06_t10"
+        },
+        {
+          "type": "audio",
+          "prompt": "Hör zu: Was heißt das auf Deutsch?",
+          "spoken": "grandpa",
+          "spoken_language": "en",
+          "choice_language": "de",
+          "answer": "Opa",
+          "choices": [
+            "Oma",
+            "Papa",
+            "Opa"
+          ],
+          "id": "en_k1_s06_t11"
+        },
+        {
+          "type": "audio",
+          "prompt": "Hör zu: Was heißt das auf Deutsch?",
+          "spoken": "grandma",
+          "spoken_language": "en",
+          "choice_language": "de",
+          "answer": "Oma",
+          "choices": [
+            "Mama",
+            "Oma",
+            "Schwester"
+          ],
+          "id": "en_k1_s06_t12"
+        }
+      ]
+    },
+    {
+      "id": "en_k1_s07",
+      "title": "Phonics: S, A, T, P",
+      "type": "mixed",
+      "tasks": [
+        {
+          "type": "match_pairs",
+          "prompt": "Verbinde jeden Buchstaben mit dem passenden Bild.",
+          "language": "en",
+          "choice_language": "en",
+          "pairs": [
+            {
+              "left": {
+                "value": "letter_s",
+                "label": "S"
+              },
+              "right": {
+                "value": "sun",
+                "label": "sun",
+                "image": "res://assets/ui/pictures/dinge/sonne.png"
+              }
+            },
+            {
+              "left": {
+                "value": "letter_a",
+                "label": "A"
+              },
+              "right": {
+                "value": "apple",
+                "label": "apple",
+                "image": "res://assets/ui/pictures/essen/apfel.png"
+              }
+            },
+            {
+              "left": {
+                "value": "letter_t",
+                "label": "T"
+              },
+              "right": {
+                "value": "tree",
+                "label": "tree",
+                "image": "res://assets/ui/pictures/dinge/baum.png"
+              }
+            }
+          ],
+          "answer": "letter_a:apple|letter_s:sun|letter_t:tree",
+          "id": "en_k1_s07_t01"
+        },
+        {
+          "type": "match_pairs",
+          "prompt": "Verbinde jeden Buchstaben mit dem passenden Bild.",
+          "language": "en",
+          "choice_language": "en",
+          "pairs": [
+            {
+              "left": {
+                "value": "letter_p",
+                "label": "P"
+              },
+              "right": {
+                "value": "pig",
+                "label": "pig",
+                "image": "res://assets/ui/animals/schwein.png"
+              }
+            },
+            {
+              "left": {
+                "value": "letter_s",
+                "label": "S"
+              },
+              "right": {
+                "value": "star",
+                "label": "star",
+                "image": "res://assets/ui/pictures/dinge/stern.png"
+              }
+            },
+            {
+              "left": {
+                "value": "letter_a",
+                "label": "A"
+              },
+              "right": {
+                "value": "arm",
+                "label": "arm",
+                "image": "res://assets/ui/pictures/koerper/arm.png"
+              }
+            }
+          ],
+          "answer": "letter_a:arm|letter_p:pig|letter_s:star",
+          "id": "en_k1_s07_t02"
+        },
+        {
+          "type": "match_pairs",
+          "prompt": "Verbinde jeden Buchstaben mit dem passenden Bild.",
+          "language": "en",
+          "choice_language": "en",
+          "pairs": [
+            {
+              "left": {
+                "value": "letter_t",
+                "label": "T"
+              },
+              "right": {
+                "value": "table",
+                "label": "table",
+                "image": "res://assets/ui/pictures/dinge/tisch.png"
+              }
+            },
+            {
+              "left": {
+                "value": "letter_p",
+                "label": "P"
+              },
+              "right": {
+                "value": "pencil",
+                "label": "pencil",
+                "image": "res://assets/ui/pictures/schule/stift.png"
+              }
+            },
+            {
+              "left": {
+                "value": "letter_s",
+                "label": "S"
+              },
+              "right": {
+                "value": "sock",
+                "label": "sock",
+                "image": "res://assets/ui/pictures/dinge/socke.png"
+              }
+            }
+          ],
+          "answer": "letter_p:pencil|letter_s:sock|letter_t:table",
+          "id": "en_k1_s07_t03"
+        },
+        {
+          "type": "match_pairs",
+          "prompt": "Verbinde jeden Buchstaben mit dem passenden Bild.",
+          "language": "en",
+          "choice_language": "en",
+          "pairs": [
+            {
+              "left": {
+                "value": "letter_a",
+                "label": "A"
+              },
+              "right": {
+                "value": "apple",
+                "label": "apple",
+                "image": "res://assets/ui/pictures/essen/apfel.png"
+              }
+            },
+            {
+              "left": {
+                "value": "letter_t",
+                "label": "T"
+              },
+              "right": {
+                "value": "teddy",
+                "label": "teddy",
+                "image": "res://assets/ui/pictures/dinge/teddy.png"
+              }
+            },
+            {
+              "left": {
+                "value": "letter_p",
+                "label": "P"
+              },
+              "right": {
+                "value": "pear",
+                "label": "pear",
+                "image": "res://assets/ui/pictures/essen/birne.png"
+              }
+            }
+          ],
+          "answer": "letter_a:apple|letter_p:pear|letter_t:teddy",
+          "id": "en_k1_s07_t04"
+        },
+        {
+          "type": "match_pairs",
+          "prompt": "Verbinde jeden Buchstaben mit dem passenden Bild.",
+          "language": "en",
+          "choice_language": "en",
+          "pairs": [
+            {
+              "left": {
+                "value": "letter_s",
+                "label": "S"
+              },
+              "right": {
+                "value": "sofa",
+                "label": "sofa",
+                "image": "res://assets/ui/pictures/dinge/sofa.png"
+              }
+            },
+            {
+              "left": {
+                "value": "letter_a",
+                "label": "A"
+              },
+              "right": {
+                "value": "arm",
+                "label": "arm",
+                "image": "res://assets/ui/pictures/koerper/arm.png"
+              }
+            },
+            {
+              "left": {
+                "value": "letter_t",
+                "label": "T"
+              },
+              "right": {
+                "value": "tree",
+                "label": "tree",
+                "image": "res://assets/ui/pictures/dinge/baum.png"
+              }
+            }
+          ],
+          "answer": "letter_a:arm|letter_s:sofa|letter_t:tree",
+          "id": "en_k1_s07_t05"
+        },
+        {
+          "type": "match_pairs",
+          "prompt": "Verbinde jeden Buchstaben mit dem passenden Bild.",
+          "language": "en",
+          "choice_language": "en",
+          "pairs": [
+            {
+              "left": {
+                "value": "letter_p",
+                "label": "P"
+              },
+              "right": {
+                "value": "potato",
+                "label": "potato",
+                "image": "res://assets/ui/pictures/essen/kartoffel.png"
+              }
+            },
+            {
+              "left": {
+                "value": "letter_s",
+                "label": "S"
+              },
+              "right": {
+                "value": "sun",
+                "label": "sun",
+                "image": "res://assets/ui/pictures/dinge/sonne.png"
+              }
+            },
+            {
+              "left": {
+                "value": "letter_a",
+                "label": "A"
+              },
+              "right": {
+                "value": "apple",
+                "label": "apple",
+                "image": "res://assets/ui/pictures/essen/apfel.png"
+              }
+            }
+          ],
+          "answer": "letter_a:apple|letter_p:potato|letter_s:sun",
+          "id": "en_k1_s07_t06"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Wort beginnt mit S?",
+          "language": "en",
+          "choice_language": "en",
+          "answer": "sun",
+          "choices": [
+            "sun",
+            "apple",
+            "tree"
+          ],
+          "id": "en_k1_s07_t07"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Wort beginnt mit A?",
+          "language": "en",
+          "choice_language": "en",
+          "answer": "apple",
+          "choices": [
+            "tree",
+            "apple",
+            "pig"
+          ],
+          "id": "en_k1_s07_t08"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Wort beginnt mit T?",
+          "language": "en",
+          "choice_language": "en",
+          "answer": "tree",
+          "choices": [
+            "pig",
+            "sun",
+            "tree"
+          ],
+          "id": "en_k1_s07_t09"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Wort beginnt mit P?",
+          "language": "en",
+          "choice_language": "en",
+          "answer": "pencil",
+          "choices": [
+            "pencil",
+            "apple",
+            "star"
+          ],
+          "id": "en_k1_s07_t10"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Wort beginnt mit S?",
+          "language": "en",
+          "choice_language": "en",
+          "answer": "star",
+          "choices": [
+            "apple",
+            "star",
+            "pig"
+          ],
+          "id": "en_k1_s07_t11"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welches Wort beginnt mit A?",
+          "language": "en",
+          "choice_language": "en",
+          "answer": "arm",
+          "choices": [
+            "sun",
+            "tree",
+            "arm"
+          ],
+          "id": "en_k1_s07_t12"
+        }
+      ]
+    },
+    {
+      "id": "en_k1_s08",
+      "title": "Listen & Move: Classroom",
+      "type": "mixed",
+      "tasks": [
+        {
+          "type": "drag",
+          "prompt": "Hör zu und ziehe das richtige Bild in das Feld.",
+          "spoken": "book",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "book",
+          "id": "en_k1_s08_t01",
+          "choices": [
+            {
+              "value": "pencil",
+              "label": "",
+              "image": "res://assets/ui/pictures/schule/stift.png"
+            },
+            {
+              "value": "table",
+              "label": "",
+              "image": "res://assets/ui/pictures/dinge/tisch.png"
+            },
+            {
+              "value": "chair",
+              "label": "",
+              "image": "res://assets/ui/pictures/dinge/stuhl.png"
+            },
+            {
+              "value": "book",
+              "label": "",
+              "image": "res://assets/ui/pictures/schule/buch.png"
+            }
+          ]
+        },
+        {
+          "type": "drag",
+          "prompt": "Hör zu und ziehe das richtige Bild in das Feld.",
+          "spoken": "pencil",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "pencil",
+          "id": "en_k1_s08_t02",
+          "choices": [
+            {
+              "value": "chair",
+              "label": "",
+              "image": "res://assets/ui/pictures/dinge/stuhl.png"
+            },
+            {
+              "value": "pencil",
+              "label": "",
+              "image": "res://assets/ui/pictures/schule/stift.png"
+            },
+            {
+              "value": "book",
+              "label": "",
+              "image": "res://assets/ui/pictures/schule/buch.png"
+            },
+            {
+              "value": "table",
+              "label": "",
+              "image": "res://assets/ui/pictures/dinge/tisch.png"
+            }
+          ]
+        },
+        {
+          "type": "drag",
+          "prompt": "Hör zu und ziehe das richtige Bild in das Feld.",
+          "spoken": "table",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "table",
+          "id": "en_k1_s08_t03",
+          "choices": [
+            {
+              "value": "pencil",
+              "label": "",
+              "image": "res://assets/ui/pictures/schule/stift.png"
+            },
+            {
+              "value": "chair",
+              "label": "",
+              "image": "res://assets/ui/pictures/dinge/stuhl.png"
+            },
+            {
+              "value": "table",
+              "label": "",
+              "image": "res://assets/ui/pictures/dinge/tisch.png"
+            },
+            {
+              "value": "book",
+              "label": "",
+              "image": "res://assets/ui/pictures/schule/buch.png"
+            }
+          ]
+        },
+        {
+          "type": "choice",
+          "prompt": "Hör zu und wähle das richtige Bild.",
+          "spoken": "chair",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "chair",
+          "id": "en_k1_s08_t04",
+          "choices": [
+            {
+              "value": "pencil",
+              "label": "",
+              "image": "res://assets/ui/pictures/schule/stift.png"
+            },
+            {
+              "value": "table",
+              "label": "",
+              "image": "res://assets/ui/pictures/dinge/tisch.png"
+            },
+            {
+              "value": "chair",
+              "label": "",
+              "image": "res://assets/ui/pictures/dinge/stuhl.png"
+            },
+            {
+              "value": "book",
+              "label": "",
+              "image": "res://assets/ui/pictures/schule/buch.png"
+            }
+          ]
+        },
+        {
+          "type": "choice",
+          "prompt": "Hör zu und wähle das richtige Bild.",
+          "spoken": "bag",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "bag",
+          "id": "en_k1_s08_t05",
+          "choices": [
+            {
+              "value": "bag",
+              "label": "",
+              "image": "res://assets/ui/pictures/schule/tasche.png"
+            },
+            {
+              "value": "book",
+              "label": "",
+              "image": "res://assets/ui/pictures/schule/buch.png"
+            },
+            {
+              "value": "pencil",
+              "label": "",
+              "image": "res://assets/ui/pictures/schule/stift.png"
+            },
+            {
+              "value": "table",
+              "label": "",
+              "image": "res://assets/ui/pictures/dinge/tisch.png"
+            }
+          ]
+        },
+        {
+          "type": "choice",
+          "prompt": "Hör zu und wähle das richtige Bild.",
+          "spoken": "board",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "answer": "board",
+          "id": "en_k1_s08_t06",
+          "choices": [
+            {
+              "value": "pencil",
+              "label": "",
+              "image": "res://assets/ui/pictures/schule/stift.png"
+            },
+            {
+              "value": "table",
+              "label": "",
+              "image": "res://assets/ui/pictures/dinge/tisch.png"
+            },
+            {
+              "value": "board",
+              "label": "",
+              "image": "res://assets/ui/pictures/schule/tafel.png"
+            },
+            {
+              "value": "book",
+              "label": "",
+              "image": "res://assets/ui/pictures/schule/buch.png"
+            }
+          ]
+        },
+        {
+          "type": "scene_tap",
+          "prompt": "Hör zu und tippe auf das richtige Bild.",
+          "spoken": "Touch the scissors.",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "items": [
+            {
+              "id": "book",
+              "label": "",
+              "image": "res://assets/ui/pictures/schule/buch.png"
+            },
+            {
+              "id": "scissors",
+              "label": "",
+              "image": "res://assets/ui/pictures/schule/schere.png"
+            },
+            {
+              "id": "pencil",
+              "label": "",
+              "image": "res://assets/ui/pictures/schule/stift.png"
+            },
+            {
+              "id": "table",
+              "label": "",
+              "image": "res://assets/ui/pictures/dinge/tisch.png"
+            },
+            {
+              "id": "chair",
+              "label": "",
+              "image": "res://assets/ui/pictures/dinge/stuhl.png"
+            }
+          ],
+          "answer": "scissors",
+          "id": "en_k1_s08_t07"
+        },
+        {
+          "type": "scene_tap",
+          "prompt": "Hör zu und tippe auf das richtige Bild.",
+          "spoken": "Touch the ruler.",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "items": [
+            {
+              "id": "book",
+              "label": "",
+              "image": "res://assets/ui/pictures/schule/buch.png"
+            },
+            {
+              "id": "pencil",
+              "label": "",
+              "image": "res://assets/ui/pictures/schule/stift.png"
+            },
+            {
+              "id": "ruler",
+              "label": "",
+              "image": "res://assets/ui/pictures/schule/lineal.png"
+            },
+            {
+              "id": "table",
+              "label": "",
+              "image": "res://assets/ui/pictures/dinge/tisch.png"
+            },
+            {
+              "id": "chair",
+              "label": "",
+              "image": "res://assets/ui/pictures/dinge/stuhl.png"
+            }
+          ],
+          "answer": "ruler",
+          "id": "en_k1_s08_t08"
+        },
+        {
+          "type": "scene_tap",
+          "prompt": "Hör zu und tippe auf das richtige Bild.",
+          "spoken": "Touch the notebook.",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "items": [
+            {
+              "id": "book",
+              "label": "",
+              "image": "res://assets/ui/pictures/schule/buch.png"
+            },
+            {
+              "id": "pencil",
+              "label": "",
+              "image": "res://assets/ui/pictures/schule/stift.png"
+            },
+            {
+              "id": "table",
+              "label": "",
+              "image": "res://assets/ui/pictures/dinge/tisch.png"
+            },
+            {
+              "id": "notebook",
+              "label": "",
+              "image": "res://assets/ui/pictures/schule/heft.png"
+            },
+            {
+              "id": "chair",
+              "label": "",
+              "image": "res://assets/ui/pictures/dinge/stuhl.png"
+            }
+          ],
+          "answer": "notebook",
+          "id": "en_k1_s08_t09"
+        },
+        {
+          "type": "scene_tap",
+          "prompt": "Hör zu und tippe auf das richtige Bild.",
+          "spoken": "Touch the glue.",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "items": [
+            {
+              "id": "book",
+              "label": "",
+              "image": "res://assets/ui/pictures/schule/buch.png"
+            },
+            {
+              "id": "pencil",
+              "label": "",
+              "image": "res://assets/ui/pictures/schule/stift.png"
+            },
+            {
+              "id": "table",
+              "label": "",
+              "image": "res://assets/ui/pictures/dinge/tisch.png"
+            },
+            {
+              "id": "chair",
+              "label": "",
+              "image": "res://assets/ui/pictures/dinge/stuhl.png"
+            },
+            {
+              "id": "glue",
+              "label": "",
+              "image": "res://assets/ui/pictures/schule/kleber.png"
+            }
+          ],
+          "answer": "glue",
+          "id": "en_k1_s08_t10"
+        },
+        {
+          "type": "scene_tap",
+          "prompt": "Hör zu und tippe auf das richtige Bild.",
+          "spoken": "Touch the clock.",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "items": [
+            {
+              "id": "clock",
+              "label": "",
+              "image": "res://assets/ui/pictures/dinge/uhr.png"
+            },
+            {
+              "id": "book",
+              "label": "",
+              "image": "res://assets/ui/pictures/schule/buch.png"
+            },
+            {
+              "id": "pencil",
+              "label": "",
+              "image": "res://assets/ui/pictures/schule/stift.png"
+            },
+            {
+              "id": "table",
+              "label": "",
+              "image": "res://assets/ui/pictures/dinge/tisch.png"
+            },
+            {
+              "id": "chair",
+              "label": "",
+              "image": "res://assets/ui/pictures/dinge/stuhl.png"
+            }
+          ],
+          "answer": "clock",
+          "id": "en_k1_s08_t11"
+        },
+        {
+          "type": "scene_tap",
+          "prompt": "Hör zu und tippe auf das richtige Bild.",
+          "spoken": "Touch the cup.",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "items": [
+            {
+              "id": "book",
+              "label": "",
+              "image": "res://assets/ui/pictures/schule/buch.png"
+            },
+            {
+              "id": "cup",
+              "label": "",
+              "image": "res://assets/ui/pictures/dinge/tasse.png"
+            },
+            {
+              "id": "pencil",
+              "label": "",
+              "image": "res://assets/ui/pictures/schule/stift.png"
+            },
+            {
+              "id": "table",
+              "label": "",
+              "image": "res://assets/ui/pictures/dinge/tisch.png"
+            },
+            {
+              "id": "chair",
+              "label": "",
+              "image": "res://assets/ui/pictures/dinge/stuhl.png"
+            }
+          ],
+          "answer": "cup",
+          "id": "en_k1_s08_t12"
+        }
+      ]
+    },
+    {
+      "id": "en_k1_s09",
+      "title": "Memory: Animals & Toys",
+      "type": "mixed",
+      "tasks": [
+        {
+          "type": "match_pairs",
+          "prompt": "Verbinde jedes Bild mit dem richtigen Wort.",
+          "language": "en",
+          "choice_language": "en",
+          "pairs": [
+            {
+              "left": {
+                "value": "img_cat",
+                "label": "",
+                "image": "res://assets/ui/animals/katze.png"
+              },
+              "right": {
+                "value": "cat",
+                "label": "cat"
+              }
+            },
+            {
+              "left": {
+                "value": "img_dog",
+                "label": "",
+                "image": "res://assets/ui/animals/hund.png"
+              },
+              "right": {
+                "value": "dog",
+                "label": "dog"
+              }
+            },
+            {
+              "left": {
+                "value": "img_fish",
+                "label": "",
+                "image": "res://assets/ui/animals/fisch.png"
+              },
+              "right": {
+                "value": "fish",
+                "label": "fish"
+              }
+            }
+          ],
+          "answer": "img_cat:cat|img_dog:dog|img_fish:fish",
+          "id": "en_k1_s09_t01"
+        },
+        {
+          "type": "match_pairs",
+          "prompt": "Verbinde jedes Bild mit dem richtigen Wort.",
+          "language": "en",
+          "choice_language": "en",
+          "pairs": [
+            {
+              "left": {
+                "value": "img_duck",
+                "label": "",
+                "image": "res://assets/ui/animals/ente.png"
+              },
+              "right": {
+                "value": "duck",
+                "label": "duck"
+              }
+            },
+            {
+              "left": {
+                "value": "img_teddy",
+                "label": "",
+                "image": "res://assets/ui/pictures/dinge/teddy.png"
+              },
+              "right": {
+                "value": "teddy",
+                "label": "teddy"
+              }
+            },
+            {
+              "left": {
+                "value": "img_ball",
+                "label": "",
+                "image": "res://assets/ui/pictures/dinge/ball.png"
+              },
+              "right": {
+                "value": "ball",
+                "label": "ball"
+              }
+            }
+          ],
+          "answer": "img_ball:ball|img_duck:duck|img_teddy:teddy",
+          "id": "en_k1_s09_t02"
+        },
+        {
+          "type": "match_pairs",
+          "prompt": "Verbinde jedes Bild mit dem richtigen Wort.",
+          "language": "en",
+          "choice_language": "en",
+          "pairs": [
+            {
+              "left": {
+                "value": "img_car",
+                "label": "",
+                "image": "res://assets/ui/pictures/dinge/auto.png"
+              },
+              "right": {
+                "value": "car",
+                "label": "car"
+              }
+            },
+            {
+              "left": {
+                "value": "img_doll",
+                "label": "",
+                "image": "res://assets/ui/pictures/dinge/puppe.png"
+              },
+              "right": {
+                "value": "doll",
+                "label": "doll"
+              }
+            },
+            {
+              "left": {
+                "value": "img_kite",
+                "label": "",
+                "image": "res://assets/ui/pictures/dinge/drachen.png"
+              },
+              "right": {
+                "value": "kite",
+                "label": "kite"
+              }
+            }
+          ],
+          "answer": "img_car:car|img_doll:doll|img_kite:kite",
+          "id": "en_k1_s09_t03"
+        },
+        {
+          "type": "match_pairs",
+          "prompt": "Verbinde jedes Bild mit dem richtigen Wort.",
+          "language": "en",
+          "choice_language": "en",
+          "pairs": [
+            {
+              "left": {
+                "value": "img_boat",
+                "label": "",
+                "image": "res://assets/ui/pictures/dinge/schiff.png"
+              },
+              "right": {
+                "value": "boat",
+                "label": "boat"
+              }
+            },
+            {
+              "left": {
+                "value": "img_sock",
+                "label": "",
+                "image": "res://assets/ui/pictures/dinge/socke.png"
+              },
+              "right": {
+                "value": "sock",
+                "label": "sock"
+              }
+            },
+            {
+              "left": {
+                "value": "img_hat",
+                "label": "",
+                "image": "res://assets/ui/pictures/dinge/hut.png"
+              },
+              "right": {
+                "value": "hat",
+                "label": "hat"
+              }
+            }
+          ],
+          "answer": "img_boat:boat|img_hat:hat|img_sock:sock",
+          "id": "en_k1_s09_t04"
+        },
+        {
+          "type": "match_pairs",
+          "prompt": "Verbinde jedes Bild mit dem richtigen Wort.",
+          "language": "en",
+          "choice_language": "en",
+          "pairs": [
+            {
+              "left": {
+                "value": "img_jacket",
+                "label": "",
+                "image": "res://assets/ui/pictures/dinge/jacke.png"
+              },
+              "right": {
+                "value": "jacket",
+                "label": "jacket"
+              }
+            },
+            {
+              "left": {
+                "value": "img_dress",
+                "label": "",
+                "image": "res://assets/ui/pictures/dinge/kleid.png"
+              },
+              "right": {
+                "value": "dress",
+                "label": "dress"
+              }
+            },
+            {
+              "left": {
+                "value": "img_shoe",
+                "label": "",
+                "image": "res://assets/ui/pictures/dinge/schuh.png"
+              },
+              "right": {
+                "value": "shoe",
+                "label": "shoe"
+              }
+            }
+          ],
+          "answer": "img_dress:dress|img_jacket:jacket|img_shoe:shoe",
+          "id": "en_k1_s09_t05"
+        },
+        {
+          "type": "match_pairs",
+          "prompt": "Verbinde jedes Bild mit dem richtigen Wort.",
+          "language": "en",
+          "choice_language": "en",
+          "pairs": [
+            {
+              "left": {
+                "value": "img_cup",
+                "label": "",
+                "image": "res://assets/ui/pictures/dinge/tasse.png"
+              },
+              "right": {
+                "value": "cup",
+                "label": "cup"
+              }
+            },
+            {
+              "left": {
+                "value": "img_teapot",
+                "label": "",
+                "image": "res://assets/ui/pictures/dinge/kanne.png"
+              },
+              "right": {
+                "value": "teapot",
+                "label": "teapot"
+              }
+            },
+            {
+              "left": {
+                "value": "img_key",
+                "label": "",
+                "image": "res://assets/ui/pictures/dinge/schluessel.png"
+              },
+              "right": {
+                "value": "key",
+                "label": "key"
+              }
+            }
+          ],
+          "answer": "img_cup:cup|img_key:key|img_teapot:teapot",
+          "id": "en_k1_s09_t06"
+        },
+        {
+          "type": "memory",
+          "prompt": "Memory: Finde Bild und Wort, die zusammengehören.",
+          "language": "en",
+          "choice_language": "en",
+          "pairs": [
+            {
+              "left": {
+                "value": "img_cat",
+                "label": "",
+                "image": "res://assets/ui/animals/katze.png"
+              },
+              "right": {
+                "value": "cat",
+                "label": "cat"
+              }
+            },
+            {
+              "left": {
+                "value": "img_teddy",
+                "label": "",
+                "image": "res://assets/ui/pictures/dinge/teddy.png"
+              },
+              "right": {
+                "value": "teddy",
+                "label": "teddy"
+              }
+            },
+            {
+              "left": {
+                "value": "img_kite",
+                "label": "",
+                "image": "res://assets/ui/pictures/dinge/drachen.png"
+              },
+              "right": {
+                "value": "kite",
+                "label": "kite"
+              }
+            }
+          ],
+          "answer": "img_cat:cat|img_kite:kite|img_teddy:teddy",
+          "id": "en_k1_s09_t07"
+        },
+        {
+          "type": "memory",
+          "prompt": "Memory: Finde Bild und Wort, die zusammengehören.",
+          "language": "en",
+          "choice_language": "en",
+          "pairs": [
+            {
+              "left": {
+                "value": "img_dog",
+                "label": "",
+                "image": "res://assets/ui/animals/hund.png"
+              },
+              "right": {
+                "value": "dog",
+                "label": "dog"
+              }
+            },
+            {
+              "left": {
+                "value": "img_ball",
+                "label": "",
+                "image": "res://assets/ui/pictures/dinge/ball.png"
+              },
+              "right": {
+                "value": "ball",
+                "label": "ball"
+              }
+            },
+            {
+              "left": {
+                "value": "img_boat",
+                "label": "",
+                "image": "res://assets/ui/pictures/dinge/schiff.png"
+              },
+              "right": {
+                "value": "boat",
+                "label": "boat"
+              }
+            }
+          ],
+          "answer": "img_ball:ball|img_boat:boat|img_dog:dog",
+          "id": "en_k1_s09_t08"
+        },
+        {
+          "type": "memory",
+          "prompt": "Memory: Finde Bild und Wort, die zusammengehören.",
+          "language": "en",
+          "choice_language": "en",
+          "pairs": [
+            {
+              "left": {
+                "value": "img_fish",
+                "label": "",
+                "image": "res://assets/ui/animals/fisch.png"
+              },
+              "right": {
+                "value": "fish",
+                "label": "fish"
+              }
+            },
+            {
+              "left": {
+                "value": "img_car",
+                "label": "",
+                "image": "res://assets/ui/pictures/dinge/auto.png"
+              },
+              "right": {
+                "value": "car",
+                "label": "car"
+              }
+            },
+            {
+              "left": {
+                "value": "img_hat",
+                "label": "",
+                "image": "res://assets/ui/pictures/dinge/hut.png"
+              },
+              "right": {
+                "value": "hat",
+                "label": "hat"
+              }
+            }
+          ],
+          "answer": "img_car:car|img_fish:fish|img_hat:hat",
+          "id": "en_k1_s09_t09"
+        },
+        {
+          "type": "memory",
+          "prompt": "Memory: Finde Bild und Wort, die zusammengehören.",
+          "language": "en",
+          "choice_language": "en",
+          "pairs": [
+            {
+              "left": {
+                "value": "img_duck",
+                "label": "",
+                "image": "res://assets/ui/animals/ente.png"
+              },
+              "right": {
+                "value": "duck",
+                "label": "duck"
+              }
+            },
+            {
+              "left": {
+                "value": "img_doll",
+                "label": "",
+                "image": "res://assets/ui/pictures/dinge/puppe.png"
+              },
+              "right": {
+                "value": "doll",
+                "label": "doll"
+              }
+            },
+            {
+              "left": {
+                "value": "img_sock",
+                "label": "",
+                "image": "res://assets/ui/pictures/dinge/socke.png"
+              },
+              "right": {
+                "value": "sock",
+                "label": "sock"
+              }
+            }
+          ],
+          "answer": "img_doll:doll|img_duck:duck|img_sock:sock",
+          "id": "en_k1_s09_t10"
+        },
+        {
+          "type": "memory",
+          "prompt": "Memory: Finde Bild und Wort, die zusammengehören.",
+          "language": "en",
+          "choice_language": "en",
+          "pairs": [
+            {
+              "left": {
+                "value": "img_jacket",
+                "label": "",
+                "image": "res://assets/ui/pictures/dinge/jacke.png"
+              },
+              "right": {
+                "value": "jacket",
+                "label": "jacket"
+              }
+            },
+            {
+              "left": {
+                "value": "img_cup",
+                "label": "",
+                "image": "res://assets/ui/pictures/dinge/tasse.png"
+              },
+              "right": {
+                "value": "cup",
+                "label": "cup"
+              }
+            },
+            {
+              "left": {
+                "value": "img_key",
+                "label": "",
+                "image": "res://assets/ui/pictures/dinge/schluessel.png"
+              },
+              "right": {
+                "value": "key",
+                "label": "key"
+              }
+            }
+          ],
+          "answer": "img_cup:cup|img_jacket:jacket|img_key:key",
+          "id": "en_k1_s09_t11"
+        },
+        {
+          "type": "memory",
+          "prompt": "Memory: Finde Bild und Wort, die zusammengehören.",
+          "language": "en",
+          "choice_language": "en",
+          "pairs": [
+            {
+              "left": {
+                "value": "img_dress",
+                "label": "",
+                "image": "res://assets/ui/pictures/dinge/kleid.png"
+              },
+              "right": {
+                "value": "dress",
+                "label": "dress"
+              }
+            },
+            {
+              "left": {
+                "value": "img_teapot",
+                "label": "",
+                "image": "res://assets/ui/pictures/dinge/kanne.png"
+              },
+              "right": {
+                "value": "teapot",
+                "label": "teapot"
+              }
+            },
+            {
+              "left": {
+                "value": "img_shoe",
+                "label": "",
+                "image": "res://assets/ui/pictures/dinge/schuh.png"
+              },
+              "right": {
+                "value": "shoe",
+                "label": "shoe"
+              }
+            }
+          ],
+          "answer": "img_dress:dress|img_shoe:shoe|img_teapot:teapot",
+          "id": "en_k1_s09_t12"
+        }
+      ]
+    },
+    {
+      "id": "en_k1_s10",
+      "title": "Clothes, Jobs & Feelings",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "en_k1_s10_t01",
+          "type": "memory",
+          "prompt": "Memory: Bild und Wort.",
+          "language": "en",
+          "choice_language": "en",
+          "pairs": [
+            {
+              "left": {
+                "value": "img_kleidung_hose",
+                "label": "",
+                "image": "res://assets/ui/pictures/dinge/hose.png"
+              },
+              "right": {
+                "value": "trousers",
+                "label": "trousers"
+              }
+            },
+            {
+              "left": {
+                "value": "img_kleidung_schuh",
+                "label": "",
+                "image": "res://assets/ui/pictures/dinge/schuh.png"
+              },
+              "right": {
+                "value": "shoe",
+                "label": "shoe"
+              }
+            },
+            {
+              "left": {
+                "value": "img_kleidung_jacke",
+                "label": "",
+                "image": "res://assets/ui/pictures/dinge/jacke.png"
+              },
+              "right": {
+                "value": "jacket",
+                "label": "jacket"
+              }
+            }
+          ],
+          "answer": "img_kleidung_hose:trousers|img_kleidung_jacke:jacket|img_kleidung_schuh:shoe"
+        },
+        {
+          "id": "en_k1_s10_t02",
+          "type": "memory",
+          "prompt": "Memory: Bild und Wort.",
+          "language": "en",
+          "choice_language": "en",
+          "pairs": [
+            {
+              "left": {
+                "value": "img_kleidung_kleid",
+                "label": "",
+                "image": "res://assets/ui/pictures/dinge/kleid.png"
+              },
+              "right": {
+                "value": "dress",
+                "label": "dress"
+              }
+            },
+            {
+              "left": {
+                "value": "img_kleidung_socke",
+                "label": "",
+                "image": "res://assets/ui/pictures/dinge/socke.png"
+              },
+              "right": {
+                "value": "sock",
+                "label": "sock"
+              }
+            },
+            {
+              "left": {
+                "value": "img_kleidung_hut",
+                "label": "",
+                "image": "res://assets/ui/pictures/dinge/hut.png"
+              },
+              "right": {
+                "value": "hat",
+                "label": "hat"
+              }
+            }
+          ],
+          "answer": "img_kleidung_hut:hat|img_kleidung_kleid:dress|img_kleidung_socke:sock"
+        },
+        {
+          "id": "en_k1_s10_t03",
+          "type": "memory",
+          "prompt": "Memory: Bild und Wort.",
+          "language": "en",
+          "choice_language": "en",
+          "pairs": [
+            {
+              "left": {
+                "value": "img_beruf_arzt",
+                "label": "",
+                "image": "res://assets/ui/pictures/berufe/arzt.png"
+              },
+              "right": {
+                "value": "doctor",
+                "label": "doctor"
+              }
+            },
+            {
+              "left": {
+                "value": "img_beruf_lehrerin",
+                "label": "",
+                "image": "res://assets/ui/pictures/berufe/lehrerin.png"
+              },
+              "right": {
+                "value": "teacher",
+                "label": "teacher"
+              }
+            },
+            {
+              "left": {
+                "value": "img_beruf_baecker",
+                "label": "",
+                "image": "res://assets/ui/pictures/berufe/baecker.png"
+              },
+              "right": {
+                "value": "baker",
+                "label": "baker"
+              }
+            }
+          ],
+          "answer": "img_beruf_arzt:doctor|img_beruf_baecker:baker|img_beruf_lehrerin:teacher"
+        },
+        {
+          "id": "en_k1_s10_t04",
+          "type": "memory",
+          "prompt": "Memory: Bild und Wort.",
+          "language": "en",
+          "choice_language": "en",
+          "pairs": [
+            {
+              "left": {
+                "value": "img_beruf_bauer",
+                "label": "",
+                "image": "res://assets/ui/pictures/berufe/bauer.png"
+              },
+              "right": {
+                "value": "farmer",
+                "label": "farmer"
+              }
+            },
+            {
+              "left": {
+                "value": "img_beruf_pilot",
+                "label": "",
+                "image": "res://assets/ui/pictures/berufe/pilot.png"
+              },
+              "right": {
+                "value": "pilot",
+                "label": "pilot"
+              }
+            },
+            {
+              "left": {
+                "value": "img_beruf_feuerwehrmann",
+                "label": "",
+                "image": "res://assets/ui/pictures/berufe/feuerwehrmann.png"
+              },
+              "right": {
+                "value": "firefighter",
+                "label": "firefighter"
+              }
+            }
+          ],
+          "answer": "img_beruf_bauer:farmer|img_beruf_feuerwehrmann:firefighter|img_beruf_pilot:pilot"
+        },
+        {
+          "id": "en_k1_s10_t05",
+          "type": "memory",
+          "prompt": "Memory: Bild und Wort.",
+          "language": "en",
+          "choice_language": "en",
+          "pairs": [
+            {
+              "left": {
+                "value": "img_gefuehl_froh",
+                "label": "",
+                "image": "res://assets/mascot/fill_cheer.png"
+              },
+              "right": {
+                "value": "happy",
+                "label": "happy"
+              }
+            },
+            {
+              "left": {
+                "value": "img_gefuehl_traurig",
+                "label": "",
+                "image": "res://assets/mascot/fill_sad.png"
+              },
+              "right": {
+                "value": "sad",
+                "label": "sad"
+              }
+            },
+            {
+              "left": {
+                "value": "img_beruf_pilot",
+                "label": "",
+                "image": "res://assets/ui/pictures/berufe/pilot.png"
+              },
+              "right": {
+                "value": "pilot",
+                "label": "pilot"
+              }
+            }
+          ],
+          "answer": "img_beruf_pilot:pilot|img_gefuehl_froh:happy|img_gefuehl_traurig:sad"
+        },
+        {
+          "id": "en_k1_s10_t06",
+          "type": "memory",
+          "prompt": "Memory: Bild und Wort.",
+          "language": "en",
+          "choice_language": "en",
+          "pairs": [
+            {
+              "left": {
+                "value": "img_kleidung_jacke",
+                "label": "",
+                "image": "res://assets/ui/pictures/dinge/jacke.png"
+              },
+              "right": {
+                "value": "jacket",
+                "label": "jacket"
+              }
+            },
+            {
+              "left": {
+                "value": "img_beruf_arzt",
+                "label": "",
+                "image": "res://assets/ui/pictures/berufe/arzt.png"
+              },
+              "right": {
+                "value": "doctor",
+                "label": "doctor"
+              }
+            },
+            {
+              "left": {
+                "value": "img_gefuehl_traurig",
+                "label": "",
+                "image": "res://assets/mascot/fill_sad.png"
+              },
+              "right": {
+                "value": "sad",
+                "label": "sad"
+              }
+            }
+          ],
+          "answer": "img_beruf_arzt:doctor|img_gefuehl_traurig:sad|img_kleidung_jacke:jacket"
+        },
+        {
+          "id": "en_k1_s10_t07",
+          "type": "scene_tap",
+          "prompt": "Hör zu und tippe auf das richtige Bild.",
+          "spoken": "Touch the doctor.",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "items": [
+            {
+              "id": "doctor",
+              "label": "",
+              "image": "res://assets/ui/pictures/berufe/arzt.png"
+            },
+            {
+              "id": "teacher",
+              "label": "",
+              "image": "res://assets/ui/pictures/berufe/lehrerin.png"
+            },
+            {
+              "id": "baker",
+              "label": "",
+              "image": "res://assets/ui/pictures/berufe/baecker.png"
+            },
+            {
+              "id": "pilot",
+              "label": "",
+              "image": "res://assets/ui/pictures/berufe/pilot.png"
+            }
+          ],
+          "answer": "doctor"
+        },
+        {
+          "id": "en_k1_s10_t08",
+          "type": "scene_tap",
+          "prompt": "Hör zu und tippe auf das richtige Bild.",
+          "spoken": "Touch the farmer.",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "items": [
+            {
+              "id": "farmer",
+              "label": "",
+              "image": "res://assets/ui/pictures/berufe/bauer.png"
+            },
+            {
+              "id": "pilot",
+              "label": "",
+              "image": "res://assets/ui/pictures/berufe/pilot.png"
+            },
+            {
+              "id": "firefighter",
+              "label": "",
+              "image": "res://assets/ui/pictures/berufe/feuerwehrmann.png"
+            },
+            {
+              "id": "doctor",
+              "label": "",
+              "image": "res://assets/ui/pictures/berufe/arzt.png"
+            }
+          ],
+          "answer": "farmer"
+        },
+        {
+          "id": "en_k1_s10_t09",
+          "type": "scene_tap",
+          "prompt": "Hör zu und tippe auf das richtige Bild.",
+          "spoken": "Touch the jacket.",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "items": [
+            {
+              "id": "trousers",
+              "label": "",
+              "image": "res://assets/ui/pictures/dinge/hose.png"
+            },
+            {
+              "id": "shoe",
+              "label": "",
+              "image": "res://assets/ui/pictures/dinge/schuh.png"
+            },
+            {
+              "id": "jacket",
+              "label": "",
+              "image": "res://assets/ui/pictures/dinge/jacke.png"
+            },
+            {
+              "id": "hat",
+              "label": "",
+              "image": "res://assets/ui/pictures/dinge/hut.png"
+            }
+          ],
+          "answer": "jacket"
+        },
+        {
+          "id": "en_k1_s10_t10",
+          "type": "scene_tap",
+          "prompt": "Hör zu und tippe auf das richtige Bild.",
+          "spoken": "Touch the sock.",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "items": [
+            {
+              "id": "dress",
+              "label": "",
+              "image": "res://assets/ui/pictures/dinge/kleid.png"
+            },
+            {
+              "id": "shoe",
+              "label": "",
+              "image": "res://assets/ui/pictures/dinge/schuh.png"
+            },
+            {
+              "id": "sock",
+              "label": "",
+              "image": "res://assets/ui/pictures/dinge/socke.png"
+            },
+            {
+              "id": "hat",
+              "label": "",
+              "image": "res://assets/ui/pictures/dinge/hut.png"
+            }
+          ],
+          "answer": "sock"
+        },
+        {
+          "id": "en_k1_s10_t11",
+          "type": "scene_tap",
+          "prompt": "Hör zu und tippe auf das richtige Bild.",
+          "spoken": "Touch the teacher.",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "items": [
+            {
+              "id": "baker",
+              "label": "",
+              "image": "res://assets/ui/pictures/berufe/baecker.png"
+            },
+            {
+              "id": "firefighter",
+              "label": "",
+              "image": "res://assets/ui/pictures/berufe/feuerwehrmann.png"
+            },
+            {
+              "id": "teacher",
+              "label": "",
+              "image": "res://assets/ui/pictures/berufe/lehrerin.png"
+            },
+            {
+              "id": "farmer",
+              "label": "",
+              "image": "res://assets/ui/pictures/berufe/bauer.png"
+            }
+          ],
+          "answer": "teacher"
+        },
+        {
+          "id": "en_k1_s10_t12",
+          "type": "scene_tap",
+          "prompt": "Hör zu und tippe auf das richtige Bild.",
+          "spoken": "Touch the dress.",
+          "spoken_language": "en",
+          "choice_language": "en",
+          "items": [
+            {
+              "id": "jacket",
+              "label": "",
+              "image": "res://assets/ui/pictures/dinge/jacke.png"
+            },
+            {
+              "id": "dress",
+              "label": "",
+              "image": "res://assets/ui/pictures/dinge/kleid.png"
+            },
+            {
+              "id": "trousers",
+              "label": "",
+              "image": "res://assets/ui/pictures/dinge/hose.png"
+            },
+            {
+              "id": "shoe",
+              "label": "",
+              "image": "res://assets/ui/pictures/dinge/schuh.png"
+            }
+          ],
+          "answer": "dress"
+        }
+      ]
+    },
+    {
+      "id": "en_k1_s11",
+      "title": "Days of the week",
+      "type": "mixed",
+      "tasks": [
+        {
+          "type": "drag",
+          "prompt": "Welcher Tag kommt nach Monday?",
+          "choice_language": "en",
+          "answer": "Tuesday",
+          "choices": [
+            "Wednesday",
+            "Tuesday",
+            "Thursday"
+          ],
+          "id": "en_k1_s11_t01"
+        },
+        {
+          "type": "drag",
+          "prompt": "Welcher Tag kommt nach Tuesday?",
+          "choice_language": "en",
+          "answer": "Wednesday",
+          "choices": [
+            "Monday",
+            "Wednesday",
+            "Thursday"
+          ],
+          "id": "en_k1_s11_t02"
+        },
+        {
+          "type": "drag",
+          "prompt": "Welcher Tag kommt nach Wednesday?",
+          "choice_language": "en",
+          "answer": "Thursday",
+          "choices": [
+            "Monday",
+            "Tuesday",
+            "Thursday"
+          ],
+          "id": "en_k1_s11_t03"
+        },
+        {
+          "type": "drag",
+          "prompt": "Welcher Tag kommt nach Thursday?",
+          "choice_language": "en",
+          "answer": "Friday",
+          "choices": [
+            "Friday",
+            "Monday",
+            "Tuesday"
+          ],
+          "id": "en_k1_s11_t04"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welcher Tag kommt nach Friday?",
+          "choice_language": "en",
+          "answer": "Saturday",
+          "choices": [
+            "Monday",
+            "Saturday",
+            "Tuesday"
+          ],
+          "id": "en_k1_s11_t05"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welcher Tag kommt nach Saturday?",
+          "choice_language": "en",
+          "answer": "Sunday",
+          "choices": [
+            "Monday",
+            "Tuesday",
+            "Sunday"
+          ],
+          "id": "en_k1_s11_t06"
+        },
+        {
+          "type": "choice",
+          "prompt": "Welcher Tag kommt nach Sunday?",
+          "choice_language": "en",
+          "answer": "Monday",
+          "choices": [
+            "Monday",
+            "Tuesday",
+            "Wednesday"
+          ],
+          "id": "en_k1_s11_t07"
+        },
+        {
+          "id": "en_k1_s11_t08",
+          "type": "drag",
+          "prompt": "Hör zu und ziehe den richtigen Tag in das Feld.",
+          "spoken": "Thursday",
+          "choice_language": "en",
+          "choices": [
+            "Tuesday",
+            "Thursday",
+            "Saturday"
+          ],
+          "answer": "Thursday",
+          "spoken_language": "en"
+        },
+        {
+          "id": "en_k1_s11_t09",
+          "type": "choice",
+          "prompt": "Welcher Tag kommt vor Monday?",
+          "choice_language": "en",
+          "choices": [
+            "Tuesday",
+            "Sunday",
+            "Friday"
+          ],
+          "answer": "Sunday"
+        },
+        {
+          "type": "order",
+          "prompt": "Bringe die Wochentage in die richtige Reihenfolge.",
+          "tiles": [
+            "Friday",
+            "Saturday",
+            "Sunday"
+          ],
+          "joiner": " ",
+          "answer": "Friday Saturday Sunday",
+          "id": "en_k1_s11_t10",
+          "choice_language": "en"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,879 @@
+{
+  "subject": "fill_medienkompetenz",
+  "language": "de",
+  "grade": 0,
+  "sections": [
+    {
+      "id": "me_k0_s01",
+      "title": "Medien erkennen",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "me_k0_s01_t01",
+          "type": "teach_fill",
+          "prompt": "Fill fragt: Was ist ein Medium?",
+          "spoken": "Fill fragt: Was ist ein Medium?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Tisch.",
+            "Ein Buch.",
+            "Ein Apfel."
+          ],
+          "answer": "Ein Buch."
+        },
+        {
+          "id": "me_k0_s01_t02",
+          "type": "choice",
+          "prompt": "Womit kannst du Musik hören?",
+          "spoken": "Womit kannst du Musik hören?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Mit einem Löffel.",
+            "Mit einem Kissen.",
+            "Mit einem Radio."
+          ],
+          "answer": "Mit einem Radio."
+        },
+        {
+          "id": "me_k0_s01_t03",
+          "type": "teach_fill",
+          "prompt": "Fill fragt: Warum ist ein Buch ein Medium?",
+          "spoken": "Fill fragt: Warum ist ein Buch ein Medium?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Weil es dir Geschichten erzählt.",
+            "Weil es schwer ist.",
+            "Weil es eckig ist."
+          ],
+          "answer": "Weil es dir Geschichten erzählt."
+        },
+        {
+          "id": "me_k0_s01_t04",
+          "type": "choice",
+          "prompt": "Womit kannst du Bilder und Filme ansehen?",
+          "spoken": "Womit kannst du Bilder und Filme ansehen?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Mit einem Teller.",
+            "Mit einem Tablet.",
+            "Mit einem Ball."
+          ],
+          "answer": "Mit einem Tablet."
+        },
+        {
+          "id": "me_k0_s01_t05",
+          "type": "teach_fill",
+          "prompt": "Fill fragt: Warum ist ein Radio ein Medium?",
+          "spoken": "Fill fragt: Warum ist ein Radio ein Medium?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Weil es Knöpfe hat.",
+            "Weil es auf dem Tisch steht.",
+            "Weil es Musik und Nachrichten bringt."
+          ],
+          "answer": "Weil es Musik und Nachrichten bringt."
+        },
+        {
+          "id": "me_k0_s01_t06",
+          "type": "sort_bins",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
+          "language": "de",
+          "choice_language": "de",
+          "passage": "Ein Buch ist ein Medium. Ein Radio ist ein Medium. Ein Tablet ist ein Medium.",
+          "bins": [
+            {
+              "id": "stimmt",
+              "label": "stimmt"
+            },
+            {
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Ein Buch ist ein Medium.",
+              "label": "Ein Buch ist ein Medium.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Ein Radio ist ein Medium.",
+              "label": "Ein Radio ist ein Medium.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Ein Tablet ist ein Medium.",
+              "label": "Ein Tablet ist ein Medium.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Ein Tisch ist ein Medium.",
+              "label": "Ein Tisch ist ein Medium.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Ein Apfel ist ein Medium.",
+              "label": "Ein Apfel ist ein Medium.",
+              "bin": "stimmt_nicht"
+            }
+          ],
+          "answer": "stimmt:Ein Buch ist ein Medium.,Ein Radio ist ein Medium.,Ein Tablet ist ein Medium.|stimmt_nicht:Ein Tisch ist ein Medium.,Ein Apfel ist ein Medium."
+        },
+        {
+          "id": "me_k0_s01_t07",
+          "type": "scene_tap",
+          "prompt": "Hör zu und tippe auf das Tablet.",
+          "spoken": "Tippe auf das Tablet.",
+          "language": "de",
+          "choice_language": "de",
+          "items": [
+            {
+              "id": "computer",
+              "label": "Computer",
+              "image": "res://assets/ui/pictures/medien/computer.png"
+            },
+            {
+              "id": "tablet",
+              "label": "Tablet",
+              "image": "res://assets/ui/pictures/medien/tablet.png"
+            },
+            {
+              "id": "radio",
+              "label": "Radio",
+              "image": "res://assets/ui/pictures/medien/radio.png"
+            },
+            {
+              "id": "fernseher",
+              "label": "Fernseher",
+              "image": "res://assets/ui/pictures/medien/fernseher.png"
+            }
+          ],
+          "answer": "tablet"
+        },
+        {
+          "id": "me_k0_s01_t08",
+          "type": "learn_quiz",
+          "prompt": "Was hast du gelernt?",
+          "spoken": "Was hast du gelernt?",
+          "info_title": "Medienwissen",
+          "info": "Ein Buch ist ein Medium. Ein Radio ist ein Medium. Ein Tablet ist ein Medium.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Radio ist ein Medium.",
+            "Ein Tisch ist ein Medium.",
+            "Ein Apfel ist ein Medium."
+          ],
+          "answer": "Ein Radio ist ein Medium.",
+          "info_items": [
+            "Ein Buch ist ein Medium.",
+            "Ein Radio ist ein Medium.",
+            "Ein Tablet ist ein Medium."
+          ]
+        },
+        {
+          "id": "me_k0_s01_t09",
+          "type": "learn_quiz",
+          "prompt": "Welcher Satz stimmt?",
+          "spoken": "Welcher Satz stimmt?",
+          "info_title": "Medienwissen",
+          "info": "Ein Buch ist ein Medium. Ein Radio ist ein Medium. Ein Tablet ist ein Medium.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Tisch ist ein Medium.",
+            "Ein Apfel ist ein Medium.",
+            "Ein Tablet ist ein Medium."
+          ],
+          "answer": "Ein Tablet ist ein Medium.",
+          "info_items": [
+            "Ein Buch ist ein Medium.",
+            "Ein Radio ist ein Medium.",
+            "Ein Tablet ist ein Medium."
+          ]
+        },
+        {
+          "id": "me_k0_s01_t10",
+          "type": "learn_quiz",
+          "prompt": "Was hast du dir gemerkt?",
+          "spoken": "Was hast du dir gemerkt?",
+          "info_title": "Medienwissen",
+          "info": "Ein Buch ist ein Medium. Ein Radio ist ein Medium. Ein Tablet ist ein Medium.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Tisch ist ein Medium.",
+            "Ein Buch ist ein Medium.",
+            "Ein Apfel ist ein Medium."
+          ],
+          "answer": "Ein Buch ist ein Medium.",
+          "info_items": [
+            "Ein Buch ist ein Medium.",
+            "Ein Radio ist ein Medium.",
+            "Ein Tablet ist ein Medium."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "me_k0_s02",
+      "title": "Echt oder gezeichnet?",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "me_k0_s02_t01",
+          "type": "teach_fill",
+          "prompt": "Fill fragt: Was ist gezeichnet?",
+          "spoken": "Fill fragt: Was ist gezeichnet?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Foto von deiner Familie.",
+            "Ein Comic.",
+            "Ein Foto vom Garten."
+          ],
+          "answer": "Ein Comic."
+        },
+        {
+          "id": "me_k0_s02_t02",
+          "type": "choice",
+          "prompt": "Im Zeichentrickfilm spricht ein Auto. Ist das echt?",
+          "spoken": "Im Zeichentrickfilm spricht ein Auto. Ist das echt?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ja, Autos können sprechen.",
+            "Ja, das ist ein Foto.",
+            "Nein, das ist ausgedacht."
+          ],
+          "answer": "Nein, das ist ausgedacht."
+        },
+        {
+          "id": "me_k0_s02_t03",
+          "type": "teach_fill",
+          "prompt": "Fill fragt: Warum zeigt ein Foto oft etwas Echtes?",
+          "spoken": "Fill fragt: Warum zeigt ein Foto oft etwas Echtes?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Weil eine Kamera es aufgenommen hat.",
+            "Weil jemand es gemalt hat.",
+            "Weil es bunt ist."
+          ],
+          "answer": "Weil eine Kamera es aufgenommen hat."
+        },
+        {
+          "id": "me_k0_s02_t04",
+          "type": "choice",
+          "prompt": "In einem Bilderbuch fliegt ein Drache. Gibt es ihn wirklich?",
+          "spoken": "In einem Bilderbuch fliegt ein Drache. Gibt es ihn wirklich?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ja, ganz sicher.",
+            "Nein, er ist ausgedacht.",
+            "Ja, weil er bunt ist."
+          ],
+          "answer": "Nein, er ist ausgedacht."
+        },
+        {
+          "id": "me_k0_s02_t05",
+          "type": "teach_fill",
+          "prompt": "Fill fragt: Woran erkennst du ein gezeichnetes Bild?",
+          "spoken": "Fill fragt: Woran erkennst du ein gezeichnetes Bild?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Es ist immer ganz klein.",
+            "Es kommt immer aus einer Kamera.",
+            "Man sieht gemalte Striche und Farben."
+          ],
+          "answer": "Man sieht gemalte Striche und Farben."
+        },
+        {
+          "id": "me_k0_s02_t06",
+          "type": "sort_bins",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
+          "language": "de",
+          "choice_language": "de",
+          "passage": "Ein Foto zeigt oft etwas Echtes. Ein Comic ist gezeichnet. Ein Zeichentrickfilm ist gezeichnet.",
+          "bins": [
+            {
+              "id": "stimmt",
+              "label": "stimmt"
+            },
+            {
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Ein Foto zeigt oft etwas Echtes.",
+              "label": "Ein Foto zeigt oft etwas Echtes.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Ein Comic ist gezeichnet.",
+              "label": "Ein Comic ist gezeichnet.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Ein Zeichentrickfilm ist gezeichnet.",
+              "label": "Ein Zeichentrickfilm ist gezeichnet.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Ein Comic ist ein Foto.",
+              "label": "Ein Comic ist ein Foto.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Jedes Bild zeigt etwas Echtes.",
+              "label": "Jedes Bild zeigt etwas Echtes.",
+              "bin": "stimmt_nicht"
+            }
+          ],
+          "answer": "stimmt:Ein Foto zeigt oft etwas Echtes.,Ein Comic ist gezeichnet.,Ein Zeichentrickfilm ist gezeichnet.|stimmt_nicht:Ein Comic ist ein Foto.,Jedes Bild zeigt etwas Echtes."
+        },
+        {
+          "id": "me_k0_s02_t07",
+          "type": "scene_tap",
+          "prompt": "Hör zu und tippe auf den Fernseher.",
+          "spoken": "Tippe auf den Fernseher.",
+          "language": "de",
+          "choice_language": "de",
+          "items": [
+            {
+              "id": "computer",
+              "label": "Computer",
+              "image": "res://assets/ui/pictures/medien/computer.png"
+            },
+            {
+              "id": "tablet",
+              "label": "Tablet",
+              "image": "res://assets/ui/pictures/medien/tablet.png"
+            },
+            {
+              "id": "radio",
+              "label": "Radio",
+              "image": "res://assets/ui/pictures/medien/radio.png"
+            },
+            {
+              "id": "fernseher",
+              "label": "Fernseher",
+              "image": "res://assets/ui/pictures/medien/fernseher.png"
+            }
+          ],
+          "answer": "fernseher"
+        },
+        {
+          "id": "me_k0_s02_t08",
+          "type": "learn_quiz",
+          "prompt": "Was hast du gelernt?",
+          "spoken": "Was hast du gelernt?",
+          "info_title": "Medienwissen",
+          "info": "Ein Foto zeigt oft etwas Echtes. Ein Comic ist gezeichnet. Ein Zeichentrickfilm ist gezeichnet.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Comic ist gezeichnet.",
+            "Ein Comic ist ein Foto.",
+            "Jedes Bild zeigt etwas Echtes."
+          ],
+          "answer": "Ein Comic ist gezeichnet.",
+          "info_items": [
+            "Ein Foto zeigt oft etwas Echtes.",
+            "Ein Comic ist gezeichnet.",
+            "Ein Zeichentrickfilm ist gezeichnet."
+          ]
+        },
+        {
+          "id": "me_k0_s02_t09",
+          "type": "learn_quiz",
+          "prompt": "Welcher Satz stimmt?",
+          "spoken": "Welcher Satz stimmt?",
+          "info_title": "Medienwissen",
+          "info": "Ein Foto zeigt oft etwas Echtes. Ein Comic ist gezeichnet. Ein Zeichentrickfilm ist gezeichnet.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Comic ist ein Foto.",
+            "Ein Zeichentrickfilm ist gezeichnet.",
+            "Jedes Bild zeigt etwas Echtes."
+          ],
+          "answer": "Ein Zeichentrickfilm ist gezeichnet.",
+          "info_items": [
+            "Ein Foto zeigt oft etwas Echtes.",
+            "Ein Comic ist gezeichnet.",
+            "Ein Zeichentrickfilm ist gezeichnet."
+          ]
+        },
+        {
+          "id": "me_k0_s02_t10",
+          "type": "learn_quiz",
+          "prompt": "Was hast du dir gemerkt?",
+          "spoken": "Was hast du dir gemerkt?",
+          "info_title": "Medienwissen",
+          "info": "Ein Foto zeigt oft etwas Echtes. Ein Comic ist gezeichnet. Ein Zeichentrickfilm ist gezeichnet.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ein Comic ist ein Foto.",
+            "Jedes Bild zeigt etwas Echtes.",
+            "Ein Foto zeigt oft etwas Echtes."
+          ],
+          "answer": "Ein Foto zeigt oft etwas Echtes.",
+          "info_items": [
+            "Ein Foto zeigt oft etwas Echtes.",
+            "Ein Comic ist gezeichnet.",
+            "Ein Zeichentrickfilm ist gezeichnet."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "me_k0_s03",
+      "title": "Gefühle & Medien",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "me_k0_s03_t01",
+          "type": "teach_fill",
+          "prompt": "Fill fragt: Wie kannst du dich bei einem Film fühlen?",
+          "spoken": "Fill fragt: Wie kannst du dich bei einem Film fühlen?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Immer gleich.",
+            "Fröhlich, traurig oder aufgeregt.",
+            "Gar nicht."
+          ],
+          "answer": "Fröhlich, traurig oder aufgeregt."
+        },
+        {
+          "id": "me_k0_s03_t02",
+          "type": "choice",
+          "prompt": "Ein Film macht dir Angst. Was hilft?",
+          "spoken": "Ein Film macht dir Angst. Was hilft?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Allein weiterschauen.",
+            "Mit einem Erwachsenen reden.",
+            "Den Ton lauter stellen."
+          ],
+          "answer": "Mit einem Erwachsenen reden."
+        },
+        {
+          "id": "me_k0_s03_t03",
+          "type": "teach_fill",
+          "prompt": "Fill fragt: Warum tut eine Pause nach Medienzeit gut?",
+          "spoken": "Fill fragt: Warum tut eine Pause nach Medienzeit gut?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Weil das Tablet müde ist.",
+            "Weil man dann mehr schaut.",
+            "Weil Augen und Kopf sich ausruhen."
+          ],
+          "answer": "Weil Augen und Kopf sich ausruhen."
+        },
+        {
+          "id": "me_k0_s03_t04",
+          "type": "choice",
+          "prompt": "Du hast lange gespielt und bist zappelig. Was tut gut?",
+          "spoken": "Du hast lange gespielt und bist zappelig. Was tut gut?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Eine Pause mit Bewegung.",
+            "Noch ein Spiel.",
+            "Ein neues Video."
+          ],
+          "answer": "Eine Pause mit Bewegung."
+        },
+        {
+          "id": "me_k0_s03_t05",
+          "type": "teach_fill",
+          "prompt": "Fill fragt: Warum hilft ein Gespräch bei Angst oder Kummer?",
+          "spoken": "Fill fragt: Warum hilft ein Gespräch bei Angst oder Kummer?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Weil man dann weiterschaut.",
+            "Weil jemand zuhört und dich tröstet.",
+            "Weil Gefühle verboten sind."
+          ],
+          "answer": "Weil jemand zuhört und dich tröstet."
+        },
+        {
+          "id": "me_k0_s03_t06",
+          "type": "sort_bins",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
+          "language": "de",
+          "choice_language": "de",
+          "passage": "Medien können Gefühle auslösen. Nach Medienzeit tut eine Pause gut. Bei Angst oder Kummer hilft ein Gespräch.",
+          "bins": [
+            {
+              "id": "stimmt",
+              "label": "stimmt"
+            },
+            {
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Medien können Gefühle auslösen.",
+              "label": "Medien können Gefühle auslösen.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Nach Medienzeit tut eine Pause gut.",
+              "label": "Nach Medienzeit tut eine Pause gut.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Bei Angst oder Kummer hilft ein Gespräch.",
+              "label": "Bei Angst oder Kummer hilft ein Gespräch.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Pausen sind immer schlecht.",
+              "label": "Pausen sind immer schlecht.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Filme machen nie fröhlich oder traurig.",
+              "label": "Filme machen nie fröhlich oder traurig.",
+              "bin": "stimmt_nicht"
+            }
+          ],
+          "answer": "stimmt:Medien können Gefühle auslösen.,Nach Medienzeit tut eine Pause gut.,Bei Angst oder Kummer hilft ein Gespräch.|stimmt_nicht:Pausen sind immer schlecht.,Filme machen nie fröhlich oder traurig."
+        },
+        {
+          "id": "me_k0_s03_t07",
+          "type": "scene_tap",
+          "prompt": "Hör zu und tippe auf das Radio.",
+          "spoken": "Tippe auf das Radio.",
+          "language": "de",
+          "choice_language": "de",
+          "items": [
+            {
+              "id": "computer",
+              "label": "Computer",
+              "image": "res://assets/ui/pictures/medien/computer.png"
+            },
+            {
+              "id": "tablet",
+              "label": "Tablet",
+              "image": "res://assets/ui/pictures/medien/tablet.png"
+            },
+            {
+              "id": "radio",
+              "label": "Radio",
+              "image": "res://assets/ui/pictures/medien/radio.png"
+            },
+            {
+              "id": "fernseher",
+              "label": "Fernseher",
+              "image": "res://assets/ui/pictures/medien/fernseher.png"
+            }
+          ],
+          "answer": "radio"
+        },
+        {
+          "id": "me_k0_s03_t08",
+          "type": "learn_quiz",
+          "prompt": "Was hast du gelernt?",
+          "spoken": "Was hast du gelernt?",
+          "info_title": "Medienwissen",
+          "info": "Medien können Gefühle auslösen. Nach Medienzeit tut eine Pause gut. Bei Angst oder Kummer hilft ein Gespräch.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Nach Medienzeit tut eine Pause gut.",
+            "Pausen sind immer schlecht.",
+            "Filme machen nie fröhlich oder traurig."
+          ],
+          "answer": "Nach Medienzeit tut eine Pause gut.",
+          "info_items": [
+            "Medien können Gefühle auslösen.",
+            "Nach Medienzeit tut eine Pause gut.",
+            "Bei Angst oder Kummer hilft ein Gespräch."
+          ]
+        },
+        {
+          "id": "me_k0_s03_t09",
+          "type": "learn_quiz",
+          "prompt": "Welcher Satz stimmt?",
+          "spoken": "Welcher Satz stimmt?",
+          "info_title": "Medienwissen",
+          "info": "Medien können Gefühle auslösen. Nach Medienzeit tut eine Pause gut. Bei Angst oder Kummer hilft ein Gespräch.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Pausen sind immer schlecht.",
+            "Filme machen nie fröhlich oder traurig.",
+            "Bei Angst oder Kummer hilft ein Gespräch."
+          ],
+          "answer": "Bei Angst oder Kummer hilft ein Gespräch.",
+          "info_items": [
+            "Medien können Gefühle auslösen.",
+            "Nach Medienzeit tut eine Pause gut.",
+            "Bei Angst oder Kummer hilft ein Gespräch."
+          ]
+        },
+        {
+          "id": "me_k0_s03_t10",
+          "type": "learn_quiz",
+          "prompt": "Was hast du dir gemerkt?",
+          "spoken": "Was hast du dir gemerkt?",
+          "info_title": "Medienwissen",
+          "info": "Medien können Gefühle auslösen. Nach Medienzeit tut eine Pause gut. Bei Angst oder Kummer hilft ein Gespräch.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Pausen sind immer schlecht.",
+            "Medien können Gefühle auslösen.",
+            "Filme machen nie fröhlich oder traurig."
+          ],
+          "answer": "Medien können Gefühle auslösen.",
+          "info_items": [
+            "Medien können Gefühle auslösen.",
+            "Nach Medienzeit tut eine Pause gut.",
+            "Bei Angst oder Kummer hilft ein Gespräch."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "me_k0_s04",
+      "title": "Gemeinsame Regeln",
+      "type": "mixed",
+      "tasks": [
+        {
+          "id": "me_k0_s04_t01",
+          "type": "teach_fill",
+          "prompt": "Fill fragt: Warum fragt man, bevor man jemanden fotografiert?",
+          "spoken": "Fill fragt: Warum fragt man, bevor man jemanden fotografiert?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Weil das Foto dann schöner wird.",
+            "Weil die Kamera es so will.",
+            "Weil jeder selbst über sein Bild bestimmt."
+          ],
+          "answer": "Weil jeder selbst über sein Bild bestimmt."
+        },
+        {
+          "id": "me_k0_s04_t02",
+          "type": "choice",
+          "prompt": "Dein Freund will kein Foto. Was machst du?",
+          "spoken": "Dein Freund will kein Foto. Was machst du?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ich mache trotzdem eins.",
+            "Ich mache kein Foto.",
+            "Ich mache heimlich eins."
+          ],
+          "answer": "Ich mache kein Foto."
+        },
+        {
+          "id": "me_k0_s04_t03",
+          "type": "teach_fill",
+          "prompt": "Fill fragt: Warum macht man Bildschirmpausen?",
+          "spoken": "Fill fragt: Warum macht man Bildschirmpausen?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Weil Augen und Körper Ruhe brauchen.",
+            "Weil der Bildschirm sonst schmilzt.",
+            "Weil Spielen verboten ist."
+          ],
+          "answer": "Weil Augen und Körper Ruhe brauchen."
+        },
+        {
+          "id": "me_k0_s04_t04",
+          "type": "choice",
+          "prompt": "Die Medienzeit ist um. Was machst du?",
+          "spoken": "Die Medienzeit ist um. Was machst du?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Ich spiele heimlich weiter.",
+            "Ich fange ein neues Spiel an.",
+            "Ich höre auf."
+          ],
+          "answer": "Ich höre auf."
+        },
+        {
+          "id": "me_k0_s04_t05",
+          "type": "teach_fill",
+          "prompt": "Fill fragt: Warum bleibt man freundlich?",
+          "spoken": "Fill fragt: Warum bleibt man freundlich?",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Weil Streit lustig ist.",
+            "Weil sich dann alle wohlfühlen.",
+            "Weil man dann gewinnt."
+          ],
+          "answer": "Weil sich dann alle wohlfühlen."
+        },
+        {
+          "id": "me_k0_s04_t06",
+          "type": "sort_bins",
+          "prompt": "Sortiere: stimmt oder stimmt nicht?",
+          "spoken": "Sortiere die Aussagen: stimmt oder stimmt nicht?",
+          "language": "de",
+          "choice_language": "de",
+          "passage": "Man fragt, bevor man jemanden fotografiert. Man macht Bildschirmpausen. Man bleibt freundlich.",
+          "bins": [
+            {
+              "id": "stimmt",
+              "label": "stimmt"
+            },
+            {
+              "id": "stimmt_nicht",
+              "label": "stimmt nicht"
+            }
+          ],
+          "tiles": [
+            {
+              "value": "Man fragt, bevor man jemanden fotografiert.",
+              "label": "Man fragt, bevor man jemanden fotografiert.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Man macht Bildschirmpausen.",
+              "label": "Man macht Bildschirmpausen.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Man bleibt freundlich.",
+              "label": "Man bleibt freundlich.",
+              "bin": "stimmt"
+            },
+            {
+              "value": "Beleidigen ist erlaubt.",
+              "label": "Beleidigen ist erlaubt.",
+              "bin": "stimmt_nicht"
+            },
+            {
+              "value": "Fotos von anderen zeigt man ohne Fragen.",
+              "label": "Fotos von anderen zeigt man ohne Fragen.",
+              "bin": "stimmt_nicht"
+            }
+          ],
+          "answer": "stimmt:Man fragt, bevor man jemanden fotografiert.,Man macht Bildschirmpausen.,Man bleibt freundlich.|stimmt_nicht:Beleidigen ist erlaubt.,Fotos von anderen zeigt man ohne Fragen."
+        },
+        {
+          "id": "me_k0_s04_t07",
+          "type": "scene_tap",
+          "prompt": "Hör zu und tippe auf den Computer.",
+          "spoken": "Tippe auf den Computer.",
+          "language": "de",
+          "choice_language": "de",
+          "items": [
+            {
+              "id": "computer",
+              "label": "Computer",
+              "image": "res://assets/ui/pictures/medien/computer.png"
+            },
+            {
+              "id": "tablet",
+              "label": "Tablet",
+              "image": "res://assets/ui/pictures/medien/tablet.png"
+            },
+            {
+              "id": "radio",
+              "label": "Radio",
+              "image": "res://assets/ui/pictures/medien/radio.png"
+            },
+            {
+              "id": "fernseher",
+              "label": "Fernseher",
+              "image": "res://assets/ui/pictures/medien/fernseher.png"
+            }
+          ],
+          "answer": "computer"
+        },
+        {
+          "id": "me_k0_s04_t08",
+          "type": "learn_quiz",
+          "prompt": "Was hast du gelernt?",
+          "spoken": "Was hast du gelernt?",
+          "info_title": "Medienwissen",
+          "info": "Man fragt, bevor man jemanden fotografiert. Man macht Bildschirmpausen. Man bleibt freundlich.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Man macht Bildschirmpausen.",
+            "Beleidigen ist erlaubt.",
+            "Fotos von anderen zeigt man ohne Fragen."
+          ],
+          "answer": "Man macht Bildschirmpausen.",
+          "info_items": [
+            "Man fragt, bevor man jemanden fotografiert.",
+            "Man macht Bildschirmpausen.",
+            "Man bleibt freundlich."
+          ]
+        },
+        {
+          "id": "me_k0_s04_t09",
+          "type": "learn_quiz",
+          "prompt": "Welcher Satz stimmt?",
+          "spoken": "Welcher Satz stimmt?",
+          "info_title": "Medienwissen",
+          "info": "Man fragt, bevor man jemanden fotografiert. Man macht Bildschirmpausen. Man bleibt freundlich.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Beleidigen ist erlaubt.",
+            "Man bleibt freundlich.",
+            "Fotos von anderen zeigt man ohne Fragen."
+          ],
+          "answer": "Man bleibt freundlich.",
+          "info_items": [
+            "Man fragt, bevor man jemanden fotografiert.",
+            "Man macht Bildschirmpausen.",
+            "Man bleibt freundlich."
+          ]
+        },
+        {
+          "id": "me_k0_s04_t10",
+          "type": "learn_quiz",
+          "prompt": "Was hast du dir gemerkt?",
+          "spoken": "Was hast du dir gemerkt?",
+          "info_title": "Medienwissen",
+          "info": "Man fragt, bevor man jemanden fotografiert. Man macht Bildschirmpausen. Man bleibt freundlich.",
+          "language": "de",
+          "choice_language": "de",
+          "choices": [
+            "Beleidigen ist erlaubt.",
+            "Fotos von anderen zeigt man ohne Fragen.",
+            "Man fragt, bevor man jemanden fotografiert."
+          ],
+          "answer": "Man fragt, bevor man jemanden fotografiert.",
+          "info_items": [
+            "Man fragt, bevor man jemanden fotografiert.",
+            "Man macht Bildschirmpausen.",
+            "Man bleibt freundlich."
+          ]
+        }
+      ]
+    }
+  ]
+}
