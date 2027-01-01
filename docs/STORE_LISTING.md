@@ -140,43 +140,15 @@ die Builds; Text und Screenshots im Dashboard unter *Edit game* pflegen.
 
 **Screenshots (max. 15):** alle aus `store/screenshots/` außer 11, 14 und 15.
 
-**Seitentext:**
+**Seitengestaltung** (Dashboard → *Edit theme*): BG `#fdf8e8`, BG 2 `#fffdf6`
+(Alpha 86), Text und Überschriften `#342c24`, Links `#0e6e78`, Knöpfe
+`#ffd94a`, Schrift Noto Sans (Google Font). Banner, Hintergrund (gekachelt) und
+Embed-BG aus `store/itch/` (`tools/generate_itch_page.py`).
 
-```html
-<p><strong>Fill – Lernabenteuer</strong> ist eine werbefreie Offline-Lern-App
-für Vorschule bis Klasse 4: Mathe, Deutsch, Englisch, Programmieren,
-Sachunterricht und Medienkompetenz – mit einer freundlichen Zitrone, klaren
-Aufgaben und viel Lob. Alles sieht aus wie im eigenen Heft.</p>
-<ul>
-  <li><strong>Fills Wimmelwelt:</strong> Suchen, finden – und alles wird bunt!
-      Der handgezeichnete „Zitronengarten“ färbt sich mit jedem Fund ein,
-      die „Medienwerkstatt“ wartet in Klasse 3. Fakten anhören, Hörsuche,
-      Sterne sammeln; weitere Szenen folgen. Dazu die Wimmel-Werkstatt für
-      eigene Bilder.</li>
-  <li><strong>Hauptmenü „Mein Heft“:</strong> Heft-Doppelseite auf Karopapier
-      mit Gartenfoto, Fill, „Weiter lernen“ und sechs Fächer-Karteikarten</li>
-  <li><strong>2.262 Aufgaben in 197 Abschnitten</strong> plus 35.500
-      generierte Mathe-Aufgaben, Notizblatt fürs Rechnen, echte Tierstimmen</li>
-  <li><strong>Programmieren:</strong> Buntstift-Spielfeld mit
-      Papier-Befehlskärtchen, Level-Karte, Bedingungen, Winter-Welt und
-      „Bau dein Level“</li>
-  <li><strong>Führerschein für Medien und Code:</strong> je fünf Stufen,
-      Prüfungen mit Stempel und Papier-Zertifikat zum Speichern</li>
-  <li><strong>Minigames:</strong> Fill Flight, Lemon Jump und Fill Catcher im
-      Vollbild auf Karopapier mit Tageszeiten und eigener Musik</li>
-  <li><strong>Stickerbuch:</strong> 44 Sammel-Sticker und Wochen-Trophäen zum
-      Einkleben</li>
-  <li><strong>Für Eltern:</strong> Lernbericht in Alltagssprache,
-      Kompetenz-Heatmap, adaptiver Wochenplan, Export, bis zu vier Kinder,
-      PIN-Schutz, eigene Aufgaben und Offline-Pakete</li>
-  <li>Vorlesen mit deutscher und englischer Stimme (im Browser mit Piper)</li>
-  <li>Werbefrei, kein Tracking; Quellcode offen (MIT), Bilder, Musik und
-      Aufgaben unter CC BY-NC-SA 4.0 (nicht kommerziell)</li>
-</ul>
-<p>Android-APK als zusätzlicher Download. Datenschutz:
-<a href="https://antopelllo.github.io/fill/privacy.html">antopelllo.github.io/fill/privacy.html</a><br>
-Quellcode: <a href="https://github.com/antopelllo/fill">github.com/antopelllo/fill</a></p>
-```
+**Seitentext:** `store/itch/description.html`. Die Bilder darin
+(`faecher.png`, `wimmel.gif`, `code.gif`, `minigames.gif`, `eltern.png`) werden
+im Editor über *Add image* hochgeladen; danach die `src`-Angaben durch die
+itch.io-Adressen ersetzen.
 
 ## Release-Notes
 

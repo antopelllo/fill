@@ -699,7 +699,7 @@ class Director extends Node:
 		style.content_margin_top = 6
 		style.content_margin_bottom = 10
 		stamp.add_theme_stylebox_override("panel", style)
-		stamp.add_child(_label("Open Source", display_font, 44, STAMP_RED))
+		stamp.add_child(_label("Kostenlos", display_font, 44, STAMP_RED))
 		card.add_child(stamp)
 		var fill := _mascot(FILL_WAVE, 280)
 		fill.position = Vector2(930, 430)

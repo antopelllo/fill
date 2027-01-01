@@ -176,14 +176,12 @@ Lokale Umgebung (nicht im Repo):
    Zeichnungen.
 8. **FillCode-Touchziele:** einige Knöpfe sind unter 64 px (Aktionszeile
    50 px, Vorlesen/Tipp 46 px, „?“ 44 px, Werkzeuge der Programmleiste 40 px).
-9. **Spendenhinweis:** `DONATION_URL` in `src/parent_zone/ParentDashboard.gd`
-   ist leer; vorher das Einverständnis des Fördervereins einholen.
-10. **Wimmel-Werkstatt:** Datei-Upload auf Android/Web braucht noch einen
-    passenden Dateidialog.
-11. **Markenrecherche „Fill“** vor kommerzieller Veröffentlichung
+9. **Wimmel-Werkstatt:** Datei-Upload auf Android/Web braucht noch einen
+   passenden Dateidialog.
+10. **Markenrecherche „Fill“** vor kommerzieller Veröffentlichung
     (`RELEASE.md` §5).
-12. **Keystore-Backup** außerhalb des Rechners sichern.
-13. **Technische Schuld:** `TaskGenerator.gd`, `LessonShell.gd` und
+11. **Keystore-Backup** außerhalb des Rechners sichern.
+12. **Technische Schuld:** `TaskGenerator.gd`, `LessonShell.gd` und
     `MathGenerator.gd` sind jeweils über 1.500 Zeilen lang; `Color(...)`-Werte
     schrittweise in `FillTheme` überführen.
 

@@ -12,12 +12,6 @@ const PAGE_TOOLS := 2
 const PAGE_TITLES := ["Bericht", "Einstellungen", "Werkzeuge"]
 const ICON_HOME := preload("res://assets/ui/icon_home.png")
 
-## Freiwilliger Spendenhinweis im Elternbereich. Solange DONATION_URL leer ist,
-## zeigt der Knopf nur einen Hinweis und öffnet nichts. Gefüllt wird ausschließlich
-## der Browser geöffnet – Fill selbst baut keine Verbindung auf und bleibt offline.
-const DONATION_URL := ""
-const DONATION_TEXT := "Fill ist ein Hobbyprojekt. Wenn du etwas Gutes tun möchtest, spende doch an den Förderverein der Theodor-Heuss-Schule Hanau-Steinheim e. V."
-
 const PROFILE_SCENE := preload("res://src/core_ui/ProfileSetup.tscn")
 const TASK_GENERATOR_SCENE := preload("res://src/parent_zone/TaskGenerator.tscn")
 const CREDITS_SCENE := preload("res://src/core_ui/CreditsView.tscn")
@@ -78,8 +72,6 @@ var _fs_status_labels: Dictionary = {}
 var _fs_bars: Dictionary = {}
 var _about_button: Button
 var reset_button: Button
-var _donate_button: Button
-var _donate_hint: Label
 
 # Werkzeuge
 var generator_toggle: ParentSwitch
@@ -261,7 +253,6 @@ func _build_settings_page() -> Control:
 	if fs != null:
 		right.add_child(fs)
 	right.add_child(_build_data_card())
-	right.add_child(_build_donation_card())
 	return scroll
 
 
@@ -449,44 +440,6 @@ func _build_data_card() -> PanelContainer:
 	reset_button.pressed.connect(_on_reset_pressed)
 	ParentUI.setting_row(body, "Fortschritt löschen", "Münzen, Fortschritt und Analysen des aktiven Kindes. Die PIN bleibt.", reset_button)
 	return card
-
-
-func _build_donation_card() -> PanelContainer:
-	var card := ParentUI.make_card("Fill unterstützen", "Freiwillig. Fill bleibt werbefrei und offline.")
-	card.name = "DonationCard"
-	var body := ParentUI.card_body(card)
-	var text := ParentUI.body_label(DONATION_TEXT, ParentUI.SIZE_BODY)
-	text.name = "DonationText"
-	body.add_child(text)
-	_donate_button = ParentUI.button("Spendenlink öffnen", "primary")
-	_donate_button.name = "DonateButton"
-	_donate_button.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	_donate_button.pressed.connect(_on_donate_pressed)
-	body.add_child(_donate_button)
-	_donate_hint = ParentUI.hint_label("", ParentUI.SIZE_SMALL)
-	_donate_hint.name = "DonateHint"
-	_donate_hint.visible = false
-	body.add_child(_donate_hint)
-	_refresh_donation_hint()
-	return card
-
-
-func _refresh_donation_hint() -> void:
-	if _donate_hint == null:
-		return
-	if DONATION_URL.is_empty():
-		_donate_hint.text = "Der Spendenlink wird noch ergänzt."
-	else:
-		_donate_hint.text = "Öffnet die Spendenseite im Browser. Fill selbst baut keine Verbindung auf."
-	_donate_hint.visible = true
-
-
-func _on_donate_pressed() -> void:
-	if DONATION_URL.is_empty():
-		_refresh_donation_hint()
-		return
-	SFXManager.play_click()
-	OS.shell_open(DONATION_URL)
 
 
 # --- Werkzeuge ----------------------------------------------------------------

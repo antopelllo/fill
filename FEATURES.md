@@ -234,9 +234,7 @@ numerisch. Neue Typen: [`docs/ADDING_TASK_TYPES.md`](docs/ADDING_TASK_TYPES.md).
 - **Einstellungen:** Minigames an/aus, Lautstärke für Musik, Systemtöne,
   Medien und Sprache; Vorlesen an/aus, Bewegung reduzieren, Pausen-Erinnerung;
   Fortschritt löschen (PIN, Einstellungen und eigene Sammlungen bleiben).
-- **Info:** „Über Fill & Lizenzen“, „Kontakt & Rechtliches“ und eine
-  Spendenhinweis-Karte (Link `DONATION_URL` in `ParentDashboard.gd` ist noch
-  nicht eingetragen).
+- **Info:** „Über Fill & Lizenzen“ und „Kontakt & Rechtliches“.
 
 ## 10. Audio und Sprache
 

@@ -81,3 +81,13 @@ angeben.
 - Lizenz: Store-Grafiken, Screenshots und Video stehen unter CC BY-NC-SA 4.0,
   © 2026-2027 Antonino Filippello (siehe `NOTICE`).
 - Keine Marken Dritter, keine Logos, keine irreführenden Bewertungen.
+
+## itch.io-Seite
+
+`tools/generate_itch_page.py` erzeugt unter `store/itch/` Banner (960 px),
+Karopapier-Hintergrund, das Bild hinter „Run game“ (1280×720), die
+Fächer-Karteikarten, das Foto von Stickerbuch und Lernbericht sowie drei GIFs
+aus dem Vorstellungsvideo (`FFMPEG=…` setzen). Der Seitentext liegt in
+`store/itch/description.html`, Farben und Schrift stehen in
+`docs/STORE_LISTING.md`.
+

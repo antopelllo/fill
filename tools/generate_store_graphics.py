@@ -259,7 +259,7 @@ def itch_cover() -> None:
     text(draw, (200, 70), "und alles wird bunt!", font(25, True), STAMP_RED)
     text(draw, (44, 124), "Lern-App · Vorschule bis Klasse 4", font(17), PRINT)
     paste_fill(canvas, 150, 548, 492, angle=-5.0)
-    stamp(canvas, (120, 470), "MIT · werbefrei · offline", 15, 3.0)
+    stamp(canvas, (120, 470), "werbefrei · offline", 15, 3.0)
     finish(canvas, size, ROOT / "store/itch-cover-630x500.png")
 
 

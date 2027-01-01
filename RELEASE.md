@@ -24,7 +24,6 @@ Stand: 01.01.2027. Vorbereitet ist die Erstveröffentlichung **1.0.0**
 | Android-Gerätetest | offen | Checkliste §3 |
 | Release-Keystore | lokal vorhanden | `~/.config/fill/fill-release.keystore`; Backup außerhalb des Rechners sichern |
 | Markenrecherche „Fill“ | offen | §4 |
-| Spendenlink | offen | `DONATION_URL` in `ParentDashboard.gd` leer; Einverständnis des Vereins einholen |
 
 ## 1. Vor dem Build
 
