@@ -1,7 +1,7 @@
 # Release-Abhakliste
 
 Stand: 01.01.2027. Vorbereitet ist die Erstveröffentlichung **1.0.0**
-(versionCode 17) im neuen Repo `antopelllo/fill`. Ablauf:
+(versionCode 18) im neuen Repo `antopelllo/fill`. Ablauf:
 [`MAINTENANCE.md`](MAINTENANCE.md) §3 und
 [`docs/RELEASE_GUIDE.md`](docs/RELEASE_GUIDE.md).
 
@@ -9,7 +9,7 @@ Stand: 01.01.2027. Vorbereitet ist die Erstveröffentlichung **1.0.0**
 
 | Punkt | Status | Nachweis / nächster Schritt |
 |---|---|---|
-| Version, CHANGELOG, F-Droid-Metadaten | erledigt | 1.0.0 / versionCode 17 in `project.godot`, `export_presets.cfg`, `fdroid/org.fill.learning.yml` |
+| Version, CHANGELOG, F-Droid-Metadaten | erledigt | 1.0.0 / versionCode 18 in `project.godot`, `export_presets.cfg`, `fdroid/org.fill.learning.yml` |
 | Repo und Tag | offen | neues Repo `antopelllo/fill`, Start-Commit, Tag `v1.0.0`, Push |
 | Release-APK / Play-AAB / F-Droid-APK | offen | `tools/package_releases.sh` → `dist/fill-1.0.0/`, Signaturen prüfen |
 | GitHub-Release 1.0.0 | offen | APK, AAB, F-Droid-APK, itch-ZIP, SHA256 |
@@ -19,7 +19,7 @@ Stand: 01.01.2027. Vorbereitet ist die Erstveröffentlichung **1.0.0**
 | Store-Texte und Screenshots | erledigt | `docs/STORE_LISTING.md`, 18 Screenshots in `store/` + `docs/` |
 | Feature-Grafik / itch-Cover | erledigt | `tools/generate_store_graphics.py` (Zitronengarten) |
 | Vorstellungsvideo | offen | `tools/make_promo_video.sh` → YouTube → URL in Play eintragen |
-| Google Play | offen | AAB 1.0.0 (versionCode 17) in den geschlossenen Test laden, dann Rollout (Play-Login) |
+| Google Play | offen | AAB 1.0.0 (versionCode 18) in den geschlossenen Test laden, dann Rollout (Play-Login) |
 | F-Droid | offen | RFP <https://gitlab.com/fdroid/rfp/-/work_items/4891> auf 1.0.0 aktualisieren (Anti-Feature NonFreeAssets); `fdroiddata`-MR (`docs/FDROID_SUBMISSION.md`) |
 | Android-Gerätetest | offen | Checkliste §3 |
 | Release-Keystore | lokal vorhanden | `~/.config/fill/fill-release.keystore`; Backup außerhalb des Rechners sichern |

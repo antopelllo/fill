@@ -11,7 +11,7 @@ F-Droid. Den Gesamtablauf (Version, Tag, Build) beschreibt
   dem Push von `v1.0.0` dort den neuen Lizenz- und Versionsstand melden
   (Vorlage „Kommentar zum RFP“ unten).
 - Metadaten: [`fdroid/org.fill.learning.yml`](../fdroid/org.fill.learning.yml)
-  mit `Builds`-Eintrag für `v1.0.0` (versionCode 17) und
+  mit `Builds`-Eintrag für `v1.0.0` (versionCode 18) und
   `AntiFeatures: NonFreeAssets`.
 - Build-Rezept: [`fdroid/prebuild.sh`](../fdroid/prebuild.sh) (lädt Godot
   4.7.2 und die Export-Templates) und [`fdroid/build.sh`](../fdroid/build.sh)
@@ -46,7 +46,7 @@ F-Droid. Den Gesamtablauf (Version, Tag, Build) beschreibt
 - **Category:** Education
 - **Source:** https://github.com/antopelllo/fill
 - **Tag:** v1.0.0
-- **Version:** 1.0.0 (versionCode 17)
+- **Version:** 1.0.0 (versionCode 18)
 
 ### Beschreibung
 

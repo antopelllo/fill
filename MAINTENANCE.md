@@ -2,7 +2,7 @@
 
 Abhakliste für alles, was nach einer Änderung aktuell werden muss. `X.Y.Z`
 und `N` stehen für die neue Version und den neuen versionCode. Aktuell ist
-**1.0.0** (versionCode 17); das nächste Release wäre z. B. 1.0.1 oder 1.1.0
+**1.0.0** (versionCode 18); das nächste Release wäre z. B. 1.0.1 oder 1.1.0
 mit versionCode 18. Details:
 
 - App-Release, Stores, Uploads: [`docs/RELEASE_GUIDE.md`](docs/RELEASE_GUIDE.md)

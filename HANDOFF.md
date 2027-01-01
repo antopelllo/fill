@@ -13,7 +13,7 @@ nur die Dateien zum gewählten Punkt lesen.
 - Godot **4.7.2**, GDScript, GL Compatibility, Querformat, Basis 1280×720
   (`canvas_items`/`expand`). Package `org.fill.learning`, minSdk 24,
   targetSdk 36.
-- Version **1.0.0** (versionCode 17) ist vorbereitet, aber noch nicht
+- Version **1.0.0** (versionCode 18) ist vorbereitet, aber noch nicht
   veröffentlicht; Stand siehe „Release-Status“.
 - Lizenz: Code MIT (`LICENSE`); Bilder, eigene Musik/Sounds und Lerninhalte
   CC BY-NC-SA 4.0 (Übersicht in `NOTICE`). Fremdkomponenten (Schriften, Töne,
@@ -127,11 +127,11 @@ Nicht mehr benötigte Dateien liegen lokal unter `alt/` (gitignoriert,
 
 | Punkt | Status |
 |---|---|
-| Version, CHANGELOG, F-Droid-Metadaten | vorbereitet (1.0.0, versionCode 17) |
+| Version, CHANGELOG, F-Droid-Metadaten | vorbereitet (1.0.0, versionCode 18) |
 | Neues Repo `antopelllo/fill`: Start-Commit, Tag `v1.0.0`, Push | offen |
 | GitHub-Release mit APK, AAB, F-Droid-APK, itch-ZIP, SHA256 | offen |
 | itch.io-Upload (`html5` + `android`) | offen |
-| Google Play: AAB in den geschlossenen Test (versionCode 17) | offen |
+| Google Play: AAB in den geschlossenen Test (versionCode 18) | offen |
 | F-Droid: RFP <https://gitlab.com/fdroid/rfp/-/work_items/4891> aktualisieren | offen |
 
 ## Builds (ungefähre Größen)
@@ -163,7 +163,7 @@ Lokale Umgebung (nicht im Repo):
 2. **Vorstellungsvideo:** `store/video/fill-promo-1080p.mp4` mit
    `tools/make_promo_video.sh` erzeugen, auf YouTube hochladen, URL in der
    Play Console eintragen.
-3. **Google Play:** AAB 1.0.0 (versionCode 17) in den geschlossenen Test
+3. **Google Play:** AAB 1.0.0 (versionCode 18) in den geschlossenen Test
    laden, danach Rollout (Play-Login).
 4. **F-Droid:** RFP #4891 auf 1.0.0 und das neue Repo aktualisieren
    (Anti-Feature NonFreeAssets); danach `fdroiddata`-MR (GitLab-Login, Text in

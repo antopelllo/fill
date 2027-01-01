@@ -1,6 +1,6 @@
 # Release-Guide: GitHub, F-Droid, Play Store, itch.io
 
-Stand: 01.01.2027 · Version 1.0.0 (versionCode 17)
+Stand: 01.01.2027 · Version 1.0.0 (versionCode 18)
 
 Vom sauberen Checkout bis zu den Upload-Dateien. Pfade relativ zum
 Projektordner; `X.Y.Z`/`N` = neue Version und versionCode (nächstes Release

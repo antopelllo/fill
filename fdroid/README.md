@@ -12,7 +12,7 @@ Web-/Desktop-Release bündelt Piper separat mit Quellenangebot
 (`SOURCE-OFFER.md`).
 
 Die Metadaten liegen unter `fdroid/org.fill.learning.yml` (Build-Eintrag
-`v1.0.0`, versionCode 17, `AntiFeatures: NonFreeAssets`). Repo-URLs prüfen
+`v1.0.0`, versionCode 18, `AntiFeatures: NonFreeAssets`). Repo-URLs prüfen
 bzw. bei einem zusätzlichen Spiegel setzen:
 
 ```bash

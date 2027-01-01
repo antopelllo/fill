@@ -1,6 +1,6 @@
 # Store-Texte (Play Store, F-Droid, itch.io)
 
-Stand: 01.01.2027 · Version 1.0.0 (versionCode 17) · Grafiken und Screenshots:
+Stand: 01.01.2027 · Version 1.0.0 (versionCode 18) · Grafiken und Screenshots:
 [`store/README.md`](../store/README.md)
 
 Gemeinsame Fakten: sechs Fächer, 2.262 Aufgaben in 197 Abschnitten plus
